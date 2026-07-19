@@ -13,6 +13,7 @@ pub mod parent_graph;
 pub mod parent_hydrides;
 mod parser;
 pub mod polycycles;
+pub mod preferred;
 pub mod retained_hydrocarbons;
 
 pub use alkane::name_alkane;

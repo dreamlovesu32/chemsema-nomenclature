@@ -4,7 +4,7 @@ use crate::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1, RadicalState,
 };
 
-/// Parse the deliberately small, version-one aliphatic C/O/F/Cl/Br/I SMILES adapter.
+/// Parse the deliberately small, version-one aliphatic C/N/O/S/Se/Te/F/Cl/Br/I SMILES adapter.
 /// Naming never inspects this text; callers receive a validated ChemicalGraphV1.
 pub fn parse_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
     if input.is_empty() {
@@ -21,13 +21,17 @@ pub fn parse_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
     let mut cursor = 0usize;
     while cursor < chars.len() {
         match chars[cursor] {
-            'C' | 'O' | 'F' | 'I' | 'B' => {
+            'C' | 'N' | 'O' | 'S' | 'T' | 'F' | 'I' | 'B' => {
                 let node = atoms.len();
                 let (atomic_number, consumed) = match chars[cursor] {
                     'C' if chars.get(cursor + 1) == Some(&'l') => (17, 2),
                     'B' if chars.get(cursor + 1) == Some(&'r') => (35, 2),
+                    'S' if chars.get(cursor + 1) == Some(&'e') => (34, 2),
+                    'T' if chars.get(cursor + 1) == Some(&'e') => (52, 2),
                     'C' => (6, 1),
+                    'N' => (7, 1),
                     'O' => (8, 1),
+                    'S' => (16, 1),
                     'F' => (9, 1),
                     'I' => (53, 1),
                     other => return Err(format!("unsupported SMILES token: {other}")),
@@ -129,7 +133,7 @@ fn graph_from_edges(
             BondKind::Single => 1,
             BondKind::Double => 2,
             BondKind::Triple => 3,
-            _ => return Err("unsupported bond kind in carbon SMILES adapter".into()),
+            _ => return Err("unsupported bond kind in the neutral SMILES adapter".into()),
         };
         valence[left] += order;
         valence[right] += order;
@@ -183,13 +187,14 @@ fn graph_from_edges(
 fn element_valence(atomic_number: u8) -> usize {
     match atomic_number {
         6 => 4,
-        8 => 2,
+        7 => 3,
+        8 | 16 | 34 | 52 => 2,
         9 | 17 | 35 | 53 => 1,
         _ => 0,
     }
 }
 
-/// Serialize the supported neutral connected C/O/F/Cl/Br/I graph to a valid, noncanonical SMILES.
+/// Serialize the supported neutral connected C/N/O/S/Se/Te/F/Cl/Br/I graph to noncanonical SMILES.
 /// The output is an adapter representation only; atom ordering has no nomenclature meaning.
 pub fn to_smiles(graph: &ChemicalGraphV1) -> Result<String, String> {
     graph.validate()?;
@@ -197,14 +202,16 @@ pub fn to_smiles(graph: &ChemicalGraphV1) -> Result<String, String> {
         return Err("SMILES serializer currently supports one connected component".into());
     }
     if graph.atoms.iter().any(|atom| {
-        !matches!(atom.atomic_number, 6 | 8 | 9 | 17 | 35 | 53)
-            || atom.isotope.is_some()
+        !matches!(
+            atom.atomic_number,
+            6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53
+        ) || atom.isotope.is_some()
             || atom.formal_charge != 0
             || atom.radical != RadicalState::None
     }) || !graph.stereo.is_empty()
     {
         return Err(
-            "SMILES serializer currently supports neutral unstereogenic C/O/F/Cl/Br/I only".into(),
+            "SMILES serializer currently supports neutral unstereogenic organic main-group atoms only".into(),
         );
     }
     let by_id: HashMap<&str, usize> = graph
@@ -275,10 +282,14 @@ pub fn to_smiles(graph: &ChemicalGraphV1) -> Result<String, String> {
     ) -> String {
         let mut output = String::from(match atoms[node].atomic_number {
             6 => "C",
+            7 => "N",
             8 => "O",
             9 => "F",
+            16 => "S",
             17 => "Cl",
+            34 => "Se",
             35 => "Br",
+            52 => "Te",
             53 => "I",
             _ => unreachable!("validated serializer element"),
         });

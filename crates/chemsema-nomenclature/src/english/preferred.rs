@@ -1,0 +1,996 @@
+//! Typed preferred-name semantics for Blue Book P-32.1.2 through P-63.4.2.
+//!
+//! Free valences, characteristic groups, parent-selection criteria, amine states, and
+//! chalcogen functions remain structured until final rendering. Graph operations use stable
+//! [`ChemicalGraphV1`] atom identities and therefore do not depend on SMILES character order.
+
+use std::cmp::Ordering;
+
+use crate::graph::{AtomV1, BondKind, BondV1, ChemicalGraphV1, RadicalState};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FreeValenceOrder {
+    Single,
+    Double,
+    Triple,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FreeValence {
+    pub locant: usize,
+    pub order: FreeValenceOrder,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubstituentGroupName {
+    pub parent: String,
+    pub free_valences: Vec<FreeValence>,
+    pub nondetachable_hydro: Vec<usize>,
+}
+
+fn multiplier(count: usize) -> Result<&'static str, String> {
+    match count {
+        1 => Ok(""),
+        2 => Ok("di"),
+        3 => Ok("tri"),
+        4 => Ok("tetra"),
+        5 => Ok("penta"),
+        6 => Ok("hexa"),
+        _ => Err("multiplicity must be one through six".into()),
+    }
+}
+
+fn parse_multiplier(value: &str) -> (&str, usize) {
+    for (prefix, count) in [
+        ("hexa", 6),
+        ("penta", 5),
+        ("tetra", 4),
+        ("tri", 3),
+        ("di", 2),
+    ] {
+        if let Some(stem) = value.strip_suffix(prefix) {
+            return (stem, count);
+        }
+    }
+    (value, 1)
+}
+
+fn parse_locants(value: &str) -> Result<Vec<usize>, String> {
+    if value.is_empty() {
+        return Ok(Vec::new());
+    }
+    value
+        .split(',')
+        .map(|part| {
+            let locant = part.parse::<usize>().map_err(|_| "invalid locant")?;
+            if locant == 0 {
+                Err("locants are one-based".into())
+            } else {
+                Ok(locant)
+            }
+        })
+        .collect()
+}
+
+impl SubstituentGroupName {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.parent.trim().is_empty() || self.free_valences.is_empty() {
+            return Err("P-32/P-35 substituent groups require a parent and free valence".into());
+        }
+        if self.free_valences.iter().any(|v| v.locant == 0)
+            || self
+                .free_valences
+                .windows(2)
+                .any(|p| p[0].locant >= p[1].locant)
+            || self
+                .free_valences
+                .iter()
+                .any(|v| v.order != self.free_valences[0].order)
+        {
+            return Err("free valences must have increasing unique locants and one order".into());
+        }
+        Ok(())
+    }
+
+    pub fn render(&self) -> Result<String, String> {
+        self.validate()?;
+        let hydro = if self.nondetachable_hydro.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "{}-hydro-",
+                self.nondetachable_hydro
+                    .iter()
+                    .map(usize::to_string)
+                    .collect::<Vec<_>>()
+                    .join(",")
+            )
+        };
+        let locants = self
+            .free_valences
+            .iter()
+            .map(|v| v.locant.to_string())
+            .collect::<Vec<_>>()
+            .join(",");
+        let ending = match self.free_valences[0].order {
+            FreeValenceOrder::Single => "yl",
+            FreeValenceOrder::Double => "ylidene",
+            FreeValenceOrder::Triple => "ylidyne",
+        };
+        Ok(format!(
+            "{hydro}{}-{locants}-{}{ending}",
+            self.parent,
+            multiplier(self.free_valences.len())?
+        ))
+    }
+
+    pub fn parse(name: &str) -> Result<Self, String> {
+        let (nondetachable_hydro, body) = if let Some((locants, body)) = name.split_once("-hydro-")
+        {
+            (parse_locants(locants)?, body)
+        } else {
+            (Vec::new(), name)
+        };
+        let (stem, order) = [
+            ("ylidene", FreeValenceOrder::Double),
+            ("ylidyne", FreeValenceOrder::Triple),
+            ("yl", FreeValenceOrder::Single),
+        ]
+        .into_iter()
+        .find_map(|(ending, order)| body.strip_suffix(ending).map(|stem| (stem, order)))
+        .ok_or("unrecognized substituent-group ending")?;
+        let (stem, count) = parse_multiplier(stem);
+        let stem = stem.strip_suffix('-').unwrap_or(stem);
+        let (parent, locants) = stem
+            .rsplit_once('-')
+            .ok_or("substituent name lacks locants")?;
+        let locants = parse_locants(locants)?;
+        if locants.len() != count {
+            return Err("free-valence multiplicity does not match locants".into());
+        }
+        let value = Self {
+            parent: parent.into(),
+            nondetachable_hydro,
+            free_valences: locants
+                .into_iter()
+                .map(|locant| FreeValence { locant, order })
+                .collect(),
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub fn mark_free_valences(
+    graph: &ChemicalGraphV1,
+    atom_ids: &[String],
+    order: FreeValenceOrder,
+) -> Result<ChemicalGraphV1, String> {
+    if atom_ids.is_empty() {
+        return Err("at least one atom must carry a free valence".into());
+    }
+    let mut output = graph.clone();
+    let hydrogens = match order {
+        FreeValenceOrder::Single => 1,
+        FreeValenceOrder::Double => 2,
+        FreeValenceOrder::Triple => 3,
+    };
+    for id in atom_ids {
+        let atom = output
+            .atoms
+            .iter_mut()
+            .find(|a| a.id == *id)
+            .ok_or_else(|| format!("unknown atom {id}"))?;
+        atom.implicit_hydrogens = atom
+            .implicit_hydrogens
+            .checked_sub(hydrogens)
+            .ok_or_else(|| format!("atom {id} lacks removable hydrogen"))?;
+        atom.radical = if order == FreeValenceOrder::Single {
+            RadicalState::Doublet
+        } else {
+            RadicalState::Triplet
+        };
+    }
+    output.validate()?;
+    Ok(output)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum CharacteristicGroup {
+    CarboxylicAcid,
+    SulfonicAcid,
+    SulfinicAcid,
+    PhosphonicAcid,
+    Carbonitrile,
+    Aldehyde,
+    Ketone,
+    Alcohol,
+    Hydroperoxide,
+    Amide,
+    Imidamide,
+    Amine,
+    Imine,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CharacteristicGroupSpec {
+    pub group: CharacteristicGroup,
+    pub suffix: &'static str,
+    pub prefix: &'static str,
+    pub seniority: u8,
+    pub central_atomic_number: u8,
+}
+
+pub const CHARACTERISTIC_GROUP_SPECS: &[CharacteristicGroupSpec] = &[
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::CarboxylicAcid,
+        suffix: "carboxylic acid",
+        prefix: "carboxy",
+        seniority: 100,
+        central_atomic_number: 6,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::SulfonicAcid,
+        suffix: "sulfonic acid",
+        prefix: "sulfo",
+        seniority: 96,
+        central_atomic_number: 16,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::PhosphonicAcid,
+        suffix: "phosphonic acid",
+        prefix: "phosphono",
+        seniority: 94,
+        central_atomic_number: 15,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::SulfinicAcid,
+        suffix: "sulfinic acid",
+        prefix: "sulfino",
+        seniority: 92,
+        central_atomic_number: 16,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Amide,
+        suffix: "carboxamide",
+        prefix: "carbamoyl",
+        seniority: 84,
+        central_atomic_number: 6,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Imidamide,
+        suffix: "carboximidamide",
+        prefix: "carboxamidine",
+        seniority: 83,
+        central_atomic_number: 6,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Carbonitrile,
+        suffix: "carbonitrile",
+        prefix: "cyano",
+        seniority: 80,
+        central_atomic_number: 6,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Aldehyde,
+        suffix: "carbaldehyde",
+        prefix: "formyl",
+        seniority: 76,
+        central_atomic_number: 6,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Ketone,
+        suffix: "one",
+        prefix: "oxo",
+        seniority: 70,
+        central_atomic_number: 6,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Alcohol,
+        suffix: "ol",
+        prefix: "hydroxy",
+        seniority: 60,
+        central_atomic_number: 8,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Hydroperoxide,
+        suffix: "peroxol",
+        prefix: "hydroperoxy",
+        seniority: 58,
+        central_atomic_number: 8,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Amine,
+        suffix: "amine",
+        prefix: "amino",
+        seniority: 50,
+        central_atomic_number: 7,
+    },
+    CharacteristicGroupSpec {
+        group: CharacteristicGroup::Imine,
+        suffix: "imine",
+        prefix: "imino",
+        seniority: 48,
+        central_atomic_number: 7,
+    },
+];
+
+pub fn characteristic_group_spec(group: CharacteristicGroup) -> &'static CharacteristicGroupSpec {
+    CHARACTERISTIC_GROUP_SPECS
+        .iter()
+        .find(|s| s.group == group)
+        .expect("closed characteristic-group table")
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChalcogenReplacement {
+    Thio,
+    Seleno,
+    Telluro,
+}
+impl ChalcogenReplacement {
+    fn prefix(self) -> &'static str {
+        match self {
+            Self::Thio => "thio",
+            Self::Seleno => "seleno",
+            Self::Telluro => "telluro",
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FunctionalParentName {
+    pub parent: String,
+    pub group: CharacteristicGroup,
+    pub locants: Vec<usize>,
+    pub replacements: Vec<ChalcogenReplacement>,
+}
+
+impl FunctionalParentName {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.parent.trim().is_empty()
+            || self.locants.is_empty()
+            || self.locants.contains(&0)
+            || self.locants.windows(2).any(|p| p[0] >= p[1])
+        {
+            Err("functional names require a parent and increasing positive locants".into())
+        } else {
+            Ok(())
+        }
+    }
+    pub fn render(&self) -> Result<String, String> {
+        self.validate()?;
+        Ok(format!(
+            "{}-{}-{}{}{}",
+            self.parent,
+            self.locants
+                .iter()
+                .map(usize::to_string)
+                .collect::<Vec<_>>()
+                .join(","),
+            self.replacements
+                .iter()
+                .map(|r| r.prefix())
+                .collect::<String>(),
+            multiplier(self.locants.len())?,
+            characteristic_group_spec(self.group).suffix
+        ))
+    }
+    pub fn parse(name: &str) -> Result<Self, String> {
+        let mut specs = CHARACTERISTIC_GROUP_SPECS
+            .iter()
+            .filter(|s| name.ends_with(s.suffix))
+            .collect::<Vec<_>>();
+        specs.sort_by_key(|s| std::cmp::Reverse(s.suffix.len()));
+        let spec = *specs.first().ok_or("unknown characteristic-group suffix")?;
+        let mut stem = name.strip_suffix(spec.suffix).expect("matched suffix");
+        let parsed = parse_multiplier(stem);
+        stem = parsed.0;
+        let count = parsed.1;
+        let mut replacements = Vec::new();
+        loop {
+            let found = [
+                ("telluro", ChalcogenReplacement::Telluro),
+                ("seleno", ChalcogenReplacement::Seleno),
+                ("thio", ChalcogenReplacement::Thio),
+            ]
+            .into_iter()
+            .find_map(|(p, r)| stem.strip_suffix(p).map(|s| (s, r)));
+            if let Some((next, r)) = found {
+                stem = next;
+                replacements.push(r);
+            } else {
+                break;
+            }
+        }
+        replacements.reverse();
+        stem = stem.strip_suffix('-').unwrap_or(stem);
+        let (parent, locants) = stem
+            .rsplit_once('-')
+            .ok_or("functional name lacks locants")?;
+        let locants = parse_locants(locants)?;
+        if locants.len() != count {
+            return Err("suffix multiplicity mismatch".into());
+        }
+        let value = Self {
+            parent: parent.into(),
+            group: spec.group,
+            locants,
+            replacements,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+}
+
+pub fn select_principal_group(
+    groups: &[CharacteristicGroup],
+) -> Result<CharacteristicGroup, String> {
+    groups
+        .iter()
+        .copied()
+        .max_by_key(|g| characteristic_group_spec(*g).seniority)
+        .ok_or_else(|| "principal-group candidates are empty".into())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ParentCriterion {
+    PrincipalGroups,
+    Rings,
+    SkeletalAtoms,
+    Heteroatoms,
+    SeniorHeteroatoms,
+    NonstandardBonding,
+    IndicatedHydrogenLocants,
+    ReplacementLocants,
+    SuffixLocants,
+    AttachmentLocants,
+    UnsaturationLocants,
+    IsotopeLocants,
+    StereogenicUnits,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParentCandidate {
+    pub name: String,
+    pub principal_groups: usize,
+    pub rings: usize,
+    pub skeletal_atoms: usize,
+    pub heteroatoms: Vec<u8>,
+    pub nonstandard_bonding_atoms: usize,
+    pub indicated_hydrogen_locants: Vec<usize>,
+    pub replacement_locants: Vec<usize>,
+    pub suffix_locants: Vec<usize>,
+    pub attachment_locants: Vec<usize>,
+    pub unsaturation_locants: Vec<usize>,
+    pub isotope_locants: Vec<usize>,
+    pub stereogenic_units: usize,
+}
+
+fn lower_set(left: &[usize], right: &[usize]) -> Ordering {
+    let mut l = left.to_vec();
+    let mut r = right.to_vec();
+    l.sort_unstable();
+    r.sort_unstable();
+    l.cmp(&r)
+}
+
+pub fn compare_parent_candidates(
+    left: &ParentCandidate,
+    right: &ParentCandidate,
+    c: ParentCriterion,
+) -> Ordering {
+    match c {
+        ParentCriterion::PrincipalGroups => right.principal_groups.cmp(&left.principal_groups),
+        ParentCriterion::Rings => right.rings.cmp(&left.rings),
+        ParentCriterion::SkeletalAtoms => right.skeletal_atoms.cmp(&left.skeletal_atoms),
+        ParentCriterion::Heteroatoms => right.heteroatoms.len().cmp(&left.heteroatoms.len()),
+        ParentCriterion::SeniorHeteroatoms => {
+            let mut l = left.heteroatoms.clone();
+            let mut r = right.heteroatoms.clone();
+            l.sort_unstable_by(|a, b| b.cmp(a));
+            r.sort_unstable_by(|a, b| b.cmp(a));
+            r.cmp(&l)
+        }
+        ParentCriterion::NonstandardBonding => right
+            .nonstandard_bonding_atoms
+            .cmp(&left.nonstandard_bonding_atoms),
+        ParentCriterion::IndicatedHydrogenLocants => lower_set(
+            &left.indicated_hydrogen_locants,
+            &right.indicated_hydrogen_locants,
+        ),
+        ParentCriterion::ReplacementLocants => {
+            lower_set(&left.replacement_locants, &right.replacement_locants)
+        }
+        ParentCriterion::SuffixLocants => lower_set(&left.suffix_locants, &right.suffix_locants),
+        ParentCriterion::AttachmentLocants => {
+            lower_set(&left.attachment_locants, &right.attachment_locants)
+        }
+        ParentCriterion::UnsaturationLocants => {
+            lower_set(&left.unsaturation_locants, &right.unsaturation_locants)
+        }
+        ParentCriterion::IsotopeLocants => lower_set(&left.isotope_locants, &right.isotope_locants),
+        ParentCriterion::StereogenicUnits => right.stereogenic_units.cmp(&left.stereogenic_units),
+    }
+}
+
+pub fn select_senior_parent<'a>(
+    candidates: &'a [ParentCandidate],
+    criteria: &[ParentCriterion],
+) -> Result<&'a ParentCandidate, String> {
+    if candidates.is_empty() || criteria.is_empty() {
+        return Err("parent selection needs candidates and criteria".into());
+    }
+    let mut survivors = candidates.iter().collect::<Vec<_>>();
+    for criterion in criteria {
+        let best = survivors
+            .iter()
+            .copied()
+            .min_by(|a, b| compare_parent_candidates(a, b, *criterion))
+            .expect("nonempty");
+        survivors.retain(|x| compare_parent_candidates(x, best, *criterion) == Ordering::Equal);
+        if survivors.len() == 1 {
+            return Ok(survivors[0]);
+        }
+    }
+    survivors.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(survivors[0])
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum NomenclatureMethod {
+    SkeletalReplacement,
+    Multiplicative,
+    Substitutive,
+    FunctionalClass,
+    Conjunctive,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PreferredNameCandidate {
+    pub name: String,
+    pub method: NomenclatureMethod,
+    pub parent: ParentCandidate,
+    pub isotopic_locants: Vec<usize>,
+    pub stereodescriptors: Vec<String>,
+}
+
+pub fn select_preferred_name(
+    candidates: &[PreferredNameCandidate],
+) -> Result<&PreferredNameCandidate, String> {
+    candidates
+        .iter()
+        .min_by(|a, b| {
+            a.method
+                .cmp(&b.method)
+                .then_with(|| lower_set(&a.isotopic_locants, &b.isotopic_locants))
+                .then_with(|| a.stereodescriptors.cmp(&b.stereodescriptors))
+                .then_with(|| a.name.cmp(&b.name))
+        })
+        .ok_or_else(|| "preferred-name candidates are empty".into())
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NameConstructionPlan {
+    pub stereodescriptors: Vec<String>,
+    pub prefixes: Vec<String>,
+    pub parent: String,
+    pub unsaturation: Option<String>,
+    pub suffix: Option<String>,
+}
+
+fn alphabetic_key(value: &str) -> String {
+    value
+        .chars()
+        .filter(|c| c.is_ascii_alphabetic())
+        .collect::<String>()
+        .to_ascii_lowercase()
+}
+
+impl NameConstructionPlan {
+    pub fn render(&self) -> Result<String, String> {
+        if self.parent.trim().is_empty() {
+            return Err("construction plan lacks a parent".into());
+        }
+        let mut out = String::new();
+        if !self.stereodescriptors.is_empty() {
+            out.push('(');
+            out.push_str(&self.stereodescriptors.join(","));
+            out.push_str(")-");
+        }
+        let mut prefixes = self.prefixes.clone();
+        prefixes.sort_by_key(|p| alphabetic_key(p));
+        if !prefixes.is_empty() {
+            out.push_str(&prefixes.join("-"));
+            out.push('-');
+        }
+        out.push_str(&self.parent);
+        if let Some(x) = &self.unsaturation {
+            out.push('-');
+            out.push_str(x);
+        }
+        if let Some(x) = &self.suffix {
+            out.push('-');
+            out.push_str(x);
+        }
+        Ok(out)
+    }
+    pub fn parse(
+        rendered: &str,
+        prefix_count: usize,
+        has_unsaturation: bool,
+        has_suffix: bool,
+    ) -> Result<Self, String> {
+        let (stereo, body) = if rendered.starts_with('(') {
+            let end = rendered.find(")-").ok_or("unclosed stereodescriptor")?;
+            (
+                rendered[1..end].split(',').map(str::to_owned).collect(),
+                &rendered[end + 2..],
+            )
+        } else {
+            (Vec::new(), rendered)
+        };
+        let parts = body.split('-').collect::<Vec<_>>();
+        let needed = prefix_count + 1 + usize::from(has_unsaturation) + usize::from(has_suffix);
+        if parts.len() != needed {
+            return Err("construction component count mismatch".into());
+        }
+        let mut i = prefix_count + 1;
+        let value = Self {
+            stereodescriptors: stereo,
+            prefixes: parts[..prefix_count].iter().map(|x| (*x).into()).collect(),
+            parent: parts[prefix_count].into(),
+            unsaturation: if has_unsaturation {
+                let x = Some(parts[i].into());
+                i += 1;
+                x
+            } else {
+                None
+            },
+            suffix: if has_suffix {
+                Some(parts[i].into())
+            } else {
+                None
+            },
+        };
+        value.render()?;
+        Ok(value)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NitrogenFunction {
+    PrimaryAmine,
+    SecondaryAmine,
+    TertiaryAmine,
+    Imine,
+    AmineOxide,
+    Iminium,
+    AmideAnion,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AmineImineName {
+    pub parent: String,
+    pub nitrogen_substituents: Vec<String>,
+    pub locant: usize,
+    pub function: NitrogenFunction,
+}
+
+impl AmineImineName {
+    pub fn render(&self) -> Result<String, String> {
+        if self.parent.trim().is_empty() || self.locant == 0 {
+            return Err("amine/imine requires a parent and locant".into());
+        }
+        let expected = match self.function {
+            NitrogenFunction::PrimaryAmine => Some(0),
+            NitrogenFunction::SecondaryAmine => Some(1),
+            NitrogenFunction::TertiaryAmine => Some(2),
+            _ => None,
+        };
+        if expected.is_some_and(|n| n != self.nitrogen_substituents.len()) {
+            return Err("N-substitution count disagrees with amine class".into());
+        }
+        let prefix = if self.nitrogen_substituents.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "{}-",
+                self.nitrogen_substituents
+                    .iter()
+                    .map(|x| format!("N-{x}"))
+                    .collect::<Vec<_>>()
+                    .join("-")
+            )
+        };
+        let ending = match self.function {
+            NitrogenFunction::PrimaryAmine
+            | NitrogenFunction::SecondaryAmine
+            | NitrogenFunction::TertiaryAmine => "amine",
+            NitrogenFunction::Imine => "imine",
+            NitrogenFunction::AmineOxide => "amine oxide",
+            NitrogenFunction::Iminium => "iminium",
+            NitrogenFunction::AmideAnion => "azanide",
+        };
+        Ok(format!("{prefix}{}-{}-{ending}", self.parent, self.locant))
+    }
+    pub fn parse(name: &str) -> Result<Self, String> {
+        let (stem, mut function) = [
+            ("amine oxide", NitrogenFunction::AmineOxide),
+            ("azanide", NitrogenFunction::AmideAnion),
+            ("iminium", NitrogenFunction::Iminium),
+            ("imine", NitrogenFunction::Imine),
+            ("amine", NitrogenFunction::PrimaryAmine),
+        ]
+        .into_iter()
+        .find_map(|(e, f)| name.strip_suffix(e).map(|s| (s, f)))
+        .ok_or("unknown nitrogen-function ending")?;
+        let stem = stem.strip_suffix('-').unwrap_or(stem);
+        let (head, locant) = stem.rsplit_once('-').ok_or("nitrogen locant absent")?;
+        let mut parts = head.split('-').collect::<Vec<_>>();
+        let mut subs = Vec::new();
+        while parts.len() >= 2 && parts[0] == "N" {
+            parts.remove(0);
+            subs.push(parts.remove(0).into());
+        }
+        if function == NitrogenFunction::PrimaryAmine {
+            function = match subs.len() {
+                0 => NitrogenFunction::PrimaryAmine,
+                1 => NitrogenFunction::SecondaryAmine,
+                2 => NitrogenFunction::TertiaryAmine,
+                _ => return Err("too many N-substituents".into()),
+            };
+        }
+        let value = Self {
+            parent: parts.join("-"),
+            nitrogen_substituents: subs,
+            locant: locant.parse().map_err(|_| "invalid nitrogen locant")?,
+            function,
+        };
+        value.render()?;
+        Ok(value)
+    }
+}
+
+pub fn oxidize_nitrogen(
+    graph: &ChemicalGraphV1,
+    nitrogen_id: &str,
+) -> Result<ChemicalGraphV1, String> {
+    let mut output = graph.clone();
+    let nitrogen = output
+        .atoms
+        .iter_mut()
+        .find(|a| a.id == nitrogen_id)
+        .ok_or("nitrogen atom absent")?;
+    if nitrogen.atomic_number != 7 {
+        return Err("oxidation target is not nitrogen".into());
+    }
+    nitrogen.formal_charge += 1;
+    let oxygen_id = next_atom_id(&output);
+    output.atoms.push(AtomV1 {
+        id: oxygen_id.clone(),
+        atomic_number: 8,
+        isotope: None,
+        formal_charge: -1,
+        radical: RadicalState::None,
+        implicit_hydrogens: 0,
+    });
+    output.bonds.push(BondV1 {
+        id: next_bond_id(&output),
+        atoms: [nitrogen_id.into(), oxygen_id.clone()],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    output
+        .components
+        .first_mut()
+        .ok_or("graph component absent")?
+        .atoms
+        .push(oxygen_id);
+    output.validate()?;
+    Ok(output)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Chalcogen {
+    Oxygen,
+    Sulfur,
+    Selenium,
+    Tellurium,
+}
+impl Chalcogen {
+    pub fn atomic_number(self) -> u8 {
+        match self {
+            Self::Oxygen => 8,
+            Self::Sulfur => 16,
+            Self::Selenium => 34,
+            Self::Tellurium => 52,
+        }
+    }
+    fn form(self) -> &'static str {
+        match self {
+            Self::Oxygen => "oxy",
+            Self::Sulfur => "sulfanyl",
+            Self::Selenium => "selanyl",
+            Self::Tellurium => "tellanyl",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChalcogenFunction {
+    Hydroxy,
+    Ether,
+    Peroxide,
+    Hydroperoxide,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ChalcogenFunctionName {
+    pub left_parent: String,
+    pub right_parent: Option<String>,
+    pub chalcogens: Vec<Chalcogen>,
+    pub function: ChalcogenFunction,
+}
+
+impl ChalcogenFunctionName {
+    pub fn render(&self) -> Result<String, String> {
+        if self.left_parent.trim().is_empty() || self.chalcogens.is_empty() {
+            return Err("chalcogen name lacks parent or chain".into());
+        }
+        match self.function {
+            ChalcogenFunction::Hydroxy if self.chalcogens.len() == 1 => Ok(format!(
+                "{}{}",
+                self.left_parent,
+                match self.chalcogens[0] {
+                    Chalcogen::Oxygen => "ol",
+                    Chalcogen::Sulfur => "thiol",
+                    Chalcogen::Selenium => "selenol",
+                    Chalcogen::Tellurium => "tellurol",
+                }
+            )),
+            ChalcogenFunction::Ether if self.chalcogens.len() == 1 => Ok(format!(
+                "{} {}{}",
+                self.left_parent,
+                self.chalcogens[0].form(),
+                self.right_parent
+                    .as_ref()
+                    .ok_or("ether lacks second parent")?
+            )),
+            ChalcogenFunction::Peroxide if self.chalcogens.len() == 2 => Ok(format!(
+                "{} {}{}{}",
+                self.left_parent,
+                self.chalcogens[0].form(),
+                self.chalcogens[1].form(),
+                self.right_parent
+                    .as_ref()
+                    .ok_or("peroxide lacks second parent")?
+            )),
+            ChalcogenFunction::Hydroperoxide if self.chalcogens.len() == 2 => Ok(format!(
+                "{} {}{}peroxide",
+                self.left_parent,
+                self.chalcogens[0].form(),
+                self.chalcogens[1].form()
+            )),
+            _ => Err("chalcogen chain length disagrees with function".into()),
+        }
+    }
+    pub fn parse(rendered: &str, expected: ChalcogenFunction) -> Result<Self, String> {
+        let all = [
+            Chalcogen::Oxygen,
+            Chalcogen::Sulfur,
+            Chalcogen::Selenium,
+            Chalcogen::Tellurium,
+        ];
+        if expected == ChalcogenFunction::Hydroxy {
+            for c in [
+                Chalcogen::Tellurium,
+                Chalcogen::Selenium,
+                Chalcogen::Sulfur,
+                Chalcogen::Oxygen,
+            ] {
+                let e = match c {
+                    Chalcogen::Oxygen => "ol",
+                    Chalcogen::Sulfur => "thiol",
+                    Chalcogen::Selenium => "selenol",
+                    Chalcogen::Tellurium => "tellurol",
+                };
+                if let Some(p) = rendered.strip_suffix(e) {
+                    return Ok(Self {
+                        left_parent: p.into(),
+                        right_parent: None,
+                        chalcogens: vec![c],
+                        function: expected,
+                    });
+                }
+            }
+        }
+        for first in all {
+            for second in all {
+                let marker = if expected == ChalcogenFunction::Ether {
+                    format!(" {}", first.form())
+                } else {
+                    format!(" {}{}", first.form(), second.form())
+                };
+                if let Some((parent, tail)) = rendered.split_once(&marker) {
+                    let (chain, right) = if expected == ChalcogenFunction::Ether {
+                        (vec![first], Some(tail.into()))
+                    } else if expected == ChalcogenFunction::Peroxide {
+                        (vec![first, second], Some(tail.into()))
+                    } else if tail == "peroxide" {
+                        (vec![first, second], None)
+                    } else {
+                        continue;
+                    };
+                    return Ok(Self {
+                        left_parent: parent.into(),
+                        right_parent: right,
+                        chalcogens: chain,
+                        function: expected,
+                    });
+                }
+            }
+        }
+        Err("unrecognized chalcogen function".into())
+    }
+}
+
+pub fn attach_chalcogen_chain(
+    graph: &ChemicalGraphV1,
+    atom_id: &str,
+    chalcogens: &[Chalcogen],
+    terminal_hydrogen: bool,
+) -> Result<ChemicalGraphV1, String> {
+    if chalcogens.is_empty() || !graph.atoms.iter().any(|a| a.id == atom_id) {
+        return Err("attachment needs an existing atom and chain".into());
+    }
+    let mut output = graph.clone();
+    let mut previous = atom_id.to_owned();
+    for (index, c) in chalcogens.iter().enumerate() {
+        let id = next_atom_id(&output);
+        output.atoms.push(AtomV1 {
+            id: id.clone(),
+            atomic_number: c.atomic_number(),
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: u8::from(terminal_hydrogen && index + 1 == chalcogens.len()),
+        });
+        output.bonds.push(BondV1 {
+            id: next_bond_id(&output),
+            atoms: [previous, id.clone()],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+        output
+            .components
+            .first_mut()
+            .ok_or("graph component absent")?
+            .atoms
+            .push(id.clone());
+        previous = id;
+    }
+    output.validate()?;
+    Ok(output)
+}
+
+fn next_atom_id(graph: &ChemicalGraphV1) -> String {
+    let mut i = graph.atoms.len() + 1;
+    loop {
+        let id = format!("a{i}");
+        if graph.atoms.iter().all(|a| a.id != id) {
+            return id;
+        }
+        i += 1
+    }
+}
+fn next_bond_id(graph: &ChemicalGraphV1) -> String {
+    let mut i = graph.bonds.len() + 1;
+    loop {
+        let id = format!("b{i}");
+        if graph.bonds.iter().all(|b| b.id != id) {
+            return id;
+        }
+        i += 1
+    }
+}

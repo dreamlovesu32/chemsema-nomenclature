@@ -22,13 +22,14 @@ The command validates the source PDF hash, frozen counts, overlay ids and status
 strict book percentage.
 
 `audits/` contains the evidence manifests required by newer batches. Validation requires every
-leaf in `en-003` and `en-004` to occur in exactly one PDF/API group and to have its own
+leaf in `en-003`, `en-004`, and `en-005` to occur in exactly one PDF/API group and to have its own
 batch-prefixed executable test. A registry row without those artifacts cannot clear a batch.
 
 `batches/` contains fixed implementation batches drawn from the previously unmapped denominator.
 The first two immutable historical batches contain twenty leaves each. Batch `en-003` contains 100
 of its original 993 unmapped leaves. Batch `en-004-p24-p32-advanced-150` contains 150 of the 893
-leaves unmapped at its start. Every fixed batch must be bidirectionally verified before handoff;
+leaves unmapped at its start. Batch `en-005-p32-p63-preferred-200` contains 200 of the 743 leaves
+unmapped at its start. Every fixed batch must be bidirectionally verified before handoff;
 mapping, `partial`, and `unsupported` do not count toward its requested delivery size.
 
 The extractor is a research-time adapter. Python and `pypdf` are not runtime dependencies of the

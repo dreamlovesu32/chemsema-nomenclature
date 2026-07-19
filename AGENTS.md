@@ -15,7 +15,7 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   including simple linear alkyl branches and one parent-chain C=C or C≡C bond, plus a neutral,
   saturated, unbranched C1-C20 haloalkane slice for F/Cl/Br/I prefixes. It
   also has typed English name-to-ChemicalGraphV1 parsing for these recorded subsets, exact graph
-  isomorphism, and a controlled neutral C/O/F/Cl/Br/I SMILES adapter. It is not yet a general production
+  isomorphism, and a controlled neutral C/N/O/S/Se/Te/F/Cl/Br/I SMILES adapter. It is not yet a general production
   nomenclature engine.
 - The P-20 through selected P-24 foundation now also exposes graph-level parent-hydride APIs:
   mononuclear and acyclic heteroatom parents, all retained P-22.2.1 rings, 3-10 membered
@@ -28,7 +28,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- The first public input is a controlled C/O/F/Cl/Br/I SMILES adapter, but naming operates on a parsed molecular graph, never on
+- The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
+  group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
+  and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its
+  inverse parsers must return the same typed semantics, and connectivity-changing rules must operate
+  on `ChemicalGraphV1`. This does not broaden the unified dispatcher beyond its documented slice.
+- The first public input is a controlled C/N/O/S/Se/Te/F/Cl/Br/I SMILES adapter, but naming operates on a parsed molecular graph, never on
   SMILES text patterns.
 - English and Chinese nomenclature belong to one engine. They may share language-neutral chemistry
   facts, but candidate eligibility and construction are language-specific by default. Each rule set
@@ -132,7 +137,7 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
   report zero increase rather than manufacturing progress.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
-- For batches `en-003` and `en-004`, the validator must also pass the audit manifest under
+- For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
   and graph semantics where applicable is not sufficient evidence for an individual completed leaf.
@@ -140,8 +145,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
   catalog leaves. A normal batch handoff requires the entire requested batch to be strictly complete
   in both directions; mapping, `partial`, or `unsupported` records do not count. Batch `en-003` fixed
-  100 leaves and batch `en-004` fixed 150 leaves; both and the earlier twenty-section batch files are
-  immutable history after acceptance.
+  100 leaves, batch `en-004` fixed 150 leaves, and batch `en-005` fixed 200 leaves; all of these and
+  the earlier twenty-section batch files are immutable history after acceptance.
 - The final stage remains complete bidirectional implementation of both frozen normative documents.
   Do not append a later implementation milestone that weakens or bypasses that completion gate.
 

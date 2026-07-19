@@ -256,6 +256,15 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
         150,
         "en004_",
     )?;
+    validate_normative_batch(
+        &root,
+        &leaf_ids,
+        &overlay,
+        "en-005-p32-p63-preferred-200",
+        743,
+        200,
+        "en005_",
+    )?;
     Ok(())
 }
 
@@ -308,6 +317,7 @@ fn validate_normative_batch(
         "crates/chemsema-nomenclature/src/english/large_heterocycles.rs",
         "crates/chemsema-nomenclature/src/english/polycycles.rs",
         "crates/chemsema-nomenclature/src/english/advanced.rs",
+        "crates/chemsema-nomenclature/src/english/preferred.rs",
     ] {
         rust_sources.push_str(&fs::read_to_string(root.join(path))?);
     }

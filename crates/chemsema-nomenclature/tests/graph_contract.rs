@@ -1,5 +1,5 @@
 use chemsema_nomenclature::graph::BondKind;
-use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::smiles::{parse_smiles, to_smiles};
 
 #[test]
 fn exact_isomorphism_ignores_representation_order_but_preserves_attributes() {
@@ -40,5 +40,15 @@ fn graph_validation_rejects_direction_on_nondative_bonds() {
 fn smiles_adapter_rejects_unclosed_or_overvalent_inputs() {
     for invalid in ["C1CC", "C((C)", "C-----C", "C#C#C"] {
         assert!(parse_smiles(invalid).is_err(), "accepted {invalid}");
+    }
+}
+
+#[test]
+fn neutral_nitrogen_and_chalcogen_smiles_roundtrip_as_graphs() {
+    for input in ["CN", "CS", "CSe", "CTe", "CSSC"] {
+        let graph = parse_smiles(input).expect("supported main-group SMILES");
+        let serialized = to_smiles(&graph).expect("serialize supported graph");
+        let reparsed = parse_smiles(&serialized).expect("reparse supported graph");
+        assert!(graph.is_isomorphic_to(&reparsed).expect("isomorphism"));
     }
 }
