@@ -3,6 +3,33 @@
 use super::fundamentals::{
     Element, LambdaDescriptor, basic_numerical_term, parse_basic_numerical_term,
 };
+use super::parent_graph::{ParentHydrideAtom, ParentHydrideSkeleton};
+use crate::graph::ChemicalGraphV1;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParentHydrideDesignation {
+    Preferred,
+    Preselected,
+    RetainedGeneral,
+    CommonDeferred,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AcyclicParentFamily {
+    Mononuclear,
+    Hydrocarbon,
+    HomogeneousHeteroatom,
+    AlternatingHeteroatoms,
+    SkeletalReplacement,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AcyclicParentHydrideResult {
+    pub name: String,
+    pub graph: ChemicalGraphV1,
+    pub family: AcyclicParentFamily,
+    pub designation: ParentHydrideDesignation,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParentHydrideShape {
@@ -193,6 +220,661 @@ pub const fn a_prefix(element: Element) -> &'static str {
     }
 }
 
+pub fn name_acyclic_parent_hydride(
+    graph: &ChemicalGraphV1,
+) -> Result<AcyclicParentHydrideResult, String> {
+    let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
+    let order = canonical_chain_order(&skeleton)?;
+    let atoms = order
+        .iter()
+        .map(|index| skeleton.atoms[*index])
+        .collect::<Vec<_>>();
+    let (name, family, designation) = name_ordered_acyclic_atoms(&atoms)?;
+    Ok(AcyclicParentHydrideResult {
+        name,
+        graph: graph.clone(),
+        family,
+        designation,
+    })
+}
+
+pub fn parse_acyclic_parent_hydride(name: &str) -> Result<AcyclicParentHydrideResult, String> {
+    if let Some((skeleton, designation)) = retained_acyclic_parent(name)? {
+        return Ok(AcyclicParentHydrideResult {
+            name: name.into(),
+            graph: skeleton.to_chemical_graph()?,
+            family: if skeleton.atoms.len() == 1 {
+                AcyclicParentFamily::Mononuclear
+            } else {
+                AcyclicParentFamily::HomogeneousHeteroatom
+            },
+            designation,
+        });
+    }
+    if let Ok(hydride) = parse_mononuclear_hydride(name) {
+        let skeleton = ParentHydrideSkeleton::mononuclear(hydride.element, hydride.hydrogen_count)?;
+        return parsed_acyclic_result(
+            name,
+            skeleton,
+            AcyclicParentFamily::Mononuclear,
+            if hydride.element == Element::C {
+                ParentHydrideDesignation::Preferred
+            } else {
+                ParentHydrideDesignation::Preselected
+            },
+        );
+    }
+    if let Some((element, bonding_number)) = parse_nonstandard_mononuclear(name)? {
+        return parsed_acyclic_result(
+            name,
+            ParentHydrideSkeleton::mononuclear(element, bonding_number)?,
+            AcyclicParentFamily::Mononuclear,
+            ParentHydrideDesignation::Preselected,
+        );
+    }
+    if let Ok(count) = parse_acyclic_hydrocarbon_parent(name) {
+        let atoms = vec![standard_atom(Element::C); count];
+        return parsed_acyclic_result(
+            name,
+            ParentHydrideSkeleton::chain(&atoms)?,
+            AcyclicParentFamily::Hydrocarbon,
+            ParentHydrideDesignation::Preferred,
+        );
+    }
+    if let Some(result) = parse_homogeneous_chain_name(name)? {
+        return Ok(result);
+    }
+    if let Some(result) = parse_alternating_chain_name(name)? {
+        return Ok(result);
+    }
+    if let Some(result) = parse_replacement_chain_name(name)? {
+        return Ok(result);
+    }
+    Err("P-21 name is outside the acyclic parent-hydride grammar".into())
+}
+
+pub fn retained_acyclic_parent_name(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, String> {
+    let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
+    if skeleton.bonds.is_empty() && skeleton.atoms.len() == 1 {
+        let atom = skeleton.atoms[0];
+        let name = match (atom.element, atom.bonding_number) {
+            (Element::C, 4) => Some("methane"),
+            (Element::O, 2) => Some("water"),
+            (Element::N, 3) => Some("ammonia"),
+            (Element::P, 3) => Some("phosphine"),
+            (Element::As, 3) => Some("arsine"),
+            (Element::Sb, 3) => Some("stibine"),
+            (Element::Bi, 3) => Some("bismuthine"),
+            (Element::F, 1) => Some("hydrogen fluoride"),
+            (Element::Cl, 1) => Some("hydrogen chloride"),
+            (Element::Br, 1) => Some("hydrogen bromide"),
+            (Element::I, 1) => Some("hydrogen iodide"),
+            (Element::At, 1) => Some("hydrogen astatide"),
+            (Element::S, 2) => Some("hydrogen sulfide"),
+            (Element::Se, 2) => Some("hydrogen selenide"),
+            (Element::Te, 2) => Some("hydrogen telluride"),
+            (Element::Po, 2) => Some("hydrogen polonide"),
+            (Element::P, 5) => Some("phosphorane"),
+            (Element::As, 5) => Some("arsorane"),
+            (Element::Sb, 5) => Some("stiborane"),
+            _ => None,
+        };
+        return Ok(name);
+    }
+    if skeleton.atoms == vec![standard_atom(Element::N); 2]
+        && skeleton.bonds.len() == 1
+        && skeleton.bonds[0].kind == crate::graph::BondKind::Single
+    {
+        return Ok(Some("hydrazine"));
+    }
+    Ok(None)
+}
+
+fn retained_acyclic_parent(
+    name: &str,
+) -> Result<Option<(ParentHydrideSkeleton, ParentHydrideDesignation)>, String> {
+    let mononuclear = match name {
+        "water" => Some((Element::O, 2, ParentHydrideDesignation::CommonDeferred)),
+        "ammonia" => Some((Element::N, 3, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen fluoride" => Some((Element::F, 1, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen chloride" => Some((Element::Cl, 1, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen bromide" => Some((Element::Br, 1, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen iodide" => Some((Element::I, 1, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen astatide" => Some((Element::At, 1, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen sulfide" => Some((Element::S, 2, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen selenide" => Some((Element::Se, 2, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen telluride" => Some((Element::Te, 2, ParentHydrideDesignation::CommonDeferred)),
+        "hydrogen polonide" => Some((Element::Po, 2, ParentHydrideDesignation::CommonDeferred)),
+        "phosphine" => Some((Element::P, 3, ParentHydrideDesignation::RetainedGeneral)),
+        "arsine" => Some((Element::As, 3, ParentHydrideDesignation::RetainedGeneral)),
+        "stibine" => Some((Element::Sb, 3, ParentHydrideDesignation::RetainedGeneral)),
+        "bismuthine" => Some((Element::Bi, 3, ParentHydrideDesignation::RetainedGeneral)),
+        "phosphorane" => Some((Element::P, 5, ParentHydrideDesignation::RetainedGeneral)),
+        "arsorane" => Some((Element::As, 5, ParentHydrideDesignation::RetainedGeneral)),
+        "stiborane" => Some((Element::Sb, 5, ParentHydrideDesignation::RetainedGeneral)),
+        _ => None,
+    };
+    if let Some((element, bonding_number, designation)) = mononuclear {
+        return Ok(Some((
+            ParentHydrideSkeleton::mononuclear(element, bonding_number)?,
+            designation,
+        )));
+    }
+    if name == "hydrazine" {
+        return Ok(Some((
+            ParentHydrideSkeleton::chain(&[standard_atom(Element::N); 2])?,
+            ParentHydrideDesignation::Preselected,
+        )));
+    }
+    Ok(None)
+}
+
+fn parsed_acyclic_result(
+    supplied_name: &str,
+    skeleton: ParentHydrideSkeleton,
+    family: AcyclicParentFamily,
+    designation: ParentHydrideDesignation,
+) -> Result<AcyclicParentHydrideResult, String> {
+    let graph = skeleton.to_chemical_graph()?;
+    let canonical = name_acyclic_parent_hydride(&graph)?;
+    if canonical.name != supplied_name || canonical.family != family {
+        return Err(format!(
+            "P-21 name is not canonical; expected {}",
+            canonical.name
+        ));
+    }
+    Ok(AcyclicParentHydrideResult {
+        name: supplied_name.into(),
+        graph,
+        family,
+        designation,
+    })
+}
+
+fn name_ordered_acyclic_atoms(
+    atoms: &[ParentHydrideAtom],
+) -> Result<(String, AcyclicParentFamily, ParentHydrideDesignation), String> {
+    if atoms.len() == 1 {
+        let atom = atoms[0];
+        let standard = standard_mononuclear_hydride(atom.element);
+        let name = if atom.bonding_number == standard.hydrogen_count {
+            standard.name.into()
+        } else {
+            nonstandard_mononuclear_hydride(atom.element, atom.bonding_number)?
+        };
+        return Ok((
+            name,
+            AcyclicParentFamily::Mononuclear,
+            if atom.element == Element::C && atom.bonding_number == 4 {
+                ParentHydrideDesignation::Preferred
+            } else {
+                ParentHydrideDesignation::Preselected
+            },
+        ));
+    }
+    if atoms.iter().all(|atom| atom.element == Element::C) {
+        ensure_standard_chain_bonding(atoms)?;
+        return Ok((
+            acyclic_hydrocarbon_parent(atoms.len())?,
+            AcyclicParentFamily::Hydrocarbon,
+            ParentHydrideDesignation::Preferred,
+        ));
+    }
+    if atoms.iter().all(|atom| atom.element == atoms[0].element) {
+        let base = homogeneous_acyclic_parent(atoms[0].element, atoms.len())?;
+        let descriptors = render_chain_lambda_descriptors(atoms);
+        return Ok((
+            format!("{descriptors}{base}"),
+            AcyclicParentFamily::HomogeneousHeteroatom,
+            ParentHydrideDesignation::Preselected,
+        ));
+    }
+    if let Some(name) = alternating_chain_name(atoms)? {
+        return Ok((
+            name,
+            AcyclicParentFamily::AlternatingHeteroatoms,
+            ParentHydrideDesignation::Preselected,
+        ));
+    }
+    if atoms.iter().any(|atom| atom.element == Element::C) {
+        return Ok((
+            replacement_chain_name(atoms)?,
+            AcyclicParentFamily::SkeletalReplacement,
+            ParentHydrideDesignation::Preferred,
+        ));
+    }
+    Err("P-21.2.3 heterogeneous noncarbon chain is not an alternating a(ba)n hydride".into())
+}
+
+fn canonical_chain_order(skeleton: &ParentHydrideSkeleton) -> Result<Vec<usize>, String> {
+    let mut adjacency = vec![Vec::new(); skeleton.atoms.len()];
+    for bond in &skeleton.bonds {
+        if bond.kind != crate::graph::BondKind::Single {
+            return Err("P-21 acyclic parent hydrides must be saturated".into());
+        }
+        adjacency[bond.atoms[0]].push(bond.atoms[1]);
+        adjacency[bond.atoms[1]].push(bond.atoms[0]);
+    }
+    if skeleton.atoms.len() == 1 {
+        return Ok(vec![0]);
+    }
+    if skeleton.bonds.len() + 1 != skeleton.atoms.len()
+        || adjacency.iter().any(|neighbors| neighbors.len() > 2)
+    {
+        return Err("P-21 acyclic parent must be one unbranched chain".into());
+    }
+    let endpoints = adjacency
+        .iter()
+        .enumerate()
+        .filter_map(|(index, neighbors)| (neighbors.len() == 1).then_some(index))
+        .collect::<Vec<_>>();
+    if endpoints.len() != 2 {
+        return Err("P-21 chain must have two terminal atoms".into());
+    }
+    let walk = |start: usize| {
+        let mut order = Vec::with_capacity(skeleton.atoms.len());
+        let mut previous = None;
+        let mut current = start;
+        loop {
+            order.push(current);
+            let next = adjacency[current]
+                .iter()
+                .copied()
+                .find(|neighbor| Some(*neighbor) != previous);
+            let Some(next) = next else { break };
+            previous = Some(current);
+            current = next;
+        }
+        order
+    };
+    let forward = walk(endpoints[0]);
+    let reverse = walk(endpoints[1]);
+    let key = |order: &[usize]| {
+        let atoms = order
+            .iter()
+            .map(|index| skeleton.atoms[*index])
+            .collect::<Vec<_>>();
+        acyclic_numbering_key(&atoms)
+    };
+    Ok(if key(&forward) <= key(&reverse) {
+        forward
+    } else {
+        reverse
+    })
+}
+
+type AcyclicNumberingKey = (Vec<usize>, Vec<usize>, Vec<(std::cmp::Reverse<u8>, usize)>);
+
+fn acyclic_numbering_key(atoms: &[ParentHydrideAtom]) -> AcyclicNumberingKey {
+    let hetero_locants = atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.element != Element::C).then_some(index + 1))
+        .collect::<Vec<_>>();
+    let seniority_locants = ACYCLIC_HETERO_SENIORITY
+        .iter()
+        .flat_map(|element| {
+            atoms
+                .iter()
+                .enumerate()
+                .filter_map(move |(index, atom)| (atom.element == *element).then_some(index + 1))
+        })
+        .collect::<Vec<_>>();
+    let lambda = atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| {
+            let standard = standard_mononuclear_hydride(atom.element).hydrogen_count;
+            (atom.bonding_number != standard)
+                .then_some((std::cmp::Reverse(atom.bonding_number), index + 1))
+        })
+        .collect();
+    (hetero_locants, seniority_locants, lambda)
+}
+
+fn ensure_standard_chain_bonding(atoms: &[ParentHydrideAtom]) -> Result<(), String> {
+    if atoms.iter().any(|atom| {
+        atom.bonding_number != standard_mononuclear_hydride(atom.element).hydrogen_count
+    }) {
+        Err("carbon parent with nonstandard bonding number requires a different rule family".into())
+    } else {
+        Ok(())
+    }
+}
+
+fn render_chain_lambda_descriptors(atoms: &[ParentHydrideAtom]) -> String {
+    let descriptors = atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| {
+            let standard = standard_mononuclear_hydride(atom.element).hydrogen_count;
+            (atom.bonding_number != standard).then_some(format!(
+                "{}λ{}",
+                index + 1,
+                atom.bonding_number
+            ))
+        })
+        .collect::<Vec<_>>();
+    if descriptors.is_empty() {
+        String::new()
+    } else {
+        format!("{}-", descriptors.join(","))
+    }
+}
+
+fn alternating_chain_name(atoms: &[ParentHydrideAtom]) -> Result<Option<String>, String> {
+    if atoms.len() < 3
+        || atoms.iter().any(|atom| {
+            atom.element == Element::C
+                || matches!(
+                    atom.element,
+                    Element::F | Element::Cl | Element::Br | Element::I | Element::At
+                )
+        })
+        || atoms
+            .windows(2)
+            .any(|pair| pair[0].element == pair[1].element)
+        || atoms.first().map(|atom| atom.element) != atoms.last().map(|atom| atom.element)
+    {
+        return Ok(None);
+    }
+    let terminal = atoms[0].element;
+    let other = atoms[1].element;
+    if atoms
+        .iter()
+        .enumerate()
+        .any(|(index, atom)| atom.element != if index % 2 == 0 { terminal } else { other })
+        || acyclic_hetero_seniority(terminal) <= acyclic_hetero_seniority(other)
+    {
+        return Ok(None);
+    }
+    if atoms.iter().any(|atom| atom.element == Element::N) {
+        return Err(
+            "P-21.2.3.1 nitrogen-containing alternating chains are named as amines under P-62"
+                .into(),
+        );
+    }
+    let count = atoms.len() / 2 + 1;
+    let first = a_prefix(terminal);
+    let second = a_prefix(other);
+    let first = if second.starts_with(['a', 'e', 'i', 'o', 'u']) {
+        first.trim_end_matches('a')
+    } else {
+        first
+    };
+    Ok(Some(format!(
+        "{}{}{}ane",
+        basic_numerical_term(count)?,
+        first,
+        second.trim_end_matches('a')
+    )))
+}
+
+fn replacement_chain_name(atoms: &[ParentHydrideAtom]) -> Result<String, String> {
+    let parent = acyclic_hydrocarbon_parent(atoms.len())?;
+    let mut groups = Vec::new();
+    for element in ACYCLIC_HETERO_SENIORITY {
+        let matching = atoms
+            .iter()
+            .enumerate()
+            .filter_map(|(index, atom)| (atom.element == element).then_some((index, atom)))
+            .collect::<Vec<_>>();
+        if matching.is_empty() {
+            continue;
+        }
+        let locants = matching
+            .iter()
+            .map(|(index, atom)| {
+                let standard = standard_mononuclear_hydride(atom.element).hydrogen_count;
+                if atom.bonding_number == standard {
+                    (index + 1).to_string()
+                } else {
+                    format!("{}λ{}", index + 1, atom.bonding_number)
+                }
+            })
+            .collect::<Vec<_>>()
+            .join(",");
+        let multiplier = if matching.len() == 1 {
+            String::new()
+        } else {
+            basic_numerical_term(matching.len())?
+        };
+        groups.push(format!("{locants}-{multiplier}{}", a_prefix(element)));
+    }
+    if groups.is_empty() {
+        return Err("P-21.2.3.2 replacement chain requires heteroatoms".into());
+    }
+    let last = groups.pop().unwrap();
+    Ok(if groups.is_empty() {
+        format!("{last}{parent}")
+    } else {
+        format!("{}-{last}{parent}", groups.join("-"))
+    })
+}
+
+fn parse_nonstandard_mononuclear(name: &str) -> Result<Option<(Element, u8)>, String> {
+    let Some((descriptor, base)) = name.split_once('-') else {
+        return Ok(None);
+    };
+    let Some(number) = descriptor.strip_prefix('λ') else {
+        return Ok(None);
+    };
+    let bonding_number = number
+        .parse::<u8>()
+        .map_err(|_| "P-21.1.2 invalid lambda bonding number")?;
+    let hydride = parse_mononuclear_hydride(base)?;
+    if bonding_number == hydride.hydrogen_count {
+        return Err("P-21.1.2 standard bonding number must not carry lambda".into());
+    }
+    Ok(Some((hydride.element, bonding_number)))
+}
+
+fn parse_homogeneous_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    let (descriptor, base) = split_optional_lambda_head(name);
+    let Ok((element, count)) = parse_homogeneous_acyclic_parent(base) else {
+        return Ok(None);
+    };
+    let mut atoms = vec![standard_atom(element); count];
+    apply_lambda_head(descriptor, &mut atoms)?;
+    Ok(Some(parsed_acyclic_result(
+        name,
+        ParentHydrideSkeleton::chain(&atoms)?,
+        AcyclicParentFamily::HomogeneousHeteroatom,
+        ParentHydrideDesignation::Preselected,
+    )?))
+}
+
+fn parse_alternating_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    for terminal in ACYCLIC_HETERO_SENIORITY {
+        for other in ACYCLIC_HETERO_SENIORITY {
+            if terminal == other
+                || acyclic_hetero_seniority(terminal) <= acyclic_hetero_seniority(other)
+                || terminal == Element::N
+                || other == Element::N
+            {
+                continue;
+            }
+            let first = a_prefix(terminal);
+            let second = a_prefix(other);
+            let first = if second.starts_with(['a', 'e', 'i', 'o', 'u']) {
+                first.trim_end_matches('a')
+            } else {
+                first
+            };
+            let ending = format!("{first}{}ane", second.trim_end_matches('a'));
+            let Some(multiplier) = name.strip_suffix(&ending) else {
+                continue;
+            };
+            let Ok(count) = parse_basic_numerical_term(multiplier) else {
+                continue;
+            };
+            if count < 2 {
+                continue;
+            }
+            let mut atoms = Vec::with_capacity(count * 2 - 1);
+            for index in 0..count * 2 - 1 {
+                atoms.push(standard_atom(if index % 2 == 0 { terminal } else { other }));
+            }
+            return Ok(Some(parsed_acyclic_result(
+                name,
+                ParentHydrideSkeleton::chain(&atoms)?,
+                AcyclicParentFamily::AlternatingHeteroatoms,
+                ParentHydrideDesignation::Preselected,
+            )?));
+        }
+    }
+    Ok(None)
+}
+
+fn parse_replacement_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    let mut split = None;
+    for (index, _) in name.char_indices() {
+        if split.is_none()
+            && let Ok(count) = parse_acyclic_hydrocarbon_parent(&name[index..])
+        {
+            split = Some((index, count));
+        }
+    }
+    let Some((parent_start, count)) = split else {
+        return Ok(None);
+    };
+    let prefix = &name[..parent_start];
+    if prefix.is_empty() {
+        return Ok(None);
+    }
+    let mut atoms = vec![standard_atom(Element::C); count];
+    let parts = prefix.split('-').collect::<Vec<_>>();
+    if !parts.len().is_multiple_of(2) {
+        return Err("P-21.2.3.2 replacement prefixes require locant/name pairs".into());
+    }
+    for pair in parts.chunks_exact(2) {
+        let (element, expected_count) = parse_replacement_token(pair[1])?;
+        let locants = pair[0]
+            .split(',')
+            .map(parse_lambda_locant)
+            .collect::<Result<Vec<_>, _>>()?;
+        if locants.len() != expected_count {
+            return Err("replacement multiplier does not match its locants".into());
+        }
+        for (locant, bonding_number) in locants {
+            if locant == 0 || locant > atoms.len() || atoms[locant - 1].element != Element::C {
+                return Err("replacement locant is invalid or duplicated".into());
+            }
+            atoms[locant - 1] = ParentHydrideAtom {
+                element,
+                bonding_number: bonding_number
+                    .unwrap_or_else(|| standard_mononuclear_hydride(element).hydrogen_count),
+            };
+        }
+    }
+    Ok(Some(parsed_acyclic_result(
+        name,
+        ParentHydrideSkeleton::chain(&atoms)?,
+        AcyclicParentFamily::SkeletalReplacement,
+        ParentHydrideDesignation::Preferred,
+    )?))
+}
+
+fn parse_replacement_token(value: &str) -> Result<(Element, usize), String> {
+    for element in ACYCLIC_HETERO_SENIORITY {
+        let prefix = a_prefix(element);
+        if let Some(multiplier) = value.strip_suffix(prefix) {
+            let count = if multiplier.is_empty() {
+                1
+            } else {
+                parse_basic_numerical_term(multiplier)?
+            };
+            return Ok((element, count));
+        }
+    }
+    Err("unrecognized skeletal-replacement token".into())
+}
+
+fn split_optional_lambda_head(name: &str) -> (Option<&str>, &str) {
+    if name.starts_with(|character: char| character.is_ascii_digit())
+        && let Some((head, base)) = name.split_once('-')
+        && head.contains('λ')
+    {
+        (Some(head), base)
+    } else {
+        (None, name)
+    }
+}
+
+fn apply_lambda_head(
+    descriptor: Option<&str>,
+    atoms: &mut [ParentHydrideAtom],
+) -> Result<(), String> {
+    let Some(descriptor) = descriptor else {
+        return Ok(());
+    };
+    for value in descriptor.split(',') {
+        let (locant, bonding_number) = parse_lambda_locant(value)?;
+        let bonding_number = bonding_number.ok_or("lambda descriptor lacks a bonding number")?;
+        if locant == 0 || locant > atoms.len() {
+            return Err("lambda locant is outside the chain".into());
+        }
+        atoms[locant - 1].bonding_number = bonding_number;
+    }
+    Ok(())
+}
+
+fn parse_lambda_locant(value: &str) -> Result<(usize, Option<u8>), String> {
+    if let Some((locant, bonding)) = value.split_once('λ') {
+        Ok((
+            locant.parse().map_err(|_| "invalid lambda locant")?,
+            Some(
+                bonding
+                    .parse()
+                    .map_err(|_| "invalid lambda bonding number")?,
+            ),
+        ))
+    } else {
+        Ok((value.parse().map_err(|_| "invalid locant")?, None))
+    }
+}
+
+fn standard_atom(element: Element) -> ParentHydrideAtom {
+    ParentHydrideAtom {
+        element,
+        bonding_number: standard_mononuclear_hydride(element).hydrogen_count,
+    }
+}
+
+const ACYCLIC_HETERO_SENIORITY: [Element; 22] = [
+    Element::F,
+    Element::Cl,
+    Element::Br,
+    Element::I,
+    Element::O,
+    Element::S,
+    Element::Se,
+    Element::Te,
+    Element::N,
+    Element::P,
+    Element::As,
+    Element::Sb,
+    Element::Bi,
+    Element::Si,
+    Element::Ge,
+    Element::Sn,
+    Element::Pb,
+    Element::B,
+    Element::Al,
+    Element::Ga,
+    Element::In,
+    Element::Tl,
+];
+
+fn acyclic_hetero_seniority(element: Element) -> usize {
+    ACYCLIC_HETERO_SENIORITY
+        .iter()
+        .position(|candidate| *candidate == element)
+        .unwrap_or(usize::MAX)
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RetainedHydrocarbonParent {
     Toluene,
@@ -225,28 +907,46 @@ impl RetainedHydrocarbonParent {
 
 pub fn retained_heteromonocycle(name: &str) -> Result<&str, String> {
     const NAMES: &[&str] = &[
-        "pyridine",
-        "pyridazine",
-        "pyrimidine",
-        "pyrazine",
-        "pyrrole",
         "furan",
-        "thiophene",
+        "imidazole",
+        "oxazole",
+        "thiazole",
+        "selenazole",
+        "tellurazole",
+        "isoxazole",
+        "isothiazole",
+        "isoselenazole",
+        "isotellurazole",
+        "2H-pyran",
+        "2H-thiopyran",
+        "2H-selenopyran",
+        "2H-telluropyran",
+        "pyrazine",
+        "1H-pyrazole",
+        "pyridazine",
+        "pyridine",
+        "pyrimidine",
+        "1H-pyrrole",
         "selenophene",
         "tellurophene",
-        "imidazole",
-        "pyrazole",
-        "oxazole",
-        "isoxazole",
-        "thiazole",
-        "isothiazole",
-        "1,2,3-triazole",
-        "1,2,4-triazole",
-        "tetrazole",
-        "pyran",
-        "thiopyran",
-        "selenopyran",
-        "tellurapyran",
+        "thiophene",
+        "1,3-oxazolidine",
+        "1,3-thiazolidine",
+        "1,3-selenazolidine",
+        "1,3-tellurazolidine",
+        "1,2-oxazolidine",
+        "1,2-thiazolidine",
+        "1,2-selenazolidine",
+        "1,2-tellurazolidine",
+        "pyrrolidine",
+        "morpholine",
+        "thiomorpholine",
+        "selenomorpholine",
+        "telluromorpholine",
+        "pyrazolidine",
+        "imidazolidine",
+        "piperidine",
+        "piperazine",
     ];
     NAMES
         .contains(&name)
@@ -492,6 +1192,40 @@ mod tests {
             .unwrap()
             .ends_with("ne")
         );
+
+        for name in [
+            "methane",
+            "λ5-phosphane",
+            "nonaazane",
+            "2λ6,5λ4-hexasulfane",
+            "disilathiane",
+            "dithioxane",
+            "2,4,7,10-tetraoxaundecane",
+            "7,10-dioxa-2-thia-4-silaundecane",
+            "2-oxa-7-thia-3,6-disilaoctane",
+        ] {
+            let parsed = parse_acyclic_parent_hydride(name)
+                .unwrap_or_else(|error| panic!("{name}: {error}"));
+            let named = name_acyclic_parent_hydride(&parsed.graph).unwrap();
+            assert_eq!(named.name, name);
+            let reparsed = parse_acyclic_parent_hydride(&named.name).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&reparsed.graph).unwrap());
+        }
+        for retained in [
+            "water",
+            "ammonia",
+            "hydrogen chloride",
+            "hydrogen sulfide",
+            "phosphine",
+            "phosphorane",
+            "hydrazine",
+        ] {
+            let parsed = parse_acyclic_parent_hydride(retained).unwrap();
+            assert_eq!(
+                retained_acyclic_parent_name(&parsed.graph).unwrap(),
+                Some(retained)
+            );
+        }
     }
 
     #[test]

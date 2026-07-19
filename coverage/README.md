@@ -21,6 +21,10 @@ cargo run -p chemsema-casegen -- validate-coverage
 The command validates the source PDF hash, frozen counts, overlay ids and statuses, and prints the
 strict book percentage.
 
+`audits/` contains the evidence manifests required by newer batches. For `en-003`, validation also
+requires every one of the 100 leaves to occur in exactly one PDF/API group and to have its own
+`en003_<section>` executable test. A registry row without those artifacts cannot clear the batch.
+
 `batches/` contains fixed implementation batches drawn from the previously unmapped denominator.
 The first two immutable historical batches contain twenty leaves each. Starting with
 `en-003-p10-p24-foundation-100`, the active batch size is one hundred: all 100 of its original 993

@@ -235,7 +235,7 @@ pub fn parse_halogen_name(name: &str) -> Result<EnglishHalogenNameParseResult, N
         groups.push((prefix_for_halogen(element), vec![1]));
     } else {
         let tokens: Vec<&str> = front.split('-').collect();
-        if tokens.len() % 2 != 0 {
+        if !tokens.len().is_multiple_of(2) {
             return Err(invalid(
                 "halogen prefix grammar requires locants before each prefix",
             ));
@@ -336,11 +336,13 @@ fn path_between(start: usize, target: usize, adjacency: &[Vec<usize>]) -> Vec<us
     path
 }
 
+type NumberedHalogenGroups = Vec<(SimplePrefix, Vec<usize>)>;
+
 fn numbered_groups(
     order: &[usize],
     attachments: &[(usize, Halogen)],
     carbon_adjacency: &[Vec<usize>],
-) -> Result<Option<Vec<(SimplePrefix, Vec<usize>)>>, NamingFailure> {
+) -> Result<Option<NumberedHalogenGroups>, NamingFailure> {
     let positions: HashMap<usize, usize> =
         order.iter().enumerate().map(|(p, n)| (*n, p + 1)).collect();
     let parent: std::collections::HashSet<usize> = order.iter().copied().collect();

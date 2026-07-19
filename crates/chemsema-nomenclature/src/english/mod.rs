@@ -4,10 +4,15 @@ mod functional;
 pub mod fundamentals;
 pub mod general;
 mod halogen;
+pub mod hantzsch_widman;
+pub mod heteromonocycles;
+pub mod large_heterocycles;
 pub mod orthography;
+pub mod parent_graph;
 pub mod parent_hydrides;
 mod parser;
 pub mod polycycles;
+pub mod retained_hydrocarbons;
 
 pub use alkane::name_alkane;
 pub use cyclic::name_hydrocarbon;

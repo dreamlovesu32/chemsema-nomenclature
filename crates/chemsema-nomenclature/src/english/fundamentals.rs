@@ -437,17 +437,17 @@ impl Locant {
                 return Ok(Self::Greek(character));
             }
         }
-        if let Some((outer, rest)) = value.split_once('(') {
-            if let Some(inner) = rest.strip_suffix(')') {
-                return Ok(Self::Compound {
-                    outer: outer
-                        .parse()
-                        .map_err(|_| "P-14.3.1 invalid outer compound locant")?,
-                    inner: inner
-                        .parse()
-                        .map_err(|_| "P-14.3.1 invalid inner compound locant")?,
-                });
-            }
+        if let Some((outer, rest)) = value.split_once('(')
+            && let Some(inner) = rest.strip_suffix(')')
+        {
+            return Ok(Self::Compound {
+                outer: outer
+                    .parse()
+                    .map_err(|_| "P-14.3.1 invalid outer compound locant")?,
+                inner: inner
+                    .parse()
+                    .map_err(|_| "P-14.3.1 invalid inner compound locant")?,
+            });
         }
         let digit_end = value
             .char_indices()

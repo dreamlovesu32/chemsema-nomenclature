@@ -4,10 +4,12 @@ use std::cmp::Ordering;
 use std::collections::BTreeSet;
 
 use super::fundamentals::{Element, basic_numerical_term};
+use super::parent_graph::ParentHydrideSkeleton;
 use super::parent_hydrides::{
     a_prefix, acyclic_hydrocarbon_parent, homogeneous_acyclic_parent,
-    parse_acyclic_hydrocarbon_parent,
+    parse_acyclic_hydrocarbon_parent, standard_mononuclear_hydride,
 };
+use crate::graph::ChemicalGraphV1;
 
 pub const VON_BAEYER_SOURCE: &str = "IUPAC extended von Baeyer recommendations (1999)";
 pub const SPIRO_SOURCE: &str = "IUPAC spiro recommendations (1999)";
@@ -40,6 +42,78 @@ pub struct VonBaeyerDescriptor {
 }
 
 impl VonBaeyerDescriptor {
+    /// P-23.2: infer the canonical extended von Baeyer descriptor directly
+    /// from a saturated hydrocarbon graph. Input atom ids and order are not
+    /// used as nomenclatural tie-breakers.
+    pub fn from_hydrocarbon_graph(graph: &ChemicalGraphV1) -> Result<Self, String> {
+        let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
+        if skeleton.atoms.iter().any(|atom| {
+            atom.element != Element::C
+                || atom.bonding_number
+                    != super::parent_hydrides::standard_mononuclear_hydride(Element::C)
+                        .hydrogen_count
+        }) || skeleton
+            .bonds
+            .iter()
+            .any(|bond| bond.kind != crate::graph::BondKind::Single)
+        {
+            return Err("P-23 requires a saturated alicyclic hydrocarbon graph".into());
+        }
+        let atom_count = skeleton.atoms.len();
+        if atom_count < 4 || skeleton.bonds.len() < atom_count + 1 {
+            return Err("P-23 requires a bicyclic or polycyclic connected graph".into());
+        }
+        let ring_count = skeleton.bonds.len() + 1 - atom_count;
+        if ring_count < 2 {
+            return Err("P-23 graph has fewer than two rings".into());
+        }
+        // The search is over nomenclatural bridge fields, not atom
+        // permutations. Degree-sequence pruning removes nearly all candidates
+        // before the more expensive graph-isomorphism check.
+        let target_degrees = graph_degree_sequence(&skeleton);
+        let secondary_count = ring_count - 2;
+        let mut candidates = Vec::new();
+        for_each_weak_composition(
+            atom_count - 2,
+            secondary_count + 3,
+            &mut |secondary_lengths| {
+                let main = [
+                    secondary_lengths[0],
+                    secondary_lengths[1],
+                    secondary_lengths[2],
+                ];
+                if main[0] < main[1] || main[1] < main[2] {
+                    return Ok(());
+                }
+                let extra_lengths = &secondary_lengths[3..];
+                let base_atoms = main.iter().sum::<usize>() + 2;
+                if base_atoms > atom_count {
+                    return Ok(());
+                }
+                let seed = VonBaeyerDescriptor {
+                    ring_count,
+                    main_bridges: main,
+                    secondary_bridges: Vec::new(),
+                    total_atoms: atom_count,
+                };
+                enumerate_secondary_bridge_descriptors(
+                    &seed,
+                    extra_lengths,
+                    base_atoms,
+                    &target_degrees,
+                    graph,
+                    &mut candidates,
+                )
+            },
+        )?;
+        candidates
+            .into_iter()
+            .min_by_key(von_baeyer_canonical_key)
+            .ok_or_else(|| {
+                "P-23 graph is not representable as an extended von Baeyer parent".into()
+            })
+    }
+
     pub fn validate(&self) -> Result<(), String> {
         if self.ring_count < 2
             || self.ring_count != self.secondary_bridges.len() + 2
@@ -163,6 +237,192 @@ impl VonBaeyerDescriptor {
         descriptor.validate()?;
         Ok(descriptor)
     }
+
+    pub fn hydrocarbon_graph(&self) -> Result<ChemicalGraphV1, String> {
+        ParentHydrideSkeleton::from_von_baeyer(self, &vec![Element::C; self.total_atoms], &[])?
+            .to_chemical_graph()
+    }
+
+    pub fn heterogeneous_graph(
+        &self,
+        heteroatoms: &[(usize, Element, Option<u8>)],
+    ) -> Result<ChemicalGraphV1, String> {
+        let mut elements = vec![Element::C; self.total_atoms];
+        let mut bonding_numbers = vec![None; self.total_atoms];
+        for (locant, element, bonding_number) in heteroatoms {
+            if *locant == 0 || *locant > self.total_atoms || elements[*locant - 1] != Element::C {
+                return Err("P-23 heteroatom locant is invalid or duplicated".into());
+            }
+            elements[*locant - 1] = *element;
+            bonding_numbers[*locant - 1] = *bonding_number;
+        }
+        ParentHydrideSkeleton::from_von_baeyer(self, &elements, &bonding_numbers)?
+            .to_chemical_graph()
+    }
+}
+
+fn graph_degree_sequence(skeleton: &ParentHydrideSkeleton) -> Vec<usize> {
+    let mut degrees = vec![0usize; skeleton.atoms.len()];
+    for bond in &skeleton.bonds {
+        degrees[bond.atoms[0]] += 1;
+        degrees[bond.atoms[1]] += 1;
+    }
+    degrees.sort_unstable();
+    degrees
+}
+
+fn for_each_weak_composition<F>(total: usize, fields: usize, callback: &mut F) -> Result<(), String>
+where
+    F: FnMut(&[usize]) -> Result<(), String>,
+{
+    fn visit<F>(
+        remaining: usize,
+        fields: usize,
+        current: &mut Vec<usize>,
+        callback: &mut F,
+    ) -> Result<(), String>
+    where
+        F: FnMut(&[usize]) -> Result<(), String>,
+    {
+        if fields == 1 {
+            current.push(remaining);
+            callback(current)?;
+            current.pop();
+            return Ok(());
+        }
+        for value in 0..=remaining {
+            current.push(value);
+            visit(remaining - value, fields - 1, current, callback)?;
+            current.pop();
+        }
+        Ok(())
+    }
+    visit(total, fields, &mut Vec::new(), callback)
+}
+
+fn enumerate_secondary_bridge_descriptors(
+    seed: &VonBaeyerDescriptor,
+    lengths: &[usize],
+    base_atoms: usize,
+    target_degrees: &[usize],
+    target_graph: &ChemicalGraphV1,
+    output: &mut Vec<VonBaeyerDescriptor>,
+) -> Result<(), String> {
+    fn visit(
+        descriptor: &mut VonBaeyerDescriptor,
+        lengths: &[usize],
+        index: usize,
+        base_atoms: usize,
+        target_degrees: &[usize],
+        target_graph: &ChemicalGraphV1,
+        output: &mut Vec<VonBaeyerDescriptor>,
+    ) -> Result<(), String> {
+        if index == lengths.len() {
+            let mut ordered = descriptor.secondary_bridges.clone();
+            order_secondary_bridges(&mut ordered);
+            if ordered != descriptor.secondary_bridges
+                || candidate_degree_sequence(descriptor) != target_degrees
+            {
+                return Ok(());
+            }
+            if let Ok(candidate_graph) = descriptor.hydrocarbon_graph()
+                && candidate_graph.is_isomorphic_to(target_graph)?
+            {
+                output.push(descriptor.clone());
+            }
+            return Ok(());
+        }
+        let already_numbered = base_atoms
+            + descriptor
+                .secondary_bridges
+                .iter()
+                .map(|bridge| bridge.atom_count)
+                .sum::<usize>();
+        for first in 1..already_numbered {
+            for second in first + 1..=already_numbered {
+                descriptor.secondary_bridges.push(Bridge {
+                    atom_count: lengths[index],
+                    attachments: (first, second),
+                    independent: first <= base_atoms && second <= base_atoms,
+                });
+                if partial_degree_feasible(descriptor, target_degrees) {
+                    visit(
+                        descriptor,
+                        lengths,
+                        index + 1,
+                        base_atoms,
+                        target_degrees,
+                        target_graph,
+                        output,
+                    )?;
+                }
+                descriptor.secondary_bridges.pop();
+            }
+        }
+        Ok(())
+    }
+
+    let mut descriptor = seed.clone();
+    visit(
+        &mut descriptor,
+        lengths,
+        0,
+        base_atoms,
+        target_degrees,
+        target_graph,
+        output,
+    )
+}
+
+fn candidate_degrees(descriptor: &VonBaeyerDescriptor) -> Vec<usize> {
+    let mut degrees = vec![2usize; descriptor.total_atoms];
+    let second_bridgehead = descriptor.main_bridges[0] + 1;
+    degrees[0] = 3;
+    degrees[second_bridgehead] = 3;
+    for bridge in &descriptor.secondary_bridges {
+        degrees[bridge.attachments.0 - 1] += 1;
+        degrees[bridge.attachments.1 - 1] += 1;
+    }
+    degrees
+}
+
+fn candidate_degree_sequence(descriptor: &VonBaeyerDescriptor) -> Vec<usize> {
+    let mut degrees = candidate_degrees(descriptor);
+    degrees.sort_unstable();
+    degrees
+}
+
+fn partial_degree_feasible(descriptor: &VonBaeyerDescriptor, target_degrees: &[usize]) -> bool {
+    let target_max = target_degrees.last().copied().unwrap_or(0);
+    candidate_degrees(descriptor)
+        .into_iter()
+        .all(|degree| degree <= target_max)
+}
+
+type VonBaeyerCanonicalKey = (
+    usize,
+    [std::cmp::Reverse<usize>; 3],
+    Vec<usize>,
+    Vec<std::cmp::Reverse<usize>>,
+);
+
+fn von_baeyer_canonical_key(descriptor: &VonBaeyerDescriptor) -> VonBaeyerCanonicalKey {
+    let attachments = descriptor
+        .secondary_bridges
+        .iter()
+        .flat_map(|bridge| [bridge.attachments.0, bridge.attachments.1])
+        .collect::<Vec<_>>();
+    let lengths = descriptor
+        .secondary_bridges
+        .iter()
+        .map(|bridge| std::cmp::Reverse(bridge.atom_count))
+        .collect();
+    (
+        descriptor.main_bridges[0].abs_diff(descriptor.main_bridges[1]),
+        descriptor.main_bridges.map(std::cmp::Reverse),
+        attachments,
+        lengths,
+    )
 }
 
 pub fn select_main_ring(candidates: &[Vec<usize>]) -> Result<Vec<usize>, String> {
@@ -372,6 +632,573 @@ pub fn heterogeneous_von_baeyer_name(
     Ok(format!("{prefix}{}", descriptor.render()?))
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VonBaeyerParentName {
+    pub preferred_name: String,
+    pub alternative_name: Option<String>,
+    pub descriptor: VonBaeyerDescriptor,
+    pub graph: ChemicalGraphV1,
+}
+
+/// P-23.3 through P-23.6 graph-level naming. The hydrocarbon numbering is
+/// inferred first; all topology-preserving numberings are then compared by the
+/// heteroatom, seniority, and decreasing-lambda criteria.
+pub fn name_von_baeyer_parent(graph: &ChemicalGraphV1) -> Result<VonBaeyerParentName, String> {
+    let target = ParentHydrideSkeleton::from_chemical_graph(graph)?;
+    if target
+        .bonds
+        .iter()
+        .any(|bond| bond.kind != crate::graph::BondKind::Single)
+    {
+        return Err("P-23 parent hydrides are saturated".into());
+    }
+    let carbon = ParentHydrideSkeleton {
+        atoms: vec![
+            super::parent_graph::ParentHydrideAtom {
+                element: Element::C,
+                bonding_number: 4,
+            };
+            target.atoms.len()
+        ],
+        bonds: target.bonds.clone(),
+    }
+    .to_chemical_graph()?;
+    let descriptor = VonBaeyerDescriptor::from_hydrocarbon_graph(&carbon)?;
+    let numbered = ParentHydrideSkeleton::from_von_baeyer(
+        &descriptor,
+        &vec![Element::C; descriptor.total_atoms],
+        &[],
+    )?;
+    let mut assignments = topology_assignments(&numbered, &target)
+        .into_iter()
+        .map(|mapping| {
+            mapping
+                .iter()
+                .map(|target_index| target.atoms[*target_index])
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    assignments.sort_by_key(|atoms| von_baeyer_hetero_key(atoms));
+    assignments.dedup();
+    let atoms = assignments
+        .into_iter()
+        .next()
+        .ok_or("P-23 descriptor numbering is not isomorphic to the input graph")?;
+    let hydrocarbon_name = descriptor.render()?;
+    let preferred_name = if atoms.iter().all(|atom| atom.element == Element::C) {
+        hydrocarbon_name
+    } else if atoms.iter().all(|atom| atom.element == atoms[0].element) {
+        homogeneous_von_baeyer_name(&descriptor, atoms[0].element)?
+    } else {
+        format!(
+            "{}{}",
+            render_von_baeyer_replacement_prefix(&atoms)?,
+            hydrocarbon_name
+        )
+    };
+    let alternative_name = if atoms.iter().all(|atom| atom.element == atoms[0].element)
+        && atoms[0].element != Element::C
+    {
+        Some(format!(
+            "{}{}{}",
+            basic_numerical_term(atoms.len())?,
+            a_prefix(atoms[0].element),
+            descriptor.render()?
+        ))
+    } else {
+        alternating_von_baeyer_name(&descriptor, &atoms)?
+    };
+    Ok(VonBaeyerParentName {
+        preferred_name,
+        alternative_name,
+        descriptor,
+        graph: graph.clone(),
+    })
+}
+
+pub fn parse_von_baeyer_parent_name(name: &str) -> Result<VonBaeyerParentName, String> {
+    if let Ok(descriptor) = VonBaeyerDescriptor::parse(name) {
+        return name_von_baeyer_parent(&descriptor.hydrocarbon_graph()?);
+    }
+    if let Some(result) = parse_homogeneous_von_baeyer_name(name)? {
+        return Ok(result);
+    }
+    if let Some(result) = parse_alternating_von_baeyer_name(name)? {
+        return Ok(result);
+    }
+    for start in 0..name.len() {
+        if !name.is_char_boundary(start) || !name[start..].contains("cyclo[") {
+            continue;
+        }
+        let Ok(descriptor) = VonBaeyerDescriptor::parse(&name[start..]) else {
+            continue;
+        };
+        let heteroatoms =
+            parse_von_baeyer_replacement_prefix(&name[..start], descriptor.total_atoms)?;
+        let graph = descriptor.heterogeneous_graph(&heteroatoms)?;
+        let result = name_von_baeyer_parent(&graph)?;
+        if result.preferred_name == name {
+            return Ok(result);
+        }
+    }
+    Err("P-23 name is outside the supported von Baeyer grammar or is noncanonical".into())
+}
+
+fn topology_assignments(
+    numbered: &ParentHydrideSkeleton,
+    target: &ParentHydrideSkeleton,
+) -> Vec<Vec<usize>> {
+    let adjacency = |skeleton: &ParentHydrideSkeleton| {
+        let mut result = vec![Vec::new(); skeleton.atoms.len()];
+        for bond in &skeleton.bonds {
+            result[bond.atoms[0]].push(bond.atoms[1]);
+            result[bond.atoms[1]].push(bond.atoms[0]);
+        }
+        result
+    };
+    let left = adjacency(numbered);
+    let right = adjacency(target);
+    if left.len() != right.len() || numbered.bonds.len() != target.bonds.len() {
+        return Vec::new();
+    }
+    let candidates = left
+        .iter()
+        .map(|neighbors| {
+            right
+                .iter()
+                .enumerate()
+                .filter_map(|(index, other)| (other.len() == neighbors.len()).then_some(index))
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let mut order = (0..left.len()).collect::<Vec<_>>();
+    order.sort_by_key(|index| candidates[*index].len());
+    let mut output = Vec::new();
+    let mut mapping = vec![None; left.len()];
+    let mut used = vec![false; right.len()];
+    #[allow(clippy::too_many_arguments)]
+    fn visit(
+        depth: usize,
+        order: &[usize],
+        candidates: &[Vec<usize>],
+        left: &[Vec<usize>],
+        right: &[Vec<usize>],
+        mapping: &mut [Option<usize>],
+        used: &mut [bool],
+        output: &mut Vec<Vec<usize>>,
+    ) {
+        if depth == order.len() {
+            output.push(mapping.iter().map(|value| value.unwrap()).collect());
+            return;
+        }
+        let node = order[depth];
+        for candidate in &candidates[node] {
+            if used[*candidate]
+                || mapping.iter().enumerate().any(|(other, mapped)| {
+                    mapped.is_some_and(|mapped| {
+                        left[node].contains(&other) != right[*candidate].contains(&mapped)
+                    })
+                })
+            {
+                continue;
+            }
+            mapping[node] = Some(*candidate);
+            used[*candidate] = true;
+            visit(
+                depth + 1,
+                order,
+                candidates,
+                left,
+                right,
+                mapping,
+                used,
+                output,
+            );
+            used[*candidate] = false;
+            mapping[node] = None;
+        }
+    }
+    visit(
+        0,
+        &order,
+        &candidates,
+        &left,
+        &right,
+        &mut mapping,
+        &mut used,
+        &mut output,
+    );
+    output
+}
+
+type VonBaeyerHeteroKey = (Vec<usize>, Vec<usize>, Vec<(std::cmp::Reverse<u8>, usize)>);
+
+fn von_baeyer_hetero_key(atoms: &[super::parent_graph::ParentHydrideAtom]) -> VonBaeyerHeteroKey {
+    let hetero_set = atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.element != Element::C).then_some(index + 1))
+        .collect();
+    let seniority = (0..=22)
+        .flat_map(|rank| {
+            atoms.iter().enumerate().filter_map(move |(index, atom)| {
+                (heteroatom_seniority(atom.element) == rank).then_some(index + 1)
+            })
+        })
+        .collect();
+    let lambda = atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| {
+            let standard = standard_mononuclear_hydride(atom.element).hydrogen_count;
+            (atom.bonding_number != standard)
+                .then_some((std::cmp::Reverse(atom.bonding_number), index + 1))
+        })
+        .collect();
+    (hetero_set, seniority, lambda)
+}
+
+fn render_von_baeyer_replacement_prefix(
+    atoms: &[super::parent_graph::ParentHydrideAtom],
+) -> Result<String, String> {
+    let mut groups = std::collections::BTreeMap::<usize, (Element, Vec<String>)>::new();
+    for (index, atom) in atoms.iter().enumerate() {
+        if atom.element == Element::C {
+            continue;
+        }
+        let standard = standard_mononuclear_hydride(atom.element).hydrogen_count;
+        let locant = if atom.bonding_number == standard {
+            (index + 1).to_string()
+        } else {
+            format!("{}λ{}", index + 1, atom.bonding_number)
+        };
+        groups
+            .entry(heteroatom_seniority(atom.element))
+            .or_insert((atom.element, Vec::new()))
+            .1
+            .push(locant);
+    }
+    let mut result = String::new();
+    for (_, (element, locants)) in groups {
+        let multiplier = if locants.len() == 1 {
+            String::new()
+        } else {
+            basic_numerical_term(locants.len())?
+        };
+        result.push_str(&format!(
+            "{}-{}{}",
+            locants.join(","),
+            multiplier,
+            a_prefix(element)
+        ));
+    }
+    Ok(result)
+}
+
+fn parse_von_baeyer_replacement_prefix(
+    text: &str,
+    atom_count: usize,
+) -> Result<Vec<(usize, Element, Option<u8>)>, String> {
+    if text.is_empty() {
+        return Err("P-23.3 empty skeletal-replacement prefix".into());
+    }
+    let elements = [
+        Element::F,
+        Element::Cl,
+        Element::Br,
+        Element::I,
+        Element::O,
+        Element::S,
+        Element::Se,
+        Element::Te,
+        Element::N,
+        Element::P,
+        Element::As,
+        Element::Sb,
+        Element::Bi,
+        Element::Si,
+        Element::Ge,
+        Element::Sn,
+        Element::Pb,
+        Element::B,
+        Element::Al,
+        Element::Ga,
+        Element::In,
+        Element::Tl,
+    ];
+    let mut remaining = text;
+    let mut output = Vec::new();
+    while !remaining.is_empty() {
+        let hyphen = remaining.find('-').ok_or("P-23.3 prefix lacks locants")?;
+        let locant_text = &remaining[..hyphen];
+        let after = &remaining[hyphen + 1..];
+        let mut matched = None;
+        for element in elements {
+            for count in 1..=atom_count {
+                let multiplier = if count == 1 {
+                    String::new()
+                } else {
+                    basic_numerical_term(count)?
+                };
+                let token = format!("{multiplier}{}", a_prefix(element));
+                if after.starts_with(&token) {
+                    matched = Some((element, count, token.len()));
+                    break;
+                }
+            }
+            if matched.is_some() {
+                break;
+            }
+        }
+        let (element, count, consumed) = matched.ok_or("P-23.3 unknown replacement token")?;
+        let locants = locant_text.split(',').collect::<Vec<_>>();
+        if locants.len() != count {
+            return Err("P-23.3 replacement multiplier mismatch".into());
+        }
+        for value in locants {
+            let (locant, bonding) = if let Some((locant, bonding)) = value.split_once('λ') {
+                (
+                    locant.parse().map_err(|_| "invalid P-23 locant")?,
+                    Some(bonding.parse().map_err(|_| "invalid P-23 lambda value")?),
+                )
+            } else {
+                (value.parse().map_err(|_| "invalid P-23 locant")?, None)
+            };
+            if locant == 0 || locant > atom_count {
+                return Err("P-23 heteroatom locant is outside the parent".into());
+            }
+            output.push((locant, element, bonding));
+        }
+        remaining = &after[consumed..];
+    }
+    Ok(output)
+}
+
+fn parse_homogeneous_von_baeyer_name(name: &str) -> Result<Option<VonBaeyerParentName>, String> {
+    let Some(close) = name.find(']') else {
+        return Ok(None);
+    };
+    let descriptor_head = &name[..=close];
+    let parent = &name[close + 1..];
+    if let Ok((element, count)) = super::parent_hydrides::parse_homogeneous_acyclic_parent(parent) {
+        let fake = format!("{descriptor_head}{}", acyclic_hydrocarbon_parent(count)?);
+        if let Ok(descriptor) = VonBaeyerDescriptor::parse(&fake) {
+            let graph =
+                ParentHydrideSkeleton::from_von_baeyer(&descriptor, &vec![element; count], &[])?
+                    .to_chemical_graph()?;
+            let result = name_von_baeyer_parent(&graph)?;
+            if result.preferred_name == name || result.alternative_name.as_deref() == Some(name) {
+                return Ok(Some(result));
+            }
+        }
+    }
+    // Method (b): a total multiplier plus an a-prefix before the ordinary
+    // hydrocarbon von Baeyer name, with all locants omitted.
+    for element in [
+        Element::B,
+        Element::Al,
+        Element::Ga,
+        Element::In,
+        Element::Tl,
+        Element::Si,
+        Element::Ge,
+        Element::Sn,
+        Element::Pb,
+        Element::N,
+        Element::P,
+        Element::As,
+        Element::Sb,
+        Element::Bi,
+        Element::O,
+        Element::S,
+        Element::Se,
+        Element::Te,
+    ] {
+        for count in 4..=999 {
+            let prefix = format!("{}{}", basic_numerical_term(count)?, a_prefix(element));
+            let Some(rest) = name.strip_prefix(&prefix) else {
+                continue;
+            };
+            let Ok(descriptor) = VonBaeyerDescriptor::parse(rest) else {
+                continue;
+            };
+            if descriptor.total_atoms != count {
+                continue;
+            }
+            let graph =
+                ParentHydrideSkeleton::from_von_baeyer(&descriptor, &vec![element; count], &[])?
+                    .to_chemical_graph()?;
+            let result = name_von_baeyer_parent(&graph)?;
+            if result.alternative_name.as_deref() == Some(name) {
+                return Ok(Some(result));
+            }
+        }
+    }
+    Ok(None)
+}
+
+fn alternating_von_baeyer_name(
+    descriptor: &VonBaeyerDescriptor,
+    atoms: &[super::parent_graph::ParentHydrideAtom],
+) -> Result<Option<String>, String> {
+    let mut elements = atoms.iter().map(|atom| atom.element).collect::<Vec<_>>();
+    elements.sort_by_key(|element| heteroatom_seniority(*element));
+    elements.dedup();
+    if elements.len() != 2 || !elements.contains(&Element::Si) {
+        return Ok(None);
+    }
+    let other = elements
+        .iter()
+        .copied()
+        .find(|element| *element != Element::Si)
+        .unwrap();
+    let family = match other {
+        Element::O => AlternatingVonBaeyerFamily::Siloxane,
+        Element::S => AlternatingVonBaeyerFamily::Silathiane,
+        Element::Se => AlternatingVonBaeyerFamily::Silaselenane,
+        Element::Te => AlternatingVonBaeyerFamily::Silatellurane,
+        Element::N => AlternatingVonBaeyerFamily::Silazane,
+        _ => return Ok(None),
+    };
+    let numbered = ParentHydrideSkeleton::from_von_baeyer(
+        descriptor,
+        &atoms.iter().map(|atom| atom.element).collect::<Vec<_>>(),
+        &atoms
+            .iter()
+            .map(|atom| Some(atom.bonding_number))
+            .collect::<Vec<_>>(),
+    )?;
+    if numbered
+        .bonds
+        .iter()
+        .any(|bond| numbered.atoms[bond.atoms[0]].element == numbered.atoms[bond.atoms[1]].element)
+    {
+        return Ok(None);
+    }
+    let silicon_count = atoms
+        .iter()
+        .filter(|atom| atom.element == Element::Si)
+        .count();
+    let hydrocarbon = acyclic_hydrocarbon_parent(descriptor.total_atoms)?;
+    let rendered = descriptor.render()?;
+    let head = rendered
+        .strip_suffix(&hydrocarbon)
+        .ok_or("P-23.5 descriptor parent mismatch")?;
+    let other_count = atoms.len() - silicon_count;
+    let bridgehead = if silicon_count == other_count {
+        if atoms[0].element == Element::Si {
+            "1Si-"
+        } else if atoms[0].element == Element::N {
+            "1N-"
+        } else {
+            "1Si-"
+        }
+    } else {
+        ""
+    };
+    Ok(Some(format!(
+        "{bridgehead}{head}{}",
+        alternating_family_name(family, silicon_count)?
+    )))
+}
+
+fn parse_alternating_von_baeyer_name(name: &str) -> Result<Option<VonBaeyerParentName>, String> {
+    let (indicator, body) = if let Some(rest) = name.strip_prefix("1Si-") {
+        (Some(Element::Si), rest)
+    } else if let Some(rest) = name.strip_prefix("1N-") {
+        (Some(Element::N), rest)
+    } else {
+        (None, name)
+    };
+    let Some(close) = body.find(']') else {
+        return Ok(None);
+    };
+    let head = &body[..=close];
+    let family_name = &body[close + 1..];
+    let Some(descriptor) = (4..=999).find_map(|total_atoms| {
+        let parent = acyclic_hydrocarbon_parent(total_atoms).ok()?;
+        VonBaeyerDescriptor::parse(&format!("{head}{parent}")).ok()
+    }) else {
+        return Ok(None);
+    };
+    let total_atoms = descriptor.total_atoms;
+    let families = [
+        (AlternatingVonBaeyerFamily::Siloxane, Element::O),
+        (AlternatingVonBaeyerFamily::Silathiane, Element::S),
+        (AlternatingVonBaeyerFamily::Silaselenane, Element::Se),
+        (AlternatingVonBaeyerFamily::Silatellurane, Element::Te),
+        (AlternatingVonBaeyerFamily::Silazane, Element::N),
+    ];
+    for (family, other) in families {
+        for silicon_count in 1..=999 {
+            if alternating_family_name(family, silicon_count).as_deref() != Ok(family_name) {
+                continue;
+            }
+            let carbon = ParentHydrideSkeleton::from_von_baeyer(
+                &descriptor,
+                &vec![Element::C; total_atoms],
+                &[],
+            )?;
+            let Some(colors) = bipartite_colors(&carbon) else {
+                continue;
+            };
+            for silicon_color in [false, true] {
+                let atoms = colors
+                    .iter()
+                    .map(|color| {
+                        if *color == silicon_color {
+                            Element::Si
+                        } else {
+                            other
+                        }
+                    })
+                    .collect::<Vec<_>>();
+                if atoms
+                    .iter()
+                    .filter(|element| **element == Element::Si)
+                    .count()
+                    != silicon_count
+                    || indicator.is_some_and(|element| atoms[0] != element)
+                {
+                    continue;
+                }
+                let graph = ParentHydrideSkeleton::from_von_baeyer(&descriptor, &atoms, &[])?
+                    .to_chemical_graph()?;
+                let result = name_von_baeyer_parent(&graph)?;
+                if result.alternative_name.as_deref() == Some(name) {
+                    return Ok(Some(result));
+                }
+            }
+        }
+    }
+    Ok(None)
+}
+
+fn bipartite_colors(skeleton: &ParentHydrideSkeleton) -> Option<Vec<bool>> {
+    let mut adjacency = vec![Vec::new(); skeleton.atoms.len()];
+    for bond in &skeleton.bonds {
+        adjacency[bond.atoms[0]].push(bond.atoms[1]);
+        adjacency[bond.atoms[1]].push(bond.atoms[0]);
+    }
+    let mut colors = vec![None; skeleton.atoms.len()];
+    colors[0] = Some(false);
+    let mut pending = vec![0];
+    while let Some(node) = pending.pop() {
+        let color = colors[node].unwrap();
+        for neighbor in &adjacency[node] {
+            match colors[*neighbor] {
+                Some(other) if other == color => return None,
+                Some(_) => {}
+                None => {
+                    colors[*neighbor] = Some(!color);
+                    pending.push(*neighbor);
+                }
+            }
+        }
+    }
+    colors.into_iter().collect()
+}
+
 pub fn homogeneous_von_baeyer_name(
     descriptor: &VonBaeyerDescriptor,
     element: Element,
@@ -476,6 +1303,76 @@ impl RetainedVonBaeyerParent {
     pub const fn preferred(self) -> bool {
         matches!(self, Self::Adamantane | Self::Cubane)
     }
+
+    pub fn graph(self) -> Result<ChemicalGraphV1, String> {
+        match self {
+            Self::Adamantane => VonBaeyerDescriptor {
+                ring_count: 3,
+                main_bridges: [3, 3, 1],
+                secondary_bridges: vec![Bridge {
+                    atom_count: 1,
+                    attachments: (3, 7),
+                    independent: true,
+                }],
+                total_atoms: 10,
+            }
+            .hydrocarbon_graph(),
+            Self::Cubane => VonBaeyerDescriptor {
+                ring_count: 5,
+                main_bridges: [4, 2, 0],
+                secondary_bridges: vec![
+                    Bridge {
+                        atom_count: 0,
+                        attachments: (2, 5),
+                        independent: true,
+                    },
+                    Bridge {
+                        atom_count: 0,
+                        attachments: (3, 8),
+                        independent: true,
+                    },
+                    Bridge {
+                        atom_count: 0,
+                        attachments: (4, 7),
+                        independent: true,
+                    },
+                ],
+                total_atoms: 8,
+            }
+            .hydrocarbon_graph(),
+            Self::Quinuclidine => VonBaeyerDescriptor {
+                ring_count: 2,
+                main_bridges: [2, 2, 2],
+                secondary_bridges: vec![],
+                total_atoms: 8,
+            }
+            .heterogeneous_graph(&[(1, Element::N, None)]),
+        }
+    }
+
+    pub fn parse(name: &str) -> Result<Self, String> {
+        match name {
+            "adamantane" => Ok(Self::Adamantane),
+            "cubane" => Ok(Self::Cubane),
+            "quinuclidine" => Ok(Self::Quinuclidine),
+            _ => Err("P-23.7 unrecognized retained von Baeyer parent".into()),
+        }
+    }
+}
+
+pub fn retained_von_baeyer_name(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<RetainedVonBaeyerParent>, String> {
+    for candidate in [
+        RetainedVonBaeyerParent::Adamantane,
+        RetainedVonBaeyerParent::Cubane,
+        RetainedVonBaeyerParent::Quinuclidine,
+    ] {
+        if graph.is_isomorphic_to(&candidate.graph()?)? {
+            return Ok(Some(candidate));
+        }
+    }
+    Ok(None)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -653,6 +1550,125 @@ pub struct PolyspiroDescriptor {
 }
 
 impl PolyspiroDescriptor {
+    pub fn from_hydrocarbon_graph(graph: &ChemicalGraphV1) -> Result<Self, String> {
+        let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
+        if skeleton
+            .atoms
+            .iter()
+            .any(|atom| atom.element != Element::C || atom.bonding_number != 4)
+            || skeleton
+                .bonds
+                .iter()
+                .any(|bond| bond.kind != crate::graph::BondKind::Single)
+        {
+            return Err("P-24.2 requires a saturated alicyclic hydrocarbon graph".into());
+        }
+        let mut adjacency = vec![Vec::<(usize, usize)>::new(); skeleton.atoms.len()];
+        for (bond_index, bond) in skeleton.bonds.iter().enumerate() {
+            adjacency[bond.atoms[0]].push((bond.atoms[1], bond_index));
+            adjacency[bond.atoms[1]].push((bond.atoms[0], bond_index));
+        }
+        let spiro_nodes = adjacency
+            .iter()
+            .enumerate()
+            .filter_map(|(atom, neighbors)| (neighbors.len() == 4).then_some(atom))
+            .collect::<BTreeSet<_>>();
+        if spiro_nodes.len() < 2
+            || adjacency
+                .iter()
+                .enumerate()
+                .any(|(atom, neighbors)| !spiro_nodes.contains(&atom) && neighbors.len() != 2)
+        {
+            return Err("P-24.2 graph is not a free polyspiro assembly of monocyclic rings".into());
+        }
+        let mut used_bonds = BTreeSet::new();
+        let mut paths = Vec::new();
+        for start in &spiro_nodes {
+            for (neighbor, first_bond) in &adjacency[*start] {
+                if used_bonds.contains(first_bond) {
+                    continue;
+                }
+                used_bonds.insert(*first_bond);
+                let mut internal = 0usize;
+                let mut previous = *start;
+                let mut current = *neighbor;
+                while !spiro_nodes.contains(&current) {
+                    internal += 1;
+                    let (next, bond) = adjacency[current]
+                        .iter()
+                        .copied()
+                        .find(|(next, _)| *next != previous)
+                        .ok_or("P-24.2 interrupted ring path")?;
+                    if !used_bonds.insert(bond) {
+                        return Err("P-24.2 ring paths overlap before a spiro atom".into());
+                    }
+                    previous = current;
+                    current = next;
+                }
+                paths.push(CollapsedSpiroPath {
+                    endpoints: [*start, current],
+                    linking_atoms: internal,
+                });
+            }
+        }
+        if used_bonds.len() != skeleton.bonds.len() || paths.len() != spiro_nodes.len() * 2 {
+            return Err("P-24.2 ring-path decomposition is incomplete".into());
+        }
+
+        let mut simple_neighbors = std::collections::BTreeMap::<usize, BTreeSet<usize>>::new();
+        for path in &paths {
+            if path.endpoints[0] != path.endpoints[1] {
+                simple_neighbors
+                    .entry(path.endpoints[0])
+                    .or_default()
+                    .insert(path.endpoints[1]);
+                simple_neighbors
+                    .entry(path.endpoints[1])
+                    .or_default()
+                    .insert(path.endpoints[0]);
+            }
+        }
+        let assembly = if spiro_nodes
+            .iter()
+            .all(|node| simple_neighbors.get(node).map_or(0, BTreeSet::len) <= 2)
+        {
+            SpiroAssembly::Linear
+        } else {
+            SpiroAssembly::Branched
+        };
+
+        let mut candidates = Vec::new();
+        for (path_index, path) in paths.iter().enumerate() {
+            if path.endpoints[0] != path.endpoints[1] {
+                continue;
+            }
+            let mut used = vec![false; paths.len()];
+            used[path_index] = true;
+            let first_spiro_locant = path.linking_atoms + 1;
+            let mut assigned = std::collections::BTreeMap::new();
+            assigned.insert(path.endpoints[0], first_spiro_locant);
+            let segments = vec![SpiroSegment {
+                linking_atoms: path.linking_atoms,
+                revisit_spiro_locant: None,
+            }];
+            enumerate_spiro_traversals(
+                &paths,
+                path.endpoints[0],
+                &mut used,
+                &assigned,
+                first_spiro_locant + 1,
+                segments,
+                assembly,
+                skeleton.atoms.len(),
+                &mut candidates,
+            );
+        }
+        candidates
+            .into_iter()
+            .min_by(|a, b| compare_spiro_descriptors(a, b).unwrap_or(Ordering::Equal))
+            .ok_or_else(|| "P-24.2 no valid normative traversal covers the spiro graph".into())
+    }
+
     pub fn validate(&self) -> Result<(), String> {
         if self.spiro_atoms < 2 || self.segments.len() != self.spiro_atoms * 2 {
             return Err(
@@ -749,6 +1765,11 @@ impl PolyspiroDescriptor {
         Ok(descriptor)
     }
 
+    pub fn hydrocarbon_graph(&self) -> Result<ChemicalGraphV1, String> {
+        ParentHydrideSkeleton::from_polyspiro(self, &vec![Element::C; self.total_atoms], &[])?
+            .to_chemical_graph()
+    }
+
     fn preference_key(&self) -> (Vec<usize>, Vec<usize>) {
         let mut spiro_locants = self
             .segments
@@ -762,6 +1783,73 @@ impl PolyspiroDescriptor {
             .map(|part| part.linking_atoms)
             .collect();
         (spiro_locants, sequence)
+    }
+}
+
+#[derive(Debug, Clone, Copy)]
+struct CollapsedSpiroPath {
+    endpoints: [usize; 2],
+    linking_atoms: usize,
+}
+
+#[allow(clippy::too_many_arguments)]
+fn enumerate_spiro_traversals(
+    paths: &[CollapsedSpiroPath],
+    current: usize,
+    used: &mut [bool],
+    assigned: &std::collections::BTreeMap<usize, usize>,
+    next_locant: usize,
+    segments: Vec<SpiroSegment>,
+    assembly: SpiroAssembly,
+    total_atoms: usize,
+    output: &mut Vec<PolyspiroDescriptor>,
+) {
+    if used.iter().all(|used| *used) {
+        let descriptor = PolyspiroDescriptor {
+            assembly,
+            spiro_atoms: assigned.len(),
+            segments,
+            total_atoms,
+        };
+        if descriptor.validate().is_ok() {
+            output.push(descriptor);
+        }
+        return;
+    }
+    for (index, path) in paths.iter().enumerate() {
+        if used[index] || !path.endpoints.contains(&current) {
+            continue;
+        }
+        let endpoint = if path.endpoints[0] == current {
+            path.endpoints[1]
+        } else {
+            path.endpoints[0]
+        };
+        let mut assigned = assigned.clone();
+        let mut next = next_locant + path.linking_atoms;
+        let revisit_spiro_locant = assigned.get(&endpoint).copied();
+        if revisit_spiro_locant.is_none() {
+            assigned.insert(endpoint, next);
+            next += 1;
+        }
+        let mut next_segments = segments.clone();
+        next_segments.push(SpiroSegment {
+            linking_atoms: path.linking_atoms,
+            revisit_spiro_locant,
+        });
+        used[index] = true;
+        enumerate_spiro_traversals(
+            paths,
+            endpoint,
+            used,
+            &assigned,
+            next,
+            next_segments,
+            assembly,
+            total_atoms,
+            output,
+        );
+        used[index] = false;
     }
 }
 
@@ -882,7 +1970,47 @@ mod tests {
         assert!(bridges[0].independent);
         let rendered = tricyclo().render().unwrap();
         assert!(rendered.starts_with("tricyclo["));
-        assert_eq!(VonBaeyerDescriptor::parse(&rendered).unwrap(), tricyclo());
+        let parsed = VonBaeyerDescriptor::parse(&rendered).unwrap();
+        assert_eq!(parsed, tricyclo());
+        assert!(
+            parsed
+                .hydrocarbon_graph()
+                .unwrap()
+                .is_isomorphic_to(&tricyclo().hydrocarbon_graph().unwrap())
+                .unwrap()
+        );
+        assert_eq!(
+            VonBaeyerDescriptor::from_hydrocarbon_graph(&tricyclo().hydrocarbon_graph().unwrap())
+                .unwrap(),
+            tricyclo()
+        );
+        let tetracyclo = VonBaeyerDescriptor {
+            ring_count: 4,
+            main_bridges: [3, 2, 1],
+            secondary_bridges: vec![
+                Bridge {
+                    atom_count: 1,
+                    attachments: (2, 5),
+                    independent: true,
+                },
+                Bridge {
+                    atom_count: 1,
+                    attachments: (3, 7),
+                    independent: true,
+                },
+            ],
+            total_atoms: 10,
+        };
+        let inferred =
+            VonBaeyerDescriptor::from_hydrocarbon_graph(&tetracyclo.hydrocarbon_graph().unwrap())
+                .unwrap();
+        assert!(
+            inferred
+                .hydrocarbon_graph()
+                .unwrap()
+                .is_isomorphic_to(&tetracyclo.hydrocarbon_graph().unwrap())
+                .unwrap()
+        );
         let preferred = PolycycleBridgeSelection {
             main_bridge_atoms: 2,
             main_ring_segments: [4, 3],
@@ -936,6 +2064,148 @@ mod tests {
         );
         assert!(RetainedVonBaeyerParent::Adamantane.preferred());
         assert!(!RetainedVonBaeyerParent::Quinuclidine.preferred());
+        for retained in [
+            RetainedVonBaeyerParent::Adamantane,
+            RetainedVonBaeyerParent::Cubane,
+            RetainedVonBaeyerParent::Quinuclidine,
+        ] {
+            assert_eq!(
+                retained_von_baeyer_name(&retained.graph().unwrap()).unwrap(),
+                Some(retained)
+            );
+            assert_eq!(
+                RetainedVonBaeyerParent::parse(retained.name()).unwrap(),
+                retained
+            );
+        }
+
+        let bicyclo = VonBaeyerDescriptor {
+            ring_count: 2,
+            main_bridges: [3, 2, 1],
+            secondary_bridges: vec![],
+            total_atoms: 8,
+        };
+        let hetero_graph = bicyclo
+            .heterogeneous_graph(&[(3, Element::O, None)])
+            .unwrap();
+        let hetero_name = name_von_baeyer_parent(&hetero_graph).unwrap();
+        assert!(
+            parse_von_baeyer_parent_name(&hetero_name.preferred_name)
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&hetero_graph)
+                .unwrap()
+        );
+
+        let homogeneous_graph = tricyclo()
+            .heterogeneous_graph(
+                &(1..=12)
+                    .map(|locant| (locant, Element::Si, None))
+                    .collect::<Vec<_>>(),
+            )
+            .unwrap_err();
+        assert!(homogeneous_graph.contains("locant"));
+        let homogeneous =
+            ParentHydrideSkeleton::from_von_baeyer(&tricyclo(), &[Element::Si; 10], &[])
+                .unwrap()
+                .to_chemical_graph()
+                .unwrap();
+        let homogeneous_name = name_von_baeyer_parent(&homogeneous).unwrap();
+        assert!(
+            parse_von_baeyer_parent_name(&homogeneous_name.preferred_name)
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&homogeneous)
+                .unwrap()
+        );
+        assert!(
+            parse_von_baeyer_parent_name(homogeneous_name.alternative_name.as_deref().unwrap())
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&homogeneous)
+                .unwrap()
+        );
+
+        let alternating_descriptor = VonBaeyerDescriptor {
+            ring_count: 2,
+            main_bridges: [3, 3, 1],
+            secondary_bridges: vec![],
+            total_atoms: 9,
+        };
+        let alternating_atoms = [
+            Element::Si,
+            Element::O,
+            Element::Si,
+            Element::O,
+            Element::Si,
+            Element::O,
+            Element::Si,
+            Element::O,
+            Element::O,
+        ];
+        let alternating = ParentHydrideSkeleton::from_von_baeyer(
+            &alternating_descriptor,
+            &alternating_atoms,
+            &[],
+        )
+        .unwrap()
+        .to_chemical_graph()
+        .unwrap();
+        let alternating_name = name_von_baeyer_parent(&alternating).unwrap();
+        assert_eq!(
+            alternating_name.alternative_name.as_deref(),
+            Some("bicyclo[3.3.1]tetrasiloxane")
+        );
+        assert!(
+            parse_von_baeyer_parent_name(alternating_name.alternative_name.as_deref().unwrap())
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&alternating)
+                .unwrap()
+        );
+
+        let unequal_alternating_descriptor = VonBaeyerDescriptor {
+            ring_count: 3,
+            main_bridges: [5, 1, 1],
+            secondary_bridges: vec![Bridge {
+                atom_count: 1,
+                attachments: (3, 5),
+                independent: true,
+            }],
+            total_atoms: 10,
+        };
+        let unequal_atoms = [
+            Element::Si,
+            Element::S,
+            Element::Si,
+            Element::S,
+            Element::Si,
+            Element::S,
+            Element::Si,
+            Element::S,
+            Element::S,
+            Element::S,
+        ];
+        let unequal_graph = ParentHydrideSkeleton::from_von_baeyer(
+            &unequal_alternating_descriptor,
+            &unequal_atoms,
+            &[],
+        )
+        .unwrap()
+        .to_chemical_graph()
+        .unwrap();
+        let unequal_name = name_von_baeyer_parent(&unequal_graph).unwrap();
+        assert_eq!(
+            unequal_name.alternative_name.as_deref(),
+            Some("tricyclo[5.1.1.1³,⁵]tetrasilathiane")
+        );
+        assert!(
+            parse_von_baeyer_parent_name(unequal_name.alternative_name.as_deref().unwrap())
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&unequal_graph)
+                .unwrap()
+        );
     }
 
     #[test]
@@ -988,6 +2258,24 @@ mod tests {
             )
             .unwrap(),
             dispiro
+        );
+        assert!(
+            PolyspiroDescriptor::parse_with_assembly(
+                "dispiro[3.2.3⁷.2⁴]dodecane",
+                SpiroAssembly::Linear
+            )
+            .unwrap()
+            .hydrocarbon_graph()
+            .unwrap()
+            .is_isomorphic_to(&dispiro.hydrocarbon_graph().unwrap())
+            .unwrap()
+        );
+        assert_eq!(
+            PolyspiroDescriptor::from_hydrocarbon_graph(&dispiro.hydrocarbon_graph().unwrap())
+                .unwrap()
+                .render()
+                .unwrap(),
+            "dispiro[3.2.3⁷.2⁴]dodecane"
         );
 
         let branched_descriptor = PolyspiroDescriptor {

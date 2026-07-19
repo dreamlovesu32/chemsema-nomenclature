@@ -23,6 +23,12 @@ C=C/C≡C 的醇/酮/醛/羧酸 mono/di 子域，以及带当前简单甲基支�
 这不表示其他程序没有功能，而表示不能用纵切样例冒充
 整节完成。机器台账位于 `coverage/`，可用 `chemsema-casegen validate-coverage` 复核。
 
+第三批不是只有描述符字符串工具：P-20至P-24所选叶子现有独立的
+`ChemicalGraphV1 -> 名称` 与 `名称 -> ChemicalGraphV1` 入口，覆盖保留杂环、
+Hantzsch-Widman、大环骨架置换、扩展 von Baeyer 原始图反推以及线性/支化 polyspiro。
+`coverage/audits/en-003-p10-p24-foundation-100.json` 将每节绑定到 PDF 页段、公开 API 和
+唯一测试；统一 `name_organic` 分派器尚未扩展到这些全部新入口，不应据此宣称全分子域完成。
+
 ## 最重要的设计约束
 
 1. SMILES 是输入表示，不是命名算法。算法必须先把 SMILES 解析为分子图；不能按字符串

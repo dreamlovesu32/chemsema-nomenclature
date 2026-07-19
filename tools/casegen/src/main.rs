@@ -84,6 +84,28 @@ struct NormativeBatchSection {
     workstream: String,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NormativeBatchAudit {
+    schema: String,
+    batch: String,
+    source_pdf: String,
+    reviewed_on: String,
+    test_file: String,
+    test_prefix: String,
+    review_policy: String,
+    groups: Vec<NormativeAuditGroup>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NormativeAuditGroup {
+    id: String,
+    sections: Vec<String>,
+    source_pdf_pages: [usize; 2],
+    public_apis: Vec<String>,
+}
+
 fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
     let root = workspace_root();
     let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
@@ -242,6 +264,55 @@ fn validate_active_batch(
         .iter()
         .map(|record| (record.id.as_str(), record))
         .collect();
+    let audit_path = root.join("coverage/audits/en-003-p10-p24-foundation-100.json");
+    let audit: NormativeBatchAudit =
+        serde_json::from_reader(BufReader::new(File::open(audit_path)?))?;
+    if audit.schema != "chemsema-nomenclature/normative-batch-audit/1"
+        || audit.batch != batch.id
+        || audit.source_pdf != "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf"
+        || audit.reviewed_on.is_empty()
+        || audit.review_policy.is_empty()
+        || audit.test_prefix != "en003_"
+    {
+        return Err("invalid active-batch audit metadata".into());
+    }
+    let evidence_tests = fs::read_to_string(root.join(&audit.test_file))?;
+    let mut rust_sources = String::new();
+    for path in [
+        "crates/chemsema-nomenclature/src/english/general.rs",
+        "crates/chemsema-nomenclature/src/english/parent_hydrides.rs",
+        "crates/chemsema-nomenclature/src/english/retained_hydrocarbons.rs",
+        "crates/chemsema-nomenclature/src/english/heteromonocycles.rs",
+        "crates/chemsema-nomenclature/src/english/hantzsch_widman.rs",
+        "crates/chemsema-nomenclature/src/english/large_heterocycles.rs",
+        "crates/chemsema-nomenclature/src/english/polycycles.rs",
+    ] {
+        rust_sources.push_str(&fs::read_to_string(root.join(path))?);
+    }
+    let mut audited_sections = HashSet::new();
+    let mut audit_group_ids = HashSet::new();
+    for group in &audit.groups {
+        if group.id.is_empty()
+            || !audit_group_ids.insert(group.id.as_str())
+            || group.sections.is_empty()
+            || group.public_apis.is_empty()
+            || group.source_pdf_pages[0] == 0
+            || group.source_pdf_pages[0] > group.source_pdf_pages[1]
+        {
+            return Err(format!("invalid normative audit group: {}", group.id).into());
+        }
+        for section in &group.sections {
+            if !audited_sections.insert(section.as_str()) {
+                return Err(format!("duplicate section in normative audit: {section}").into());
+            }
+        }
+        for api in &group.public_apis {
+            let symbol = api.rsplit("::").next().unwrap_or(api);
+            if symbol.is_empty() || !rust_sources.contains(symbol) {
+                return Err(format!("audit API is absent from Rust sources: {api}").into());
+            }
+        }
+    }
     let mut ids = HashSet::new();
     let mut complete = 0usize;
     for (index, section) in batch.sections.iter().enumerate() {
@@ -251,6 +322,23 @@ fn validate_active_batch(
             || !ids.insert(section.id.as_str())
         {
             return Err(format!("invalid active batch section: {}", section.id).into());
+        }
+        if !audited_sections.contains(section.id.as_str()) {
+            return Err(
+                format!("active batch section lacks audit evidence: {}", section.id).into(),
+            );
+        }
+        let test_symbol = format!(
+            "{}{}",
+            audit.test_prefix,
+            section.id.to_ascii_lowercase().replace(['-', '.'], "_")
+        );
+        if !evidence_tests.contains(&test_symbol) {
+            return Err(format!(
+                "active batch section lacks its unique executable evidence test: {} ({test_symbol})",
+                section.id
+            )
+            .into());
         }
         let implementation = overlay_by_id.get(section.id.as_str()).ok_or_else(|| {
             format!(
@@ -274,6 +362,9 @@ fn validate_active_batch(
         {
             complete += 1;
         }
+    }
+    if audited_sections.len() != batch.sections.len() {
+        return Err("active-batch audit contains sections outside the fixed batch".into());
     }
     println!(
         "active batch {}: 100/{} previously-unmapped leaves processed ({:.3}%); {complete}/100 strictly complete",

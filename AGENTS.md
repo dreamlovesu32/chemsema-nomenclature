@@ -17,6 +17,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   also has typed English name-to-ChemicalGraphV1 parsing for these recorded subsets, exact graph
   isomorphism, and a controlled neutral C/O/F/Cl/Br/I SMILES adapter. It is not yet a general production
   nomenclature engine.
+- The P-20 through selected P-24 foundation now also exposes graph-level parent-hydride APIs:
+  mononuclear and acyclic heteroatom parents, all retained P-22.2.1 rings, 3-10 membered
+  Hantzsch-Widman rings, large skeletal-replacement heteromonocycles, raw-graph extended von
+  Baeyer inference, and free linear/branched polyspiro inference. These APIs are independent of
+  the older unified hydrocarbon dispatcher; do not claim that unselected downstream P-22/P-23/P-24
+  leaves or all organic molecules are therefore supported.
 - The first public input is a controlled C/O/F/Cl/Br/I SMILES adapter, but naming operates on a parsed molecular graph, never on
   SMILES text patterns.
 - English and Chinese nomenclature belong to one engine. They may share language-neutral chemistry
@@ -121,6 +127,9 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
   report zero increase rather than manufacturing progress.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
+- For batch `en-003`, the validator must also pass the audit manifest under `coverage/audits/` and
+  the 100 uniquely named tests in `en003_section_evidence.rs`. A generic rule-registry row or a
+  shared family test is not sufficient evidence for an individual completed leaf.
 - Normative implementation now advances in fixed batches of exactly one hundred previously unmapped
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
   catalog leaves. A normal batch handoff requires all one hundred to be strictly complete in both

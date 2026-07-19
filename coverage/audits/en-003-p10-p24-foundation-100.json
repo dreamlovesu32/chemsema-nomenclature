@@ -1,0 +1,83 @@
+{
+  "schema": "chemsema-nomenclature/normative-batch-audit/1",
+  "batch": "en-003-p10-p24-foundation-100",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "reviewedOn": "2026-07-19",
+  "testFile": "crates/chemsema-nomenclature/tests/en003_section_evidence.rs",
+  "testPrefix": "en003_",
+  "reviewPolicy": "Every selected leaf was reread in the local source PDF. Each leaf belongs to exactly one implementation group, has a uniquely named executable evidence test, and exposes the listed Rust API. Introductory and definitional leaves are executable scope or topology contracts; transformation leaves require both construction and inverse validation.",
+  "groups": [
+    {
+      "id": "scope-and-designations",
+      "sections": ["P-10", "P-11", "P-12.1", "P-12.2", "P-12.3", "P-12.4"],
+      "sourcePdfPages": [48, 53],
+      "publicApis": ["organic_nomenclature_scope", "select_designated_name", "NameDesignation::parse"]
+    },
+    {
+      "id": "nomenclatural-operations",
+      "sections": ["P-13.1", "P-13.2", "P-13.3.1", "P-13.3.2", "P-13.3.3", "P-13.4.1", "P-13.4.2", "P-13.4.3", "P-13.5.1", "P-13.5.2", "P-13.5.3", "P-13.6", "P-13.7", "P-13.8.1", "P-13.8.2"],
+      "sourcePdfPages": [54, 63],
+      "publicApis": ["NomenclatureOperation", "prefixed", "skeletal_replacement_name", "additive_hydro_name", "additive_ionic_suffix", "separate_word", "subtractive_suffix", "change_ending", "dehydro_or_nor", "ring_assembly_name", "conjunctive_name", "cyclize", "multiplicative_parent_name", "fusion_name", "natural_product_removal", "anhydro_name", "parse_affixed"]
+    },
+    {
+      "id": "locants-numbering-order-hydrogen-adducts",
+      "sections": ["P-14.0", "P-14.3.2", "P-14.3.3", "P-14.3.4", "P-14.4", "P-14.5.1", "P-14.5.3", "P-14.5.4", "P-14.6", "P-14.7.1", "P-14.7.2", "P-14.8.1", "P-14.8.2"],
+      "sourcePdfPages": [64, 83],
+      "publicApis": ["position_locant", "validate_complete_locants", "locant_may_be_omitted", "compare_numbering_feature", "compare_citation_keys", "strip_multiplicative_prefix", "compare_nonalphanumeric", "indicated_hydrogen_prefix", "added_indicated_hydrogen", "adduct_name"]
+    },
+    {
+      "id": "nomenclature-types",
+      "sections": ["P-15.0", "P-15.1.1", "P-15.1.2", "P-15.1.3", "P-15.1.4", "P-15.1.5", "P-15.1.6", "P-15.1.8", "P-15.2.0", "P-15.2.1", "P-15.2.2", "P-15.2.3", "P-15.2.4", "P-15.3.0", "P-15.3.1", "P-15.3.2", "P-15.3.3", "P-15.3.4", "P-15.4.0", "P-15.4.1", "P-15.4.2", "P-15.4.3", "P-15.5.1", "P-15.5.2", "P-15.5.3", "P-15.6.1", "P-15.6.2", "P-15.6.3"],
+      "sourcePdfPages": [84, 117],
+      "publicApis": ["ParentStructureKind", "unsaturation_before_functional_suffix", "order_prefix_layers", "validate_name_indicators", "validate_retained_substitution", "functional_class_name", "functional_modifier_name", "choose_functional_class", "validate_polyfunctional_class", "validate_multiplicative_domain", "functional_replacement_name", "analyze_conjunctive_name"]
+    },
+    {
+      "id": "acyclic-parent-hydrides",
+      "sections": ["P-20", "P-21.1.1", "P-21.1.2", "P-21.2.1", "P-21.2.2", "P-21.2.3", "P-21.2.4"],
+      "sourcePdfPages": [139, 144],
+      "publicApis": ["name_acyclic_parent_hydride", "parse_acyclic_parent_hydride", "retained_acyclic_parent_name"]
+    },
+    {
+      "id": "retained-hydrocarbon-parents",
+      "sections": ["P-22.1.3"],
+      "sourcePdfPages": [145, 145],
+      "publicApis": ["RetainedHydrocarbonParent::graph", "RetainedHydrocarbonParent::parse", "retained_hydrocarbon_name"]
+    },
+    {
+      "id": "retained-heteromonocycles",
+      "sections": ["P-22.2.1"],
+      "sourcePdfPages": [145, 147],
+      "publicApis": ["parse_retained_heteromonocycle", "retained_heteromonocycle_name"]
+    },
+    {
+      "id": "hantzsch-widman",
+      "sections": ["P-22.2.2"],
+      "sourcePdfPages": [148, 153],
+      "publicApis": ["name_hantzsch_widman_graph", "parse_hantzsch_widman_name"]
+    },
+    {
+      "id": "large-and-special-heteromonocycles",
+      "sections": ["P-22.2.3", "P-22.2.4", "P-22.2.5", "P-22.2.6", "P-22.2.7"],
+      "sourcePdfPages": [153, 158],
+      "publicApis": ["name_large_heteromonocycle", "parse_large_heteromonocycle"]
+    },
+    {
+      "id": "extended-von-baeyer-topology",
+      "sections": ["P-23.0", "P-23.1", "P-23.2.1", "P-23.2.4", "P-23.2.5", "P-23.2.6.1", "P-23.2.6.2", "P-23.2.6.3", "P-23.2.6.4"],
+      "sourcePdfPages": [158, 165],
+      "publicApis": ["VonBaeyerDescriptor::from_hydrocarbon_graph", "VonBaeyerDescriptor::render", "VonBaeyerDescriptor::parse", "select_main_ring", "select_main_bridge", "tricyclic_numbering", "compare_bridge_selections", "number_secondary_bridges", "compare_secondary_numberings"]
+    },
+    {
+      "id": "hetero-and-retained-von-baeyer",
+      "sections": ["P-23.3.1", "P-23.3.2", "P-23.4", "P-23.5.1", "P-23.5.2", "P-23.5.3", "P-23.6.1", "P-23.6.2", "P-23.7"],
+      "sourcePdfPages": [165, 169],
+      "publicApis": ["name_von_baeyer_parent", "parse_von_baeyer_parent_name", "silasesqui_class_name", "retained_von_baeyer_name", "RetainedVonBaeyerParent::graph", "RetainedVonBaeyerParent::parse"]
+    },
+    {
+      "id": "free-polyspiro-topology",
+      "sections": ["P-24.0", "P-24.1", "P-24.2.0", "P-24.2.2", "P-24.2.3"],
+      "sourcePdfPages": [169, 174],
+      "publicApis": ["PolyspiroDescriptor::from_hydrocarbon_graph", "PolyspiroDescriptor::hydrocarbon_graph", "PolyspiroDescriptor::render", "PolyspiroDescriptor::parse_with_assembly", "compare_spiro_descriptors"]
+    }
+  ]
+}
