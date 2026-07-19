@@ -82,6 +82,12 @@ struct NormativeBatchSection {
     order: usize,
     id: String,
     workstream: String,
+    #[serde(default)]
+    title: String,
+    #[serde(default, rename = "sourcePdfPage")]
+    source_pdf_page: usize,
+    #[serde(default, rename = "evidenceStatus")]
+    evidence_status: String,
 }
 
 #[derive(Deserialize)]
@@ -265,6 +271,108 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
         200,
         "en005_",
     )?;
+    validate_active_normative_batch(
+        &root,
+        &catalog,
+        &overlay,
+        "en-006-p63-p73-specialized-250",
+        543,
+        250,
+    )?;
+    Ok(())
+}
+
+fn validate_active_normative_batch(
+    root: &Path,
+    catalog: &NormativeSectionCatalog,
+    overlay: &NormativeImplementationOverlay,
+    batch_id: &str,
+    baseline_unmapped_denominator: usize,
+    required_sections: usize,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let path = root.join(format!("coverage/batches/{batch_id}.json"));
+    let batch: NormativeBatch = serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    if batch.schema != "chemsema-nomenclature/normative-batch/1"
+        || batch.id != batch_id
+        || batch.language != "en"
+        || batch.document != "IUPAC Blue Book 2013 V3"
+        || batch.baseline_unmapped_denominator != baseline_unmapped_denominator
+        || batch.target.is_empty()
+        || batch.sections.len() != required_sections
+    {
+        return Err(format!("invalid active normative batch metadata: {batch_id}").into());
+    }
+    let catalog_by_id: BTreeMap<&str, &NormativeSectionRecord> = catalog
+        .sections
+        .iter()
+        .map(|section| (section.id.as_str(), section))
+        .collect();
+    let overlay_by_id: BTreeMap<&str, &NormativeImplementationRecord> = overlay
+        .records
+        .iter()
+        .map(|record| (record.id.as_str(), record))
+        .collect();
+    let mut ids = HashSet::new();
+    let mut previous_page = 0usize;
+    let mut verified = 0usize;
+    for (index, section) in batch.sections.iter().enumerate() {
+        let catalog_section = catalog_by_id.get(section.id.as_str()).ok_or_else(|| {
+            format!(
+                "active batch section is absent from catalog: {}",
+                section.id
+            )
+        })?;
+        if section.order != index + 1
+            || !catalog_section.leaf
+            || !ids.insert(section.id.as_str())
+            || section.workstream.is_empty()
+            || section.title != catalog_section.title
+            || !(543..=814).contains(&section.source_pdf_page)
+            || section.source_pdf_page < previous_page
+        {
+            return Err(format!("invalid active batch section metadata: {}", section.id).into());
+        }
+        previous_page = section.source_pdf_page;
+        match section.evidence_status.as_str() {
+            "pending" => {
+                if overlay_by_id.contains_key(section.id.as_str()) {
+                    return Err(format!(
+                        "pending active-batch section must not appear in implementation overlay: {}",
+                        section.id
+                    )
+                    .into());
+                }
+            }
+            "verified" => {
+                let record = overlay_by_id.get(section.id.as_str()).ok_or_else(|| {
+                    format!(
+                        "verified active-batch section lacks overlay record: {}",
+                        section.id
+                    )
+                })?;
+                let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
+                if !cleared(&record.structure_to_name) || !cleared(&record.name_to_structure) {
+                    return Err(format!(
+                        "verified active-batch section is not bidirectionally complete: {}",
+                        section.id
+                    )
+                    .into());
+                }
+                verified += 1;
+            }
+            _ => {
+                return Err(format!(
+                    "invalid active-batch evidence status for {}: {}",
+                    section.id, section.evidence_status
+                )
+                .into());
+            }
+        }
+    }
+    println!(
+        "active normative batch {batch_id}: {verified}/{required_sections} leaves have section-specific evidence; {} pending",
+        required_sections - verified
+    );
     Ok(())
 }
 

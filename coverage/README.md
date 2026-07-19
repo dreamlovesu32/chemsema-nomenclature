@@ -32,5 +32,9 @@ leaves unmapped at its start. Batch `en-005-p32-p63-preferred-200` contains 200 
 unmapped at its start. Every fixed batch must be bidirectionally verified before handoff;
 mapping, `partial`, and `unsupported` do not count toward its requested delivery size.
 
+Batch `en-006-p63-p73-specialized-250` freezes the next 250 catalog-difference leaves from P-63.5
+through P-73.2.1. It remains active and contributes no completed leaves until every section has
+section-specific normative cases rather than a renamed invocation of a shared family smoke test.
+
 The extractor is a research-time adapter. Python and `pypdf` are not runtime dependencies of the
 Rust library.

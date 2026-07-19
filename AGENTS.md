@@ -141,6 +141,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
   and graph semantics where applicable is not sufficient evidence for an individual completed leaf.
+- Batch `en-006-p63-p73-specialized-250` is frozen but not accepted. A section-specific evidence
+  case must distinguish that leaf's actual rule from adjacent leaves, cite its PDF page, assert a
+  normative forward result, assert inverse semantics or an explicitly justified not-applicable
+  direction, and include a boundary or rejection case. Reusing one family probe under many test
+  names does not clear any en-006 leaf.
 - Normative implementation advances in fixed, explicitly requested batches of previously unmapped
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
   catalog leaves. A normal batch handoff requires the entire requested batch to be strictly complete
