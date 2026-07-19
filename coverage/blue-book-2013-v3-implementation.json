@@ -557,6 +557,7 @@
     {"id":"P-63.3.1","structureToName":"verified","nameToStructure":"verified","note":"Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."},
     {"id":"P-63.3.2","structureToName":"verified","nameToStructure":"verified","note":"Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."},
     {"id":"P-63.4.1","structureToName":"verified","nameToStructure":"verified","note":"Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."},
-    {"id":"P-63.4.2","structureToName":"verified","nameToStructure":"verified","note":"Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."}
+    {"id":"P-63.4.2","structureToName":"verified","nameToStructure":"verified","note":"Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."},
+    {"id":"P-64.1.1","structureToName":"verified","nameToStructure":"verified","note":"The R2C=O ketone definition is an executable graph classifier; butan-2-one roundtrips through the closed ketone suffix grammar, while an aldehydic R=H boundary and terminal -1-one are rejected."}
   ]
 }

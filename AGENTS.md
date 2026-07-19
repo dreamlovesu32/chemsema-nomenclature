@@ -146,6 +146,13 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   normative forward result, assert inverse semantics or an explicitly justified not-applicable
   direction, and include a boundary or rejection case. Reusing one family probe under many test
   names does not clear any en-006 leaf.
+- `researchPdfPage` is only a body-page locator. It does not count as a reviewed citation, an
+  implementation mapping, or completion. A verified en-006 leaf must promote the same visually
+  checked page to `sourcePdfPage` and satisfy all section-specific evidence gates.
+- Ordinary organic structures remain on `ChemicalGraphV1`. P-69 haptic coordination, bridging
+  multicenter bonds, and other non-pairwise interactions require `ChemicalGraphV2`; deleting its
+  `interactions` field or expanding an eta interaction into arbitrary ordinary bonds is not a valid
+  roundtrip. Dative direction and V2 interaction roles are part of graph identity.
 - Normative implementation advances in fixed, explicitly requested batches of previously unmapped
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
   catalog leaves. A normal batch handoff requires the entire requested batch to be strictly complete

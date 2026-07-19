@@ -15,6 +15,7 @@ mod parser;
 pub mod polycycles;
 pub mod preferred;
 pub mod retained_hydrocarbons;
+pub mod specialized;
 
 pub use alkane::name_alkane;
 pub use cyclic::name_hydrocarbon;

@@ -78,6 +78,7 @@ pub(crate) struct IndexedGraph {
     pub atoms: Vec<AtomV1>,
     pub adjacency: Vec<Vec<usize>>,
     bond_kinds: HashMap<(usize, usize), BondKind>,
+    dative_directions: HashMap<(usize, usize), (usize, usize)>,
 }
 
 impl IndexedGraph {
@@ -96,6 +97,7 @@ impl IndexedGraph {
         }
         let mut adjacency = vec![Vec::new(); graph.atoms.len()];
         let mut bond_kinds = HashMap::new();
+        let mut dative_directions = HashMap::new();
         let mut bond_ids = HashSet::new();
         let mut endpoints = HashSet::new();
         for bond in &graph.bonds {
@@ -120,6 +122,31 @@ impl IndexedGraph {
                 return Err(format!("duplicate bond between {} and {}", pair.0, pair.1));
             }
             bond_kinds.insert(pair, bond.kind);
+            match bond.kind {
+                BondKind::Dative => {
+                    let direction = bond
+                        .dative_direction
+                        .as_deref()
+                        .ok_or_else(|| format!("dative bond {} has no direction", bond.id))?;
+                    let forward = format!("{}->{}", bond.atoms[0], bond.atoms[1]);
+                    let reverse = format!("{}->{}", bond.atoms[1], bond.atoms[0]);
+                    let directed = if direction == forward {
+                        (left, right)
+                    } else if direction == reverse {
+                        (right, left)
+                    } else {
+                        return Err(format!(
+                            "dative bond {} direction must cite its two endpoints",
+                            bond.id
+                        ));
+                    };
+                    dative_directions.insert(pair, directed);
+                }
+                _ if bond.dative_direction.is_some() => {
+                    return Err(format!("nondative bond {} has a dative direction", bond.id));
+                }
+                _ => {}
+            }
             adjacency[left].push(right);
             adjacency[right].push(left);
         }
@@ -149,6 +176,7 @@ impl IndexedGraph {
             atoms: graph.atoms.clone(),
             adjacency,
             bond_kinds,
+            dative_directions,
         })
     }
 
@@ -175,28 +203,30 @@ impl IndexedGraph {
         };
         self.bond_kinds.get(&pair).copied()
     }
+
+    fn dative_direction(&self, left: usize, right: usize) -> Option<(usize, usize)> {
+        let pair = if left < right {
+            (left, right)
+        } else {
+            (right, left)
+        };
+        self.dative_directions.get(&pair).copied()
+    }
 }
 
 impl ChemicalGraphV1 {
+    pub(crate) fn validate_without_connectivity(&self) -> Result<(), String> {
+        let _ = IndexedGraph::from_chemical_graph(self)?;
+        Ok(())
+    }
+
     /// Validate the graph container and all reference-level invariants represented by V1.
     pub fn validate(&self) -> Result<(), String> {
         let indexed = IndexedGraph::from_chemical_graph(self)?;
         if self.components.len() == 1 && self.components[0].count == 1 && !indexed.is_connected() {
             return Err("single declared component is disconnected".into());
         }
-        for bond in &self.bonds {
-            match bond.kind {
-                BondKind::Dative if bond.dative_direction.is_none() => {
-                    return Err(format!("dative bond {} has no direction", bond.id));
-                }
-                BondKind::Dative => {}
-                _ if bond.dative_direction.is_some() => {
-                    return Err(format!("nondative bond {} has a dative direction", bond.id));
-                }
-                _ => {}
-            }
-        }
-        Ok(())
+        self.validate_without_connectivity()
     }
 
     /// Exact attributed-graph isomorphism. Atom ids, array order, bond ids, and component ids are
@@ -240,7 +270,11 @@ impl ChemicalGraphV1 {
                     Some(BondKind::Triple) => 3,
                     Some(BondKind::Quadruple) => 4,
                     Some(BondKind::Aromatic) => 5,
-                    Some(BondKind::Dative) => 6,
+                    Some(BondKind::Dative) => match graph.dative_direction(node, *neighbor) {
+                        Some((donor, _)) if donor == node => 6,
+                        Some(_) => 7,
+                        None => 0,
+                    },
                     None => 0,
                 })
                 .collect();
@@ -290,8 +324,19 @@ impl ChemicalGraphV1 {
                     let Some(other_right) = mapped else {
                         return true;
                     };
-                    left.bond_kind(left_node, other_left)
-                        == right.bond_kind(right_node, *other_right)
+                    let left_kind = left.bond_kind(left_node, other_left);
+                    let right_kind = right.bond_kind(right_node, *other_right);
+                    left_kind == right_kind
+                        && (left_kind != Some(BondKind::Dative)
+                            || match (
+                                left.dative_direction(left_node, other_left),
+                                right.dative_direction(right_node, *other_right),
+                            ) {
+                                (Some((left_donor, _)), Some((right_donor, _))) => {
+                                    (left_donor == left_node) == (right_donor == right_node)
+                                }
+                                _ => false,
+                            })
                 });
                 if !compatible {
                     continue;

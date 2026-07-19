@@ -36,5 +36,10 @@ Batch `en-006-p63-p73-specialized-250` freezes the next 250 catalog-difference l
 through P-73.2.1. It remains active and contributes no completed leaves until every section has
 section-specific normative cases rather than a renamed invocation of a shared family smoke test.
 
+All 250 entries now carry a non-crediting `researchPdfPage` locator. It records where review starts;
+it is not an accepted source citation and does not change coverage. Promotion to `verified` requires
+the accepted `sourcePdfPage` to match the visually reviewed locator plus the section-specific
+forward, inverse, and boundary evidence required by `AGENTS.md`.
+
 The extractor is a research-time adapter. Python and `pypdf` are not runtime dependencies of the
 Rust library.

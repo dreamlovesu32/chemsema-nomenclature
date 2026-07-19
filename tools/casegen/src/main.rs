@@ -86,6 +86,8 @@ struct NormativeBatchSection {
     title: String,
     #[serde(default, rename = "sourcePdfPage")]
     source_pdf_page: Option<usize>,
+    #[serde(default, rename = "researchPdfPage")]
+    research_pdf_page: Option<usize>,
     #[serde(default, rename = "evidenceStatus")]
     evidence_status: String,
 }
@@ -312,6 +314,9 @@ fn validate_active_normative_batch(
         .iter()
         .map(|record| (record.id.as_str(), record))
         .collect();
+    let evidence_tests = fs::read_to_string(
+        root.join("crates/chemsema-nomenclature/tests/en006_section_evidence.rs"),
+    )?;
     let mut ids = HashSet::new();
     let mut verified = 0usize;
     for (index, section) in batch.sections.iter().enumerate() {
@@ -333,9 +338,10 @@ fn validate_active_normative_batch(
             "pending" => {
                 if section.source_pdf_page.is_some()
                     || overlay_by_id.contains_key(section.id.as_str())
+                    || !matches!(section.research_pdf_page, Some(543..=814))
                 {
                     return Err(format!(
-                        "pending active-batch section must not claim a page or overlay record: {}",
+                        "pending active-batch section must have a research locator but no accepted citation or overlay record: {}",
                         section.id
                     )
                     .into());
@@ -345,6 +351,35 @@ fn validate_active_normative_batch(
                 if !matches!(section.source_pdf_page, Some(543..=814)) {
                     return Err(format!(
                         "verified active-batch section lacks a valid body-page citation: {}",
+                        section.id
+                    )
+                    .into());
+                }
+                if section.research_pdf_page != section.source_pdf_page {
+                    return Err(format!(
+                        "verified active-batch section citation differs from its reviewed locator: {}",
+                        section.id
+                    )
+                    .into());
+                }
+                let test_symbol = format!(
+                    "en006_{}",
+                    section.id.to_ascii_lowercase().replace(['-', '.'], "_")
+                );
+                if !evidence_tests.contains(&format!("fn {test_symbol}()")) {
+                    return Err(format!(
+                        "verified active-batch section lacks its unique executable evidence test: {}",
+                        section.id
+                    )
+                    .into());
+                }
+                if !ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+                    rule.source_section == section.id
+                        && rule.direction == RuleDirection::Both
+                        && rule.status == RuleStatus::Verified
+                }) {
+                    return Err(format!(
+                        "verified active-batch section lacks a verified bidirectional rule record: {}",
                         section.id
                     )
                     .into());
@@ -375,7 +410,7 @@ fn validate_active_normative_batch(
         }
     }
     println!(
-        "active normative batch {batch_id}: {verified}/{required_sections} leaves have section-specific evidence; {} pending",
+        "active normative batch {batch_id}: {verified}/{required_sections} leaves have section-specific evidence; {} pending; {required_sections}/{required_sections} body-page research locators recorded",
         required_sections - verified
     );
     Ok(())

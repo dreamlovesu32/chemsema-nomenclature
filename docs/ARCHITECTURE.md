@@ -4,6 +4,11 @@ The stable bidirectional structure boundary is specified in
 [`CHEMICAL_GRAPH_V1.zh-CN.md`](CHEMICAL_GRAPH_V1.zh-CN.md). SMILES and editor documents are
 adapters to that graph contract, not the internal naming model.
 
+Structures with haptic coordination, bridging multicenter bonds, or other non-pairwise
+interactions use the versioned extension in
+[`CHEMICAL_GRAPH_V2.zh-CN.md`](CHEMICAL_GRAPH_V2.zh-CN.md). V1 remains the normal organic graph;
+interaction-bearing V2 graphs cannot be silently downgraded.
+
 Executable rule boundaries and the implementation sequence are specified in
 [`RULE_ENGINE_SPEC.zh-CN.md`](RULE_ENGINE_SPEC.zh-CN.md) and
 [`ROADMAP.zh-CN.md`](ROADMAP.zh-CN.md).

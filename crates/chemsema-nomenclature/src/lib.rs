@@ -7,6 +7,7 @@
 pub mod engine;
 pub mod english;
 pub mod graph;
+pub mod graph_v2;
 pub mod rules;
 pub mod smiles;
 

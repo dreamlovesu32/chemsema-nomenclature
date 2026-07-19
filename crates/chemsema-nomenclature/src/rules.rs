@@ -740,6 +740,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     rule("en.iupac2013.p-63.3.2", "P-63.3.2", RuleDirection::Both),
     rule("en.iupac2013.p-63.4.1", "P-63.4.1", RuleDirection::Both),
     rule("en.iupac2013.p-63.4.2", "P-63.4.2", RuleDirection::Both),
+    rule("en.iupac2013.p-64.1.1", "P-64.1.1", RuleDirection::Both),
 ];
 
 const fn rule(

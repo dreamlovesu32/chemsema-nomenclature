@@ -25,10 +25,13 @@ chemsema-nomenclature/test-case/1
 
 ## 3. 结构要求
 
-- `structure.graph` 必须符合 `ChemicalGraphV1`。
+- `structure.graph` 必须符合记录所声明的 `ChemicalGraphV1` 或 `ChemicalGraphV2`；普通有机
+  结构继续使用 V1，只有无法用二中心键无损表示的结构才使用 V2。
 - `structure.representations.smiles` 可以有多个等价表示，但不能替代图。
 - 原子 id 和键 id 只用于引用；验证器必须检查重排不变量。
 - 输入无法无损表达的立体、电荷、同位素或组分信息不得静默丢弃。
+- V2 用例必须把多中心相互作用计入图同构；删除 `interactions` 后得到的 V1 图不能充当
+  往返成功。
 
 ## 4. 断言要求
 
@@ -67,4 +70,3 @@ structure-name-structure-roundtrip-when-covered
 - C1-C10 全部无环饱和烃构造异构体，作为不变量和覆盖探针；
 - 每个结构后续生成原子、键和 SMILES 表示的置换变体；
 - ChEBI 3-star SDF 作为首个真实结构语料，不采用其名称作为金标准。
-
