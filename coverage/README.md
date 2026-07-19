@@ -21,10 +21,11 @@ cargo run -p chemsema-casegen -- validate-coverage
 The command validates the source PDF hash, frozen counts, overlay ids and statuses, and prints the
 strict book percentage.
 
-`batches/` contains fixed twenty-leaf implementation batches drawn from the previously unmapped
-denominator. The active batch is `en-002-p14-p16-fundamentals`: all 20 of its original 1,013 unmapped
-leaves must be bidirectionally verified before handoff. Mapping, `partial`, and `unsupported` do not
-count toward the twenty-section delivery.
+`batches/` contains fixed implementation batches drawn from the previously unmapped denominator.
+The first two immutable historical batches contain twenty leaves each. Starting with
+`en-003-p10-p24-foundation-100`, the active batch size is one hundred: all 100 of its original 993
+unmapped leaves must be bidirectionally verified before handoff. Mapping, `partial`, and
+`unsupported` do not count toward the one-hundred-section delivery.
 
 The extractor is a research-time adapter. Python and `pypdf` are not runtime dependencies of the
 Rust library.

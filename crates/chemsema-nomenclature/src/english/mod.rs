@@ -2,9 +2,12 @@ mod alkane;
 mod cyclic;
 mod functional;
 pub mod fundamentals;
+pub mod general;
 mod halogen;
 pub mod orthography;
+pub mod parent_hydrides;
 mod parser;
+pub mod polycycles;
 
 pub use alkane::name_alkane;
 pub use cyclic::name_hydrocarbon;

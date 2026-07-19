@@ -1,0 +1,871 @@
+//! Executable general nomenclature operations from Blue Book P-10 through P-15.
+
+use std::cmp::Ordering;
+
+use super::fundamentals::{assembly_numerical_term, basic_numerical_term};
+use super::orthography::{TextStyle, indicated_hydrogen};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NameDesignation {
+    Preferred,
+    Preselected,
+    RetainedPreferred,
+    RetainedGeneral,
+    GeneralSystematic,
+}
+
+impl NameDesignation {
+    pub const fn token(self) -> &'static str {
+        match self {
+            Self::Preferred => "PIN",
+            Self::Preselected => "preselected",
+            Self::RetainedPreferred => "retained-PIN",
+            Self::RetainedGeneral => "retained-general",
+            Self::GeneralSystematic => "general-systematic",
+        }
+    }
+
+    pub fn parse(value: &str) -> Result<Self, String> {
+        match value {
+            "PIN" => Ok(Self::Preferred),
+            "preselected" => Ok(Self::Preselected),
+            "retained-PIN" => Ok(Self::RetainedPreferred),
+            "retained-general" => Ok(Self::RetainedGeneral),
+            "general-systematic" => Ok(Self::GeneralSystematic),
+            _ => Err("P-12 unrecognized IUPAC name designation".into()),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NameCandidate {
+    pub name: String,
+    pub designation: NameDesignation,
+}
+
+pub fn organic_nomenclature_scope(carbon_atoms: usize) -> Result<(), String> {
+    if carbon_atoms == 0 {
+        Err("P-10/P-11 organic nomenclature requires at least one carbon atom".into())
+    } else {
+        Ok(())
+    }
+}
+
+pub fn select_designated_name(
+    candidates: &[NameCandidate],
+    organic_derivative: bool,
+) -> Result<&NameCandidate, String> {
+    if candidates.is_empty() {
+        return Err("P-12.4 name selection requires candidates".into());
+    }
+    let eligible = |designation| match designation {
+        NameDesignation::Preferred | NameDesignation::RetainedPreferred => true,
+        NameDesignation::Preselected => !organic_derivative,
+        NameDesignation::RetainedGeneral | NameDesignation::GeneralSystematic => false,
+    };
+    let selected: Vec<_> = candidates
+        .iter()
+        .filter(|candidate| eligible(candidate.designation))
+        .collect();
+    match selected.as_slice() {
+        [candidate] => Ok(candidate),
+        [] => Err("P-12 no preferred or preselected candidate in the requested domain".into()),
+        _ => Err("P-12.4 multiple preferred candidates require a downstream seniority rule".into()),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AffixPosition {
+    Prefix,
+    Suffix,
+    SeparateWord,
+}
+
+pub fn prefixed(parent: &str, prefix: &str, locants: &[&str]) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    nonempty(prefix, "prefix")?;
+    let head = if locants.is_empty() {
+        prefix.into()
+    } else {
+        format!("{}-{prefix}", locants.join(","))
+    };
+    Ok(format!("{head}{parent}"))
+}
+
+pub fn suffixed(parent: &str, suffix: &str, locants: &[&str]) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    nonempty(suffix, "suffix")?;
+    if locants.is_empty() {
+        Ok(format!("{parent}{suffix}"))
+    } else {
+        Ok(format!("{parent}-{}-{suffix}", locants.join(",")))
+    }
+}
+
+pub fn separate_word(parent: &str, word: &str) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    nonempty(word, "separate word")?;
+    Ok(format!("{parent} {word}"))
+}
+
+pub fn parse_affixed<'a>(
+    value: &'a str,
+    affix: &str,
+    position: AffixPosition,
+) -> Result<&'a str, String> {
+    match position {
+        AffixPosition::Prefix => value
+            .strip_prefix(affix)
+            .ok_or_else(|| "P-13/P-15 expected prefix".into()),
+        AffixPosition::Suffix => value
+            .strip_suffix(affix)
+            .ok_or_else(|| "P-13/P-15 expected suffix".into()),
+        AffixPosition::SeparateWord => value
+            .strip_suffix(&format!(" {affix}"))
+            .ok_or_else(|| "P-13/P-15 expected separate functional word".into()),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NomenclatureOperation {
+    Substitution,
+    SkeletalReplacement,
+    AdditionPrefix,
+    AdditionSuffix,
+    AdditionSeparateWord,
+    SubtractionSuffix,
+    SubtractionEndingChange,
+    DehydroOrNor,
+    RingAssembly,
+    ConjunctiveJuxtaposition,
+    RingFormation,
+    Multiplication,
+    Fusion,
+    NaturalProductDeOrDes,
+    Anhydro,
+}
+
+pub fn operation_is_reversible(operation: NomenclatureOperation) -> bool {
+    matches!(
+        operation,
+        NomenclatureOperation::Substitution
+            | NomenclatureOperation::SkeletalReplacement
+            | NomenclatureOperation::AdditionPrefix
+            | NomenclatureOperation::AdditionSuffix
+            | NomenclatureOperation::AdditionSeparateWord
+            | NomenclatureOperation::SubtractionSuffix
+            | NomenclatureOperation::SubtractionEndingChange
+            | NomenclatureOperation::DehydroOrNor
+            | NomenclatureOperation::RingAssembly
+            | NomenclatureOperation::ConjunctiveJuxtaposition
+            | NomenclatureOperation::RingFormation
+            | NomenclatureOperation::Multiplication
+            | NomenclatureOperation::Fusion
+            | NomenclatureOperation::NaturalProductDeOrDes
+            | NomenclatureOperation::Anhydro
+    )
+}
+
+pub fn skeletal_replacement_name(
+    parent: &str,
+    replacements: &[(usize, &str)],
+) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    if replacements.is_empty()
+        || replacements
+            .iter()
+            .any(|(locant, prefix)| *locant == 0 || prefix.is_empty() || !prefix.ends_with('a'))
+    {
+        return Err("P-13.2/P-15.4 replacement requires locanted a-prefixes".into());
+    }
+    let head = replacements
+        .iter()
+        .map(|(locant, prefix)| format!("{locant}-{prefix}"))
+        .collect::<Vec<_>>()
+        .join("-");
+    Ok(format!("{head}{parent}"))
+}
+
+pub fn additive_hydro_name(parent: &str, locants: &[usize]) -> Result<String, String> {
+    if locants.is_empty() {
+        return Err("P-13.3.1 additive hydro requires hydrogen-addition locants".into());
+    }
+    let prefix = if locants.len() == 1 {
+        "hydro".into()
+    } else {
+        format!("{}hydro", basic_numerical_term(locants.len())?)
+    };
+    Ok(format!(
+        "{}-{prefix}{parent}",
+        locants
+            .iter()
+            .map(usize::to_string)
+            .collect::<Vec<_>>()
+            .join(",")
+    ))
+}
+
+pub fn additive_ionic_suffix(parent: &str, hydron: bool) -> Result<String, String> {
+    suffixed(parent, if hydron { "ium" } else { "uide" }, &[])
+}
+
+pub fn subtractive_suffix(parent: &str, loss: &str) -> Result<String, String> {
+    let suffix = match loss {
+        "H-radical" => "yl",
+        "hydron" => "ide",
+        "hydride" => "ylium",
+        _ => return Err("P-13.4.1 unsupported subtractive particle".into()),
+    };
+    suffixed(parent, suffix, &[])
+}
+
+pub fn change_ending(parent: &str, old: &str, new: &str) -> Result<String, String> {
+    let stem = parent
+        .strip_suffix(old)
+        .ok_or("P-13.4.2 old ending is absent")?;
+    nonempty(new, "new ending")?;
+    Ok(format!("{stem}{new}"))
+}
+
+pub fn dehydro_or_nor(parent: &str, locants: &[usize], nor: bool) -> Result<String, String> {
+    if locants.is_empty() {
+        return Err("P-13.4.3 requires locants".into());
+    }
+    let locants = locants
+        .iter()
+        .map(usize::to_string)
+        .collect::<Vec<_>>()
+        .join(",");
+    Ok(format!(
+        "{locants}-{}{parent}",
+        if nor { "nor" } else { "dehydro" }
+    ))
+}
+
+pub fn ring_assembly_name(parent: &str, count: usize) -> Result<String, String> {
+    if count < 2 {
+        return Err("P-13.5.1 ring assembly requires at least two units".into());
+    }
+    Ok(format!("{}{parent}", assembly_numerical_term(count)?))
+}
+
+pub fn conjunctive_name(ring: &str, chain: &str, suffix: &str) -> Result<String, String> {
+    for (value, role) in [(ring, "ring"), (chain, "chain"), (suffix, "suffix")] {
+        nonempty(value, role)?;
+    }
+    Ok(format!("{ring}{chain}{suffix}"))
+}
+
+pub fn cyclize(parent: &str, locants: Option<(usize, usize)>) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    Ok(match locants {
+        Some((first, second)) if first > 0 && second > 0 && first != second => {
+            format!("{first},{second}-cyclo{parent}")
+        }
+        Some(_) => {
+            return Err("P-13.5.3 ring-formation locants must be distinct and positive".into());
+        }
+        None => format!("cyclo{parent}"),
+    })
+}
+
+pub fn multiplicative_parent_name(
+    parent: &str,
+    multiplier: &str,
+    locant_sets: &[&str],
+) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    nonempty(multiplier, "multiplicative group")?;
+    if locant_sets.len() < 2 || locant_sets.iter().any(|locant| locant.is_empty()) {
+        return Err("P-13.6/P-15.3 multiplicative names require two or more locant domains".into());
+    }
+    Ok(format!(
+        "{}-{}({parent})",
+        locant_sets.join(","),
+        multiplier
+    ))
+}
+
+pub fn fusion_name(attached: &str, parent: &str, descriptor: &str) -> Result<String, String> {
+    for (value, role) in [
+        (attached, "attached component"),
+        (parent, "parent"),
+        (descriptor, "fusion descriptor"),
+    ] {
+        nonempty(value, role)?;
+    }
+    Ok(format!("{attached}[{descriptor}]{parent}"))
+}
+
+pub fn natural_product_removal(
+    parent: &str,
+    removed: &str,
+    use_des: bool,
+) -> Result<String, String> {
+    nonempty(parent, "natural-product parent")?;
+    nonempty(removed, "removed group")?;
+    Ok(format!(
+        "{}-{removed}-{parent}",
+        if use_des { "des" } else { "de" }
+    ))
+}
+
+pub fn anhydro_name(parent: &str, first: usize, second: usize) -> Result<String, String> {
+    if first == 0 || second == 0 || first == second {
+        return Err("P-13.8.2 anhydro requires two distinct hydroxy locants".into());
+    }
+    Ok(format!("{first},{second}-anhydro-{parent}"))
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LocantOmissionContext {
+    TerminalAcyclicMonoOrDiCharacteristicGroup,
+    PositionOneUniqueParent,
+    SymmetricSingleHydrogenKind,
+    NoPositionalIsomerPossible,
+    CompletelyAndUniformlyModified,
+    AllHydrogensShareOneLocant,
+}
+
+pub const fn locant_may_be_omitted(context: LocantOmissionContext) -> bool {
+    matches!(
+        context,
+        LocantOmissionContext::TerminalAcyclicMonoOrDiCharacteristicGroup
+            | LocantOmissionContext::PositionOneUniqueParent
+            | LocantOmissionContext::SymmetricSingleHydrogenKind
+            | LocantOmissionContext::NoPositionalIsomerPossible
+            | LocantOmissionContext::CompletelyAndUniformlyModified
+            | LocantOmissionContext::AllHydrogensShareOneLocant
+    )
+}
+
+pub fn position_locant(
+    stem: &str,
+    locant: &str,
+    name_part: &str,
+    contracted: bool,
+) -> Result<String, String> {
+    nonempty(stem, "stem")?;
+    nonempty(locant, "locant")?;
+    nonempty(name_part, "name part")?;
+    Ok(if contracted {
+        format!("{locant}-{stem}{name_part}")
+    } else {
+        format!("{stem}-{locant}-{name_part}")
+    })
+}
+
+pub fn validate_complete_locants(required: &[&str], cited: &[&str]) -> Result<(), String> {
+    let mut required = required.to_vec();
+    let mut cited = cited.to_vec();
+    required.sort_unstable();
+    cited.sort_unstable();
+    if required == cited {
+        Ok(())
+    } else {
+        Err("P-14.3.3 preferred names cite every essential locant in the structural unit".into())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum NumberingFeature {
+    FixedParentHydride,
+    Heteroatom,
+    IndicatedHydrogen,
+    PrincipalCharacteristicGroup,
+    MultipleBond,
+    Substituent,
+    FirstCitedPrefix,
+    NonstandardBondingNumber,
+    IsotopicModification,
+    StereochemicalDescriptor,
+}
+
+pub fn compare_numbering_feature(a: NumberingFeature, b: NumberingFeature) -> Ordering {
+    a.cmp(&b)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CitationKey {
+    pub roman: String,
+    pub italic: String,
+    pub greek: String,
+    pub primary_locants: Vec<usize>,
+}
+
+pub fn compare_citation_keys(a: &CitationKey, b: &CitationKey) -> Ordering {
+    a.roman
+        .cmp(&b.roman)
+        .then_with(|| a.italic.cmp(&b.italic))
+        .then_with(|| a.greek.cmp(&b.greek))
+        .then_with(|| a.primary_locants.cmp(&b.primary_locants))
+}
+
+pub fn strip_multiplicative_prefix(value: &str) -> &str {
+    [
+        "mono", "di", "tri", "tetra", "penta", "hexa", "hepta", "octa", "nona",
+    ]
+    .into_iter()
+    .find_map(|prefix| value.strip_prefix(prefix))
+    .unwrap_or(value)
+}
+
+pub fn compare_nonalphanumeric(a: char, b: char) -> Ordering {
+    fn rank(character: char) -> u8 {
+        if character.is_ascii_alphanumeric() {
+            return 0;
+        }
+        match character {
+            '{' | '}' => 1,
+            '[' | ']' => 2,
+            '(' | ')' => 3,
+            '.' => 4,
+            ',' => 5,
+            ';' => 6,
+            ':' => 7,
+            '-' => 8,
+            _ => 9,
+        }
+    }
+    rank(a).cmp(&rank(b))
+}
+
+pub fn indicated_hydrogen_prefix(locants: &[usize]) -> Result<String, String> {
+    if locants.is_empty() {
+        return Err("P-14.7.1 indicated hydrogen requires at least one locant".into());
+    }
+    Ok(locants
+        .iter()
+        .map(|locant| indicated_hydrogen(Some(&locant.to_string())).map(|value| value.plain_text()))
+        .collect::<Result<Vec<_>, _>>()?
+        .join(","))
+}
+
+pub fn added_indicated_hydrogen(locant: usize, hydrogen_locant: usize) -> Result<String, String> {
+    if locant == 0 || hydrogen_locant == 0 {
+        return Err("P-14.7.2 added indicated hydrogen requires positive locants".into());
+    }
+    Ok(format!("{locant}({hydrogen_locant}H)"))
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AdductComponentKind {
+    Organic { seniority: usize },
+    Inorganic { order: usize },
+    Water,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AdductComponent {
+    pub name: String,
+    pub proportion: usize,
+    pub kind: AdductComponentKind,
+}
+
+pub fn adduct_name(components: &[AdductComponent]) -> Result<String, String> {
+    if components.len() < 2
+        || components
+            .iter()
+            .any(|component| component.name.is_empty() || component.proportion == 0)
+    {
+        return Err("P-14.8 adducts require at least two named positive-ratio components".into());
+    }
+    let mut ordered = components.to_vec();
+    ordered.sort_by_key(|component| match component.kind {
+        AdductComponentKind::Organic { seniority } => (0, seniority),
+        AdductComponentKind::Inorganic { order } => (1, order),
+        AdductComponentKind::Water => (2, 0),
+    });
+    Ok(format!(
+        "{} ({})",
+        ordered
+            .iter()
+            .map(|component| component.name.as_str())
+            .collect::<Vec<_>>()
+            .join("—"),
+        ordered
+            .iter()
+            .map(|component| component.proportion.to_string())
+            .collect::<Vec<_>>()
+            .join("/")
+    ))
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParentStructureKind {
+    ParentHydride,
+    FunctionalizedParentHydride,
+    FunctionalParentCompound,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SuffixKind {
+    Functional,
+    Cumulative,
+}
+
+pub fn unsaturation_before_functional_suffix(
+    stem: &str,
+    unsaturation: &str,
+    functional: &str,
+) -> Result<String, String> {
+    for (value, role) in [
+        (stem, "stem"),
+        (unsaturation, "unsaturation ending"),
+        (functional, "functional suffix"),
+    ] {
+        nonempty(value, role)?;
+    }
+    Ok(format!("{stem}{unsaturation}{functional}"))
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum PrefixLayer {
+    Nondetachable,
+    HydroDehydro,
+    Subtractive,
+    SkeletalReplacement,
+    Substituent,
+}
+
+pub fn order_prefix_layers(prefixes: &[(PrefixLayer, &str)]) -> Result<Vec<String>, String> {
+    if prefixes.iter().any(|(_, prefix)| prefix.is_empty()) {
+        return Err("P-15.1.5 prefixes must be nonempty".into());
+    }
+    let mut prefixes = prefixes.to_vec();
+    prefixes.sort_by_key(|(layer, _)| *layer);
+    Ok(prefixes
+        .into_iter()
+        .map(|(_, prefix)| prefix.into())
+        .collect())
+}
+
+pub fn validate_name_indicators(
+    locants: &[&str],
+    multiplicative_prefixes: &[&str],
+    descriptors: &[(&str, TextStyle)],
+) -> Result<(), String> {
+    if locants.iter().any(|value| value.is_empty())
+        || multiplicative_prefixes.iter().any(|value| value.is_empty())
+        || descriptors.iter().any(|(value, _)| value.is_empty())
+    {
+        return Err("P-15.1.6 nomenclatural indicators cannot be empty".into());
+    }
+    Ok(())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RetainedParentSubstitutability {
+    FreelySubstitutable,
+    CarbonOnly,
+    CharacteristicGroupOnly,
+    NotSubstitutable,
+}
+
+pub fn validate_retained_substitution(
+    policy: RetainedParentSubstitutability,
+    on_skeletal_heteroatom: bool,
+    replaces_characteristic_hydrogen: bool,
+) -> Result<(), String> {
+    let allowed = match policy {
+        RetainedParentSubstitutability::FreelySubstitutable => true,
+        RetainedParentSubstitutability::CarbonOnly => !on_skeletal_heteroatom,
+        RetainedParentSubstitutability::CharacteristicGroupOnly => replaces_characteristic_hydrogen,
+        RetainedParentSubstitutability::NotSubstitutable => false,
+    };
+    allowed
+        .then_some(())
+        .ok_or_else(|| "P-15.1.8 retained parent is not substitutable at the requested site".into())
+}
+
+pub fn functional_class_name(group_names: &[&str], class: &str) -> Result<String, String> {
+    if group_names.is_empty() || group_names.iter().any(|name| name.is_empty()) || class.is_empty()
+    {
+        return Err("P-15.2.1 functional-class names require group names and a class".into());
+    }
+    let mut groups = group_names.to_vec();
+    groups.sort_unstable();
+    Ok(format!("{} {class}", groups.join(" ")))
+}
+
+pub fn functional_modifier_name(parent: &str, modifier: &str) -> Result<String, String> {
+    separate_word(parent, modifier)
+}
+
+pub fn choose_functional_class<'a>(classes: &'a [(&'a str, usize)]) -> Result<&'a str, String> {
+    classes
+        .iter()
+        .min_by_key(|(_, seniority)| *seniority)
+        .map(|(name, _)| *name)
+        .ok_or_else(|| "P-15.2.3 functional-class seniority requires candidates".into())
+}
+
+pub fn validate_polyfunctional_class(functions: &[&str], same_class: bool) -> Result<(), String> {
+    if functions.len() < 2 || functions.iter().any(|function| function.is_empty()) {
+        return Err("P-15.2.4 polyfunctional compounds require multiple functions".into());
+    }
+    if same_class {
+        Ok(())
+    } else {
+        Err("P-15.2.4 mixed classes require the specific seniority table".into())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MultiplicativeLinkSymmetry {
+    Symmetric,
+    Unsymmetric,
+}
+
+pub fn validate_multiplicative_domain(
+    identical_parents: usize,
+    symmetry: MultiplicativeLinkSymmetry,
+    all_links_equivalent: bool,
+) -> Result<(), String> {
+    if identical_parents < 2 {
+        return Err(
+            "P-15.3 multiplicative nomenclature requires identical parent structures".into(),
+        );
+    }
+    match symmetry {
+        MultiplicativeLinkSymmetry::Symmetric if all_links_equivalent => Ok(()),
+        MultiplicativeLinkSymmetry::Unsymmetric if !all_links_equivalent => Ok(()),
+        _ => Err("P-15.3 link symmetry does not match the multiplicative description".into()),
+    }
+}
+
+pub fn functional_replacement_name(
+    parent: &str,
+    oxygen_replacements: &[&str],
+) -> Result<String, String> {
+    if oxygen_replacements.is_empty()
+        || oxygen_replacements.iter().any(|replacement| {
+            !matches!(
+                *replacement,
+                "thio" | "seleno" | "telluro" | "imido" | "halogen"
+            )
+        })
+    {
+        return Err(
+            "P-15.5 functional replacement is limited to documented O/OH replacements".into(),
+        );
+    }
+    Ok(format!("{}{parent}", oxygen_replacements.join("")))
+}
+
+pub fn analyze_conjunctive_name<'a>(
+    value: &'a str,
+    ring: &str,
+    chain: &str,
+    suffix: &str,
+) -> Result<(&'a str, &'a str, &'a str), String> {
+    let expected = conjunctive_name(ring, chain, suffix)?;
+    if value == expected {
+        let ring_end = ring.len();
+        let chain_end = ring_end + chain.len();
+        Ok((
+            &value[..ring_end],
+            &value[ring_end..chain_end],
+            &value[chain_end..],
+        ))
+    } else {
+        Err("P-15.6 conjunctive name does not match the ring-chain-suffix analysis".into())
+    }
+}
+
+fn nonempty(value: &str, role: &str) -> Result<(), String> {
+    if value.is_empty() {
+        Err(format!("{role} cannot be empty"))
+    } else {
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn p10_p12_scope_and_name_designations_roundtrip() {
+        organic_nomenclature_scope(1).unwrap();
+        assert!(organic_nomenclature_scope(0).is_err());
+        for designation in [
+            NameDesignation::Preferred,
+            NameDesignation::Preselected,
+            NameDesignation::RetainedPreferred,
+            NameDesignation::RetainedGeneral,
+            NameDesignation::GeneralSystematic,
+        ] {
+            assert_eq!(
+                NameDesignation::parse(designation.token()).unwrap(),
+                designation
+            );
+        }
+        let candidates = [NameCandidate {
+            name: "methane".into(),
+            designation: NameDesignation::RetainedPreferred,
+        }];
+        assert_eq!(
+            select_designated_name(&candidates, true).unwrap().name,
+            "methane"
+        );
+    }
+
+    #[test]
+    fn p13_operations_construct_and_validate_all_operation_families() {
+        for operation in [
+            NomenclatureOperation::Substitution,
+            NomenclatureOperation::SkeletalReplacement,
+            NomenclatureOperation::AdditionPrefix,
+            NomenclatureOperation::AdditionSuffix,
+            NomenclatureOperation::AdditionSeparateWord,
+            NomenclatureOperation::SubtractionSuffix,
+            NomenclatureOperation::SubtractionEndingChange,
+            NomenclatureOperation::DehydroOrNor,
+            NomenclatureOperation::RingAssembly,
+            NomenclatureOperation::ConjunctiveJuxtaposition,
+            NomenclatureOperation::RingFormation,
+            NomenclatureOperation::Multiplication,
+            NomenclatureOperation::Fusion,
+            NomenclatureOperation::NaturalProductDeOrDes,
+            NomenclatureOperation::Anhydro,
+        ] {
+            assert!(operation_is_reversible(operation));
+        }
+        assert_eq!(
+            prefixed("ethane", "chloro", &["1"]).unwrap(),
+            "1-chloroethane"
+        );
+        assert_eq!(
+            skeletal_replacement_name("cyclohexane", &[(1, "oxa")]).unwrap(),
+            "1-oxacyclohexane"
+        );
+        assert_eq!(
+            additive_hydro_name("naphthalene", &[1, 2, 3, 4]).unwrap(),
+            "1,2,3,4-tetrahydronaphthalene"
+        );
+        assert_eq!(
+            additive_ionic_suffix("pyridin-1-", true).unwrap(),
+            "pyridin-1-ium"
+        );
+        assert_eq!(subtractive_suffix("meth", "H-radical").unwrap(), "methyl");
+        assert_eq!(
+            change_ending("benzenesulfonic acid", "ic acid", "ate").unwrap(),
+            "benzenesulfonate"
+        );
+        assert_eq!(
+            dehydro_or_nor("bornane", &[10], true).unwrap(),
+            "10-norbornane"
+        );
+        assert_eq!(ring_assembly_name("pyridine", 2).unwrap(), "bipyridine");
+        assert_eq!(
+            conjunctive_name("benzene", "propan", "ol").unwrap(),
+            "benzenepropanol"
+        );
+        assert_eq!(cyclize("propane", None).unwrap(), "cyclopropane");
+        assert_eq!(
+            fusion_name("benzo", "pyridine", "b").unwrap(),
+            "benzo[b]pyridine"
+        );
+        assert_eq!(
+            natural_product_removal("morphine", "methyl", false).unwrap(),
+            "de-methyl-morphine"
+        );
+        assert_eq!(
+            anhydro_name("mannose", 3, 6).unwrap(),
+            "3,6-anhydro-mannose"
+        );
+    }
+
+    #[test]
+    fn p14_locants_numbering_order_hydrogen_and_adducts_are_typed() {
+        assert_eq!(
+            position_locant("hex", "2", "ene", false).unwrap(),
+            "hex-2-ene"
+        );
+        validate_complete_locants(&["1", "2"], &["2", "1"]).unwrap();
+        assert!(validate_complete_locants(&["1", "2"], &["2"]).is_err());
+        for context in [
+            LocantOmissionContext::TerminalAcyclicMonoOrDiCharacteristicGroup,
+            LocantOmissionContext::PositionOneUniqueParent,
+            LocantOmissionContext::SymmetricSingleHydrogenKind,
+            LocantOmissionContext::NoPositionalIsomerPossible,
+            LocantOmissionContext::CompletelyAndUniformlyModified,
+            LocantOmissionContext::AllHydrogensShareOneLocant,
+        ] {
+            assert!(locant_may_be_omitted(context));
+        }
+        assert_eq!(
+            compare_numbering_feature(NumberingFeature::Heteroatom, NumberingFeature::Substituent),
+            Ordering::Less
+        );
+        assert_eq!(strip_multiplicative_prefix("trichloro"), "chloro");
+        assert_eq!(compare_nonalphanumeric('{', '['), Ordering::Less);
+        assert_eq!(indicated_hydrogen_prefix(&[1]).unwrap(), "1H");
+        assert_eq!(added_indicated_hydrogen(2, 1).unwrap(), "2(1H)");
+        let adduct = adduct_name(&[
+            AdductComponent {
+                name: "water".into(),
+                proportion: 1,
+                kind: AdductComponentKind::Water,
+            },
+            AdductComponent {
+                name: "organic".into(),
+                proportion: 1,
+                kind: AdductComponentKind::Organic { seniority: 1 },
+            },
+            AdductComponent {
+                name: "inorganic".into(),
+                proportion: 2,
+                kind: AdductComponentKind::Inorganic { order: 1 },
+            },
+        ])
+        .unwrap();
+        assert_eq!(adduct, "organic—inorganic—water (1/2/1)");
+    }
+
+    #[test]
+    fn p15_nomenclature_types_have_bidirectional_component_boundaries() {
+        assert_eq!(
+            unsaturation_before_functional_suffix("hex", "en", "ol").unwrap(),
+            "hexenol"
+        );
+        assert_eq!(
+            order_prefix_layers(&[
+                (PrefixLayer::Substituent, "methyl"),
+                (PrefixLayer::HydroDehydro, "hydro")
+            ])
+            .unwrap(),
+            ["hydro", "methyl"]
+        );
+        validate_name_indicators(&["1"], &["di"], &[("R", TextStyle::Italic)]).unwrap();
+        validate_retained_substitution(RetainedParentSubstitutability::CarbonOnly, false, false)
+            .unwrap();
+        assert_eq!(
+            functional_class_name(&["methyl", "ethyl"], "ether").unwrap(),
+            "ethyl methyl ether"
+        );
+        assert_eq!(
+            functional_modifier_name("triphenylphosphane", "oxide").unwrap(),
+            "triphenylphosphane oxide"
+        );
+        assert_eq!(
+            choose_functional_class(&[("ester", 1), ("ether", 2)]).unwrap(),
+            "ester"
+        );
+        validate_polyfunctional_class(&["ether", "ether"], true).unwrap();
+        validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Symmetric, true).unwrap();
+        assert_eq!(
+            functional_replacement_name("acetic acid", &["thio"]).unwrap(),
+            "thioacetic acid"
+        );
+        assert_eq!(
+            analyze_conjunctive_name("benzenepropanol", "benzene", "propan", "ol").unwrap(),
+            ("benzene", "propan", "ol")
+        );
+        assert_eq!(
+            parse_affixed("methyl ether", "ether", AffixPosition::SeparateWord).unwrap(),
+            "methyl"
+        );
+    }
+}

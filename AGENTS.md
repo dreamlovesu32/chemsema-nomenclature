@@ -121,11 +121,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
   report zero increase rather than manufacturing progress.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
-- Normative implementation advances in fixed batches of exactly twenty previously unmapped leaf
-  sections. Record each batch under `coverage/batches/` and validate that all ids are unique catalog
-  leaves. A normal batch handoff requires all twenty to be strictly complete in both directions;
-  mapping, `partial`, or `unsupported` records do not count toward the requested twenty-section
-  delivery. Report batch progress as `20 / unmapped-at-batch-start` only after the 20/20 strict gate.
+- Normative implementation now advances in fixed batches of exactly one hundred previously unmapped
+  leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
+  catalog leaves. A normal batch handoff requires all one hundred to be strictly complete in both
+  directions; mapping, `partial`, or `unsupported` records do not count toward the requested
+  one-hundred-section delivery. Report batch progress as `100 / unmapped-at-batch-start` only after
+  the 100/100 strict gate. The earlier twenty-section batch files remain immutable history.
 - The final stage remains complete bidirectional implementation of both frozen normative documents.
   Do not append a later implementation milestone that weakens or bypasses that completion gate.
 

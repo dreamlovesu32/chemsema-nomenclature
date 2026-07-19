@@ -225,17 +225,17 @@ fn validate_active_batch(
     leaf_ids: &HashSet<&str>,
     overlay: &NormativeImplementationOverlay,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let path = root.join("coverage/batches/en-002-p14-p16-fundamentals.json");
+    let path = root.join("coverage/batches/en-003-p10-p24-foundation-100.json");
     let batch: NormativeBatch = serde_json::from_reader(BufReader::new(File::open(path)?))?;
     if batch.schema != "chemsema-nomenclature/normative-batch/1"
-        || batch.id != "en-002-p14-p16-fundamentals"
+        || batch.id != "en-003-p10-p24-foundation-100"
         || batch.language != "en"
         || batch.document != "IUPAC Blue Book 2013 V3"
-        || batch.baseline_unmapped_denominator != 1013
+        || batch.baseline_unmapped_denominator != 993
         || batch.target.is_empty()
-        || batch.sections.len() != 20
+        || batch.sections.len() != 100
     {
-        return Err("invalid active twenty-section batch metadata".into());
+        return Err("invalid active one-hundred-section batch metadata".into());
     }
     let overlay_by_id: BTreeMap<&str, &NormativeImplementationRecord> = overlay
         .records
@@ -276,10 +276,10 @@ fn validate_active_batch(
         }
     }
     println!(
-        "active batch {}: 20/{} previously-unmapped leaves processed ({:.3}%); {complete}/20 strictly complete",
+        "active batch {}: 100/{} previously-unmapped leaves processed ({:.3}%); {complete}/100 strictly complete",
         batch.id,
         batch.baseline_unmapped_denominator,
-        20.0 * 100.0 / batch.baseline_unmapped_denominator as f64
+        100.0 * 100.0 / batch.baseline_unmapped_denominator as f64
     );
     Ok(())
 }
