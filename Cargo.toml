@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/chemsema-nomenclature"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.97"
+version = "0.0.0"
+

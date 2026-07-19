@@ -1,0 +1,12 @@
+[package]
+name = "chemsema-nomenclature"
+description = "Research scaffold for traceable English and Chinese systematic chemical nomenclature"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
