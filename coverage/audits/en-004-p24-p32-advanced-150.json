@@ -1,0 +1,273 @@
+{
+  "schema": "chemsema-nomenclature/normative-batch-audit/1",
+  "batch": "en-004-p24-p32-advanced-150",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "reviewedOn": "2026-07-20",
+  "testFile": "crates/chemsema-nomenclature/tests/en004_section_evidence.rs",
+  "testPrefix": "en004_",
+  "reviewPolicy": "Every selected leaf was reread in the local source PDF. Each leaf belongs to exactly one implementation group, has a uniquely named executable evidence test, and exposes the listed typed Rust API. Definitions and introductions are executable domain contracts; naming operations have construction and inverse parsing or graph validation evidence, including rejection cases and order-independent comparison.",
+  "groups": [
+    {
+      "id": "advanced-spiro",
+      "sections": [
+        "P-24.2.4",
+        "P-24.3.1",
+        "P-24.3.2",
+        "P-24.3.3",
+        "P-24.3.4",
+        "P-24.4.1",
+        "P-24.4.2",
+        "P-24.4.3",
+        "P-24.5.1",
+        "P-24.5.2",
+        "P-24.5.3",
+        "P-24.5.4",
+        "P-24.6.1",
+        "P-24.7.1",
+        "P-24.7.2",
+        "P-24.7.3",
+        "P-24.7.4",
+        "P-24.8.1",
+        "P-24.8.2",
+        "P-24.8.3",
+        "P-24.8.4",
+        "P-24.8.5",
+        "P-24.8.6"
+      ],
+      "sourcePdfPages": [
+        174,
+        189
+      ],
+      "publicApis": [
+        "AdvancedSpiroSystem::render",
+        "AdvancedSpiroSystem::parse",
+        "spiro_fuse_graphs",
+        "compare_locant_sets",
+        "order_spiro_components",
+        "NonstandardSpiroAtom::validate"
+      ]
+    },
+    {
+      "id": "fused-and-bridged-rings",
+      "sections": [
+        "P-25.0",
+        "P-25.1.1",
+        "P-25.1.2.1",
+        "P-25.1.2.2",
+        "P-25.1.2.3",
+        "P-25.1.2.4",
+        "P-25.1.2.5",
+        "P-25.1.2.6",
+        "P-25.1.2.7",
+        "P-25.2.1",
+        "P-25.2.2.1",
+        "P-25.2.2.2",
+        "P-25.2.2.3",
+        "P-25.2.2.4",
+        "P-25.3.1",
+        "P-25.3.2",
+        "P-25.3.3",
+        "P-25.3.4.1",
+        "P-25.3.4.2.1",
+        "P-25.3.4.2.2",
+        "P-25.3.4.2.3",
+        "P-25.3.4.2.4",
+        "P-25.3.5",
+        "P-25.3.6",
+        "P-25.3.7",
+        "P-25.3.8",
+        "P-25.4.1",
+        "P-25.4.2.1",
+        "P-25.4.2.2",
+        "P-25.4.2.3",
+        "P-25.4.3",
+        "P-25.4.4",
+        "P-25.4.5",
+        "P-25.5.1",
+        "P-25.5.2",
+        "P-25.5.3",
+        "P-25.6",
+        "P-25.7.1",
+        "P-25.7.2",
+        "P-25.8.1",
+        "P-25.8.2"
+      ],
+      "sourcePdfPages": [
+        190,
+        260
+      ],
+      "publicApis": [
+        "FusedRingName::render",
+        "FusedRingName::parse",
+        "ortho_fuse_graphs",
+        "compare_fused_parent_candidates",
+        "BridgePrefix::render",
+        "number_bridge_atoms",
+        "delta_descriptor"
+      ]
+    },
+    {
+      "id": "phane",
+      "sections": [
+        "P-26.0",
+        "P-26.1.1",
+        "P-26.1.2",
+        "P-26.1.3",
+        "P-26.1.4",
+        "P-26.1.5",
+        "P-26.1.6",
+        "P-26.2.1",
+        "P-26.2.2",
+        "P-26.2.3",
+        "P-26.3.1",
+        "P-26.3.2",
+        "P-26.4.1",
+        "P-26.4.2",
+        "P-26.4.3",
+        "P-26.5.1",
+        "P-26.5.2",
+        "P-26.5.3",
+        "P-26.5.4",
+        "P-26.6"
+      ],
+      "sourcePdfPages": [
+        261,
+        277
+      ],
+      "publicApis": [
+        "SimplifiedPhaneSkeleton::name",
+        "amplification_prefix",
+        "PhaneParentName::render",
+        "PhaneParentName::parse",
+        "amplify_phane_superatom",
+        "compare_composite_phane_locants"
+      ]
+    },
+    {
+      "id": "fullerenes",
+      "sections": [
+        "P-27.0",
+        "P-27.1.1",
+        "P-27.1.2",
+        "P-27.1.3",
+        "P-27.2.1",
+        "P-27.2.2",
+        "P-27.2.3",
+        "P-27.3",
+        "P-27.4.0",
+        "P-27.4.1",
+        "P-27.4.2",
+        "P-27.4.3",
+        "P-27.4.4",
+        "P-27.4.5",
+        "P-27.5.1",
+        "P-27.5.2",
+        "P-27.6.1",
+        "P-27.6.2",
+        "P-27.6.3",
+        "P-27.7"
+      ],
+      "sourcePdfPages": [
+        277,
+        288
+      ],
+      "publicApis": [
+        "FullereneParent::render",
+        "FullereneParent::parse",
+        "FullereneOperation::render",
+        "FullereneOperation::parse",
+        "render_modified_fullerene",
+        "apply_fullerene_graph_operation"
+      ]
+    },
+    {
+      "id": "ring-assemblies",
+      "sections": [
+        "P-28.0",
+        "P-28.1",
+        "P-28.2.1",
+        "P-28.2.2",
+        "P-28.2.3",
+        "P-28.3.1",
+        "P-28.3.2",
+        "P-28.4.1",
+        "P-28.4.2",
+        "P-28.5",
+        "P-28.6",
+        "P-28.7"
+      ],
+      "sourcePdfPages": [
+        288,
+        296
+      ],
+      "publicApis": [
+        "RingAssembly::validate",
+        "RingAssembly::graph",
+        "RingAssembly::name"
+      ]
+    },
+    {
+      "id": "substituent-prefixes",
+      "sections": [
+        "P-29.0",
+        "P-29.1.1",
+        "P-29.1.2",
+        "P-29.1.3",
+        "P-29.2",
+        "P-29.3.1",
+        "P-29.3.2",
+        "P-29.3.3",
+        "P-29.3.4",
+        "P-29.3.5",
+        "P-29.3.6",
+        "P-29.4.1",
+        "P-29.4.2",
+        "P-29.5.1",
+        "P-29.5.2",
+        "P-29.6.1",
+        "P-29.6.2",
+        "P-29.6.3"
+      ],
+      "sourcePdfPages": [
+        296,
+        312
+      ],
+      "publicApis": [
+        "SubstituentPrefix::render",
+        "SubstituentPrefix::parse",
+        "SubstituentPrefix::graph"
+      ]
+    },
+    {
+      "id": "hydrogenation-and-unsaturation",
+      "sections": [
+        "P-30",
+        "P-31.0",
+        "P-31.1.5",
+        "P-31.1.6",
+        "P-31.1.7",
+        "P-31.2.1",
+        "P-31.2.2",
+        "P-31.2.3.1",
+        "P-31.2.3.2",
+        "P-31.2.3.3.1",
+        "P-31.2.3.3.2",
+        "P-31.2.3.3.3",
+        "P-31.2.3.3.4",
+        "P-31.2.3.3.5",
+        "P-31.2.4",
+        "P-32.0"
+      ],
+      "sourcePdfPages": [
+        314,
+        335
+      ],
+      "publicApis": [
+        "unsaturation_ending",
+        "hydrogenation_prefix",
+        "parse_hydrogenation_prefix",
+        "modify_hydrogenation_graph"
+      ]
+    }
+  ]
+}

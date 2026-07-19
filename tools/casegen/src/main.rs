@@ -238,33 +238,54 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
             denominator - reviewed
         );
     }
-    validate_active_batch(&root, &leaf_ids, &overlay)?;
+    validate_normative_batch(
+        &root,
+        &leaf_ids,
+        &overlay,
+        "en-003-p10-p24-foundation-100",
+        993,
+        100,
+        "en003_",
+    )?;
+    validate_normative_batch(
+        &root,
+        &leaf_ids,
+        &overlay,
+        "en-004-p24-p32-advanced-150",
+        893,
+        150,
+        "en004_",
+    )?;
     Ok(())
 }
 
-fn validate_active_batch(
+fn validate_normative_batch(
     root: &Path,
     leaf_ids: &HashSet<&str>,
     overlay: &NormativeImplementationOverlay,
+    batch_id: &str,
+    baseline_unmapped_denominator: usize,
+    required_sections: usize,
+    test_prefix: &str,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let path = root.join("coverage/batches/en-003-p10-p24-foundation-100.json");
+    let path = root.join(format!("coverage/batches/{batch_id}.json"));
     let batch: NormativeBatch = serde_json::from_reader(BufReader::new(File::open(path)?))?;
     if batch.schema != "chemsema-nomenclature/normative-batch/1"
-        || batch.id != "en-003-p10-p24-foundation-100"
+        || batch.id != batch_id
         || batch.language != "en"
         || batch.document != "IUPAC Blue Book 2013 V3"
-        || batch.baseline_unmapped_denominator != 993
+        || batch.baseline_unmapped_denominator != baseline_unmapped_denominator
         || batch.target.is_empty()
-        || batch.sections.len() != 100
+        || batch.sections.len() != required_sections
     {
-        return Err("invalid active one-hundred-section batch metadata".into());
+        return Err(format!("invalid normative batch metadata: {batch_id}").into());
     }
     let overlay_by_id: BTreeMap<&str, &NormativeImplementationRecord> = overlay
         .records
         .iter()
         .map(|record| (record.id.as_str(), record))
         .collect();
-    let audit_path = root.join("coverage/audits/en-003-p10-p24-foundation-100.json");
+    let audit_path = root.join(format!("coverage/audits/{batch_id}.json"));
     let audit: NormativeBatchAudit =
         serde_json::from_reader(BufReader::new(File::open(audit_path)?))?;
     if audit.schema != "chemsema-nomenclature/normative-batch-audit/1"
@@ -272,7 +293,7 @@ fn validate_active_batch(
         || audit.source_pdf != "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf"
         || audit.reviewed_on.is_empty()
         || audit.review_policy.is_empty()
-        || audit.test_prefix != "en003_"
+        || audit.test_prefix != test_prefix
     {
         return Err("invalid active-batch audit metadata".into());
     }
@@ -286,6 +307,7 @@ fn validate_active_batch(
         "crates/chemsema-nomenclature/src/english/hantzsch_widman.rs",
         "crates/chemsema-nomenclature/src/english/large_heterocycles.rs",
         "crates/chemsema-nomenclature/src/english/polycycles.rs",
+        "crates/chemsema-nomenclature/src/english/advanced.rs",
     ] {
         rust_sources.push_str(&fs::read_to_string(root.join(path))?);
     }
@@ -367,10 +389,10 @@ fn validate_active_batch(
         return Err("active-batch audit contains sections outside the fixed batch".into());
     }
     println!(
-        "active batch {}: 100/{} previously-unmapped leaves processed ({:.3}%); {complete}/100 strictly complete",
+        "normative batch {}: {required_sections}/{} previously-unmapped leaves processed ({:.3}%); {complete}/{required_sections} strictly complete",
         batch.id,
         batch.baseline_unmapped_denominator,
-        100.0 * 100.0 / batch.baseline_unmapped_denominator as f64
+        100.0 * required_sections as f64 / batch.baseline_unmapped_denominator as f64
     );
     Ok(())
 }

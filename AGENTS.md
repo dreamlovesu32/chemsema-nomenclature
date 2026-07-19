@@ -23,6 +23,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   Baeyer inference, and free linear/branched polyspiro inference. These APIs are independent of
   the older unified hydrocarbon dispatcher; do not claim that unselected downstream P-22/P-23/P-24
   leaves or all organic molecules are therefore supported.
+- The en-004 P-24.2.4 through P-32.0 batch adds typed advanced-spiro, fused/bridged-fused, phane,
+  fullerene, ring-assembly, substituent-prefix, and hydrogenation APIs. Where the rule changes
+  connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
+  deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
+  the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
 - The first public input is a controlled C/O/F/Cl/Br/I SMILES adapter, but naming operates on a parsed molecular graph, never on
   SMILES text patterns.
 - English and Chinese nomenclature belong to one engine. They may share language-neutral chemistry
@@ -127,15 +132,16 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
   report zero increase rather than manufacturing progress.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
-- For batch `en-003`, the validator must also pass the audit manifest under `coverage/audits/` and
-  the 100 uniquely named tests in `en003_section_evidence.rs`. A generic rule-registry row or a
-  shared family test is not sufficient evidence for an individual completed leaf.
-- Normative implementation now advances in fixed batches of exactly one hundred previously unmapped
+- For batches `en-003` and `en-004`, the validator must also pass the audit manifest under
+  `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
+  rule-registry row or a shared family test without executable construction, parsing/validation,
+  and graph semantics where applicable is not sufficient evidence for an individual completed leaf.
+- Normative implementation advances in fixed, explicitly requested batches of previously unmapped
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
-  catalog leaves. A normal batch handoff requires all one hundred to be strictly complete in both
-  directions; mapping, `partial`, or `unsupported` records do not count toward the requested
-  one-hundred-section delivery. Report batch progress as `100 / unmapped-at-batch-start` only after
-  the 100/100 strict gate. The earlier twenty-section batch files remain immutable history.
+  catalog leaves. A normal batch handoff requires the entire requested batch to be strictly complete
+  in both directions; mapping, `partial`, or `unsupported` records do not count. Batch `en-003` fixed
+  100 leaves and batch `en-004` fixed 150 leaves; both and the earlier twenty-section batch files are
+  immutable history after acceptance.
 - The final stage remains complete bidirectional implementation of both frozen normative documents.
   Do not append a later implementation milestone that weakens or bypasses that completion gate.
 
