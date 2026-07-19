@@ -225,13 +225,13 @@ fn validate_active_batch(
     leaf_ids: &HashSet<&str>,
     overlay: &NormativeImplementationOverlay,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let path = root.join("coverage/batches/en-001-p16-name-writing.json");
+    let path = root.join("coverage/batches/en-002-p14-p16-fundamentals.json");
     let batch: NormativeBatch = serde_json::from_reader(BufReader::new(File::open(path)?))?;
     if batch.schema != "chemsema-nomenclature/normative-batch/1"
-        || batch.id != "en-001-p16-name-writing"
+        || batch.id != "en-002-p14-p16-fundamentals"
         || batch.language != "en"
         || batch.document != "IUPAC Blue Book 2013 V3"
-        || batch.baseline_unmapped_denominator != 1053
+        || batch.baseline_unmapped_denominator != 1013
         || batch.target.is_empty()
         || batch.sections.len() != 20
     {

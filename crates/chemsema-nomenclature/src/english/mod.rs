@@ -1,6 +1,7 @@
 mod alkane;
 mod cyclic;
 mod functional;
+pub mod fundamentals;
 mod halogen;
 pub mod orthography;
 mod parser;

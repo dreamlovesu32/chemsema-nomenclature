@@ -1,4 +1,4 @@
-//! Executable English name-writing rules from Blue Book P-16.0 through P-16.5.4.
+//! Executable English name-writing rules from Blue Book P-16.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MultiplicativeStyle {
@@ -92,6 +92,64 @@ pub enum TextStyle {
 pub struct StyledToken {
     pub text: String,
     pub style: TextStyle,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StyledText {
+    pub segments: Vec<StyledToken>,
+}
+
+impl StyledText {
+    pub fn plain_text(&self) -> String {
+        self.segments
+            .iter()
+            .map(|segment| segment.text.as_str())
+            .collect()
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VowelJunction {
+    ParentHydrideOrUnsaturationEnding,
+    HantzschWidmanAPrefix,
+    MultiplicativePrefixBeforeAOrO,
+    ElementAPrefixInRepeatingUnit,
+    FunctionalReplacementInfix,
+    BenzoBeforeVowelInitialHeterocycle,
+    ConjunctiveName,
+    SkeletalReplacementPrefix,
+    HomogeneousAcyclicHeterohydride,
+    MultiplicativeParentCompound,
+    MultiplicativePrefixBeforeSubstituent,
+    CompoundOrComplexPrefix,
+    FusionAttachedComponent,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NitrogenLocantClass {
+    HydrazideImidamideOrHydrazonamide,
+    SymmetricPolyfunctional,
+    OtherOrNonsymmetric,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NitrogenLocant {
+    pub class: NitrogenLocantClass,
+    pub parent_position: Option<usize>,
+    pub primes: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ChalcogenLocant {
+    pub symbol: String,
+    pub parent_position: usize,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OtherPrimeContext {
+    Fusion,
+    FullereneFusion,
+    NaturalProductFusion,
 }
 
 pub fn normalize_element_spelling(value: &str) -> Result<&str, String> {
@@ -417,6 +475,395 @@ pub fn benzene_relative_descriptor(value: char, preferred: bool) -> Result<Style
     })
 }
 
+/// P-16.6.2 element symbols used as attachment locants are semantic italic tokens.
+pub fn element_attachment_locant(symbol: &str) -> Result<StyledToken, String> {
+    if !super::fundamentals::is_element_symbol(symbol) {
+        return Err("P-16.6.2 attachment locant must be an element symbol".into());
+    }
+    Ok(StyledToken {
+        text: symbol.into(),
+        style: TextStyle::Italic,
+    })
+}
+
+/// P-16.6.3 indicated/added hydrogen keeps the locant Roman and H italic.
+pub fn indicated_hydrogen(locant: Option<&str>) -> Result<StyledText, String> {
+    if locant.is_some_and(str::is_empty) {
+        return Err("P-16.6.3 indicated-hydrogen locant cannot be empty".into());
+    }
+    let mut segments = Vec::new();
+    if let Some(locant) = locant {
+        segments.push(StyledToken {
+            text: locant.into(),
+            style: TextStyle::Roman,
+        });
+    }
+    segments.push(StyledToken {
+        text: "H".into(),
+        style: TextStyle::Italic,
+    });
+    Ok(StyledText { segments })
+}
+
+/// P-16.6.4 classifies the terms explicitly identified by the recommendations.
+pub fn descriptor_style(term: &str) -> Result<TextStyle, String> {
+    if matches!(
+        term,
+        "tert"
+            | "E"
+            | "Z"
+            | "cis"
+            | "trans"
+            | "r"
+            | "s"
+            | "c"
+            | "t"
+            | "R"
+            | "S"
+            | "R*"
+            | "S*"
+            | "rel"
+            | "meso"
+            | "ambo"
+            | "rac"
+            | "M"
+            | "P"
+            | "Ra"
+            | "Sa"
+            | "Rp"
+            | "Sp"
+            | "TPY-3"
+            | "TS-3"
+            | "SS-4"
+            | "TBPY"
+            | "SPY"
+            | "OC"
+            | "retro"
+    ) {
+        Ok(TextStyle::Italic)
+    } else if matches!(
+        term,
+        "iso" | "abeo" | "apo" | "cyclo" | "de" | "des" | "homo" | "nor" | "seco"
+    ) {
+        Ok(TextStyle::Roman)
+    } else {
+        Err("P-16.6.4 descriptor is not in the explicit italic/Roman classification".into())
+    }
+}
+
+fn begins_with_vowel(value: &str) -> bool {
+    value.chars().next().is_some_and(|character| {
+        matches!(
+            character.to_ascii_lowercase(),
+            'a' | 'e' | 'i' | 'o' | 'u' | 'y'
+        )
+    })
+}
+
+/// P-16.7 renders all six systematic elisions and all seven protected no-elision contexts.
+pub fn join_vowel_junction(
+    left: &str,
+    right: &str,
+    context: VowelJunction,
+) -> Result<String, String> {
+    if left.is_empty() || right.is_empty() {
+        return Err("P-16.7 vowel junction requires two nonempty components".into());
+    }
+    let protected = matches!(
+        context,
+        VowelJunction::ConjunctiveName
+            | VowelJunction::SkeletalReplacementPrefix
+            | VowelJunction::HomogeneousAcyclicHeterohydride
+            | VowelJunction::MultiplicativeParentCompound
+            | VowelJunction::MultiplicativePrefixBeforeSubstituent
+            | VowelJunction::CompoundOrComplexPrefix
+            | VowelJunction::FusionAttachedComponent
+    );
+    if protected {
+        return Ok(format!("{left}{right}"));
+    }
+    let permitted_initial = match context {
+        VowelJunction::MultiplicativePrefixBeforeAOrO => {
+            right.starts_with('a') || right.starts_with('o')
+        }
+        _ => begins_with_vowel(right),
+    };
+    if !permitted_initial {
+        return Err("P-16.7 elision context requires the prescribed following vowel".into());
+    }
+    let expected_terminal = match context {
+        VowelJunction::ParentHydrideOrUnsaturationEnding => 'e',
+        VowelJunction::HantzschWidmanAPrefix
+        | VowelJunction::MultiplicativePrefixBeforeAOrO
+        | VowelJunction::ElementAPrefixInRepeatingUnit => 'a',
+        VowelJunction::FunctionalReplacementInfix
+        | VowelJunction::BenzoBeforeVowelInitialHeterocycle => 'o',
+        _ => unreachable!(),
+    };
+    if !left.ends_with(expected_terminal) {
+        return Err(format!(
+            "P-16.7 expected terminal {expected_terminal} for elision"
+        ));
+    }
+    let mut joined = left[..left.len() - expected_terminal.len_utf8()].to_owned();
+    joined.push_str(right);
+    Ok(joined)
+}
+
+/// P-16.8.1 inserts o between consonants in functional replacement nomenclature.
+pub fn functional_replacement_junction(left: &str, right: &str) -> Result<String, String> {
+    let final_character = left
+        .chars()
+        .last()
+        .ok_or("P-16.8.1 left component is empty")?;
+    let initial_character = right
+        .chars()
+        .next()
+        .ok_or("P-16.8.1 right component is empty")?;
+    let is_consonant = |character: char| {
+        character.is_ascii_alphabetic()
+            && !matches!(character.to_ascii_lowercase(), 'a' | 'e' | 'i' | 'o' | 'u')
+    };
+    if !is_consonant(final_character) || !is_consonant(initial_character) {
+        return Err("P-16.8.1 euphonic o is inserted only between consonants".into());
+    }
+    Ok(format!("{left}o{right}"))
+}
+
+/// P-16.8.2 inserts a between a polyunsaturated parent root and the multiplied ene/yne ending.
+pub fn polyunsaturated_junction(root: &str, ending: &str) -> Result<String, String> {
+    let multiplied = (2..=9999).any(|number| {
+        super::fundamentals::basic_numerical_term(number).is_ok_and(|prefix| {
+            ending.contains(&format!("{prefix}en")) || ending.contains(&format!("{prefix}yn"))
+        })
+    });
+    if root.is_empty() || !multiplied {
+        return Err("P-16.8.2 requires a polyene, polyyne, or polyenyne ending".into());
+    }
+    Ok(format!("{root}a{ending}"))
+}
+
+/// P-16.9.6 groups four or more prime marks into groups of three.
+pub fn render_primes(count: usize) -> Result<String, String> {
+    if count == 0 {
+        return Ok(String::new());
+    }
+    let mut groups = Vec::new();
+    let mut remaining = count;
+    while remaining > 0 {
+        let size = remaining.min(3);
+        groups.push("′".repeat(size));
+        remaining -= size;
+    }
+    Ok(groups.join(" "))
+}
+
+pub fn parse_primes(value: &str) -> Result<usize, String> {
+    if value.is_empty() {
+        return Ok(0);
+    }
+    let groups: Vec<&str> = value.split(' ').collect();
+    if groups
+        .iter()
+        .any(|group| group.is_empty() || group.chars().any(|character| character != '′'))
+    {
+        return Err("P-16.9 primes must use U+2032 and single spaces between groups".into());
+    }
+    if groups.len() > 1
+        && (groups[..groups.len() - 1]
+            .iter()
+            .any(|group| group.chars().count() != 3)
+            || groups.last().is_some_and(|group| group.chars().count() > 3))
+    {
+        return Err("P-16.9.6 multiple primes must be grouped in threes".into());
+    }
+    Ok(groups.iter().map(|group| group.chars().count()).sum())
+}
+
+fn superscript_number(number: usize) -> String {
+    number
+        .to_string()
+        .chars()
+        .map(|digit| match digit {
+            '0' => '⁰',
+            '1' => '¹',
+            '2' => '²',
+            '3' => '³',
+            '4' => '⁴',
+            '5' => '⁵',
+            '6' => '⁶',
+            '7' => '⁷',
+            '8' => '⁸',
+            '9' => '⁹',
+            _ => unreachable!(),
+        })
+        .collect()
+}
+
+fn parse_superscript_number(value: &str) -> Result<Option<usize>, String> {
+    if value.is_empty() {
+        return Ok(None);
+    }
+    let digits: Result<String, String> = value
+        .chars()
+        .map(|character| match character {
+            '⁰' => Ok('0'),
+            '¹' => Ok('1'),
+            '²' => Ok('2'),
+            '³' => Ok('3'),
+            '⁴' => Ok('4'),
+            '⁵' => Ok('5'),
+            '⁶' => Ok('6'),
+            '⁷' => Ok('7'),
+            '⁸' => Ok('8'),
+            '⁹' => Ok('9'),
+            _ => Err("P-16.9 parent positions must be superscript arabic numbers".into()),
+        })
+        .collect();
+    Ok(Some(
+        digits?
+            .parse()
+            .map_err(|_| "invalid superscript parent position")?,
+    ))
+}
+
+impl NitrogenLocant {
+    pub fn render(&self) -> Result<StyledText, String> {
+        match self.class {
+            NitrogenLocantClass::HydrazideImidamideOrHydrazonamide
+                if self.parent_position.is_some() =>
+            {
+                return Err("P-16.9.1 uses primes without a parent-position superscript".into());
+            }
+            NitrogenLocantClass::SymmetricPolyfunctional
+                if self.parent_position.is_none() || self.primes != 0 =>
+            {
+                return Err("P-16.9.2 uses a superscript parent locant without primes".into());
+            }
+            NitrogenLocantClass::OtherOrNonsymmetric if self.parent_position.is_none() => {
+                return Err(
+                    "P-16.9.3 requires a superscript parent locant with the prime series".into(),
+                );
+            }
+            _ => {}
+        }
+        let mut segments = vec![StyledToken {
+            text: "N".into(),
+            style: TextStyle::Italic,
+        }];
+        if self.primes > 0 {
+            segments.push(StyledToken {
+                text: render_primes(self.primes)?,
+                style: TextStyle::Roman,
+            });
+        }
+        if let Some(position) = self.parent_position {
+            segments.push(StyledToken {
+                text: superscript_number(position),
+                style: TextStyle::Roman,
+            });
+        }
+        Ok(StyledText { segments })
+    }
+
+    pub fn parse(value: &str, class: NitrogenLocantClass) -> Result<Self, String> {
+        let rest = value
+            .strip_prefix('N')
+            .ok_or("P-16.9 nitrogen locant must begin with italic N")?;
+        let split = rest
+            .find(|character: char| {
+                matches!(
+                    character,
+                    '⁰' | '¹' | '²' | '³' | '⁴' | '⁵' | '⁶' | '⁷' | '⁸' | '⁹'
+                )
+            })
+            .unwrap_or(rest.len());
+        let primes = parse_primes(&rest[..split])?;
+        let parent_position = parse_superscript_number(&rest[split..])?;
+        let locant = Self {
+            class,
+            parent_position,
+            primes,
+        };
+        locant.render()?;
+        Ok(locant)
+    }
+}
+
+impl ChalcogenLocant {
+    pub fn render(&self) -> Result<StyledText, String> {
+        if !matches!(self.symbol.as_str(), "O" | "S" | "Se" | "Te" | "Po")
+            || self.parent_position == 0
+        {
+            return Err(
+                "P-16.9.2 chalcogen locant requires O/S/Se/Te/Po and a positive parent position"
+                    .into(),
+            );
+        }
+        Ok(StyledText {
+            segments: vec![
+                StyledToken {
+                    text: self.symbol.clone(),
+                    style: TextStyle::Italic,
+                },
+                StyledToken {
+                    text: superscript_number(self.parent_position),
+                    style: TextStyle::Roman,
+                },
+            ],
+        })
+    }
+
+    pub fn parse(value: &str) -> Result<Self, String> {
+        let split = value
+            .char_indices()
+            .find(|(_, character)| {
+                matches!(
+                    character,
+                    '⁰' | '¹' | '²' | '³' | '⁴' | '⁵' | '⁶' | '⁷' | '⁸' | '⁹'
+                )
+            })
+            .map(|(index, _)| index)
+            .ok_or("P-16.9.2 chalcogen locant requires a superscript parent position")?;
+        let parent_position = parse_superscript_number(&value[split..])?
+            .ok_or("P-16.9.2 missing superscript parent position")?;
+        let locant = Self {
+            symbol: value[..split].into(),
+            parent_position,
+        };
+        locant.render()?;
+        Ok(locant)
+    }
+}
+
+/// P-16.9.4 puts primes after the number and before a fused-ring letter.
+pub fn differentiated_locant(
+    number: usize,
+    primes: usize,
+    fused_letter: Option<char>,
+) -> Result<String, String> {
+    if fused_letter.is_some_and(|letter| !letter.is_ascii_lowercase()) {
+        return Err("P-16.9.4 fused-ring locant letter must be lower case".into());
+    }
+    Ok(format!(
+        "{number}{}{}",
+        render_primes(primes)?,
+        fused_letter
+            .map(|letter| letter.to_string())
+            .unwrap_or_default()
+    ))
+}
+
+/// P-16.9.5 records the three additional normative domains rather than accepting free-form primes.
+pub const fn other_prime_context_is_normative(context: OtherPrimeContext) -> bool {
+    matches!(
+        context,
+        OtherPrimeContext::Fusion
+            | OtherPrimeContext::FullereneFusion
+            | OtherPrimeContext::NaturalProductFusion
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -580,5 +1027,212 @@ mod tests {
             benzene_relative_descriptor('m', false).unwrap().style,
             TextStyle::Italic
         );
+    }
+
+    #[test]
+    fn p16_6_2_through_6_4_preserve_italic_semantics() {
+        assert_eq!(
+            element_attachment_locant("N").unwrap().style,
+            TextStyle::Italic
+        );
+        assert!(element_attachment_locant("Xx").is_err());
+        let hydrogen = indicated_hydrogen(Some("1")).unwrap();
+        assert_eq!(hydrogen.plain_text(), "1H");
+        assert_eq!(hydrogen.segments[0].style, TextStyle::Roman);
+        assert_eq!(hydrogen.segments[1].style, TextStyle::Italic);
+        for italic in [
+            "tert", "E", "cis", "R*", "rel", "meso", "Ra", "TPY-3", "retro",
+        ] {
+            assert_eq!(descriptor_style(italic).unwrap(), TextStyle::Italic);
+        }
+        for roman in [
+            "iso", "abeo", "apo", "cyclo", "de", "des", "homo", "nor", "seco",
+        ] {
+            assert_eq!(descriptor_style(roman).unwrap(), TextStyle::Roman);
+        }
+    }
+
+    #[test]
+    fn p16_7_1_all_elision_families_render_normative_examples() {
+        assert_eq!(
+            join_vowel_junction(
+                "pentane",
+                "al",
+                VowelJunction::ParentHydrideOrUnsaturationEnding
+            )
+            .unwrap(),
+            "pentanal"
+        );
+        assert_eq!(
+            join_vowel_junction("thia", "azole", VowelJunction::HantzschWidmanAPrefix).unwrap(),
+            "thiazole"
+        );
+        assert_eq!(
+            join_vowel_junction(
+                "tetra",
+                "amine",
+                VowelJunction::MultiplicativePrefixBeforeAOrO
+            )
+            .unwrap(),
+            "tetramine"
+        );
+        assert_eq!(
+            join_vowel_junction(
+                "disila",
+                "oxane",
+                VowelJunction::ElementAPrefixInRepeatingUnit
+            )
+            .unwrap(),
+            "disiloxane"
+        );
+        assert_eq!(
+            join_vowel_junction(
+                "chlorido",
+                "imidic",
+                VowelJunction::FunctionalReplacementInfix
+            )
+            .unwrap(),
+            "chloridimidic"
+        );
+        assert_eq!(
+            join_vowel_junction(
+                "benzo",
+                "oxepine",
+                VowelJunction::BenzoBeforeVowelInitialHeterocycle
+            )
+            .unwrap(),
+            "benzoxepine"
+        );
+    }
+
+    #[test]
+    fn p16_7_2_all_protected_families_retain_terminal_vowels() {
+        let examples = [
+            (
+                "benzene",
+                "acetic",
+                VowelJunction::ConjunctiveName,
+                "benzeneacetic",
+            ),
+            (
+                "tetrasila",
+                "undecane",
+                VowelJunction::SkeletalReplacementPrefix,
+                "tetrasilaundecane",
+            ),
+            (
+                "nona",
+                "azane",
+                VowelJunction::HomogeneousAcyclicHeterohydride,
+                "nonaazane",
+            ),
+            (
+                "tetra",
+                "acetic",
+                VowelJunction::MultiplicativeParentCompound,
+                "tetraacetic",
+            ),
+            (
+                "tetra",
+                "iodo",
+                VowelJunction::MultiplicativePrefixBeforeSubstituent,
+                "tetraiodo",
+            ),
+            (
+                "chloro",
+                "amino",
+                VowelJunction::CompoundOrComplexPrefix,
+                "chloroamino",
+            ),
+            (
+                "cyclopropa",
+                "anthracene",
+                VowelJunction::FusionAttachedComponent,
+                "cyclopropaanthracene",
+            ),
+        ];
+        for (left, right, context, expected) in examples {
+            assert_eq!(join_vowel_junction(left, right, context).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn p16_8_euphonic_vowels_are_semantic_operations() {
+        assert_eq!(
+            functional_replacement_junction("sulfon", "diimidic").unwrap(),
+            "sulfonodiimidic"
+        );
+        assert_eq!(
+            functional_replacement_junction("phosphon", "nitridic").unwrap(),
+            "phosphononitridic"
+        );
+        assert!(functional_replacement_junction("sulfono", "imidic").is_err());
+        assert_eq!(
+            polyunsaturated_junction("but", "-1,3-diene").unwrap(),
+            "buta-1,3-diene"
+        );
+        assert_eq!(
+            polyunsaturated_junction("hex", "-1,3-dien-5-yne").unwrap(),
+            "hexa-1,3-dien-5-yne"
+        );
+    }
+
+    #[test]
+    fn p16_9_1_through_9_3_nitrogen_locants_roundtrip_by_class() {
+        let values = [
+            NitrogenLocant {
+                class: NitrogenLocantClass::HydrazideImidamideOrHydrazonamide,
+                parent_position: None,
+                primes: 1,
+            },
+            NitrogenLocant {
+                class: NitrogenLocantClass::SymmetricPolyfunctional,
+                parent_position: Some(4),
+                primes: 0,
+            },
+            NitrogenLocant {
+                class: NitrogenLocantClass::OtherOrNonsymmetric,
+                parent_position: Some(3),
+                primes: 1,
+            },
+        ];
+        for locant in &values {
+            let rendered = locant.render().unwrap().plain_text();
+            assert_eq!(
+                NitrogenLocant::parse(&rendered, locant.class).unwrap(),
+                locant.clone()
+            );
+        }
+        assert_eq!(values[0].render().unwrap().plain_text(), "N′");
+        assert_eq!(values[1].render().unwrap().plain_text(), "N⁴");
+        assert_eq!(values[2].render().unwrap().plain_text(), "N′³");
+        let sulfur = ChalcogenLocant {
+            symbol: "S".into(),
+            parent_position: 3,
+        };
+        assert_eq!(sulfur.render().unwrap().plain_text(), "S³");
+        assert_eq!(ChalcogenLocant::parse("S³").unwrap(), sulfur);
+    }
+
+    #[test]
+    fn p16_9_4_and_9_5_prime_positions_and_domains_are_typed() {
+        assert_eq!(differentiated_locant(1, 2, None).unwrap(), "1′′");
+        assert_eq!(differentiated_locant(4, 1, Some('a')).unwrap(), "4′a");
+        assert!(differentiated_locant(4, 1, Some('A')).is_err());
+        for context in [
+            OtherPrimeContext::Fusion,
+            OtherPrimeContext::FullereneFusion,
+            OtherPrimeContext::NaturalProductFusion,
+        ] {
+            assert!(other_prime_context_is_normative(context));
+        }
+    }
+
+    #[test]
+    fn p16_9_6_long_prime_strings_group_and_parse_in_threes() {
+        assert_eq!(render_primes(3).unwrap(), "′′′");
+        assert_eq!(render_primes(8).unwrap(), "′′′ ′′′ ′′");
+        assert_eq!(parse_primes("′′′ ′′′ ′′").unwrap(), 8);
+        assert!(parse_primes("′′′′ ′′′′").is_err());
     }
 }

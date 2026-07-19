@@ -22,7 +22,7 @@ The command validates the source PDF hash, frozen counts, overlay ids and status
 strict book percentage.
 
 `batches/` contains fixed twenty-leaf implementation batches drawn from the previously unmapped
-denominator. The active batch is `en-001-p16-name-writing`: all 20 of its original 1,053 unmapped
+denominator. The active batch is `en-002-p14-p16-fundamentals`: all 20 of its original 1,013 unmapped
 leaves must be bidirectionally verified before handoff. Mapping, `partial`, and `unsupported` do not
 count toward the twenty-section delivery.
 

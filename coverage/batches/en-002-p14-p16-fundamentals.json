@@ -1,0 +1,30 @@
+{
+  "schema": "chemsema-nomenclature/normative-batch/1",
+  "id": "en-002-p14-p16-fundamentals",
+  "language": "en",
+  "document": "IUPAC Blue Book 2013 V3",
+  "baselineUnmappedDenominator": 1013,
+  "target": "Complete twenty previously unmapped English general and name-writing leaf sections bidirectionally.",
+  "sections": [
+    { "order": 1, "id": "P-16.6.2", "workstream": "italic element-symbol attachment locants" },
+    { "order": 2, "id": "P-16.6.3", "workstream": "italic indicated or added hydrogen" },
+    { "order": 3, "id": "P-16.6.4", "workstream": "italic structural and stereochemical descriptors" },
+    { "order": 4, "id": "P-16.7.1", "workstream": "systematic terminal-vowel elision" },
+    { "order": 5, "id": "P-16.7.2", "workstream": "protected no-elision contexts" },
+    { "order": 6, "id": "P-16.8.1", "workstream": "euphonic o in functional replacement" },
+    { "order": 7, "id": "P-16.8.2", "workstream": "euphonic a in polyunsaturated parents" },
+    { "order": 8, "id": "P-16.9.1", "workstream": "prime series for specified nitrogen functions" },
+    { "order": 9, "id": "P-16.9.2", "workstream": "superscript parent locants on nitrogen and chalcogen" },
+    { "order": 10, "id": "P-16.9.3", "workstream": "prime plus superscript nitrogen locants" },
+    { "order": 11, "id": "P-16.9.4", "workstream": "primes differentiating identical non-nitrogen locants" },
+    { "order": 12, "id": "P-16.9.5", "workstream": "fusion fullerene and natural-product prime domains" },
+    { "order": 13, "id": "P-16.9.6", "workstream": "multiple-prime grouping" },
+    { "order": 14, "id": "P-14.1.1", "workstream": "bonding-number definition" },
+    { "order": 15, "id": "P-14.1.2", "workstream": "standard bonding-number table" },
+    { "order": 16, "id": "P-14.1.3", "workstream": "nonstandard bonding numbers and lambda convention" },
+    { "order": 17, "id": "P-14.2.1", "workstream": "basic multiplicative prefixes through 9999" },
+    { "order": 18, "id": "P-14.2.2", "workstream": "compound and complex multiplicative prefixes" },
+    { "order": 19, "id": "P-14.2.3", "workstream": "identical-unit assembly prefixes" },
+    { "order": 20, "id": "P-14.3.1", "workstream": "traditional compound and composite locant types" }
+  ]
+}
