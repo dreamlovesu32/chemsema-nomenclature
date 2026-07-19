@@ -1,0 +1,1404 @@
+use crate::graph::{
+    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1, RadicalState,
+};
+use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
+
+use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OxygenFunctionClass {
+    Alcohol,
+    Ketone,
+    Aldehyde,
+    CarboxylicAcid,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EnglishOxygenNameParseResult {
+    pub class: OxygenFunctionClass,
+    pub carbon_count: usize,
+    pub locants: Vec<usize>,
+    pub graph: ChemicalGraphV1,
+    pub canonical_name: String,
+    pub decisions: Vec<RuleDecision>,
+}
+
+#[derive(Debug, Clone)]
+struct FunctionalParent {
+    path: Vec<usize>,
+    observations: Vec<(OxygenFunctionClass, usize)>,
+    double_locants: Vec<usize>,
+    triple_locants: Vec<usize>,
+    alkyl_prefix: String,
+}
+
+pub fn name_organic(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    if graph.atoms.iter().all(|atom| atom.atomic_number == 6) {
+        return super::cyclic::name_hydrocarbon(graph);
+    }
+    if graph
+        .atoms
+        .iter()
+        .all(|atom| matches!(atom.atomic_number, 6 | 9 | 17 | 35 | 53))
+    {
+        return super::halogen::name_halogen_compound(graph);
+    }
+    name_oxygen_compound(graph)
+}
+
+pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
+        return Err(unsupported(
+            "multiple components or stereochemistry",
+            "P-6 current oxygen slice",
+        ));
+    }
+    if graph.atoms.iter().any(|atom| {
+        !matches!(atom.atomic_number, 6 | 8)
+            || atom.isotope.is_some()
+            || atom.formal_charge != 0
+            || atom.radical != RadicalState::None
+    }) {
+        return Err(unsupported(
+            "atom outside neutral C/O scope",
+            "P-6 current oxygen slice",
+        ));
+    }
+
+    let by_id = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| (atom.id.as_str(), index))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut adjacency = vec![Vec::<(usize, BondKind)>::new(); graph.atoms.len()];
+    for bond in &graph.bonds {
+        let left = by_id[bond.atoms[0].as_str()];
+        let right = by_id[bond.atoms[1].as_str()];
+        adjacency[left].push((right, bond.kind));
+        adjacency[right].push((left, bond.kind));
+    }
+    validate_valence(graph, &adjacency)?;
+
+    let carbons: Vec<usize> = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .collect();
+    if carbons.is_empty() || carbons.len() >= ALKANE_ROOTS.len() {
+        return Err(unsupported(
+            "zero or more than twenty carbons",
+            "P-14 numerical terms",
+        ));
+    }
+    let mut observed_atoms = Vec::<(OxygenFunctionClass, usize)>::new();
+    let mut consumed_oxygen = std::collections::HashSet::new();
+    for &carbon in &carbons {
+        let double_o: Vec<usize> = adjacency[carbon]
+            .iter()
+            .filter_map(|(node, kind)| {
+                (graph.atoms[*node].atomic_number == 8 && *kind == BondKind::Double)
+                    .then_some(*node)
+            })
+            .collect();
+        let hydroxy_o: Vec<usize> = adjacency[carbon]
+            .iter()
+            .filter_map(|(node, kind)| {
+                (graph.atoms[*node].atomic_number == 8
+                    && *kind == BondKind::Single
+                    && graph.atoms[*node].implicit_hydrogens == 1)
+                    .then_some(*node)
+            })
+            .collect();
+        if double_o.len() > 1 || hydroxy_o.len() > 1 {
+            return Err(unsupported(
+                "unsupported oxygen attachment pattern",
+                "P-63 to P-66",
+            ));
+        }
+        if let Some(&oxo) = double_o.first() {
+            consumed_oxygen.insert(oxo);
+            if let Some(&hydroxy) = hydroxy_o.first() {
+                consumed_oxygen.insert(hydroxy);
+                observed_atoms.push((OxygenFunctionClass::CarboxylicAcid, carbon));
+            } else if graph.atoms[carbon].implicit_hydrogens > 0 {
+                observed_atoms.push((OxygenFunctionClass::Aldehyde, carbon));
+            } else {
+                observed_atoms.push((OxygenFunctionClass::Ketone, carbon));
+            }
+        } else if let Some(&hydroxy) = hydroxy_o.first() {
+            consumed_oxygen.insert(hydroxy);
+            observed_atoms.push((OxygenFunctionClass::Alcohol, carbon));
+        }
+    }
+    let oxygen_count = graph
+        .atoms
+        .iter()
+        .filter(|atom| atom.atomic_number == 8)
+        .count();
+    if consumed_oxygen.len() != oxygen_count || observed_atoms.is_empty() {
+        return Err(unsupported(
+            "ether, peroxide, or unrecognized oxygen pattern",
+            "P-63 to P-66",
+        ));
+    }
+    let principal = observed_atoms
+        .iter()
+        .map(|(class, _)| *class)
+        .min_by_key(|class| seniority(*class))
+        .unwrap();
+    let selected =
+        select_functional_parent(graph, &carbons, &adjacency, &observed_atoms, principal)?;
+    let mut principal_locants: Vec<usize> = selected
+        .observations
+        .iter()
+        .filter_map(|(class, locant)| (*class == principal).then_some(*locant))
+        .collect();
+    principal_locants.sort_unstable();
+    validate_class_positions(principal, selected.path.len(), &principal_locants)?;
+    let mut result = if selected
+        .observations
+        .iter()
+        .all(|(class, _)| *class == principal)
+    {
+        render_functional_result(
+            principal,
+            selected.path.len(),
+            &principal_locants,
+            &selected.double_locants,
+            &selected.triple_locants,
+        )?
+    } else {
+        render_mixed_result(
+            principal,
+            selected.path.len(),
+            &selected.observations,
+            &selected.double_locants,
+            &selected.triple_locants,
+        )?
+    };
+    if !selected.alkyl_prefix.is_empty() {
+        result.name = format!("{}{}", selected.alkyl_prefix, result.name);
+        result.decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.functional.parent-and-alkyl-prefixes".into(),
+            source_section: "P-44, P-45".into(),
+            summary: "selected the functional parent before rendering remaining simple alkyl branches as prefixes".into(),
+        });
+    }
+    Ok(result)
+}
+
+pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, NamingFailure> {
+    if name.trim() != name || name.is_empty() {
+        return Err(invalid(
+            "oxygen-functional name has surrounding whitespace or is empty",
+        ));
+    }
+    if let Some(parsed) = parse_one_prefix_mixed_name(name)? {
+        return Ok(parsed);
+    }
+    if let Some(parsed) = parse_simple_alkyl_prefixed_name(name)? {
+        return Ok(parsed);
+    }
+    if let Some(parsed) = parse_linear_unsaturated_name(name)? {
+        return Ok(parsed);
+    }
+    for carbons in 1..ALKANE_ROOTS.len() {
+        for class in [
+            OxygenFunctionClass::Alcohol,
+            OxygenFunctionClass::Ketone,
+            OxygenFunctionClass::Aldehyde,
+            OxygenFunctionClass::CarboxylicAcid,
+        ] {
+            for locants in candidate_locants(class, carbons) {
+                let graph = graph_for(class, carbons, &locants);
+                if let Ok(result) = name_oxygen_compound(&graph)
+                    && result.name == name
+                {
+                    return Ok(EnglishOxygenNameParseResult {
+                        class,
+                        carbon_count: carbons,
+                        locants,
+                        graph,
+                        canonical_name: result.name,
+                        decisions: result.decisions,
+                    });
+                }
+            }
+        }
+    }
+    Err(NamingFailure::Unsupported {
+        feature:
+            "name outside the current branched/one-unsaturation mono/di oxygen-functional grammar"
+                .into(),
+        rule_area: "P-63.1.2, P-64.2.2, P-65.1, P-66.6".into(),
+    })
+}
+
+fn parse_simple_alkyl_prefixed_name(
+    name: &str,
+) -> Result<Option<EnglishOxygenNameParseResult>, NamingFailure> {
+    if !name.as_bytes().first().is_some_and(u8::is_ascii_digit) {
+        return Ok(None);
+    }
+    let Some((locant_text, remainder)) = name.split_once('-') else {
+        return Ok(None);
+    };
+    let Some(locants) = locant_text
+        .split(',')
+        .map(str::parse::<usize>)
+        .collect::<Result<Vec<_>, _>>()
+        .ok()
+    else {
+        return Ok(None);
+    };
+    let multiplier = MULTIPLIERS.get(locants.len()).copied().unwrap_or("~");
+    for branch_carbons in (1..ALKANE_ROOTS.len()).rev() {
+        let group = format!("{multiplier}{}yl", ALKANE_ROOTS[branch_carbons]);
+        let Some(base_name) = remainder.strip_prefix(&group) else {
+            continue;
+        };
+        let Ok(base) = parse_oxygen_name(base_name) else {
+            continue;
+        };
+        if locants
+            .iter()
+            .any(|locant| *locant == 0 || *locant > base.carbon_count)
+        {
+            continue;
+        }
+        let mut graph = base.graph;
+        for locant in &locants {
+            attach_linear_alkyl(&mut graph, *locant, branch_carbons)?;
+        }
+        let named = name_oxygen_compound(&graph)?;
+        if named.name != name {
+            return Err(invalid("alkyl-prefixed functional name is not canonical"));
+        }
+        return Ok(Some(EnglishOxygenNameParseResult {
+            class: base.class,
+            carbon_count: graph
+                .atoms
+                .iter()
+                .filter(|atom| atom.atomic_number == 6)
+                .count(),
+            locants: base.locants,
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        }));
+    }
+    Ok(None)
+}
+
+fn parse_linear_unsaturated_name(
+    name: &str,
+) -> Result<Option<EnglishOxygenNameParseResult>, NamingFailure> {
+    for (carbons, root) in ALKANE_ROOTS.iter().enumerate().skip(2) {
+        let Some(body) = name.strip_prefix(&format!("{root}-")) else {
+            continue;
+        };
+        let Some((class, locants, bond_locant, kind)) =
+            parse_unsaturated_functional_body(body, carbons)
+        else {
+            continue;
+        };
+        let Some(graph) = graph_for_unsaturated(class, carbons, &locants, bond_locant, kind) else {
+            continue;
+        };
+        let named = name_oxygen_compound(&graph)?;
+        if named.name != name {
+            return Err(invalid("unsaturated functional name is not canonical"));
+        }
+        return Ok(Some(EnglishOxygenNameParseResult {
+            class,
+            carbon_count: carbons,
+            locants,
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        }));
+    }
+    Ok(None)
+}
+
+fn parse_unsaturated_functional_body(
+    body: &str,
+    carbons: usize,
+) -> Option<(OxygenFunctionClass, Vec<usize>, usize, BondKind)> {
+    for (ending, class, count) in [
+        ("-ol", OxygenFunctionClass::Alcohol, 1usize),
+        ("-diol", OxygenFunctionClass::Alcohol, 2),
+        ("-one", OxygenFunctionClass::Ketone, 1),
+        ("-dione", OxygenFunctionClass::Ketone, 2),
+    ] {
+        let Some(before) = body.strip_suffix(ending) else {
+            continue;
+        };
+        let (unsaturation, locant_text) = before.rsplit_once('-')?;
+        let locants = parse_usize_list(locant_text)?;
+        if locants.len() != count {
+            return None;
+        }
+        let (bond_locant, kind, long) = parse_one_unsaturation(unsaturation)?;
+        if (count == 1 && long) || (count > 1 && !long) {
+            return None;
+        }
+        return Some((class, locants, bond_locant, kind));
+    }
+    for (ending, class, count) in [
+        ("-enal", OxygenFunctionClass::Aldehyde, 1usize),
+        ("-ynal", OxygenFunctionClass::Aldehyde, 1),
+        ("-enedial", OxygenFunctionClass::Aldehyde, 2),
+        ("-ynedial", OxygenFunctionClass::Aldehyde, 2),
+        ("-enoic acid", OxygenFunctionClass::CarboxylicAcid, 1),
+        ("-ynoic acid", OxygenFunctionClass::CarboxylicAcid, 1),
+        ("-enedioic acid", OxygenFunctionClass::CarboxylicAcid, 2),
+        ("-ynedioic acid", OxygenFunctionClass::CarboxylicAcid, 2),
+    ] {
+        let Some(bond_text) = body.strip_suffix(ending) else {
+            continue;
+        };
+        let bond_locant = bond_text.parse().ok()?;
+        let kind = if ending.contains("yn") {
+            BondKind::Triple
+        } else {
+            BondKind::Double
+        };
+        let locants = if count == 1 {
+            vec![1]
+        } else {
+            vec![1, carbons]
+        };
+        return Some((class, locants, bond_locant, kind));
+    }
+    None
+}
+
+fn parse_one_unsaturation(text: &str) -> Option<(usize, BondKind, bool)> {
+    for (ending, kind, long) in [
+        ("-ene", BondKind::Double, true),
+        ("-yne", BondKind::Triple, true),
+        ("-en", BondKind::Double, false),
+        ("-yn", BondKind::Triple, false),
+    ] {
+        if let Some(locant) = text.strip_suffix(ending) {
+            return Some((locant.parse().ok()?, kind, long));
+        }
+    }
+    None
+}
+
+fn parse_usize_list(text: &str) -> Option<Vec<usize>> {
+    text.split(',').map(|part| part.parse().ok()).collect()
+}
+
+fn attach_linear_alkyl(
+    graph: &mut ChemicalGraphV1,
+    locant: usize,
+    carbons: usize,
+) -> Result<(), NamingFailure> {
+    let parent = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .nth(locant - 1)
+        .ok_or_else(|| invalid("alkyl locant is outside the functional parent"))?;
+    if graph.atoms[parent].implicit_hydrogens == 0 {
+        return Err(invalid("alkyl prefix exceeds parent carbon valence"));
+    }
+    graph.atoms[parent].implicit_hydrogens -= 1;
+    let first = graph.atoms.len();
+    for offset in 0..carbons {
+        let id = format!("a{}", graph.atoms.len() + 1);
+        graph.atoms.push(AtomV1 {
+            id: id.clone(),
+            atomic_number: 6,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: if carbons == 1 {
+                4
+            } else if offset + 1 == carbons {
+                3
+            } else {
+                2
+            },
+        });
+        graph.components[0].atoms.push(id);
+    }
+    graph.atoms[first].implicit_hydrogens -= 1;
+    graph.bonds.push(BondV1 {
+        id: format!("b{}", graph.bonds.len() + 1),
+        atoms: [
+            graph.atoms[parent].id.clone(),
+            graph.atoms[first].id.clone(),
+        ],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    for offset in 1..carbons {
+        graph.bonds.push(BondV1 {
+            id: format!("b{}", graph.bonds.len() + 1),
+            atoms: [
+                graph.atoms[first + offset - 1].id.clone(),
+                graph.atoms[first + offset].id.clone(),
+            ],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+    }
+    Ok(())
+}
+
+fn parse_one_prefix_mixed_name(
+    name: &str,
+) -> Result<Option<EnglishOxygenNameParseResult>, NamingFailure> {
+    let Some((locant_text, remainder)) = name.split_once('-') else {
+        return Ok(None);
+    };
+    let Ok(locant) = locant_text.parse::<usize>() else {
+        return Ok(None);
+    };
+    let (prefix_class, base_name) = if let Some(base) = remainder.strip_prefix("hydroxy") {
+        (OxygenFunctionClass::Alcohol, base)
+    } else if let Some(base) = remainder.strip_prefix("oxo") {
+        (OxygenFunctionClass::Aldehyde, base)
+    } else {
+        return Ok(None);
+    };
+    let Ok(base) = parse_oxygen_name(base_name) else {
+        return Ok(None);
+    };
+    if locant == 0 || locant > base.carbon_count {
+        return Err(invalid("functional prefix locant is outside the parent"));
+    }
+    let mut graph = base.graph;
+    attach_prefix_group(&mut graph, locant, prefix_class)?;
+    let named = name_oxygen_compound(&graph)?;
+    if named.name != name {
+        return Err(invalid(
+            "mixed functional name is not in canonical preferred form",
+        ));
+    }
+    Ok(Some(EnglishOxygenNameParseResult {
+        class: base.class,
+        carbon_count: base.carbon_count,
+        locants: base.locants,
+        graph,
+        canonical_name: named.name,
+        decisions: named.decisions,
+    }))
+}
+
+fn attach_prefix_group(
+    graph: &mut ChemicalGraphV1,
+    locant: usize,
+    class: OxygenFunctionClass,
+) -> Result<(), NamingFailure> {
+    let carbon_indices: Vec<usize> = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .collect();
+    let carbon = carbon_indices[locant - 1];
+    let required_h = if class == OxygenFunctionClass::Alcohol {
+        1
+    } else {
+        2
+    };
+    if graph.atoms[carbon].implicit_hydrogens < required_h {
+        return Err(invalid("functional prefix exceeds carbon valence"));
+    }
+    graph.atoms[carbon].implicit_hydrogens -= required_h;
+    let oxygen_id = format!("a{}", graph.atoms.len() + 1);
+    graph.atoms.push(AtomV1 {
+        id: oxygen_id.clone(),
+        atomic_number: 8,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: u8::from(class == OxygenFunctionClass::Alcohol),
+    });
+    graph.bonds.push(BondV1 {
+        id: format!("b{}", graph.bonds.len() + 1),
+        atoms: [graph.atoms[carbon].id.clone(), oxygen_id.clone()],
+        kind: if class == OxygenFunctionClass::Alcohol {
+            BondKind::Single
+        } else {
+            BondKind::Double
+        },
+        dative_direction: None,
+    });
+    graph.components[0].atoms.push(oxygen_id);
+    Ok(())
+}
+
+fn select_functional_parent(
+    graph: &ChemicalGraphV1,
+    carbons: &[usize],
+    adjacency: &[Vec<(usize, BondKind)>],
+    observed: &[(OxygenFunctionClass, usize)],
+    principal: OxygenFunctionClass,
+) -> Result<FunctionalParent, NamingFailure> {
+    let carbon_set: std::collections::HashSet<usize> = carbons.iter().copied().collect();
+    let carbon_edges = graph
+        .bonds
+        .iter()
+        .filter(|bond| {
+            let left = graph
+                .atoms
+                .iter()
+                .position(|atom| atom.id == bond.atoms[0])
+                .unwrap();
+            let right = graph
+                .atoms
+                .iter()
+                .position(|atom| atom.id == bond.atoms[1])
+                .unwrap();
+            carbon_set.contains(&left) && carbon_set.contains(&right)
+        })
+        .count();
+    if carbon_edges + 1 != carbons.len() {
+        return Err(unsupported(
+            "cyclic or disconnected carbon skeleton in the functional slice",
+            "P-44 parent selection",
+        ));
+    }
+    let leaves: Vec<usize> = if carbons.len() == 1 {
+        vec![carbons[0]]
+    } else {
+        carbons
+            .iter()
+            .copied()
+            .filter(|node| {
+                adjacency[*node]
+                    .iter()
+                    .filter(|(neighbor, _)| carbon_set.contains(neighbor))
+                    .count()
+                    == 1
+            })
+            .collect()
+    };
+    let mut paths = Vec::new();
+    if carbons.len() == 1 {
+        paths.push(vec![carbons[0]]);
+    } else {
+        for left in 0..leaves.len() {
+            for right in (left + 1)..leaves.len() {
+                let mut path = Vec::new();
+                if find_carbon_path(
+                    leaves[left],
+                    leaves[right],
+                    None,
+                    &carbon_set,
+                    adjacency,
+                    &mut path,
+                ) {
+                    paths.push(path);
+                }
+            }
+        }
+    }
+    let principal_atoms: std::collections::HashSet<usize> = observed
+        .iter()
+        .filter_map(|(class, atom)| (*class == principal).then_some(*atom))
+        .collect();
+    let max_principal = paths
+        .iter()
+        .map(|path| {
+            path.iter()
+                .filter(|atom| principal_atoms.contains(atom))
+                .count()
+        })
+        .max()
+        .unwrap_or(0);
+    paths.retain(|path| {
+        path.iter()
+            .filter(|atom| principal_atoms.contains(atom))
+            .count()
+            == max_principal
+    });
+    let max_length = paths.iter().map(Vec::len).max().unwrap_or(0);
+    paths.retain(|path| path.len() == max_length);
+    let multiple_count = |path: &[usize]| {
+        path.windows(2)
+            .filter(|edge| {
+                adjacency[edge[0]].iter().any(|(node, kind)| {
+                    *node == edge[1] && matches!(kind, BondKind::Double | BondKind::Triple)
+                })
+            })
+            .count()
+    };
+    let max_multiple = paths
+        .iter()
+        .map(|path| multiple_count(path))
+        .max()
+        .unwrap_or(0);
+    paths.retain(|path| multiple_count(path) == max_multiple);
+    let double_count = |path: &[usize]| {
+        path.windows(2)
+            .filter(|edge| {
+                adjacency[edge[0]]
+                    .iter()
+                    .any(|(node, kind)| *node == edge[1] && *kind == BondKind::Double)
+            })
+            .count()
+    };
+    let max_double = paths
+        .iter()
+        .map(|path| double_count(path))
+        .max()
+        .unwrap_or(0);
+    paths.retain(|path| double_count(path) == max_double);
+
+    let mut candidates = Vec::new();
+    for path in paths {
+        for oriented in [path.clone(), path.into_iter().rev().collect()] {
+            candidates.push(build_functional_parent(
+                oriented,
+                adjacency,
+                observed,
+                &carbon_set,
+            )?);
+        }
+    }
+    candidates.sort_by_key(functional_parent_key);
+    candidates
+        .into_iter()
+        .next()
+        .ok_or_else(|| NamingFailure::Ambiguous {
+            message: "no functional parent candidate survived".into(),
+        })
+}
+
+fn find_carbon_path(
+    current: usize,
+    target: usize,
+    previous: Option<usize>,
+    carbon_set: &std::collections::HashSet<usize>,
+    adjacency: &[Vec<(usize, BondKind)>],
+    output: &mut Vec<usize>,
+) -> bool {
+    output.push(current);
+    if current == target {
+        return true;
+    }
+    for &(neighbor, _) in &adjacency[current] {
+        if carbon_set.contains(&neighbor)
+            && Some(neighbor) != previous
+            && find_carbon_path(
+                neighbor,
+                target,
+                Some(current),
+                carbon_set,
+                adjacency,
+                output,
+            )
+        {
+            return true;
+        }
+    }
+    output.pop();
+    false
+}
+
+fn build_functional_parent(
+    path: Vec<usize>,
+    adjacency: &[Vec<(usize, BondKind)>],
+    observed: &[(OxygenFunctionClass, usize)],
+    carbon_set: &std::collections::HashSet<usize>,
+) -> Result<FunctionalParent, NamingFailure> {
+    let parent: std::collections::HashSet<usize> = path.iter().copied().collect();
+    let mut observations = Vec::new();
+    for &(class, atom) in observed {
+        if let Some(position) = path.iter().position(|node| *node == atom) {
+            observations.push((class, position + 1));
+        } else if class
+            == observed
+                .iter()
+                .map(|(item, _)| *item)
+                .min_by_key(|item| seniority(*item))
+                .unwrap()
+        {
+            return Err(unsupported(
+                "principal characteristic group outside selected parent",
+                "P-44 parent selection",
+            ));
+        }
+    }
+    let mut double_locants = Vec::new();
+    let mut triple_locants = Vec::new();
+    for (index, edge) in path.windows(2).enumerate() {
+        let kind = adjacency[edge[0]]
+            .iter()
+            .find_map(|(node, kind)| (*node == edge[1]).then_some(*kind))
+            .unwrap();
+        match kind {
+            BondKind::Single => {}
+            BondKind::Double => double_locants.push(index + 1),
+            BondKind::Triple => triple_locants.push(index + 1),
+            _ => {
+                return Err(unsupported(
+                    "unsupported parent bond kind",
+                    "P-31 functional parent unsaturation",
+                ));
+            }
+        }
+    }
+    if double_locants.len() + triple_locants.len() > 1 {
+        return Err(unsupported(
+            "more than one carbon multiple bond in the current functional slice",
+            "P-31 functional parent unsaturation",
+        ));
+    }
+    let alkyl_prefix = render_simple_alkyl_branches(&path, &parent, carbon_set, adjacency)?;
+    Ok(FunctionalParent {
+        path,
+        observations,
+        double_locants,
+        triple_locants,
+        alkyl_prefix,
+    })
+}
+
+fn functional_parent_key(
+    parent: &FunctionalParent,
+) -> (Vec<usize>, Vec<usize>, Vec<usize>, Vec<usize>, String) {
+    let principal = parent
+        .observations
+        .iter()
+        .map(|(class, _)| *class)
+        .min_by_key(|class| seniority(*class))
+        .unwrap();
+    let mut suffix: Vec<usize> = parent
+        .observations
+        .iter()
+        .filter_map(|(class, locant)| (*class == principal).then_some(*locant))
+        .collect();
+    suffix.sort_unstable();
+    let mut multiple = parent.double_locants.clone();
+    multiple.extend(&parent.triple_locants);
+    multiple.sort_unstable();
+    let mut subordinate: Vec<usize> = parent
+        .observations
+        .iter()
+        .filter_map(|(class, locant)| (*class != principal).then_some(*locant))
+        .collect();
+    subordinate.sort_unstable();
+    let branch_locants = extract_leading_locants(&parent.alkyl_prefix);
+    (
+        suffix,
+        multiple,
+        subordinate,
+        branch_locants,
+        parent.alkyl_prefix.clone(),
+    )
+}
+
+fn extract_leading_locants(prefix: &str) -> Vec<usize> {
+    prefix
+        .split('-')
+        .step_by(2)
+        .flat_map(|part| part.split(','))
+        .filter_map(|part| part.parse().ok())
+        .collect()
+}
+
+fn render_simple_alkyl_branches(
+    path: &[usize],
+    parent: &std::collections::HashSet<usize>,
+    carbon_set: &std::collections::HashSet<usize>,
+    adjacency: &[Vec<(usize, BondKind)>],
+) -> Result<String, NamingFailure> {
+    let mut groups = std::collections::BTreeMap::<String, Vec<usize>>::new();
+    for (position, &node) in path.iter().enumerate() {
+        for &(neighbor, kind) in &adjacency[node] {
+            if !carbon_set.contains(&neighbor) || parent.contains(&neighbor) {
+                continue;
+            }
+            if kind != BondKind::Single {
+                return Err(unsupported("unsaturated alkyl branch", "P-32/P-46"));
+            }
+            let mut component = Vec::new();
+            collect_branch(
+                neighbor,
+                node,
+                parent,
+                carbon_set,
+                adjacency,
+                &mut component,
+            );
+            let component_set: std::collections::HashSet<usize> =
+                component.iter().copied().collect();
+            if component.len() >= ALKANE_ROOTS.len()
+                || component.iter().any(|branch| {
+                    adjacency[*branch]
+                        .iter()
+                        .filter(|(other, bond)| {
+                            component_set.contains(other) && *bond == BondKind::Single
+                        })
+                        .count()
+                        > 2
+                })
+                || adjacency[neighbor]
+                    .iter()
+                    .filter(|(other, _)| component_set.contains(other))
+                    .count()
+                    > 1
+            {
+                return Err(unsupported("complex alkyl branch", "P-46"));
+            }
+            groups
+                .entry(format!("{}yl", ALKANE_ROOTS[component.len()]))
+                .or_default()
+                .push(position + 1);
+        }
+    }
+    let mut rendered = Vec::new();
+    for (name, mut locants) in groups {
+        locants.sort_unstable();
+        let joined = locants
+            .iter()
+            .map(usize::to_string)
+            .collect::<Vec<_>>()
+            .join(",");
+        rendered.push(format!("{joined}-{}{name}", MULTIPLIERS[locants.len()]));
+    }
+    Ok(rendered.join("-"))
+}
+
+fn collect_branch(
+    node: usize,
+    previous: usize,
+    parent: &std::collections::HashSet<usize>,
+    carbon_set: &std::collections::HashSet<usize>,
+    adjacency: &[Vec<(usize, BondKind)>],
+    output: &mut Vec<usize>,
+) {
+    output.push(node);
+    for &(neighbor, _) in &adjacency[node] {
+        if neighbor != previous && carbon_set.contains(&neighbor) && !parent.contains(&neighbor) {
+            collect_branch(neighbor, node, parent, carbon_set, adjacency, output);
+        }
+    }
+}
+
+fn validate_valence(
+    graph: &ChemicalGraphV1,
+    adjacency: &[Vec<(usize, BondKind)>],
+) -> Result<(), NamingFailure> {
+    for (index, atom) in graph.atoms.iter().enumerate() {
+        let bond_valence: usize = adjacency[index]
+            .iter()
+            .map(|(_, kind)| match kind {
+                BondKind::Single => 1,
+                BondKind::Double => 2,
+                BondKind::Triple => 3,
+                _ => 99,
+            })
+            .sum();
+        let expected = if atom.atomic_number == 6 { 4 } else { 2 };
+        if bond_valence + usize::from(atom.implicit_hydrogens) != expected {
+            return Err(invalid(
+                "atom valence is inconsistent with implicit hydrogens",
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn validate_class_positions(
+    class: OxygenFunctionClass,
+    n: usize,
+    locants: &[usize],
+) -> Result<(), NamingFailure> {
+    if locants.len() > 2 || locants.is_empty() {
+        return Err(unsupported(
+            "more than two identical characteristic groups",
+            "current P-6 slice",
+        ));
+    }
+    if matches!(
+        class,
+        OxygenFunctionClass::Aldehyde | OxygenFunctionClass::CarboxylicAcid
+    ) && locants
+        .iter()
+        .any(|locant| !matches!(*locant, 1) && *locant != n)
+    {
+        return Err(invalid(
+            "aldehyde and carboxylic-acid carbons must terminate this parent chain",
+        ));
+    }
+    if class == OxygenFunctionClass::Ketone
+        && locants.iter().any(|locant| *locant == 1 || *locant == n)
+    {
+        return Err(invalid(
+            "ketone carbonyl cannot be terminal in this grammar",
+        ));
+    }
+    Ok(())
+}
+
+fn render_result(
+    class: OxygenFunctionClass,
+    n: usize,
+    locants: &[usize],
+) -> Result<NamingResult, NamingFailure> {
+    let root = ALKANE_ROOTS[n];
+    let retained = match (class, n, locants.len()) {
+        (OxygenFunctionClass::Aldehyde, 1, 1) => Some("formaldehyde"),
+        (OxygenFunctionClass::Aldehyde, 2, 1) => Some("acetaldehyde"),
+        (OxygenFunctionClass::CarboxylicAcid, 1, 1) => Some("formic acid"),
+        (OxygenFunctionClass::CarboxylicAcid, 2, 1) => Some("acetic acid"),
+        (OxygenFunctionClass::CarboxylicAcid, 2, 2) => Some("oxalic acid"),
+        _ => None,
+    };
+    let name = if let Some(name) = retained {
+        name.to_owned()
+    } else {
+        let joined = locants
+            .iter()
+            .map(usize::to_string)
+            .collect::<Vec<_>>()
+            .join(",");
+        match (class, locants.len()) {
+            (OxygenFunctionClass::Alcohol, 1) if n <= 2 => format!("{root}anol"),
+            (OxygenFunctionClass::Alcohol, 1) => format!("{root}an-{joined}-ol"),
+            (OxygenFunctionClass::Alcohol, count) => {
+                format!("{root}ane-{joined}-{}ol", MULTIPLIERS[count])
+            }
+            (OxygenFunctionClass::Ketone, 1) => format!("{root}an-{joined}-one"),
+            (OxygenFunctionClass::Ketone, count) => {
+                format!("{root}ane-{joined}-{}one", MULTIPLIERS[count])
+            }
+            (OxygenFunctionClass::Aldehyde, 1) => format!("{root}anal"),
+            (OxygenFunctionClass::Aldehyde, count) => format!("{root}ane{}al", MULTIPLIERS[count]),
+            (OxygenFunctionClass::CarboxylicAcid, 1) => format!("{root}anoic acid"),
+            (OxygenFunctionClass::CarboxylicAcid, count) => {
+                format!("{root}ane{}oic acid", MULTIPLIERS[count])
+            }
+        }
+    };
+    let section = match class {
+        OxygenFunctionClass::Alcohol => "P-63.1.2",
+        OxygenFunctionClass::Ketone => "P-64.2.2",
+        OxygenFunctionClass::CarboxylicAcid => "P-65.1",
+        OxygenFunctionClass::Aldehyde => "P-66.6",
+    };
+    Ok(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind: if retained.is_some() { NameKind::Retained } else { NameKind::Preferred },
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.parent.unbranched-functional-chain".into(),
+                source_section: "P-44".into(),
+                summary: "selected and numbered the unbranched carbon parent for lowest characteristic-group locants".into(),
+            },
+            RuleDecision {
+                rule_id: format!("en.iupac2013.oxygen.{class:?}").to_lowercase(),
+                source_section: section.into(),
+                summary: "classified the oxygen motif and applied its suffix or preferred retained name".into(),
+            },
+        ],
+        warnings: Vec::new(),
+    })
+}
+
+fn render_functional_result(
+    class: OxygenFunctionClass,
+    n: usize,
+    locants: &[usize],
+    double_locants: &[usize],
+    triple_locants: &[usize],
+) -> Result<NamingResult, NamingFailure> {
+    if double_locants.is_empty() && triple_locants.is_empty() {
+        return render_result(class, n, locants);
+    }
+    if double_locants.len() + triple_locants.len() != 1 {
+        return Err(unsupported(
+            "multiple parent-chain unsaturations",
+            "current P-31/P-63 to P-66 slice",
+        ));
+    }
+    let mut result = render_result(class, n, locants)?;
+    result.kind = NameKind::Preferred;
+    let root = ALKANE_ROOTS[n];
+    let (bond_locant, short, long) = if let Some(locant) = double_locants.first() {
+        (*locant, "en", "ene")
+    } else {
+        (triple_locants[0], "yn", "yne")
+    };
+    let suffix_locants = locants
+        .iter()
+        .map(usize::to_string)
+        .collect::<Vec<_>>()
+        .join(",");
+    result.name = match (class, locants.len()) {
+        (OxygenFunctionClass::Alcohol, 1) => {
+            format!("{root}-{bond_locant}-{short}-{suffix_locants}-ol")
+        }
+        (OxygenFunctionClass::Alcohol, count) => format!(
+            "{root}-{bond_locant}-{long}-{suffix_locants}-{}ol",
+            MULTIPLIERS[count]
+        ),
+        (OxygenFunctionClass::Ketone, 1) => {
+            format!("{root}-{bond_locant}-{short}-{suffix_locants}-one")
+        }
+        (OxygenFunctionClass::Ketone, count) => format!(
+            "{root}-{bond_locant}-{long}-{suffix_locants}-{}one",
+            MULTIPLIERS[count]
+        ),
+        (OxygenFunctionClass::Aldehyde, 1) => format!("{root}-{bond_locant}-{short}al"),
+        (OxygenFunctionClass::Aldehyde, count) => {
+            format!("{root}-{bond_locant}-{long}{}al", MULTIPLIERS[count])
+        }
+        (OxygenFunctionClass::CarboxylicAcid, 1) => {
+            format!("{root}-{bond_locant}-{short}oic acid")
+        }
+        (OxygenFunctionClass::CarboxylicAcid, count) => {
+            format!("{root}-{bond_locant}-{long}{}oic acid", MULTIPLIERS[count])
+        }
+    };
+    result.decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.functional.unsaturated-parent".into(),
+        source_section: "P-31, P-63.1.2, P-64.2.2, P-65.1, P-66.6".into(),
+        summary: "combined the parent-chain multiple-bond infix with the principal characteristic-group suffix".into(),
+    });
+    Ok(result)
+}
+
+fn render_mixed_result(
+    principal: OxygenFunctionClass,
+    n: usize,
+    observations: &[(OxygenFunctionClass, usize)],
+    double_locants: &[usize],
+    triple_locants: &[usize],
+) -> Result<NamingResult, NamingFailure> {
+    let mut principal_locants: Vec<usize> = observations
+        .iter()
+        .filter_map(|(class, locant)| (*class == principal).then_some(*locant))
+        .collect();
+    principal_locants.sort_unstable();
+    if principal_locants.len() != 1 {
+        return Err(unsupported(
+            "mixed slice with multiple principal groups",
+            "P-41/P-44 seniority",
+        ));
+    }
+    let base = render_functional_result(
+        principal,
+        n,
+        &principal_locants,
+        double_locants,
+        triple_locants,
+    )?;
+    let mut prefixes = observations
+        .iter()
+        .filter(|(class, _)| *class != principal)
+        .map(|(class, locant)| {
+            let word = if *class == OxygenFunctionClass::Alcohol {
+                "hydroxy"
+            } else {
+                "oxo"
+            };
+            (word, *locant)
+        })
+        .collect::<Vec<_>>();
+    if prefixes.len() != 1 {
+        return Err(unsupported(
+            "more than one subordinate functional prefix",
+            "current P-41/P-44 slice",
+        ));
+    }
+    prefixes.sort_unstable();
+    let (word, locant) = prefixes[0];
+    Ok(NamingResult {
+        name: format!("{locant}-{word}{}", base.name),
+        kind: NameKind::Preferred,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.functional.seniority".into(),
+                source_section: "P-41, P-44, P-64.7.1, P-66.6.4".into(),
+                summary: "selected the senior characteristic group as suffix and expressed the subordinate group as a prefix".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.functional.prefix.oxo-hydroxy".into(),
+                source_section: "P-63.1.4, P-64.5, P-66.6.1.3".into(),
+                summary: "rendered the subordinate oxygen group with its preferred prefix".into(),
+            },
+        ],
+        ..base
+    })
+}
+
+fn seniority(class: OxygenFunctionClass) -> usize {
+    match class {
+        OxygenFunctionClass::CarboxylicAcid => 0,
+        OxygenFunctionClass::Aldehyde => 1,
+        OxygenFunctionClass::Ketone => 2,
+        OxygenFunctionClass::Alcohol => 3,
+    }
+}
+
+fn candidate_locants(class: OxygenFunctionClass, n: usize) -> Vec<Vec<usize>> {
+    let positions: Vec<usize> = match class {
+        OxygenFunctionClass::Ketone if n > 2 => (2..n).collect(),
+        OxygenFunctionClass::Aldehyde | OxygenFunctionClass::CarboxylicAcid => {
+            if n == 1 {
+                vec![1]
+            } else {
+                vec![1, n]
+            }
+        }
+        OxygenFunctionClass::Alcohol => (1..=n).collect(),
+        _ => Vec::new(),
+    };
+    let mut output: Vec<Vec<usize>> = positions.iter().map(|value| vec![*value]).collect();
+    for left in 0..positions.len() {
+        for right in (left + 1)..positions.len() {
+            output.push(vec![positions[left], positions[right]]);
+        }
+    }
+    output
+}
+
+fn graph_for(class: OxygenFunctionClass, n: usize, locants: &[usize]) -> ChemicalGraphV1 {
+    let mut atomic_numbers = vec![6; n];
+    let mut hydrogens = vec![0u8; n];
+    let mut edges: Vec<(usize, usize, BondKind)> = (0..n.saturating_sub(1))
+        .map(|index| (index, index + 1, BondKind::Single))
+        .collect();
+    for &locant in locants {
+        let carbon = locant - 1;
+        match class {
+            OxygenFunctionClass::Alcohol => {
+                let oxygen = atomic_numbers.len();
+                atomic_numbers.push(8);
+                hydrogens.push(1);
+                edges.push((carbon, oxygen, BondKind::Single));
+            }
+            OxygenFunctionClass::Ketone | OxygenFunctionClass::Aldehyde => {
+                let oxygen = atomic_numbers.len();
+                atomic_numbers.push(8);
+                hydrogens.push(0);
+                edges.push((carbon, oxygen, BondKind::Double));
+            }
+            OxygenFunctionClass::CarboxylicAcid => {
+                let oxo = atomic_numbers.len();
+                atomic_numbers.push(8);
+                hydrogens.push(0);
+                let hydroxy = atomic_numbers.len();
+                atomic_numbers.push(8);
+                hydrogens.push(1);
+                edges.push((carbon, oxo, BondKind::Double));
+                edges.push((carbon, hydroxy, BondKind::Single));
+            }
+        }
+    }
+    let mut valence = vec![0usize; atomic_numbers.len()];
+    for &(left, right, kind) in &edges {
+        let order = if kind == BondKind::Double { 2 } else { 1 };
+        valence[left] += order;
+        valence[right] += order;
+    }
+    for index in 0..n {
+        hydrogens[index] = (4 - valence[index]) as u8;
+    }
+    let atoms = atomic_numbers
+        .iter()
+        .enumerate()
+        .map(|(index, element)| AtomV1 {
+            id: format!("a{}", index + 1),
+            atomic_number: *element,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: hydrogens[index],
+        })
+        .collect();
+    let bonds = edges
+        .iter()
+        .enumerate()
+        .map(|(index, (left, right, kind))| BondV1 {
+            id: format!("b{}", index + 1),
+            atoms: [format!("a{}", left + 1), format!("a{}", right + 1)],
+            kind: *kind,
+            dative_direction: None,
+        })
+        .collect();
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: (1..=atomic_numbers.len())
+                .map(|i| format!("a{i}"))
+                .collect(),
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    }
+}
+
+fn graph_for_unsaturated(
+    class: OxygenFunctionClass,
+    n: usize,
+    locants: &[usize],
+    bond_locant: usize,
+    kind: BondKind,
+) -> Option<ChemicalGraphV1> {
+    let mut graph = graph_for(class, n, locants);
+    let delta = match kind {
+        BondKind::Double => 1,
+        BondKind::Triple => 2,
+        _ => return None,
+    };
+    let left = bond_locant - 1;
+    let right = bond_locant;
+    if graph.atoms[left].implicit_hydrogens < delta || graph.atoms[right].implicit_hydrogens < delta
+    {
+        return None;
+    }
+    graph.atoms[left].implicit_hydrogens -= delta;
+    graph.atoms[right].implicit_hydrogens -= delta;
+    let left_id = graph.atoms[left].id.clone();
+    let right_id = graph.atoms[right].id.clone();
+    let bond = graph.bonds.iter_mut().find(|bond| {
+        (bond.atoms[0] == left_id && bond.atoms[1] == right_id)
+            || (bond.atoms[0] == right_id && bond.atoms[1] == left_id)
+    })?;
+    bond.kind = kind;
+    graph.validate().ok()?;
+    Some(graph)
+}
+
+fn unsupported(feature: &str, rule_area: &str) -> NamingFailure {
+    NamingFailure::Unsupported {
+        feature: feature.into(),
+        rule_area: rule_area.into(),
+    }
+}
+
+fn invalid(message: &str) -> NamingFailure {
+    NamingFailure::InvalidInput {
+        message: message.into(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generated_preferred_names_parse_back_to_isomorphic_graphs() {
+        let mut probes = 0usize;
+        for carbons in 1..=10 {
+            for class in [
+                OxygenFunctionClass::Alcohol,
+                OxygenFunctionClass::Ketone,
+                OxygenFunctionClass::Aldehyde,
+                OxygenFunctionClass::CarboxylicAcid,
+            ] {
+                for locants in candidate_locants(class, carbons) {
+                    let graph = graph_for(class, carbons, &locants);
+                    let Ok(named) = name_oxygen_compound(&graph) else {
+                        continue;
+                    };
+                    probes += 1;
+                    let parsed = parse_oxygen_name(&named.name).unwrap();
+                    assert!(
+                        graph.is_isomorphic_to(&parsed.graph).unwrap(),
+                        "{}",
+                        named.name
+                    );
+                }
+            }
+        }
+        assert_eq!(probes, 396);
+    }
+
+    #[test]
+    fn generated_single_unsaturation_names_roundtrip() {
+        let mut probes = 0usize;
+        for carbons in 2..=8 {
+            for class in [
+                OxygenFunctionClass::Alcohol,
+                OxygenFunctionClass::Ketone,
+                OxygenFunctionClass::Aldehyde,
+                OxygenFunctionClass::CarboxylicAcid,
+            ] {
+                for locants in candidate_locants(class, carbons) {
+                    for bond_locant in 1..carbons {
+                        for kind in [BondKind::Double, BondKind::Triple] {
+                            let Some(graph) =
+                                graph_for_unsaturated(class, carbons, &locants, bond_locant, kind)
+                            else {
+                                continue;
+                            };
+                            let Ok(named) = name_oxygen_compound(&graph) else {
+                                continue;
+                            };
+                            let parsed = parse_oxygen_name(&named.name).unwrap();
+                            assert!(
+                                graph.is_isomorphic_to(&parsed.graph).unwrap(),
+                                "{}",
+                                named.name
+                            );
+                            probes += 1;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(probes >= 500, "only {probes} unsaturated probes ran");
+        eprintln!("unsaturated functional probes: {probes}");
+    }
+
+    #[test]
+    fn generated_methyl_branched_names_roundtrip() {
+        let mut probes = 0usize;
+        for carbons in 2..=8 {
+            for class in [
+                OxygenFunctionClass::Alcohol,
+                OxygenFunctionClass::Ketone,
+                OxygenFunctionClass::Aldehyde,
+                OxygenFunctionClass::CarboxylicAcid,
+            ] {
+                for locants in candidate_locants(class, carbons) {
+                    for branch_locant in 1..=carbons {
+                        let mut graph = graph_for(class, carbons, &locants);
+                        if attach_linear_alkyl(&mut graph, branch_locant, 1).is_err() {
+                            continue;
+                        }
+                        let Ok(named) = name_oxygen_compound(&graph) else {
+                            continue;
+                        };
+                        if !named.name.contains("methyl") {
+                            continue;
+                        }
+                        let parsed = parse_oxygen_name(&named.name).unwrap();
+                        assert!(
+                            graph.is_isomorphic_to(&parsed.graph).unwrap(),
+                            "{}",
+                            named.name
+                        );
+                        probes += 1;
+                    }
+                }
+            }
+        }
+        assert!(probes >= 100, "only {probes} branched probes ran");
+        eprintln!("methyl-branched functional probes: {probes}");
+    }
+}

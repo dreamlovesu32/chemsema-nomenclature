@@ -1,0 +1,79 @@
+schema = "chemsema-nomenclature/case-manifest/1"
+
+[[corpus]]
+id = "blue-book-2013-alkane-gold-v1"
+path = "cases/normative/en/blue-book-2013-alkanes.jsonl"
+role = "normative English gold names"
+records = 6
+bytes = 14820
+sha256 = "D5CA0DD2575C59674866AFC940FDEAC69ABE8936F4B7E5776E92B67B6640305C"
+source = "IUPAC Blue Book 2013 V3; minimal examples with section citations"
+
+[[corpus]]
+id = "generated-alkanes-c01-c10-v1"
+path = "cases/generated/alkanes-c01-c10.jsonl"
+role = "invariant and coverage probes; no name oracle"
+records = 150
+bytes = 357350
+sha256 = "628988F334F7612DC3CF636BB88954E13C96B49F3EF84FE80CF67FA964836352"
+generator = "cargo run -p chemsema-casegen -- alkanes 10 cases/generated/alkanes-c01-c10.jsonl"
+
+[[corpus]]
+id = "blue-book-2013-unsaturated-hydrocarbon-gold-v1"
+path = "cases/normative/en/blue-book-2013-unsaturated-hydrocarbons.jsonl"
+role = "normative English acyclic alkene, alkyne, and enyne gold names"
+records = 5
+bytes = 8099
+sha256 = "472A1C65FE61CD6D55B0C8D6760409AAD53A0179E7A93F3410F68621D170FD74"
+source = "IUPAC Blue Book 2013 V3 P-31.1.1; minimal examples with section citations"
+
+[[corpus]]
+id = "blue-book-2013-cyclic-hydrocarbon-gold-v1"
+path = "cases/normative/en/blue-book-2013-cyclic-hydrocarbons.jsonl"
+role = "normative English monocyclic and von Baeyer bicyclic hydrocarbon gold names"
+records = 4
+bytes = 7921
+sha256 = "395F8AB3E8D0CF76CE067C188BE4AA3AF37F7CA4A33D5147961D7F7AF6AFACD0"
+source = "IUPAC Blue Book 2013 V3 P-22.1, P-23.2, and P-31.1.3; minimal examples with section citations"
+
+[[corpus]]
+id = "blue-book-2013-unsaturated-von-baeyer-gold-v1"
+path = "cases/normative/en/blue-book-2013-unsaturated-von-baeyer.jsonl"
+role = "normative English unsaturated von Baeyer hydrocarbon gold names with simple locants"
+records = 2
+bytes = 4866
+sha256 = "D5A6F098066D6B42D190DE58D09DCC3C030ACF259F3FFF2BEB44766C84F061B7"
+source = "IUPAC Blue Book 2013 V3 P-31.1.4.1; minimal examples with section citations"
+
+[[corpus]]
+id = "blue-book-2013-spiro-hydrocarbon-gold-v1"
+path = "cases/normative/en/blue-book-2013-spiro-hydrocarbons.jsonl"
+role = "normative English saturated monospiro hydrocarbon gold names"
+records = 2
+bytes = 5280
+sha256 = "1E4DDB2E03C0EA57A9991843126796DB1EFF036894FFA03470F6045751C346FC"
+source = "IUPAC Blue Book 2013 V3 P-24.2.1; minimal examples with section citations"
+
+[[corpus]]
+id = "blue-book-2013-oxygen-functional-gold-v1"
+path = "cases/normative/en/blue-book-2013-oxygen-functional.jsonl"
+role = "normative English alcohol, ketone, aldehyde, and carboxylic-acid gold names"
+records = 8
+bytes = 15182
+sha256 = "8C39E3584CAA0B1C7A5F389380C274FB8C3C3F18302648106DE68CB04F8875B2"
+source = "IUPAC Blue Book 2013 V3 P-63.1.2, P-64.2.2, P-65.1, and P-66.6; minimal examples"
+
+[[corpus]]
+id = "blue-book-2013-halogen-gold-v1"
+path = "cases/normative/en/blue-book-2013-halogen.jsonl"
+role = "normative English standard-valence haloalkane gold names"
+records = 5
+bytes = 8596
+sha256 = "E752FCB0EA240DE6D0D841E40BC8F11AF1D306B3B7795432D30FC4279FD4BCBB"
+source = "IUPAC Blue Book 2013 V3 P-61.3.1; minimal examples"
+
+[[schema_file]]
+id = "case-v1-json-schema"
+path = "cases/schema/case-v1.schema.json"
+bytes = 4950
+sha256 = "080D6839ABE96815BF0C64CA805DC91B85600662D707F37FE40746BB450649CF"

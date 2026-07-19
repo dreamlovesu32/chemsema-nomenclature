@@ -1,6 +1,12 @@
 /target/
+/tmp/
+/datasets/cache/
+/cases/external/cache/
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
 
+# Local normative reference books. Keep them in the working tree for research,
+# but do not redistribute copyrighted PDFs through Git.
+/reference/normative/**/*.pdf

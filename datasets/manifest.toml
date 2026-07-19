@@ -1,0 +1,42 @@
+schema = "chemsema-nomenclature/dataset-manifest/1"
+
+[[dataset]]
+id = "chebi-lite-three-star-sdf-release-253"
+purpose = "real-world structure stress and coverage discovery; names are comparison-only"
+upstream = "ChEBI"
+upstream_version = "253"
+upstream_date = "2026-07-07"
+license = "CC BY 4.0"
+license_url = "https://www.ebi.ac.uk/chebi/about/"
+documentation_url = "https://www.ebi.ac.uk/chebi/downloads"
+download_url = "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/chebi_lite_3_stars.sdf.gz"
+cache_path = "datasets/cache/chebi_lite_3_stars.sdf.gz"
+snapshot_status = "downloaded-and-verified"
+bytes = 15916880
+sha256 = "64FEF7EFFE5FF39061E73DBDFD4B53EEE4F01DD1FE15E783272AA58E27594109"
+records = 52932
+retrieved_at = "2026-07-19T19:13:54+08:00"
+readme_url = "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/README"
+readme_path = "datasets/cache/CHEBI_SDF_README.txt"
+readme_sha256 = "64549ED575695A5ADB0089EAFEB53CE243B7BEB244264B1C56160F32183E3BA4"
+license_file_url = "https://ftp.ebi.ac.uk/pub/databases/chebi/SDF/LICENSE"
+license_file_path = "datasets/cache/CHEBI_SDF_LICENSE.txt"
+license_file_sha256 = "FE7B4CE83B8381CC5B216BBB4AF73C570688D1B819C73BBAED8CA401F4677CD6"
+note = "Lite 3-star SDF contains molfile, ChEBI id, ChEBI name and star rating. ChEBI names are comparison-only."
+
+[[dataset]]
+id = "pubchem-deterministic-sample"
+purpose = "large-scale representation and unsupported-feature discovery"
+upstream = "PubChem"
+documentation_url = "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest"
+snapshot_status = "planned"
+note = "Freeze an explicit CID list and response hashes; PubChem names remain comparison-only."
+
+[[dataset]]
+id = "chembl-structure-sample"
+purpose = "complex medicinal-chemistry structure stress testing"
+upstream = "ChEMBL"
+license = "CC BY-SA 3.0"
+documentation_url = "https://chembl.gitbook.io/chembl-interface-documentation/downloads"
+snapshot_status = "planned"
+note = "Pin a numbered ChEMBL release and a deterministic molecule-id sample before download."

@@ -3,6 +3,9 @@
 This catalog contains links and intended uses. It does not copy the referenced publications.
 Exact editions and section identifiers must be recorded beside every implemented rule.
 
+Local verified research copies are described in [`../reference/README.md`](../reference/README.md).
+The PDFs themselves are ignored by Git to avoid redistributing copyrighted reference books.
+
 ## English nomenclature — normative starting points
 
 - IUPAC Blue Book, *Nomenclature of Organic Chemistry: IUPAC Recommendations and Preferred
@@ -64,4 +67,3 @@ exceptions
 coverage_status
 tests
 ```
-

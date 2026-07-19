@@ -1,0 +1,6 @@
+# Corpus hashes must be identical on Windows, macOS, and Linux.
+/cases/**/*.jsonl text eol=lf
+/cases/**/*.json text eol=lf
+/cases/manifest.toml text eol=lf
+/datasets/manifest.toml text eol=lf
+

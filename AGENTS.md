@@ -3,21 +3,85 @@
 This repository researches and implements bilingual systematic chemical nomenclature for
 ChemSema. Read `README.md`, `docs/PROJECT_BRIEF.zh-CN.md`, `docs/SOURCES.md`,
 `docs/ARCHITECTURE.md`, and `docs/INTEGRATION_CONTEXT.zh-CN.md` before changing code or research
-records.
+records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
+`docs/ROADMAP.zh-CN.md`.
 
 ## Current status
 
-- The repository is a research scaffold; no production naming algorithm exists yet.
-- The first public input is SMILES, but naming operates on a parsed molecular graph, never on
+- The repository has executable English structure-to-name slices for neutral C1-C20 acyclic
+  hydrocarbons, simple monocycles, and saturated or simple-locant unsaturated two-bridgehead von
+  Baeyer bicyclic hydrocarbons, saturated monospiro hydrocarbons, and a saturated unbranched
+  C1-C20 oxygen-functional slice covering alcohols, ketones, aldehydes, and carboxylic acids,
+  including simple linear alkyl branches and one parent-chain C=C or C≡C bond, plus a neutral,
+  saturated, unbranched C1-C20 haloalkane slice for F/Cl/Br/I prefixes. It
+  also has typed English name-to-ChemicalGraphV1 parsing for these recorded subsets, exact graph
+  isomorphism, and a controlled neutral C/O/F/Cl/Br/I SMILES adapter. It is not yet a general production
+  nomenclature engine.
+- The first public input is a controlled C/O/F/Cl/Br/I SMILES adapter, but naming operates on a parsed molecular graph, never on
   SMILES text patterns.
-- English and Chinese nomenclature belong to one engine with a shared semantic naming plan and
-  separate language realizers.
+- English and Chinese nomenclature belong to one engine. They may share language-neutral chemistry
+  facts, but candidate eligibility and construction are language-specific by default. Each rule set
+  must produce its own naming plan and AST.
 - English authority starts with IUPAC Blue Book 2013 plus its current web corrections.
 - Chinese authority starts with the Chinese Chemical Society's 2017 organic nomenclature rules.
 - Commercial engines and PubChem are test oracles only, not normative sources or runtime
   dependencies.
 - No Python runtime dependency is allowed. Rust is the implementation language; C++ or Java may
   be used only for explicitly documented research adapters or comparison tools.
+
+## Fixed bidirectional structure contract
+
+- `docs/CHEMICAL_GRAPH_V1.zh-CN.md` is the authoritative structure/name interchange contract.
+- `ChemicalGraphV1` is the only core structure boundary for both structure-to-name and
+  name-to-structure. Its wire identifier is `chemsema-nomenclature/chemical-graph/1`.
+- SMILES, Molfile, CML, CDXML, CCJS, editor documents, and third-party molecule objects are adapters.
+  Never implement naming by inspecting their strings, coordinates, atom ordering, or drawing style.
+- The core repository must remain usable without the ChemSema main repository, GUI, online services,
+  RDKit, OpenEye, ChemAxon, or another runtime chemistry toolkit.
+- Atom ids and array order carry no chemical priority. Isomorphic attributed graphs must produce the
+  same decisions and names.
+- Do not silently normalize tautomers, protonation, formal charges, isotopes, radicals, components,
+  or specified/unspecified stereochemistry. Any future normalization profile must be versioned and
+  traced separately.
+- Structure-to-name must start from a validated `ChemicalGraphV1`. Name-to-structure must finish with
+  a validated `ChemicalGraphV1`; producing a plausible SMILES string is not sufficient.
+- `EnglishNameAst` and `ChineseNameAst` are separate language models. They may converge on the same
+  graph but must not parse or realize through translation.
+
+## English and Chinese rule separation
+
+- IUPAC Blue Book 2013 plus recorded corrections and CCS 2017 are independent authorities. Shared
+  code is allowed by default only for language-neutral chemistry facts. A candidate generator or
+  decision algorithm may be shared only when its domain and outcome are independently supported by
+  both authorities.
+- Never treat the English decision as the default with Chinese overrides. Parent selection,
+  characteristic-group seniority, numbering, retained-name eligibility, substituent ordering, and
+  name construction are selected and traced independently for each rule set.
+- English morphology uses its own prefixes, suffixes, elision, enclosing marks, italic locants, and
+  retained forms. Chinese construction uses CCS rules for Chinese connective characters, prefix and
+  suffix characters, word order, punctuation, and retained forms. Do not derive either realization
+  by token substitution from the other.
+- CCS 2017 section 1.2 defines Chinese connective, prefix, and suffix characters; section 1.3 defines
+  numbers, letter forms, and punctuation. These are executable Chinese grammar rules, not display
+  localization of an English AST.
+- CCS 2017 adopts rule-specific ordering conventions that may refer to English alphabetical order.
+  When a Chinese rule requires such an order, store the cited normative sort key explicitly. Never
+  replace it with Unicode order, pinyin order, stroke count, or the visible Chinese string order.
+- Hantzsch-Widman handling must keep shared ring facts separate from language realization: English
+  heteroatom prefixes and stems and the CCS 2017 Chinese heterocycle construction are independently
+  sourced rule families.
+- `preferred`, `general systematic`, `retained`, and `common` names remain distinct in both languages.
+  A category accepted by one authority is not automatically accepted by the other.
+- Every known cross-language agreement or divergence must cite both source sections. If only one side
+  has been researched, the other side remains `unsupported`; do not infer symmetry.
+- Candidate domains are semantically unordered. Never use atom ids, input order, SMILES traversal,
+  container order, stable-sort fallthrough, or a canonical serialization as a normative tie-breaker.
+- Implement normative priority as an ordered lexicographic criterion chain, never as a weighted score.
+- English is the first implementation track, not the parent implementation for Chinese. Chinese code
+  must not consume an English naming plan, English AST, or generated English string.
+- The final roadmap milestone is complete bidirectional implementation of both frozen normative
+  documents. Earlier milestones may return `unsupported`; the final milestone may not leave a
+  document-defined rule silently uncovered.
 
 ## Research discipline
 
@@ -26,6 +90,9 @@ records.
 - Every implemented rule needs a stable internal rule id, source edition, source section,
   preconditions, decision trace, positive cases, negative cases, and an explicit coverage status.
 - Keep preferred IUPAC names, general systematic names, retained names, and common names distinct.
+- In the current oxygen slice, do not replace preferred retained names (`formaldehyde`,
+  `acetaldehyde`, `formic acid`, `acetic acid`, and `oxalic acid`) with mechanically constructed
+  systematic alternatives. Retained-name eligibility is a traced English rule, not localization.
 - Do not translate an English generated string to obtain a Chinese systematic name.
 - Return `unsupported` for uncovered chemistry. A plausible-looking but untraceable name is a bug.
 - Equivalent SMILES for the same fully specified molecular graph must converge before naming.
@@ -38,3 +105,42 @@ records.
 - Add focused tests with source citations before expanding a rule family.
 - Run `cargo fmt --check` and `cargo test --workspace` before committing code changes.
 - Do not add a remote, publish a package, or copy this code into ChemSema unless the user asks.
+
+## Progress reporting
+
+- `coverage/blue-book-2013-v3-sections.json` is the frozen English book denominator. Its 1,098 leaf
+  sections, not an engineering point estimate, define Blue Book normative progress.
+- `coverage/blue-book-2013-v3-implementation.json` is the reviewed implementation overlay. A leaf
+  counts as complete only when every normative rule in it is verified or reviewed not-applicable in
+  both structure-to-name and name-to-structure directions.
+- The CCS 2017 denominator must be frozen independently from its own document before any Chinese
+  normative percentage is reported. Never reuse the English section count or infer Chinese coverage.
+- Engineering maturity, roadmap stages, passing-test rates, molecule counts, code volume, reviewed
+  partial sections, and supported examples are useful secondary metrics but are never book coverage.
+- Every implementation handoff must report completed leaves over the frozen denominator, reviewed
+  partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
+  report zero increase rather than manufacturing progress.
+- Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
+- Normative implementation advances in fixed batches of exactly twenty previously unmapped leaf
+  sections. Record each batch under `coverage/batches/` and validate that all ids are unique catalog
+  leaves. A normal batch handoff requires all twenty to be strictly complete in both directions;
+  mapping, `partial`, or `unsupported` records do not count toward the requested twenty-section
+  delivery. Report batch progress as `20 / unmapped-at-batch-start` only after the 20/20 strict gate.
+- The final stage remains complete bidirectional implementation of both frozen normative documents.
+  Do not append a later implementation milestone that weakens or bypasses that completion gate.
+
+## Test data governance
+
+- `cases/TEST_DATA_SPEC.zh-CN.md` is authoritative for test records and assertion strength.
+- A database or third-party engine name is `comparison-only` until a normative section is reviewed.
+  Never promote it automatically to a gold expected name.
+- Normative examples must be minimal transcriptions with section and page citations. Do not bulk-copy
+  examples, prose, tables, images, OCR output, or an answer collection from a copyrighted source.
+- Generated cases must be reproducible from a versioned Rust generator. Do not hand-edit generated
+  JSONL files; regenerate them and update their manifest hash.
+- Large external corpora stay in ignored `datasets/cache/`. Commit only their official source,
+  version, license, retrieval time, byte length, record count, SHA-256, and deterministic sample ids.
+- `gold-name`, `gold-status`, `invariant-only`, and `comparison-only` are distinct assertions. Tests
+  must not silently strengthen one category into another.
+- Run `cargo run -p chemsema-casegen -- validate` before committing case changes. When the external
+  cache is present, also run `cargo run -p chemsema-casegen -- validate-datasets`.

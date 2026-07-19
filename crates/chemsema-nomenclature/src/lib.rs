@@ -1,11 +1,20 @@
 //! Domain boundary for the ChemSema bilingual nomenclature research project.
 //!
-//! No production naming algorithm is implemented yet. The first implementation must parse SMILES
-//! into an owned molecular graph and produce a rule-traced, language-neutral naming plan before
-//! realizing English or Chinese output.
+//! The executable English slice names neutral connected C1-C20 acyclic hydrocarbons, simple
+//! monocycles, saturated two-bridgehead von Baeyer bicyclic hydrocarbons, and an explicitly bounded
+//! unbranched oxygen-functional slice from ChemicalGraphV1. Other chemistry remains unsupported.
+
+pub mod engine;
+pub mod english;
+pub mod graph;
+pub mod rules;
+pub mod smiles;
+
+pub use engine::EnglishIupac2013Engine;
+pub use graph::ChemicalGraphV1;
 
 /// Current maturity of this crate.
-pub const PROJECT_STATUS: &str = "research-scaffold";
+pub const PROJECT_STATUS: &str = "english-hydrocarbon-oxygen-halogen-bidirectional-slices";
 
 /// Language requested from the future naming engine.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -104,7 +113,18 @@ mod tests {
     }
 
     #[test]
-    fn scaffold_does_not_claim_an_implemented_engine() {
-        assert_eq!(PROJECT_STATUS, "research-scaffold");
+    fn project_status_names_the_first_executable_slice() {
+        assert_eq!(
+            PROJECT_STATUS,
+            "english-hydrocarbon-oxygen-halogen-bidirectional-slices"
+        );
+    }
+
+    #[test]
+    fn normative_rule_sets_have_distinct_identities() {
+        assert_ne!(
+            RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            RuleSetId::CCS_ORGANIC_2017_ZH
+        );
     }
 }
