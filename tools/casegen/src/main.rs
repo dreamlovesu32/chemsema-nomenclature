@@ -85,7 +85,7 @@ struct NormativeBatchSection {
     #[serde(default)]
     title: String,
     #[serde(default, rename = "sourcePdfPage")]
-    source_pdf_page: usize,
+    source_pdf_page: Option<usize>,
     #[serde(default, rename = "evidenceStatus")]
     evidence_status: String,
 }
@@ -313,7 +313,6 @@ fn validate_active_normative_batch(
         .map(|record| (record.id.as_str(), record))
         .collect();
     let mut ids = HashSet::new();
-    let mut previous_page = 0usize;
     let mut verified = 0usize;
     for (index, section) in batch.sections.iter().enumerate() {
         let catalog_section = catalog_by_id.get(section.id.as_str()).ok_or_else(|| {
@@ -327,23 +326,29 @@ fn validate_active_normative_batch(
             || !ids.insert(section.id.as_str())
             || section.workstream.is_empty()
             || section.title != catalog_section.title
-            || !(543..=814).contains(&section.source_pdf_page)
-            || section.source_pdf_page < previous_page
         {
             return Err(format!("invalid active batch section metadata: {}", section.id).into());
         }
-        previous_page = section.source_pdf_page;
         match section.evidence_status.as_str() {
             "pending" => {
-                if overlay_by_id.contains_key(section.id.as_str()) {
+                if section.source_pdf_page.is_some()
+                    || overlay_by_id.contains_key(section.id.as_str())
+                {
                     return Err(format!(
-                        "pending active-batch section must not appear in implementation overlay: {}",
+                        "pending active-batch section must not claim a page or overlay record: {}",
                         section.id
                     )
                     .into());
                 }
             }
             "verified" => {
+                if !matches!(section.source_pdf_page, Some(543..=814)) {
+                    return Err(format!(
+                        "verified active-batch section lacks a valid body-page citation: {}",
+                        section.id
+                    )
+                    .into());
+                }
                 let record = overlay_by_id.get(section.id.as_str()).ok_or_else(|| {
                     format!(
                         "verified active-batch section lacks overlay record: {}",
