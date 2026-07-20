@@ -1,6 +1,7 @@
 {
   "schema": "chemsema-nomenclature/l5-l7-public-roundtrip-batch/1",
   "id": "en-l5l7-02",
+  "parentLedger": "blue-book-2013-v3-l5-l7-public-roundtrip.json",
   "records": [
     {
       "id": "P-23.4",

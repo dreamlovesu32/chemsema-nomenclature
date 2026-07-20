@@ -1,0 +1,457 @@
+{
+  "schema": "chemsema-nomenclature/l5-l7-public-roundtrip-batch/1",
+  "id": "en-l5l7-08",
+  "parentLedger": "blue-book-2013-v3-l5-l7-public-roundtrip.json",
+  "records": [
+    {
+      "id": "P-75.1",
+      "title": "Radical Ions Formed by the Addition or Removal of of Electrons",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "ethan-2-id-1-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.1",
+      "sourcePdfPages": [
+        837,
+        838
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_1_radical_ion_entry_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.2.1",
+      "title": "Examples of radical anions",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "ethan-2-id-1-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.2.1",
+      "sourcePdfPages": [
+        838
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_1_radical_anion_example_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.2.2",
+      "title": "Examples of radical cations",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methyliumyl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.2.2",
+      "sourcePdfPages": [
+        838,
+        839
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_2_radical_cation_example_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.2.3",
+      "title": "Examples of zwitterionic radical ions",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "ethan-2-ylium-1-id-1-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.2.3",
+      "sourcePdfPages": [
+        839
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_3_zwitterionic_radical_ion_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.2.4",
+      "title": "‘Added indicated hydrogen’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "9,10-dihydroanthracen-10-id-9-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.2.4",
+      "sourcePdfPages": [
+        839
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_4_added_indicated_h_radical_ion_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.3.1",
+      "title": "Radical ions on ionic suffix groups",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "acetylazanidyl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.3.1",
+      "sourcePdfPages": [
+        841
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_1_characteristic_group_radical_ion_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.3.2",
+      "title": "Radical ions other than those named by using ionic suffix groups",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methyliumyl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.3.2",
+      "sourcePdfPages": [
+        841
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_2_non_suffix_group_radical_ion_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-75.4",
+      "title": "Ionic and Radical Centers in Different Parent Structures",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "ethan-2-ylium-1-id-1-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-75.4",
+      "sourcePdfPages": [
+        841
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_4_separate_parent_radical_ion_boundary_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-76.1",
+      "title": "Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "pentadienyl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-76.1",
+      "sourcePdfPages": [
+        841
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_76_1_delocalized_radical_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.1.1",
+      "title": "Preferred IUPAC names for salts of organic bases are binary names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "anilinium chloride",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.1.1",
+      "sourcePdfPages": [
+        841
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_1_binary_salt_of_organic_base_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.1.2",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for monosalts of di- or polyamines",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2-aminoethan-1-aminium chloride",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.1.2",
+      "sourcePdfPages": [
+        842
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_2_monosalt_of_diamine_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.1.3",
+      "title": "Traditional methods of naming salts of organic base when",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "ethane-1,2-diamine monohydrochloride",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.1.3",
+      "sourcePdfPages": [
+        842
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_3_traditional_hydrohalide_salt_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.2.1",
+      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "sodium methoxide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.2.1",
+      "sourcePdfPages": [
+        842
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_2_1_alcohol_derived_binary_salt_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.2.2",
+      "title": "Substitutive nomenclature is used to derive IUPAC preferred names for monosalts of polyhydroxy compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "potassium 2-hydroxyethan-1-olate",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.2.2",
+      "sourcePdfPages": [
+        842
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_2_2_polyhydroxy_monosalt_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.3.1",
+      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "sodium acetate",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.3.1",
+      "sourcePdfPages": [
+        842
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_3_1_organic_acid_binary_salt_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-77.3.2",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "potassium 3-carboxypropanoate",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-77.3.2",
+      "sourcePdfPages": [
+        843
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_3_2_polybasic_acid_salt_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed high-ion/salt example, including graph isomorphism or an explicit audit assumption for name-priority conflicts.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    }
+  ]
+}

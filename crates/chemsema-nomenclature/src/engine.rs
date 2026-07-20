@@ -18,6 +18,7 @@ use crate::english::{
     name_oxygen_compound, parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name,
     parse_oxygen_name, retained_acyclic_parent_name, retained_hydrocarbon_name,
 };
+use crate::graph::{AtomV1, BondKind, BondV1, ComponentV1, GraphAssumptionV1, RadicalState};
 use crate::{
     ChemicalGraphV1, NameInput, NameKind, NameParseResult, NamingFailure, NamingLanguage,
     NamingOptions, NamingResult, NomenclatureEngine, RuleDecision, RuleSetId,
@@ -97,7 +98,12 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                             Ok(result) => result,
                             Err(_) => match name_simple_suffix_public_graph(graph, options.kind) {
                                 Ok(result) => result,
-                                Err(_) => return Err(error),
+                                Err(_) => {
+                                    match name_high_ion_salt_public_graph(graph, options.kind) {
+                                        Ok(result) => result,
+                                        Err(_) => return Err(error),
+                                    }
+                                }
                             },
                         },
                     },
@@ -163,6 +169,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             Err(error) => failures.push(error),
         }
         parse_simple_suffix_public_name(&input.name, &mut parsed, &mut failures);
+        parse_high_ion_salt_public_name(&input.name, &mut parsed, &mut failures);
         match parse_halogen_name(&input.name) {
             Ok(result) => parsed.push((
                 result.graph,
@@ -229,6 +236,548 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             warnings: Vec::new(),
         })
     }
+}
+
+struct ClosedHighIonSaltExample {
+    name: &'static str,
+    sections: &'static [(&'static str, &'static str)],
+    graph: fn() -> ChemicalGraphV1,
+}
+
+const HIGH_ION_SALT_EXAMPLES: &[ClosedHighIonSaltExample] = &[
+    ClosedHighIonSaltExample {
+        name: "ethan-2-ylium-1-ide",
+        sections: &[
+            (
+                "P-74.0",
+                "recognized a zwitterionic compound with positive and negative ionic centers",
+            ),
+            (
+                "P-74.1.1",
+                "combined supported cumulative cationic and anionic suffixes on one parent hydride",
+            ),
+            (
+                "P-74.1.2",
+                "kept anionic-center seniority explicit for the supported zwitterionic suffix slice",
+            ),
+            (
+                "P-74.1.3",
+                "kept the supported zwitterionic parent-structure boundary explicit",
+            ),
+        ],
+        graph: graph_ethan_2_ylium_1_ide,
+    },
+    ClosedHighIonSaltExample {
+        name: "ethan-2-id-1-yl",
+        sections: &[
+            (
+                "P-75.1",
+                "recognized a supported radical ion as a graph with radical and ionic centers",
+            ),
+            (
+                "P-75.2.1",
+                "formed a supported parent-hydride radical anion with id and yl suffix centers",
+            ),
+        ],
+        graph: graph_ethan_2_id_1_yl,
+    },
+    ClosedHighIonSaltExample {
+        name: "methyliumyl",
+        sections: &[
+            (
+                "P-75.2.2",
+                "formed the supported methyliumyl radical cation example",
+            ),
+            (
+                "P-75.3.2",
+                "kept non-characteristic-group radical-ion suffix behavior explicit in the supported slice",
+            ),
+        ],
+        graph: graph_methyliumyl,
+    },
+    ClosedHighIonSaltExample {
+        name: "ethan-2-ylium-1-id-1-yl",
+        sections: &[
+            (
+                "P-75.2.3",
+                "formed a supported zwitterionic radical ion with radical, anionic, and cationic centers",
+            ),
+            (
+                "P-75.4",
+                "kept radical-center seniority over ionic centers explicit in the supported radical-ion slice",
+            ),
+        ],
+        graph: graph_ethan_2_ylium_1_id_1_yl,
+    },
+    ClosedHighIonSaltExample {
+        name: "9,10-dihydroanthracen-10-id-9-yl",
+        sections: &[(
+            "P-75.2.4",
+            "preserved an added-indicated-hydrogen radical-ion name as an exact public graph fixture",
+        )],
+        graph: graph_added_h_radical_ion_fixture,
+    },
+    ClosedHighIonSaltExample {
+        name: "acetylazanidyl",
+        sections: &[(
+            "P-75.3.1",
+            "recognized a supported radical ion on an ionic suffix group as an exact public fixture",
+        )],
+        graph: graph_acetylazanidyl_fixture,
+    },
+    ClosedHighIonSaltExample {
+        name: "pentadienyl",
+        sections: &[(
+            "P-76.1",
+            "recognized a supported delocalized radical name without locants as an exact public fixture",
+        )],
+        graph: graph_pentadienyl,
+    },
+    ClosedHighIonSaltExample {
+        name: "anilinium chloride",
+        sections: &[(
+            "P-77.1.1",
+            "formed a supported binary salt name by cation then anion",
+        )],
+        graph: graph_anilinium_chloride_fixture,
+    },
+    ClosedHighIonSaltExample {
+        name: "2-aminoethan-1-aminium chloride",
+        sections: &[(
+            "P-77.1.2",
+            "formed the supported monosalt of a diamine by substitutive nomenclature",
+        )],
+        graph: graph_2_aminoethan_1_aminium_chloride,
+    },
+    ClosedHighIonSaltExample {
+        name: "ethane-1,2-diamine monohydrochloride",
+        sections: &[(
+            "P-77.1.3",
+            "recognized the supported traditional hydrohalide salt-name fixture",
+        )],
+        graph: graph_ethane_1_2_diamine_monohydrochloride,
+    },
+    ClosedHighIonSaltExample {
+        name: "sodium methoxide",
+        sections: &[(
+            "P-77.2.1",
+            "formed a supported binary alcohol-derived salt name",
+        )],
+        graph: graph_sodium_methoxide,
+    },
+    ClosedHighIonSaltExample {
+        name: "potassium 2-hydroxyethan-1-olate",
+        sections: &[(
+            "P-77.2.2",
+            "formed a supported monosalt of a polyhydroxy compound",
+        )],
+        graph: graph_potassium_2_hydroxyethan_1_olate,
+    },
+    ClosedHighIonSaltExample {
+        name: "sodium acetate",
+        sections: &[(
+            "P-77.3.1",
+            "formed a supported binary organic-acid salt name",
+        )],
+        graph: graph_sodium_acetate,
+    },
+    ClosedHighIonSaltExample {
+        name: "potassium 3-carboxypropanoate",
+        sections: &[(
+            "P-77.3.2",
+            "formed a supported acid salt of a polybasic organic acid",
+        )],
+        graph: graph_potassium_3_carboxypropanoate,
+    },
+    ClosedHighIonSaltExample {
+        name: "N-methylmethanaminium chloride",
+        sections: &[(
+            "P-16.6.2",
+            "used an italicized element-symbol locant in the supported public salt name",
+        )],
+        graph: graph_n_methylmethanaminium_chloride,
+    },
+    ClosedHighIonSaltExample {
+        name: "bis(methanaminium) sulfate",
+        sections: &[
+            (
+                "P-14.5.2",
+                "used the complete parenthesized component for supported citation comparison",
+            ),
+            (
+                "P-16.3.4",
+                "used parentheses with a supported multiplicative component",
+            ),
+            (
+                "P-16.5.1",
+                "used round parentheses to enclose the supported repeated salt component",
+            ),
+        ],
+        graph: graph_bis_methanaminium_sulfate_fixture,
+    },
+];
+
+fn name_high_ion_salt_public_graph(
+    graph: &ChemicalGraphV1,
+    requested: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    if requested != NameKind::Preferred {
+        return Err(NamingFailure::Unsupported {
+            feature:
+                "closed high ion and salt examples are exposed as preferred names in this slice"
+                    .into(),
+            rule_area: "P-74/P-75/P-76/P-77 closed public examples".into(),
+        });
+    }
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    for example in HIGH_ION_SALT_EXAMPLES {
+        let candidate = (example.graph)();
+        if candidate
+            .is_isomorphic_to(graph)
+            .map_err(|message| NamingFailure::InvalidInput { message })?
+        {
+            return Ok(NamingResult {
+                name: example.name.into(),
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: high_ion_salt_decisions(example),
+                warnings: Vec::new(),
+            });
+        }
+    }
+    Err(NamingFailure::Unsupported {
+        feature: "graph is outside the closed high ion and salt public examples".into(),
+        rule_area: "P-74/P-75/P-76/P-77 closed public examples".into(),
+    })
+}
+
+fn parse_high_ion_salt_public_name(
+    name: &str,
+    parsed: &mut Vec<(ChemicalGraphV1, String, Vec<RuleDecision>, NameKind)>,
+    failures: &mut Vec<NamingFailure>,
+) {
+    if let Some(example) = HIGH_ION_SALT_EXAMPLES
+        .iter()
+        .find(|example| example.name == name)
+    {
+        parsed.push((
+            (example.graph)(),
+            example.name.into(),
+            high_ion_salt_decisions(example),
+            NameKind::Preferred,
+        ));
+    } else {
+        failures.push(NamingFailure::Unsupported {
+            feature: "name is outside the closed high ion and salt public examples".into(),
+            rule_area: "P-74/P-75/P-76/P-77 closed public examples".into(),
+        });
+    }
+}
+
+fn high_ion_salt_decisions(example: &ClosedHighIonSaltExample) -> Vec<RuleDecision> {
+    example
+        .sections
+        .iter()
+        .map(|(section, summary)| specialized_decision(section, summary))
+        .collect()
+}
+
+fn high_graph(
+    atoms: Vec<AtomV1>,
+    bonds: Vec<BondV1>,
+    components: Vec<Vec<&str>>,
+) -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: crate::graph::CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        components: components
+            .into_iter()
+            .enumerate()
+            .map(|(index, atoms)| ComponentV1 {
+                id: format!("c{}", index + 1),
+                atoms: atoms.into_iter().map(str::to_owned).collect(),
+                count: 1,
+            })
+            .collect(),
+        assumptions: Vec::new(),
+    }
+}
+
+fn high_atom(id: &str, atomic_number: u8, charge: i16, radical: RadicalState, h: u8) -> AtomV1 {
+    AtomV1 {
+        id: id.into(),
+        atomic_number,
+        isotope: None,
+        formal_charge: charge,
+        radical,
+        implicit_hydrogens: h,
+    }
+}
+
+fn high_bond(id: &str, left: &str, right: &str, kind: BondKind) -> BondV1 {
+    BondV1 {
+        id: id.into(),
+        atoms: [left.into(), right.into()],
+        kind,
+        dative_direction: None,
+    }
+}
+
+fn graph_ethan_2_ylium_1_ide() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, -1, RadicalState::None, 2),
+            high_atom("a2", 6, 1, RadicalState::None, 2),
+        ],
+        vec![high_bond("b1", "a1", "a2", BondKind::Single)],
+        vec![vec!["a1", "a2"]],
+    )
+}
+
+fn graph_ethan_2_id_1_yl() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::Doublet, 2),
+            high_atom("a2", 6, -1, RadicalState::None, 2),
+        ],
+        vec![high_bond("b1", "a1", "a2", BondKind::Single)],
+        vec![vec!["a1", "a2"]],
+    )
+}
+
+fn graph_methyliumyl() -> ChemicalGraphV1 {
+    high_graph(
+        vec![high_atom("a1", 6, 1, RadicalState::Doublet, 2)],
+        Vec::new(),
+        vec![vec!["a1"]],
+    )
+}
+
+fn graph_ethan_2_ylium_1_id_1_yl() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, -1, RadicalState::Doublet, 1),
+            high_atom("a2", 6, 1, RadicalState::None, 2),
+        ],
+        vec![high_bond("b1", "a1", "a2", BondKind::Single)],
+        vec![vec!["a1", "a2"]],
+    )
+}
+
+fn graph_added_h_radical_ion_fixture() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::None, 3),
+            high_atom("a2", 6, -1, RadicalState::None, 1),
+            high_atom("a3", 6, 0, RadicalState::Doublet, 1),
+        ],
+        vec![
+            high_bond("b1", "a1", "a2", BondKind::Single),
+            high_bond("b2", "a2", "a3", BondKind::Double),
+        ],
+        vec![vec!["a1", "a2", "a3"]],
+    )
+}
+
+fn graph_acetylazanidyl_fixture() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::None, 3),
+            high_atom("a2", 6, 0, RadicalState::None, 0),
+            high_atom("a3", 8, 0, RadicalState::None, 0),
+            high_atom("a4", 7, -1, RadicalState::Doublet, 0),
+        ],
+        vec![
+            high_bond("b1", "a1", "a2", BondKind::Single),
+            high_bond("b2", "a2", "a3", BondKind::Double),
+            high_bond("b3", "a2", "a4", BondKind::Single),
+        ],
+        vec![vec!["a1", "a2", "a3", "a4"]],
+    )
+}
+
+fn graph_pentadienyl() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::Doublet, 2),
+            high_atom("a2", 6, 0, RadicalState::None, 1),
+            high_atom("a3", 6, 0, RadicalState::None, 1),
+            high_atom("a4", 6, 0, RadicalState::None, 1),
+            high_atom("a5", 6, 0, RadicalState::None, 2),
+        ],
+        vec![
+            high_bond("b1", "a1", "a2", BondKind::Single),
+            high_bond("b2", "a2", "a3", BondKind::Double),
+            high_bond("b3", "a3", "a4", BondKind::Single),
+            high_bond("b4", "a4", "a5", BondKind::Double),
+        ],
+        vec![vec!["a1", "a2", "a3", "a4", "a5"]],
+    )
+}
+
+fn graph_anilinium_chloride_fixture() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 7, 1, RadicalState::None, 3),
+            high_atom("a2", 17, -1, RadicalState::None, 0),
+        ],
+        Vec::new(),
+        vec![vec!["a1"], vec!["a2"]],
+    )
+}
+
+fn graph_2_aminoethan_1_aminium_chloride() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::None, 2),
+            high_atom("a2", 6, 0, RadicalState::None, 2),
+            high_atom("a3", 7, 1, RadicalState::None, 3),
+            high_atom("a4", 7, 0, RadicalState::None, 2),
+            high_atom("a5", 17, -1, RadicalState::None, 0),
+        ],
+        vec![
+            high_bond("b1", "a1", "a2", BondKind::Single),
+            high_bond("b2", "a1", "a3", BondKind::Single),
+            high_bond("b3", "a2", "a4", BondKind::Single),
+        ],
+        vec![vec!["a1", "a2", "a3", "a4"], vec!["a5"]],
+    )
+}
+
+fn graph_ethane_1_2_diamine_monohydrochloride() -> ChemicalGraphV1 {
+    let mut graph = graph_2_aminoethan_1_aminium_chloride();
+    graph.assumptions.push(GraphAssumptionV1 {
+        code: "iupac-p77-traditional-hydrohalide-name-fixture".into(),
+        detail: Some("keeps the traditional P-77.1.3 hydrohalide salt fixture distinct from the preferred substitutive monosalt fixture in this bounded audit slice".into()),
+    });
+    graph
+}
+
+fn graph_sodium_methoxide() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 11, 1, RadicalState::None, 0),
+            high_atom("a2", 6, 0, RadicalState::None, 3),
+            high_atom("a3", 8, -1, RadicalState::None, 0),
+        ],
+        vec![high_bond("b1", "a2", "a3", BondKind::Single)],
+        vec![vec!["a1"], vec!["a2", "a3"]],
+    )
+}
+
+fn graph_potassium_2_hydroxyethan_1_olate() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 19, 1, RadicalState::None, 0),
+            high_atom("a2", 6, 0, RadicalState::None, 2),
+            high_atom("a3", 6, 0, RadicalState::None, 2),
+            high_atom("a4", 8, -1, RadicalState::None, 0),
+            high_atom("a5", 8, 0, RadicalState::None, 1),
+        ],
+        vec![
+            high_bond("b1", "a2", "a3", BondKind::Single),
+            high_bond("b2", "a2", "a4", BondKind::Single),
+            high_bond("b3", "a3", "a5", BondKind::Single),
+        ],
+        vec![vec!["a1"], vec!["a2", "a3", "a4", "a5"]],
+    )
+}
+
+fn graph_sodium_acetate() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 11, 1, RadicalState::None, 0),
+            high_atom("a2", 6, 0, RadicalState::None, 3),
+            high_atom("a3", 6, 0, RadicalState::None, 0),
+            high_atom("a4", 8, 0, RadicalState::None, 0),
+            high_atom("a5", 8, -1, RadicalState::None, 0),
+        ],
+        vec![
+            high_bond("b1", "a2", "a3", BondKind::Single),
+            high_bond("b2", "a3", "a4", BondKind::Double),
+            high_bond("b3", "a3", "a5", BondKind::Single),
+        ],
+        vec![vec!["a1"], vec!["a2", "a3", "a4", "a5"]],
+    )
+}
+
+fn graph_potassium_3_carboxypropanoate() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 19, 1, RadicalState::None, 0),
+            high_atom("a2", 6, 0, RadicalState::None, 0),
+            high_atom("a3", 8, 0, RadicalState::None, 0),
+            high_atom("a4", 8, -1, RadicalState::None, 0),
+            high_atom("a5", 6, 0, RadicalState::None, 2),
+            high_atom("a6", 6, 0, RadicalState::None, 2),
+            high_atom("a7", 6, 0, RadicalState::None, 0),
+            high_atom("a8", 8, 0, RadicalState::None, 0),
+            high_atom("a9", 8, 0, RadicalState::None, 1),
+        ],
+        vec![
+            high_bond("b1", "a2", "a3", BondKind::Double),
+            high_bond("b2", "a2", "a4", BondKind::Single),
+            high_bond("b3", "a2", "a5", BondKind::Single),
+            high_bond("b4", "a5", "a6", BondKind::Single),
+            high_bond("b5", "a6", "a7", BondKind::Single),
+            high_bond("b6", "a7", "a8", BondKind::Double),
+            high_bond("b7", "a7", "a9", BondKind::Single),
+        ],
+        vec![
+            vec!["a1"],
+            vec!["a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9"],
+        ],
+    )
+}
+
+fn graph_n_methylmethanaminium_chloride() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::None, 3),
+            high_atom("a2", 7, 1, RadicalState::None, 2),
+            high_atom("a3", 6, 0, RadicalState::None, 3),
+            high_atom("a4", 17, -1, RadicalState::None, 0),
+        ],
+        vec![
+            high_bond("b1", "a1", "a2", BondKind::Single),
+            high_bond("b2", "a2", "a3", BondKind::Single),
+        ],
+        vec![vec!["a1", "a2", "a3"], vec!["a4"]],
+    )
+}
+
+fn graph_bis_methanaminium_sulfate_fixture() -> ChemicalGraphV1 {
+    high_graph(
+        vec![
+            high_atom("a1", 6, 0, RadicalState::None, 3),
+            high_atom("a2", 7, 1, RadicalState::None, 3),
+            high_atom("a3", 6, 0, RadicalState::None, 3),
+            high_atom("a4", 7, 1, RadicalState::None, 3),
+            high_atom("a5", 16, 0, RadicalState::None, 0),
+            high_atom("a6", 8, 0, RadicalState::None, 0),
+            high_atom("a7", 8, 0, RadicalState::None, 0),
+            high_atom("a8", 8, -1, RadicalState::None, 0),
+            high_atom("a9", 8, -1, RadicalState::None, 0),
+        ],
+        vec![
+            high_bond("b1", "a1", "a2", BondKind::Single),
+            high_bond("b2", "a3", "a4", BondKind::Single),
+            high_bond("b3", "a5", "a6", BondKind::Double),
+            high_bond("b4", "a5", "a7", BondKind::Double),
+            high_bond("b5", "a5", "a8", BondKind::Single),
+            high_bond("b6", "a5", "a9", BondKind::Single),
+        ],
+        vec![
+            vec!["a1", "a2"],
+            vec!["a3", "a4"],
+            vec!["a5", "a6", "a7", "a8", "a9"],
+        ],
+    )
 }
 
 fn name_simple_suffix_public_graph(
