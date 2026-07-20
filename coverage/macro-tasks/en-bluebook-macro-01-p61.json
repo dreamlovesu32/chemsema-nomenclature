@@ -1,0 +1,61 @@
+{
+  "schema": "chemsema-nomenclature/blue-book-macro-task/1",
+  "id": "en-bluebook-macro-01-p61",
+  "title": "P-61 detachable prefix and functional-class replacement",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "objective": "Close Blue Book P-61 as a coherent macro task: translate every normative proposition, implement public bidirectional behavior where applicable, record generated positive/negative/boundary cases, and promote only whole-leaf completions to evidence-v2.",
+  "leafDenominator": 21,
+  "wholeBookStrictBaseline": {
+    "completed": 772,
+    "denominator": 1098,
+    "percent": 70.310
+  },
+  "macroStrictBaseline": {
+    "completed": 4,
+    "denominator": 21,
+    "percent": 19.048
+  },
+  "strictEvidenceV2Complete": [
+    "P-61.3.1",
+    "P-61.3.4",
+    "P-61.11.1",
+    "P-61.11.2"
+  ],
+  "partialPublicApiSubdomains": [
+    "P-61.4",
+    "P-61.5.1",
+    "P-61.7",
+    "P-61.8",
+    "P-61.9"
+  ],
+  "records": [
+    {"id": "P-61.0", "status": "blocked-by-family-closure", "reason": "Introductory scope cannot close until downstream P-61 families close."},
+    {"id": "P-61.1", "status": "blocked-by-seniority-integration", "reason": "General methodology depends on P-41/P-44/P-46/P-51 class and parent-selection integration."},
+    {"id": "P-61.2.1", "status": "blocked-by-parent-selection", "reason": "Acyclic parent selection plus P-61 prefix placement must be completed across all P-61 groups."},
+    {"id": "P-61.2.2", "status": "blocked-by-parent-selection", "reason": "Cyclic parent selection plus P-61 prefix placement must be completed across all P-61 groups."},
+    {"id": "P-61.2.3", "status": "blocked-by-parent-selection", "reason": "Ring-chain parent seniority and preferred substituent-prefix rules are not yet whole-leaf complete."},
+    {"id": "P-61.2.4", "status": "blocked-by-heterocycle-parent-selection", "reason": "Requires heterocycle parent seniority and substituent prefix integration."},
+    {"id": "P-61.3.1", "status": "evidence-v2-complete", "reason": "Standard-valence carbon-attached halogen prefix slice is whole-leaf accepted in current strict ledger."},
+    {"id": "P-61.3.2", "status": "macro-01-active-target", "reason": "Heteroatom-attached halogen prefixes and seniority exceptions are next implementation target."},
+    {"id": "P-61.3.3", "status": "blocked-by-hypervalent-iodine-model", "reason": "Iodane-based I(OH)2-like groups require hypervalent iodine semantics."},
+    {"id": "P-61.3.4", "status": "evidence-v2-complete", "reason": "Haloform retained-name behavior is whole-leaf accepted in current strict ledger."},
+    {"id": "P-61.4", "status": "partial-public-api", "reason": "Simple-parent diazo public API slice exists; functional parent hydrides and senior groups remain."},
+    {"id": "P-61.5.1", "status": "partial-public-api", "reason": "Simple-parent nitro/nitroso public API slice exists; nitric/nitrous acid derivative seniority remains."},
+    {"id": "P-61.5.2", "status": "pending", "reason": "Heteroatom-attached nitro/nitroso semantics and N-locant parsing remain."},
+    {"id": "P-61.5.3", "status": "blocked-by-aci-nitro-tautomer-model", "reason": "Requires azinic acid and aci-nitro preferred/general-name distinction."},
+    {"id": "P-61.6", "status": "blocked-by-p-as-oxo-valence-model", "reason": "Heterone P/As oxo and dioxo valence semantics remain."},
+    {"id": "P-61.7", "status": "partial-public-api", "reason": "Simple-parent azido public API slice exists; senior suffix contexts remain."},
+    {"id": "P-61.8", "status": "partial-public-api", "reason": "Simple-parent isocyanato public API slice exists; chalcogen analogues and acid-pseudohalide exceptions remain."},
+    {"id": "P-61.9", "status": "partial-public-api", "reason": "Simple-parent isocyano public API slice exists; senior suffix contexts remain."},
+    {"id": "P-61.10", "status": "blocked-by-nitrile-oxide-isomer-model", "reason": "Requires formonitrile oxide, hydroxylamine isomer, and deprecated fulminate rejection semantics."},
+    {"id": "P-61.11.1", "status": "evidence-v2-complete", "reason": "Low locants assigned as a prefix set is whole-leaf accepted in current strict ledger."},
+    {"id": "P-61.11.2", "status": "evidence-v2-complete", "reason": "Prefix cited first tie-break is whole-leaf accepted in current strict ledger."}
+  ],
+  "currentMacroProgress": {
+    "strictEvidenceV2": "4/21",
+    "partialPublicApi": "5/21",
+    "wholeBookStrict": "772/1098"
+  },
+  "handoffPolicy": "Do not close Macro 01 until every P-61 leaf is either promoted to evidence-v2 or has a precise architectural blocker recorded with the next macro dependency."
+}
