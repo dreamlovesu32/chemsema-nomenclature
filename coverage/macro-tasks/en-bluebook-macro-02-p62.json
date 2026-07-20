@@ -4,11 +4,13 @@
   "title": "P-62 amines and imines",
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
-  "objective": "Rebuild Blue Book P-62 as a coherent amine/imine macro task after downgrading the previous overclaimed chalcogen-functional placeholder evidence. Implement public bidirectional behavior only where the full leaf or a clearly labeled partial slice is supported.",
-  "macroTaskStatus": "closed-with-architectural-blockers",
+  "objective": "Complete Blue Book P-62 as a coherent amine/imine macro task under the whole-leaf evidence-v2 standard. Partial public API slices are useful only as intermediate implementation evidence and must not be reported as task completion.",
+  "macroTaskStatus": "reopened-in-progress",
   "startedAt": "2026-07-20",
-  "closedAt": "2026-07-20",
-  "closureMeaning": "Macro 02 is closed as an implementation/audit macro task, not as full strict Blue Book completion. The previous false P-62 strict evidence was downgraded, the real public amine slices were implemented and tested, and every remaining P-62 leaf is recorded with a precise blocker and later macro dependency.",
+  "closedAt": null,
+  "reopenedAt": "2026-07-20",
+  "reopenReason": "The previous closeout incorrectly treated an audit/partial-slice pass as completion of task 2. The task objective is full P-62 completion under the whole-leaf evidence-v2 standard; 0/13 strict evidence is not complete.",
+  "closureMeaning": null,
   "leafDenominator": 13,
   "wholeBookStrictBaselineBeforeDowngrade": {
     "completed": 772,
@@ -66,13 +68,13 @@
     "partialPublicApi": "3/13",
     "wholeBookStrict": "759/1098"
   },
-  "closureSummary": {
+  "supersededClosureSummary": {
     "strictEvidenceV2PromotedInMacro": [],
     "strictEvidenceV2CompleteTotal": [],
     "partialPublicApiImplemented": ["P-62.2.1", "P-62.2.2", "P-62.2.4"],
     "blockedLeaves": ["P-62.0", "P-62.1", "P-62.2.3", "P-62.2.5", "P-62.2.6", "P-62.3.1", "P-62.4", "P-62.5", "P-62.6.1", "P-62.6.2"],
-    "wholeBookStrictAfterClosure": "759/1098",
-    "macroStrictAfterClosure": "0/13"
+    "wholeBookStrictAtSupersededClosure": "759/1098",
+    "macroStrictAtSupersededClosure": "0/13"
   },
   "nextMacroDependencies": [
     {"macro": "03", "title": "P-63 chalcogen, alcohol, phenol, ether residue", "unblocks": ["P-62.2.3", "P-62.5"], "reason": "Amino-prefix seniority and chalcogen replacement cannot close before characteristic-group and chalcogen-function integration."},
@@ -84,5 +86,5 @@
     {"macro": "16", "title": "P-1/P-2/P-3/P-4/P-5 residual general rules", "unblocks": ["P-62.0", "P-62.1", "P-62.2.1", "P-62.2.2", "P-62.2.4", "P-62.2.6", "P-62.3.1"], "reason": "Family closure, parent selection, ring-vs-chain choice, unsaturation modification, and preferred-name priority chains require residual general-rule reconciliation."},
     {"macro": "19", "title": "multiplicative nomenclature and complex assembly", "unblocks": ["P-62.2.5"], "reason": "Repeated parent-unit amines require multiplicative nomenclature infrastructure rather than one-parent suffix rendering."}
   ],
-  "handoffPolicy": "Macro 02 is now closed for standalone P-62 work. Do not reopen it for micro-slices unless a listed dependency macro has delivered the missing architecture and a specific P-62 leaf is ready for whole-leaf evidence-v2 promotion. Do not restore any downgraded P-62 strict claim using classifier-only, rule-card-only, or non-amine helper evidence."
+  "handoffPolicy": "Macro 02 remains open until P-62 reaches 13/13 strict evidence-v2 or the user explicitly changes the definition of task 2. Partial public API slices and blocker inventories must not be reported as task completion. Do not restore any downgraded P-62 strict claim using classifier-only, rule-card-only, or non-amine helper evidence."
 }
