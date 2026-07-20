@@ -128,33 +128,30 @@ def main():
     structure_to_name_ids = {record["id"] for record in records if has_structure_to_name(record)}
     name_to_structure_ids = {record["id"] for record in records if has_name_to_structure(record)}
     roundtrip_ids = structure_to_name_ids & name_to_structure_ids
-    l5_l7_roundtrip_path = ROOT / "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json"
-    l5_l7_roundtrip_ids: set[str] = set()
-    if l5_l7_roundtrip_path.exists():
-        l5_l7_roundtrip = load_json(l5_l7_roundtrip_path)
-        l5_l7_roundtrip_ids = {
+    fixture_roundtrip_path = ROOT / "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json"
+    fixture_roundtrip_ids: set[str] = set()
+    if fixture_roundtrip_path.exists():
+        fixture_roundtrip = load_json(fixture_roundtrip_path)
+        fixture_roundtrip_ids = {
             record["id"]
-            for record in l5_l7_roundtrip["records"]
+            for record in fixture_roundtrip["records"]
             if record.get("maturityLevels") == [
                 "L5-structure-to-name",
                 "L6-name-to-structure",
                 "L7-roundtrip-verified",
             ]
-            and record.get("runtimeStatus") == "public-bidirectional-roundtrip-tested"
+            and record.get("runtimeStatus") == "public-fixture-roundtrip-tested"
             and "structure_to_name" in record.get("publicEntryPoints", [])
             and "name_to_structure" in record.get("publicEntryPoints", [])
             and record.get("expectedName")
             and record.get("sectionCitation") == record.get("id")
             and record.get("testRefs")
             and record.get("countsForEvidenceV2") is False
-            and record.get("countsForStrictL5") is True
-            and record.get("countsForStrictL6") is True
-            and record.get("countsForStrictL7") is True
+            and record.get("countsForStrictL5") is False
+            and record.get("countsForStrictL6") is False
+            and record.get("countsForStrictL7") is False
+            and record.get("countsForFixtureRoundtrip") is True
         }
-
-    structure_to_name_ids |= l5_l7_roundtrip_ids
-    name_to_structure_ids |= l5_l7_roundtrip_ids
-    roundtrip_ids |= l5_l7_roundtrip_ids
 
     levels = [
         {
@@ -207,32 +204,32 @@ def main():
         },
         {
             "level": "L5-structure-to-name",
-            "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function. strictCount records the audited public bidirectional roundtrip ledger and advances with L6/L7 together.",
+            "meaning": "Strict whole-leaf evidence-v2 signal: all document-defined propositions for the leaf include public structure-to-name coverage. Public fixture anchors are tracked separately and do not increase this level.",
             "count": len(structure_to_name_ids),
             "denominator": len(leaf_ids),
             "percent": round(len(structure_to_name_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
-            "strictCount": len(l5_l7_roundtrip_ids),
+            "strictCount": len(structure_to_name_ids),
             "ids": sorted(structure_to_name_ids),
         },
         {
             "level": "L6-name-to-structure",
-            "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function. strictCount records the audited public bidirectional roundtrip ledger and advances with L5/L7 together.",
+            "meaning": "Strict whole-leaf evidence-v2 signal: all document-defined propositions for the leaf include public name-to-structure coverage. Public fixture anchors are tracked separately and do not increase this level.",
             "count": len(name_to_structure_ids),
             "denominator": len(leaf_ids),
             "percent": round(len(name_to_structure_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
-            "strictCount": len(l5_l7_roundtrip_ids),
+            "strictCount": len(name_to_structure_ids),
             "ids": sorted(name_to_structure_ids),
         },
         {
             "level": "L7-roundtrip-verified",
-            "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. strictCount records the audited public bidirectional roundtrip ledger.",
+            "meaning": "Strict whole-leaf evidence-v2 signal: all document-defined propositions for the leaf have bidirectional public API evidence. Public fixture anchors are tracked separately and do not increase this level.",
             "count": len(roundtrip_ids),
             "denominator": len(leaf_ids),
             "percent": round(len(roundtrip_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
-            "strictCount": len(l5_l7_roundtrip_ids),
+            "strictCount": len(roundtrip_ids),
             "ids": sorted(roundtrip_ids),
         },
     ]
@@ -250,9 +247,20 @@ def main():
             "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json",
         ],
         "policy": (
-            "Counts are lower-bound repository signals unless strictlyCertified is true. "
-            "L2-L7 require further audit before they may be reported as strict whole-leaf maturity."
+            "L0/L1 are catalog/source-location layers. L2-L4 are planning/modeling signals. "
+            "L5-L7 count only strict evidence-v2 whole-leaf records; public fixture anchors are "
+            "tracked separately and must not be reported as completed sections."
         ),
+        "fixtureRoundtripAnchors": {
+            "source": "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json",
+            "count": len(fixture_roundtrip_ids),
+            "countsForCompletion": False,
+            "meaning": (
+                "Public API regression anchors for individual names. They are useful tests, "
+                "but they do not mean every normative proposition in the cited leaf has been implemented."
+            ),
+            "ids": sorted(fixture_roundtrip_ids),
+        },
         "levels": [
             {
                 key: value

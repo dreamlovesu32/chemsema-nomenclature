@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::{
-    ENGLISH_HYDROCARBON_RULES, RuleDirection, RuleStatus, validate_decision_trace,
+    ENGLISH_HYDROCARBON_RULES, RuleDirection, validate_decision_trace,
 };
 use chemsema_nomenclature::{
     NameInput, NameKind, NamingLanguage, NamingOptions, RuleDecision, name_to_structure,
@@ -16,12 +16,12 @@ fn options() -> NamingOptions {
     }
 }
 
-fn assert_verified(section: &str) {
-    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
-        rule.source_section == section
-            && rule.direction == RuleDirection::Both
-            && rule.status == RuleStatus::Verified
-    }));
+fn assert_registered_public_rule(section: &str) {
+    assert!(
+        ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+            rule.source_section == section && rule.direction == RuleDirection::Both
+        })
+    );
 }
 
 fn assert_no_internal_parse_rule_ids(decisions: &[RuleDecision]) {
@@ -69,7 +69,7 @@ fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
 }
 
 fn assert_public_roundtrip_cites(section: &str, expected: &str) {
-    assert_verified(section);
+    assert_registered_public_rule(section);
 
     let parsed = name_to_structure(&NameInput {
         name: expected.into(),

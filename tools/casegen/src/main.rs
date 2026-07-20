@@ -939,40 +939,6 @@ fn validate_blue_book_l5_l7_public_roundtrip() -> Result<(), Box<dyn std::error:
         source_pages_by_id.insert(id.to_string(), pages);
     }
 
-    let maturity_path = root.join("coverage/blue-book-2013-v3-maturity.json");
-    let maturity: Value = serde_json::from_reader(BufReader::new(File::open(maturity_path)?))?;
-    let l5_signal_ids: BTreeSet<String> = maturity["levelIds"]["L5-structure-to-name"]
-        .as_array()
-        .ok_or("maturity report lacks L5 ids")?
-        .iter()
-        .map(|id| {
-            id.as_str()
-                .ok_or("invalid L5 maturity id")
-                .map(ToOwned::to_owned)
-        })
-        .collect::<Result<_, _>>()?;
-
-    let l6_signal_ids: BTreeSet<String> = maturity["levelIds"]["L6-name-to-structure"]
-        .as_array()
-        .ok_or("maturity report lacks L6 ids")?
-        .iter()
-        .map(|id| {
-            id.as_str()
-                .ok_or("invalid L6 maturity id")
-                .map(ToOwned::to_owned)
-        })
-        .collect::<Result<_, _>>()?;
-    let l7_signal_ids: BTreeSet<String> = maturity["levelIds"]["L7-roundtrip-verified"]
-        .as_array()
-        .ok_or("maturity report lacks L7 ids")?
-        .iter()
-        .map(|id| {
-            id.as_str()
-                .ok_or("invalid L7 maturity id")
-                .map(ToOwned::to_owned)
-        })
-        .collect::<Result<_, _>>()?;
-
     let path = root.join("coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json");
     let db: Value = serde_json::from_reader(BufReader::new(File::open(path)?))?;
     if db["schema"] != "chemsema-nomenclature/l5-l7-public-roundtrip-db/1"
@@ -987,23 +953,16 @@ fn validate_blue_book_l5_l7_public_roundtrip() -> Result<(), Box<dyn std::error:
         || !db["completionPolicy"]
             .as_str()
             .unwrap_or("")
-            .contains("strict public runtime ledger for L5-L7 together")
+            .contains("public fixture anchor ledger")
     {
-        return Err("invalid L5-L7 public roundtrip metadata".into());
+        return Err("invalid L5-L7 public fixture metadata".into());
     }
     let records = db["records"]
         .as_array()
         .ok_or("L5 public API records must be an array")?;
     let mut seen = BTreeSet::new();
     for record in records {
-        validate_l5_l7_public_roundtrip_record(
-            record,
-            &leaf_by_id,
-            &source_pages_by_id,
-            &l5_signal_ids,
-            &l6_signal_ids,
-            &l7_signal_ids,
-        )?;
+        validate_l5_l7_public_roundtrip_record(record, &leaf_by_id, &source_pages_by_id)?;
         let id = record["id"].as_str().unwrap();
         if !seen.insert(id.to_string()) {
             return Err(format!("duplicate L5 public API record: {id}").into());
@@ -1040,14 +999,7 @@ fn validate_blue_book_l5_l7_public_roundtrip() -> Result<(), Box<dyn std::error:
             return Err(format!("invalid L5-L7 public roundtrip batch size: {batch_file}").into());
         }
         for record in batch_records {
-            validate_l5_l7_public_roundtrip_record(
-                record,
-                &leaf_by_id,
-                &source_pages_by_id,
-                &l5_signal_ids,
-                &l6_signal_ids,
-                &l7_signal_ids,
-            )?;
+            validate_l5_l7_public_roundtrip_record(record, &leaf_by_id, &source_pages_by_id)?;
             let id = record["id"]
                 .as_str()
                 .ok_or_else(|| format!("L5-L7 batch record lacks id: {batch_file}"))?;
@@ -1059,7 +1011,7 @@ fn validate_blue_book_l5_l7_public_roundtrip() -> Result<(), Box<dyn std::error:
     }
 
     println!(
-        "validated Blue Book L5-L7 public roundtrip ledger: {} strict bidirectional runtime records in {} batches",
+        "validated Blue Book public fixture roundtrip ledger: {} non-completion fixture anchors in {} batches",
         records.len(),
         batch_files.len()
     );
@@ -1070,9 +1022,6 @@ fn validate_l5_l7_public_roundtrip_record(
     record: &Value,
     leaf_by_id: &BTreeMap<String, &NormativeSectionRecord>,
     source_pages_by_id: &BTreeMap<String, Vec<usize>>,
-    l5_signal_ids: &BTreeSet<String>,
-    l6_signal_ids: &BTreeSet<String>,
-    l7_signal_ids: &BTreeSet<String>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let id = record["id"]
         .as_str()
@@ -1080,15 +1029,6 @@ fn validate_l5_l7_public_roundtrip_record(
     let Some(section) = leaf_by_id.get(id) else {
         return Err(format!("L5-L7 public roundtrip references non-leaf section: {id}").into());
     };
-    if !l5_signal_ids.contains(id) {
-        return Err(format!("L5-L7 record is absent from maturity L5 signal: {id}").into());
-    }
-    if !l6_signal_ids.contains(id) {
-        return Err(format!("L5-L7 record is absent from maturity L6 signal: {id}").into());
-    }
-    if !l7_signal_ids.contains(id) {
-        return Err(format!("L5-L7 record is absent from maturity L7 signal: {id}").into());
-    }
     if record["title"].as_str() != Some(section.title.as_str())
         || record["maturityLevels"]
             != json!([
@@ -1096,7 +1036,7 @@ fn validate_l5_l7_public_roundtrip_record(
                 "L6-name-to-structure",
                 "L7-roundtrip-verified"
             ])
-        || record["runtimeStatus"] != "public-bidirectional-roundtrip-tested"
+        || record["runtimeStatus"] != "public-fixture-roundtrip-tested"
         || !record["publicEntryPoints"]
             .as_array()
             .is_some_and(|items| items.iter().any(|item| item == "structure_to_name"))
@@ -1110,12 +1050,20 @@ fn validate_l5_l7_public_roundtrip_record(
             Some("Preferred") | Some("Systematic") | Some("Retained")
         )
         || record["countsForEvidenceV2"] != false
-        || record["countsForStrictL5"] != true
-        || record["countsForStrictL6"] != true
-        || record["countsForStrictL7"] != true
+        || record["countsForStrictL5"] != false
+        || record["countsForStrictL6"] != false
+        || record["countsForStrictL7"] != false
+        || record["countsForFixtureRoundtrip"] != true
         || record["scopeNote"].as_str().unwrap_or("").is_empty()
     {
-        return Err(format!("incomplete L5-L7 public roundtrip record: {id}").into());
+        return Err(format!("incomplete L5-L7 public fixture record: {id}").into());
+    }
+    if !record["scopeNote"]
+        .as_str()
+        .unwrap_or("")
+        .contains("does not complete the cited leaf")
+    {
+        return Err(format!("fixture record lacks non-completion warning: {id}").into());
     }
     let expected_pages = source_pages_by_id
         .get(id)

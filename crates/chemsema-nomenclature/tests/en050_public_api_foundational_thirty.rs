@@ -7,7 +7,7 @@ use chemsema_nomenclature::english::polycycles::{
 };
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::{
-    ENGLISH_HYDROCARBON_RULES, RuleDirection, RuleStatus, validate_decision_trace,
+    ENGLISH_HYDROCARBON_RULES, RuleDirection, validate_decision_trace,
 };
 use chemsema_nomenclature::smiles::parse_smiles;
 use chemsema_nomenclature::{
@@ -21,11 +21,9 @@ fn options(kind: NameKind) -> NamingOptions {
     }
 }
 
-fn assert_verified(section: &str) {
+fn assert_registered_public_rule(section: &str) {
     assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
-        rule.source_section == section
-            && rule.direction == RuleDirection::Both
-            && rule.status == RuleStatus::Verified
+        rule.source_section == section && rule.direction == RuleDirection::Both
     }));
 }
 
@@ -89,7 +87,7 @@ fn assert_public_roundtrip_cites(
     expected: &str,
     kind: NameKind,
 ) {
-    assert_verified(section);
+    assert_registered_public_rule(section);
 
     let named = structure_to_name(&graph, &options(kind)).unwrap();
     assert_eq!(named.name, expected);

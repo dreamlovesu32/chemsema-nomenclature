@@ -11,7 +11,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -25,11 +25,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_16_6_4_lambda_symbol_position_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-16.8.1",
@@ -39,7 +40,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -53,11 +54,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_16_8_1_euphonic_o_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.1",
@@ -67,7 +69,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -81,11 +83,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_1_von_baeyer_parent_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.1",
@@ -95,7 +98,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -109,11 +112,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_1_bracketed_bridge_descriptor_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.4",
@@ -123,7 +127,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -137,11 +141,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_4_bridge_order_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.5",
@@ -151,7 +156,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -165,11 +170,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_5_bridgehead_numbering_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.6.1",
@@ -179,7 +185,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -193,11 +199,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_1_secondary_bridge_scope_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.6.2",
@@ -207,7 +214,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -221,11 +228,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_2_secondary_bridge_attachment_locants_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.6.3",
@@ -235,7 +243,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -249,11 +257,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_3_secondary_bridge_ordering_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-23.2.6.4",
@@ -263,7 +272,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -277,11 +286,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_4_secondary_bridge_positions_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-63.0",
@@ -291,7 +301,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -305,11 +315,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_0_alcohol_family_entry_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-63.1.2",
@@ -319,7 +330,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -333,11 +344,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_1_2_systematic_alcohol_names_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-63.1.4",
@@ -347,7 +359,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -361,11 +373,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_1_4_hydroxy_prefix_mode_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-63.7",
@@ -375,7 +388,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -389,11 +402,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_7_polyfunctional_alcohols_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-64.0",
@@ -403,7 +417,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -417,11 +431,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_0_ketone_family_entry_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-64.1.1",
@@ -431,7 +446,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -445,11 +460,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_1_1_ketone_definition_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-64.2.2.1",
@@ -459,7 +475,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -473,11 +489,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_2_2_1_acyclic_ketones_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-64.2.2.3",
@@ -487,7 +504,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -501,11 +518,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_2_2_3_ketone_numbering_seniority_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-64.5.1",
@@ -515,7 +533,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -529,11 +547,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_5_1_oxo_prefix_mode_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-64.7.1",
@@ -543,7 +562,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -557,11 +576,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_7_1_carbonyl_seniority_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     }
   ]
 }

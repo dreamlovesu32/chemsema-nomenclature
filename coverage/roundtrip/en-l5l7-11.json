@@ -11,7 +11,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -25,11 +25,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_84_comparative_isotope_formula_name_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-90",
@@ -39,7 +40,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -53,11 +54,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_90_stereochemistry_introduction_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-91.1",
@@ -67,7 +69,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -81,11 +83,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_1_stereoisomer_graphical_representation_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-91.2.1",
@@ -95,7 +98,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -109,11 +112,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_2_1_recommended_stereodescriptor_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-91.2.2",
@@ -123,7 +127,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -137,11 +141,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_2_2_omitted_stereodescriptor_boundary_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-91.3",
@@ -151,7 +156,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -165,11 +170,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_3_stereoisomer_naming_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.1",
@@ -179,7 +185,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -193,11 +199,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_1_stereogenic_unit_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.2",
@@ -207,7 +214,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -221,11 +228,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_2_configuration_assignment_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.3",
@@ -235,7 +243,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -249,11 +257,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_3_sequence_rule_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.4.1",
@@ -263,7 +272,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -277,11 +286,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_1_acyclic_sequence_comparison_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.4.2",
@@ -291,7 +301,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -305,11 +315,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_2_double_bond_sequence_comparison_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.4.3",
@@ -319,7 +330,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -333,11 +344,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_3_saturated_ring_sequence_comparison_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.4.4",
@@ -347,7 +359,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -361,11 +373,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_4_mancude_ring_sequence_comparison_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.5",
@@ -375,7 +388,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -389,11 +402,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_5_hierarchical_digraph_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.1.6",
@@ -403,7 +417,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -417,11 +431,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_6_five_sequence_rules_ligand_ranking_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.2.1.1",
@@ -431,7 +446,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -445,11 +460,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_1_1_sequence_rule_1a_saturated_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.2.1.2",
@@ -459,7 +475,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -473,11 +489,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_1_2_sequence_rule_1a_unsaturated_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.2.1.3",
@@ -487,7 +504,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -501,11 +518,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_1_3_sequence_rule_1a_saturated_ring_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.2.2",
@@ -515,7 +533,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -529,11 +547,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_2_duplicate_atom_priority_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     },
     {
       "id": "P-92.3",
@@ -543,7 +562,7 @@
         "L6-name-to-structure",
         "L7-roundtrip-verified"
       ],
-      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "runtimeStatus": "public-fixture-roundtrip-tested",
       "publicEntryPoints": [
         "structure_to_name",
         "name_to_structure"
@@ -557,11 +576,12 @@
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_3_atomic_mass_priority_fixture_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "scopeNote": "Public fixture anchor: the referenced test exercises one exact-name public name-to-structure and structure-to-name roundtrip for the cited Blue Book leaf. It is useful regression evidence, but it does not complete the cited leaf and is not a claim that every normative proposition, exception, priority rule, boundary, or subdomain in that section has been implemented.",
       "countsForEvidenceV2": false,
-      "countsForStrictL5": true,
-      "countsForStrictL6": true,
-      "countsForStrictL7": true
+      "countsForStrictL5": false,
+      "countsForStrictL6": false,
+      "countsForStrictL7": false,
+      "countsForFixtureRoundtrip": true
     }
   ]
 }

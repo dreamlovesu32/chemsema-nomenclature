@@ -280,19 +280,23 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `cargo run -p chemsema-casegen -- validate-l4-models` before reporting L4 progress.
   L4 means structured predicates/actions/priority/output boundaries exist; it is not public API
   execution and must not be counted as L5/L6/L7.
-- L5/L6/L7 strict runtime maturity is one inseparable public roundtrip gate:
-  `coverage/blue-book-2013-v3-maturity.json` keeps historical lower-bound signals, while
-  `coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json` and
-  `coverage/roundtrip/en-l5l7-*.json` keep the stricter audited public runtime ledger. Run
-  `cargo run -p chemsema-casegen -- validate-l5-l7-public-roundtrip` before reporting strict
-  L5/L6/L7 runtime progress. A record may enter this ledger only if it names a frozen leaf, exact
-  Phase 1 source pages, public structure-to-name and name-to-structure entry points, an expected
-  generated/canonical name, and a test reference that exercises the same leaf through public
-  bidirectional behavior. Classifier-only tests, registry assertions, descriptor-only roundtrips,
-  helper-only suffix tests, and section-id smoke tests do not count as strict L5/L6/L7 runtime work.
-- The L5/L6/L7 public roundtrip ledger does not by itself promote evidence-v2 whole-leaf completion.
-  Records must keep `countsForEvidenceV2` false unless a separate strict evidence-v2 review proves
-  every proposition and subdomain of the frozen leaf.
+- A Blue Book leaf is "done" only when the entire reviewed section has been translated into
+  executable rule records and implemented behavior: every normative proposition, exception,
+  priority rule, output form, invalid/boundary condition, and bidirectional direction that the
+  section defines must be represented. The implementer must generate reasonable positive,
+  negative, and boundary cases from their understanding of the rule, then exercise those cases
+  through the public API. A single source example, exact-name fixture, registry row, rule-card
+  summary, or smoke test is never enough to call a leaf complete.
+- `coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json` and
+  `coverage/roundtrip/en-l5l7-*.json` are now public fixture anchor ledgers only. They preserve
+  useful public API regression examples, but they do not count as completed sections and must keep
+  `countsForEvidenceV2`, `countsForStrictL5`, `countsForStrictL6`, and `countsForStrictL7` false.
+  Run `cargo run -p chemsema-casegen -- validate-l5-l7-public-roundtrip` to ensure these anchors
+  remain honest non-completion records.
+- Strict L5/L6/L7 completion is reported only from evidence-v2 whole-leaf records. A leaf may enter
+  evidence-v2 only after the whole frozen leaf passes the complete-section standard above, including
+  public structure-to-name, public name-to-structure, graph/order invariants where applicable, and
+  generated tests that would fail if an adjacent or weaker rule were substituted.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
