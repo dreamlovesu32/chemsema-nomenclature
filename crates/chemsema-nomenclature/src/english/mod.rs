@@ -27,6 +27,10 @@ pub use halogen::{
     EnglishHalogenNameParseResult, name_haloform_retained, name_halogen_compound,
     parse_halogen_name,
 };
+pub use parent_hydrides::{
+    AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
+    name_acyclic_parent_hydride, parse_acyclic_parent_hydride, retained_acyclic_parent_name,
+};
 pub use parser::{
     BondLocantAst, EnglishHydrocarbonNameAst, EnglishHydrocarbonParentAst,
     EnglishHydrocarbonParseResult, SimpleAlkylSubstituentAst, parse_hydrocarbon_ast,

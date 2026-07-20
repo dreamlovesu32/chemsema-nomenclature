@@ -1,0 +1,246 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-014-public-api-p21-parent-hydrides-5",
+  "records": [
+    {
+      "id": "P-21.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        139,
+        140,
+        141
+      ],
+      "propositions": [
+        {
+          "id": "p21.1.1-standard-mononuclear-table",
+          "direction": "both",
+          "implementation": [
+            "standard_mononuclear_hydride",
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride"
+          ]
+        },
+        {
+          "id": "p21.1.1-common-and-retained-mononuclear-names",
+          "direction": "both",
+          "implementation": [
+            "retained_acyclic_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_1_1"
+      ],
+      "positiveCases": [
+        "all-standard-mononuclear-parent-hydrides",
+        "water-ammonia-hydrogen-halides-and-chalcogenides",
+        "phosphine-arsine-stibine-bismuthine-retained-general-names"
+      ],
+      "negativeCases": [
+        "alane-is-not-a-standard-p21-1-1-name"
+      ],
+      "boundaryCases": [
+        "methane-overlaps-the-public-alkane-parent-route",
+        "atom-and-bond-relabeling-keeps-mononuclear-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-21.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        141
+      ],
+      "propositions": [
+        {
+          "id": "p21.1.2-lambda-nonstandard-mononuclear-hydrides",
+          "direction": "both",
+          "implementation": [
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride"
+          ]
+        },
+        {
+          "id": "p21.1.2-retained-general-nonstandard-hydrides",
+          "direction": "both",
+          "implementation": [
+            "retained_acyclic_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_1_2"
+      ],
+      "positiveCases": [
+        "lambda3-iodane-lambda4-sulfane-lambda2-stannane-lambda5-phosphane",
+        "phosphorane-arsorane-stiborane-retained-general-names"
+      ],
+      "negativeCases": [
+        "standard-bonding-number-must-not-carry-lambda"
+      ],
+      "boundaryCases": [
+        "retained-nonstandard-hydrides-are-namekind-retained",
+        "atom-and-bond-relabeling-keeps-nonstandard-mononuclear-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-21.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        142
+      ],
+      "propositions": [
+        {
+          "id": "p21.2.2-homogeneous-acyclic-noncarbon-parent-hydrides",
+          "direction": "both",
+          "implementation": [
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_2_2"
+      ],
+      "positiveCases": [
+        "diazane-nonaazane-pentasilane-tetrasulfane"
+      ],
+      "negativeCases": [
+        "functionalized-disulfane-name-is-outside-parent-hydride-leaf"
+      ],
+      "boundaryCases": [
+        "two-atom-minimum-homogeneous-chain",
+        "atom-and-bond-relabeling-keeps-homogeneous-chain-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-21.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        142,
+        143
+      ],
+      "propositions": [
+        {
+          "id": "p21.2.3-alternating-heterogeneous-parent-hydrides",
+          "direction": "both",
+          "implementation": [
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride"
+          ]
+        },
+        {
+          "id": "p21.2.3-skeletal-replacement-acyclic-parent-hydrides",
+          "direction": "both",
+          "implementation": [
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_2_3"
+      ],
+      "positiveCases": [
+        "disilathiane-dithioxane-alternating-parent-hydrides",
+        "tetraoxa-thia-sila-carbon-chain-skeletal-replacement-parents"
+      ],
+      "negativeCases": [
+        "nitrogen-containing-alternating-chain-deferred-to-amine-rules"
+      ],
+      "boundaryCases": [
+        "noncarbon-alternating-versus-carbon-skeletal-replacement-designation",
+        "atom-and-bond-relabeling-keeps-heterogeneous-chain-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-21.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        143
+      ],
+      "propositions": [
+        {
+          "id": "p21.2.4-lambda-acyclic-parent-hydrides",
+          "direction": "both",
+          "implementation": [
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_2_4"
+      ],
+      "positiveCases": [
+        "lambda-homogeneous-hexasulfane",
+        "lambda-skeletal-replacement-tetrathiadodecane"
+      ],
+      "negativeCases": [
+        "multiplicative-prefix-must-not-precede-lambda-mononuclear-parent"
+      ],
+      "boundaryCases": [
+        "lambda-locants-participate-in-chain-numbering",
+        "atom-and-bond-relabeling-keeps-lambda-chain-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

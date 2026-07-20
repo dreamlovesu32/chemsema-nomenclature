@@ -1,10 +1,12 @@
 use crate::english::{
-    name_haloform_retained, name_organic, parse_halogen_name, parse_hydrocarbon_name,
-    parse_oxygen_name,
+    AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
+    name_acyclic_parent_hydride, name_haloform_retained, name_organic,
+    parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_oxygen_name,
+    retained_acyclic_parent_name,
 };
 use crate::{
-    ChemicalGraphV1, NameInput, NameParseResult, NamingFailure, NamingLanguage, NamingOptions,
-    NamingResult, NomenclatureEngine, RuleSetId,
+    ChemicalGraphV1, NameInput, NameKind, NameParseResult, NamingFailure, NamingLanguage,
+    NamingOptions, NamingResult, NomenclatureEngine, RuleDecision, RuleSetId,
 };
 
 #[derive(Debug, Default, Clone, Copy)]
@@ -25,21 +27,30 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
-        let result = if options.kind == crate::NameKind::Retained {
+        let result = if options.kind == NameKind::Systematic {
+            name_parent_hydride_graph(graph, options.kind)?
+        } else if options.kind == NameKind::Retained {
             match name_organic(graph) {
-                Ok(result) if result.kind == crate::NameKind::Retained => result,
+                Ok(result) if result.kind == NameKind::Retained => result,
                 _ if graph
                     .atoms
                     .iter()
                     .all(|atom| matches!(atom.atomic_number, 6 | 17 | 35 | 53)) =>
                 {
-                    name_haloform_retained(graph)?
+                    name_haloform_retained(graph)
+                        .or_else(|_| name_parent_hydride_graph(graph, options.kind))?
                 }
                 Ok(result) => result,
-                Err(error) => return Err(error),
+                Err(_) => name_parent_hydride_graph(graph, options.kind)?,
             }
         } else {
-            name_organic(graph)?
+            match name_organic(graph) {
+                Ok(result) => result,
+                Err(error) => match name_parent_hydride_graph(graph, options.kind) {
+                    Ok(result) => result,
+                    Err(_) => return Err(error),
+                },
+            }
         };
         if result.kind != options.kind {
             return Err(NamingFailure::Unsupported {
@@ -71,9 +82,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         match parse_hydrocarbon_name(&input.name) {
             Ok(result) => {
                 let parsed_kind = if result.canonical_name == "benzene" {
-                    crate::NameKind::Retained
+                    NameKind::Retained
                 } else {
-                    crate::NameKind::Preferred
+                    NameKind::Preferred
                 };
                 parsed.push((
                     result.graph,
@@ -89,7 +100,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 result.graph,
                 result.canonical_name,
                 result.decisions,
-                crate::NameKind::Preferred,
+                NameKind::Preferred,
             )),
             Err(error) => failures.push(error),
         }
@@ -101,6 +112,25 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 result.kind,
             )),
             Err(error) => failures.push(error),
+        }
+        match parse_acyclic_parent_hydride(&input.name) {
+            Ok(result) => {
+                let kind = parent_hydride_kind(&result);
+                parsed.push((
+                    result.graph,
+                    result.name,
+                    vec![RuleDecision {
+                        rule_id: "en.iupac2013.parse.p21-parent-hydride".into(),
+                        source_section: "P-21".into(),
+                        summary: "parsed a P-21 acyclic parent-hydride name and constructed ChemicalGraphV1".into(),
+                    }],
+                    kind,
+                ));
+            }
+            Err(error) => failures.push(NamingFailure::Unsupported {
+                feature: error,
+                rule_area: "P-21 acyclic parent hydrides".into(),
+            }),
         }
 
         let Some((graph, canonical_name, decisions, parsed_kind)) = parsed.pop() else {
@@ -116,7 +146,6 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 });
             }
         }
-        name_organic(&graph)?;
         if let Some(kind) = input.kind
             && parsed_kind != kind
         {
@@ -136,6 +165,107 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             decisions,
             warnings: Vec::new(),
         })
+    }
+}
+
+fn name_parent_hydride_graph(
+    graph: &ChemicalGraphV1,
+    requested: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    if requested == NameKind::Retained {
+        let name = retained_acyclic_parent_name(graph)
+            .map_err(|message| NamingFailure::Unsupported {
+                feature: message,
+                rule_area: "P-21 retained/common parent hydrides".into(),
+            })?
+            .ok_or_else(|| NamingFailure::Unsupported {
+                feature: "no retained/common P-21 parent-hydride name for this graph".into(),
+                rule_area: "P-21 retained/common parent hydrides".into(),
+            })?;
+        let parsed =
+            parse_acyclic_parent_hydride(name).map_err(|message| NamingFailure::Unsupported {
+                feature: message,
+                rule_area: "P-21 retained/common parent hydrides".into(),
+            })?;
+        return Ok(NamingResult {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: NameKind::Retained,
+            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            decisions: vec![RuleDecision {
+                rule_id: "en.iupac2013.p21.retained-parent-hydride".into(),
+                source_section: parent_hydride_source_section(&parsed).into(),
+                summary: "selected a retained or common P-21 parent-hydride name through the public graph API".into(),
+            }],
+            warnings: Vec::new(),
+        });
+    }
+    let result =
+        name_acyclic_parent_hydride(graph).map_err(|message| NamingFailure::Unsupported {
+            feature: message,
+            rule_area: "P-21 acyclic parent hydrides".into(),
+        })?;
+    let kind = parent_hydride_kind(&result);
+    if kind != requested {
+        return Err(NamingFailure::Unsupported {
+            feature: format!(
+                "requested {:?} parent-hydride name but P-21 selected {:?}",
+                requested, kind
+            ),
+            rule_area: "preferred, systematic, retained, and common name classification".into(),
+        });
+    }
+    let section = parent_hydride_source_section(&result);
+    Ok(NamingResult {
+        name: result.name,
+        language: NamingLanguage::English,
+        kind,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: format!(
+                "en.iupac2013.{}",
+                section.to_ascii_lowercase().replace('-', "")
+            ),
+            source_section: section.into(),
+            summary: "named an acyclic parent hydride through the public graph API".into(),
+        }],
+        warnings: Vec::new(),
+    })
+}
+
+fn parent_hydride_kind(result: &AcyclicParentHydrideResult) -> NameKind {
+    match result.designation {
+        ParentHydrideDesignation::Preferred => NameKind::Preferred,
+        ParentHydrideDesignation::Preselected => NameKind::Systematic,
+        ParentHydrideDesignation::RetainedGeneral | ParentHydrideDesignation::CommonDeferred => {
+            NameKind::Retained
+        }
+    }
+}
+
+fn parent_hydride_source_section(result: &AcyclicParentHydrideResult) -> &'static str {
+    let has_lambda = result.name.contains('λ');
+    match result.family {
+        AcyclicParentFamily::Mononuclear
+            if has_lambda
+                || matches!(
+                    result.name.as_str(),
+                    "phosphorane" | "arsorane" | "stiborane"
+                ) =>
+        {
+            "P-21.1.2"
+        }
+        AcyclicParentFamily::Mononuclear => "P-21.1.1",
+        AcyclicParentFamily::Hydrocarbon => "P-21.2.1",
+        AcyclicParentFamily::HomogeneousHeteroatom | AcyclicParentFamily::SkeletalReplacement
+            if has_lambda =>
+        {
+            "P-21.2.4"
+        }
+        AcyclicParentFamily::HomogeneousHeteroatom => "P-21.2.2",
+        AcyclicParentFamily::AlternatingHeteroatoms | AcyclicParentFamily::SkeletalReplacement => {
+            "P-21.2.3"
+        }
     }
 }
 

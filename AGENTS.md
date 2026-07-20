@@ -10,8 +10,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 
 - The repository has executable English structure-to-name slices for neutral acyclic
   hydrocarbons in the current bounded parent-hydride and substituent domains, including
-  P-21.2.1 saturated unbranched acyclic hydrocarbon parent names through the Table 1.4 C9999
-  numerical-term boundary, simple monocycles, and saturated or simple-locant unsaturated two-bridgehead von
+  P-21.1.1/P-21.1.2 mononuclear parent hydrides, P-21.2.1 saturated unbranched acyclic
+  hydrocarbon parent names through the Table 1.4 C9999 numerical-term boundary,
+  P-21.2.2-P-21.2.4 homogeneous, heterogeneous, and lambda acyclic parent hydrides,
+  simple monocycles, and saturated or simple-locant unsaturated two-bridgehead von
   Baeyer bicyclic hydrocarbons, saturated monospiro hydrocarbons, and a saturated unbranched
   C1-C20 oxygen-functional slice covering alcohols, ketones, aldehydes, and carboxylic acids,
   including simple linear alkyl branches and one parent-chain C=C or C≡C bond, plus a neutral,
@@ -30,6 +32,9 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
+- Current strict English evidence-v2 progress is 116/1098 (10.565%). Historical completed
+  claims still pending strict revalidation: 395/1098. Do not report older larger inventory counts
+  as implemented coverage.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its

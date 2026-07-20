@@ -1435,6 +1435,32 @@
       "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
     },
     {
+      "id": "en.p21.1.1",
+      "section": "P-21.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Recognize the P-21.1.1 standard mononuclear parent hydride table across Groups 13-17 and expose common or retained mononuclear names such as water, ammonia, hydrogen halides/chalcogenides, phosphine, arsine, stibine, and bismuthine through the retained-name API mode.",
+      "summaryZh": "识别 P-21.1.1 的第 13-17 族标准单核母体氢化物表；water、ammonia、氢卤化物/氢硫属化物、phosphine/arsine/stibine/bismuthine 通过 retained 名称模式暴露。中文命名不继承这些英文 retained/common 名称。",
+      "priorityNotes": "The public organic alkane path may name methane through the hydrocarbon parent route; the parent-hydride parser and noncarbon graph path still cover the P-21.1.1 mononuclear table. Common/deferred names are mapped to NameKind::Retained because the public API currently has no separate common-name kind.",
+      "conflictNotes": "No internal English conflict recorded. Methane overlaps P-21.2.1 in the public structure-to-name trace and is tracked as a boundary case."
+    },
+    {
+      "id": "en.p21.1.2",
+      "section": "P-21.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent mononuclear parent hydrides with nonstandard bonding numbers by lambda descriptors before the standard parent-hydride name, and recognize retained general names phosphorane, arsorane, and stiborane.",
+      "summaryZh": "非标准键合数单核母体氢化物用 lambda 描述符置于标准母体氢化物名前；phosphorane、arsorane、stiborane 作为英文 retained general 名称处理。",
+      "priorityNotes": "A lambda descriptor is rejected when the bonding number is the standard bonding number for the element.",
+      "conflictNotes": "No internal English conflict recorded. Rendering uses the codebase lambda token `λ`; Chinese lambda/价态写法 remains a separate CCS track."
+    },
+    {
       "id": "en.p21.2.1",
       "section": "P-21.2.1",
       "status": "strict-verified",
@@ -1446,6 +1472,45 @@
       "summaryZh": "饱和无支链无环烃母体：C2-C4 使用 ethane/propane/butane；C5-C9999 使用 Table 1.4 数词去末尾 a 后加 ane，并可反向解析回线性 ChemicalGraphV1。",
       "priorityNotes": "P-21.2.1 supplies the saturated acyclic hydrocarbon parent name before substituent, unsaturation, cyclic, isotope, ion, or stereochemical rules are considered.",
       "conflictNotes": "No conflict recorded. The bracketed-formula sentence is treated as formula notation guidance, not as an additional structure/name realization output."
+    },
+    {
+      "id": "en.p21.2.2",
+      "section": "P-21.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides with a basic numerical prefix plus the mononuclear parent hydride, and parse those names back to unbranched parent-hydride graphs.",
+      "summaryZh": "烃和硼氢化物以外的同核无环母体氢化物，用基本数词前缀加单核母体氢化物名；可反向解析回未支化 parent-hydride 图。",
+      "priorityNotes": "This leaf supplies parent names only; functionalized derivatives such as dithiols are rejected here and belong to later functional-class rules.",
+      "conflictNotes": "No internal English conflict recorded."
+    },
+    {
+      "id": "en.p21.2.3",
+      "section": "P-21.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name heterogeneous acyclic parent hydrides either as alternating noncarbon a(ba)n parents or, when carbon is present, as skeletal-replacement parents with heteroatom locants and a hydrocarbon parent.",
+      "summaryZh": "异核无环母体氢化物：非碳交替链按 a(ba)n 型母体命名；含碳链按骨架替换法，用杂原子位号加烃母体命名。",
+      "priorityNotes": "Nitrogen-containing alternating-chain forms are rejected in this leaf and deferred to the applicable amine rules. Carbon-containing skeletal replacement parents are NameKind::Preferred in the current English API.",
+      "conflictNotes": "No internal English conflict recorded between alternating and skeletal-replacement branches because the presence of carbon selects the replacement branch."
+    },
+    {
+      "id": "en.p21.2.4",
+      "section": "P-21.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply lambda descriptors to acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers, including both homogeneous heteroatom chains and skeletal-replacement chains.",
+      "summaryZh": "含非标准键合数杂原子的无环母体氢化物使用 lambda 描述符；覆盖同核杂原子链与骨架替换链两种情况。",
+      "priorityNotes": "Lambda locants participate in the same canonical chain-ordering pass as heteroatom locants. Multiplicative prefixes do not precede a mononuclear lambda parent name.",
+      "conflictNotes": "No internal English conflict recorded. English `λ` rendering is not a Chinese nomenclature rule."
     }
   ]
 }

@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 400,
+    "pendingRevalidationClaims": 395,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -1653,6 +1653,36 @@
       "priorityProfile": "halo-prefix-citation-order"
     },
     {
+      "id": "P-21.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        139,
+        140,
+        141
+      ],
+      "evidenceRecord": "P-21.1.1",
+      "ruleCardIds": [
+        "en.p21.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "standard-mononuclear-parent-hydrides"
+    },
+    {
+      "id": "P-21.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        141
+      ],
+      "evidenceRecord": "P-21.1.2",
+      "ruleCardIds": [
+        "en.p21.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonstandard-mononuclear-parent-hydrides"
+    },
+    {
       "id": "P-21.2.1",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -1666,6 +1696,49 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "acyclic-hydrocarbon-parent"
+    },
+    {
+      "id": "P-21.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        142
+      ],
+      "evidenceRecord": "P-21.2.2",
+      "ruleCardIds": [
+        "en.p21.2.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "homogeneous-noncarbon-acyclic-parent-hydrides"
+    },
+    {
+      "id": "P-21.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        142,
+        143
+      ],
+      "evidenceRecord": "P-21.2.3",
+      "ruleCardIds": [
+        "en.p21.2.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heterogeneous-acyclic-parent-hydrides"
+    },
+    {
+      "id": "P-21.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        143
+      ],
+      "evidenceRecord": "P-21.2.4",
+      "ruleCardIds": [
+        "en.p21.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "lambda-acyclic-parent-hydrides"
     }
   ]
 }
