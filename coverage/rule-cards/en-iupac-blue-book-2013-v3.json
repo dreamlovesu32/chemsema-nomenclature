@@ -2871,6 +2871,206 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.p-31.2.3.3.2",
+      "section": "P-31.2.3.3.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve hydro locants for systematic polycyclic mancude parent hydrides.",
+      "summaryZh": "English hydro locant syntax remains separate from Chinese hydrogenation wording.",
+      "priorityNotes": "Polycyclic parent text and hydro locants must round-trip together.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.3.3.3",
+      "section": "P-31.2.3.3.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply hydro prefixes to spiro parent hydrides without losing spiro classification.",
+      "summaryZh": "English hydro-spiro syntax is not a Chinese spiro convention.",
+      "priorityNotes": "Spiro class is checked before applying hydro text.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.3.3.4",
+      "section": "P-31.2.3.3.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply hydro prefixes to phane parent hydrides while preserving the phane parent payload.",
+      "summaryZh": "English phane hydro names do not define Chinese phane ordering.",
+      "priorityNotes": "Hydro locants remain explicit unless total-hydrogenation omission is requested.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.3.3.5",
+      "section": "P-31.2.3.3.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply hydro prefixes to ring assemblies and preserve the assembly parent name.",
+      "summaryZh": "English hydro ring-assembly wording remains separate from Chinese component rules.",
+      "priorityNotes": "The assembly parent text is parsed back with the hydro locants.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.4",
+      "section": "P-31.2.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Model dehydro prefixes as single-bond-to-double-bond graph operations.",
+      "summaryZh": "Dehydro graph edits are chemistry facts; English prefix syntax remains language-specific.",
+      "priorityNotes": "Dehydro requires a compatible single bond and removable hydrogens.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.0",
+      "section": "P-32.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent substituent groups derived from modified parent hydrides with structured free valences.",
+      "summaryZh": "English modified-substituent prefixes are not Chinese prefix templates.",
+      "priorityNotes": "Parent payload, free-valence locants, and free-valence order all round-trip.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.1.2",
+      "section": "P-32.1.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify unsaturated monocyclic substituent groups separately from fixed-numbering parents.",
+      "summaryZh": "English monocyclic unsaturated substituent classification is language-specific.",
+      "priorityNotes": "Cyclohexene-derived parent text maps to the unsaturated monocyclic class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.1.3",
+      "section": "P-32.1.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify substituent groups derived from fixed-numbering parent hydrides.",
+      "summaryZh": "Fixed numbering in English prefixes is not a CCS locant-order rule.",
+      "priorityNotes": "Fixed-numbering parent payloads remain distinguishable from monocyclic unsaturated parents.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.2.1",
+      "section": "P-32.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify hydro-modified heteromonocyclic substituent groups.",
+      "summaryZh": "English hydro heteromonocycle prefixes do not imply Chinese prefix syntax.",
+      "priorityNotes": "Hydro heteromonocycle class is separate from hydro polycyclic mancude class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.2.2",
+      "section": "P-32.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify hydro-modified polycyclic mancude substituent groups.",
+      "summaryZh": "English hydro polycyclic substituent status is recorded separately from Chinese rules.",
+      "priorityNotes": "Hydro polycyclic parents do not fall through to heteromonocyclic handling.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.2.3",
+      "section": "P-32.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve added indicated hydrogen in modified substituent group names.",
+      "summaryZh": "English indicated-hydrogen prefix handling remains independent of Chinese locant style.",
+      "priorityNotes": "Nondetachable hydro locants classify before other modified substituent classes.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.3",
+      "section": "P-32.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Record retained unsaturated acyclic substituent group names as a distinct class.",
+      "summaryZh": "Retained English acyclic prefixes are not assumed to be retained Chinese names.",
+      "priorityNotes": "Retained names such as vinyl are separated from systematic parent payloads.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-32.4",
+      "section": "P-32.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Record retained partially saturated polycyclic substituent group names as a distinct class.",
+      "summaryZh": "English retained partially saturated prefixes do not define Chinese retained status.",
+      "priorityNotes": "Partially saturated polycyclic retained prefixes are separated from acyclic retained prefixes.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-33.0",
+      "section": "P-33.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Expose functional suffix data through the characteristic-group table.",
+      "summaryZh": "English suffix vocabulary is not reused as Chinese suffix vocabulary.",
+      "priorityNotes": "Each characteristic group has suffix, prefix, seniority, and central atom metadata.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-33.1",
+      "section": "P-33.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Select principal characteristic groups by seniority for suffix use.",
+      "summaryZh": "English suffix seniority does not settle Chinese seniority without CCS source text.",
+      "priorityNotes": "Empty principal-group lists are rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-33.2.1",
+      "section": "P-33.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify ordinary characteristic-group suffixes as basic functional suffixes.",
+      "summaryZh": "Basic English functional suffixes are tracked independently from Chinese suffixes.",
+      "priorityNotes": "Single ordinary groups classify as basic unless a derived-preferred rule applies.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-33.2.2",
+      "section": "P-33.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify derived preferred and preselected suffixes separately from basic suffixes.",
+      "summaryZh": "Derived preferred English suffix status is not imported into Chinese naming.",
+      "priorityNotes": "Derived-preferred classes outrank the generic basic class for the covered groups.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-33.3",
+      "section": "P-33.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify multi-locant characteristic-group suffix use as cumulative suffix construction.",
+      "summaryZh": "English cumulative suffix construction remains separate from Chinese multiplicative wording.",
+      "priorityNotes": "Cumulative classification is triggered by a count greater than one.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-34.0",
+      "section": "P-34.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent functional parent compounds with parent, suffix group, locants, and chalcogen replacement.",
+      "summaryZh": "English functional parent syntax and Chinese functional parent syntax remain independent.",
+      "priorityNotes": "Functional parent names require nonempty parent text and increasing positive locants.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-34.1.1",
+      "section": "P-34.1.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify retained organic functional parent compounds arranged by characteristic-group class.",
+      "summaryZh": "English retained functional parents are not assumed to be retained Chinese names.",
+      "priorityNotes": "Known retained parent names are separated from systematic functional parents.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",

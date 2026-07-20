@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 239,
+    "pendingRevalidationClaims": 219,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -3149,6 +3149,206 @@
       "ruleCardIds": ["en.p-31.2.3.3.1"],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "retained-polycyclic-mancude-hydro"
+    },
+    {
+      "id": "P-31.2.3.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [324],
+      "evidenceRecord": "P-31.2.3.3.2",
+      "ruleCardIds": ["en.p-31.2.3.3.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polycyclic-mancude-hydro"
+    },
+    {
+      "id": "P-31.2.3.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [324],
+      "evidenceRecord": "P-31.2.3.3.3",
+      "ruleCardIds": ["en.p-31.2.3.3.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-hydro"
+    },
+    {
+      "id": "P-31.2.3.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [324],
+      "evidenceRecord": "P-31.2.3.3.4",
+      "ruleCardIds": ["en.p-31.2.3.3.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "phane-hydro"
+    },
+    {
+      "id": "P-31.2.3.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [324],
+      "evidenceRecord": "P-31.2.3.3.5",
+      "ruleCardIds": ["en.p-31.2.3.3.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-hydro"
+    },
+    {
+      "id": "P-31.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [324, 325],
+      "evidenceRecord": "P-31.2.4",
+      "ruleCardIds": ["en.p-31.2.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "dehydro-prefix"
+    },
+    {
+      "id": "P-32.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [326],
+      "evidenceRecord": "P-32.0",
+      "ruleCardIds": ["en.p-32.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "modified-substituent-introduction"
+    },
+    {
+      "id": "P-32.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [327],
+      "evidenceRecord": "P-32.1.2",
+      "ruleCardIds": ["en.p-32.1.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-monocyclic-substituents"
+    },
+    {
+      "id": "P-32.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [327],
+      "evidenceRecord": "P-32.1.3",
+      "ruleCardIds": ["en.p-32.1.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fixed-numbering-substituents"
+    },
+    {
+      "id": "P-32.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [328],
+      "evidenceRecord": "P-32.2.1",
+      "ruleCardIds": ["en.p-32.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "hydro-heteromonocycle-substituents"
+    },
+    {
+      "id": "P-32.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [328],
+      "evidenceRecord": "P-32.2.2",
+      "ruleCardIds": ["en.p-32.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "hydro-polycyclic-substituents"
+    },
+    {
+      "id": "P-32.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [328],
+      "evidenceRecord": "P-32.2.3",
+      "ruleCardIds": ["en.p-32.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "added-indicated-hydrogen-substituents"
+    },
+    {
+      "id": "P-32.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [329],
+      "evidenceRecord": "P-32.3",
+      "ruleCardIds": ["en.p-32.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-unsaturated-acyclic-substituents"
+    },
+    {
+      "id": "P-32.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [329],
+      "evidenceRecord": "P-32.4",
+      "ruleCardIds": ["en.p-32.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-partially-saturated-polycyclic-substituents"
+    },
+    {
+      "id": "P-33.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [330],
+      "evidenceRecord": "P-33.0",
+      "ruleCardIds": ["en.p-33.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "suffix-introduction"
+    },
+    {
+      "id": "P-33.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [330],
+      "evidenceRecord": "P-33.1",
+      "ruleCardIds": ["en.p-33.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "functional-suffix-definitions"
+    },
+    {
+      "id": "P-33.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [331],
+      "evidenceRecord": "P-33.2.1",
+      "ruleCardIds": ["en.p-33.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "basic-functional-suffixes"
+    },
+    {
+      "id": "P-33.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [331],
+      "evidenceRecord": "P-33.2.2",
+      "ruleCardIds": ["en.p-33.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "derived-preferred-suffixes"
+    },
+    {
+      "id": "P-33.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [331, 332],
+      "evidenceRecord": "P-33.3",
+      "ruleCardIds": ["en.p-33.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cumulative-suffixes"
+    },
+    {
+      "id": "P-34.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [332],
+      "evidenceRecord": "P-34.0",
+      "ruleCardIds": ["en.p-34.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "functional-parent-introduction"
+    },
+    {
+      "id": "P-34.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [333],
+      "evidenceRecord": "P-34.1.1",
+      "ruleCardIds": ["en.p-34.1.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-organic-functional-parents"
     },
     {
       "id": "P-44.3.2",

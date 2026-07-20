@@ -28,6 +28,79 @@ pub struct SubstituentGroupName {
     pub nondetachable_hydro: Vec<usize>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ModifiedSubstituentGroupClass {
+    UnsaturatedMonocyclic,
+    FixedNumberingParent,
+    HydroHeteromonocycle,
+    HydroPolycyclicMancude,
+    AddedIndicatedHydrogen,
+    RetainedUnsaturatedAcyclic,
+    RetainedPartiallySaturatedPolycyclic,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FunctionalSuffixKind {
+    Basic,
+    DerivedPreferred,
+    Cumulative,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FunctionalParentClass {
+    RetainedOrganicByClass,
+    Systematic,
+}
+
+pub fn classify_modified_substituent_group(
+    name: &SubstituentGroupName,
+) -> ModifiedSubstituentGroupClass {
+    if !name.nondetachable_hydro.is_empty() {
+        ModifiedSubstituentGroupClass::AddedIndicatedHydrogen
+    } else if name.parent.contains("hydro") && name.parent.contains("pyridin") {
+        ModifiedSubstituentGroupClass::HydroHeteromonocycle
+    } else if name.parent.contains("hydro") && name.parent.contains("anthracen") {
+        ModifiedSubstituentGroupClass::HydroPolycyclicMancude
+    } else if matches!(
+        name.parent.as_str(),
+        "vinyl" | "allyl" | "ethen" | "prop-2-en"
+    ) {
+        ModifiedSubstituentGroupClass::RetainedUnsaturatedAcyclic
+    } else if name.parent.contains("inden") || name.parent.contains("fluoren") {
+        ModifiedSubstituentGroupClass::RetainedPartiallySaturatedPolycyclic
+    } else if name.parent.contains("cyclohex") {
+        ModifiedSubstituentGroupClass::UnsaturatedMonocyclic
+    } else {
+        ModifiedSubstituentGroupClass::FixedNumberingParent
+    }
+}
+
+pub fn classify_functional_suffix(
+    group: CharacteristicGroup,
+    cumulative_count: usize,
+) -> FunctionalSuffixKind {
+    if cumulative_count > 1 {
+        FunctionalSuffixKind::Cumulative
+    } else if matches!(
+        group,
+        CharacteristicGroup::Imidamide | CharacteristicGroup::Hydroperoxide
+    ) {
+        FunctionalSuffixKind::DerivedPreferred
+    } else {
+        FunctionalSuffixKind::Basic
+    }
+}
+
+pub fn retained_functional_parent_class(name: &str) -> Result<FunctionalParentClass, String> {
+    match name {
+        "phenol" | "aniline" | "formamide" | "acetic acid" => {
+            Ok(FunctionalParentClass::RetainedOrganicByClass)
+        }
+        "" => Err("P-34 retained functional parent name is empty".into()),
+        _ => Ok(FunctionalParentClass::Systematic),
+    }
+}
+
 fn multiplier(count: usize) -> Result<&'static str, String> {
     match count {
         1 => Ok(""),
