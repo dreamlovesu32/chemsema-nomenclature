@@ -49,7 +49,30 @@ pub enum FunctionalSuffixKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FunctionalParentClass {
     RetainedOrganicByClass,
+    RetainedOrganicAlphabetical,
+    RetainedAcyclic,
+    RetainedCyclic,
     Systematic,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FunctionalReplacementClass {
+    SuffixReplacement,
+    PrefixReplacement,
+    CumulativeReplacement,
+    ParentReplacement,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SubstituentPrefixOperationClass {
+    FreeValenceDefinition,
+    MonovalentPrefix,
+    DivalentPrefix,
+    TrivalentPrefix,
+    MultipleFreeValence,
+    NondetachableHydro,
+    AttachmentLocant,
+    PreferredPrefixMethod,
 }
 
 pub fn classify_modified_substituent_group(
@@ -96,8 +119,54 @@ pub fn retained_functional_parent_class(name: &str) -> Result<FunctionalParentCl
         "phenol" | "aniline" | "formamide" | "acetic acid" => {
             Ok(FunctionalParentClass::RetainedOrganicByClass)
         }
+        "acetone" | "formaldehyde" | "urea" => {
+            Ok(FunctionalParentClass::RetainedOrganicAlphabetical)
+        }
+        "methanol" | "ethanol" => Ok(FunctionalParentClass::RetainedAcyclic),
+        "cyclohexanol" | "benzoic acid" => Ok(FunctionalParentClass::RetainedCyclic),
         "" => Err("P-34 retained functional parent name is empty".into()),
         _ => Ok(FunctionalParentClass::Systematic),
+    }
+}
+
+pub fn classify_functional_replacement(
+    name: &FunctionalParentName,
+    cumulative_count: usize,
+) -> FunctionalReplacementClass {
+    if !name.replacements.is_empty() && cumulative_count > 1 {
+        FunctionalReplacementClass::CumulativeReplacement
+    } else if !name.replacements.is_empty() {
+        FunctionalReplacementClass::SuffixReplacement
+    } else if matches!(
+        name.group,
+        CharacteristicGroup::Alcohol | CharacteristicGroup::Amine
+    ) {
+        FunctionalReplacementClass::PrefixReplacement
+    } else {
+        FunctionalReplacementClass::ParentReplacement
+    }
+}
+
+pub fn classify_substituent_prefix_operation(
+    group: &SubstituentGroupName,
+) -> SubstituentPrefixOperationClass {
+    if !group.nondetachable_hydro.is_empty() {
+        SubstituentPrefixOperationClass::NondetachableHydro
+    } else if group.free_valences.len() > 1 {
+        SubstituentPrefixOperationClass::MultipleFreeValence
+    } else {
+        match group.free_valences[0].order {
+            FreeValenceOrder::Single => SubstituentPrefixOperationClass::MonovalentPrefix,
+            FreeValenceOrder::Double => SubstituentPrefixOperationClass::DivalentPrefix,
+            FreeValenceOrder::Triple => SubstituentPrefixOperationClass::TrivalentPrefix,
+        }
+    }
+}
+
+pub fn preferred_prefix_method(method: NomenclatureMethod) -> SubstituentPrefixOperationClass {
+    match method {
+        NomenclatureMethod::Substitutive => SubstituentPrefixOperationClass::PreferredPrefixMethod,
+        _ => SubstituentPrefixOperationClass::AttachmentLocant,
     }
 }
 
