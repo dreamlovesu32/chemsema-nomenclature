@@ -305,6 +305,22 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   A strict-attempt file is an audit artifact only: it may show that a leaf was investigated or found
   blocked, but it never increments Blue Book completion. Promote a leaf to evidence-v2 only after
   implementing and testing the complete-section standard through public APIs.
+- Do not require the user to issue one "continue" command per small implementation slice. After the
+  strict-attempt layer has exposed a rule family, default implementation work must switch to
+  macro-task mode: plan 20 to 50 large tasks for the frozen English Blue Book rather than hundreds
+  or thousands of leaf-by-leaf prompts. A macro task should target a coherent rule engine family
+  (for example one parent-selection system, one suffix/seniority family, one detachable-prefix
+  family, one heterocycle subsystem, one stereochemistry subsystem, or one ion/radical subsystem)
+  and may contain dozens or hundreds of leaf sections internally. The agent should keep working
+  inside that macro task until it has either promoted all included leaves that truly satisfy
+  evidence-v2, or recorded precise blockers for the remaining leaves. Intermediate subdomain commits
+  are allowed for safety, but the user-facing progress bar must report the macro task and whole-book
+  impact, not just the last small subdomain.
+- A macro task handoff must state: planned leaf set and denominator, strict completed leaves
+  promoted to evidence-v2, partial public API subdomains added, remaining blockers, validation
+  commands run, commit ids, and the unchanged or changed whole-book strict progress. If no
+  evidence-v2 leaves were promoted, say so explicitly and explain why the work is still an
+  infrastructure or subdomain advance rather than completed book progress.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
