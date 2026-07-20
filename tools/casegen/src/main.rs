@@ -19,11 +19,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate" => validate_all_cases(),
         [command] if command == "validate-datasets" => validate_datasets(),
         [command] if command == "validate-coverage" => validate_blue_book_coverage(),
+        [command] if command == "validate-phase1-audit" => validate_blue_book_phase1_audit(),
         [command, max_carbons, output] if command == "alkanes" => {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -259,6 +260,184 @@ struct RuleCard {
     summary_zh: String,
     priority_notes: String,
     conflict_notes: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct BlueBookPhase1Audit {
+    schema: String,
+    catalog: String,
+    rule_set: String,
+    source_policy: String,
+    completion_policy: String,
+    level_definitions: BTreeMap<String, String>,
+    records: Vec<BlueBookPhase1AuditRecord>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct BlueBookPhase1AuditRecord {
+    id: String,
+    title: String,
+    chapter: usize,
+    phase_level: String,
+    audit_status: String,
+    source_pdf_pages: Vec<usize>,
+    topic: String,
+    digest_status: String,
+    implementation_status: String,
+    reread_required_for_implementation: bool,
+    notes: String,
+}
+
+fn validate_blue_book_phase1_audit() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    if catalog.schema != "chemsema-nomenclature/normative-section-catalog/1"
+        || catalog.leaf_section_count != 1098
+    {
+        return Err("invalid Blue Book catalog for phase1 audit".into());
+    }
+    let leaf_by_id: BTreeMap<&str, &NormativeSectionRecord> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| (record.id.as_str(), record))
+        .collect();
+
+    let audit_path = root.join("coverage/blue-book-2013-v3-phase1-audit.json");
+    let audit: BlueBookPhase1Audit =
+        serde_json::from_reader(BufReader::new(File::open(audit_path)?))?;
+    if audit.schema != "chemsema-nomenclature/blue-book-phase1-audit/1"
+        || audit.catalog != "blue-book-2013-v3-sections.json"
+        || audit.rule_set != "en-iupac-blue-book-2013-v3"
+        || audit.source_policy.is_empty()
+        || !audit
+            .completion_policy
+            .contains("does not claim RuleStatus::Verified")
+    {
+        return Err("invalid phase1 audit metadata".into());
+    }
+    for required_level in [
+        "L0-cataloged",
+        "L1-source-located",
+        "L2-rule-digested",
+        "L3-case-designed",
+        "L4-rule-modeled",
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified",
+    ] {
+        if !audit.level_definitions.contains_key(required_level) {
+            return Err(format!("phase1 audit lacks level definition: {required_level}").into());
+        }
+    }
+
+    let mut seen = BTreeSet::new();
+    let mut topic_counts: BTreeMap<&str, usize> = BTreeMap::new();
+    for record in &audit.records {
+        let section = leaf_by_id
+            .get(record.id.as_str())
+            .ok_or_else(|| format!("phase1 audit references non-leaf section: {}", record.id))?;
+        if !seen.insert(record.id.as_str()) {
+            return Err(format!("duplicate phase1 audit record: {}", record.id).into());
+        }
+        if record.title != section.title || record.chapter != section.chapter {
+            return Err(format!("phase1 audit catalog mismatch: {}", record.id).into());
+        }
+        if record.phase_level != "L1-source-located"
+            || record.audit_status != "phase1-complete"
+            || record.digest_status != "pending-rule-digest"
+            || record.implementation_status != "not-claimed-by-phase1"
+            || !record.reread_required_for_implementation
+            || record.source_pdf_pages.is_empty()
+            || record.topic.is_empty()
+            || record.notes.is_empty()
+        {
+            return Err(format!("incomplete phase1 audit record: {}", record.id).into());
+        }
+        if record
+            .source_pdf_pages
+            .iter()
+            .any(|page| *page == 0 || *page > 2000)
+        {
+            return Err(format!("invalid phase1 PDF page for {}", record.id).into());
+        }
+        *topic_counts.entry(record.topic.as_str()).or_default() += 1;
+    }
+    if seen.len() != leaf_by_id.len() || audit.records.len() != 1098 {
+        return Err(format!(
+            "phase1 audit is not complete: {}/{}",
+            seen.len(),
+            leaf_by_id.len()
+        )
+        .into());
+    }
+
+    let strict_ids = strict_evidence_ids(&root)?;
+    let remaining: BTreeSet<&str> = leaf_by_id
+        .keys()
+        .copied()
+        .filter(|id| !strict_ids.contains(*id))
+        .collect();
+    let batch_path = root.join("coverage/batches/en-008-phase1-remaining-326.json");
+    let batch: NormativeBatch = serde_json::from_reader(BufReader::new(File::open(batch_path)?))?;
+    if batch.schema != "chemsema-nomenclature/normative-batch/1"
+        || batch.id != "en-008-phase1-remaining-326"
+        || batch.language != "en"
+        || batch.document != "IUPAC Blue Book 2013 V3"
+        || batch.baseline_unmapped_denominator != remaining.len()
+        || batch.target.is_empty()
+    {
+        return Err("invalid phase1 remaining batch metadata".into());
+    }
+    let mut batch_ids = BTreeSet::new();
+    for (index, section) in batch.sections.iter().enumerate() {
+        if section.order != index + 1
+            || section.workstream != "phase1-audit"
+            || section.evidence_status != "phase1-complete"
+            || section.source_pdf_page.is_none()
+            || section.research_pdf_page.is_none()
+            || section.title.is_empty()
+        {
+            return Err(format!("invalid phase1 batch section: {}", section.id).into());
+        }
+        batch_ids.insert(section.id.as_str());
+    }
+    if batch_ids != remaining {
+        return Err("phase1 remaining batch does not match evidence-v2 complement".into());
+    }
+
+    println!(
+        "validated Blue Book Phase 1 audit: {}/{} leaves source-located; {} remaining leaves closed in {}; {} topic buckets",
+        audit.records.len(),
+        leaf_by_id.len(),
+        batch.sections.len(),
+        batch.id,
+        topic_counts.len()
+    );
+    Ok(())
+}
+
+fn strict_evidence_ids(root: &Path) -> Result<BTreeSet<String>, Box<dyn std::error::Error>> {
+    let path = root.join("coverage/blue-book-2013-v3-evidence-v2.json");
+    let ledger: NormativeEvidenceLedgerV2 =
+        serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    let mut ids = BTreeSet::new();
+    for record in ledger.records {
+        ids.insert(record.id);
+    }
+    for record_file in ledger.record_files {
+        let batch_path = root.join("coverage").join(record_file);
+        let batch: NormativeEvidenceBatchV2 =
+            serde_json::from_reader(BufReader::new(File::open(batch_path)?))?;
+        for record in batch.records {
+            ids.insert(record.id);
+        }
+    }
+    Ok(ids)
 }
 
 fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {

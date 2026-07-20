@@ -235,6 +235,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   downgrading those leaves before adding new progress. Never build later percentages on top of a
   known suspect claim.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
+- Phase 1 audit progress is a separate metric from executable naming coverage. `coverage/blue-book-2013-v3-phase1-audit.json`
+  and `docs/PHASE1_AUDIT_SPEC.zh-CN.md` define the Phase 1 catalog/source-location layer. It may reach
+  1098/1098 while executable `evidence-v2` remains lower. Never call Phase 1 completion "implemented",
+  "strict verified", or "algorithmic coverage".
+- Run `cargo run -p chemsema-casegen -- validate-phase1-audit` before reporting Phase 1 audit completion.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,

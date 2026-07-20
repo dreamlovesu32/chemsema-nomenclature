@@ -83,3 +83,14 @@ Rust crate 已定义领域边界，并实现当前英文烃域与含氧特征基
 
 本项目独立研究、独立测试、独立版本化。成熟后可作为 ChemSema 的 Rust 模块或库接入，
 但当前不修改 ChemSema GUI，也不负责 SMILES/InChI/InChIKey 的剪贴板功能。
+## Phase 1 audit baseline
+
+The English Blue Book Phase 1 audit baseline is tracked separately from executable naming
+coverage. Phase 1 means every frozen leaf section can be located in the local PDF, classified into a
+topic bucket, and queued for later rule digestion. It does not mean the rule has been translated,
+implemented, or roundtrip verified.
+
+- Phase 1 audit: `1098/1098`, validated by `cargo run -p chemsema-casegen -- validate-phase1-audit`.
+- Executable/evidence-v2 coverage remains the stricter implementation metric and is validated by
+  `cargo run -p chemsema-casegen -- validate-coverage`.
+- The detailed standard is in [`docs/PHASE1_AUDIT_SPEC.zh-CN.md`](docs/PHASE1_AUDIT_SPEC.zh-CN.md).

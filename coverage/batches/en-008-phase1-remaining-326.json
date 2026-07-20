@@ -1,0 +1,2944 @@
+{
+  "schema": "chemsema-nomenclature/normative-batch/1",
+  "id": "en-008-phase1-remaining-326",
+  "language": "en",
+  "document": "IUPAC Blue Book 2013 V3",
+  "baselineUnmappedDenominator": 326,
+  "target": "Close Phase 1 audit coverage for every Blue Book leaf not already represented in evidence-v2.",
+  "sections": [
+    {
+      "order": 1,
+      "id": "P-14.5.2",
+      "workstream": "phase1-audit",
+      "title": "The name of a prefix for a substituent",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 2,
+      "id": "P-15.1.7",
+      "workstream": "phase1-audit",
+      "title": "Construction of substitutive names",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 3,
+      "id": "P-15.3.3",
+      "workstream": "phase1-audit",
+      "title": "Identical structural units linked by unsymmetrical multiplicative groups",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 4,
+      "id": "P-15.3.4",
+      "workstream": "phase1-audit",
+      "title": "Limitations of multiplicative nomenclature",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 5,
+      "id": "P-15.4.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 6,
+      "id": "P-15.4.1",
+      "workstream": "phase1-audit",
+      "title": "General rules",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 7,
+      "id": "P-15.4.2",
+      "workstream": "phase1-audit",
+      "title": "Skeletal replacement (‘a’) nomenclature",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 8,
+      "id": "P-15.4.3",
+      "workstream": "phase1-audit",
+      "title": "Skeletal replacement (‘a’) nomenclature for acyclic parent hydrides",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 9,
+      "id": "P-15.5.1",
+      "workstream": "phase1-audit",
+      "title": "Definition",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 10,
+      "id": "P-15.5.2",
+      "workstream": "phase1-audit",
+      "title": "General methodology",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 11,
+      "id": "P-15.5.3",
+      "workstream": "phase1-audit",
+      "title": "Scope of functional replacement nomenclature",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 12,
+      "id": "P-15.6.1",
+      "workstream": "phase1-audit",
+      "title": "Name formation",
+      "sourcePdfPage": 3,
+      "researchPdfPage": 3,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 13,
+      "id": "P-15.6.2",
+      "workstream": "phase1-audit",
+      "title": "Limitations of conjunctive nomenclature",
+      "sourcePdfPage": 4,
+      "researchPdfPage": 4,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 14,
+      "id": "P-15.6.3",
+      "workstream": "phase1-audit",
+      "title": "Analysis of conjunctive name construction",
+      "sourcePdfPage": 4,
+      "researchPdfPage": 4,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 15,
+      "id": "P-16.5.1",
+      "workstream": "phase1-audit",
+      "title": "Parentheses (also called curves or round brackets)",
+      "sourcePdfPage": 4,
+      "researchPdfPage": 4,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 16,
+      "id": "P-20",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 17,
+      "id": "P-22.2.7",
+      "workstream": "phase1-audit",
+      "title": "Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 18,
+      "id": "P-23.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions and Terminology",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 19,
+      "id": "P-23.2.1",
+      "workstream": "phase1-audit",
+      "title": "Selection of the main ring",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 20,
+      "id": "P-23.2.4",
+      "workstream": "phase1-audit",
+      "title": "Selection of the main bridge",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 21,
+      "id": "P-23.2.5",
+      "workstream": "phase1-audit",
+      "title": "Naming and numbering tricyclic alicyclic hydrocarbons",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 22,
+      "id": "P-23.2.6.1",
+      "workstream": "phase1-audit",
+      "title": "Naming polycyclic alicyclic hydrocarbons",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 23,
+      "id": "P-23.2.6.2",
+      "workstream": "phase1-audit",
+      "title": "Selection of the main bridge and secondary bridges",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 24,
+      "id": "P-23.2.6.3",
+      "workstream": "phase1-audit",
+      "title": "Numbering of secondary bridges",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 25,
+      "id": "P-23.2.6.4",
+      "workstream": "phase1-audit",
+      "title": "If there is a further choice for numbering the secondary bridges",
+      "sourcePdfPage": 5,
+      "researchPdfPage": 5,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 26,
+      "id": "P-23.5.3",
+      "workstream": "phase1-audit",
+      "title": "Silasesquioxanes, silasesquithianes, etc",
+      "sourcePdfPage": 6,
+      "researchPdfPage": 6,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 27,
+      "id": "P-23.6.2",
+      "workstream": "phase1-audit",
+      "title": "When there is a choice for numbering",
+      "sourcePdfPage": 6,
+      "researchPdfPage": 6,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 28,
+      "id": "P-24.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 6,
+      "researchPdfPage": 6,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 29,
+      "id": "P-24.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions",
+      "sourcePdfPage": 6,
+      "researchPdfPage": 6,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 30,
+      "id": "P-24.2.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 6,
+      "researchPdfPage": 6,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 31,
+      "id": "P-24.8.2",
+      "workstream": "phase1-audit",
+      "title": "Monospiro ring systems with two identical polycyclic ring components",
+      "sourcePdfPage": 7,
+      "researchPdfPage": 7,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 32,
+      "id": "P-24.8.3",
+      "workstream": "phase1-audit",
+      "title": "Spiro ring systems with three identical components and one nonstandard spiro atom",
+      "sourcePdfPage": 7,
+      "researchPdfPage": 7,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 33,
+      "id": "P-24.8.4",
+      "workstream": "phase1-audit",
+      "title": "Monospiro ring systems with different ring components, at least one of which is a polycyclic ring with a nonstandard spiro atom",
+      "sourcePdfPage": 7,
+      "researchPdfPage": 7,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 34,
+      "id": "P-24.8.5",
+      "workstream": "phase1-audit",
+      "title": "Unbranched polyspiro ring systems with different ring components, at least one of which is a polycyclic ring with at least one nonstandard spiro atom",
+      "sourcePdfPage": 7,
+      "researchPdfPage": 7,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 35,
+      "id": "P-24.8.6",
+      "workstream": "phase1-audit",
+      "title": "Branched spiro ring systems with at least one polycyclic ring component",
+      "sourcePdfPage": 7,
+      "researchPdfPage": 7,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 36,
+      "id": "P-32.1.1",
+      "workstream": "phase1-audit",
+      "title": "Substituents derived from unsaturated acyclic compounds",
+      "sourcePdfPage": 11,
+      "researchPdfPage": 11,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 37,
+      "id": "P-41",
+      "workstream": "phase1-audit",
+      "title": "Seniority Order for Classes",
+      "sourcePdfPage": 12,
+      "researchPdfPage": 12,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 38,
+      "id": "P-44.1.2",
+      "workstream": "phase1-audit",
+      "title": "Senior atom in accordance with the seniority of classes",
+      "sourcePdfPage": 13,
+      "researchPdfPage": 13,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 39,
+      "id": "P-44.4.1.2",
+      "workstream": "phase1-audit",
+      "title": "Greater number of double bonds",
+      "sourcePdfPage": 13,
+      "researchPdfPage": 13,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 40,
+      "id": "P-45.5.1",
+      "workstream": "phase1-audit",
+      "title": "Earlier in alphanumerical order",
+      "sourcePdfPage": 14,
+      "researchPdfPage": 14,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 41,
+      "id": "P-46.1.2",
+      "workstream": "phase1-audit",
+      "title": "Greater number of skeletal atoms",
+      "sourcePdfPage": 14,
+      "researchPdfPage": 14,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 42,
+      "id": "P-46.1.4",
+      "workstream": "phase1-audit",
+      "title": "Greater number of multiple bonds, then double bonds",
+      "sourcePdfPage": 14,
+      "researchPdfPage": 14,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 43,
+      "id": "P-46.1.8",
+      "workstream": "phase1-audit",
+      "title": "Lowest locants for free valences of any kind in the order ‘yl’ > ‘ylidene’ > ‘ylidyne’",
+      "sourcePdfPage": 14,
+      "researchPdfPage": 14,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 44,
+      "id": "P-46.1.9",
+      "workstream": "phase1-audit",
+      "title": "Lowest locant(s) for multiple bonds, then double bonds",
+      "sourcePdfPage": 15,
+      "researchPdfPage": 15,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 45,
+      "id": "P-46.1.11",
+      "workstream": "phase1-audit",
+      "title": "Greatest number of substituents of any kind",
+      "sourcePdfPage": 15,
+      "researchPdfPage": 15,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 46,
+      "id": "P-46.1.12",
+      "workstream": "phase1-audit",
+      "title": "Lowest locants for substituents",
+      "sourcePdfPage": 15,
+      "researchPdfPage": 15,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 47,
+      "id": "P-46.1.13",
+      "workstream": "phase1-audit",
+      "title": "Lowest locants for the substituent(s) cited earlier in alphanumerical order",
+      "sourcePdfPage": 15,
+      "researchPdfPage": 15,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 48,
+      "id": "P-57.1.1",
+      "workstream": "phase1-audit",
+      "title": "Prefixes derived from mononuclear and acyclic parent hydrides",
+      "sourcePdfPage": 16,
+      "researchPdfPage": 16,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 49,
+      "id": "P-57.1.2",
+      "workstream": "phase1-audit",
+      "title": "Retained names used as preferred prefixes",
+      "sourcePdfPage": 16,
+      "researchPdfPage": 16,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 50,
+      "id": "P-61.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 17,
+      "researchPdfPage": 17,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 51,
+      "id": "P-61.1",
+      "workstream": "phase1-audit",
+      "title": "General Methodology",
+      "sourcePdfPage": 17,
+      "researchPdfPage": 17,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 52,
+      "id": "P-61.2.1",
+      "workstream": "phase1-audit",
+      "title": "Acyclic hydrocarbons",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 53,
+      "id": "P-61.2.2",
+      "workstream": "phase1-audit",
+      "title": "Cyclic hydrocarbons",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 54,
+      "id": "P-61.2.3",
+      "workstream": "phase1-audit",
+      "title": "Hydrocarbons consisting of rings and chains",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 55,
+      "id": "P-61.2.4",
+      "workstream": "phase1-audit",
+      "title": "Structures containing heterocycles",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 56,
+      "id": "P-61.3.2",
+      "workstream": "phase1-audit",
+      "title": "Halogen atoms attached to heteroatoms",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 57,
+      "id": "P-61.3.3",
+      "workstream": "phase1-audit",
+      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 58,
+      "id": "P-61.4",
+      "workstream": "phase1-audit",
+      "title": "Diazo Compounds",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 59,
+      "id": "P-61.5.1",
+      "workstream": "phase1-audit",
+      "title": "Nitro and nitroso compounds",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 60,
+      "id": "P-61.5.2",
+      "workstream": "phase1-audit",
+      "title": "Nitro attached to heteroatoms",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 61,
+      "id": "P-61.5.3",
+      "workstream": "phase1-audit",
+      "title": "aci-Nitro compounds",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 62,
+      "id": "P-61.6",
+      "workstream": "phase1-audit",
+      "title": "Heterones",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 63,
+      "id": "P-61.7",
+      "workstream": "phase1-audit",
+      "title": "Azides",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 64,
+      "id": "P-61.8",
+      "workstream": "phase1-audit",
+      "title": "Isocyanates",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 65,
+      "id": "P-61.9",
+      "workstream": "phase1-audit",
+      "title": "Isocyanides",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 66,
+      "id": "P-61.10",
+      "workstream": "phase1-audit",
+      "title": "Fulminates and Isofulminates",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 67,
+      "id": "P-63.1.1",
+      "workstream": "phase1-audit",
+      "title": "Retained names",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 68,
+      "id": "P-63.1.2",
+      "workstream": "phase1-audit",
+      "title": "Systematic names of alcohols, phenols, enols, and ynols",
+      "sourcePdfPage": 18,
+      "researchPdfPage": 18,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 69,
+      "id": "P-63.1.4",
+      "workstream": "phase1-audit",
+      "title": "Substitutive nomenclature, prefix mode",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 70,
+      "id": "P-63.2.4",
+      "workstream": "phase1-audit",
+      "title": "Systematic names of ethers",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 71,
+      "id": "P-63.2.5",
+      "workstream": "phase1-audit",
+      "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 72,
+      "id": "P-63.3.1",
+      "workstream": "phase1-audit",
+      "title": "Peroxides, disulfides, diselenides, and ditellurides",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 73,
+      "id": "P-63.3.2",
+      "workstream": "phase1-audit",
+      "title": "Mixed chalcogen analogues of peroxides",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 74,
+      "id": "P-63.4.1",
+      "workstream": "phase1-audit",
+      "title": "Hydroperoxides",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 75,
+      "id": "P-63.4.2",
+      "workstream": "phase1-audit",
+      "title": "Chalcogen analogues of hydroperoxides",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 76,
+      "id": "P-64.2.1",
+      "workstream": "phase1-audit",
+      "title": "Retained names",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 77,
+      "id": "P-64.2.2.1",
+      "workstream": "phase1-audit",
+      "title": "Acyclic ketones",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 78,
+      "id": "P-64.5.1",
+      "workstream": "phase1-audit",
+      "title": "Ketones",
+      "sourcePdfPage": 19,
+      "researchPdfPage": 19,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 79,
+      "id": "P-64.7.1",
+      "workstream": "phase1-audit",
+      "title": "Ketones, pseudoketones and heterones, and their chalcogen analogues",
+      "sourcePdfPage": 20,
+      "researchPdfPage": 20,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 80,
+      "id": "P-65.1.1",
+      "workstream": "phase1-audit",
+      "title": "Retained names",
+      "sourcePdfPage": 20,
+      "researchPdfPage": 20,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 81,
+      "id": "P-65.1.2.1",
+      "workstream": "phase1-audit",
+      "title": "Carboxylic acid groups",
+      "sourcePdfPage": 20,
+      "researchPdfPage": 20,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 82,
+      "id": "P-65.1.2.4",
+      "workstream": "phase1-audit",
+      "title": "Polyfunctional carboxylic acids",
+      "sourcePdfPage": 20,
+      "researchPdfPage": 20,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 83,
+      "id": "P-66.6.1",
+      "workstream": "phase1-audit",
+      "title": "Systematic names of aldehydes",
+      "sourcePdfPage": 23,
+      "researchPdfPage": 23,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 84,
+      "id": "P-66.6.4",
+      "workstream": "phase1-audit",
+      "title": "Polyfunctional aldehydes",
+      "sourcePdfPage": 23,
+      "researchPdfPage": 23,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 85,
+      "id": "P-82.2.1",
+      "workstream": "phase1-audit",
+      "title": "Isotopically substituted compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 86,
+      "id": "P-82.2.2",
+      "workstream": "phase1-audit",
+      "title": "Isotopically modified compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 87,
+      "id": "P-82.2.3",
+      "workstream": "phase1-audit",
+      "title": "Addition of hydro prefixes",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 88,
+      "id": "P-82.2.4",
+      "workstream": "phase1-audit",
+      "title": "Location of isotopic descriptor in a two or more word name",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 89,
+      "id": "P-82.2.5",
+      "workstream": "phase1-audit",
+      "title": "Location of isotopic descriptor in a one word name",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 90,
+      "id": "P-82.3.1",
+      "workstream": "phase1-audit",
+      "title": "When isotopes of different elements are present as nuclides",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 91,
+      "id": "P-82.3.2",
+      "workstream": "phase1-audit",
+      "title": "When several isotopes of the same element are present as nuclides",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 92,
+      "id": "P-82.4.1",
+      "workstream": "phase1-audit",
+      "title": "When stereoisomerism results from isotopic substitution",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 93,
+      "id": "P-82.4.2",
+      "workstream": "phase1-audit",
+      "title": "Isotopically substituted stereoisomers",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 94,
+      "id": "P-82.5.1",
+      "workstream": "phase1-audit",
+      "title": "Numbering in relation to the unmodified compound",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 95,
+      "id": "P-82.5.2",
+      "workstream": "phase1-audit",
+      "title": "Priority between isotopically substituted and unmodified atoms or groups",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 96,
+      "id": "P-82.6.1",
+      "workstream": "phase1-audit",
+      "title": "Omission of locants",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 97,
+      "id": "P-82.6.2",
+      "workstream": "phase1-audit",
+      "title": "Letter and/or numeral locants",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 98,
+      "id": "P-82.6.3",
+      "workstream": "phase1-audit",
+      "title": "Location of nuclides on positions not normally denoted by locants",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 99,
+      "id": "P-82.6.4",
+      "workstream": "phase1-audit",
+      "title": "Italicized nuclide symbols and/or italic capital letters to distinguish between different nuclides of the same element",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 100,
+      "id": "P-83.1.1",
+      "workstream": "phase1-audit",
+      "title": "Structures of specifically labeled compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 101,
+      "id": "P-83.1.2",
+      "workstream": "phase1-audit",
+      "title": "Names of specifically labeled compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 102,
+      "id": "P-83.2.1",
+      "workstream": "phase1-audit",
+      "title": "Structures of selectively labeled compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 103,
+      "id": "P-83.2.2",
+      "workstream": "phase1-audit",
+      "title": "Names of selectively labeled compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 104,
+      "id": "P-83.3.1",
+      "workstream": "phase1-audit",
+      "title": "Nonselectively labeled compounds",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 105,
+      "id": "P-83.3.2",
+      "workstream": "phase1-audit",
+      "title": "Structures",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 106,
+      "id": "P-83.3.3",
+      "workstream": "phase1-audit",
+      "title": "Names",
+      "sourcePdfPage": 29,
+      "researchPdfPage": 29,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 107,
+      "id": "P-83.4.1",
+      "workstream": "phase1-audit",
+      "title": "Isotopically deficient compounds",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 108,
+      "id": "P-83.4.2",
+      "workstream": "phase1-audit",
+      "title": "Structures",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 109,
+      "id": "P-83.4.3",
+      "workstream": "phase1-audit",
+      "title": "Names",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 110,
+      "id": "P-83.5.1",
+      "workstream": "phase1-audit",
+      "title": "Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 111,
+      "id": "P-83.5.2",
+      "workstream": "phase1-audit",
+      "title": "Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 112,
+      "id": "P-83.5.3",
+      "workstream": "phase1-audit",
+      "title": "Selectively labeled compound. uniformly labelled at specified positions",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 113,
+      "id": "P-84",
+      "workstream": "phase1-audit",
+      "title": "Comparative Examples of Formulas and Names of Isotopically Modified Compounds",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 114,
+      "id": "P-90",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 115,
+      "id": "P-91.1",
+      "workstream": "phase1-audit",
+      "title": "Stereoisomer Graphical Representation",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 116,
+      "id": "P-91.2.1",
+      "workstream": "phase1-audit",
+      "title": "Recommended stereodescriptors",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 117,
+      "id": "P-91.2.2",
+      "workstream": "phase1-audit",
+      "title": "Omission of stereodescriptors",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 118,
+      "id": "P-91.3",
+      "workstream": "phase1-audit",
+      "title": "Naming of Stereoisomer",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 119,
+      "id": "P-92.1.1",
+      "workstream": "phase1-audit",
+      "title": "Stereogenic units",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 120,
+      "id": "P-92.1.2",
+      "workstream": "phase1-audit",
+      "title": "Rules for the assignment of configuration",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 121,
+      "id": "P-92.1.3",
+      "workstream": "phase1-audit",
+      "title": "The Sequence Rules",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 122,
+      "id": "P-92.1.4.1",
+      "workstream": "phase1-audit",
+      "title": "Acyclic molecules",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 123,
+      "id": "P-92.1.4.2",
+      "workstream": "phase1-audit",
+      "title": "Double and triple bonds",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 124,
+      "id": "P-92.1.4.3",
+      "workstream": "phase1-audit",
+      "title": "Saturated rings and ring systems",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 125,
+      "id": "P-92.1.4.4",
+      "workstream": "phase1-audit",
+      "title": "Mancude rings and ring systems",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 126,
+      "id": "P-92.1.5",
+      "workstream": "phase1-audit",
+      "title": "Exploration of a hierarchical digraph",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 127,
+      "id": "P-92.1.6",
+      "workstream": "phase1-audit",
+      "title": "Ligand ranking: application of the five Sequence Rules",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 128,
+      "id": "P-92.2.1.1",
+      "workstream": "phase1-audit",
+      "title": "Saturated compounds",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 129,
+      "id": "P-92.2.1.2",
+      "workstream": "phase1-audit",
+      "title": "Double and triple bonds",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 130,
+      "id": "P-92.2.1.3",
+      "workstream": "phase1-audit",
+      "title": "Saturated rings and ring systems",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 131,
+      "id": "P-92.2.2",
+      "workstream": "phase1-audit",
+      "title": "Sequence Subrule 1b: Priority due to duplicate atoms",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 132,
+      "id": "P-92.3",
+      "workstream": "phase1-audit",
+      "title": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 133,
+      "id": "P-92.4.1",
+      "workstream": "phase1-audit",
+      "title": "‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’)",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 134,
+      "id": "P-92.4.2",
+      "workstream": "phase1-audit",
+      "title": "Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds",
+      "sourcePdfPage": 30,
+      "researchPdfPage": 30,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 135,
+      "id": "P-92.5.1",
+      "workstream": "phase1-audit",
+      "title": "Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 136,
+      "id": "P-92.5.2",
+      "workstream": "phase1-audit",
+      "title": "Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 137,
+      "id": "P-92.5.3",
+      "workstream": "phase1-audit",
+      "title": "Sequence rule 4c: ‘r’ precedes ‘s’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 138,
+      "id": "P-92.6",
+      "workstream": "phase1-audit",
+      "title": "Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 139,
+      "id": "P-93.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 140,
+      "id": "P-93.1.1",
+      "workstream": "phase1-audit",
+      "title": "Absolute configuration",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 141,
+      "id": "P-93.1.2",
+      "workstream": "phase1-audit",
+      "title": "Relative configuration",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 142,
+      "id": "P-93.1.3",
+      "workstream": "phase1-audit",
+      "title": "Racemates",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 143,
+      "id": "P-93.1.4",
+      "workstream": "phase1-audit",
+      "title": "The descriptor ‘ambo’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 144,
+      "id": "P-93.2.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 145,
+      "id": "P-93.2.1",
+      "workstream": "phase1-audit",
+      "title": "General methodogy",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 146,
+      "id": "P-93.2.2",
+      "workstream": "phase1-audit",
+      "title": "Azanium (ammonium) and phosphanium (phosphonium) salts",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 147,
+      "id": "P-93.2.3",
+      "workstream": "phase1-audit",
+      "title": "Amine oxides and phosphane oxides",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 148,
+      "id": "P-93.2.4",
+      "workstream": "phase1-audit",
+      "title": "Phosphates, phosphonates, and related compounds",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 149,
+      "id": "P-93.2.5",
+      "workstream": "phase1-audit",
+      "title": "Sulfates, sulfonates, and related compounds",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 150,
+      "id": "P-93.2.6",
+      "workstream": "phase1-audit",
+      "title": "Compounds of Group 14 (other than carbon compounds)",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 151,
+      "id": "P-93.3.1",
+      "workstream": "phase1-audit",
+      "title": "General methodology",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 152,
+      "id": "P-93.3.2",
+      "workstream": "phase1-audit",
+      "title": "Polyhedral symbols",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 153,
+      "id": "P-93.3.3.1",
+      "workstream": "phase1-audit",
+      "title": "General methodology",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 154,
+      "id": "P-93.3.3.2",
+      "workstream": "phase1-audit",
+      "title": "Trigonal pyramid",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 155,
+      "id": "P-93.3.3.3",
+      "workstream": "phase1-audit",
+      "title": "T-shape systems",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 156,
+      "id": "P-93.3.3.4",
+      "workstream": "phase1-audit",
+      "title": "See-saw systems",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 157,
+      "id": "P-93.3.3.5",
+      "workstream": "phase1-audit",
+      "title": "Trigonal bipyramid",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 158,
+      "id": "P-93.3.3.6",
+      "workstream": "phase1-audit",
+      "title": "Square pyramid",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 159,
+      "id": "P-93.3.3.7",
+      "workstream": "phase1-audit",
+      "title": "Octahedron",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 160,
+      "id": "P-93.3.4.1",
+      "workstream": "phase1-audit",
+      "title": "The chirality symbols ‘R/S’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 161,
+      "id": "P-93.3.4.2",
+      "workstream": "phase1-audit",
+      "title": "The chirality symbols ‘A’ and ‘C’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 162,
+      "id": "P-93.4.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic centers",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 163,
+      "id": "P-93.4.2",
+      "workstream": "phase1-audit",
+      "title": "Specification of configuration for double bonds",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 164,
+      "id": "P-93.5.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 165,
+      "id": "P-93.5.1.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 166,
+      "id": "P-93.5.1.2",
+      "workstream": "phase1-audit",
+      "title": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 167,
+      "id": "P-93.5.1.3",
+      "workstream": "phase1-audit",
+      "title": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 168,
+      "id": "P-93.5.1.4",
+      "workstream": "phase1-audit",
+      "title": "Unsaturated alicyclic compounds",
+      "sourcePdfPage": 31,
+      "researchPdfPage": 31,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 169,
+      "id": "P-93.5.2.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic centers by CIP stereodescriptors",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 170,
+      "id": "P-93.5.2.2",
+      "workstream": "phase1-audit",
+      "title": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’)",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 171,
+      "id": "P-93.5.2.3",
+      "workstream": "phase1-audit",
+      "title": "Specification of double bonds",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 172,
+      "id": "P-93.5.3.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic spiro atoms of the type ‘Xabcd’, here ‘a’ > ‘b’ > ‘c’ > ‘d’",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 173,
+      "id": "P-93.5.3.2",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 174,
+      "id": "P-93.5.3.3",
+      "workstream": "phase1-audit",
+      "title": "Specification of double bonds",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 175,
+      "id": "P-93.5.3.4",
+      "workstream": "phase1-audit",
+      "title": "Specification of nontetrahedral stereogenic centers",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 176,
+      "id": "P-93.5.3.5",
+      "workstream": "phase1-audit",
+      "title": "Axial chirality of spiro compounds",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 177,
+      "id": "P-93.5.4.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of configuration by CIP stereodescriptors",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 178,
+      "id": "P-93.5.4.2",
+      "workstream": "phase1-audit",
+      "title": "The descriptors ‘cisoid’ and ‘transoid’",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 179,
+      "id": "P-93.5.5.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic planes",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 180,
+      "id": "P-93.5.5.2",
+      "workstream": "phase1-audit",
+      "title": "Specification of chirality centers",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 181,
+      "id": "P-93.5.5.3",
+      "workstream": "phase1-audit",
+      "title": "Specification of double bonds",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 182,
+      "id": "P-93.5.6.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions and general methodology",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 183,
+      "id": "P-93.5.6.2",
+      "workstream": "phase1-audit",
+      "title": "Type 1. Inherently chiral parent fullerenes",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 184,
+      "id": "P-93.5.6.3",
+      "workstream": "phase1-audit",
+      "title": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 185,
+      "id": "P-93.5.6.4",
+      "workstream": "phase1-audit",
+      "title": "Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 186,
+      "id": "P-93.5.6.5",
+      "workstream": "phase1-audit",
+      "title": "Type 4. Chirality due to chiral substituents",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 187,
+      "id": "P-93.5.6.6",
+      "workstream": "phase1-audit",
+      "title": "Superimposition of stereogenic elements in a fullerene molecule",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 188,
+      "id": "P-93.5.7.1",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic axes",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 189,
+      "id": "P-93.5.7.2",
+      "workstream": "phase1-audit",
+      "title": "Specification of stereogenic centers",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 190,
+      "id": "P-93.5.7.3",
+      "workstream": "phase1-audit",
+      "title": "Specification of double bonds in unsaturated rings and ring systems",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 191,
+      "id": "P-93.6",
+      "workstream": "phase1-audit",
+      "title": "Compounds Composed of Rings and Chains",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 192,
+      "id": "P-94.1",
+      "workstream": "phase1-audit",
+      "title": "Definition",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 193,
+      "id": "P-94.2.1",
+      "workstream": "phase1-audit",
+      "title": "Torsion angle ‘X-A-B-Y’",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 194,
+      "id": "P-94.2.2",
+      "workstream": "phase1-audit",
+      "title": "If ‘A’ and ‘B’ in ‘X-A-B-Y’ are trigonal centers, a lone pair of electrons",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 195,
+      "id": "P-94.3.1",
+      "workstream": "phase1-audit",
+      "title": "Eclipsed, staggered and gauche (or skew) conformations",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 196,
+      "id": "P-94.3.2",
+      "workstream": "phase1-audit",
+      "title": "Stereodescriptors for denoting the conformations of alicyclic rings",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 197,
+      "id": "P-100",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 32,
+      "researchPdfPage": 32,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 198,
+      "id": "P-101.1.1",
+      "workstream": "phase1-audit",
+      "title": "Trivial name of a compound isolated from a natural source",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 199,
+      "id": "P-101.1.2",
+      "workstream": "phase1-audit",
+      "title": "The ending ‘une’ or ‘iune’",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 200,
+      "id": "P-101.2.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 201,
+      "id": "P-101.2.1",
+      "workstream": "phase1-audit",
+      "title": "General guidelines for choosing a parent structure",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 202,
+      "id": "P-101.2.2",
+      "workstream": "phase1-audit",
+      "title": "Structural features allowed for parent structures",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 203,
+      "id": "P-101.2.3",
+      "workstream": "phase1-audit",
+      "title": "Numbering of parent structures",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 204,
+      "id": "P-101.2.4",
+      "workstream": "phase1-audit",
+      "title": "Identification of individual rings",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 205,
+      "id": "P-101.2.5",
+      "workstream": "phase1-audit",
+      "title": "Atomic connector, terminal segment and bond connector",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 206,
+      "id": "P-101.2.6",
+      "workstream": "phase1-audit",
+      "title": "Stereochemical configuration of parent structures",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 207,
+      "id": "P-101.2.7",
+      "workstream": "phase1-audit",
+      "title": "Semisystematic names of recommended fundamental parent structures",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 208,
+      "id": "P-101.3.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 209,
+      "id": "P-101.3.1",
+      "workstream": "phase1-audit",
+      "title": "Removal of skeletal atoms without affecting the number of rings",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 210,
+      "id": "P-101.3.2",
+      "workstream": "phase1-audit",
+      "title": "Addition of skeletal atoms without affecting the number of rings",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 211,
+      "id": "P-101.3.3",
+      "workstream": "phase1-audit",
+      "title": "Bond formation",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 212,
+      "id": "P-101.3.4",
+      "workstream": "phase1-audit",
+      "title": "Bond cleavage",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 213,
+      "id": "P-101.3.5",
+      "workstream": "phase1-audit",
+      "title": "Bond migration",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 214,
+      "id": "P-101.3.6",
+      "workstream": "phase1-audit",
+      "title": "Removal of a terminal ring",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 215,
+      "id": "P-101.3.7",
+      "workstream": "phase1-audit",
+      "title": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 216,
+      "id": "P-101.4.1",
+      "workstream": "phase1-audit",
+      "title": "General methodology",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 217,
+      "id": "P-101.4.2",
+      "workstream": "phase1-audit",
+      "title": "Skeletal replacement of carbon atoms by heteroatoms",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 218,
+      "id": "P-101.4.3",
+      "workstream": "phase1-audit",
+      "title": "Skeletal replacement of heteroatoms by carbon atoms",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 219,
+      "id": "P-101.4.4",
+      "workstream": "phase1-audit",
+      "title": "Skeketal replacement of heteroatoms by other heteroatoms",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 220,
+      "id": "P-101.4.5",
+      "workstream": "phase1-audit",
+      "title": "Indicated hydrogen",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 221,
+      "id": "P-101.5.1",
+      "workstream": "phase1-audit",
+      "title": "Mancude rings and ring systems incorporated by fusion nomenclature",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 222,
+      "id": "P-101.5.2",
+      "workstream": "phase1-audit",
+      "title": "Rings and ring systems incorporated by bridged fused ring nomenclature",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 223,
+      "id": "P-101.5.3",
+      "workstream": "phase1-audit",
+      "title": "Rings and ring systems incorporated by spiro nomenclature",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 224,
+      "id": "P-101.6.1",
+      "workstream": "phase1-audit",
+      "title": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 225,
+      "id": "P-101.6.2",
+      "workstream": "phase1-audit",
+      "title": "The descriptors ‘E’ and ‘Z’",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 226,
+      "id": "P-101.6.3",
+      "workstream": "phase1-audit",
+      "title": "The prefix ‘all’ is used in front of stereodescriptors",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 227,
+      "id": "P-101.6.4",
+      "workstream": "phase1-audit",
+      "title": "Double bonds in a parent structure modified by the prefix ‘hydro’",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 228,
+      "id": "P-101.6.5",
+      "workstream": "phase1-audit",
+      "title": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 229,
+      "id": "P-101.6.6",
+      "workstream": "phase1-audit",
+      "title": "Additional unsaturation in a parent structure by the prefix ‘dehydro’",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 230,
+      "id": "P-101.6.7",
+      "workstream": "phase1-audit",
+      "title": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 231,
+      "id": "P-101.7.1",
+      "workstream": "phase1-audit",
+      "title": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 232,
+      "id": "P-101.7.2",
+      "workstream": "phase1-audit",
+      "title": "Modifications of principal characteristic groups",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 233,
+      "id": "P-101.7.3",
+      "workstream": "phase1-audit",
+      "title": "Substituent groups derived from parent structures by the suffixes ‘yl’,",
+      "sourcePdfPage": 33,
+      "researchPdfPage": 33,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 234,
+      "id": "P-101.7.4",
+      "workstream": "phase1-audit",
+      "title": "Addition of rings denoting functional groups",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 235,
+      "id": "P-101.7.5",
+      "workstream": "phase1-audit",
+      "title": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 236,
+      "id": "P-101.8.1",
+      "workstream": "phase1-audit",
+      "title": "Inversion of configuration",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 237,
+      "id": "P-101.8.2",
+      "workstream": "phase1-audit",
+      "title": "Racemates",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 238,
+      "id": "P-101.8.3",
+      "workstream": "phase1-audit",
+      "title": "Relative configuration",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 239,
+      "id": "P-101.8.4",
+      "workstream": "phase1-audit",
+      "title": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 240,
+      "id": "P-102.1.1",
+      "workstream": "phase1-audit",
+      "title": "Carbohydrates",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 241,
+      "id": "P-102.1.2",
+      "workstream": "phase1-audit",
+      "title": "Monosaccharides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 242,
+      "id": "P-102.1.3",
+      "workstream": "phase1-audit",
+      "title": "Oligosaccharides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 243,
+      "id": "P-102.1.4",
+      "workstream": "phase1-audit",
+      "title": "Polysaccharides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 244,
+      "id": "P-102.2.1",
+      "workstream": "phase1-audit",
+      "title": "Parent aldoses and ketoses with up to six carbon atoms",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 245,
+      "id": "P-102.2.2",
+      "workstream": "phase1-audit",
+      "title": "Numbering parent structures",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 246,
+      "id": "P-102.3.1",
+      "workstream": "phase1-audit",
+      "title": "The Fischer projection of the acyclic form",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 247,
+      "id": "P-102.3.2",
+      "workstream": "phase1-audit",
+      "title": "The stereodescriptors ‘D’ and ‘L’",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 248,
+      "id": "P-102.3.3",
+      "workstream": "phase1-audit",
+      "title": "The configurational atom",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 249,
+      "id": "P-102.3.4",
+      "workstream": "phase1-audit",
+      "title": "Cyclic forms of monosaccharides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 250,
+      "id": "P-102.3.5",
+      "workstream": "phase1-audit",
+      "title": "Conformation of monosaccharides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 251,
+      "id": "P-102.3.6",
+      "workstream": "phase1-audit",
+      "title": "The Mills depiction",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 252,
+      "id": "P-102.3.7",
+      "workstream": "phase1-audit",
+      "title": "Stereodescriptors for denoting racemates and uncertain configurations",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 253,
+      "id": "P-102.4",
+      "workstream": "phase1-audit",
+      "title": "Choice of a Parent Structure",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 254,
+      "id": "P-102.5.1",
+      "workstream": "phase1-audit",
+      "title": "Aldoses",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 255,
+      "id": "P-102.5.2",
+      "workstream": "phase1-audit",
+      "title": "Ketoses",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 256,
+      "id": "P-102.5.3",
+      "workstream": "phase1-audit",
+      "title": "Deoxy sugars",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 257,
+      "id": "P-102.5.4",
+      "workstream": "phase1-audit",
+      "title": "Amino sugars",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 258,
+      "id": "P-102.5.5",
+      "workstream": "phase1-audit",
+      "title": "Thio sugars",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 259,
+      "id": "P-102.5.6.1",
+      "workstream": "phase1-audit",
+      "title": "O-Substitution",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 260,
+      "id": "P-102.5.6.2",
+      "workstream": "phase1-audit",
+      "title": "Glycosides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 261,
+      "id": "P-102.5.6.3",
+      "workstream": "phase1-audit",
+      "title": "C-Substitution",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 262,
+      "id": "P-102.5.6.4",
+      "workstream": "phase1-audit",
+      "title": "N-Substitution",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 263,
+      "id": "P-102.5.6.5",
+      "workstream": "phase1-audit",
+      "title": "Alditols",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 264,
+      "id": "P-102.5.6.6",
+      "workstream": "phase1-audit",
+      "title": "Monosaccharide carboxylic acids",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 265,
+      "id": "P-102.5.6.7",
+      "workstream": "phase1-audit",
+      "title": "Anhydrides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 266,
+      "id": "P-102.6.1",
+      "workstream": "phase1-audit",
+      "title": "Glycosyl groups",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 267,
+      "id": "P-102.6.2",
+      "workstream": "phase1-audit",
+      "title": "Substituent groups other than glycosyl groups",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 268,
+      "id": "P-102.7.1",
+      "workstream": "phase1-audit",
+      "title": "Disaccharides",
+      "sourcePdfPage": 34,
+      "researchPdfPage": 34,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 269,
+      "id": "P-102.7.2",
+      "workstream": "phase1-audit",
+      "title": "Oligosaccharides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 270,
+      "id": "P-103.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 271,
+      "id": "P-103.1.1.1",
+      "workstream": "phase1-audit",
+      "title": "Retained names of the ‘common’ amino acids",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 272,
+      "id": "P-103.1.1.2",
+      "workstream": "phase1-audit",
+      "title": "Retained names of ‘less common’ amino acids",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 273,
+      "id": "P-103.1.1.3",
+      "workstream": "phase1-audit",
+      "title": "Systematic substitutive names",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 274,
+      "id": "P-103.1.2",
+      "workstream": "phase1-audit",
+      "title": "Numbering of α-amino carboxylic acids",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 275,
+      "id": "P-103.1.3",
+      "workstream": "phase1-audit",
+      "title": "Configuration of α-amino carboxylic acids",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 276,
+      "id": "P-103.2.1",
+      "workstream": "phase1-audit",
+      "title": "System for denoting locants",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 277,
+      "id": "P-103.2.2",
+      "workstream": "phase1-audit",
+      "title": "Names of substituent groups",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 278,
+      "id": "P-103.2.3",
+      "workstream": "phase1-audit",
+      "title": "Derivatives formed by substitution",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 279,
+      "id": "P-103.2.4",
+      "workstream": "phase1-audit",
+      "title": "Ionization of characteristic groups",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 280,
+      "id": "P-103.2.5",
+      "workstream": "phase1-audit",
+      "title": "Acyl groups",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 281,
+      "id": "P-103.2.6",
+      "workstream": "phase1-audit",
+      "title": "Esters",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 282,
+      "id": "P-103.2.7",
+      "workstream": "phase1-audit",
+      "title": "Amides and other nitrogenous derivatives",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 283,
+      "id": "P-103.2.8",
+      "workstream": "phase1-audit",
+      "title": "Alcohol, aldehydes, ketones and nitriles",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 284,
+      "id": "P-103.3.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 285,
+      "id": "P-103.3.2",
+      "workstream": "phase1-audit",
+      "title": "Names of peptides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 286,
+      "id": "P-103.3.3",
+      "workstream": "phase1-audit",
+      "title": "Symbols of peptides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 287,
+      "id": "P-103.3.4",
+      "workstream": "phase1-audit",
+      "title": "Indication of configuration in peptides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 288,
+      "id": "P-103.3.5.1",
+      "workstream": "phase1-audit",
+      "title": "Replacement of residues",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 289,
+      "id": "P-103.3.5.2",
+      "workstream": "phase1-audit",
+      "title": "Extension of the peptide chain",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 290,
+      "id": "P-103.3.5.3",
+      "workstream": "phase1-audit",
+      "title": "Insertion of residues",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 291,
+      "id": "P-103.3.5.4",
+      "workstream": "phase1-audit",
+      "title": "Removal of residues",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 292,
+      "id": "P-103.3.6",
+      "workstream": "phase1-audit",
+      "title": "Cyclic peptides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 293,
+      "id": "P-104.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 294,
+      "id": "P-104.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 295,
+      "id": "P-104.2.1",
+      "workstream": "phase1-audit",
+      "title": "Stereoisomeric inositols",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 296,
+      "id": "P-104.2.2",
+      "workstream": "phase1-audit",
+      "title": "Cyclitols other than inositols",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 297,
+      "id": "P-104.2.3",
+      "workstream": "phase1-audit",
+      "title": "Numbering on cyclitols",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 298,
+      "id": "P-104.3.1",
+      "workstream": "phase1-audit",
+      "title": "Derivatives of inositols",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 299,
+      "id": "P-104.3.2",
+      "workstream": "phase1-audit",
+      "title": "Derivatives of cyclitols other than inositols",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 300,
+      "id": "P-105.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 301,
+      "id": "P-105.1",
+      "workstream": "phase1-audit",
+      "title": "Retained Names of Nucleosides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 302,
+      "id": "P-105.2.1",
+      "workstream": "phase1-audit",
+      "title": "Substitution of nucleosides",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 303,
+      "id": "P-105.2.2",
+      "workstream": "phase1-audit",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "sourcePdfPage": 35,
+      "researchPdfPage": 35,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 304,
+      "id": "P-106.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 305,
+      "id": "P-106.1",
+      "workstream": "phase1-audit",
+      "title": "Retained Names",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 306,
+      "id": "P-106.2",
+      "workstream": "phase1-audit",
+      "title": "Nucleoside Diphosphates and Triphosphates",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 307,
+      "id": "P-106.3.1",
+      "workstream": "phase1-audit",
+      "title": "Nucleotides having retained names",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 308,
+      "id": "P-106.3.2",
+      "workstream": "phase1-audit",
+      "title": "Analogues of nucleoside di- and polyphosphates",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 309,
+      "id": "P-106.3.3",
+      "workstream": "phase1-audit",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 310,
+      "id": "P-106.3.4",
+      "workstream": "phase1-audit",
+      "title": "Oligonucleotides",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 311,
+      "id": "P-106.3.5",
+      "workstream": "phase1-audit",
+      "title": "Nucleotides with phosphorothioic acid",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 312,
+      "id": "P-107.0",
+      "workstream": "phase1-audit",
+      "title": "Introduction",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 313,
+      "id": "P-107.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 314,
+      "id": "P-107.2",
+      "workstream": "phase1-audit",
+      "title": "Glycerides",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 315,
+      "id": "P-107.3.1",
+      "workstream": "phase1-audit",
+      "title": "Phosphatidic acids",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 316,
+      "id": "P-107.3.2",
+      "workstream": "phase1-audit",
+      "title": "Configuration of phosphatidic acids",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 317,
+      "id": "P-107.3.3",
+      "workstream": "phase1-audit",
+      "title": "Phosphatidylserines",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 318,
+      "id": "P-107.3.4",
+      "workstream": "phase1-audit",
+      "title": "Phosphatidylcholines",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 319,
+      "id": "P-107.3.5",
+      "workstream": "phase1-audit",
+      "title": "Phosphatidylethanolamine",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 320,
+      "id": "P-107.3.6",
+      "workstream": "phase1-audit",
+      "title": "Phosphatidylinositols",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 321,
+      "id": "P-107.4.1",
+      "workstream": "phase1-audit",
+      "title": "Definitions",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 322,
+      "id": "P-107.4.2",
+      "workstream": "phase1-audit",
+      "title": "Glycoglycerolipids",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 323,
+      "id": "P-107.4.3",
+      "workstream": "phase1-audit",
+      "title": "Glycosphingolipids",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 324,
+      "id": "A-1",
+      "workstream": "phase1-audit",
+      "title": "Seniority list of elements and a terms used in skeletal replacement nomenclature",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 325,
+      "id": "A-2",
+      "workstream": "phase1-audit",
+      "title": "Detachable prefixes",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    },
+    {
+      "order": 326,
+      "id": "A-3",
+      "workstream": "phase1-audit",
+      "title": "Structures for alkaloids, steroids, terpenoids, and related parent structures",
+      "sourcePdfPage": 36,
+      "researchPdfPage": 36,
+      "evidenceStatus": "phase1-complete"
+    }
+  ]
+}
