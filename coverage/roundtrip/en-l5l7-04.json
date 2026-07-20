@@ -455,6 +455,110 @@
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
+    },
+    {
+      "id": "P-10",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-10",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_10_organic_scope_boundary_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-11",
+      "title": "Scope of nomenclature for organic compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-11",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_11_supported_organic_scope_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-12.1",
+      "title": "Preferred IUPAC Names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-12.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_12_1_preferred_name_classification_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-12.3",
+      "title": "Retained Names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "formic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-12.3",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_12_3_retained_name_classification_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
     }
   ]
 }

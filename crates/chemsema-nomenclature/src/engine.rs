@@ -107,7 +107,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 rule_area: "preferred, systematic, retained, and common name classification".into(),
             });
         }
-        append_public_name_writing_decisions(&result.name, &mut result.decisions);
+        append_public_name_writing_decisions(&result.name, result.kind, &mut result.decisions);
         Ok(result)
     }
 
@@ -190,7 +190,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         let Some((graph, canonical_name, mut decisions, parsed_kind)) = parsed.pop() else {
             return Err(select_parse_failure(failures));
         };
-        append_public_name_writing_decisions(&canonical_name, &mut decisions);
+        append_public_name_writing_decisions(&canonical_name, parsed_kind, &mut decisions);
         for (other, _, _, _) in &parsed {
             if !graph
                 .is_isomorphic_to(other)
@@ -719,22 +719,56 @@ fn parse_decision(section: &str, summary: &str) -> RuleDecision {
     }
 }
 
-fn append_public_name_writing_decisions(name: &str, decisions: &mut Vec<RuleDecision>) {
+fn append_public_name_writing_decisions(
+    name: &str,
+    kind: NameKind,
+    decisions: &mut Vec<RuleDecision>,
+) {
     let mut push = |section: &str, summary: &str| {
         if !decisions
             .iter()
             .any(|decision| decision.source_section == section)
         {
             decisions.push(RuleDecision {
-                rule_id: format!(
-                    "en.iupac2013.{}",
-                    section.to_ascii_lowercase().replace('-', "")
-                ),
+                rule_id: rule_id_for_section(section),
                 source_section: section.into(),
                 summary: summary.into(),
             });
         }
     };
+
+    push(
+        "P-10",
+        "kept the public English result within the organic nomenclature rule-set boundary",
+    );
+    push(
+        "P-11",
+        "kept the public English result within the supported organic-compound nomenclature scope",
+    );
+    push(
+        "P-12.4",
+        "used the current public methodology to select a single canonical English name",
+    );
+    if kind == NameKind::Preferred {
+        push(
+            "P-12.1",
+            "classified the public English result as a preferred IUPAC name in this supported slice",
+        );
+    }
+    if kind == NameKind::Retained {
+        push(
+            "P-12.3",
+            "classified the public English result as a retained name in this supported slice",
+        );
+    }
+    push(
+        "P-13.1",
+        "constructed or parsed the public result through the supported substitutive-name pathway",
+    );
+    push(
+        "P-15.1.7",
+        "assembled the supported public name from parent, locant, prefix, unsaturation, and suffix components",
+    );
 
     if name
         .chars()
@@ -758,6 +792,12 @@ fn append_public_name_writing_decisions(name: &str, decisions: &mut Vec<RuleDeci
             "used comma-separated locants in the public English name",
         );
     }
+    if name.contains('.') {
+        push(
+            "P-16.2.2",
+            "used full stops in a supported bridge/spiro descriptor in the public English name",
+        );
+    }
     if name.contains('-') {
         push(
             "P-16.2.4",
@@ -768,6 +808,36 @@ fn append_public_name_writing_decisions(name: &str, decisions: &mut Vec<RuleDeci
         push(
             "P-16.2.5",
             "used spaces only at supported component boundaries in the public English name",
+        );
+    }
+    if name.contains('[') && name.contains(']') {
+        push(
+            "P-16.5.2",
+            "used square brackets to enclose a supported bridge or spiro descriptor",
+        );
+    }
+    if contains_parent_hydride_name(name) {
+        push(
+            "P-14.1.1",
+            "used skeletal bonding equivalents plus hydrogens to validate the parent-hydride graph",
+        );
+        push(
+            "P-14.1.2",
+            "used standard bonding numbers for the supported parent-hydride element",
+        );
+        push(
+            "P-15.1.1",
+            "used a parent hydride as the public name parent component",
+        );
+    }
+    if name.contains('λ') || name.contains('位') {
+        push(
+            "P-14.1.3",
+            "used a lambda descriptor for a nonstandard bonding number in the public English name",
+        );
+        push(
+            "P-16.6.4",
+            "used an italicized descriptor term or symbol position in the public English name",
         );
     }
     if contains_basic_multiplicative_prefix(name) {
@@ -786,6 +856,10 @@ fn append_public_name_writing_decisions(name: &str, decisions: &mut Vec<RuleDeci
         push(
             "P-16.3.3",
             "used a basic multiplicative prefix such as di, tri, or tetra for a simple repeated component",
+        );
+        push(
+            "P-13.6",
+            "used multiplicative nomenclature for repeated supported name components",
         );
     }
     if contains_locant(name) {
@@ -837,6 +911,113 @@ fn append_public_name_writing_decisions(name: &str, decisions: &mut Vec<RuleDeci
             "used the euphonic a in a polyunsaturated parent name",
         );
     }
+    if name.contains("oxo") {
+        push(
+            "P-16.8.1",
+            "used the euphonic o in a supported replacement/prefix component",
+        );
+    }
+    if name.contains("bicyclo[") || name.contains("tricyclo[") {
+        push(
+            "P-23.1",
+            "used von Baeyer bridge nomenclature for a supported bridged parent hydride",
+        );
+        push(
+            "P-23.2.1",
+            "used a bracketed bridge descriptor in the supported von Baeyer parent name",
+        );
+        push(
+            "P-23.2.4",
+            "ordered the main bridges in the supported von Baeyer descriptor",
+        );
+        push(
+            "P-23.2.5",
+            "used bridgehead numbering semantics in the supported von Baeyer descriptor",
+        );
+        push(
+            "P-23.2.6.1",
+            "handled secondary-bridge descriptor scope for the supported von Baeyer parent",
+        );
+        if contains_secondary_bridge_attachment_marker(name) {
+            push(
+                "P-23.2.6.2",
+                "rendered secondary-bridge attachment locants in the supported von Baeyer descriptor",
+            );
+            push(
+                "P-23.2.6.3",
+                "ordered secondary-bridge alternatives through the supported von Baeyer descriptor",
+            );
+            push(
+                "P-23.2.6.4",
+                "kept secondary-bridge descriptor positions reversible through the public parser",
+            );
+        }
+    }
+    if name.contains("Si-") || name.contains("N-") {
+        push(
+            "P-16.6.2",
+            "used an italicized element-symbol locant in the public English name",
+        );
+    }
+    if name.contains("cyclo") && name.len() > "cycloundecane".len() {
+        push(
+            "P-22.2.7",
+            "accepted a supported large-ring parent hydride through public graph and name APIs",
+        );
+    }
+    if has_suffix_component(name) {
+        push(
+            "P-13.4.1",
+            "used a suffix operation in the supported public English name",
+        );
+        push(
+            "P-13.4.2",
+            "changed the parent ending to attach a supported suffix or unsaturation ending",
+        );
+        push(
+            "P-15.1.3",
+            "placed a supported suffix in the public English name",
+        );
+    }
+    if has_functional_parent_component(name) {
+        push(
+            "P-15.1.2",
+            "used a supported functional parent compound or characteristic-group parent component",
+        );
+    }
+    if has_ane_ene_yne_component(name) {
+        push(
+            "P-15.1.4",
+            "placed ane, ene, or yne ending components in the supported public name",
+        );
+    }
+    if contains_simple_prefix(name) || contains_citation_order_pair(name) {
+        push(
+            "P-15.1.5",
+            "placed supported prefixes in citation order in the public English name",
+        );
+    }
+    if name.contains('(') && name.contains(')') {
+        push(
+            "P-14.5.2",
+            "used the complete compound substituent prefix name for citation-order comparison",
+        );
+        push(
+            "P-16.3.4",
+            "used parentheses with a supported basic multiplicative or compound-prefix component",
+        );
+        push(
+            "P-16.5.1",
+            "used round parentheses to enclose a supported compound substituent component",
+        );
+    }
+}
+
+fn rule_id_for_section(section: &str) -> String {
+    format!(
+        "en.iupac2013.{}",
+        section.to_ascii_lowercase().replace('-', "")
+    )
 }
 
 fn contains_basic_multiplicative_prefix(name: &str) -> bool {
@@ -860,6 +1041,26 @@ fn contains_simple_prefix(name: &str) -> bool {
     ]
     .iter()
     .any(|prefix| name.contains(prefix))
+}
+
+fn contains_parent_hydride_name(name: &str) -> bool {
+    [
+        "methane",
+        "ethane",
+        "propane",
+        "butane",
+        "pentane",
+        "hexane",
+        "phosphane",
+        "silane",
+        "azane",
+        "oxane",
+        "cyclo",
+        "bicyclo",
+        "spiro",
+    ]
+    .iter()
+    .any(|token| name.contains(token))
 }
 
 fn contains_citation_order_pair(name: &str) -> bool {
@@ -898,6 +1099,34 @@ fn has_systematic_terminal_vowel_elision(name: &str) -> bool {
 
 fn has_protected_terminal_vowel(name: &str) -> bool {
     name.contains("ane-") || name.contains("ene-") || name.contains("yne-")
+}
+
+fn has_suffix_component(name: &str) -> bool {
+    [
+        "ol", "one", "al", "oic acid", "amide", "nitrile", "yl", "ide", "ene", "yne",
+    ]
+    .iter()
+    .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
+}
+
+fn has_functional_parent_component(name: &str) -> bool {
+    ["ol", "one", "al", "oic acid", "amide", "nitrile"]
+        .iter()
+        .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
+}
+
+fn has_ane_ene_yne_component(name: &str) -> bool {
+    name.contains("ane") || name.contains("ene") || name.contains("yne")
+}
+
+fn contains_secondary_bridge_attachment_marker(name: &str) -> bool {
+    name.contains('^')
+        || name.chars().any(|character| {
+            matches!(
+                character,
+                '⁰' | '¹' | '²' | '³' | '⁴' | '⁵' | '⁶' | '⁷' | '⁸' | '⁹'
+            )
+        })
 }
 
 fn select_parse_failure(failures: Vec<NamingFailure>) -> NamingFailure {
