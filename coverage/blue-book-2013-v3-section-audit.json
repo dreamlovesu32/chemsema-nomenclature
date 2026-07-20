@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 299,
+    "pendingRevalidationClaims": 279,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -2491,6 +2491,206 @@
       "ruleCardIds": ["en.p26.6"],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "composed-phane-boundary"
+    },
+    {
+      "id": "P-27.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.0",
+      "ruleCardIds": ["en.p27.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-parent-boundary"
+    },
+    {
+      "id": "P-27.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.1.1",
+      "ruleCardIds": ["en.p27.1.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-definition"
+    },
+    {
+      "id": "P-27.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.1.2",
+      "ruleCardIds": ["en.p27.1.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerane-definition"
+    },
+    {
+      "id": "P-27.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.1.3",
+      "ruleCardIds": ["en.p27.1.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fulleroid-modified-cage"
+    },
+    {
+      "id": "P-27.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.2.1",
+      "ruleCardIds": ["en.p27.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "systematic-fullerene-name"
+    },
+    {
+      "id": "P-27.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.2.2",
+      "ruleCardIds": ["en.p27.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "trivial-fullerene-name"
+    },
+    {
+      "id": "P-27.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.2.3",
+      "ruleCardIds": ["en.p27.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "preferred-fullerene-name"
+    },
+    {
+      "id": "P-27.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.3",
+      "ruleCardIds": ["en.p27.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-numbering"
+    },
+    {
+      "id": "P-27.4.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.4.0",
+      "ruleCardIds": ["en.p27.4.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-structure-modification"
+    },
+    {
+      "id": "P-27.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.4.1",
+      "ruleCardIds": ["en.p27.4.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "homofullerene-operation"
+    },
+    {
+      "id": "P-27.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.4.2",
+      "ruleCardIds": ["en.p27.4.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "norfullerene-operation"
+    },
+    {
+      "id": "P-27.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.4.3",
+      "ruleCardIds": ["en.p27.4.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "secofullerene-operation"
+    },
+    {
+      "id": "P-27.4.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.4.4",
+      "ruleCardIds": ["en.p27.4.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cyclofullerene-operation"
+    },
+    {
+      "id": "P-27.4.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.4.5",
+      "ruleCardIds": ["en.p27.4.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "combined-fullerene-modification"
+    },
+    {
+      "id": "P-27.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.5.1",
+      "ruleCardIds": ["en.p27.5.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-skeletal-replacement"
+    },
+    {
+      "id": "P-27.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.5.2",
+      "ruleCardIds": ["en.p27.5.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-replacement-with-modifiers"
+    },
+    {
+      "id": "P-27.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.6.1",
+      "ruleCardIds": ["en.p27.6.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ortho-fused-fullerene-addition"
+    },
+    {
+      "id": "P-27.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.6.2",
+      "ruleCardIds": ["en.p27.6.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridged-fullerene-addition"
+    },
+    {
+      "id": "P-27.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.6.3",
+      "ruleCardIds": ["en.p27.6.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-fullerene-addition"
+    },
+    {
+      "id": "P-27.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [277, 288],
+      "evidenceRecord": "P-27.7",
+      "ruleCardIds": ["en.p27.7"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-composition-boundary"
     },
     {
       "id": "P-31.1.1",

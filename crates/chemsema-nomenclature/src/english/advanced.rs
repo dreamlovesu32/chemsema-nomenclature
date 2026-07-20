@@ -1231,6 +1231,79 @@ impl FullereneParent {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FullereneNameClass {
+    Systematic,
+    Trivial,
+    Preferred,
+}
+
+pub fn fullerene_trivial_name(parent: &FullereneParent) -> Option<&'static str> {
+    if parent.carbon_atoms == 60
+        && parent.point_group == "Ih"
+        && parent.point_group_environment.is_none()
+        && parent.ring_sizes == [5, 6]
+        && !parent.saturated
+    {
+        Some("buckminsterfullerene")
+    } else {
+        None
+    }
+}
+
+pub fn preferred_fullerene_parent_name(parent: &FullereneParent) -> Result<String, String> {
+    parent.render()
+}
+
+pub fn classify_fullerene_name(
+    parent: &FullereneParent,
+    name: &str,
+) -> Result<FullereneNameClass, String> {
+    if name == parent.render()? {
+        return Ok(FullereneNameClass::Preferred);
+    }
+    if fullerene_trivial_name(parent).is_some_and(|trivial| trivial == name) {
+        return Ok(FullereneNameClass::Trivial);
+    }
+    Err("P-27.2 fullerene name is not registered for this parent".into())
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FullereneNumbering {
+    pub carbon_atoms: usize,
+    pub locants: Vec<usize>,
+}
+
+impl FullereneNumbering {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.carbon_atoms < 20
+            || self.locants.len() != self.carbon_atoms
+            || self
+                .locants
+                .iter()
+                .copied()
+                .collect::<std::collections::BTreeSet<_>>()
+                .len()
+                != self.carbon_atoms
+            || self.locants.contains(&0)
+        {
+            return Err(
+                "P-27.3 fullerene numbering requires one unique locant per cage atom".into(),
+            );
+        }
+        Ok(())
+    }
+
+    pub fn highest_locant(&self) -> Result<usize, String> {
+        self.validate()?;
+        self.locants
+            .iter()
+            .copied()
+            .max()
+            .ok_or("P-27.3 fullerene numbering has no locants".into())
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum FullereneOperationKind {
     Nor,
@@ -1319,6 +1392,69 @@ pub fn render_modified_fullerene(
     }
     value.push_str(&parent.render()?);
     Ok(value)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FullereneRingAdditionKind {
+    OrthoFused,
+    Bridged,
+    Spiro,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FullereneRingAddition {
+    pub kind: FullereneRingAdditionKind,
+    pub fullerene_locants: Vec<PrimeLocant>,
+    pub attached_name: String,
+}
+
+impl FullereneRingAddition {
+    pub fn render(&self) -> Result<String, String> {
+        if self.fullerene_locants.is_empty() || self.attached_name.trim().is_empty() {
+            return Err(
+                "P-27.6 fullerene ring additions require locants and an attached name".into(),
+            );
+        }
+        let locants = self
+            .fullerene_locants
+            .iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+            .join(",");
+        let operation = match self.kind {
+            FullereneRingAdditionKind::OrthoFused => "fused",
+            FullereneRingAdditionKind::Bridged => "bridged",
+            FullereneRingAdditionKind::Spiro => "spiro",
+        };
+        Ok(format!("{locants}-{operation}-{}", self.attached_name))
+    }
+
+    pub fn parse(name: &str) -> Result<Self, String> {
+        let (locants, rest) = name
+            .split_once('-')
+            .ok_or("P-27.6 fullerene ring addition lacks locants")?;
+        let fullerene_locants = locants
+            .split(',')
+            .map(PrimeLocant::parse)
+            .collect::<Result<Vec<_>, _>>()?;
+        for (token, kind) in [
+            ("fused-", FullereneRingAdditionKind::OrthoFused),
+            ("bridged-", FullereneRingAdditionKind::Bridged),
+            ("spiro-", FullereneRingAdditionKind::Spiro),
+        ] {
+            if let Some(attached_name) = rest.strip_prefix(token) {
+                if attached_name.trim().is_empty() {
+                    return Err("P-27.6 fullerene ring addition lacks attached name".into());
+                }
+                return Ok(Self {
+                    kind,
+                    fullerene_locants,
+                    attached_name: attached_name.to_owned(),
+                });
+            }
+        }
+        Err("P-27.6 unrecognized fullerene ring-addition operation".into())
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -2271,6 +2271,206 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.p27.0",
+      "section": "P-27.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent fullerene parent names with explicit cage size, point group, ring-size list, and fullerene/fullerane suffix.",
+      "summaryZh": "Fullerene English parent-name syntax is not a Chinese translation template.",
+      "priorityNotes": "Parent validation gates render and parse.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.1.1",
+      "section": "P-27.1.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify unsaturated cage parents with the fullerene suffix and explicit parent metadata.",
+      "summaryZh": "Chinese fullerene terminology must be sourced separately.",
+      "priorityNotes": "Unsaturated fullerene state remains distinct from fullerane state.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.1.2",
+      "section": "P-27.1.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify saturated fullerane parents with the fullerane suffix and parseable saturated state.",
+      "summaryZh": "English fullerane suffix handling does not define the CCS Chinese suffix.",
+      "priorityNotes": "The suffix is parsed back into a saturated parent flag.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.1.3",
+      "section": "P-27.1.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep fulleroid-style modified cage operations as explicit modifiers before the fullerene parent.",
+      "summaryZh": "Modified cage terminology and surface order must not be translated mechanically.",
+      "priorityNotes": "Operation identity is stored separately from the parent name.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.2.1",
+      "section": "P-27.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Treat systematic fullerene names as the parseable Cn-point-group-ring-size parent forms.",
+      "summaryZh": "Systematic English fullerene headers are independent from Chinese header realization.",
+      "priorityNotes": "Informal labels are rejected by the systematic parser.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.2.2",
+      "section": "P-27.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Store registered trivial fullerene names in a separate class from systematic parent names.",
+      "summaryZh": "English trivial names are test oracles only after source review; they are not CCS retained names.",
+      "priorityNotes": "Name class selection is explicit.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.2.3",
+      "section": "P-27.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Select the preferred fullerene parent name separately from registered trivial names.",
+      "summaryZh": "Preferred English status does not imply Chinese preferred status.",
+      "priorityNotes": "Preferred and trivial classes are distinguishable at runtime.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.3",
+      "section": "P-27.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Validate fullerene numbering as one unique nonzero locant for each cage atom.",
+      "summaryZh": "Fullerene numbering is semantic locant data, not atom-storage order or SMILES order.",
+      "priorityNotes": "Duplicate or missing locants are rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.4.0",
+      "section": "P-27.4.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent homo, nor, seco, and cyclo structure-modifying operations as ordered typed modifiers.",
+      "summaryZh": "English modifier order is not reused for Chinese without CCS evidence.",
+      "priorityNotes": "Each operation carries locants and multiplicity.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.4.1",
+      "section": "P-27.4.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply homofullerene operations by inserting a skeletal carbon atom across a selected cage bond.",
+      "summaryZh": "The graph edit is language-neutral; the homo prefix realization is English-specific.",
+      "priorityNotes": "Absent homo bonds are rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.4.2",
+      "section": "P-27.4.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply norfullerene operations by deleting a selected skeletal atom and adjusting neighboring hydrogens.",
+      "summaryZh": "Nor operation semantics must remain separate from Chinese naming realization.",
+      "priorityNotes": "Absent nor atoms are rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.4.3",
+      "section": "P-27.4.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply secofullerene operations by cleaving a selected cage bond without deleting endpoint atoms.",
+      "summaryZh": "Seco graph semantics are shared chemistry; English naming tokens are separate.",
+      "priorityNotes": "Absent seco bonds are rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.4.4",
+      "section": "P-27.4.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply cyclofullerene operations by adding a bond between nonadjacent cage atoms.",
+      "summaryZh": "Cyclo operation semantics do not determine Chinese word order.",
+      "priorityNotes": "Adjacent or identical endpoints are rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.4.5",
+      "section": "P-27.4.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Compose multiple fullerene structure-modifying operations while preserving each operation identity.",
+      "summaryZh": "Combined English modifiers require their own cited order and must not be translated by token substitution.",
+      "priorityNotes": "Combined operations are sorted by the recorded operation-order key.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.5.1",
+      "section": "P-27.5.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent fullerene skeletal replacement with replacement prefixes and corresponding cage-atom type edits.",
+      "summaryZh": "English aza/oxa replacement prefixes do not define CCS Chinese heteroatom wording.",
+      "priorityNotes": "Replacement atom numbers are validated.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.5.2",
+      "section": "P-27.5.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Order skeletal replacement prefixes with homo, nor, seco, or cyclo modifiers without merging the fields.",
+      "summaryZh": "Replacement/modifier co-occurrence in English is independent from Chinese co-occurrence rules.",
+      "priorityNotes": "Replacement prefixes precede fullerene structure modifiers in the recorded renderer.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.6.1",
+      "section": "P-27.6.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent ortho-fused fullerene ring additions with fullerene locants and an attached ring-system name.",
+      "summaryZh": "Fused fullerene addition syntax is English-specific and not a CCS template.",
+      "priorityNotes": "Fused, bridged, and spiro addition kinds remain distinct.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.6.2",
+      "section": "P-27.6.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent bridged fullerene additions as a distinct ring-addition class with fullerene locants.",
+      "summaryZh": "English bridged fullerene additions must not be conflated with Chinese bridge wording.",
+      "priorityNotes": "The attached bridge name must be nonempty.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.6.3",
+      "section": "P-27.6.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent spiro fullerene additions as a distinct ring-addition class with fullerene locants.",
+      "summaryZh": "Spiro fullerene English realization remains separate from future CCS spiro rules.",
+      "priorityNotes": "A spiro addition requires at least one fullerene locant and an attached name.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p27.7",
+      "section": "P-27.7",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Compose fullerene parent identity, modifiers, skeletal replacement, and name-class checking at the boundary.",
+      "summaryZh": "This boundary records English fullerene composition only; Chinese remains independently sourced.",
+      "priorityNotes": "Unknown fullerene names are rejected rather than accepted by analogy.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",
