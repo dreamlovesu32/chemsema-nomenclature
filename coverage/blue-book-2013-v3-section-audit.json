@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 360,
+    "pendingRevalidationClaims": 340,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -1881,6 +1881,206 @@
       "ruleCardIds": ["en.p24.8.1"],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "nonstandard-spiro-atom-validation"
+    },
+    {
+      "id": "P-25.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.0",
+      "ruleCardIds": ["en.p25.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-ring-public-typed-route"
+    },
+    {
+      "id": "P-25.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.1",
+      "ruleCardIds": ["en.p25.1.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-fused-hydrocarbon-parent"
+    },
+    {
+      "id": "P-25.1.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.1",
+      "ruleCardIds": ["en.p25.1.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "acene-series"
+    },
+    {
+      "id": "P-25.1.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.2",
+      "ruleCardIds": ["en.p25.1.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "aphene-series"
+    },
+    {
+      "id": "P-25.1.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.3",
+      "ruleCardIds": ["en.p25.1.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "alene-series"
+    },
+    {
+      "id": "P-25.1.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.4",
+      "ruleCardIds": ["en.p25.1.2.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "phenylene-series"
+    },
+    {
+      "id": "P-25.1.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.5",
+      "ruleCardIds": ["en.p25.1.2.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "naphthylene-series"
+    },
+    {
+      "id": "P-25.1.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.6",
+      "ruleCardIds": ["en.p25.1.2.6"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "helicene-series"
+    },
+    {
+      "id": "P-25.1.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.1.2.7",
+      "ruleCardIds": ["en.p25.1.2.7"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "aceylene-series"
+    },
+    {
+      "id": "P-25.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.2.1",
+      "ruleCardIds": ["en.p25.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-nitrogen-fused-parent"
+    },
+    {
+      "id": "P-25.2.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.2.2.1",
+      "ruleCardIds": ["en.p25.2.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "isoquinoline-retained-parent"
+    },
+    {
+      "id": "P-25.2.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.2.2.2",
+      "ruleCardIds": ["en.p25.2.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "acridine-retained-parent"
+    },
+    {
+      "id": "P-25.2.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.2.2.3",
+      "ruleCardIds": ["en.p25.2.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "xanthene-retained-parent"
+    },
+    {
+      "id": "P-25.2.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.2.2.4",
+      "ruleCardIds": ["en.p25.2.2.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "carbazole-retained-parent"
+    },
+    {
+      "id": "P-25.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.1",
+      "ruleCardIds": ["en.p25.3.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-parent-selection"
+    },
+    {
+      "id": "P-25.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.2",
+      "ruleCardIds": ["en.p25.3.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heterocycle-fused-parent-selection"
+    },
+    {
+      "id": "P-25.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.3",
+      "ruleCardIds": ["en.p25.3.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-parent-prefix-rendering"
+    },
+    {
+      "id": "P-25.3.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.4.1",
+      "ruleCardIds": ["en.p25.3.4.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-parent-indicated-hydrogen-and-replacement"
+    },
+    {
+      "id": "P-25.3.4.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.4.2.1",
+      "ruleCardIds": ["en.p25.3.4.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "selenium-fused-parent"
+    },
+    {
+      "id": "P-25.3.4.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.4.2.2",
+      "ruleCardIds": ["en.p25.3.4.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "tellurium-fused-parent"
     },
     {
       "id": "P-31.1.1",

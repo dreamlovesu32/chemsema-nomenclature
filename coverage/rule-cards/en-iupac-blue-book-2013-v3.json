@@ -1661,6 +1661,206 @@
       "conflictNotes": "No unresolved English conflict; later P-24.8.2-P-24.8.6 details remain unpromoted in this batch."
     },
     {
+      "id": "en.p25.0",
+      "section": "P-25.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Expose the fused-ring typed route with fusion-prefix rendering, inverse parsing, ortho graph fusion, and fused-parent comparison.",
+      "summaryZh": "英文 P-25 稠环入口已按 typed API 实现；中文稠环入口和排序规则独立。",
+      "priorityNotes": "This is a P-25 route leaf, not a claim that all later bridged-fused rules are complete.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.1",
+      "section": "P-25.1.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize retained fused hydrocarbon parents such as naphthalene and reject non-fused parents.",
+      "summaryZh": "英文 retained fused hydrocarbon parent 目录独立实现；中文保留稠环名另建目录。",
+      "priorityNotes": "Retained fused parent recognition is a closed catalog check, not open analogy.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.1",
+      "section": "P-25.1.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the acene systematic hydrocarbon fusion series with multiplicative component count validation.",
+      "summaryZh": "英文 acene 系列规则已类型化；中文系列名不从英文词尾继承。",
+      "priorityNotes": "Series names require at least two components and use the whitelisted P-25.1.2 family.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.2",
+      "section": "P-25.1.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the aphene hydrocarbon fusion series and keep parent comparison available for the same fused context.",
+      "summaryZh": "英文 aphene 系列规则已入库；中文系列规则独立。",
+      "priorityNotes": "Unsupported component counts are rejected rather than coerced to a retained parent.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.3",
+      "section": "P-25.1.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the alene hydrocarbon fusion series through the typed series-name API.",
+      "summaryZh": "英文 alene 系列规则已入库；中文系列名规则独立。",
+      "priorityNotes": "Only named series families are accepted.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.4",
+      "section": "P-25.1.2.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the phenylene hydrocarbon fusion series with component-count validation.",
+      "summaryZh": "英文 phenylene 系列规则已入库；中文 phenylene 对应体系以后单独审计。",
+      "priorityNotes": "The series renderer uses the English basic numerical term and fixed family stem.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.5",
+      "section": "P-25.1.2.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the naphthylene hydrocarbon fusion series and retain fused-name AST closure.",
+      "summaryZh": "英文 naphthylene 系列规则已入库；中文另行建规则。",
+      "priorityNotes": "Series rendering and general fused-name parsing remain separate executable contracts.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.6",
+      "section": "P-25.1.2.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the helicene hydrocarbon fusion series as a whitelisted P-25.1.2 family.",
+      "summaryZh": "英文 helicene 系列规则已入库；中文 helicene 命名另审。",
+      "priorityNotes": "Unknown family strings are outside this leaf.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.1.2.7",
+      "section": "P-25.1.2.7",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render the aceylene hydrocarbon fusion series with the same closed-family boundary.",
+      "summaryZh": "英文 aceylene 系列规则已入库；中文系列名独立。",
+      "priorityNotes": "The family list is closed and count-validated.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.2.1",
+      "section": "P-25.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize retained nitrogen fused parents such as quinoline and use fused-parent seniority comparison.",
+      "summaryZh": "英文含氮 retained fused parent 目录独立实现；中文保留名目录以后按 CCS 建库。",
+      "priorityNotes": "RetainedSenior parent class outranks less senior fused candidates in the comparator.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.2.2.1",
+      "section": "P-25.2.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize isoquinoline as a retained fused parent and keep fused-name render/parse closure.",
+      "summaryZh": "英文 isoquinoline retained 稠环母体已入库；中文另行处理。",
+      "priorityNotes": "Non-fused ordinary cyclic names are rejected by retained_fused_parent.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.2.2.2",
+      "section": "P-25.2.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize acridine as a retained fused parent and keep comparator behavior deterministic.",
+      "summaryZh": "英文 acridine retained 稠环母体已入库；中文另行处理。",
+      "priorityNotes": "The retained catalog remains closed.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.2.2.3",
+      "section": "P-25.2.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize xanthene as a retained fused parent in the English fused-ring catalog.",
+      "summaryZh": "英文 xanthene retained 稠环母体已入库；中文另行处理。",
+      "priorityNotes": "The retained parent can still be embedded in the fused-name AST.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.2.2.4",
+      "section": "P-25.2.2.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize carbazole as a retained fused parent and reject ordinary non-fused parent names.",
+      "summaryZh": "英文 carbazole retained 稠环母体已入库；中文另行处理。",
+      "priorityNotes": "Catalog recognition is independent from general parent-hydride parsing.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.1",
+      "section": "P-25.3.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply fused-parent selection through typed fused-name rendering, parsing, graph fusion, and parent comparison.",
+      "summaryZh": "英文 P-25.3.1 稠环母体选择已入库；中文母体选择独立。",
+      "priorityNotes": "Parent comparison includes class, ring count, skeletal atoms, heteroatom seniority, and alphanumeric tie-breaks.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.2",
+      "section": "P-25.3.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply heterocycle fused-parent selection with the same typed comparison boundary.",
+      "summaryZh": "英文杂稠环母体选择已入库；中文杂环优先级独立。",
+      "priorityNotes": "Heteroatom seniority is an explicit comparison vector.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.3",
+      "section": "P-25.3.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse fused prefixes with bracketed fusion descriptors before the selected parent.",
+      "summaryZh": "英文 fusion prefix 和 bracket descriptor 已类型化；中文稠合描述符另行规范。",
+      "priorityNotes": "Malformed bracket syntax is rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.4.1",
+      "section": "P-25.3.4.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Parse fused-name leaders containing indicated hydrogen and skeletal-replacement prefixes before fusion prefixes.",
+      "summaryZh": "英文稠环名前导 indicated hydrogen 和 replacement prefix 已入库；中文前导规则独立。",
+      "priorityNotes": "Leader fields are parsed before the first fusion component.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.4.2.1",
+      "section": "P-25.3.4.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep selenium-containing fused parent names parseable through the P-25 fused-name AST.",
+      "summaryZh": "英文含硒稠环母体名作为英文 token 入库；中文元素前缀规则独立。",
+      "priorityNotes": "This leaf is limited to the P-25 fused-name typed boundary.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.4.2.2",
+      "section": "P-25.3.4.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep tellurium-containing fused parent names parseable through the P-25 fused-name AST.",
+      "summaryZh": "英文含碲稠环母体名作为英文 token 入库；中文元素前缀规则独立。",
+      "priorityNotes": "This leaf does not promote later P-25.3.4.2.3 or P-25.3.4.2.4.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",
