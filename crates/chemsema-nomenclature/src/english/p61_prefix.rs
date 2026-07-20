@@ -54,7 +54,7 @@ impl P61PrefixGroup {
 #[derive(Debug, Clone)]
 struct AttachedPrefix {
     group: P61PrefixGroup,
-    parent_carbon: usize,
+    parent_atom_id: String,
     group_atoms: Vec<usize>,
     replaced_hydrogens: u8,
 }
@@ -155,7 +155,7 @@ fn find_p61_prefix_groups(
                     {
                         found.push(AttachedPrefix {
                             group,
-                            parent_carbon: carbon,
+                            parent_atom_id: indexed.atoms[carbon].id.clone(),
                             group_atoms: atoms,
                             replaced_hydrogens: 1,
                         });
@@ -165,7 +165,7 @@ fn find_p61_prefix_groups(
                     if let Some((group, atoms)) = match_diazo(indexed, carbon, neighbor) {
                         found.push(AttachedPrefix {
                             group,
-                            parent_carbon: carbon,
+                            parent_atom_id: indexed.atoms[carbon].id.clone(),
                             group_atoms: atoms,
                             replaced_hydrogens: 2,
                         });
@@ -369,8 +369,10 @@ fn parent_graph_after_removing_groups(
         .iter()
         .flat_map(|group| group.group_atoms.iter().copied())
         .collect();
-    let parent_carbons: std::collections::HashSet<usize> =
-        groups.iter().map(|group| group.parent_carbon).collect();
+    let parent_carbon_ids: std::collections::HashSet<&str> = groups
+        .iter()
+        .map(|group| group.parent_atom_id.as_str())
+        .collect();
     let group_ids: std::collections::HashSet<&str> = group_atoms
         .iter()
         .map(|index| graph.atoms[*index].id.as_str())
@@ -383,10 +385,10 @@ fn parent_graph_after_removing_groups(
         let mut atom = atom.clone();
         let add_hydrogens = groups
             .iter()
-            .filter(|group| group.parent_carbon == index)
+            .filter(|group| group.parent_atom_id == atom.id.as_str())
             .map(|group| group.replaced_hydrogens)
             .sum::<u8>();
-        if parent_carbons.contains(&index) {
+        if parent_carbon_ids.contains(atom.id.as_str()) {
             atom.implicit_hydrogens = atom
                 .implicit_hydrogens
                 .checked_add(add_hydrogens)
@@ -693,12 +695,23 @@ fn canonical_prefix_placements(
         .enumerate()
         .map(|(position, node)| (*node, position + 1))
         .collect::<std::collections::HashMap<_, _>>();
+    let node_by_id = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(node, atom)| (atom.id.as_str(), node))
+        .collect::<std::collections::HashMap<_, _>>();
     let mut placements = groups
         .iter()
         .map(|group| {
+            let parent_node = *node_by_id
+                .get(group.parent_atom_id.as_str())
+                .ok_or_else(|| {
+                    unsupported("P-61 prefix parent atom disappeared after group removal")
+                })?;
             Ok(PrefixPlacement {
                 group: group.group,
-                locant: *positions.get(&group.parent_carbon).ok_or_else(|| {
+                locant: *positions.get(&parent_node).ok_or_else(|| {
                     unsupported("P-61 prefix is not attached to the selected parent")
                 })?,
             })
@@ -720,15 +733,21 @@ fn placement_key(
         .collect::<std::collections::HashMap<_, _>>();
     let mut locants = groups
         .iter()
-        .filter_map(|group| positions.get(&group.parent_carbon).copied())
+        .filter_map(|group| {
+            order
+                .iter()
+                .find(|node| _indexed.atoms[**node].id == group.parent_atom_id.as_str())
+                .and_then(|node| positions.get(node).copied())
+        })
         .collect::<Vec<_>>();
     locants.sort_unstable();
     let mut cited = groups
         .iter()
         .filter_map(|group| {
-            positions
-                .get(&group.parent_carbon)
-                .copied()
+            order
+                .iter()
+                .find(|node| _indexed.atoms[**node].id == group.parent_atom_id.as_str())
+                .and_then(|node| positions.get(node).copied())
                 .map(|locant| (group.group.prefix(), locant))
         })
         .collect::<Vec<_>>();

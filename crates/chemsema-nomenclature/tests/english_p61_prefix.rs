@@ -1,7 +1,8 @@
 use chemsema_nomenclature::english::{name_p61_prefix_compound, parse_p61_prefix_name};
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
-    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+    ChemicalGraphV1, NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure,
+    structure_to_name,
 };
 
 #[test]
@@ -85,6 +86,37 @@ fn p61_prefix_slice_boundary_is_not_whole_leaf_completion() {
     assert!(parse_p61_prefix_name("4-azido-1-fluoro-2-nitrobenzene").is_err());
 }
 
+#[test]
+fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
+    for name in [
+        "1-azido-4-isocyanatobenzene",
+        "1,3-dinitrobenzene",
+        "2-diazopropane",
+        "1-azido-2-nitrobenzene",
+    ] {
+        let graph = parse_p61_prefix_name(name).unwrap().graph;
+        let reordered = reversed_storage_order(graph.clone());
+        assert!(graph.is_isomorphic_to(&reordered).unwrap());
+        assert_eq!(
+            name_p61_prefix_compound(&reordered).unwrap().name,
+            name,
+            "reordered graph changed name for {name}"
+        );
+        assert_eq!(
+            structure_to_name(
+                &reordered,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap()
+            .name,
+            name
+        );
+    }
+}
+
 fn assert_p61_prefix_roundtrip(section: &str, name: &str) {
     let parsed_direct = parse_p61_prefix_name(name).unwrap();
     assert_eq!(parsed_direct.canonical_name, name);
@@ -122,4 +154,11 @@ fn assert_p61_prefix_roundtrip(section: &str, name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
+}
+
+fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
+    graph.atoms.reverse();
+    graph.bonds.reverse();
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    graph
 }
