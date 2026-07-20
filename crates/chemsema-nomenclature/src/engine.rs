@@ -25,13 +25,19 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
-        let result = if options.kind == crate::NameKind::Retained
-            && graph
-                .atoms
-                .iter()
-                .all(|atom| matches!(atom.atomic_number, 6 | 17 | 35 | 53))
-        {
-            name_haloform_retained(graph)?
+        let result = if options.kind == crate::NameKind::Retained {
+            match name_organic(graph) {
+                Ok(result) if result.kind == crate::NameKind::Retained => result,
+                _ if graph
+                    .atoms
+                    .iter()
+                    .all(|atom| matches!(atom.atomic_number, 6 | 17 | 35 | 53)) =>
+                {
+                    name_haloform_retained(graph)?
+                }
+                Ok(result) => result,
+                Err(error) => return Err(error),
+            }
         } else {
             name_organic(graph)?
         };
@@ -63,12 +69,19 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         let mut parsed = Vec::new();
         let mut failures = Vec::new();
         match parse_hydrocarbon_name(&input.name) {
-            Ok(result) => parsed.push((
-                result.graph,
-                result.canonical_name,
-                result.decisions,
-                crate::NameKind::Preferred,
-            )),
+            Ok(result) => {
+                let parsed_kind = if result.canonical_name == "benzene" {
+                    crate::NameKind::Retained
+                } else {
+                    crate::NameKind::Preferred
+                };
+                parsed.push((
+                    result.graph,
+                    result.canonical_name,
+                    result.decisions,
+                    parsed_kind,
+                ));
+            }
             Err(error) => failures.push(error),
         }
         match parse_oxygen_name(&input.name) {

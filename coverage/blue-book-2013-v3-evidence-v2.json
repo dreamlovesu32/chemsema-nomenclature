@@ -6,12 +6,17 @@
   "recordFiles": [
     "evidence/en-007-p14-p16-fundamentals-20.json",
     "evidence/en-008-p16-name-writing-20.json",
-    "evidence/en-009-p10-p15-general-50.json"
+    "evidence/en-009-p10-p15-general-50.json",
+    "evidence/en-010-public-api-foundation-5.json",
+    "evidence/en-011-public-api-unsaturation-parent-selection-6.json",
+    "evidence/en-012-public-api-prefix-locants-7.json"
   ],
   "records": [
     {
       "id": "P-61.3.4",
-      "sourcePdfPages": [504],
+      "sourcePdfPages": [
+        504
+      ],
       "propositions": [
         {
           "id": "p61.3.4.retained-haloform-domain",
@@ -56,7 +61,9 @@
     },
     {
       "id": "P-64.1.1",
-      "sourcePdfPages": [549],
+      "sourcePdfPages": [
+        549
+      ],
       "propositions": [
         {
           "id": "p64.1.1.ketone-center-definition",

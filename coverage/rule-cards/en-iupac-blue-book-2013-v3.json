@@ -4,97 +4,1435 @@
   "sectionAuditDb": "../blue-book-2013-v3-section-audit.json",
   "copyrightPolicy": "Cards contain independent executable summaries for implementation and audit. They are not source text, OCR dumps, or translations of the book.",
   "cards": [
-    {"id":"en.p10","section":"P-10","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Treat carbon-containing structures as the organic nomenclature scope and reject zero-carbon structures for this rule family.","summaryZh":"把含碳结构作为有机命名范围，零碳结构不进入该规则族。","priorityNotes":"Organic scope gate before name construction.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p11","section":"P-11","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Keep the organic-compound scope explicit before applying organic nomenclature operations.","summaryZh":"有机化合物范围必须先显式确认，再应用有机命名操作。","priorityNotes":"Scope gate before language realization.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p12.1","section":"P-12.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model preferred IUPAC names as a distinct designation, not as a generic synonym for any valid name.","summaryZh":"preferred IUPAC name 是独立名称类别，不等于任意合法名称。","priorityNotes":"Name designation precedes candidate selection.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p12.2","section":"P-12.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model preselected names separately from preferred organic names and apply them only in their domain.","summaryZh":"preselected name 与有机 preferred name 分开建模，只在所属域使用。","priorityNotes":"Domain-specific designation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p12.3","section":"P-12.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Keep retained preferred and retained general names as separate designations.","summaryZh":"保留 preferred 名和保留 general 名必须分开。","priorityNotes":"Retained-name category is not inferred by spelling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p12.4","section":"P-12.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Select designated names from eligible candidates and reject empty or multiply preferred candidate sets without a downstream rule.","summaryZh":"从合格候选中选择指定名称；空候选或多个 preferred 候选必须交给后续规则。","priorityNotes":"Explicit selection before fallback.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.1","section":"P-13.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent substitutive nomenclature as locanted prefix attachment with reversible affix parsing.","summaryZh":"取代命名作为带定位符前缀连接，并支持反向解析。","priorityNotes":"Operation identity before final spelling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.2","section":"P-13.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent skeletal replacement by locanted a-prefixes and reject non-a-prefix replacements.","summaryZh":"骨架置换用带定位符的 a 前缀表示，非 a 前缀拒绝。","priorityNotes":"Replacement operation has its own preconditions.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.3.1","section":"P-13.3.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent additive hydrogen as locanted hydro or multiplied hydro prefixes.","summaryZh":"加氢命名用定位符 hydro 或倍数 hydro 前缀表示。","priorityNotes":"Addition-prefix operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.3.2","section":"P-13.3.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent additive ionic naming through the covered suffix branch.","summaryZh":"加合离子式命名通过已覆盖的后缀分支表示。","priorityNotes":"Addition-suffix operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.3.3","section":"P-13.3.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent additive names that use a separate word and parse the word boundary strictly.","summaryZh":"加合名称中的独立词必须按空格边界严格解析。","priorityNotes":"Separate-word operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.4.1","section":"P-13.4.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent subtractive suffixes for covered particle losses and reject unsupported loss kinds.","summaryZh":"按已覆盖粒子损失生成减法后缀，未知损失类型拒绝。","priorityNotes":"Subtractive suffix operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.4.2","section":"P-13.4.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent subtractive ending changes only when the old ending is actually present.","summaryZh":"只有旧词尾存在时才允许替换词尾。","priorityNotes":"Ending-change operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.4.3","section":"P-13.4.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent dehydro and nor operations with explicit positive locants.","summaryZh":"dehydro 和 nor 操作必须带显式正定位符。","priorityNotes":"Subtractive prefix operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.5.1","section":"P-13.5.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent ring assemblies only for two or more units with the appropriate assembly numerical term.","summaryZh":"环集合只适用于两个及以上单位，并使用相应集合数词。","priorityNotes":"Ring-assembly operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.5.2","section":"P-13.5.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent conjunctive nomenclature by preserving ring, chain, and suffix component boundaries.","summaryZh":"并合命名保留环、链和后缀构件边界。","priorityNotes":"Conjunctive operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.5.3","section":"P-13.5.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent ring formation with cyclo construction and reject duplicate formation locants.","summaryZh":"成环操作用 cyclo 构造，重复成环定位符拒绝。","priorityNotes":"Ring-formation operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.6","section":"P-13.6","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent multiplicative nomenclature for repeated parent domains with at least two locant domains.","summaryZh":"倍数命名要求重复母体域且至少两个定位符域。","priorityNotes":"Multiplicative operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.7","section":"P-13.7","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent fusion with attached component, descriptor, and parent boundaries.","summaryZh":"稠合命名显式保存附着构件、描述符和母体边界。","priorityNotes":"Fusion operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.8.1","section":"P-13.8.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent natural-product de/des removal as a typed operation with explicit removed group.","summaryZh":"天然产物 de/des 去除作为带去除基团的类型化操作。","priorityNotes":"Natural-product removal operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p13.8.2","section":"P-13.8.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent anhydro names with two distinct positive hydroxy locants.","summaryZh":"anhydro 名称要求两个不同正定位符。","priorityNotes":"Anhydro operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.0","section":"P-14.0","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent the general locant role as an explicit name-part positioning operation.","summaryZh":"定位符角色作为显式名称构件定位操作。","priorityNotes":"General locant rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.3.2","section":"P-14.3.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Support contracted and uncontracted locant placement forms in covered contexts.","summaryZh":"支持已覆盖语境中的紧缩和非紧缩定位符位置。","priorityNotes":"Locant placement style.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.3.3","section":"P-14.3.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Require every essential locant in a structural unit regardless of input ordering.","summaryZh":"结构单元的必要定位符必须完整列出，输入顺序不参与语义。","priorityNotes":"Completeness over display order.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.3.4","section":"P-14.3.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Allow locant omission only in enumerated non-ambiguous contexts.","summaryZh":"定位符省略只允许在列明的无歧义语境。","priorityNotes":"Explicit omission context.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.4","section":"P-14.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Apply numbering feature priority as a lexicographic criterion chain, not as graph traversal order.","summaryZh":"编号特征优先级是字典式判据链，不是图遍历顺序。","priorityNotes":"Numbering priority profile.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.5.1","section":"P-14.5.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Ignore multiplicative prefixes when comparing the covered alphabetical order keys.","summaryZh":"比较已覆盖字母顺序键时忽略倍数前缀。","priorityNotes":"Alphabetical-order exception.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.5.3","section":"P-14.5.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Compare citation keys through explicit roman, italic, greek, and locant fields.","summaryZh":"引用键按正体、斜体、希腊字母和定位符字段显式比较。","priorityNotes":"Typed citation-key order.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.5.4","section":"P-14.5.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Keep multiplicative-prefix stripping explicit for the covered ordering boundary.","summaryZh":"在已覆盖排序边界中显式剥离倍数前缀。","priorityNotes":"Alphabetical-order boundary.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.6","section":"P-14.6","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Compare nonalphanumeric characters by the recorded punctuation rank.","summaryZh":"非字母数字字符按记录的标点等级比较。","priorityNotes":"Punctuation-order profile.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.7.1","section":"P-14.7.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render indicated hydrogen prefixes from explicit positive locants.","summaryZh":"指示氢前缀由显式正定位符生成。","priorityNotes":"Hydrogen locant rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.7.2","section":"P-14.7.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render added indicated hydrogen with both parent and hydrogen locants.","summaryZh":"加指示氢必须同时记录母体定位符和氢定位符。","priorityNotes":"Added hydrogen locant rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.8.1","section":"P-14.8.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Order adduct components through explicit organic, inorganic, and water component classes.","summaryZh":"加合物构件按有机、无机、水等显式类别排序。","priorityNotes":"Adduct component priority.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.8.2","section":"P-14.8.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Record adduct proportions after ordered components and reject empty component names.","summaryZh":"加合物比例跟在已排序构件之后，空构件名拒绝。","priorityNotes":"Adduct ratio profile.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.0","section":"P-15.0","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model the main nomenclature-type taxonomy before selecting any concrete naming operation.","summaryZh":"先建模命名类型分类，再选择具体命名操作。","priorityNotes":"Type taxonomy before operation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.1","section":"P-15.1.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model parent-hydride substitutive nomenclature as a distinct parent-structure kind.","summaryZh":"母体氢化物取代命名作为独立母体结构类型。","priorityNotes":"Substitutive parent kind.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.2","section":"P-15.1.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model functional parent compounds and cumulative suffixes separately from simple parent hydrides.","summaryZh":"官能母体化合物和累积后缀与简单母体氢化物分开。","priorityNotes":"Functional parent kind.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.3","section":"P-15.1.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Place unsaturation endings before functional suffixes in covered substitutive names.","summaryZh":"已覆盖取代式名称中，不饱和词尾置于官能后缀前。","priorityNotes":"Suffix composition order.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.4","section":"P-15.1.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Preserve unsaturation and functional suffix component boundaries during name construction.","summaryZh":"名称构造时保留不饱和词尾和官能后缀边界。","priorityNotes":"Suffix composition boundary.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.5","section":"P-15.1.5","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Order nondetachable, hydro/dehydro, subtractive, replacement, and substituent prefix layers explicitly.","summaryZh":"显式排序不可拆、hydro/dehydro、减法、置换和取代前缀层。","priorityNotes":"Prefix-layer order.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.6","section":"P-15.1.6","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Validate name indicators such as locants, multiplicative prefixes, and descriptors as nonempty semantic units.","summaryZh":"定位符、倍数前缀和描述符等名称指示项必须是非空语义单元。","priorityNotes":"Indicator validation before rendering.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.1.8","section":"P-15.1.8","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Apply retained-parent substitution policies by allowed substitution site class.","summaryZh":"保留母体取代资格按允许取代位点类别执行。","priorityNotes":"Retained-name policy before substitution.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.2.0","section":"P-15.2.0","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model functional class nomenclature as a separate nomenclature type.","summaryZh":"官能类别命名作为独立命名类型建模。","priorityNotes":"Functional-class type.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.2.1","section":"P-15.2.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Construct functional class names from ordered group names plus a class word.","summaryZh":"官能类别名由排序后的基团名和类别词构成。","priorityNotes":"Group ordering inside functional class.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.2.2","section":"P-15.2.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Construct functional modifier names as separate word expressions.","summaryZh":"官能修饰名按独立词表达。","priorityNotes":"Modifier word boundary.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.2.3","section":"P-15.2.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Choose among functional classes by explicit seniority rank rather than source order.","summaryZh":"官能类别选择按显式 seniority 等级，不按输入顺序。","priorityNotes":"Functional-class seniority.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.2.4","section":"P-15.2.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Accept same-class polyfunctional functional-class naming and reject mixed-class cases without the seniority table.","summaryZh":"同类多官能官能类别命名可接受；混合类别需 seniority 表，否则拒绝。","priorityNotes":"Polyfunctional class boundary.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.3.0","section":"P-15.3.0","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Model multiplicative nomenclature as a separate type requiring repeated parent structures.","summaryZh":"倍数命名作为独立类型，要求重复母体结构。","priorityNotes":"Multiplicative type gate.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.3.1","section":"P-15.3.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Validate symmetric multiplicative nomenclature only when all links are equivalent.","summaryZh":"对称倍数命名只在所有连接等价时接受。","priorityNotes":"Symmetric multiplicative domain.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p15.3.2","section":"P-15.3.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Validate unsymmetric multiplicative nomenclature only when link equivalence is absent as required.","summaryZh":"非对称倍数命名只在所需非等价连接条件成立时接受。","priorityNotes":"Unsymmetric multiplicative domain.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.1.1","section":"P-14.1.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Compute bonding number from equivalent skeletal and hydrogen attachments; reject impossible pairwise bond orders.","summaryZh":"按等效成键数处理骨架键和氢连接，非法键级直接拒绝。","priorityNotes":"Local definition; no broader rule overrides it.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.1.2","section":"P-14.1.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use the closed standard bonding-number element table for the listed elements only.","summaryZh":"标准成键数只接受表内元素，不向未列元素外推。","priorityNotes":"Closed table outranks analogy.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.1.3","section":"P-14.1.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse lambda descriptors with locant and bonding-number constraints.","summaryZh":"lambda 描述符必须满足定位符与成键数语法约束。","priorityNotes":"Descriptor syntax is section-scoped.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.2.1","section":"P-14.2.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse basic numerical terms in the frozen covered range, including context-sensitive mono handling.","summaryZh":"实现基础数词和 mono 的语境规则，范围外不接受。","priorityNotes":"Closed numerical table and context rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.2.2","section":"P-14.2.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse complex multiplicative numerical terms such as bis/tris-derived forms.","summaryZh":"实现复杂倍数前缀，如 bis/tris 体系，不能用普通数词替代。","priorityNotes":"Complex multiplication profile.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.2.3","section":"P-14.2.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse identical ring-assembly numerical terms, including the non-singleton boundary.","summaryZh":"实现相同环集合的数词体系，单个环集合不生成该前缀。","priorityNotes":"Ring-assembly-specific numerical series.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p14.3.1","section":"P-14.3.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Represent locant classes with explicit style and composition rules; reject nonpreferred o/m/p use in preferred names.","summaryZh":"定位符类型、样式和组合必须显式建模，preferred 名中拒绝 o/m/p 类非首选用法。","priorityNotes":"Locant grammar before realization.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.0","section":"P-16.0","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Apply name-initial capitalization only when the surrounding writing context requires it.","summaryZh":"名称首字母大小写由书写语境控制，不能把普通名称强行大写。","priorityNotes":"Orthographic context rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.1","section":"P-16.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Accept current IUPAC element spellings as a closed spelling domain for name-writing rules.","summaryZh":"元素英文拼写使用当前 IUPAC 闭合集合，拒绝英美旧拼写混用。","priorityNotes":"Closed spelling table.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.2.1","section":"P-16.2.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use commas between locants or separated letter/numeral items, while preserving fused-letter sequences without inserted commas.","summaryZh":"逗号只用于定位符或分离项目，稠合字母序列不能乱插逗号。","priorityNotes":"Punctuation-specific rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.2.2","section":"P-16.2.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use full stops in covered bridge and spiro length descriptors and reject malformed length lists.","summaryZh":"桥环和螺环长度描述符使用句点，长度列表语法错误要拒绝。","priorityNotes":"Punctuation-specific rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.2.3","section":"P-16.2.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use colon and semicolon to separate related locant sets at different hierarchy levels.","summaryZh":"冒号和分号表达不同层级的相关定位符集合。","priorityNotes":"Hierarchy-specific punctuation.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.2.4","section":"P-16.2.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Distinguish hyphen, style-bound hyphenation, stereodescriptor boundaries, multiplicative components, and em-dash adduct boundaries.","summaryZh":"连字符、样式连字符、立体描述符边界、倍数构件和加合物长破折号边界必须分开处理。","priorityNotes":"Frozen correction snapshot applies to the corrected N2 example.","conflictNotes":"Correction-backed wording recorded; no unresolved conflict."},
-    {"id":"en.p16.2.5","section":"P-16.2.5","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Require spaces only in the covered name-writing contexts and reject extra or missing spaces that change grammar.","summaryZh":"空格只在规定语境出现，多空格或把取代式名称断开都不能接受。","priorityNotes":"Spacing context overrides cosmetic formatting.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.3.1","section":"P-16.3.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Apply multiplicative prefixes only to true repeated components with reversible parsing semantics.","summaryZh":"倍数前缀只用于真实重复构件，解析必须能还原语义。","priorityNotes":"Multiplication operation gate.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.3.2","section":"P-16.3.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Choose basic or complex multiplicative methodology from the semantic class of the multiplied component.","summaryZh":"普通倍数还是复杂倍数由被倍增构件的语义类别决定。","priorityNotes":"Semantic class decides style before spelling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.3.3","section":"P-16.3.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use basic multiplicative prefixes for the section's covered simple suffix, prefix, replacement, retained, and modifier domains.","summaryZh":"本节列出的简单后缀、前缀、置换、保留名和修饰域使用普通倍数前缀。","priorityNotes":"Domain list is closed for this verified slice.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.3.4","section":"P-16.3.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Add parentheses around basic-prefix expressions in the section's covered ambiguity-prone domains.","summaryZh":"本节规定的易歧义普通倍数前缀必须加括号。","priorityNotes":"Required enclosure outranks compact spelling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.3.5","section":"P-16.3.5","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use complex multiplicative prefixes for the covered bis/tris/tetrakis-style component domains.","summaryZh":"本节规定的复杂构件域必须使用 bis/tris/tetrakis 类前缀。","priorityNotes":"Complex component domain over basic spelling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.3.6","section":"P-16.3.6","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use complex multiplicative forms when the simpler spelling would create ambiguity.","summaryZh":"普通写法会产生歧义时使用复杂倍数形式。","priorityNotes":"Ambiguity avoidance overrides shorter spelling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.4.1","section":"P-16.4.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse ring-assembly prefixes from the covered two-or-more-unit series.","summaryZh":"实现两个及以上环集合前缀，单个单位不适用。","priorityNotes":"Ring-assembly prefix series.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.4.2","section":"P-16.4.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Omit or permit mono only in the covered contexts; reject unsupported monokis-style forms.","summaryZh":"mono 的省略或出现由语境决定，拒绝不支持的 monokis 类写法。","priorityNotes":"Context-sensitive mono rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.4.3","section":"P-16.4.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Treat sesqui as descriptive only in this verified slice, not as an accepted IUPAC numerical prefix.","summaryZh":"sesqui 在本切片中仅作描述，不作为可接受 IUPAC 数词前缀。","priorityNotes":"Term exclusion over analogy.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.5.2","section":"P-16.5.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use square brackets for the covered fusion, descriptor, isotope, and repeated-prefix enclosure domains.","summaryZh":"稠合、描述符、同位素和重复前缀等域按规则使用方括号。","priorityNotes":"Enclosure domain-specific rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.5.3","section":"P-16.5.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use curly braces after square and round enclosure levels in the covered nesting situations.","summaryZh":"在规定嵌套层级中，方括号和圆括号之后使用花括号。","priorityNotes":"Enclosure nesting order.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.5.4","section":"P-16.5.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Cycle enclosure levels for nested names, excluding integral name marks and applying the frozen corrected stage-one wrapper.","summaryZh":"嵌套名称按层级循环括号，排除名称内部固定符号，并采用已冻结勘误的第一层圆括号。","priorityNotes":"Frozen correction snapshot overrides the affected stage-one example.","conflictNotes":"Correction-backed wording recorded; no unresolved conflict."},
-    {"id":"en.p16.6.1","section":"P-16.6.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use italic lowercase letters for fusion sites and keep o/m/p descriptors out of preferred-name generation.","summaryZh":"稠合位点使用斜体小写字母，o/m/p 描述符不进入 preferred 名生成。","priorityNotes":"Style class and name-mode gate.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.6.2","section":"P-16.6.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use italic element symbols as attachment locants only within the covered element-symbol domain.","summaryZh":"元素附着定位符使用斜体元素符号，且只接受受控元素符号域。","priorityNotes":"Element-symbol domain.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.6.3","section":"P-16.6.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse indicated or added hydrogen forms with the required italic H styling semantics.","summaryZh":"指示氢和加氢写法必须保留斜体 H 的语义。","priorityNotes":"Hydrogen descriptor style.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.6.4","section":"P-16.6.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Classify descriptor terms by explicit italic or roman style before rendering or parsing.","summaryZh":"描述符必须先按斜体/正体样式分类，再生成或解析。","priorityNotes":"Descriptor style domain.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.7.1","section":"P-16.7.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Apply the covered systematic vowel elision families, including frozen correction handling.","summaryZh":"实现本节系统性元音省略族，并采用冻结勘误。","priorityNotes":"Elision family rule with correction snapshot.","conflictNotes":"Correction-backed wording recorded; no unresolved conflict."},
-    {"id":"en.p16.7.2","section":"P-16.7.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Preserve vowels in the covered no-elision contexts even when a generic joiner might otherwise remove them.","summaryZh":"本节禁止省略的语境必须保留元音，不能套用通用拼接。","priorityNotes":"Explicit no-elision exception overrides generic elision.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.8.1","section":"P-16.8.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Insert reversible euphonic o between covered consonant-bound functional-replacement components.","summaryZh":"在规定的功能置换构件辅音边界插入可逆的谐音 o。","priorityNotes":"Euphonic insertion context.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.8.2","section":"P-16.8.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Insert reversible euphonic a before covered multiplied ene/yne endings.","summaryZh":"在规定的多重 ene/yne 结尾前插入可逆的谐音 a。","priorityNotes":"Euphonic insertion context.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.9.1","section":"P-16.9.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use prime series for nitrogen locants in the covered hydrazide and imidamide-style families.","summaryZh":"本节覆盖的肼酰胺/脒胺类氮定位符使用撇号序列。","priorityNotes":"Family-specific nitrogen locant style.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.9.2","section":"P-16.9.2","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use superscripted parent positions for symmetric polyfunctional nitrogen and covered chalcogen locants.","summaryZh":"对称多官能氮和指定硫族元素定位符使用上标母体位置。","priorityNotes":"Specific heteroatom locant style.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.9.3","section":"P-16.9.3","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Combine parent position and prime series for the covered other nitrogen locant class.","summaryZh":"本节其他氮定位符类别使用母体位置加撇号序列。","priorityNotes":"Specific nitrogen locant style.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.9.4","section":"P-16.9.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Use differentiated prime locants for covered multiplicative, spiro, and ring-assembly contexts.","summaryZh":"倍数、螺环和环集合等语境使用区分性撇号定位符。","priorityNotes":"Context-specific prime locant rule.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.9.5","section":"P-16.9.5","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Recognize additional prime contexts for the covered fusion, fullerene, and natural-product domains.","summaryZh":"识别稠合、富勒烯和天然产物等额外撇号语境。","priorityNotes":"Closed additional-context list for this slice.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p16.9.6","section":"P-16.9.6","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Render and parse long prime series grouped in threes with strict spacing.","summaryZh":"长撇号序列按三组三组书写和解析，空格错误要拒绝。","priorityNotes":"Formatting rule for long prime series.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p61.3.4","section":"P-61.3.4","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Accept the covered retained haloform names separately from the substitutive preferred-name path.","summaryZh":"保留的卤仿名称与取代式 preferred 名路径分开处理。","priorityNotes":"Retained-name eligibility does not replace substitutive PIN handling.","conflictNotes":"No conflict recorded."},
-    {"id":"en.p64.1.1","section":"P-64.1.1","status":"strict-verified","directions":["structure-to-name","name-to-structure"],"summaryEn":"Classify ketone centers by the covered carbonyl-center definition and reject terminal aldehyde-like cases.","summaryZh":"按本节羰基中心定义识别酮，排除末端醛式情形。","priorityNotes":"Functional-class definition before suffix generation.","conflictNotes":"No conflict recorded."}
+    {
+      "id": "en.p10",
+      "section": "P-10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Treat carbon-containing structures as the organic nomenclature scope and reject zero-carbon structures for this rule family.",
+      "summaryZh": "把含碳结构作为有机命名范围，零碳结构不进入该规则族。",
+      "priorityNotes": "Organic scope gate before name construction.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p11",
+      "section": "P-11",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Keep the organic-compound scope explicit before applying organic nomenclature operations.",
+      "summaryZh": "有机化合物范围必须先显式确认，再应用有机命名操作。",
+      "priorityNotes": "Scope gate before language realization.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p12.1",
+      "section": "P-12.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model preferred IUPAC names as a distinct designation, not as a generic synonym for any valid name.",
+      "summaryZh": "preferred IUPAC name 是独立名称类别，不等于任意合法名称。",
+      "priorityNotes": "Name designation precedes candidate selection.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p12.2",
+      "section": "P-12.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model preselected names separately from preferred organic names and apply them only in their domain.",
+      "summaryZh": "preselected name 与有机 preferred name 分开建模，只在所属域使用。",
+      "priorityNotes": "Domain-specific designation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p12.3",
+      "section": "P-12.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Keep retained preferred and retained general names as separate designations.",
+      "summaryZh": "保留 preferred 名和保留 general 名必须分开。",
+      "priorityNotes": "Retained-name category is not inferred by spelling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p12.4",
+      "section": "P-12.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select designated names from eligible candidates and reject empty or multiply preferred candidate sets without a downstream rule.",
+      "summaryZh": "从合格候选中选择指定名称；空候选或多个 preferred 候选必须交给后续规则。",
+      "priorityNotes": "Explicit selection before fallback.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.1",
+      "section": "P-13.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent substitutive nomenclature as locanted prefix attachment with reversible affix parsing.",
+      "summaryZh": "取代命名作为带定位符前缀连接，并支持反向解析。",
+      "priorityNotes": "Operation identity before final spelling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.2",
+      "section": "P-13.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent skeletal replacement by locanted a-prefixes and reject non-a-prefix replacements.",
+      "summaryZh": "骨架置换用带定位符的 a 前缀表示，非 a 前缀拒绝。",
+      "priorityNotes": "Replacement operation has its own preconditions.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.3.1",
+      "section": "P-13.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent additive hydrogen as locanted hydro or multiplied hydro prefixes.",
+      "summaryZh": "加氢命名用定位符 hydro 或倍数 hydro 前缀表示。",
+      "priorityNotes": "Addition-prefix operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.3.2",
+      "section": "P-13.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent additive ionic naming through the covered suffix branch.",
+      "summaryZh": "加合离子式命名通过已覆盖的后缀分支表示。",
+      "priorityNotes": "Addition-suffix operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.3.3",
+      "section": "P-13.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent additive names that use a separate word and parse the word boundary strictly.",
+      "summaryZh": "加合名称中的独立词必须按空格边界严格解析。",
+      "priorityNotes": "Separate-word operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.4.1",
+      "section": "P-13.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent subtractive suffixes for covered particle losses and reject unsupported loss kinds.",
+      "summaryZh": "按已覆盖粒子损失生成减法后缀，未知损失类型拒绝。",
+      "priorityNotes": "Subtractive suffix operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.4.2",
+      "section": "P-13.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent subtractive ending changes only when the old ending is actually present.",
+      "summaryZh": "只有旧词尾存在时才允许替换词尾。",
+      "priorityNotes": "Ending-change operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.4.3",
+      "section": "P-13.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent dehydro and nor operations with explicit positive locants.",
+      "summaryZh": "dehydro 和 nor 操作必须带显式正定位符。",
+      "priorityNotes": "Subtractive prefix operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.5.1",
+      "section": "P-13.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent ring assemblies only for two or more units with the appropriate assembly numerical term.",
+      "summaryZh": "环集合只适用于两个及以上单位，并使用相应集合数词。",
+      "priorityNotes": "Ring-assembly operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.5.2",
+      "section": "P-13.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent conjunctive nomenclature by preserving ring, chain, and suffix component boundaries.",
+      "summaryZh": "并合命名保留环、链和后缀构件边界。",
+      "priorityNotes": "Conjunctive operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.5.3",
+      "section": "P-13.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent ring formation with cyclo construction and reject duplicate formation locants.",
+      "summaryZh": "成环操作用 cyclo 构造，重复成环定位符拒绝。",
+      "priorityNotes": "Ring-formation operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.6",
+      "section": "P-13.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent multiplicative nomenclature for repeated parent domains with at least two locant domains.",
+      "summaryZh": "倍数命名要求重复母体域且至少两个定位符域。",
+      "priorityNotes": "Multiplicative operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.7",
+      "section": "P-13.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent fusion with attached component, descriptor, and parent boundaries.",
+      "summaryZh": "稠合命名显式保存附着构件、描述符和母体边界。",
+      "priorityNotes": "Fusion operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.8.1",
+      "section": "P-13.8.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent natural-product de/des removal as a typed operation with explicit removed group.",
+      "summaryZh": "天然产物 de/des 去除作为带去除基团的类型化操作。",
+      "priorityNotes": "Natural-product removal operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p13.8.2",
+      "section": "P-13.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent anhydro names with two distinct positive hydroxy locants.",
+      "summaryZh": "anhydro 名称要求两个不同正定位符。",
+      "priorityNotes": "Anhydro operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.0",
+      "section": "P-14.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent the general locant role as an explicit name-part positioning operation.",
+      "summaryZh": "定位符角色作为显式名称构件定位操作。",
+      "priorityNotes": "General locant rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.3.2",
+      "section": "P-14.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Support contracted and uncontracted locant placement forms in covered contexts.",
+      "summaryZh": "支持已覆盖语境中的紧缩和非紧缩定位符位置。",
+      "priorityNotes": "Locant placement style.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.3.3",
+      "section": "P-14.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Require every essential locant in a structural unit regardless of input ordering.",
+      "summaryZh": "结构单元的必要定位符必须完整列出，输入顺序不参与语义。",
+      "priorityNotes": "Completeness over display order.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.3.4",
+      "section": "P-14.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Allow locant omission only in enumerated non-ambiguous contexts.",
+      "summaryZh": "定位符省略只允许在列明的无歧义语境。",
+      "priorityNotes": "Explicit omission context.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.4",
+      "section": "P-14.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply numbering feature priority as a lexicographic criterion chain, not as graph traversal order.",
+      "summaryZh": "编号特征优先级是字典式判据链，不是图遍历顺序。",
+      "priorityNotes": "Numbering priority profile.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.5.1",
+      "section": "P-14.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Ignore multiplicative prefixes when comparing the covered alphabetical order keys.",
+      "summaryZh": "比较已覆盖字母顺序键时忽略倍数前缀。",
+      "priorityNotes": "Alphabetical-order exception.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.5.3",
+      "section": "P-14.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Compare citation keys through explicit roman, italic, greek, and locant fields.",
+      "summaryZh": "引用键按正体、斜体、希腊字母和定位符字段显式比较。",
+      "priorityNotes": "Typed citation-key order.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.5.4",
+      "section": "P-14.5.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Keep multiplicative-prefix stripping explicit for the covered ordering boundary.",
+      "summaryZh": "在已覆盖排序边界中显式剥离倍数前缀。",
+      "priorityNotes": "Alphabetical-order boundary.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.6",
+      "section": "P-14.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Compare nonalphanumeric characters by the recorded punctuation rank.",
+      "summaryZh": "非字母数字字符按记录的标点等级比较。",
+      "priorityNotes": "Punctuation-order profile.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.7.1",
+      "section": "P-14.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render indicated hydrogen prefixes from explicit positive locants.",
+      "summaryZh": "指示氢前缀由显式正定位符生成。",
+      "priorityNotes": "Hydrogen locant rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.7.2",
+      "section": "P-14.7.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render added indicated hydrogen with both parent and hydrogen locants.",
+      "summaryZh": "加指示氢必须同时记录母体定位符和氢定位符。",
+      "priorityNotes": "Added hydrogen locant rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.8.1",
+      "section": "P-14.8.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Order adduct components through explicit organic, inorganic, and water component classes.",
+      "summaryZh": "加合物构件按有机、无机、水等显式类别排序。",
+      "priorityNotes": "Adduct component priority.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.8.2",
+      "section": "P-14.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Record adduct proportions after ordered components and reject empty component names.",
+      "summaryZh": "加合物比例跟在已排序构件之后，空构件名拒绝。",
+      "priorityNotes": "Adduct ratio profile.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.0",
+      "section": "P-15.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model the main nomenclature-type taxonomy before selecting any concrete naming operation.",
+      "summaryZh": "先建模命名类型分类，再选择具体命名操作。",
+      "priorityNotes": "Type taxonomy before operation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.1",
+      "section": "P-15.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model parent-hydride substitutive nomenclature as a distinct parent-structure kind.",
+      "summaryZh": "母体氢化物取代命名作为独立母体结构类型。",
+      "priorityNotes": "Substitutive parent kind.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.2",
+      "section": "P-15.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model functional parent compounds and cumulative suffixes separately from simple parent hydrides.",
+      "summaryZh": "官能母体化合物和累积后缀与简单母体氢化物分开。",
+      "priorityNotes": "Functional parent kind.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.3",
+      "section": "P-15.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Place unsaturation endings before functional suffixes in covered substitutive names.",
+      "summaryZh": "已覆盖取代式名称中，不饱和词尾置于官能后缀前。",
+      "priorityNotes": "Suffix composition order.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.4",
+      "section": "P-15.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Preserve unsaturation and functional suffix component boundaries during name construction.",
+      "summaryZh": "名称构造时保留不饱和词尾和官能后缀边界。",
+      "priorityNotes": "Suffix composition boundary.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.5",
+      "section": "P-15.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Order nondetachable, hydro/dehydro, subtractive, replacement, and substituent prefix layers explicitly.",
+      "summaryZh": "显式排序不可拆、hydro/dehydro、减法、置换和取代前缀层。",
+      "priorityNotes": "Prefix-layer order.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.6",
+      "section": "P-15.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Validate name indicators such as locants, multiplicative prefixes, and descriptors as nonempty semantic units.",
+      "summaryZh": "定位符、倍数前缀和描述符等名称指示项必须是非空语义单元。",
+      "priorityNotes": "Indicator validation before rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.8",
+      "section": "P-15.1.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply retained-parent substitution policies by allowed substitution site class.",
+      "summaryZh": "保留母体取代资格按允许取代位点类别执行。",
+      "priorityNotes": "Retained-name policy before substitution.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.2.0",
+      "section": "P-15.2.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model functional class nomenclature as a separate nomenclature type.",
+      "summaryZh": "官能类别命名作为独立命名类型建模。",
+      "priorityNotes": "Functional-class type.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.2.1",
+      "section": "P-15.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Construct functional class names from ordered group names plus a class word.",
+      "summaryZh": "官能类别名由排序后的基团名和类别词构成。",
+      "priorityNotes": "Group ordering inside functional class.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.2.2",
+      "section": "P-15.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Construct functional modifier names as separate word expressions.",
+      "summaryZh": "官能修饰名按独立词表达。",
+      "priorityNotes": "Modifier word boundary.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.2.3",
+      "section": "P-15.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choose among functional classes by explicit seniority rank rather than source order.",
+      "summaryZh": "官能类别选择按显式 seniority 等级，不按输入顺序。",
+      "priorityNotes": "Functional-class seniority.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.2.4",
+      "section": "P-15.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Accept same-class polyfunctional functional-class naming and reject mixed-class cases without the seniority table.",
+      "summaryZh": "同类多官能官能类别命名可接受；混合类别需 seniority 表，否则拒绝。",
+      "priorityNotes": "Polyfunctional class boundary.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.3.0",
+      "section": "P-15.3.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model multiplicative nomenclature as a separate type requiring repeated parent structures.",
+      "summaryZh": "倍数命名作为独立类型，要求重复母体结构。",
+      "priorityNotes": "Multiplicative type gate.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.3.1",
+      "section": "P-15.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Validate symmetric multiplicative nomenclature only when all links are equivalent.",
+      "summaryZh": "对称倍数命名只在所有连接等价时接受。",
+      "priorityNotes": "Symmetric multiplicative domain.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.3.2",
+      "section": "P-15.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Validate unsymmetric multiplicative nomenclature only when link equivalence is absent as required.",
+      "summaryZh": "非对称倍数命名只在所需非等价连接条件成立时接受。",
+      "priorityNotes": "Unsymmetric multiplicative domain.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.1.1",
+      "section": "P-14.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Compute bonding number from equivalent skeletal and hydrogen attachments; reject impossible pairwise bond orders.",
+      "summaryZh": "按等效成键数处理骨架键和氢连接，非法键级直接拒绝。",
+      "priorityNotes": "Local definition; no broader rule overrides it.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.1.2",
+      "section": "P-14.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use the closed standard bonding-number element table for the listed elements only.",
+      "summaryZh": "标准成键数只接受表内元素，不向未列元素外推。",
+      "priorityNotes": "Closed table outranks analogy.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.1.3",
+      "section": "P-14.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse lambda descriptors with locant and bonding-number constraints.",
+      "summaryZh": "lambda 描述符必须满足定位符与成键数语法约束。",
+      "priorityNotes": "Descriptor syntax is section-scoped.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.2.1",
+      "section": "P-14.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse basic numerical terms in the frozen covered range, including context-sensitive mono handling.",
+      "summaryZh": "实现基础数词和 mono 的语境规则，范围外不接受。",
+      "priorityNotes": "Closed numerical table and context rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.2.2",
+      "section": "P-14.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse complex multiplicative numerical terms such as bis/tris-derived forms.",
+      "summaryZh": "实现复杂倍数前缀，如 bis/tris 体系，不能用普通数词替代。",
+      "priorityNotes": "Complex multiplication profile.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.2.3",
+      "section": "P-14.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse identical ring-assembly numerical terms, including the non-singleton boundary.",
+      "summaryZh": "实现相同环集合的数词体系，单个环集合不生成该前缀。",
+      "priorityNotes": "Ring-assembly-specific numerical series.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.3.1",
+      "section": "P-14.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent locant classes with explicit style and composition rules; reject nonpreferred o/m/p use in preferred names.",
+      "summaryZh": "定位符类型、样式和组合必须显式建模，preferred 名中拒绝 o/m/p 类非首选用法。",
+      "priorityNotes": "Locant grammar before realization.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.0",
+      "section": "P-16.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply name-initial capitalization only when the surrounding writing context requires it.",
+      "summaryZh": "名称首字母大小写由书写语境控制，不能把普通名称强行大写。",
+      "priorityNotes": "Orthographic context rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.1",
+      "section": "P-16.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Accept current IUPAC element spellings as a closed spelling domain for name-writing rules.",
+      "summaryZh": "元素英文拼写使用当前 IUPAC 闭合集合，拒绝英美旧拼写混用。",
+      "priorityNotes": "Closed spelling table.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.2.1",
+      "section": "P-16.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use commas between locants or separated letter/numeral items, while preserving fused-letter sequences without inserted commas.",
+      "summaryZh": "逗号只用于定位符或分离项目，稠合字母序列不能乱插逗号。",
+      "priorityNotes": "Punctuation-specific rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.2.2",
+      "section": "P-16.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use full stops in covered bridge and spiro length descriptors and reject malformed length lists.",
+      "summaryZh": "桥环和螺环长度描述符使用句点，长度列表语法错误要拒绝。",
+      "priorityNotes": "Punctuation-specific rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.2.3",
+      "section": "P-16.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use colon and semicolon to separate related locant sets at different hierarchy levels.",
+      "summaryZh": "冒号和分号表达不同层级的相关定位符集合。",
+      "priorityNotes": "Hierarchy-specific punctuation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.2.4",
+      "section": "P-16.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Distinguish hyphen, style-bound hyphenation, stereodescriptor boundaries, multiplicative components, and em-dash adduct boundaries.",
+      "summaryZh": "连字符、样式连字符、立体描述符边界、倍数构件和加合物长破折号边界必须分开处理。",
+      "priorityNotes": "Frozen correction snapshot applies to the corrected N2 example.",
+      "conflictNotes": "Correction-backed wording recorded; no unresolved conflict."
+    },
+    {
+      "id": "en.p16.2.5",
+      "section": "P-16.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Require spaces only in the covered name-writing contexts and reject extra or missing spaces that change grammar.",
+      "summaryZh": "空格只在规定语境出现，多空格或把取代式名称断开都不能接受。",
+      "priorityNotes": "Spacing context overrides cosmetic formatting.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.3.1",
+      "section": "P-16.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply multiplicative prefixes only to true repeated components with reversible parsing semantics.",
+      "summaryZh": "倍数前缀只用于真实重复构件，解析必须能还原语义。",
+      "priorityNotes": "Multiplication operation gate.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.3.2",
+      "section": "P-16.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choose basic or complex multiplicative methodology from the semantic class of the multiplied component.",
+      "summaryZh": "普通倍数还是复杂倍数由被倍增构件的语义类别决定。",
+      "priorityNotes": "Semantic class decides style before spelling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.3.3",
+      "section": "P-16.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use basic multiplicative prefixes for the section's covered simple suffix, prefix, replacement, retained, and modifier domains.",
+      "summaryZh": "本节列出的简单后缀、前缀、置换、保留名和修饰域使用普通倍数前缀。",
+      "priorityNotes": "Domain list is closed for this verified slice.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.3.4",
+      "section": "P-16.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Add parentheses around basic-prefix expressions in the section's covered ambiguity-prone domains.",
+      "summaryZh": "本节规定的易歧义普通倍数前缀必须加括号。",
+      "priorityNotes": "Required enclosure outranks compact spelling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.3.5",
+      "section": "P-16.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use complex multiplicative prefixes for the covered bis/tris/tetrakis-style component domains.",
+      "summaryZh": "本节规定的复杂构件域必须使用 bis/tris/tetrakis 类前缀。",
+      "priorityNotes": "Complex component domain over basic spelling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.3.6",
+      "section": "P-16.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use complex multiplicative forms when the simpler spelling would create ambiguity.",
+      "summaryZh": "普通写法会产生歧义时使用复杂倍数形式。",
+      "priorityNotes": "Ambiguity avoidance overrides shorter spelling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.4.1",
+      "section": "P-16.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse ring-assembly prefixes from the covered two-or-more-unit series.",
+      "summaryZh": "实现两个及以上环集合前缀，单个单位不适用。",
+      "priorityNotes": "Ring-assembly prefix series.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.4.2",
+      "section": "P-16.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Omit or permit mono only in the covered contexts; reject unsupported monokis-style forms.",
+      "summaryZh": "mono 的省略或出现由语境决定，拒绝不支持的 monokis 类写法。",
+      "priorityNotes": "Context-sensitive mono rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.4.3",
+      "section": "P-16.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Treat sesqui as descriptive only in this verified slice, not as an accepted IUPAC numerical prefix.",
+      "summaryZh": "sesqui 在本切片中仅作描述，不作为可接受 IUPAC 数词前缀。",
+      "priorityNotes": "Term exclusion over analogy.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.5.2",
+      "section": "P-16.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use square brackets for the covered fusion, descriptor, isotope, and repeated-prefix enclosure domains.",
+      "summaryZh": "稠合、描述符、同位素和重复前缀等域按规则使用方括号。",
+      "priorityNotes": "Enclosure domain-specific rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.5.3",
+      "section": "P-16.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use curly braces after square and round enclosure levels in the covered nesting situations.",
+      "summaryZh": "在规定嵌套层级中，方括号和圆括号之后使用花括号。",
+      "priorityNotes": "Enclosure nesting order.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.5.4",
+      "section": "P-16.5.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Cycle enclosure levels for nested names, excluding integral name marks and applying the frozen corrected stage-one wrapper.",
+      "summaryZh": "嵌套名称按层级循环括号，排除名称内部固定符号，并采用已冻结勘误的第一层圆括号。",
+      "priorityNotes": "Frozen correction snapshot overrides the affected stage-one example.",
+      "conflictNotes": "Correction-backed wording recorded; no unresolved conflict."
+    },
+    {
+      "id": "en.p16.6.1",
+      "section": "P-16.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use italic lowercase letters for fusion sites and keep o/m/p descriptors out of preferred-name generation.",
+      "summaryZh": "稠合位点使用斜体小写字母，o/m/p 描述符不进入 preferred 名生成。",
+      "priorityNotes": "Style class and name-mode gate.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.6.2",
+      "section": "P-16.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use italic element symbols as attachment locants only within the covered element-symbol domain.",
+      "summaryZh": "元素附着定位符使用斜体元素符号，且只接受受控元素符号域。",
+      "priorityNotes": "Element-symbol domain.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.6.3",
+      "section": "P-16.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse indicated or added hydrogen forms with the required italic H styling semantics.",
+      "summaryZh": "指示氢和加氢写法必须保留斜体 H 的语义。",
+      "priorityNotes": "Hydrogen descriptor style.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.6.4",
+      "section": "P-16.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify descriptor terms by explicit italic or roman style before rendering or parsing.",
+      "summaryZh": "描述符必须先按斜体/正体样式分类，再生成或解析。",
+      "priorityNotes": "Descriptor style domain.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.7.1",
+      "section": "P-16.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply the covered systematic vowel elision families, including frozen correction handling.",
+      "summaryZh": "实现本节系统性元音省略族，并采用冻结勘误。",
+      "priorityNotes": "Elision family rule with correction snapshot.",
+      "conflictNotes": "Correction-backed wording recorded; no unresolved conflict."
+    },
+    {
+      "id": "en.p16.7.2",
+      "section": "P-16.7.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Preserve vowels in the covered no-elision contexts even when a generic joiner might otherwise remove them.",
+      "summaryZh": "本节禁止省略的语境必须保留元音，不能套用通用拼接。",
+      "priorityNotes": "Explicit no-elision exception overrides generic elision.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.8.1",
+      "section": "P-16.8.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Insert reversible euphonic o between covered consonant-bound functional-replacement components.",
+      "summaryZh": "在规定的功能置换构件辅音边界插入可逆的谐音 o。",
+      "priorityNotes": "Euphonic insertion context.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.8.2",
+      "section": "P-16.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Insert reversible euphonic a before covered multiplied ene/yne endings.",
+      "summaryZh": "在规定的多重 ene/yne 结尾前插入可逆的谐音 a。",
+      "priorityNotes": "Euphonic insertion context.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.9.1",
+      "section": "P-16.9.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use prime series for nitrogen locants in the covered hydrazide and imidamide-style families.",
+      "summaryZh": "本节覆盖的肼酰胺/脒胺类氮定位符使用撇号序列。",
+      "priorityNotes": "Family-specific nitrogen locant style.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.9.2",
+      "section": "P-16.9.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use superscripted parent positions for symmetric polyfunctional nitrogen and covered chalcogen locants.",
+      "summaryZh": "对称多官能氮和指定硫族元素定位符使用上标母体位置。",
+      "priorityNotes": "Specific heteroatom locant style.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.9.3",
+      "section": "P-16.9.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Combine parent position and prime series for the covered other nitrogen locant class.",
+      "summaryZh": "本节其他氮定位符类别使用母体位置加撇号序列。",
+      "priorityNotes": "Specific nitrogen locant style.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.9.4",
+      "section": "P-16.9.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use differentiated prime locants for covered multiplicative, spiro, and ring-assembly contexts.",
+      "summaryZh": "倍数、螺环和环集合等语境使用区分性撇号定位符。",
+      "priorityNotes": "Context-specific prime locant rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.9.5",
+      "section": "P-16.9.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Recognize additional prime contexts for the covered fusion, fullerene, and natural-product domains.",
+      "summaryZh": "识别稠合、富勒烯和天然产物等额外撇号语境。",
+      "priorityNotes": "Closed additional-context list for this slice.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.9.6",
+      "section": "P-16.9.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse long prime series grouped in threes with strict spacing.",
+      "summaryZh": "长撇号序列按三组三组书写和解析，空格错误要拒绝。",
+      "priorityNotes": "Formatting rule for long prime series.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p61.3.4",
+      "section": "P-61.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Accept the covered retained haloform names separately from the substitutive preferred-name path.",
+      "summaryZh": "保留的卤仿名称与取代式 preferred 名路径分开处理。",
+      "priorityNotes": "Retained-name eligibility does not replace substitutive PIN handling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p64.1.1",
+      "section": "P-64.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify ketone centers by the covered carbonyl-center definition and reject terminal aldehyde-like cases.",
+      "summaryZh": "按本节羰基中心定义识别酮，排除末端醛式情形。",
+      "priorityNotes": "Functional-class definition before suffix generation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p22.1.1",
+      "section": "P-22.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Execute the monocyclic hydrocarbons rule family for the covered section with explicit construction, parsing or validation boundaries.",
+      "summaryZh": "???? P-22.1.1 ? monocyclic-hydrocarbons ???????????? IUPAC ??????????????",
+      "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p22.1.2",
+      "section": "P-22.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Execute the monocyclic hydrocarbons rule family for the covered section with explicit construction, parsing or validation boundaries.",
+      "summaryZh": "???? P-22.1.2 ? monocyclic-hydrocarbons ???????????? IUPAC ??????????????",
+      "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p23.2.2",
+      "section": "P-23.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Execute the cyclic von baeyer hydrocarbons rule family for the covered section with explicit construction, parsing or validation boundaries.",
+      "summaryZh": "???? P-23.2.2 ? cyclic-von-baeyer-hydrocarbons ???????????? IUPAC ??????????????",
+      "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p23.2.3",
+      "section": "P-23.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Execute the cyclic von baeyer hydrocarbons rule family for the covered section with explicit construction, parsing or validation boundaries.",
+      "summaryZh": "???? P-23.2.3 ? cyclic-von-baeyer-hydrocarbons ???????????? IUPAC ??????????????",
+      "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p24.2.1",
+      "section": "P-24.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Execute the monospiro hydrocarbons rule family for the covered section with explicit construction, parsing or validation boundaries.",
+      "summaryZh": "???? P-24.2.1 ? monospiro-hydrocarbons ???????????? IUPAC ??????????????",
+      "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.1",
+      "section": "P-31.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply ene/yne unsaturation endings, locants, and multiplicative endings through the public hydrocarbon naming boundary.",
+      "summaryZh": "????? C/H ???????? P-31.1.1?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.2",
+      "section": "P-31.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse the covered acyclic unsaturated parent hydride slice through the public graph/name API.",
+      "summaryZh": "????? C/H ???????? P-31.1.2?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.3",
+      "section": "P-31.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse covered monocyclic unsaturated parent hydrides with cyclic multiple-bond locants.",
+      "summaryZh": "????? C/H ???????? P-31.1.3?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.4",
+      "section": "P-31.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse covered bicyclic von Baeyer unsaturated parent hydrides with simple multiple-bond locants.",
+      "summaryZh": "????? C/H ???????? P-31.1.4?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-44.3.2",
+      "section": "P-44.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select the longest covered acyclic parent chain before applying unsaturation and prefix locants.",
+      "summaryZh": "????? C/H ???????? P-44.3.2?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-44.4.1.1",
+      "section": "P-44.4.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When equal-length covered parent chains compete, retain candidates with the greater number of multiple bonds.",
+      "summaryZh": "????? C/H ???????? P-44.4.1.1?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.2.1",
+      "section": "P-45.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select the parent candidate that gives the maximum number of simple substituent groups cited as prefixes in the current alkane slice.",
+      "summaryZh": "?????????????????????????????",
+      "priorityNotes": "Parent-chain candidate ranking after longest-chain filtering.",
+      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
+    },
+    {
+      "id": "en.p45.2.2",
+      "section": "P-45.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choose the lower locant set for simple substituent prefixes after parent candidates are otherwise tied.",
+      "summaryZh": "??????????????????????????",
+      "priorityNotes": "Locant-set tie-break for simple alkyl prefixes.",
+      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
+    },
+    {
+      "id": "en.p45.2.3",
+      "section": "P-45.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When prefix locant sets remain equal, compare locants in prefix citation order for the current simple alkyl-prefix slice.",
+      "summaryZh": "???????????????????????????????????",
+      "priorityNotes": "Citation-order tie-break after equal locant sets.",
+      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
+    },
+    {
+      "id": "en.p14.3.5",
+      "section": "P-14.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select the lowest locant set for the current bounded haloalkane prefix-numbering slice.",
+      "summaryZh": "????????????????????????",
+      "priorityNotes": "General lowest-locant rule applied through the haloalkane slice.",
+      "conflictNotes": "No conflict recorded; broader suffix and heteroatom interactions remain unpromoted."
+    },
+    {
+      "id": "en.p61.3.1",
+      "section": "P-61.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Express standard-valence halogen atoms as bromo, chloro, fluoro, or iodo prefixes in the current haloalkane preferred-name slice.",
+      "summaryZh": "?????????????????????? bromo/chloro/fluoro/iodo ???",
+      "priorityNotes": "Halogen prefix realization before locant ordering.",
+      "conflictNotes": "Functional-class alternatives remain explicitly outside this preferred-name slice."
+    },
+    {
+      "id": "en.p61.11.1",
+      "section": "P-61.11.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Assign low locants as one combined set for the current simple haloalkane prefix slice.",
+      "summaryZh": "??????????????????????????????????",
+      "priorityNotes": "Overall prefix-locant set ranking.",
+      "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
+    },
+    {
+      "id": "en.p61.11.2",
+      "section": "P-61.11.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "If the overall prefix locant set is tied, give the lower locant to the prefix cited first in the current haloalkane slice.",
+      "summaryZh": "????????????????????????????????????????",
+      "priorityNotes": "First-cited-prefix tie-break after equal overall locant sets.",
+      "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
+    }
   ]
 }

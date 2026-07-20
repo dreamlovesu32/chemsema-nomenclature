@@ -41,13 +41,19 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     ),
     rule("en.iupac2013.p15.1.7.1", "P-15.1.7.1", RuleDirection::Both),
     rule("en.iupac2013.p22.1.1", "P-22.1", RuleDirection::Both),
-    rule("en.iupac2013.p23.2.2", "P-23.2.2", RuleDirection::Both),
-    rule("en.iupac2013.p23.2.3", "P-23.2.3", RuleDirection::Both),
-    rule("en.iupac2013.p24.2.1", "P-24.2.1", RuleDirection::Both),
-    rule("en.iupac2013.p31.1.1.1", "P-31.1.1", RuleDirection::Both),
-    rule("en.iupac2013.p31.1.2.2.1", "P-31.1.2", RuleDirection::Both),
-    rule("en.iupac2013.p31.1.3", "P-31.1.3", RuleDirection::Both),
-    rule("en.iupac2013.p31.1.4.1", "P-31.1.4", RuleDirection::Both),
+    verified_rule(
+        "en.iupac2013.p22.1.1.strict",
+        "P-22.1.1",
+        RuleDirection::Both,
+    ),
+    verified_rule("en.iupac2013.p22.1.2", "P-22.1.2", RuleDirection::Both),
+    verified_rule("en.iupac2013.p23.2.2", "P-23.2.2", RuleDirection::Both),
+    verified_rule("en.iupac2013.p23.2.3", "P-23.2.3", RuleDirection::Both),
+    verified_rule("en.iupac2013.p24.2.1", "P-24.2.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p31.1.1.1", "P-31.1.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p31.1.2.2.1", "P-31.1.2", RuleDirection::Both),
+    verified_rule("en.iupac2013.p31.1.3", "P-31.1.3", RuleDirection::Both),
+    verified_rule("en.iupac2013.p31.1.4.1", "P-31.1.4", RuleDirection::Both),
     rule(
         "en.iupac2013.p32.1.1",
         "P-32.1.1",
@@ -58,16 +64,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-44.1.2.2",
         RuleDirection::StructureToName,
     ),
-    rule(
-        "en.iupac2013.p44.3.2",
-        "P-44.3.2",
-        RuleDirection::StructureToName,
-    ),
-    rule(
-        "en.iupac2013.p44.4.1.1",
-        "P-44.4.1.1",
-        RuleDirection::StructureToName,
-    ),
+    verified_rule("en.iupac2013.p44.3.2", "P-44.3.2", RuleDirection::Both),
+    verified_rule("en.iupac2013.p44.4.1.1", "P-44.4.1.1", RuleDirection::Both),
     rule(
         "en.iupac2013.p44.4.1.2",
         "P-44.4.1.2",
@@ -78,21 +76,9 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-45.2",
         RuleDirection::StructureToName,
     ),
-    rule(
-        "en.iupac2013.p45.2.1",
-        "P-45.2.1",
-        RuleDirection::StructureToName,
-    ),
-    rule(
-        "en.iupac2013.p45.2.2",
-        "P-45.2.2",
-        RuleDirection::StructureToName,
-    ),
-    rule(
-        "en.iupac2013.p45.2.3",
-        "P-45.2.3",
-        RuleDirection::StructureToName,
-    ),
+    verified_rule("en.iupac2013.p45.2.1", "P-45.2.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p45.2.2", "P-45.2.2", RuleDirection::Both),
+    verified_rule("en.iupac2013.p45.2.3", "P-45.2.3", RuleDirection::Both),
     rule(
         "en.iupac2013.p46.1",
         "P-46.1",
@@ -158,16 +144,18 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-31, P-63.1.2, P-64.2.2, P-65.1, P-66.6",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.3.1.halogen-prefix",
         "P-61.3.1",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p14.3.5.halogen-locants",
         "P-14.3.5",
         RuleDirection::Both,
     ),
+    verified_rule("en.iupac2013.p61.11.1", "P-61.11.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p61.11.2", "P-61.11.2", RuleDirection::Both),
     verified_rule(
         "en.iupac2013.p61.3.4.haloform-retained",
         "P-61.3.4",

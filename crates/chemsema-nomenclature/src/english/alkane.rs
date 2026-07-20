@@ -196,7 +196,7 @@ pub(super) fn name_acyclic_hydrocarbon(
         },
         RuleDecision {
             rule_id: "en.iupac2013.p31.1.1.1".into(),
-            source_section: "P-31.1.1.1-P-31.1.1.2".into(),
+            source_section: "P-31.1.1".into(),
             summary: format!(
                 "assigned multiple-bond locants {:?}, with double-bond locants {:?}",
                 winner.multiple_locants, winner.double_locants

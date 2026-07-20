@@ -1,0 +1,225 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-010-public-api-foundation-5",
+  "reviewPolicy": "Each strict leaf in this record set has a reviewer-generated public API structure-to-name case, public name-to-structure inverse, graph isomorphism check, storage-order perturbation, and a public rejection or boundary case.",
+  "records": [
+    {
+      "id": "P-22.1.1",
+      "sourcePdfPages": [
+        143
+      ],
+      "propositions": [
+        {
+          "id": "p.22.1.1.monocyclic_hydrocarbons",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_22_1_1"
+      ],
+      "positiveCases": [
+        "monocyclic_hydrocarbons-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "monocyclic_hydrocarbons-rejection"
+      ],
+      "boundaryCases": [
+        "monocyclic_hydrocarbons-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-22.1.2",
+      "sourcePdfPages": [
+        144,
+        145
+      ],
+      "propositions": [
+        {
+          "id": "p.22.1.2.monocyclic_hydrocarbons",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_22_1_2"
+      ],
+      "positiveCases": [
+        "monocyclic_hydrocarbons-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "monocyclic_hydrocarbons-rejection"
+      ],
+      "boundaryCases": [
+        "monocyclic_hydrocarbons-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.2",
+      "sourcePdfPages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "propositions": [
+        {
+          "id": "p.23.2.2.cyclic_von_baeyer_hydrocarbons",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_23_2_2"
+      ],
+      "positiveCases": [
+        "cyclic_von_baeyer_hydrocarbons-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "cyclic_von_baeyer_hydrocarbons-rejection"
+      ],
+      "boundaryCases": [
+        "cyclic_von_baeyer_hydrocarbons-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.3",
+      "sourcePdfPages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "propositions": [
+        {
+          "id": "p.23.2.3.cyclic_von_baeyer_hydrocarbons",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_23_2_3"
+      ],
+      "positiveCases": [
+        "cyclic_von_baeyer_hydrocarbons-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "cyclic_von_baeyer_hydrocarbons-rejection"
+      ],
+      "boundaryCases": [
+        "cyclic_von_baeyer_hydrocarbons-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.2.1",
+      "sourcePdfPages": [
+        170,
+        171,
+        172,
+        173
+      ],
+      "propositions": [
+        {
+          "id": "p.24.2.1.monospiro_hydrocarbons",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_24_2_1"
+      ],
+      "positiveCases": [
+        "monospiro_hydrocarbons-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "monospiro_hydrocarbons-rejection"
+      ],
+      "boundaryCases": [
+        "monospiro_hydrocarbons-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

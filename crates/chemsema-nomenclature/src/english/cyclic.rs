@@ -192,18 +192,28 @@ fn name_monocycle(
             feature: "unsupported substituent attached to monocyclic parent".into(),
             rule_area: "P-29/P-32 substituent nomenclature".into(),
         })?;
-    let mut decisions = vec![
-        RuleDecision {
-            rule_id: "en.iupac2013.p44.1.2.2".into(),
-            source_section: "P-44.1.2.2".into(),
-            summary: format!("selected the {}-carbon ring in preference to attached chains", core.len()),
-        },
-        RuleDecision {
+    let mut decisions = vec![RuleDecision {
+        rule_id: "en.iupac2013.p44.1.2.2".into(),
+        source_section: "P-44.1.2.2".into(),
+        summary: format!(
+            "selected the {}-carbon ring in preference to attached chains",
+            core.len()
+        ),
+    }];
+    if winner.rendered_name == "benzene" {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p22.1.2".into(),
+            source_section: "P-22.1.2".into(),
+            summary: "selected the retained benzene parent for the covered six-membered monocycle"
+                .into(),
+        });
+    } else {
+        decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p22.1.1".into(),
-            source_section: "P-22.1.1-P-22.1.2".into(),
-            summary: "formed a monocyclic hydrocarbon parent using the cyclo prefix or retained benzene name".into(),
-        },
-    ];
+            source_section: "P-22.1.1".into(),
+            summary: "formed a monocyclic hydrocarbon parent with the cyclo prefix".into(),
+        });
+    }
     if !winner.multiple_locants.is_empty() {
         decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p31.1.3".into(),
@@ -781,7 +791,7 @@ fn name_bicyclo(
     if !winner.multiple_locants.is_empty() {
         decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p31.1.4.1".into(),
-            source_section: "P-31.1.4.1".into(),
+            source_section: "P-31.1.4".into(),
             summary: format!(
                 "assigned simple von Baeyer multiple-bond locants {:?}",
                 winner.multiple_locants

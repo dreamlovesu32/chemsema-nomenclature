@@ -176,6 +176,25 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - `RuleStatus::Implemented` is the default for registered executable helpers. `Verified` must be
   written explicitly and is valid only for a leaf present in evidence-v2. Never restore an automatic
   verified constructor.
+- A Blue Book leaf may be promoted to strict `Verified` only when each implemented normative
+  proposition has at least one reviewer-generated case that exercises the public naming API from a
+  real structure (`NomenclatureEngine::name_graph`, `structure_to_name`, or `name_smiles`). The test
+  must assert the expected systematic/preferred name, not merely that an internal helper renders
+  something nonempty.
+- For bidirectional leaves, the same evidence must parse the generated or expected name through the
+  public name API (`NomenclatureEngine::parse_name` or `name_to_structure`) and verify graph
+  isomorphism against the original `ChemicalGraphV1`. A forward-only helper, descriptor parser, AST
+  roundtrip, rule-card lookup, or registry assertion is insufficient for `Verified`.
+- Every verified rule case must include a boundary or rejection case through a public API when the
+  rule has any meaningful invalid, nonpreferred, reversed-order, or out-of-scope form. For graph
+  rules, at least one atom/bond id or storage-order perturbation must preserve the selected name.
+- Normative examples from the book are preferred gold anchors, but they are not a complete software
+  test suite. When the book does not provide a sufficient boundary, add an independently generated
+  synthetic case and label it as generated evidence in the evidence record. Never present generated
+  cases as copied source examples.
+- If a leaf cannot yet be triggered through the public API, keep it `Implemented`, `Partial`, or
+  `unsupported` in the coverage records. Internal primitive coverage may be valuable, but it does
+  not increase the strict Blue Book denominator score.
 - The CCS 2017 denominator must be frozen independently from its own document before any Chinese
   normative percentage is reported. Never reuse the English section count or infer Chinese coverage.
 - Engineering maturity, roadmap stages, passing-test rates, molecule counts, code volume, reviewed

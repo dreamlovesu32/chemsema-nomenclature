@@ -1,0 +1,287 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-012-public-api-prefix-locants-7",
+  "reviewPolicy": "Each strict leaf in this record set has a reviewer-generated public API structure-to-name case, public name-to-structure inverse, graph isomorphism check, storage-order perturbation, and a public rejection or boundary case. The batch is limited to the current simple hydrocarbon and standard-valence haloalkane prefix/locant slice; complex substituent, functional-class, heteroatom, ring, and senior suffix interactions remain outside this promotion.",
+  "records": [
+    {
+      "id": "P-45.2.1",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "propositions": [
+        {
+          "id": "p.45.2.1.maximum_prefix_count",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_45_2_1"
+      ],
+      "positiveCases": [
+        "simple-branched-alkane-maximum-prefix-count; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "nonpreferred-parent-prefix-count-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-45.2.2",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "propositions": [
+        {
+          "id": "p.45.2.2.lower_prefix_locant_set",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_45_2_2"
+      ],
+      "positiveCases": [
+        "simple-branched-alkane-lower-prefix-locant-set; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "higher-prefix-locant-set-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-45.2.3",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "propositions": [
+        {
+          "id": "p.45.2.3.citation_order_locants",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_45_2_3"
+      ],
+      "positiveCases": [
+        "simple-branched-alkane-citation-order-tie-break; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "citation-order-reversed-locants-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-14.3.5",
+      "sourcePdfPages": [
+        102,
+        103
+      ],
+      "propositions": [
+        {
+          "id": "p.14.3.5.lowest_locant_set",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_14_3_5"
+      ],
+      "positiveCases": [
+        "haloalkane-lowest-locant-set; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "higher-numbering-preferred-name-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-61.3.1",
+      "sourcePdfPages": [
+        500,
+        501
+      ],
+      "propositions": [
+        {
+          "id": "p.61.3.1.standard_valence_halogen_prefixes",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_61_3_1"
+      ],
+      "positiveCases": [
+        "standard-valence-dihaloalkane-prefixes; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsupported-pseudohalogen-prefix-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-61.11.1",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "propositions": [
+        {
+          "id": "p.61.11.1.locants_as_one_set",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_61_11_1"
+      ],
+      "positiveCases": [
+        "haloalkane-locants-as-one-set; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "higher-overall-prefix-locant-set-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-61.11.2",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "propositions": [
+        {
+          "id": "p.61.11.2.first_cited_prefix_tie_break",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en012_public_api_prefix_locants_seven.rs::evidence_v2_p_61_11_2"
+      ],
+      "positiveCases": [
+        "haloalkane-first-cited-prefix-tie-break; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "first-cited-prefix-reversed-name-rejected"
+      ],
+      "boundaryCases": [
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

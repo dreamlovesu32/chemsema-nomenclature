@@ -194,6 +194,16 @@ pub fn name_halogen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
                 source_section: "P-14.3.5".into(),
                 summary: "selected the longest carbon parent, maximum prefix count, and lower prefix locant sequence".into(),
             },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.11.1".into(),
+                source_section: "P-61.11.1".into(),
+                summary: "treated all simple prefixes as one locant set when choosing the lower numbering".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.11.2".into(),
+                source_section: "P-61.11.2".into(),
+                summary: "used prefix citation order as the tie-break after the overall locant set was equal".into(),
+            },
         ],
         warnings: vec![
             "P-61.3.1 functional-class alternatives are outside this preferred-name slice".into(),

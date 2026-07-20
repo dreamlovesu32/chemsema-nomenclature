@@ -1,0 +1,251 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-011-public-api-unsaturation-parent-selection-6",
+  "reviewPolicy": "Each strict leaf in this record set has a reviewer-generated public API structure-to-name case, public name-to-structure inverse, graph isomorphism check, storage-order perturbation, and a public rejection or boundary case. The batch is limited to the currently public C/H hydrocarbon parent-hydride slice and does not promote unsupported spiro, phane, ring-assembly, or polycyclic subdomains.",
+  "records": [
+    {
+      "id": "P-31.1.1",
+      "sourcePdfPages": [
+        315
+      ],
+      "propositions": [
+        {
+          "id": "p.31.1.1.unsaturated_parent_hydrides",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en011_public_api_unsaturation_six.rs::evidence_v2_p_31_1_1"
+      ],
+      "positiveCases": [
+        "unsaturated-parent-hydrides-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsaturated-parent-hydrides-rejection"
+      ],
+      "boundaryCases": [
+        "unsaturated-parent-hydrides-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-31.1.2",
+      "sourcePdfPages": [
+        315,
+        316
+      ],
+      "propositions": [
+        {
+          "id": "p.31.1.2.unsaturated_parent_hydrides",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en011_public_api_unsaturation_six.rs::evidence_v2_p_31_1_2"
+      ],
+      "positiveCases": [
+        "unsaturated-parent-hydrides-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsaturated-parent-hydrides-rejection"
+      ],
+      "boundaryCases": [
+        "unsaturated-parent-hydrides-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-31.1.3",
+      "sourcePdfPages": [
+        317
+      ],
+      "propositions": [
+        {
+          "id": "p.31.1.3.unsaturated_parent_hydrides",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en011_public_api_unsaturation_six.rs::evidence_v2_p_31_1_3"
+      ],
+      "positiveCases": [
+        "unsaturated-parent-hydrides-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsaturated-parent-hydrides-rejection"
+      ],
+      "boundaryCases": [
+        "unsaturated-parent-hydrides-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-31.1.4",
+      "sourcePdfPages": [
+        319,
+        320
+      ],
+      "propositions": [
+        {
+          "id": "p.31.1.4.unsaturated_parent_hydrides",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en011_public_api_unsaturation_six.rs::evidence_v2_p_31_1_4"
+      ],
+      "positiveCases": [
+        "unsaturated-parent-hydrides-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsaturated-parent-hydrides-rejection"
+      ],
+      "boundaryCases": [
+        "unsaturated-parent-hydrides-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.3.2",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "propositions": [
+        {
+          "id": "p.44.3.2.unsaturated_parent_selection",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en011_public_api_unsaturation_six.rs::evidence_v2_p_44_3_2"
+      ],
+      "positiveCases": [
+        "unsaturated-parent-selection-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsaturated-parent-selection-rejection"
+      ],
+      "boundaryCases": [
+        "unsaturated-parent-selection-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.1",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "propositions": [
+        {
+          "id": "p.44.4.1.1.unsaturated_parent_selection",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en011_public_api_unsaturation_six.rs::evidence_v2_p_44_4_1_1"
+      ],
+      "positiveCases": [
+        "unsaturated-parent-selection-positive; public-api-structure-to-name"
+      ],
+      "negativeCases": [
+        "unsaturated-parent-selection-rejection"
+      ],
+      "boundaryCases": [
+        "unsaturated-parent-selection-boundary",
+        "public-api-name-to-structure-isomorphism",
+        "atom-and-bond-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}
