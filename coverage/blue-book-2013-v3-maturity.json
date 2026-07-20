@@ -7,7 +7,8 @@
     "coverage/blue-book-2013-v3-sections.json",
     "coverage/blue-book-2013-v3-phase1-audit.json",
     "coverage/rule-cards/en-iupac-blue-book-2013-v3.json",
-    "coverage/blue-book-2013-v3-evidence-v2.json"
+    "coverage/blue-book-2013-v3-evidence-v2.json",
+    "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json"
   ],
   "policy": "Counts are lower-bound repository signals unless strictlyCertified is true. L2-L7 require further audit before they may be reported as strict whole-leaf maturity.",
   "levels": [
@@ -121,12 +122,12 @@
     },
     {
       "level": "L5-structure-to-name",
-      "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function.",
+      "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function. strictCount records the audited public bidirectional roundtrip ledger and advances with L6/L7 together.",
       "count": 41,
       "denominator": 1098,
       "percent": 3.734,
       "strictlyCertified": false,
-      "strictCount": 0,
+      "strictCount": 41,
       "chapterCounts": {
         "appendices": 0,
         "P-1": 1,
@@ -143,12 +144,12 @@
     },
     {
       "level": "L6-name-to-structure",
-      "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function.",
+      "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function. strictCount records the audited public bidirectional roundtrip ledger and advances with L5/L7 together.",
       "count": 85,
       "denominator": 1098,
       "percent": 7.741,
       "strictlyCertified": false,
-      "strictCount": 0,
+      "strictCount": 41,
       "chapterCounts": {
         "appendices": 0,
         "P-1": 37,
@@ -165,12 +166,12 @@
     },
     {
       "level": "L7-roundtrip-verified",
-      "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. This is a lower-bound signal and must be tightened to public API graph roundtrip in the next audit.",
+      "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. strictCount records the audited public bidirectional roundtrip ledger.",
       "count": 41,
       "denominator": 1098,
       "percent": 3.734,
       "strictlyCertified": false,
-      "strictCount": 0,
+      "strictCount": 41,
       "chapterCounts": {
         "appendices": 0,
         "P-1": 1,

@@ -128,6 +128,29 @@ def main():
     structure_to_name_ids = {record["id"] for record in records if has_structure_to_name(record)}
     name_to_structure_ids = {record["id"] for record in records if has_name_to_structure(record)}
     roundtrip_ids = structure_to_name_ids & name_to_structure_ids
+    l5_l7_roundtrip_path = ROOT / "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json"
+    l5_l7_roundtrip_ids: set[str] = set()
+    if l5_l7_roundtrip_path.exists():
+        l5_l7_roundtrip = load_json(l5_l7_roundtrip_path)
+        l5_l7_roundtrip_ids = {
+            record["id"]
+            for record in l5_l7_roundtrip["records"]
+            if record.get("maturityLevels") == [
+                "L5-structure-to-name",
+                "L6-name-to-structure",
+                "L7-roundtrip-verified",
+            ]
+            and record.get("runtimeStatus") == "public-bidirectional-roundtrip-tested"
+            and "structure_to_name" in record.get("publicEntryPoints", [])
+            and "name_to_structure" in record.get("publicEntryPoints", [])
+            and record.get("expectedName")
+            and record.get("sectionCitation") == record.get("id")
+            and record.get("testRefs")
+            and record.get("countsForEvidenceV2") is False
+            and record.get("countsForStrictL5") is True
+            and record.get("countsForStrictL6") is True
+            and record.get("countsForStrictL7") is True
+        }
 
     levels = [
         {
@@ -180,32 +203,32 @@ def main():
         },
         {
             "level": "L5-structure-to-name",
-            "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function.",
+            "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function. strictCount records the audited public bidirectional roundtrip ledger and advances with L6/L7 together.",
             "count": len(structure_to_name_ids),
             "denominator": len(leaf_ids),
             "percent": round(len(structure_to_name_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
-            "strictCount": 0,
+            "strictCount": len(l5_l7_roundtrip_ids),
             "ids": sorted(structure_to_name_ids),
         },
         {
             "level": "L6-name-to-structure",
-            "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function.",
+            "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function. strictCount records the audited public bidirectional roundtrip ledger and advances with L5/L7 together.",
             "count": len(name_to_structure_ids),
             "denominator": len(leaf_ids),
             "percent": round(len(name_to_structure_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
-            "strictCount": 0,
+            "strictCount": len(l5_l7_roundtrip_ids),
             "ids": sorted(name_to_structure_ids),
         },
         {
             "level": "L7-roundtrip-verified",
-            "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. This is a lower-bound signal and must be tightened to public API graph roundtrip in the next audit.",
+            "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. strictCount records the audited public bidirectional roundtrip ledger.",
             "count": len(roundtrip_ids),
             "denominator": len(leaf_ids),
             "percent": round(len(roundtrip_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
-            "strictCount": 0,
+            "strictCount": len(l5_l7_roundtrip_ids),
             "ids": sorted(roundtrip_ids),
         },
     ]
@@ -220,6 +243,7 @@ def main():
             "coverage/blue-book-2013-v3-phase1-audit.json",
             "coverage/rule-cards/en-iupac-blue-book-2013-v3.json",
             "coverage/blue-book-2013-v3-evidence-v2.json",
+            "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json",
         ],
         "policy": (
             "Counts are lower-bound repository signals unless strictlyCertified is true. "

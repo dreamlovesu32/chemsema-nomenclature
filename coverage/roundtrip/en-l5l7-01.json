@@ -1,0 +1,598 @@
+{
+  "schema": "chemsema-nomenclature/l5-l7-public-roundtrip-batch/1",
+  "id": "en-l5l7-01",
+  "records": [
+    {
+      "id": "P-21.1.1",
+      "title": "Mononuclear parent hydrides with standard bonding numbers",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "phosphane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-21.1.1",
+      "sourcePdfPages": [
+        139,
+        140,
+        141
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_1_1"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-21.1.2",
+      "title": "Mononuclear parent hydrides with nonstandard bonding numbers",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "?5-phosphane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-21.1.2",
+      "sourcePdfPages": [
+        141
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_1_2"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-21.2.1",
+      "title": "Hydrocarbons",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "heptacontane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-21.2.1",
+      "sourcePdfPages": [
+        141,
+        142
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en013_public_api_parent_hydride_hydrocarbons.rs::evidence_v2_p_21_2_1"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-21.2.2",
+      "title": "Homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "pentasilane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-21.2.2",
+      "sourcePdfPages": [
+        142
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_2_2"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-21.2.3",
+      "title": "Heterogenous acyclic parent hydrides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "7,10-dioxa-2-thia-4-silaundecane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-21.2.3",
+      "sourcePdfPages": [
+        142,
+        143
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_2_3"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-21.2.4",
+      "title": "Acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2?6,5?4-hexasulfane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-21.2.4",
+      "sourcePdfPages": [
+        143
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en014_public_api_p21_parent_hydrides.rs::evidence_v2_p_21_2_4"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.1.1",
+      "title": "Saturated monocyclic hydrocarbons",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "cyclohexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-22.1.1",
+      "sourcePdfPages": [
+        143
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_22_1_1"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.1.2",
+      "title": "Unsubstituted monocyclic hydrocarbon polyenes",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "benzene",
+      "nameKind": "Retained",
+      "sectionCitation": "P-22.1.2",
+      "sourcePdfPages": [
+        144,
+        145
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_22_1_2"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.1.3",
+      "title": "Parent hydrocarbons having retained names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "toluene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-22.1.3",
+      "sourcePdfPages": [
+        145,
+        146
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en015_public_api_p22_ring_parents.rs::evidence_v2_p_22_1_3"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.2.1",
+      "title": "Retained names of heteromonocycles",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "pyridine",
+      "nameKind": "Retained",
+      "sectionCitation": "P-22.2.1",
+      "sourcePdfPages": [
+        146,
+        147,
+        148,
+        149
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en015_public_api_p22_ring_parents.rs::evidence_v2_p_22_2_1"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.2.2",
+      "title": "Heteromonocyclic parent hydrides with 3-10 membered rings (Hantzsch-Widman names)",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "oxetane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-22.2.2",
+      "sourcePdfPages": [
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en015_public_api_p22_ring_parents.rs::evidence_v2_p_22_2_2"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.2.3",
+      "title": "Heteromonocyclic parent hydrides named by skeletal replacement (‘a’) nomenclature",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "thiacyclododecane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-22.2.3",
+      "sourcePdfPages": [
+        153,
+        154
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en015_public_api_p22_ring_parents.rs::evidence_v2_p_22_2_3"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.2.4",
+      "title": "Heteromonocycles with eleven or more members with the maximum number of noncumulative double bonds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2H-1,2-oxaazacyclotetradecine",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-22.2.4",
+      "sourcePdfPages": [
+        154,
+        155
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en015_public_api_p22_ring_parents.rs::evidence_v2_p_22_2_4"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.2.5",
+      "title": "Homogeneous monocyclic parent hydrides other than boron hydrides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "cyclododecasilane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-22.2.5",
+      "sourcePdfPages": [
+        155
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_22_2_5"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-22.2.6",
+      "title": "Heteromonocyclic parent hydrides composed of repeating heterounits",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "cycloheptasiloxane",
+      "nameKind": "Systematic",
+      "sectionCitation": "P-22.2.6",
+      "sourcePdfPages": [
+        155,
+        156
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_22_2_6"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-23.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "tricyclo[5.1.1.1?,?]decane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-23.0",
+      "sourcePdfPages": [
+        157
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_0"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-23.2.2",
+      "title": "Naming bicyclic alicyclic hydrocarbons",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "bicyclo[3.2.1]octane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-23.2.2",
+      "sourcePdfPages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_23_2_2"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-23.2.3",
+      "title": "Numbering bicyclic alicyclic hydrocarbons",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "bicyclo[4.2.1]nonane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-23.2.3",
+      "sourcePdfPages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en010_public_api_five.rs::evidence_v2_p_23_2_3"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-23.3.1",
+      "title": "Heterogeneous heterocyclic von Baeyer systems",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "3-oxabicyclo[3.2.1]octane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-23.3.1",
+      "sourcePdfPages": [
+        169,
+        170
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_3_1"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-23.3.2",
+      "title": "When there is a choice for numbering",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2-oxa-3-azabicyclo[3.2.1]octane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-23.3.2",
+      "sourcePdfPages": [
+        170,
+        171
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_3_2"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    }
+  ]
+}

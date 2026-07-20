@@ -992,23 +992,38 @@ fn render_result(
         OxygenFunctionClass::CarboxylicAcid => "P-65.1",
         OxygenFunctionClass::Aldehyde => "P-66.6",
     };
+    let mut decisions = vec![RuleDecision {
+        rule_id: "en.iupac2013.parent.unbranched-functional-chain".into(),
+        source_section: "P-44".into(),
+        summary:
+            "selected and numbered the unbranched carbon parent for lowest characteristic-group locants"
+                .into(),
+    }];
+    if class == OxygenFunctionClass::Ketone {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-64.1.1".into(),
+            source_section: "P-64.1.1".into(),
+            summary:
+                "recognized a nonterminal carbonyl carbon attached to two carbon residues as a ketone center"
+                    .into(),
+        });
+    }
+    decisions.push(RuleDecision {
+        rule_id: format!("en.iupac2013.oxygen.{class:?}").to_lowercase(),
+        source_section: section.into(),
+        summary: "classified the oxygen motif and applied its suffix or preferred retained name"
+            .into(),
+    });
     Ok(NamingResult {
         name,
         language: NamingLanguage::English,
-        kind: if retained.is_some() { NameKind::Retained } else { NameKind::Preferred },
+        kind: if retained.is_some() {
+            NameKind::Retained
+        } else {
+            NameKind::Preferred
+        },
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.parent.unbranched-functional-chain".into(),
-                source_section: "P-44".into(),
-                summary: "selected and numbered the unbranched carbon parent for lowest characteristic-group locants".into(),
-            },
-            RuleDecision {
-                rule_id: format!("en.iupac2013.oxygen.{class:?}").to_lowercase(),
-                source_section: section.into(),
-                summary: "classified the oxygen motif and applied its suffix or preferred retained name".into(),
-            },
-        ],
+        decisions,
         warnings: Vec::new(),
     })
 }

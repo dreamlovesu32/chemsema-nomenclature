@@ -2,7 +2,8 @@ use chemsema_nomenclature::english::{name_oxygen_compound, parse_oxygen_name};
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::smiles::parse_smiles;
 use chemsema_nomenclature::{
-    EnglishIupac2013Engine, NameKind, NamingLanguage, NomenclatureEngine, SmilesNamingRequest,
+    EnglishIupac2013Engine, NameInput, NameKind, NamingLanguage, NamingOptions, NomenclatureEngine,
+    SmilesNamingRequest, name_to_structure, structure_to_name,
 };
 
 #[test]
@@ -49,6 +50,34 @@ fn public_engine_accepts_oxygen_smiles() {
         })
         .unwrap();
     assert_eq!(result.name, "heptan-3-one");
+}
+
+#[test]
+fn public_roundtrip_cites_p_64_1_1_ketone_definition() {
+    let graph = parse_smiles("CC(=O)CC").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "butan-2-one");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-64.1.1")
+    );
+
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
 }
 
 #[test]

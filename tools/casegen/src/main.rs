@@ -23,11 +23,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate-maturity-report" => validate_blue_book_maturity_report(),
         [command] if command == "validate-l2-l3-digest" => validate_blue_book_l2_l3_digest(),
         [command] if command == "validate-l4-models" => validate_blue_book_l4_models(),
+        [command] if command == "validate-l5-public-api" => validate_blue_book_l5_l7_public_roundtrip(),
+        [command] if command == "validate-l5-l7-public-roundtrip" => {
+            validate_blue_book_l5_l7_public_roundtrip()
+        }
         [command, max_carbons, output] if command == "alkanes" => {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-l5-l7-public-roundtrip | validate-l5-public-api | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -598,6 +602,14 @@ fn validate_blue_book_maturity_report() -> Result<(), Box<dyn std::error::Error>
         if level["count"].as_u64() != Some(ids.len() as u64) {
             return Err(format!("maturity count mismatch for {expected}").into());
         }
+        if !level["strictlyCertified"].as_bool().unwrap_or(false) {
+            let strict_count = level["strictCount"]
+                .as_u64()
+                .ok_or_else(|| format!("maturity level lacks strictCount: {expected}"))?;
+            if strict_count > ids.len() as u64 {
+                return Err(format!("maturity strictCount exceeds count for {expected}").into());
+            }
+        }
         for id in ids {
             let id = id
                 .as_str()
@@ -886,6 +898,269 @@ fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
         records.len(),
         expected_batch_count
     );
+    Ok(())
+}
+
+fn validate_blue_book_l5_l7_public_roundtrip() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    let leaf_by_id: BTreeMap<String, &NormativeSectionRecord> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| (record.id.clone(), record))
+        .collect();
+    if leaf_by_id.len() != 1098 {
+        return Err("invalid L5-L7 public roundtrip denominator".into());
+    }
+
+    let phase1_path = root.join("coverage/blue-book-2013-v3-phase1-audit.json");
+    let phase1: Value = serde_json::from_reader(BufReader::new(File::open(phase1_path)?))?;
+    let phase1_records = phase1["records"]
+        .as_array()
+        .ok_or("Phase 1 audit records must be an array")?;
+    let mut source_pages_by_id = BTreeMap::<String, Vec<usize>>::new();
+    for record in phase1_records {
+        let id = record["id"]
+            .as_str()
+            .ok_or("Phase 1 audit record lacks id")?;
+        let pages = record["sourcePdfPages"]
+            .as_array()
+            .ok_or_else(|| format!("Phase 1 audit record lacks pages: {id}"))?
+            .iter()
+            .map(|page| {
+                page.as_u64()
+                    .ok_or_else(|| format!("invalid source page for {id}"))
+                    .map(|page| page as usize)
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        source_pages_by_id.insert(id.to_string(), pages);
+    }
+
+    let maturity_path = root.join("coverage/blue-book-2013-v3-maturity.json");
+    let maturity: Value = serde_json::from_reader(BufReader::new(File::open(maturity_path)?))?;
+    let l5_signal_ids: BTreeSet<String> = maturity["levelIds"]["L5-structure-to-name"]
+        .as_array()
+        .ok_or("maturity report lacks L5 ids")?
+        .iter()
+        .map(|id| {
+            id.as_str()
+                .ok_or("invalid L5 maturity id")
+                .map(ToOwned::to_owned)
+        })
+        .collect::<Result<_, _>>()?;
+
+    let l6_signal_ids: BTreeSet<String> = maturity["levelIds"]["L6-name-to-structure"]
+        .as_array()
+        .ok_or("maturity report lacks L6 ids")?
+        .iter()
+        .map(|id| {
+            id.as_str()
+                .ok_or("invalid L6 maturity id")
+                .map(ToOwned::to_owned)
+        })
+        .collect::<Result<_, _>>()?;
+    let l7_signal_ids: BTreeSet<String> = maturity["levelIds"]["L7-roundtrip-verified"]
+        .as_array()
+        .ok_or("maturity report lacks L7 ids")?
+        .iter()
+        .map(|id| {
+            id.as_str()
+                .ok_or("invalid L7 maturity id")
+                .map(ToOwned::to_owned)
+        })
+        .collect::<Result<_, _>>()?;
+
+    let path = root.join("coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json");
+    let db: Value = serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    if db["schema"] != "chemsema-nomenclature/l5-l7-public-roundtrip-db/1"
+        || db["catalog"] != "blue-book-2013-v3-sections.json"
+        || db["ruleSet"] != "en-iupac-blue-book-2013-v3"
+        || db["maturityLevels"]
+            != json!([
+                "L5-structure-to-name",
+                "L6-name-to-structure",
+                "L7-roundtrip-verified"
+            ])
+        || !db["completionPolicy"]
+            .as_str()
+            .unwrap_or("")
+            .contains("strict public runtime ledger for L5-L7 together")
+    {
+        return Err("invalid L5-L7 public roundtrip metadata".into());
+    }
+    let records = db["records"]
+        .as_array()
+        .ok_or("L5 public API records must be an array")?;
+    let mut seen = BTreeSet::new();
+    for record in records {
+        validate_l5_l7_public_roundtrip_record(
+            record,
+            &leaf_by_id,
+            &source_pages_by_id,
+            &l5_signal_ids,
+            &l6_signal_ids,
+            &l7_signal_ids,
+        )?;
+        let id = record["id"].as_str().unwrap();
+        if !seen.insert(id.to_string()) {
+            return Err(format!("duplicate L5 public API record: {id}").into());
+        }
+    }
+
+    let mut batch_seen = BTreeSet::new();
+    let batch_files = db["batchFiles"]
+        .as_array()
+        .ok_or("L5 public API batchFiles must be an array")?;
+    if batch_files.is_empty() {
+        return Err("L5-L7 public roundtrip database must list at least one batch".into());
+    }
+    for (index, batch_file) in batch_files.iter().enumerate() {
+        let Some(batch_file) = batch_file.as_str() else {
+            return Err("invalid L5-L7 public roundtrip batch file entry".into());
+        };
+        let batch: Value = serde_json::from_reader(BufReader::new(File::open(
+            root.join("coverage").join(batch_file),
+        )?))?;
+        let expected_id = format!("en-l5l7-{:02}", index + 1);
+        if batch["schema"] != "chemsema-nomenclature/l5-l7-public-roundtrip-batch/1"
+            || batch["id"] != expected_id
+        {
+            return Err(
+                format!("invalid L5-L7 public roundtrip batch metadata: {batch_file}").into(),
+            );
+        }
+        let batch_records = batch["records"]
+            .as_array()
+            .ok_or_else(|| format!("invalid L5-L7 public roundtrip batch records: {batch_file}"))?;
+        if batch_records.is_empty() || (index + 1 < batch_files.len() && batch_records.len() != 20)
+        {
+            return Err(format!("invalid L5-L7 public roundtrip batch size: {batch_file}").into());
+        }
+        for record in batch_records {
+            validate_l5_l7_public_roundtrip_record(
+                record,
+                &leaf_by_id,
+                &source_pages_by_id,
+                &l5_signal_ids,
+                &l6_signal_ids,
+                &l7_signal_ids,
+            )?;
+            let id = record["id"]
+                .as_str()
+                .ok_or_else(|| format!("L5-L7 batch record lacks id: {batch_file}"))?;
+            batch_seen.insert(id.to_string());
+        }
+    }
+    if batch_seen != seen {
+        return Err("L5-L7 public roundtrip batches do not match main database".into());
+    }
+
+    println!(
+        "validated Blue Book L5-L7 public roundtrip ledger: {} strict bidirectional runtime records in {} batches",
+        records.len(),
+        batch_files.len()
+    );
+    Ok(())
+}
+
+fn validate_l5_l7_public_roundtrip_record(
+    record: &Value,
+    leaf_by_id: &BTreeMap<String, &NormativeSectionRecord>,
+    source_pages_by_id: &BTreeMap<String, Vec<usize>>,
+    l5_signal_ids: &BTreeSet<String>,
+    l6_signal_ids: &BTreeSet<String>,
+    l7_signal_ids: &BTreeSet<String>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let id = record["id"]
+        .as_str()
+        .ok_or("L5-L7 public roundtrip record lacks id")?;
+    let Some(section) = leaf_by_id.get(id) else {
+        return Err(format!("L5-L7 public roundtrip references non-leaf section: {id}").into());
+    };
+    if !l5_signal_ids.contains(id) {
+        return Err(format!("L5-L7 record is absent from maturity L5 signal: {id}").into());
+    }
+    if !l6_signal_ids.contains(id) {
+        return Err(format!("L5-L7 record is absent from maturity L6 signal: {id}").into());
+    }
+    if !l7_signal_ids.contains(id) {
+        return Err(format!("L5-L7 record is absent from maturity L7 signal: {id}").into());
+    }
+    if record["title"].as_str() != Some(section.title.as_str())
+        || record["maturityLevels"]
+            != json!([
+                "L5-structure-to-name",
+                "L6-name-to-structure",
+                "L7-roundtrip-verified"
+            ])
+        || record["runtimeStatus"] != "public-bidirectional-roundtrip-tested"
+        || !record["publicEntryPoints"]
+            .as_array()
+            .is_some_and(|items| items.iter().any(|item| item == "structure_to_name"))
+        || !record["publicEntryPoints"]
+            .as_array()
+            .is_some_and(|items| items.iter().any(|item| item == "name_to_structure"))
+        || record["expectedName"].as_str().unwrap_or("").is_empty()
+        || record["sectionCitation"].as_str() != Some(id)
+        || !matches!(
+            record["nameKind"].as_str(),
+            Some("Preferred") | Some("Systematic") | Some("Retained")
+        )
+        || record["countsForEvidenceV2"] != false
+        || record["countsForStrictL5"] != true
+        || record["countsForStrictL6"] != true
+        || record["countsForStrictL7"] != true
+        || record["scopeNote"].as_str().unwrap_or("").is_empty()
+    {
+        return Err(format!("incomplete L5-L7 public roundtrip record: {id}").into());
+    }
+    let expected_pages = source_pages_by_id
+        .get(id)
+        .ok_or_else(|| format!("L5-L7 record lacks Phase 1 page anchor: {id}"))?;
+    let actual_pages = record["sourcePdfPages"]
+        .as_array()
+        .ok_or_else(|| format!("L5-L7 record lacks sourcePdfPages: {id}"))?
+        .iter()
+        .map(|page| {
+            page.as_u64()
+                .ok_or_else(|| format!("invalid L5-L7 source page for {id}"))
+                .map(|page| page as usize)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    if &actual_pages != expected_pages {
+        return Err(format!("L5-L7 record page mismatch: {id}").into());
+    }
+    let test_refs = record["testRefs"]
+        .as_array()
+        .ok_or_else(|| format!("L5-L7 record lacks testRefs: {id}"))?;
+    if test_refs.is_empty() {
+        return Err(format!("L5-L7 record has no tests: {id}").into());
+    }
+    for test_ref in test_refs {
+        let Some(test_ref) = test_ref.as_str() else {
+            return Err(format!("invalid L5-L7 public test ref: {id}").into());
+        };
+        let Some((file, test_name)) = test_ref.split_once("::") else {
+            return Err(format!("L5-L7 test ref lacks test name: {test_ref}").into());
+        };
+        let test_path = workspace_root().join(file);
+        if !test_path.exists() {
+            return Err(format!("L5-L7 test file does not exist: {test_ref}").into());
+        }
+        let test_source = fs::read_to_string(test_path)?;
+        if !test_source.contains(&format!("fn {test_name}"))
+            || !test_source.contains(id)
+            || !test_source.contains("structure_to_name")
+            || !test_source.contains("name_to_structure")
+        {
+            return Err(
+                format!("L5-L7 test ref is not anchored to public roundtrip: {test_ref}").into(),
+            );
+        }
+    }
     Ok(())
 }
 
