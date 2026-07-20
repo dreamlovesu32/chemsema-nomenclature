@@ -9,6 +9,7 @@ use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P61PrefixGroup {
+    Diazo,
     Azido,
     Isocyanato,
     Isocyano,
@@ -17,6 +18,7 @@ pub enum P61PrefixGroup {
 impl P61PrefixGroup {
     fn prefix(self) -> &'static str {
         match self {
+            Self::Diazo => "diazo",
             Self::Azido => "azido",
             Self::Isocyanato => "isocyanato",
             Self::Isocyano => "isocyano",
@@ -25,6 +27,7 @@ impl P61PrefixGroup {
 
     fn section(self) -> &'static str {
         match self {
+            Self::Diazo => "P-61.4",
             Self::Azido => "P-61.7",
             Self::Isocyanato => "P-61.8",
             Self::Isocyano => "P-61.9",
@@ -33,6 +36,7 @@ impl P61PrefixGroup {
 
     fn rule_id(self) -> &'static str {
         match self {
+            Self::Diazo => "en.iupac2013.p61.4.diazo-prefix",
             Self::Azido => "en.iupac2013.p61.7.azido-prefix",
             Self::Isocyanato => "en.iupac2013.p61.8.isocyanato-prefix",
             Self::Isocyano => "en.iupac2013.p61.9.isocyano-prefix",
@@ -45,6 +49,7 @@ struct AttachedPrefix {
     group: P61PrefixGroup,
     parent_carbon: usize,
     group_atoms: Vec<usize>,
+    replaced_hydrogens: u8,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -83,7 +88,7 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
     let groups = find_p61_prefix_groups(graph, &indexed)?;
     if groups.is_empty() {
         return Err(unsupported(
-            "no supported P-61.7/P-61.8/P-61.9 prefix group",
+            "no supported P-61.4/P-61.7/P-61.8/P-61.9 prefix group",
         ));
     }
     let parent = parent_graph_after_removing_groups(graph, &groups)?;
@@ -133,19 +138,33 @@ fn find_p61_prefix_groups(
             continue;
         }
         for &neighbor in &indexed.adjacency[carbon] {
-            if indexed.atoms[neighbor].atomic_number != 7
-                || indexed.bond_kind(carbon, neighbor) != Some(BondKind::Single)
-            {
+            if indexed.atoms[neighbor].atomic_number != 7 {
                 continue;
             }
-            if let Some((group, atoms)) =
-                match_group_from_attached_nitrogen(graph, indexed, carbon, neighbor)
-            {
-                found.push(AttachedPrefix {
-                    group,
-                    parent_carbon: carbon,
-                    group_atoms: atoms,
-                });
+            match indexed.bond_kind(carbon, neighbor) {
+                Some(BondKind::Single) => {
+                    if let Some((group, atoms)) =
+                        match_group_from_attached_nitrogen(graph, indexed, carbon, neighbor)
+                    {
+                        found.push(AttachedPrefix {
+                            group,
+                            parent_carbon: carbon,
+                            group_atoms: atoms,
+                            replaced_hydrogens: 1,
+                        });
+                    }
+                }
+                Some(BondKind::Double) => {
+                    if let Some((group, atoms)) = match_diazo(indexed, carbon, neighbor) {
+                        found.push(AttachedPrefix {
+                            group,
+                            parent_carbon: carbon,
+                            group_atoms: atoms,
+                            replaced_hydrogens: 2,
+                        });
+                    }
+                }
+                _ => {}
             }
         }
     }
@@ -182,6 +201,31 @@ fn match_group_from_attached_nitrogen(
             match_isocyano(indexed, attached_n, middle)
         }
         _ => None,
+    }
+}
+
+fn match_diazo(
+    indexed: &IndexedGraph,
+    parent_carbon: usize,
+    attached_n: usize,
+) -> Option<(P61PrefixGroup, Vec<usize>)> {
+    let terminal: Vec<usize> = indexed.adjacency[attached_n]
+        .iter()
+        .copied()
+        .filter(|node| *node != parent_carbon)
+        .collect();
+    if terminal.len() == 1
+        && indexed.atoms[attached_n].atomic_number == 7
+        && indexed.atoms[attached_n].formal_charge == 1
+        && indexed.atoms[attached_n].implicit_hydrogens == 0
+        && indexed.atoms[terminal[0]].atomic_number == 7
+        && indexed.atoms[terminal[0]].formal_charge == -1
+        && indexed.atoms[terminal[0]].implicit_hydrogens == 0
+        && indexed.bond_kind(attached_n, terminal[0]) == Some(BondKind::Double)
+    {
+        Some((P61PrefixGroup::Diazo, vec![attached_n, terminal[0]]))
+    } else {
+        None
     }
 }
 
@@ -284,7 +328,8 @@ fn parent_graph_after_removing_groups(
         let add_hydrogens = groups
             .iter()
             .filter(|group| group.parent_carbon == index)
-            .count() as u8;
+            .map(|group| group.replaced_hydrogens)
+            .sum::<u8>();
         if parent_carbons.contains(&index) {
             atom.implicit_hydrogens = atom
                 .implicit_hydrogens
@@ -336,17 +381,27 @@ fn attach_group_to_parent(
         return Err(invalid("P-61 prefix locant is outside the parent"));
     }
     let attach_index = placement.locant - 1;
+    let required_hydrogens = match placement.group {
+        P61PrefixGroup::Diazo => 2,
+        _ => 1,
+    };
     if graph.atoms[attach_index].atomic_number != 6
-        || graph.atoms[attach_index].implicit_hydrogens == 0
+        || graph.atoms[attach_index].implicit_hydrogens < required_hydrogens
     {
         return Err(invalid(
             "parent locant has no hydrogen available for P-61 prefix substitution",
         ));
     }
-    graph.atoms[attach_index].implicit_hydrogens -= 1;
+    graph.atoms[attach_index].implicit_hydrogens -= required_hydrogens;
     let attach_id = graph.atoms[attach_index].id.clone();
     let next = graph.atoms.len() + 1;
     match placement.group {
+        P61PrefixGroup::Diazo => {
+            push_atom(graph, next, 7, 1, 0);
+            push_atom(graph, next + 1, 7, -1, 0);
+            push_bond(graph, &attach_id, next, BondKind::Double);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+        }
         P61PrefixGroup::Azido => {
             push_atom(graph, next, 7, 0, 0);
             push_atom(graph, next + 1, 7, 1, 0);
@@ -506,6 +561,7 @@ fn parse_group_token(
     for group in [
         P61PrefixGroup::Isocyanato,
         P61PrefixGroup::Isocyano,
+        P61PrefixGroup::Diazo,
         P61PrefixGroup::Azido,
     ] {
         let token = if locant_count == 1 {
@@ -755,6 +811,6 @@ fn invalid(message: impl Into<String>) -> NamingFailure {
 fn unsupported(feature: impl Into<String>) -> NamingFailure {
     NamingFailure::Unsupported {
         feature: feature.into(),
-        rule_area: "P-61.7/P-61.8/P-61.9 first public prefix slice".into(),
+        rule_area: "P-61.4/P-61.7/P-61.8/P-61.9 first public prefix slice".into(),
     }
 }

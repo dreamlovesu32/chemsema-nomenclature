@@ -132,8 +132,8 @@
       "id": "P-61.4",
       "sourcePdfPages": [504],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -141,7 +141,7 @@
         "negative": ["An azide group attached by N3 must not be parsed as diazo."],
         "boundary": ["A diazo compound with a senior functional parent should keep the senior parent and place diazo as prefix."]
       },
-      "blockers": ["Diazo group recognition, graph validation, and inverse parsing are not implemented."]
+      "blockers": ["A simple-parent diazo public API slice is implemented and tested for diazomethane and 2-diazopropane, but functional parent hydrides, senior characteristic groups, ester examples, and the whole P-61.4 leaf remain incomplete."]
     },
     {
       "id": "P-61.5.1",

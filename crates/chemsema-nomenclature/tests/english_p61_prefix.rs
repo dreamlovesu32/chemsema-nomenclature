@@ -5,6 +5,12 @@ use chemsema_nomenclature::{
 };
 
 #[test]
+fn p61_4_diazo_prefix_public_slice_is_bidirectional() {
+    assert_p61_prefix_roundtrip("P-61.4", "diazomethane");
+    assert_p61_prefix_roundtrip("P-61.4", "2-diazopropane");
+}
+
+#[test]
 fn p61_7_azido_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.7", "azidomethane");
     assert_p61_prefix_roundtrip("P-61.7", "azidoethane");
@@ -41,7 +47,7 @@ fn p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes() {
 
 #[test]
 fn p61_prefix_slice_rejects_adjacent_or_older_functional_class_names() {
-    assert!(parse_p61_prefix_name("diazomethane").is_err());
+    assert!(parse_p61_prefix_name("methyl diazo").is_err());
     assert!(parse_p61_prefix_name("methyl azide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanate").is_err());
