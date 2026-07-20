@@ -1227,6 +1227,71 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p22.1.3",
+      "section": "P-22.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Recognize retained monocyclic hydrocarbon parent names toluene, the three xylene locant isomers, and mesitylene; preferred retained parents take priority over substitutive methylbenzene-style output in the public graph API.",
+      "summaryZh": "识别英文 retained 单环烃母体名称 toluene、三个 xylene 位次异构体和 mesitylene；在公共图命名 API 中，preferred retained parent 优先于 methylbenzene 类取代式输出。中文 retained/俗名体系不继承英文规则。",
+      "priorityNotes": "Toluene and xylene entries are exposed as NameKind::Preferred; mesitylene is exposed as NameKind::Retained. P-22.1.3 is checked before the generic substitutive hydrocarbon dispatcher for Preferred/Retained modes.",
+      "conflictNotes": "Resolved priority conflict: toluene must not be silently downgraded to methylbenzene when the retained parent is the supported preferred parent."
+    },
+    {
+      "id": "en.p22.2.1",
+      "section": "P-22.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Recognize the retained heteromonocycle catalog implemented in the English P-22.2.1 module and roundtrip every catalog name through the public Retained API mode.",
+      "summaryZh": "识别英文 P-22.2.1 模块中的 retained heteromonocycle catalog，并通过公共 Retained API 模式对 catalog 内每个名称做双向闭环。中文杂环保留名体系独立处理。",
+      "priorityNotes": "When a retained catalog name can also be interpreted by a systematic Hantzsch-Widman parser, the retained catalog result wins for NameKind::Retained.",
+      "conflictNotes": "Resolved parser conflict for overlapping retained/systematic heterocycle names by making the retained catalog the last parsed candidate in the retained-name branch."
+    },
+    {
+      "id": "en.p22.2.2",
+      "section": "P-22.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse 3-10 member heteromonocyclic parent hydrides by the Hantzsch-Widman rules, including indicated hydrogen, heteroatom prefix locants, saturation stems, and size-domain rejection.",
+      "summaryZh": "按 Hantzsch-Widman 规则命名和解析 3-10 元英文杂单环母体氢化物，覆盖 indicated hydrogen、杂原子前缀位号、饱和/不饱和词干和环大小边界拒绝。",
+      "priorityNotes": "The Hantzsch-Widman branch is exposed as NameKind::Systematic. Eleven-member and larger heteromonocycles are rejected here and routed to P-22.2.3/P-22.2.4 when supported.",
+      "conflictNotes": "No unresolved internal conflict; retained catalog names remain retained when the user requests Retained."
+    },
+    {
+      "id": "en.p22.2.3",
+      "section": "P-22.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse heteromonocyclic parent hydrides with eleven or more ring atoms by skeletal replacement, using heteroatom locants before the corresponding cyclo hydrocarbon parent.",
+      "summaryZh": "对十一元及以上英文杂单环母体氢化物使用骨架替换法命名和解析，在相应 cyclo 烃母体前加入杂原子位号和 a-prefix。",
+      "priorityNotes": "This branch returns the preferred skeletal-replacement name in NameKind::Preferred; 3-10 member rings are left to Hantzsch-Widman instead.",
+      "conflictNotes": "No unresolved internal conflict; pure hydrocarbon cyclo parents are not counted under this heteromonocycle leaf."
+    },
+    {
+      "id": "en.p22.2.4",
+      "section": "P-22.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse eleven-or-more-member heteromonocycles with the maximum number of noncumulative double bonds using component names ending in `ine`, including indicated-hydrogen heads.",
+      "summaryZh": "对十一元及以上、具有最大非累积双键数的英文杂单环，生成和解析以 `ine` 结尾的 component 名称，并处理 indicated-hydrogen 头部。",
+      "priorityNotes": "The P-22.2.4 component name is exposed as NameKind::Systematic, while the corresponding skeletal-replacement name from P-22.2.3 remains NameKind::Preferred.",
+      "conflictNotes": "Resolved mode distinction: the same mancude graph can produce a preferred skeletal-replacement name or a systematic component name depending on requested NameKind."
+    },
+    {
       "id": "en.p23.2.2",
       "section": "P-23.2.2",
       "status": "strict-verified",

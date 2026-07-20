@@ -1,8 +1,15 @@
+use crate::english::hantzsch_widman::{name_hantzsch_widman_graph, parse_hantzsch_widman_name};
+use crate::english::heteromonocycles::{
+    parse_retained_heteromonocycle, retained_heteromonocycle_name,
+};
+use crate::english::large_heterocycles::{
+    LargeMonocycleName, name_large_heteromonocycle, parse_large_heteromonocycle,
+};
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
-    name_acyclic_parent_hydride, name_haloform_retained, name_organic,
+    RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained, name_organic,
     parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_oxygen_name,
-    retained_acyclic_parent_name,
+    retained_acyclic_parent_name, retained_hydrocarbon_name,
 };
 use crate::{
     ChemicalGraphV1, NameInput, NameKind, NameParseResult, NamingFailure, NamingLanguage,
@@ -27,8 +34,28 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
+        if options.kind != NameKind::Systematic
+            && let Some(parent) =
+                retained_hydrocarbon_name(graph).map_err(|message| NamingFailure::Unsupported {
+                    feature: message,
+                    rule_area: "P-22.1.3 retained hydrocarbon parents".into(),
+                })?
+        {
+            let kind = retained_hydrocarbon_kind(parent);
+            if kind == options.kind {
+                return Ok(naming_result(
+                    parent.name(),
+                    kind,
+                    "P-22.1.3",
+                    "named a retained hydrocarbon parent through the public graph API",
+                ));
+            }
+        }
         let result = if options.kind == NameKind::Systematic {
-            name_parent_hydride_graph(graph, options.kind)?
+            match name_parent_hydride_graph(graph, options.kind) {
+                Ok(result) => result,
+                Err(_) => name_p22_ring_graph(graph, options.kind)?,
+            }
         } else if options.kind == NameKind::Retained {
             match name_organic(graph) {
                 Ok(result) if result.kind == NameKind::Retained => result,
@@ -41,14 +68,20 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                         .or_else(|_| name_parent_hydride_graph(graph, options.kind))?
                 }
                 Ok(result) => result,
-                Err(_) => name_parent_hydride_graph(graph, options.kind)?,
+                Err(_) => match name_parent_hydride_graph(graph, options.kind) {
+                    Ok(result) => result,
+                    Err(_) => name_p22_ring_graph(graph, options.kind)?,
+                },
             }
         } else {
             match name_organic(graph) {
                 Ok(result) => result,
                 Err(error) => match name_parent_hydride_graph(graph, options.kind) {
                     Ok(result) => result,
-                    Err(_) => return Err(error),
+                    Err(_) => match name_p22_ring_graph(graph, options.kind) {
+                        Ok(result) => result,
+                        Err(_) => return Err(error),
+                    },
                 },
             }
         };
@@ -132,6 +165,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 rule_area: "P-21 acyclic parent hydrides".into(),
             }),
         }
+        parse_p22_ring_name(&input.name, &mut parsed, &mut failures);
 
         let Some((graph, canonical_name, decisions, parsed_kind)) = parsed.pop() else {
             return Err(select_parse_failure(failures));
@@ -266,6 +300,219 @@ fn parent_hydride_source_section(result: &AcyclicParentHydrideResult) -> &'stati
         AcyclicParentFamily::AlternatingHeteroatoms | AcyclicParentFamily::SkeletalReplacement => {
             "P-21.2.3"
         }
+    }
+}
+
+fn name_p22_ring_graph(
+    graph: &ChemicalGraphV1,
+    requested: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    if let Some(parent) =
+        retained_hydrocarbon_name(graph).map_err(|message| NamingFailure::Unsupported {
+            feature: message,
+            rule_area: "P-22.1.3 retained hydrocarbon parents".into(),
+        })?
+    {
+        let kind = retained_hydrocarbon_kind(parent);
+        if kind == requested {
+            return Ok(naming_result(
+                parent.name(),
+                kind,
+                "P-22.1.3",
+                "named a retained hydrocarbon parent through the public graph API",
+            ));
+        }
+    }
+
+    if requested == NameKind::Retained
+        && let Some(name) =
+            retained_heteromonocycle_name(graph).map_err(|message| NamingFailure::Unsupported {
+                feature: message,
+                rule_area: "P-22.2.1 retained heteromonocycles".into(),
+            })?
+    {
+        return Ok(naming_result(
+            name,
+            NameKind::Retained,
+            "P-22.2.1",
+            "named a retained heteromonocycle through the public graph API",
+        ));
+    }
+
+    if requested == NameKind::Systematic
+        && let Ok(result) = name_hantzsch_widman_graph(graph)
+    {
+        return Ok(naming_result(
+            &result.name,
+            NameKind::Systematic,
+            "P-22.2.2",
+            "named a Hantzsch-Widman heterocycle through the public graph API",
+        ));
+    }
+
+    if let Ok(result) = name_large_heteromonocycle(graph) {
+        return name_large_monocycle_result(&result, requested);
+    }
+
+    Err(NamingFailure::Unsupported {
+        feature: "graph is outside the public P-22 retained/Hantzsch-Widman/large-monocycle slice"
+            .into(),
+        rule_area: "P-22 ring parent hydrides".into(),
+    })
+}
+
+fn parse_p22_ring_name(
+    name: &str,
+    parsed: &mut Vec<(ChemicalGraphV1, String, Vec<RuleDecision>, NameKind)>,
+    failures: &mut Vec<NamingFailure>,
+) {
+    match RetainedHydrocarbonParent::parse(name) {
+        Ok(parent) => parsed.push((
+            parent.graph().expect("retained hydrocarbon graph is valid"),
+            parent.name().into(),
+            vec![parse_decision(
+                "P-22.1.3",
+                "parsed a retained hydrocarbon parent",
+            )],
+            retained_hydrocarbon_kind(parent),
+        )),
+        Err(error) => failures.push(NamingFailure::Unsupported {
+            feature: error,
+            rule_area: "P-22.1.3 retained hydrocarbon parents".into(),
+        }),
+    }
+    match parse_hantzsch_widman_name(name) {
+        Ok(result) => parsed.push((
+            result.graph,
+            result.name,
+            vec![parse_decision(
+                "P-22.2.2",
+                "parsed a Hantzsch-Widman heterocycle",
+            )],
+            NameKind::Systematic,
+        )),
+        Err(error) => failures.push(NamingFailure::Unsupported {
+            feature: error,
+            rule_area: "P-22.2.2 Hantzsch-Widman heterocycles".into(),
+        }),
+    }
+    match parse_retained_heteromonocycle(name) {
+        Ok(graph) => parsed.push((
+            graph,
+            name.into(),
+            vec![parse_decision(
+                "P-22.2.1",
+                "parsed a retained heteromonocycle",
+            )],
+            NameKind::Retained,
+        )),
+        Err(error) => failures.push(NamingFailure::Unsupported {
+            feature: error,
+            rule_area: "P-22.2.1 retained heteromonocycles".into(),
+        }),
+    }
+    match parse_large_heteromonocycle(name) {
+        Ok(result) => {
+            let (canonical_name, kind, section) = large_monocycle_parse_identity(&result, name);
+            parsed.push((
+                result.graph,
+                canonical_name,
+                vec![parse_decision(
+                    section,
+                    "parsed a large heteromonocycle parent",
+                )],
+                kind,
+            ));
+        }
+        Err(error) => failures.push(NamingFailure::Unsupported {
+            feature: error,
+            rule_area: "P-22.2.3/P-22.2.4 large heteromonocycles".into(),
+        }),
+    }
+}
+
+fn retained_hydrocarbon_kind(parent: RetainedHydrocarbonParent) -> NameKind {
+    if parent.preferred() {
+        NameKind::Preferred
+    } else {
+        NameKind::Retained
+    }
+}
+
+fn name_large_monocycle_result(
+    result: &LargeMonocycleName,
+    requested: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    match requested {
+        NameKind::Preferred => Ok(naming_result(
+            &result.preferred_name,
+            NameKind::Preferred,
+            "P-22.2.3",
+            "named a large heteromonocycle by skeletal replacement",
+        )),
+        NameKind::Systematic => result
+            .mancude_component_name
+            .as_deref()
+            .map(|name| {
+                naming_result(
+                    name,
+                    NameKind::Systematic,
+                    "P-22.2.4",
+                    "named a large mancude heteromonocycle component",
+                )
+            })
+            .ok_or_else(|| NamingFailure::Unsupported {
+                feature: "large monocycle has no P-22.2.4 mancude component name".into(),
+                rule_area: "P-22.2.4 large heteromonocycle component names".into(),
+            }),
+        NameKind::Retained => Err(NamingFailure::Unsupported {
+            feature: "large heteromonocycle has no retained-name branch in this slice".into(),
+            rule_area: "P-22.2.3/P-22.2.4 large heteromonocycles".into(),
+        }),
+    }
+}
+
+fn large_monocycle_parse_identity(
+    result: &LargeMonocycleName,
+    supplied_name: &str,
+) -> (String, NameKind, &'static str) {
+    if result.mancude_component_name.as_deref() == Some(supplied_name) {
+        (supplied_name.into(), NameKind::Systematic, "P-22.2.4")
+    } else {
+        (
+            result.preferred_name.clone(),
+            NameKind::Preferred,
+            "P-22.2.3",
+        )
+    }
+}
+
+fn naming_result(name: &str, kind: NameKind, section: &str, summary: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: format!(
+                "en.iupac2013.{}",
+                section.to_ascii_lowercase().replace('-', "")
+            ),
+            source_section: section.into(),
+            summary: summary.into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_decision(section: &str, summary: &str) -> RuleDecision {
+    RuleDecision {
+        rule_id: format!(
+            "en.iupac2013.parse.{}",
+            section.to_ascii_lowercase().replace('-', "")
+        ),
+        source_section: section.into(),
+        summary: summary.into(),
     }
 }
 

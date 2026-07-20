@@ -36,3 +36,4 @@ pub use parser::{
     EnglishHydrocarbonParseResult, SimpleAlkylSubstituentAst, parse_hydrocarbon_ast,
     parse_hydrocarbon_name,
 };
+pub use retained_hydrocarbons::{RetainedHydrocarbonParent, retained_hydrocarbon_name};
