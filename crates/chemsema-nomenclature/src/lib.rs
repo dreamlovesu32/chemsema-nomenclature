@@ -1,6 +1,7 @@
 //! Domain boundary for the ChemSema bilingual nomenclature research project.
 //!
-//! The executable English slice names neutral connected C1-C20 acyclic hydrocarbons, simple
+//! The executable English slice names neutral connected acyclic hydrocarbons in the current
+//! bounded parent-hydride and substituent domains, simple
 //! monocycles, saturated two-bridgehead von Baeyer bicyclic hydrocarbons, and an explicitly bounded
 //! unbranched oxygen-functional slice from ChemicalGraphV1. Other chemistry remains unsupported.
 

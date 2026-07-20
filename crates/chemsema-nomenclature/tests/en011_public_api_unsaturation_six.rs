@@ -221,7 +221,7 @@ fn evidence_v2_p_31_1_2() {
         chain(&[BondKind::Double, BondKind::Single, BondKind::Single]),
         "but-1-ene",
     );
-    assert_public_name_rejected("henicos-1-ene");
+    assert_public_name_rejected("decaliane-1-ene");
 }
 
 #[test]

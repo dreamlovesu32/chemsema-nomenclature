@@ -1,6 +1,7 @@
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashSet, VecDeque};
 
+use super::fundamentals::basic_numerical_term;
 use crate::graph::{BondKind, ChemicalGraphV1, IndexedGraph, RadicalState};
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -8,6 +9,8 @@ pub(super) const ALKANE_ROOTS: [&str; 21] = [
     "", "meth", "eth", "prop", "but", "pent", "hex", "hept", "oct", "non", "dec", "undec", "dodec",
     "tridec", "tetradec", "pentadec", "hexadec", "heptadec", "octadec", "nonadec", "icos",
 ];
+
+pub(super) const ALKANE_STEM_LIMIT: usize = 9999;
 
 pub(super) const MULTIPLIERS: [&str; 21] = [
     "",
@@ -56,6 +59,25 @@ const COMPLEX_MULTIPLIERS: [&str; 21] = [
     "nonadecakis",
     "icosakis",
 ];
+
+pub(super) fn alkane_root(carbons: usize) -> Option<String> {
+    match carbons {
+        1..=20 => Some(ALKANE_ROOTS[carbons].to_owned()),
+        21..=ALKANE_STEM_LIMIT => {
+            let mut term = basic_numerical_term(carbons).ok()?;
+            if !term.ends_with('a') {
+                return None;
+            }
+            term.pop();
+            Some(term)
+        }
+        _ => None,
+    }
+}
+
+pub(super) fn alkane_parent_name(carbons: usize) -> Option<String> {
+    Some(format!("{}ane", alkane_root(carbons)?))
+}
 
 #[derive(Debug, Clone)]
 pub(super) struct Substituent {
@@ -126,10 +148,10 @@ pub(super) fn name_acyclic_hydrocarbon(
 
     let paths = longest_paths(&indexed.adjacency);
     let parent_length = paths.first().map_or(1, Vec::len);
-    if parent_length >= ALKANE_ROOTS.len() {
+    if parent_length > ALKANE_STEM_LIMIT {
         return Err(NamingFailure::Unsupported {
             feature: format!("acyclic hydrocarbon parent chain with {parent_length} carbons"),
-            rule_area: "English hydrocarbon stem table beyond C20".into(),
+            rule_area: "English hydrocarbon stem table beyond Table 1.4".into(),
         });
     }
 
@@ -261,10 +283,10 @@ pub fn name_alkane(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailur
 
     let paths = longest_paths(&indexed.adjacency);
     let parent_length = paths.first().map_or(1, Vec::len);
-    if parent_length >= ALKANE_ROOTS.len() {
+    if parent_length > ALKANE_STEM_LIMIT {
         return Err(NamingFailure::Unsupported {
             feature: format!("alkane parent chain with {parent_length} carbons"),
-            rule_area: "English alkane stem table beyond C20".into(),
+            rule_area: "English alkane stem table beyond Table 1.4".into(),
         });
     }
 
@@ -306,6 +328,13 @@ pub fn name_alkane(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailur
             rule_id: "en.iupac2013.alkane.scope".into(),
             source_section: "P-15.1.7.1".into(),
             summary: "validated one connected, neutral, acyclic saturated hydrocarbon".into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p21.2.1".into(),
+            source_section: "P-21.2.1".into(),
+            summary: format!(
+                "formed the saturated acyclic hydrocarbon parent from a {parent_length}-carbon chain using retained C2-C4 names or the Table 1.4 numerical term"
+            ),
         },
         RuleDecision {
             rule_id: "en.iupac2013.p44.3.2".into(),
@@ -558,27 +587,37 @@ fn longest_paths(adjacency: &[Vec<usize>]) -> Vec<Vec<usize>> {
 }
 
 fn path_between(start: usize, target: usize, adjacency: &[Vec<usize>]) -> Option<Vec<usize>> {
-    fn visit(
-        node: usize,
-        parent: Option<usize>,
-        target: usize,
-        adjacency: &[Vec<usize>],
-        path: &mut Vec<usize>,
-    ) -> bool {
-        path.push(node);
+    if start >= adjacency.len() || target >= adjacency.len() {
+        return None;
+    }
+    let mut parent = vec![None; adjacency.len()];
+    let mut visited = vec![false; adjacency.len()];
+    let mut queue = VecDeque::from([start]);
+    visited[start] = true;
+    while let Some(node) = queue.pop_front() {
         if node == target {
-            return true;
+            break;
         }
         for &neighbor in &adjacency[node] {
-            if Some(neighbor) != parent && visit(neighbor, Some(node), target, adjacency, path) {
-                return true;
+            if !visited[neighbor] {
+                visited[neighbor] = true;
+                parent[neighbor] = Some(node);
+                queue.push_back(neighbor);
             }
         }
-        path.pop();
-        false
+    }
+    if !visited[target] {
+        return None;
     }
     let mut path = Vec::new();
-    visit(start, None, target, adjacency, &mut path).then_some(path)
+    let mut node = target;
+    path.push(node);
+    while node != start {
+        node = parent[node]?;
+        path.push(node);
+    }
+    path.reverse();
+    Some(path)
 }
 
 fn substituent_count(path: &[usize], adjacency: &[Vec<usize>]) -> usize {
@@ -630,11 +669,11 @@ fn build_candidate(path: &[usize], adjacency: &[Vec<usize>]) -> Result<Candidate
 }
 
 fn alkyl_name(carbons: usize) -> Option<String> {
-    Some(format!("{}yl", ALKANE_ROOTS.get(carbons)?))
+    Some(format!("{}yl", alkane_root(carbons)?))
 }
 
 fn render_name(parent_carbons: usize, groups: &[PrefixGroup]) -> Option<String> {
-    let parent = format!("{}ane", ALKANE_ROOTS.get(parent_carbons)?);
+    let parent = alkane_parent_name(parent_carbons)?;
     if groups.is_empty() {
         return Some(parent);
     }
@@ -913,7 +952,7 @@ fn render_unsaturated_substituent_stem(
             (1, 1, "ylidyne") => Some("methylidyne".into()),
             _ => Some(format!(
                 "{}an-{free_valence_locant}-{suffix}",
-                ALKANE_ROOTS.get(carbons)?
+                alkane_root(carbons)?
             )),
         };
     }
@@ -925,7 +964,7 @@ fn render_unsaturated_substituent_stem(
         }
     }
 
-    let root = ALKANE_ROOTS.get(carbons)?;
+    let root = alkane_root(carbons)?;
     let multiplied = double_locants.len() > 1 || triple_locants.len() > 1;
     let mut name = format!("{root}{}", if multiplied { "a-" } else { "-" });
     if !double_locants.is_empty() {
@@ -962,7 +1001,7 @@ fn render_unsaturated_parent(
     unsubstituted: bool,
 ) -> Option<String> {
     if double_locants.is_empty() && triple_locants.is_empty() {
-        return Some(format!("{}ane", ALKANE_ROOTS.get(carbons)?));
+        return alkane_parent_name(carbons);
     }
     if unsubstituted {
         match (carbons, double_locants, triple_locants) {
@@ -975,7 +1014,7 @@ fn render_unsaturated_parent(
         }
     }
 
-    let root = ALKANE_ROOTS.get(carbons)?;
+    let root = alkane_root(carbons)?;
     let multiplied = double_locants.len() > 1 || triple_locants.len() > 1;
     let mut name = format!("{root}{}", if multiplied { "a-" } else { "-" });
     if !double_locants.is_empty() {
@@ -1170,10 +1209,7 @@ fn build_substituent_candidate(
     let stem = if free_valence_locant == 1 {
         alkyl_name(path.len())?
     } else {
-        format!(
-            "{}an-{free_valence_locant}-yl",
-            ALKANE_ROOTS.get(path.len())?
-        )
+        format!("{}an-{free_valence_locant}-yl", alkane_root(path.len())?)
     };
     let rendered_name = if groups.is_empty() {
         stem

@@ -8,8 +8,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 
 ## Current status
 
-- The repository has executable English structure-to-name slices for neutral C1-C20 acyclic
-  hydrocarbons, simple monocycles, and saturated or simple-locant unsaturated two-bridgehead von
+- The repository has executable English structure-to-name slices for neutral acyclic
+  hydrocarbons in the current bounded parent-hydride and substituent domains, including
+  P-21.2.1 saturated unbranched acyclic hydrocarbon parent names through the Table 1.4 C9999
+  numerical-term boundary, simple monocycles, and saturated or simple-locant unsaturated two-bridgehead von
   Baeyer bicyclic hydrocarbons, saturated monospiro hydrocarbons, and a saturated unbranched
   C1-C20 oxygen-functional slice covering alcohols, ketones, aldehydes, and carboxylic acids,
   including simple linear alkyl branches and one parent-chain C=C or C≡C bond, plus a neutral,

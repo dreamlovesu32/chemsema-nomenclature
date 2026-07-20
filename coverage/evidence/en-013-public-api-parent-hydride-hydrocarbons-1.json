@@ -1,0 +1,57 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-013-public-api-parent-hydride-hydrocarbons-1",
+  "records": [
+    {
+      "id": "P-21.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        141,
+        142
+      ],
+      "propositions": [
+        {
+          "id": "p21.2.1.retained-c2-c4-and-table-1-4-higher-alkanes",
+          "direction": "both",
+          "implementation": [
+            "name_alkane",
+            "parse_hydrocarbon_name"
+          ]
+        },
+        {
+          "id": "p21.2.1.chain-numbering-order-invariant",
+          "direction": "both",
+          "implementation": [
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en013_public_api_parent_hydride_hydrocarbons.rs::evidence_v2_p_21_2_1"
+      ],
+      "positiveCases": [
+        "ethane-propane-butane-retained-parent-names",
+        "henicosane-tricosane-heptacontane-table-1-4-parent-names"
+      ],
+      "negativeCases": [
+        "c10000-outside-table-1-4-stem-domain"
+      ],
+      "boundaryCases": [
+        "c9999-largest-table-1-4-parent-name",
+        "atom-and-bond-relabeling-keeps-chain-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

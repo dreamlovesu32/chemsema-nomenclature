@@ -305,7 +305,7 @@ fn p31_numbering_uses_all_multiple_bonds_then_double_bonds() {
 }
 
 #[test]
-fn c20_boundary_is_named_and_c21_is_explicitly_unsupported() {
+fn table_1_4_parent_stems_extend_unsaturated_hydrocarbon_boundary() {
     let c20 = chain(&[BondKind::Single; 19]);
     assert_eq!(name_hydrocarbon(&c20).expect("icosane").name, "icosane");
 
@@ -313,10 +313,19 @@ fn c20_boundary_is_named_and_c21_is_explicitly_unsupported() {
     c21.bonds[0].kind = BondKind::Double;
     c21.atoms[0].implicit_hydrogens -= 1;
     c21.atoms[1].implicit_hydrogens -= 1;
+    assert_eq!(
+        name_hydrocarbon(&c21).expect("henicos-1-ene").name,
+        "henicos-1-ene"
+    );
+
+    let mut c10000 = chain(&[BondKind::Single; 9999]);
+    c10000.bonds[0].kind = BondKind::Double;
+    c10000.atoms[0].implicit_hydrogens -= 1;
+    c10000.atoms[1].implicit_hydrogens -= 1;
     assert!(matches!(
-        name_hydrocarbon(&c21),
+        name_hydrocarbon(&c10000),
         Err(NamingFailure::Unsupported { rule_area, .. })
-            if rule_area == "English hydrocarbon stem table beyond C20"
+            if rule_area == "English hydrocarbon stem table beyond Table 1.4"
     ));
 }
 

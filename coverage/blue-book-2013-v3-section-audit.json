@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 401,
+    "pendingRevalidationClaims": 400,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -1651,6 +1651,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "halo-prefix-citation-order"
+    },
+    {
+      "id": "P-21.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        141,
+        142
+      ],
+      "evidenceRecord": "P-21.2.1",
+      "ruleCardIds": [
+        "en.p21.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "acyclic-hydrocarbon-parent"
     }
   ]
 }

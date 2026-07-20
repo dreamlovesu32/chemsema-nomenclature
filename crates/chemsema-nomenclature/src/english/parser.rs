@@ -4,7 +4,7 @@ use crate::graph::{
 };
 use crate::{NamingFailure, RuleDecision};
 
-use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
+use super::alkane::{ALKANE_STEM_LIMIT, MULTIPLIERS, alkane_root};
 use super::cyclic::name_hydrocarbon;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -275,14 +275,10 @@ fn parse_simple_alkyl_prefixes(
                     rule_area: "P-29/P-46 name parsing".into(),
                 })?;
             (
-                ALKANE_ROOTS
-                    .iter()
-                    .position(|root| *root == base)
-                    .filter(|value| *value > 0)
-                    .ok_or_else(|| NamingFailure::Unsupported {
-                        feature: "unknown simple alkyl prefix".into(),
-                        rule_area: "P-29 name parsing".into(),
-                    })?,
+                parse_alkane_root_exact(base).ok_or_else(|| NamingFailure::Unsupported {
+                    feature: "unknown simple alkyl prefix".into(),
+                    rule_area: "P-29 name parsing".into(),
+                })?,
                 1,
             )
         };
@@ -311,15 +307,22 @@ fn parse_descriptor(text: &str, count: usize) -> Result<Vec<usize>, NamingFailur
 }
 
 fn parse_root(body: &str) -> Result<(usize, &str), NamingFailure> {
-    for carbons in (1..ALKANE_ROOTS.len()).rev() {
-        if let Some(suffix) = body.strip_prefix(ALKANE_ROOTS[carbons]) {
+    for carbons in (1..=ALKANE_STEM_LIMIT).rev() {
+        let Some(root) = alkane_root(carbons) else {
+            continue;
+        };
+        if let Some(suffix) = body.strip_prefix(&root) {
             return Ok((carbons, suffix));
         }
     }
     Err(NamingFailure::Unsupported {
-        feature: "unknown, substituted, or beyond-C20 hydrocarbon stem".into(),
+        feature: "unknown, substituted, or beyond-Table-1.4 hydrocarbon stem".into(),
         rule_area: "current English hydrocarbon parser slice".into(),
     })
+}
+
+fn parse_alkane_root_exact(root: &str) -> Option<usize> {
+    (1..=ALKANE_STEM_LIMIT).find(|&carbons| alkane_root(carbons).as_deref() == Some(root))
 }
 
 fn parse_unsaturation_suffix(

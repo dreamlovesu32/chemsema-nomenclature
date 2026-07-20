@@ -1433,6 +1433,19 @@
       "summaryZh": "????????????????????????????????????????",
       "priorityNotes": "First-cited-prefix tie-break after equal overall locant sets.",
       "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
+    },
+    {
+      "id": "en.p21.2.1",
+      "section": "P-21.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name saturated acyclic hydrocarbon parents by retained ethane, propane, and butane for C2-C4, and by the Table 1.4 numerical term plus ane with final-a elision for C5-C9999; parse the same names back to linear ChemicalGraphV1 chains.",
+      "summaryZh": "饱和无支链无环烃母体：C2-C4 使用 ethane/propane/butane；C5-C9999 使用 Table 1.4 数词去末尾 a 后加 ane，并可反向解析回线性 ChemicalGraphV1。",
+      "priorityNotes": "P-21.2.1 supplies the saturated acyclic hydrocarbon parent name before substituent, unsaturation, cyclic, isotope, ion, or stereochemical rules are considered.",
+      "conflictNotes": "No conflict recorded. The bracketed-formula sentence is treated as formula notation guidance, not as an additional structure/name realization output."
     }
   ]
 }
