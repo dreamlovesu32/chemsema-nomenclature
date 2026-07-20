@@ -5,6 +5,10 @@ use crate::english::heteromonocycles::{
 use crate::english::large_heterocycles::{
     LargeMonocycleName, name_large_heteromonocycle, parse_large_heteromonocycle,
 };
+use crate::english::polycycles::{
+    RetainedVonBaeyerParent, VonBaeyerParentName, name_von_baeyer_parent,
+    parse_von_baeyer_parent_name, retained_von_baeyer_name,
+};
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained, name_organic,
@@ -54,7 +58,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         let result = if options.kind == NameKind::Systematic {
             match name_parent_hydride_graph(graph, options.kind) {
                 Ok(result) => result,
-                Err(_) => name_p22_ring_graph(graph, options.kind)?,
+                Err(_) => match name_p22_ring_graph(graph, options.kind) {
+                    Ok(result) => result,
+                    Err(_) => name_p23_von_baeyer_graph(graph, options.kind)?,
+                },
             }
         } else if options.kind == NameKind::Retained {
             match name_organic(graph) {
@@ -70,7 +77,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 Ok(result) => result,
                 Err(_) => match name_parent_hydride_graph(graph, options.kind) {
                     Ok(result) => result,
-                    Err(_) => name_p22_ring_graph(graph, options.kind)?,
+                    Err(_) => match name_p22_ring_graph(graph, options.kind) {
+                        Ok(result) => result,
+                        Err(_) => name_p23_von_baeyer_graph(graph, options.kind)?,
+                    },
                 },
             }
         } else {
@@ -80,7 +90,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                     Ok(result) => result,
                     Err(_) => match name_p22_ring_graph(graph, options.kind) {
                         Ok(result) => result,
-                        Err(_) => return Err(error),
+                        Err(_) => match name_p23_von_baeyer_graph(graph, options.kind) {
+                            Ok(result) => result,
+                            Err(_) => return Err(error),
+                        },
                     },
                 },
             }
@@ -166,6 +179,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             }),
         }
         parse_p22_ring_name(&input.name, &mut parsed, &mut failures);
+        parse_p23_von_baeyer_name(&input.name, &mut parsed, &mut failures);
 
         let Some((graph, canonical_name, decisions, parsed_kind)) = parsed.pop() else {
             return Err(select_parse_failure(failures));
@@ -453,17 +467,18 @@ fn name_large_monocycle_result(
         NameKind::Systematic => result
             .mancude_component_name
             .as_deref()
+            .or(result.alternative_name.as_deref())
             .map(|name| {
                 naming_result(
                     name,
                     NameKind::Systematic,
-                    "P-22.2.4",
-                    "named a large mancude heteromonocycle component",
+                    large_monocycle_systematic_section(result, name),
+                    "named a large heteromonocycle systematic alternative",
                 )
             })
             .ok_or_else(|| NamingFailure::Unsupported {
-                feature: "large monocycle has no P-22.2.4 mancude component name".into(),
-                rule_area: "P-22.2.4 large heteromonocycle component names".into(),
+                feature: "large monocycle has no supported systematic alternative name".into(),
+                rule_area: "P-22.2.4/P-22.2.5/P-22.2.6 large heteromonocycles".into(),
             }),
         NameKind::Retained => Err(NamingFailure::Unsupported {
             feature: "large heteromonocycle has no retained-name branch in this slice".into(),
@@ -478,12 +493,193 @@ fn large_monocycle_parse_identity(
 ) -> (String, NameKind, &'static str) {
     if result.mancude_component_name.as_deref() == Some(supplied_name) {
         (supplied_name.into(), NameKind::Systematic, "P-22.2.4")
+    } else if result.alternative_name.as_deref() == Some(supplied_name) {
+        (
+            supplied_name.into(),
+            NameKind::Systematic,
+            large_monocycle_alternative_section(supplied_name),
+        )
     } else {
         (
             result.preferred_name.clone(),
             NameKind::Preferred,
             "P-22.2.3",
         )
+    }
+}
+
+fn large_monocycle_systematic_section(result: &LargeMonocycleName, name: &str) -> &'static str {
+    if result.mancude_component_name.as_deref() == Some(name) {
+        "P-22.2.4"
+    } else {
+        large_monocycle_alternative_section(name)
+    }
+}
+
+fn large_monocycle_alternative_section(name: &str) -> &'static str {
+    if name.contains("siloxane")
+        || name.contains("silathiane")
+        || name.contains("silaselenane")
+        || name.contains("silatellurane")
+        || name.contains("silazane")
+    {
+        "P-22.2.6"
+    } else {
+        "P-22.2.5"
+    }
+}
+
+fn name_p23_von_baeyer_graph(
+    graph: &ChemicalGraphV1,
+    requested: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    if let Some(parent) =
+        retained_von_baeyer_name(graph).map_err(|message| NamingFailure::Unsupported {
+            feature: message,
+            rule_area: "P-23.7 retained von Baeyer parents".into(),
+        })?
+    {
+        let kind = retained_von_baeyer_kind(parent);
+        if kind == requested {
+            return Ok(naming_result(
+                parent.name(),
+                kind,
+                "P-23.7",
+                "named a retained von Baeyer parent through the public graph API",
+            ));
+        }
+    }
+    let result = name_von_baeyer_parent(graph).map_err(|message| NamingFailure::Unsupported {
+        feature: message,
+        rule_area: "P-23 von Baeyer parent hydrides".into(),
+    })?;
+    match requested {
+        NameKind::Preferred => Ok(naming_result(
+            &result.preferred_name,
+            NameKind::Preferred,
+            p23_preferred_section(&result),
+            "named a von Baeyer parent through the public graph API",
+        )),
+        NameKind::Systematic => {
+            let Some(name) = result.alternative_name.as_deref() else {
+                return Err(NamingFailure::Unsupported {
+                    feature: "von Baeyer parent has no supported systematic alternative".into(),
+                    rule_area: "P-23 systematic von Baeyer alternatives".into(),
+                });
+            };
+            Ok(naming_result(
+                name,
+                NameKind::Systematic,
+                p23_alternative_section(name),
+                "named a systematic von Baeyer alternative through the public graph API",
+            ))
+        }
+        NameKind::Retained => Err(NamingFailure::Unsupported {
+            feature: "von Baeyer graph has no retained parent name in this slice".into(),
+            rule_area: "P-23.7 retained von Baeyer parents".into(),
+        }),
+    }
+}
+
+fn parse_p23_von_baeyer_name(
+    name: &str,
+    parsed: &mut Vec<(ChemicalGraphV1, String, Vec<RuleDecision>, NameKind)>,
+    failures: &mut Vec<NamingFailure>,
+) {
+    match RetainedVonBaeyerParent::parse(name) {
+        Ok(parent) => parsed.push((
+            parent.graph().expect("retained von Baeyer graph is valid"),
+            parent.name().into(),
+            vec![parse_decision(
+                "P-23.7",
+                "parsed a retained von Baeyer parent",
+            )],
+            retained_von_baeyer_kind(parent),
+        )),
+        Err(error) => failures.push(NamingFailure::Unsupported {
+            feature: error,
+            rule_area: "P-23.7 retained von Baeyer parents".into(),
+        }),
+    }
+    match parse_von_baeyer_parent_name(name) {
+        Ok(result) => {
+            let (canonical_name, kind, section) = p23_parse_identity(&result, name);
+            parsed.push((
+                result.graph,
+                canonical_name,
+                vec![parse_decision(section, "parsed a von Baeyer parent")],
+                kind,
+            ));
+        }
+        Err(error) => failures.push(NamingFailure::Unsupported {
+            feature: error,
+            rule_area: "P-23 von Baeyer parent hydrides".into(),
+        }),
+    }
+}
+
+fn retained_von_baeyer_kind(parent: RetainedVonBaeyerParent) -> NameKind {
+    if parent.preferred() {
+        NameKind::Preferred
+    } else {
+        NameKind::Retained
+    }
+}
+
+fn p23_parse_identity(
+    result: &VonBaeyerParentName,
+    supplied_name: &str,
+) -> (String, NameKind, &'static str) {
+    if result.alternative_name.as_deref() == Some(supplied_name) {
+        (
+            supplied_name.into(),
+            NameKind::Systematic,
+            p23_alternative_section(supplied_name),
+        )
+    } else {
+        (
+            result.preferred_name.clone(),
+            NameKind::Preferred,
+            p23_preferred_section(result),
+        )
+    }
+}
+
+fn p23_preferred_section(result: &VonBaeyerParentName) -> &'static str {
+    if result.preferred_name.contains('位') || result.preferred_name.contains('λ') {
+        "P-23.6.1"
+    } else if result.preferred_name.contains("oxa")
+        || result.preferred_name.contains("thia")
+        || result.preferred_name.contains("aza")
+        || result.preferred_name.contains("sila")
+    {
+        if result.preferred_name.matches('-').take(3).count() >= 3
+            || (result.preferred_name.contains("oxa") && result.preferred_name.contains("aza"))
+            || (result.preferred_name.contains("thia") && result.preferred_name.contains("aza"))
+        {
+            "P-23.3.2"
+        } else {
+            "P-23.3.1"
+        }
+    } else {
+        "P-23.0"
+    }
+}
+
+fn p23_alternative_section(name: &str) -> &'static str {
+    if name.starts_with("1Si-") || name.starts_with("1N-") {
+        "P-23.5.2"
+    } else if name.contains('位') || name.contains('λ') {
+        "P-23.6.2"
+    } else if name.contains("siloxane")
+        || name.contains("silathiane")
+        || name.contains("silaselenane")
+        || name.contains("silatellurane")
+        || name.contains("silazane")
+    {
+        "P-23.5.1"
+    } else {
+        "P-23.4"
     }
 }
 

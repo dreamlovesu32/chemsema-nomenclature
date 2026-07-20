@@ -1292,6 +1292,45 @@
       "conflictNotes": "Resolved mode distinction: the same mancude graph can produce a preferred skeletal-replacement name or a systematic component name depending on requested NameKind."
     },
     {
+      "id": "en.p22.2.5",
+      "section": "P-22.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse eleven-or-more-member homogeneous heteromonocycles by the large-ring alternative `cyclo...` parent form in the public Systematic mode.",
+      "summaryZh": "英文 P-22.2.5 大环同核杂单环的 systematic alternative 独立实现；中文 CCS 规则不从该英文卡继承。",
+      "priorityNotes": "This leaf is Systematic-mode only in the public API. Smaller rings are rejected here and remain in the applicable Hantzsch-Widman or parent-hydride branch.",
+      "conflictNotes": "No unresolved English conflict; the same graph may still have different preferred/retained treatment in other authority modes."
+    },
+    {
+      "id": "en.p22.2.6",
+      "section": "P-22.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse eleven-or-more-member alternating heteromonocycles such as siloxane-family large rings by the public Systematic alternative route.",
+      "summaryZh": "英文 P-22.2.6 大环交替杂单环 alternative 独立实现；中文命名规范需另建规则与测试。",
+      "priorityNotes": "Supported alternatives include the implemented siloxane/silathiane/silaselenane/silatellurane/silazane families, routed after the large-ring component-name branch.",
+      "conflictNotes": "No unresolved English conflict; malformed or undersized `cyclo...` family names are rejected instead of accepted by analogy."
+    },
+    {
+      "id": "en.p23.0",
+      "section": "P-23.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Expose the P-23 von Baeyer fused/bridged parent route through structure_to_name and name_to_structure for supported topological parent graphs.",
+      "summaryZh": "英文 P-23 von Baeyer 母体入口已接入公开 API；中文系统命名法的桥环入口和排序规则独立处理。",
+      "priorityNotes": "This is a public-entry routing leaf for supported von Baeyer parents, not a claim that every later P-23 subdomain is complete.",
+      "conflictNotes": "No unresolved English conflict; descriptorless polycycle names are rejected unless a retained-name rule explicitly accepts them."
+    },
+    {
       "id": "en.p23.2.2",
       "section": "P-23.2.2",
       "status": "strict-verified",
@@ -1316,6 +1355,97 @@
       "summaryZh": "???? P-23.2.3 ? cyclic-von-baeyer-hydrocarbons ???????????? IUPAC ??????????????",
       "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p23.3.1",
+      "section": "P-23.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse singly hetero-substituted von Baeyer parents by skeletal replacement with explicit heteroatom locants and canonical prefix placement.",
+      "summaryZh": "英文单杂原子 von Baeyer 骨架替换规则独立实现；不等同于中文桥环杂原子排序。",
+      "priorityNotes": "A single hetero prefix is classified under P-23.3.1; unlocanted hetero descriptors are rejected.",
+      "conflictNotes": "No unresolved English conflict; the single-prefix path is deliberately separated from multi-prefix P-23.3.2."
+    },
+    {
+      "id": "en.p23.3.2",
+      "section": "P-23.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse multiply hetero-substituted von Baeyer parents by canonical skeletal-replacement prefix order and locants.",
+      "summaryZh": "英文多杂原子 von Baeyer 骨架替换规则独立实现；中文多杂原子枚举顺序以后单独审计。",
+      "priorityNotes": "Canonical hetero prefix order is part of the roundtrip invariant; swapped prefix order is rejected as noncanonical.",
+      "conflictNotes": "No unresolved English conflict; multi-prefix classification takes precedence over the single-hetero P-23.3.1 bucket."
+    },
+    {
+      "id": "en.p23.4",
+      "section": "P-23.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse homogeneous hetero von Baeyer parent alternatives, preserving the von Baeyer descriptor rather than accepting descriptorless analog names.",
+      "summaryZh": "英文同核杂桥环 von Baeyer alternative 独立实现；中文 equivalent 命名不得直接复用。",
+      "priorityNotes": "The homogeneous hetero branch is Systematic-mode alternative coverage for supported descriptors; unsupported descriptorless forms are rejected.",
+      "conflictNotes": "No unresolved English conflict; retained-name acceptance remains limited to the retained catalog."
+    },
+    {
+      "id": "en.p23.5.1",
+      "section": "P-23.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse alternating hetero von Baeyer family names such as siloxane-family bridged systems.",
+      "summaryZh": "英文交替杂桥环 family name 规则独立实现；中文同类结构必须重新确认规范文本。",
+      "priorityNotes": "The implemented family-name path is Systematic-mode alternative coverage and rejects malformed family names.",
+      "conflictNotes": "No unresolved English conflict; family-name handling is separate from bridgehead-element descriptors in P-23.5.2."
+    },
+    {
+      "id": "en.p23.5.2",
+      "section": "P-23.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse supported alternating hetero von Baeyer parents that require an explicit bridgehead element descriptor such as `1Si-` or `1N-`.",
+      "summaryZh": "英文桥头元素描述符规则已单独入库；中文桥头元素标注不从英文拼写推导。",
+      "priorityNotes": "The bridgehead element descriptor is required for the supported ambiguous alternating parents; removing it makes the public name noncanonical and rejected.",
+      "conflictNotes": "No unresolved English conflict; canonical numbering determines whether the accepted descriptor begins with `1Si-` or `1N-`."
+    },
+    {
+      "id": "en.p23.6.1",
+      "section": "P-23.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply lambda descriptors to supported von Baeyer hetero parents with nonstandard bonding numbers and parse the same public spelling back to the graph.",
+      "summaryZh": "英文 P-23.6.1 的 lambda 描述符是当前英文 API 表示；中文 `位`/价态写法必须另行规范化。",
+      "priorityNotes": "Lambda participates in the public roundtrip name and is not treated as an optional decoration.",
+      "conflictNotes": "No unresolved English conflict; malformed lambda locant strings are rejected."
+    },
+    {
+      "id": "en.p23.7",
+      "section": "P-23.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Recognize the implemented retained von Baeyer parent catalog, including preferred retained adamantane/cubane and retained-only quinuclidine behavior.",
+      "summaryZh": "英文 retained von Baeyer 母体目录独立实现；中文保留名目录以后按 CCS 文献单独入库。",
+      "priorityNotes": "Adamantane and cubane are accepted in Preferred mode; quinuclidine is retained-only in the current API and rejected as Preferred.",
+      "conflictNotes": "No unresolved English conflict; retained catalog routing is intentionally distinct from systematic von Baeyer naming."
     },
     {
       "id": "en.p24.2.1",

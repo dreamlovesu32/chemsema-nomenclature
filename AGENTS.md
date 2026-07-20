@@ -32,8 +32,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 121/1098 (11.020%). Historical completed
-  claims still pending strict revalidation: 390/1098. Do not report older larger inventory counts
+- Current strict English evidence-v2 progress is 131/1098 (11.931%). Historical completed
+  claims still pending strict revalidation: 380/1098. Do not report older larger inventory counts
   as implemented coverage.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,

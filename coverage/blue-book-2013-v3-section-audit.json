@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 390,
+    "pendingRevalidationClaims": 380,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -1481,6 +1481,49 @@
       "priorityProfile": "large-mancude-component-ine-name"
     },
     {
+      "id": "P-22.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        155
+      ],
+      "evidenceRecord": "P-22.2.5",
+      "ruleCardIds": [
+        "en.p22.2.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "large-homogeneous-ring-alternative"
+    },
+    {
+      "id": "P-22.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        155,
+        156
+      ],
+      "evidenceRecord": "P-22.2.6",
+      "ruleCardIds": [
+        "en.p22.2.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "large-alternating-ring-alternative"
+    },
+    {
+      "id": "P-23.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        157
+      ],
+      "evidenceRecord": "P-23.0",
+      "ruleCardIds": [
+        "en.p23.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-bridge-von-baeyer-public-parent-route"
+    },
+    {
       "id": "P-23.2.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -1500,6 +1543,106 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "cyclic-von-baeyer-hydrocarbons"
+    },
+    {
+      "id": "P-23.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        169,
+        170
+      ],
+      "evidenceRecord": "P-23.3.1",
+      "ruleCardIds": [
+        "en.p23.3.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "single-hetero-von-baeyer-skeletal-replacement"
+    },
+    {
+      "id": "P-23.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        170,
+        171
+      ],
+      "evidenceRecord": "P-23.3.2",
+      "ruleCardIds": [
+        "en.p23.3.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "multiple-hetero-von-baeyer-skeletal-replacement"
+    },
+    {
+      "id": "P-23.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        171
+      ],
+      "evidenceRecord": "P-23.4",
+      "ruleCardIds": [
+        "en.p23.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "homogeneous-hetero-von-baeyer-alternative"
+    },
+    {
+      "id": "P-23.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        172
+      ],
+      "evidenceRecord": "P-23.5.1",
+      "ruleCardIds": [
+        "en.p23.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "alternating-hetero-von-baeyer-family"
+    },
+    {
+      "id": "P-23.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        172
+      ],
+      "evidenceRecord": "P-23.5.2",
+      "ruleCardIds": [
+        "en.p23.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridgehead-element-von-baeyer-descriptor"
+    },
+    {
+      "id": "P-23.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        173
+      ],
+      "evidenceRecord": "P-23.6.1",
+      "ruleCardIds": [
+        "en.p23.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "lambda-von-baeyer-hetero-parent"
+    },
+    {
+      "id": "P-23.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        174
+      ],
+      "evidenceRecord": "P-23.7",
+      "ruleCardIds": [
+        "en.p23.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-von-baeyer-parent-catalog"
     },
     {
       "id": "P-23.2.3",

@@ -1,0 +1,432 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-016-public-api-p22-p23-ten",
+  "records": [
+    {
+      "id": "P-22.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        155
+      ],
+      "propositions": [
+        {
+          "id": "p22.2.5-large-homogeneous-ring-alternatives",
+          "direction": "both",
+          "implementation": [
+            "name_large_heteromonocycle",
+            "parse_large_heteromonocycle",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_22_2_5"
+      ],
+      "positiveCases": [
+        "cyclododecasilane-systematic-large-homogeneous-ring"
+      ],
+      "negativeCases": [
+        "cyclodisilane-is-outside-large-ring-domain"
+      ],
+      "boundaryCases": [
+        "large-homogeneous-alternative-is-systematic-mode"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-22.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        155,
+        156
+      ],
+      "propositions": [
+        {
+          "id": "p22.2.6-large-alternating-ring-alternatives",
+          "direction": "both",
+          "implementation": [
+            "name_large_heteromonocycle",
+            "parse_large_heteromonocycle",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_22_2_6"
+      ],
+      "positiveCases": [
+        "cycloheptasiloxane-systematic-large-alternating-ring"
+      ],
+      "negativeCases": [
+        "cyclomonosiloxane-is-outside-large-ring-domain"
+      ],
+      "boundaryCases": [
+        "large-alternating-alternative-is-systematic-mode"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        157
+      ],
+      "propositions": [
+        {
+          "id": "p23.0-von-baeyer-public-parent-route",
+          "direction": "both",
+          "implementation": [
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_0"
+      ],
+      "positiveCases": [
+        "tricyclo-von-baeyer-hydrocarbon-parent"
+      ],
+      "negativeCases": [
+        "tricyclodecane-without-descriptor-is-rejected"
+      ],
+      "boundaryCases": [
+        "topological-von-baeyer-name-is-public-systematic"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        169,
+        170
+      ],
+      "propositions": [
+        {
+          "id": "p23.3.1-single-hetero-von-baeyer-replacement",
+          "direction": "both",
+          "implementation": [
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_3_1"
+      ],
+      "positiveCases": [
+        "single-oxa-bicyclo-von-baeyer-parent"
+      ],
+      "negativeCases": [
+        "unlocanted-oxa-bicyclo-name-is-rejected"
+      ],
+      "boundaryCases": [
+        "single-hetero-prefix-classifies-separately-from-multi-hetero-prefixes"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        170,
+        171
+      ],
+      "propositions": [
+        {
+          "id": "p23.3.2-multiple-hetero-von-baeyer-replacement",
+          "direction": "both",
+          "implementation": [
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_3_2"
+      ],
+      "positiveCases": [
+        "oxa-aza-bicyclo-von-baeyer-prefix-order"
+      ],
+      "negativeCases": [
+        "swapped-hetero-prefix-order-is-rejected"
+      ],
+      "boundaryCases": [
+        "multi-hetero-prefixes-classify-separately-from-single-hetero-prefix"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        171
+      ],
+      "propositions": [
+        {
+          "id": "p23.4-homogeneous-hetero-von-baeyer-alternative",
+          "direction": "both",
+          "implementation": [
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_4"
+      ],
+      "positiveCases": [
+        "all-silicon-tricyclo-von-baeyer-alternative"
+      ],
+      "negativeCases": [
+        "descriptorless-tricyclodecasilane-is-rejected"
+      ],
+      "boundaryCases": [
+        "homogeneous-hetero-von-baeyer-alternative-is-systematic"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        172
+      ],
+      "propositions": [
+        {
+          "id": "p23.5.1-alternating-hetero-von-baeyer-family",
+          "direction": "both",
+          "implementation": [
+            "alternating_family_name",
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_5_1"
+      ],
+      "positiveCases": [
+        "bicyclo-3-3-1-tetrasiloxane-alternating-family"
+      ],
+      "negativeCases": [
+        "malformed-alternating-von-baeyer-family-name-is-rejected"
+      ],
+      "boundaryCases": [
+        "alternating-family-name-is-systematic-alternative"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        172
+      ],
+      "propositions": [
+        {
+          "id": "p23.5.2-bridgehead-element-von-baeyer-descriptor",
+          "direction": "both",
+          "implementation": [
+            "bridgehead_element_descriptor",
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_5_2"
+      ],
+      "positiveCases": [
+        "bicyclo-2-2-2-alternating-si-n-bridgehead-descriptor"
+      ],
+      "negativeCases": [
+        "same-name-without-bridgehead-element-prefix-is-rejected"
+      ],
+      "boundaryCases": [
+        "bridgehead-descriptor-may-begin-with-1si-or-1n-after-canonical-numbering"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        173
+      ],
+      "propositions": [
+        {
+          "id": "p23.6.1-lambda-von-baeyer-hetero-parent",
+          "direction": "both",
+          "implementation": [
+            "name_von_baeyer_parent",
+            "parse_von_baeyer_parent_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_6_1"
+      ],
+      "positiveCases": [
+        "nonstandard-bonding-number-sulfur-von-baeyer-parent"
+      ],
+      "negativeCases": [
+        "malformed-lambda-locant-name-is-rejected"
+      ],
+      "boundaryCases": [
+        "lambda-descriptor-is-english-api-rendering-not-ccs-rule"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        174
+      ],
+      "propositions": [
+        {
+          "id": "p23.7-retained-von-baeyer-parent-catalog",
+          "direction": "both",
+          "implementation": [
+            "retained_von_baeyer_name",
+            "RetainedVonBaeyerParent::parse",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en016_public_api_p22_p23_ten.rs::evidence_v2_p_23_7"
+      ],
+      "positiveCases": [
+        "adamantane-and-cubane-preferred-retained-parents",
+        "quinuclidine-retained-only"
+      ],
+      "negativeCases": [
+        "quinuclidine-is-not-preferred-in-current-api"
+      ],
+      "boundaryCases": [
+        "retained-von-baeyer-catalog-mode-remains-distinct-from-systematic"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}
