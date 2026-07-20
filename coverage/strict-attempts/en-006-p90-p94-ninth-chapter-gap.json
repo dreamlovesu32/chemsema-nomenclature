@@ -1,0 +1,2344 @@
+{
+  "schema": "chemsema-nomenclature/strict-section-attempt/1",
+  "id": "en-006-p90-p94-ninth-chapter-gap",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "requestedBatchSize": 83,
+  "actualSectionCount": 83,
+  "startedAt": "2026-07-21",
+  "completionPolicy": "This file records the strict-attempt audit for all Chapter P-9 configuration and conformation leaves. Existing public fixture anchors remain non-completion evidence; no record here counts for evidence-v2 until the whole leaf is implemented and tested through public structure_to_name/name_to_structure APIs with graph-semantic stereochemistry rather than fixture-string lookup.",
+  "records": [
+    {
+      "id": "P-90",
+      "sourcePdfPages": [
+        863
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated stereochemistry scope and stereodescriptor use case for Introduction should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-90; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-90 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-lactic acid); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-91.1",
+      "sourcePdfPages": [
+        863
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated stereoisomer graphical representation, stereodescriptor recommendation, omission, and naming case for Stereoisomer Graphical Representation should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-91.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-91.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((2R)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-91.2.1",
+      "sourcePdfPages": [
+        864,
+        865,
+        886
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated stereoisomer graphical representation, stereodescriptor recommendation, omission, and naming case for Recommended stereodescriptors should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-91.2.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-91.2.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((E)-but-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-91.2.2",
+      "sourcePdfPages": [
+        864,
+        865,
+        867,
+        940,
+        947
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated stereoisomer graphical representation, stereodescriptor recommendation, omission, and naming case for Omission of stereodescriptors should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-91.2.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-91.2.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists (stereo-unspecified-but-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-91.3",
+      "sourcePdfPages": [
+        863,
+        865,
+        911,
+        912,
+        916,
+        944
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated stereoisomer graphical representation, stereodescriptor recommendation, omission, and naming case for Naming of Stereoisomer should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-91.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-91.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((2S)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.1",
+      "sourcePdfPages": [
+        867,
+        908,
+        927
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Stereogenic units should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-chlorofluoromethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.2",
+      "sourcePdfPages": [
+        864,
+        867,
+        868,
+        869,
+        870,
+        871,
+        895,
+        896,
+        917,
+        940,
+        945
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Rules for the assignment of configuration should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((S)-chlorofluoromethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.3",
+      "sourcePdfPages": [
+        867,
+        871,
+        872,
+        876
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for The Sequence Rules should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-bromochlorofluoromethane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.4.1",
+      "sourcePdfPages": [
+        872,
+        888
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Acyclic molecules should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.4.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.4.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((2R)-3-chlorobutan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.4.2",
+      "sourcePdfPages": [
+        872,
+        873,
+        880
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Double and triple bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.4.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.4.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((E)-1-bromo-2-chloroethene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.4.3",
+      "sourcePdfPages": [
+        873,
+        881
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Saturated rings and ring systems should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.4.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.4.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((1R,2S)-1-bromo-2-chlorocyclohexane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.4.4",
+      "sourcePdfPages": [
+        874
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Mancude rings and ring systems should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.4.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.4.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((1R)-1-bromonaphthalene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.5",
+      "sourcePdfPages": [
+        867,
+        875
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Exploration of a hierarchical digraph should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.5; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.5 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-1-bromo-1-chloroethane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.1.6",
+      "sourcePdfPages": [
+        867,
+        872,
+        876
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP stereogenic-unit methodology, hierarchical digraphs, and ligand ranking case for Ligand ranking: application of the five Sequence Rules should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.1.6; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.1.6 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-1-bromo-1-chloro-2-fluoroethane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.2.1.1",
+      "sourcePdfPages": [
+        876,
+        877,
+        878
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 1 and duplicate-atom treatment case for Saturated compounds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.2.1.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.2.1.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-2-bromobutane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.2.1.2",
+      "sourcePdfPages": [
+        866,
+        880
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 1 and duplicate-atom treatment case for Double and triple bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.2.1.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.2.1.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((E)-2-bromobut-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.2.1.3",
+      "sourcePdfPages": [
+        871,
+        881,
+        887
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 1 and duplicate-atom treatment case for Saturated rings and ring systems should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.2.1.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.2.1.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((1R)-1-bromocyclohexane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.2.2",
+      "sourcePdfPages": [
+        884
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 1 and duplicate-atom treatment case for Sequence Subrule 1b: Priority due to duplicate atoms should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.2.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.2.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-1,1-dibromo-2-chloroethane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.3",
+      "sourcePdfPages": [
+        867,
+        885,
+        912,
+        943
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 2 isotope mass priority case for Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((2R)-[2-2H1]butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.4.1",
+      "sourcePdfPages": [
+        885,
+        896
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 3 seqCis/seqTrans priority case for ‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’) should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.4.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.4.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((Z)-but-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.4.2",
+      "sourcePdfPages": [
+        886,
+        887,
+        918,
+        926
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 3 seqCis/seqTrans priority case for Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.4.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.4.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((Z,E)-hexa-2,4-diene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.5.1",
+      "sourcePdfPages": [
+        888
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 4 descriptor-pair and pseudoasymmetry priority case for Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.5.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.5.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R,r)-2,3-dichlorobutane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.5.2",
+      "sourcePdfPages": [
+        872,
+        889,
+        890,
+        892,
+        894,
+        897,
+        924
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 4 descriptor-pair and pseudoasymmetry priority case for Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.5.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.5.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R,R)-2,3-dichlorobutane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.5.3",
+      "sourcePdfPages": [
+        894
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 4 descriptor-pair and pseudoasymmetry priority case for Sequence rule 4c: ‘r’ precedes ‘s’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.5.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.5.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((r)-3-methylpentane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-92.6",
+      "sourcePdfPages": [
+        867,
+        888,
+        890,
+        895,
+        920,
+        921,
+        935
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated CIP Sequence Rule 5 descriptor preference priority case for Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-92.6; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-92.6 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R,M)-1,1-binaphthyl); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.0",
+      "sourcePdfPages": [
+        897
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated configuration specification introduction case for Introduction should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.0; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.0 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-alanine); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.1.1",
+      "sourcePdfPages": [
+        897
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated absolute, relative, racemate, and ambo configuration specification case for Absolute configuration should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.1.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.1.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((2R)-2-aminopropanoic acid); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.1.2",
+      "sourcePdfPages": [
+        897,
+        898,
+        922,
+        929
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated absolute, relative, racemate, and ambo configuration specification case for Relative configuration should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.1.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.1.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists (rel-(1R,2S)-1,2-dichlorocyclohexane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.1.3",
+      "sourcePdfPages": [
+        897,
+        899,
+        923,
+        929
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated absolute, relative, racemate, and ambo configuration specification case for Racemates should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.1.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.1.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists (rac-(2R)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.1.4",
+      "sourcePdfPages": [
+        865,
+        897,
+        899
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated absolute, relative, racemate, and ambo configuration specification case for The descriptor ‘ambo’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.1.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.1.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists (ambo-lactic acid); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.0",
+      "sourcePdfPages": [
+        900
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for Introduction should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.0; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.0 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-sulfoxide); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.1",
+      "sourcePdfPages": [
+        900
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for General methodogy should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-methyl phenyl sulfoxide); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.2",
+      "sourcePdfPages": [
+        900
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for Azanium (ammonium) and phosphanium (phosphonium) salts should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-ethylmethylphenylphosphanium iodide); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.3",
+      "sourcePdfPages": [
+        900
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for Amine oxides and phosphane oxides should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-trimethylamine oxide); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.4",
+      "sourcePdfPages": [
+        900,
+        901
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for Phosphates, phosphonates, and related compounds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-methyl phenyl phosphonate); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.5",
+      "sourcePdfPages": [
+        900,
+        901
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for Sulfates, sulfonates, and related compounds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.5; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.5 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "One non-completion public fixture anchor already exists ((R)-methyl phenyl sulfonate); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.2.6",
+      "sourcePdfPages": [
+        900,
+        902
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated tetrahedral non-carbon chirality centers case for Compounds of Group 14 (other than carbon compounds) should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.2.6; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.2.6 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.1",
+      "sourcePdfPages": [
+        902
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for General methodology should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.2",
+      "sourcePdfPages": [
+        902
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for Polyhedral symbols should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.1",
+      "sourcePdfPages": [
+        904
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for General methodology should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.2",
+      "sourcePdfPages": [
+        901,
+        904,
+        908
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for Trigonal pyramid should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.3",
+      "sourcePdfPages": [
+        904,
+        905,
+        906
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for T-shape systems should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.4",
+      "sourcePdfPages": [
+        904,
+        905,
+        906
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for See-saw systems should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.5",
+      "sourcePdfPages": [
+        904,
+        905,
+        906
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for Trigonal bipyramid should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.5; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.5 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.6",
+      "sourcePdfPages": [
+        904,
+        906
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for Square pyramid should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.6; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.6 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.3.7",
+      "sourcePdfPages": [
+        904,
+        908,
+        936
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for Octahedron should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.3.7; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.3.7 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.4.1",
+      "sourcePdfPages": [
+        908
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for The chirality symbols ‘R/S’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.4.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.4.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.3.4.2",
+      "sourcePdfPages": [
+        909,
+        911,
+        935
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated nontetrahedral and polyhedral chirality symbols case for The chirality symbols ‘A’ and ‘C’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.3.4.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.3.4.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.4.1",
+      "sourcePdfPages": [
+        912,
+        914
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated acyclic stereogenic centers and double-bond configuration specification case for Specification of stereogenic centers should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.4.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.4.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.4.2",
+      "sourcePdfPages": [
+        865,
+        912,
+        914,
+        915,
+        916,
+        917,
+        918,
+        926,
+        931
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated acyclic stereogenic centers and double-bond configuration specification case for Specification of configuration for double bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.4.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.4.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.0",
+      "sourcePdfPages": [
+        918,
+        919
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated configuration and conformation stereochemistry case for Introduction should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.0; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.0 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.1.1",
+      "sourcePdfPages": [
+        919,
+        920,
+        924
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated monocyclic configuration specification case for Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.1.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.1.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.1.2",
+      "sourcePdfPages": [
+        898,
+        919,
+        920,
+        922,
+        932,
+        946
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated monocyclic configuration specification case for Relative configuration: stereodescriptors ‘cis’ and ‘trans’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.1.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.1.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.1.3",
+      "sourcePdfPages": [
+        865,
+        919,
+        921,
+        923
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated monocyclic configuration specification case for Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.1.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.1.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.1.4",
+      "sourcePdfPages": [
+        865,
+        895,
+        919,
+        924,
+        925,
+        927,
+        931,
+        939
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated monocyclic configuration specification case for Unsaturated alicyclic compounds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.1.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.1.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.2.1",
+      "sourcePdfPages": [
+        928
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated von Baeyer ring-system configuration specification case for Specification of stereogenic centers by CIP stereodescriptors should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.2.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.2.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.2.2",
+      "sourcePdfPages": [
+        865,
+        919,
+        928,
+        929,
+        931
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated von Baeyer ring-system configuration specification case for Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’) should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.2.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.2.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.2.3",
+      "sourcePdfPages": [
+        865,
+        917,
+        928,
+        931
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated von Baeyer ring-system configuration specification case for Specification of double bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.2.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.2.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.3.1",
+      "sourcePdfPages": [
+        932
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated spiro compound stereogenic centers, double bonds, and axial/nontetrahedral chirality case for Specification of stereogenic spiro atoms of the type ‘Xabcd’, here ‘a’ > ‘b’ > ‘c’ > ‘d’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.3.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.3.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.3.2",
+      "sourcePdfPages": [
+        867,
+        932,
+        934,
+        936
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated spiro compound stereogenic centers, double bonds, and axial/nontetrahedral chirality case for Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.3.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.3.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.3.3",
+      "sourcePdfPages": [
+        865,
+        932,
+        935
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated spiro compound stereogenic centers, double bonds, and axial/nontetrahedral chirality case for Specification of double bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.3.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.3.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.3.4",
+      "sourcePdfPages": [
+        932,
+        935
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated spiro compound stereogenic centers, double bonds, and axial/nontetrahedral chirality case for Specification of nontetrahedral stereogenic centers should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.3.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.3.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.3.5",
+      "sourcePdfPages": [
+        936
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated spiro compound stereogenic centers, double bonds, and axial/nontetrahedral chirality case for Axial chirality of spiro compounds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.3.5; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.3.5 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.4.1",
+      "sourcePdfPages": [
+        937
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fused and bridged fused ring-system configuration specification case for Specification of configuration by CIP stereodescriptors should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.4.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.4.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.4.2",
+      "sourcePdfPages": [
+        937,
+        939
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fused and bridged fused ring-system configuration specification case for The descriptors ‘cisoid’ and ‘transoid’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.4.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.4.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.5.1",
+      "sourcePdfPages": [
+        896,
+        940
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated phane stereogenic planes, centers, and double bonds case for Specification of stereogenic planes should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.5.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.5.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.5.2",
+      "sourcePdfPages": [
+        940
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated phane stereogenic planes, centers, and double bonds case for Specification of chirality centers should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.5.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.5.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.5.3",
+      "sourcePdfPages": [
+        865,
+        940
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated phane stereogenic planes, centers, and double bonds case for Specification of double bonds should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.5.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.5.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.6.1",
+      "sourcePdfPages": [
+        941
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fullerene stereochemistry and substitution-test chirality classes case for Definitions and general methodology should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.6.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.6.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.6.2",
+      "sourcePdfPages": [
+        941,
+        942,
+        943
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fullerene stereochemistry and substitution-test chirality classes case for Type 1. Inherently chiral parent fullerenes should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.6.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.6.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.6.3",
+      "sourcePdfPages": [
+        941,
+        942
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fullerene stereochemistry and substitution-test chirality classes case for Type 2. Substituted fullerenes inherently chiral because of their substitution pattern should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.6.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.6.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.6.4",
+      "sourcePdfPages": [
+        941,
+        943
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fullerene stereochemistry and substitution-test chirality classes case for Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.6.4; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.6.4 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.6.5",
+      "sourcePdfPages": [
+        941,
+        944
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fullerene stereochemistry and substitution-test chirality classes case for Type 4. Chirality due to chiral substituents should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.6.5; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.6.5 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.6.6",
+      "sourcePdfPages": [
+        941,
+        944
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated fullerene stereochemistry and substitution-test chirality classes case for Superimposition of stereogenic elements in a fullerene molecule should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.6.6; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.6.6 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.7.1",
+      "sourcePdfPages": [
+        895,
+        945
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated ring assembly axes, centers, and unsaturated ring double-bond specification case for Specification of stereogenic axes should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.7.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.7.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.7.2",
+      "sourcePdfPages": [
+        945,
+        946
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated ring assembly axes, centers, and unsaturated ring double-bond specification case for Specification of stereogenic centers should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.7.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.7.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.5.7.3",
+      "sourcePdfPages": [
+        865,
+        945,
+        947
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated ring assembly axes, centers, and unsaturated ring double-bond specification case for Specification of double bonds in unsaturated rings and ring systems should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.5.7.3; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.5.7.3 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-93.6",
+      "sourcePdfPages": [
+        865,
+        897,
+        915,
+        947
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated configuration specification for compounds composed of rings and chains case for Compounds Composed of Rings and Chains should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-93.6; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-93.6 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-94.1",
+      "sourcePdfPages": [
+        949
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated conformation and conformational stereodescriptors case for Definition should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-94.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-94.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires explicit conformation/torsion/ring-conformation graph semantics; current ChemicalGraphV1 stereochemistry support does not model conformational states as first-class roundtrippable data.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-94.2.1",
+      "sourcePdfPages": [
+        949
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated conformation and conformational stereodescriptors case for Torsion angle ‘X-A-B-Y’ should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-94.2.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-94.2.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires explicit conformation/torsion/ring-conformation graph semantics; current ChemicalGraphV1 stereochemistry support does not model conformational states as first-class roundtrippable data.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-94.2.2",
+      "sourcePdfPages": [
+        950
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated conformation and conformational stereodescriptors case for If ‘A’ and ‘B’ in ‘X-A-B-Y’ are trigonal centers, a lone pair of electrons should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-94.2.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-94.2.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires explicit conformation/torsion/ring-conformation graph semantics; current ChemicalGraphV1 stereochemistry support does not model conformational states as first-class roundtrippable data.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-94.3.1",
+      "sourcePdfPages": [
+        951
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated conformation and conformational stereodescriptors case for Eclipsed, staggered and gauche (or skew) conformations should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-94.3.1; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-94.3.1 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires explicit conformation/torsion/ring-conformation graph semantics; current ChemicalGraphV1 stereochemistry support does not model conformational states as first-class roundtrippable data.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    },
+    {
+      "id": "P-94.3.2",
+      "sourcePdfPages": [
+        951,
+        952
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated conformation and conformational stereodescriptors case for Stereodescriptors for denoting the conformations of alicyclic rings should construct a ChemicalGraphV1/V2 stereochemical input and emit the section-specific stereodescriptor, locant placement, or conformational descriptor through the public structure-to-name API."
+        ],
+        "negative": [
+          "An adjacent stereochemical class or malformed descriptor must not be accepted as P-94.3.2; the parser must reject it or route to the correct neighboring P-91/P-92/P-93/P-94 rule."
+        ],
+        "boundary": [
+          "The P-94.3.2 implementation must preserve stereogenic element identity, descriptor order, locants, isotope or duplicate-atom priority where applicable, and name-to-structure roundtrip without using fixture-string lookup, atom id order, or input traversal order."
+        ]
+      },
+      "blockers": [
+        "Whole-leaf completion requires explicit conformation/torsion/ring-conformation graph semantics; current ChemicalGraphV1 stereochemistry support does not model conformational states as first-class roundtrippable data.",
+        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+      ]
+    }
+  ]
+}

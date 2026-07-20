@@ -51,6 +51,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Chapter P-8 is 8/37 strict evidence-v2 complete and L5/L6/L7 = 0/37. Its 29 evidence-v2 gaps are
   all represented in `coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json`, with the
   aggregated progress map in `coverage/chapter-plans/en-p8-eighth-chapter-gap-audit.json`.
+- Chapter P-9 is 0/83 strict evidence-v2 complete and L5/L6/L7 = 0/83. All 83 configuration and
+  conformation leaves are represented in
+  `coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json`, with the aggregated progress map
+  in `coverage/chapter-plans/en-p9-ninth-chapter-gap-audit.json`. Its 36 public fixture anchors are
+  non-completion samples only; they do not constitute a graph-semantic CIP, configuration, or
+  conformation engine.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its
