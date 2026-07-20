@@ -546,62 +546,62 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-44.2.2.2.1",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.2.2.2.2",
         "P-44.2.2.2.2",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.2.2.2.3",
         "P-44.2.2.2.3",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.2.2.2.4",
         "P-44.2.2.2.4",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.2.2.2.5",
         "P-44.2.2.2.5",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.2.2.2.6",
         "P-44.2.2.2.6",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.2.2.2.7",
         "P-44.2.2.2.7",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p-44.3.1", "P-44.3.1", RuleDirection::Both),
-    rule("en.iupac2013.p-44.3.3", "P-44.3.3", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.3", "P-44.4.1.3", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.4", "P-44.4.1.4", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.5", "P-44.4.1.5", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.6", "P-44.4.1.6", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.7", "P-44.4.1.7", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.8", "P-44.4.1.8", RuleDirection::Both),
-    rule("en.iupac2013.p-44.4.1.9", "P-44.4.1.9", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p-44.3.1", "P-44.3.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.3.3", "P-44.3.3", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.3", "P-44.4.1.3", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.4", "P-44.4.1.4", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.5", "P-44.4.1.5", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.6", "P-44.4.1.6", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.7", "P-44.4.1.7", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.8", "P-44.4.1.8", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-44.4.1.9", "P-44.4.1.9", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p-44.4.1.10",
         "P-44.4.1.10",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.4.1.11",
         "P-44.4.1.11",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-44.4.1.12",
         "P-44.4.1.12",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p-45.0", "P-45.0", RuleDirection::Both),
-    rule("en.iupac2013.p-45.1.1", "P-45.1.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-45.0", "P-45.0", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-45.1.1", "P-45.1.1", RuleDirection::Both),
     rule("en.iupac2013.p-45.1.2", "P-45.1.2", RuleDirection::Both),
     rule("en.iupac2013.p-45.3.1", "P-45.3.1", RuleDirection::Both),
     rule("en.iupac2013.p-45.3.2", "P-45.3.2", RuleDirection::Both),

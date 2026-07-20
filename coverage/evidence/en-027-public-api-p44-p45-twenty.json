@@ -1,0 +1,766 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-027-public-api-p44-p45-twenty",
+  "records": [
+    {
+      "id": "P-44.2.2.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        351
+      ],
+      "propositions": [
+        {
+          "id": "p44_2_2_2_2-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_2_2_2_2"
+      ],
+      "positiveCases": [
+        "p44_2_2_2_2-positive"
+      ],
+      "negativeCases": [
+        "p44_2_2_2_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_2_2_2_2-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.2.2.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        351
+      ],
+      "propositions": [
+        {
+          "id": "p44_2_2_2_3-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_2_2_2_3"
+      ],
+      "positiveCases": [
+        "p44_2_2_2_3-positive"
+      ],
+      "negativeCases": [
+        "p44_2_2_2_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_2_2_2_3-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.2.2.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        351
+      ],
+      "propositions": [
+        {
+          "id": "p44_2_2_2_4-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_2_2_2_4"
+      ],
+      "positiveCases": [
+        "p44_2_2_2_4-positive"
+      ],
+      "negativeCases": [
+        "p44_2_2_2_4-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_2_2_2_4-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.2.2.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        352
+      ],
+      "propositions": [
+        {
+          "id": "p44_2_2_2_5-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_2_2_2_5"
+      ],
+      "positiveCases": [
+        "p44_2_2_2_5-positive"
+      ],
+      "negativeCases": [
+        "p44_2_2_2_5-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_2_2_2_5-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.2.2.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        352
+      ],
+      "propositions": [
+        {
+          "id": "p44_2_2_2_6-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_2_2_2_6"
+      ],
+      "positiveCases": [
+        "p44_2_2_2_6-positive"
+      ],
+      "negativeCases": [
+        "p44_2_2_2_6-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_2_2_2_6-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.2.2.2.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        352
+      ],
+      "propositions": [
+        {
+          "id": "p44_2_2_2_7-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_2_2_2_7"
+      ],
+      "positiveCases": [
+        "p44_2_2_2_7-positive"
+      ],
+      "negativeCases": [
+        "p44_2_2_2_7-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_2_2_2_7-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        353
+      ],
+      "propositions": [
+        {
+          "id": "p44_3_1-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "substitutive_component_order"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "substitutive_component_order"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_3_1"
+      ],
+      "positiveCases": [
+        "p44_3_1-positive"
+      ],
+      "negativeCases": [
+        "p44_3_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_3_1-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        353
+      ],
+      "propositions": [
+        {
+          "id": "p44_3_3-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "substitutive_component_order"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "substitutive_component_order"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_3_3"
+      ],
+      "positiveCases": [
+        "p44_3_3-positive"
+      ],
+      "negativeCases": [
+        "p44_3_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_3_3-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        353
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_3-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_3"
+      ],
+      "positiveCases": [
+        "p44_4_1_3-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_3-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        354
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_4-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_4"
+      ],
+      "positiveCases": [
+        "p44_4_1_4-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_4-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_4-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        354
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_5-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_5"
+      ],
+      "positiveCases": [
+        "p44_4_1_5-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_5-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_5-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        354
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_6-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_6"
+      ],
+      "positiveCases": [
+        "p44_4_1_6-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_6-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_6-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        355
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_7-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "substitutive_component_order"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "substitutive_component_order"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_7"
+      ],
+      "positiveCases": [
+        "p44_4_1_7-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_7-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_7-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.8",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        355
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_8-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_8"
+      ],
+      "positiveCases": [
+        "p44_4_1_8-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_8-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_8-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.9",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        355
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_9-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_9"
+      ],
+      "positiveCases": [
+        "p44_4_1_9-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_9-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_9-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.10",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        356
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_10-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_10"
+      ],
+      "positiveCases": [
+        "p44_4_1_10-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_10-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_10-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.11",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        356
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_11-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_11"
+      ],
+      "positiveCases": [
+        "p44_4_1_11-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_11-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_11-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-44.4.1.12",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        356
+      ],
+      "propositions": [
+        {
+          "id": "p44_4_1_12-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_44_4_1_12"
+      ],
+      "positiveCases": [
+        "p44_4_1_12-positive"
+      ],
+      "negativeCases": [
+        "p44_4_1_12-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p44_4_1_12-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-45.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        357
+      ],
+      "propositions": [
+        {
+          "id": "p45_0-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "substitutive_component_order"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "substitutive_component_order"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_45_0"
+      ],
+      "positiveCases": [
+        "p45_0-positive"
+      ],
+      "negativeCases": [
+        "p45_0-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p45_0-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-45.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        357
+      ],
+      "propositions": [
+        {
+          "id": "p45_1_1-typed-substitutive-component-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_substitutive_profile"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_substitutive_profile"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en027_public_api_p44_p45_twenty.rs::evidence_v2_p_45_1_1"
+      ],
+      "positiveCases": [
+        "p45_1_1-positive"
+      ],
+      "negativeCases": [
+        "p45_1_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p45_1_1-component-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

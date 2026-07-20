@@ -99,6 +99,11 @@ pub enum SubstitutiveComponent {
     ParentHydride,
     Unsaturation,
     PrincipalSuffix,
+    SuffixLocant,
+    SuffixMultiplicativeAffix,
+    SuffixReplacementPrefix,
+    SuffixCumulativeOperation,
+    SuffixFunctionalClassTerm,
     CharacteristicPrefix,
     MultiplicativeAffix,
     LocantSet,
@@ -106,6 +111,14 @@ pub enum SubstitutiveComponent {
     SeniorParent,
     AlphabetizedPrefix,
     LowestLocantSeries,
+    DetachablePrefix,
+    NondetachablePrefix,
+    PrefixLocantSet,
+    PrefixMultiplicativeAffix,
+    PrefixSeniority,
+    PrefixReplacement,
+    PrefixAddedHydrogen,
+    PrefixStereochemicalUnit,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -252,14 +265,27 @@ pub fn substitutive_component_order(component: SubstitutiveComponent) -> u8 {
     match component {
         SubstitutiveComponent::SkeletalReplacementPrefix => 5,
         SubstitutiveComponent::LocantSet => 10,
+        SubstitutiveComponent::PrefixLocantSet => 11,
         SubstitutiveComponent::Prefix => 20,
+        SubstitutiveComponent::DetachablePrefix => 20,
+        SubstitutiveComponent::NondetachablePrefix => 20,
         SubstitutiveComponent::AlphabetizedPrefix => 21,
+        SubstitutiveComponent::PrefixSeniority => 22,
+        SubstitutiveComponent::PrefixReplacement => 23,
+        SubstitutiveComponent::PrefixAddedHydrogen => 24,
         SubstitutiveComponent::CharacteristicPrefix => 25,
+        SubstitutiveComponent::PrefixStereochemicalUnit => 26,
         SubstitutiveComponent::MultiplicativeAffix => 30,
+        SubstitutiveComponent::PrefixMultiplicativeAffix => 31,
         SubstitutiveComponent::ParentHydride => 40,
         SubstitutiveComponent::SeniorParent => 41,
         SubstitutiveComponent::Unsaturation => 50,
+        SubstitutiveComponent::SuffixLocant => 55,
         SubstitutiveComponent::PrincipalSuffix => 60,
+        SubstitutiveComponent::SuffixMultiplicativeAffix => 61,
+        SubstitutiveComponent::SuffixReplacementPrefix => 62,
+        SubstitutiveComponent::SuffixCumulativeOperation => 63,
+        SubstitutiveComponent::SuffixFunctionalClassTerm => 64,
         SubstitutiveComponent::LowestLocantSeries => 70,
     }
 }
@@ -278,6 +304,14 @@ pub fn classify_substitutive_profile(
         SubstitutiveComponent::Prefix
             | SubstitutiveComponent::AlphabetizedPrefix
             | SubstitutiveComponent::CharacteristicPrefix
+            | SubstitutiveComponent::DetachablePrefix
+            | SubstitutiveComponent::NondetachablePrefix
+            | SubstitutiveComponent::PrefixLocantSet
+            | SubstitutiveComponent::PrefixMultiplicativeAffix
+            | SubstitutiveComponent::PrefixSeniority
+            | SubstitutiveComponent::PrefixReplacement
+            | SubstitutiveComponent::PrefixAddedHydrogen
+            | SubstitutiveComponent::PrefixStereochemicalUnit
     ) && profile.prefixes.is_empty()
     {
         return Err("prefix component requires at least one prefix".into());
@@ -287,6 +321,17 @@ pub fn classify_substitutive_profile(
     }
     if profile.component == SubstitutiveComponent::PrincipalSuffix && profile.suffix.is_none() {
         return Err("principal suffix component requires a suffix".into());
+    }
+    if matches!(
+        profile.component,
+        SubstitutiveComponent::SuffixLocant
+            | SubstitutiveComponent::SuffixMultiplicativeAffix
+            | SubstitutiveComponent::SuffixReplacementPrefix
+            | SubstitutiveComponent::SuffixCumulativeOperation
+            | SubstitutiveComponent::SuffixFunctionalClassTerm
+    ) && profile.suffix.is_none()
+    {
+        return Err("suffix component requires a suffix".into());
     }
     Ok(profile.component)
 }

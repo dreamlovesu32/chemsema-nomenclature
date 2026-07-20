@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 179,
+    "pendingRevalidationClaims": 159,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -4906,6 +4906,286 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "preferred-substitutive-method"
+    },
+    {
+      "id": "P-44.2.2.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        351
+      ],
+      "evidenceRecord": "P-44.2.2.2.2",
+      "ruleCardIds": [
+        "en.p44.2.2.2.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.2.2.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        351
+      ],
+      "evidenceRecord": "P-44.2.2.2.3",
+      "ruleCardIds": [
+        "en.p44.2.2.2.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.2.2.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        351
+      ],
+      "evidenceRecord": "P-44.2.2.2.4",
+      "ruleCardIds": [
+        "en.p44.2.2.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.2.2.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        352
+      ],
+      "evidenceRecord": "P-44.2.2.2.5",
+      "ruleCardIds": [
+        "en.p44.2.2.2.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.2.2.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        352
+      ],
+      "evidenceRecord": "P-44.2.2.2.6",
+      "ruleCardIds": [
+        "en.p44.2.2.2.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.2.2.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        352
+      ],
+      "evidenceRecord": "P-44.2.2.2.7",
+      "ruleCardIds": [
+        "en.p44.2.2.2.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        353
+      ],
+      "evidenceRecord": "P-44.3.1",
+      "ruleCardIds": [
+        "en.p44.3.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        353
+      ],
+      "evidenceRecord": "P-44.3.3",
+      "ruleCardIds": [
+        "en.p44.3.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        353
+      ],
+      "evidenceRecord": "P-44.4.1.3",
+      "ruleCardIds": [
+        "en.p44.4.1.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        354
+      ],
+      "evidenceRecord": "P-44.4.1.4",
+      "ruleCardIds": [
+        "en.p44.4.1.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        354
+      ],
+      "evidenceRecord": "P-44.4.1.5",
+      "ruleCardIds": [
+        "en.p44.4.1.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        354
+      ],
+      "evidenceRecord": "P-44.4.1.6",
+      "ruleCardIds": [
+        "en.p44.4.1.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        355
+      ],
+      "evidenceRecord": "P-44.4.1.7",
+      "ruleCardIds": [
+        "en.p44.4.1.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        355
+      ],
+      "evidenceRecord": "P-44.4.1.8",
+      "ruleCardIds": [
+        "en.p44.4.1.8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.9",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        355
+      ],
+      "evidenceRecord": "P-44.4.1.9",
+      "ruleCardIds": [
+        "en.p44.4.1.9"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        356
+      ],
+      "evidenceRecord": "P-44.4.1.10",
+      "ruleCardIds": [
+        "en.p44.4.1.10"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.11",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        356
+      ],
+      "evidenceRecord": "P-44.4.1.11",
+      "ruleCardIds": [
+        "en.p44.4.1.11"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.12",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        356
+      ],
+      "evidenceRecord": "P-44.4.1.12",
+      "ruleCardIds": [
+        "en.p44.4.1.12"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-45.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        357
+      ],
+      "evidenceRecord": "P-45.0",
+      "ruleCardIds": [
+        "en.p45.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-45.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        357
+      ],
+      "evidenceRecord": "P-45.1.1",
+      "ruleCardIds": [
+        "en.p45.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
     }
   ]
 }
