@@ -44,6 +44,13 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 5/266.
   Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and
   public roundtrip maturity are different ledgers, and neither may be substituted for the other.
+- Chapter P-7 is 87/87 strict evidence-v2 complete, but its strict public roundtrip maturity remains
+  L5/L6/L7 = 0/87. It has 62 non-completion public fixture anchors recorded in
+  `coverage/chapter-plans/en-p7-seventh-chapter-runtime-audit.json`; those anchors are useful
+  regression evidence but do not count as whole-leaf completion.
+- Chapter P-8 is 8/37 strict evidence-v2 complete and L5/L6/L7 = 0/37. Its 29 evidence-v2 gaps are
+  all represented in `coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json`, with the
+  aggregated progress map in `coverage/chapter-plans/en-p8-eighth-chapter-gap-audit.json`.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its

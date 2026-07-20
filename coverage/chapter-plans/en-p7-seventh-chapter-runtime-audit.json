@@ -1,0 +1,402 @@
+{
+  "schema": "chemsema-nomenclature/chapter-gap-audit/1",
+  "id": "en-p7-seventh-chapter-audit-2026-07-21",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "chapter": "P-7",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "generatedAt": "2026-07-21",
+  "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
+  "denominator": 87,
+  "strictEvidenceV2Complete": 87,
+  "strictEvidenceV2Missing": 0,
+  "missingAttemptRecords": 0,
+  "missingWithoutAttemptRecords": 0,
+  "maturitySnapshot": {
+    "L0": 87,
+    "L1": 87,
+    "L2": 87,
+    "L3": 87,
+    "L4": 87,
+    "L5": 0,
+    "L6": 0,
+    "L7": 0
+  },
+  "nonCompletionPublicFixtureAnchors": 62,
+  "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
+  "missingByFamily": {},
+  "records": [],
+  "fixtureAnchors": [
+    {
+      "id": "P-70.1",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_1_radical_general_methodology_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-70.2",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_2_radical_ion_seniority_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-70.3.1",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_3_1_radical_suffix_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-70.3.3",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_3_3_radical_suffix_citation_order_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-70.4",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_4_radical_preferred_parent_selection_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-71.1",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_1_radical_methodology_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-71.2.1",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_2_1_monovalent_radicals_are_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-71.2.4",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_2_4_nonterminal_acyclic_radicals_are_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-71.5",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_5_radical_denoting_suffix_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-71.6",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_71_6_yl_suffix_seniority_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-71.7",
+      "expectedName": "propan-2-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_71_7_parent_radical_choice_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-72.1",
+      "expectedName": "methanide",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_1_anion_methodology_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-72.2.2.1",
+      "expectedName": "methanide",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_2_2_1_parent_hydride_anions_are_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-72.7",
+      "expectedName": "methanide",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_7_anionic_parent_choice_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.0",
+      "expectedName": "propan-2-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_0_cation_family_entry_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.1.1",
+      "expectedName": "propan-2-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_1_1_parent_hydride_cation_center_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.2.2.1",
+      "expectedName": "propan-2-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_2_2_1_substitutive_parent_hydride_cation_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.3.1",
+      "expectedName": "propan-2-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_3_1_ylium_suffix_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.7",
+      "expectedName": "propan-2-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_7_cationic_parent_choice_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.0",
+      "expectedName": "ethan-2-ylium-1-ide",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_0_zwitterion_entry_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.1.1",
+      "expectedName": "ethan-2-ylium-1-ide",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_1_same_parent_zwitterion_suffixes_are_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.1.2",
+      "expectedName": "ethan-2-ylium-1-ide",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_2_zwitterion_anionic_seniority_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.1.3",
+      "expectedName": "ethan-2-ylium-1-ide",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_3_zwitterion_parent_boundary_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.1",
+      "expectedName": "ethan-2-id-1-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_1_radical_ion_entry_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.2.1",
+      "expectedName": "ethan-2-id-1-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_1_radical_anion_example_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.2.2",
+      "expectedName": "methyliumyl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_2_radical_cation_example_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.2.3",
+      "expectedName": "ethan-2-ylium-1-id-1-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_3_zwitterionic_radical_ion_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.2.4",
+      "expectedName": "9,10-dihydroanthracen-10-id-9-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_4_added_indicated_h_radical_ion_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.3.1",
+      "expectedName": "acetylazanidyl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_1_characteristic_group_radical_ion_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.3.2",
+      "expectedName": "methyliumyl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_2_non_suffix_group_radical_ion_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-75.4",
+      "expectedName": "ethan-2-ylium-1-id-1-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_4_separate_parent_radical_ion_boundary_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-76.1",
+      "expectedName": "pentadienyl",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_76_1_delocalized_radical_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.1.1",
+      "expectedName": "anilinium chloride",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_1_binary_salt_of_organic_base_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.1.2",
+      "expectedName": "2-aminoethan-1-aminium chloride",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_2_monosalt_of_diamine_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.1.3",
+      "expectedName": "ethane-1,2-diamine monohydrochloride",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_3_traditional_hydrohalide_salt_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.2.1",
+      "expectedName": "sodium methoxide",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_2_1_alcohol_derived_binary_salt_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.2.2",
+      "expectedName": "potassium 2-hydroxyethan-1-olate",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_2_2_polyhydroxy_monosalt_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.3.1",
+      "expectedName": "sodium acetate",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_3_1_organic_acid_binary_salt_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-77.3.2",
+      "expectedName": "potassium 3-carboxypropanoate",
+      "testRef": "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_3_2_polybasic_acid_salt_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.1.2.1",
+      "expectedName": "N,N,N-trimethylmethanaminium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_1_2_1_cationic_suffix_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.1.2.2",
+      "expectedName": "N,N′-dimethyl-O-phenyluronium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_1_2_2_uronium_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.2.1",
+      "expectedName": "methylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_2_1_functional_class_cation_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.2.2.2",
+      "expectedName": "3,5-dimethylpyridin-1(4H)-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_2_2_2_added_h_cation_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.2.2.3",
+      "expectedName": "methanediazonium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_2_2_3_diazonium_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.2.3",
+      "expectedName": "acetylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_2_3_characteristic_group_ylium_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.3.2",
+      "expectedName": "pyrylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_3_2_retained_ylium_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.4",
+      "expectedName": "1-methyl-1-azabicyclo[2.2.1]heptan-1-ium chloride",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_4_skeletal_replacement_cation_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.5.1",
+      "expectedName": "(1,4-phenylene)bis(phosphanium)",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_5_1_parent_cation_assembly_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.5.2",
+      "expectedName": "1-methyl-5H-cyclohepta[b]pyridin-1-ium-5-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_5_2_ium_ylium_same_parent_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.5.3",
+      "expectedName": "N,N,N,1-tetramethylquinolin-1-ium-3-aminium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_5_3_cationic_group_on_parent_cation_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.6",
+      "expectedName": "pyridin-1-ium-1-yl",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_6_cationic_prefix_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.8.1",
+      "expectedName": "azanylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_8_1_ylium_over_ium_lambda_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-73.8.2",
+      "expectedName": "phosphanium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_8_2_ium_over_ylium_lambda_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.1.1",
+      "expectedName": "methylideneazaniumylide",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_1_1_ylide_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.1.2",
+      "expectedName": "trimethylazaniumyl oxide",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_1_2_amine_oxide_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.1.3",
+      "expectedName": "trimethylazaniumyl imide",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_1_3_amine_imide_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.1.4",
+      "expectedName": "oxidotriphenylphosphanium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_1_4_phosphine_oxide_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.1.5",
+      "expectedName": "iminotriphenylphosphanium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_1_5_phosphine_imide_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.2.1",
+      "expectedName": "prop-2-en-1-ide-1-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_2_1_allyl_dipole_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.2.2",
+      "expectedName": "prop-2-yn-1-ide-1-ylium",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_2_2_propargyl_dipole_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.2.3",
+      "expectedName": "(N-methylethanimidoyl)azanylidene",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_2_3_carbene_dipole_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-74.2.3",
+      "expectedName": "2-{4-[oxidodi(phenyl)phosphaniumyl]phenyl}propane-1,3-diyl",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_74_2_3_dipolar_substituent_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    }
+  ]
+}

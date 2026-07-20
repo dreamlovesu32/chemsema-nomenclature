@@ -1,0 +1,639 @@
+{
+  "schema": "chemsema-nomenclature/chapter-gap-audit/1",
+  "id": "en-p8-eighth-chapter-audit-2026-07-21",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "chapter": "P-8",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "generatedAt": "2026-07-21",
+  "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
+  "denominator": 37,
+  "strictEvidenceV2Complete": 8,
+  "strictEvidenceV2Missing": 29,
+  "missingAttemptRecords": 29,
+  "missingWithoutAttemptRecords": 0,
+  "maturitySnapshot": {
+    "L0": 37,
+    "L1": 37,
+    "L2": 37,
+    "L3": 37,
+    "L4": 37,
+    "L5": 0,
+    "L6": 0,
+    "L7": 0
+  },
+  "nonCompletionPublicFixtureAnchors": 22,
+  "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
+  "missingByFamily": {
+    "P-82": 15,
+    "P-83": 13,
+    "P-84": 1
+  },
+  "records": [
+    {
+      "id": "P-82.2.1",
+      "title": "Isotopically substituted compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        845
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.2.2",
+      "title": "Isotopically modified compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        846,
+        847,
+        848,
+        849
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.2.3",
+      "title": "Addition of hydro prefixes",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        846,
+        848
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.2.4",
+      "title": "Location of isotopic descriptor in a two or more word name",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        849
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.2.5",
+      "title": "Location of isotopic descriptor in a one word name",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        849
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.3.1",
+      "title": "When isotopes of different elements are present as nuclides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        850
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.3.2",
+      "title": "When several isotopes of the same element are present as nuclides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        850
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.4.1",
+      "title": "When stereoisomerism results from isotopic substitution",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        850
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.4.2",
+      "title": "Isotopically substituted stereoisomers",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        850,
+        858
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.5.1",
+      "title": "Numbering in relation to the unmodified compound",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        851
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.5.2",
+      "title": "Priority between isotopically substituted and unmodified atoms or groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        852
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.6.1",
+      "title": "Omission of locants",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        852,
+        853
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.6.2",
+      "title": "Letter and/or numeral locants",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        853
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.6.3",
+      "title": "Location of nuclides on positions not normally denoted by locants",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        854
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-82.6.4",
+      "title": "Italicized nuclide symbols and/or italic capital letters to distinguish between different nuclides of the same element",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        855
+      ],
+      "blockers": [
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
+        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
+      ]
+    },
+    {
+      "id": "P-83.1.1",
+      "title": "Structures of specifically labeled compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        856
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([1-13C]ethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.1.2",
+      "title": "Names of specifically labeled compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        856,
+        857
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([1-13C]ethan-1-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.2.1",
+      "title": "Structures of selectively labeled compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        858,
+        859
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([13C]methane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.2.2",
+      "title": "Names of selectively labeled compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        859
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([13C]benzene); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.3.1",
+      "title": "Nonselectively labeled compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        860
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([2H]water); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.3.2",
+      "title": "Structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        860
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([2H]chloroform); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.3.3",
+      "title": "Names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        860
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([2H]methanol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.4.1",
+      "title": "Isotopically deficient compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        860
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([10B-deficient]diborane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.4.2",
+      "title": "Structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        860
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([13C-deficient]methane); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.4.3",
+      "title": "Names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        861
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([2H-deficient]water); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.5.1",
+      "title": "Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        861
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([G-13C]glucose); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.5.2",
+      "title": "Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        861
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([U-13C]glucose); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-83.5.3",
+      "title": "Selectively labeled compound. uniformly labelled at specified positions",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        861
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([1,6-13C2]glucose); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    },
+    {
+      "id": "P-84",
+      "title": "Comparative Examples of Formulas and Names of Isotopically Modified Compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        861
+      ],
+      "blockers": [
+        "One non-completion public fixture anchor already exists ([1-13C,2,2,2-2H3]ethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions."
+      ]
+    }
+  ],
+  "fixtureAnchors": [
+    {
+      "id": "P-80",
+      "expectedName": "(14C)methane",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_80_isotopic_family_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-81.1",
+      "expectedName": "(2H1)methane",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_1_singly_isotopic_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-81.2",
+      "expectedName": "(2H2)dichloromethane",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_2_multiply_isotopic_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-81.3",
+      "expectedName": "methan(2H,18O)ol",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_3_mixed_isotopic_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-81.4",
+      "expectedName": "(1R)-(1-2H1)ethan-1-ol",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_4_isotopic_stereoisomer_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-81.5",
+      "expectedName": "(2-14C)butane",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_5_isotope_numbering_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-82.0",
+      "expectedName": "(2-2H1)ethan-1-ol",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_82_0_isotopic_construction_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-82.1",
+      "expectedName": "(2-13C)ethan-1-ol",
+      "testRef": "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_82_1_isotopically_substituted_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.1.1",
+      "expectedName": "[1-13C]ethanol",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_1_1_specifically_labeled_structure_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.1.2",
+      "expectedName": "[1-13C]ethan-1-ol",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_1_2_specifically_labeled_name_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.2.1",
+      "expectedName": "[13C]methane",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_2_1_selectively_labeled_structure_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.2.2",
+      "expectedName": "[13C]benzene",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_2_2_selectively_labeled_name_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.3.1",
+      "expectedName": "[2H]water",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_3_1_nonselectively_labeled_compound_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.3.2",
+      "expectedName": "[2H]chloroform",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_3_2_nonselectively_labeled_structure_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.3.3",
+      "expectedName": "[2H]methanol",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_3_3_nonselectively_labeled_name_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.4.1",
+      "expectedName": "[10B-deficient]diborane",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_4_1_isotopically_deficient_compound_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.4.2",
+      "expectedName": "[13C-deficient]methane",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_4_2_isotopically_deficient_structure_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.4.3",
+      "expectedName": "[2H-deficient]water",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_4_3_isotopically_deficient_name_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.5.1",
+      "expectedName": "[G-13C]glucose",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_5_1_selectively_labeled_all_positions_g_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.5.2",
+      "expectedName": "[U-13C]glucose",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_5_2_uniformly_labeled_all_positions_u_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-83.5.3",
+      "expectedName": "[1,6-13C2]glucose",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_5_3_specified_position_uniformly_labeled_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-84",
+      "expectedName": "[1-13C,2,2,2-2H3]ethanol",
+      "testRef": "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_84_comparative_isotope_formula_name_fixture_is_public_roundtrip",
+      "countsForEvidenceV2": false
+    }
+  ]
+}
