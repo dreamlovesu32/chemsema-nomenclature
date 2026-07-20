@@ -1,0 +1,626 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-056-first-chapter-completion-15",
+  "records": [
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-14.5.2",
+      "sourcePdfPages": [
+        78
+      ],
+      "propositions": [
+        {
+          "id": "p14.5.2.complete-prefix-name-ordering",
+          "direction": "both",
+          "implementation": [
+            "complete_substituent_prefix_key",
+            "compare_complete_substituent_prefix_names"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "complete_substituent_prefix_key",
+        "compare_complete_substituent_prefix_names"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_14_5_2"
+      ],
+      "positiveCases": [
+        "complete-substituent-prefix-key",
+        "compound-prefix-before-ethyl"
+      ],
+      "negativeCases": [
+        "empty-or-locant-only-prefix-rejected"
+      ],
+      "boundaryCases": [
+        "complete-name-keeps-di-in-compound-prefix"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.1.7",
+      "sourcePdfPages": [
+        87,
+        88,
+        89,
+        90
+      ],
+      "propositions": [
+        {
+          "id": "p15.1.7.substitutive-name-construction",
+          "direction": "both",
+          "implementation": [
+            "construct_substitutive_name",
+            "SubstitutivePrefix"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "construct_substitutive_name",
+        "SubstitutivePrefix"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_1_7"
+      ],
+      "positiveCases": [
+        "locanted-prefixes-ordered-and-rendered"
+      ],
+      "negativeCases": [
+        "empty-parent-or-locant-rejected"
+      ],
+      "boundaryCases": [
+        "prefixless-parent-name"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.3.3",
+      "sourcePdfPages": [
+        105,
+        106
+      ],
+      "propositions": [
+        {
+          "id": "p15.3.3.unsymmetrical-multiplicative-group",
+          "direction": "both",
+          "implementation": [
+            "validate_unsymmetrical_multiplicative_group",
+            "UnsymmetricalMultiplicativeGroup"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_unsymmetrical_multiplicative_group",
+        "UnsymmetricalMultiplicativeGroup"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_3_3"
+      ],
+      "positiveCases": [
+        "different-terminal-free-valencies-accepted"
+      ],
+      "negativeCases": [
+        "single-unit-rejected"
+      ],
+      "boundaryCases": [
+        "identical-terminal-descriptors-rejected"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.3.4",
+      "sourcePdfPages": [
+        106,
+        107
+      ],
+      "propositions": [
+        {
+          "id": "p15.3.4.multiplicative-limitations",
+          "direction": "both",
+          "implementation": [
+            "validate_multiplicative_nomenclature_limit",
+            "MultiplicativeNomenclatureLimitation"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_multiplicative_nomenclature_limit",
+        "MultiplicativeNomenclatureLimitation"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_3_4"
+      ],
+      "positiveCases": [
+        "no-limitation-accepted"
+      ],
+      "negativeCases": [
+        "nonidentical-units-rejected"
+      ],
+      "boundaryCases": [
+        "alkane-units-limitation-recorded"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.4.0",
+      "sourcePdfPages": [
+        108
+      ],
+      "propositions": [
+        {
+          "id": "p15.4.0.replacement-kind-boundary",
+          "direction": "both",
+          "implementation": [
+            "replacement_nomenclature_kind",
+            "ReplacementNomenclatureKind"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "replacement_nomenclature_kind",
+        "ReplacementNomenclatureKind"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_4_0"
+      ],
+      "positiveCases": [
+        "skeletal-versus-functional-kind"
+      ],
+      "negativeCases": [
+        "functional-is-not-skeletal"
+      ],
+      "boundaryCases": [
+        "boolean-boundary-covers-two-replacement-families"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.4.1",
+      "sourcePdfPages": [
+        108,
+        109
+      ],
+      "propositions": [
+        {
+          "id": "p15.4.1.skeletal-a-prefixes-and-seniority",
+          "direction": "both",
+          "implementation": [
+            "skeletal_replacement_prefix",
+            "compare_skeletal_replacement_seniority"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "skeletal_replacement_prefix",
+        "compare_skeletal_replacement_seniority"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_4_1"
+      ],
+      "positiveCases": [
+        "oxa-and-phospha-prefixes"
+      ],
+      "negativeCases": [
+        "no-freeform-prefix-generation"
+      ],
+      "boundaryCases": [
+        "oxygen-senior-to-silicon"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.4.2",
+      "sourcePdfPages": [
+        108,
+        109
+      ],
+      "propositions": [
+        {
+          "id": "p15.4.2.skeletal-replacement-a-names",
+          "direction": "both",
+          "implementation": [
+            "skeletal_replacement_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "skeletal_replacement_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_4_2"
+      ],
+      "positiveCases": [
+        "locanted-a-prefix-name"
+      ],
+      "negativeCases": [
+        "non-a-prefix-rejected"
+      ],
+      "boundaryCases": [
+        "empty-replacement-list-rejected"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.4.3",
+      "sourcePdfPages": [
+        109,
+        110,
+        111
+      ],
+      "propositions": [
+        {
+          "id": "p15.4.3.heteroacyclic-parent-boundary",
+          "direction": "both",
+          "implementation": [
+            "validate_acyclic_skeletal_replacement_parent"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_acyclic_skeletal_replacement_parent"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_4_3"
+      ],
+      "positiveCases": [
+        "positive-heteroatom-locants"
+      ],
+      "negativeCases": [
+        "empty-or-zero-locants-rejected"
+      ],
+      "boundaryCases": [
+        "terminal-atom-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.5.1",
+      "sourcePdfPages": [
+        111
+      ],
+      "propositions": [
+        {
+          "id": "p15.5.1.functional-replacement-definition",
+          "direction": "both",
+          "implementation": [
+            "validate_functional_replacement_scope",
+            "replacement_nomenclature_kind"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_functional_replacement_scope",
+        "replacement_nomenclature_kind"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_5_1"
+      ],
+      "positiveCases": [
+        "functional-replacement-target-accepted"
+      ],
+      "negativeCases": [
+        "skeletal-functional-kind-distinguished"
+      ],
+      "boundaryCases": [
+        "suffix-target-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.5.2",
+      "sourcePdfPages": [
+        111,
+        112,
+        113
+      ],
+      "propositions": [
+        {
+          "id": "p15.5.2.functional-replacement-methodology",
+          "direction": "both",
+          "implementation": [
+            "functional_replacement_component",
+            "FunctionalReplacementToken"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "functional_replacement_component",
+        "FunctionalReplacementToken"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_5_2"
+      ],
+      "positiveCases": [
+        "prefix-and-suffix-rendering"
+      ],
+      "negativeCases": [
+        "empty-parent-rejected"
+      ],
+      "boundaryCases": [
+        "thio-versus-imido-token"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.5.3",
+      "sourcePdfPages": [
+        111,
+        112,
+        113
+      ],
+      "propositions": [
+        {
+          "id": "p15.5.3.functional-replacement-scope",
+          "direction": "both",
+          "implementation": [
+            "validate_functional_replacement_scope",
+            "functional_replacement_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_functional_replacement_scope",
+        "functional_replacement_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_5_3"
+      ],
+      "positiveCases": [
+        "prefix-scope-token-accepted"
+      ],
+      "negativeCases": [
+        "unsupported-replacement-string-rejected"
+      ],
+      "boundaryCases": [
+        "functional-parent-scope-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.6.1",
+      "sourcePdfPages": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "propositions": [
+        {
+          "id": "p15.6.1.conjunctive-name-formation",
+          "direction": "both",
+          "implementation": [
+            "validate_conjunctive_nomenclature",
+            "conjunctive_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_conjunctive_nomenclature",
+        "conjunctive_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_6_1"
+      ],
+      "positiveCases": [
+        "ring-first-chain-suffix-juxtaposition"
+      ],
+      "negativeCases": [
+        "empty-ring-component-rejected"
+      ],
+      "boundaryCases": [
+        "valid-conjunctive-domain"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.6.2",
+      "sourcePdfPages": [
+        116,
+        117
+      ],
+      "propositions": [
+        {
+          "id": "p15.6.2.conjunctive-limitations",
+          "direction": "both",
+          "implementation": [
+            "validate_conjunctive_nomenclature",
+            "ConjunctiveNameLimitation"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_conjunctive_nomenclature",
+        "ConjunctiveNameLimitation"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_6_2"
+      ],
+      "positiveCases": [
+        "unlimited-domain-accepted"
+      ],
+      "negativeCases": [
+        "side-chain-ring-rejected"
+      ],
+      "boundaryCases": [
+        "principal-group-side-chain-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-15.6.3",
+      "sourcePdfPages": [
+        117
+      ],
+      "propositions": [
+        {
+          "id": "p15.6.3.conjunctive-analysis",
+          "direction": "both",
+          "implementation": [
+            "analyze_conjunctive_name",
+            "conjunctive_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "analyze_conjunctive_name",
+        "conjunctive_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_15_6_3"
+      ],
+      "positiveCases": [
+        "ring-chain-suffix-analysis"
+      ],
+      "negativeCases": [
+        "nonmatching-name-rejected"
+      ],
+      "boundaryCases": [
+        "component-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "id": "P-16.5.1",
+      "sourcePdfPages": [
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "propositions": [
+        {
+          "id": "p16.5.1.round-parentheses-contexts",
+          "direction": "both",
+          "implementation": [
+            "enclosure_for",
+            "enclose",
+            "parse_enclosed"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "enclosure_for",
+        "enclose",
+        "parse_enclosed"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en056_strict_first_chapter_completion.rs::evidence_v2_p_16_5_1"
+      ],
+      "positiveCases": [
+        "round-parentheses-render-and-parse"
+      ],
+      "negativeCases": [
+        "wrong-enclosure-rejected"
+      ],
+      "boundaryCases": [
+        "compound-prefix-context"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

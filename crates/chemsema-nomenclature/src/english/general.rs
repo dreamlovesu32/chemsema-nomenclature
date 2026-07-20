@@ -2,7 +2,7 @@
 
 use std::cmp::Ordering;
 
-use super::fundamentals::{assembly_numerical_term, basic_numerical_term};
+use super::fundamentals::{Element, assembly_numerical_term, basic_numerical_term};
 use super::orthography::{TextStyle, indicated_hydrogen};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -410,6 +410,31 @@ pub fn strip_multiplicative_prefix(value: &str) -> &str {
     .unwrap_or(value)
 }
 
+/// P-14.5.2: order a substituent prefix by the first letter of its complete prefix name.
+///
+/// Locants and enclosing marks identify positions/domains; they do not replace the complete
+/// substituent-prefix name for alphabetic ordering. In contrast to P-14.5.1/P-14.5.4, this
+/// function does not remove a prefix such as `di` from a compound substituent name.
+pub fn complete_substituent_prefix_key(prefix: &str) -> Result<String, String> {
+    let value = prefix.trim();
+    if value.is_empty() {
+        return Err("P-14.5.2 substituent prefix cannot be empty".into());
+    }
+    let start = value
+        .char_indices()
+        .find_map(|(index, character)| character.is_alphabetic().then_some(index))
+        .ok_or_else(|| "P-14.5.2 substituent prefix must contain a name word".to_string())?;
+    Ok(value[start..]
+        .chars()
+        .filter(|character| character.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect())
+}
+
+pub fn compare_complete_substituent_prefix_names(a: &str, b: &str) -> Result<Ordering, String> {
+    Ok(complete_substituent_prefix_key(a)?.cmp(&complete_substituent_prefix_key(b)?))
+}
+
 pub fn compare_nonalphanumeric(a: char, b: char) -> Ordering {
     fn rank(character: char) -> u8 {
         if character.is_ascii_alphanumeric() {
@@ -554,6 +579,47 @@ pub fn validate_name_indicators(
     Ok(())
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubstitutivePrefix {
+    pub locants: Vec<String>,
+    pub prefix: String,
+}
+
+/// P-15.1.7: construct the basic substitutive skeleton from ordered prefixes plus a parent.
+///
+/// This is the first-chapter construction rule only. Domain-specific parent choice, suffix
+/// seniority, retained-name eligibility, and detailed numbering remain section-specific.
+pub fn construct_substitutive_name(
+    parent: &str,
+    prefixes: &[SubstitutivePrefix],
+) -> Result<String, String> {
+    nonempty(parent, "parent")?;
+    let mut prefixes = prefixes.to_vec();
+    for prefix in &prefixes {
+        nonempty(&prefix.prefix, "substitutive prefix")?;
+        if prefix.locants.iter().any(String::is_empty) {
+            return Err("P-15.1.7 prefix locants cannot be empty".into());
+        }
+    }
+    prefixes.sort_by(|a, b| {
+        compare_complete_substituent_prefix_names(&a.prefix, &b.prefix)
+            .unwrap_or(Ordering::Equal)
+            .then_with(|| a.locants.cmp(&b.locants))
+            .then_with(|| a.prefix.cmp(&b.prefix))
+    });
+    let mut rendered_prefixes = Vec::new();
+    for prefix in prefixes {
+        rendered_prefixes.push(if prefix.locants.is_empty() {
+            prefix.prefix
+        } else {
+            format!("{}-{}", prefix.locants.join(","), prefix.prefix)
+        });
+    }
+    let mut name = rendered_prefixes.join("-");
+    name.push_str(parent);
+    Ok(name)
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RetainedParentSubstitutability {
     FreelySubstitutable,
@@ -634,6 +700,206 @@ pub fn validate_multiplicative_domain(
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnsymmetricalMultiplicativeGroup {
+    TwoDifferentComponents,
+    DifferentTerminalFreeValencies,
+    UnsymmetricallySubstitutedUnit,
+}
+
+/// P-15.3.3 records the special case where identical units are connected through an
+/// unsymmetrical multiplicative group. The identical units may still be multiplied, but the
+/// linking group must be represented as unsymmetrical rather than collapsed to a symmetric bond.
+pub fn validate_unsymmetrical_multiplicative_group(
+    identical_units: usize,
+    group: UnsymmetricalMultiplicativeGroup,
+    terminal_descriptors: &[&str],
+) -> Result<(), String> {
+    if identical_units < 2 {
+        return Err("P-15.3.3 requires two or more identical structural units".into());
+    }
+    if terminal_descriptors.len() < 2 || terminal_descriptors.iter().any(|value| value.is_empty()) {
+        return Err("P-15.3.3 requires explicit terminal descriptors for the linking group".into());
+    }
+    let has_distinction = terminal_descriptors
+        .windows(2)
+        .any(|pair| pair[0] != pair[1]);
+    match group {
+        UnsymmetricalMultiplicativeGroup::TwoDifferentComponents
+        | UnsymmetricalMultiplicativeGroup::DifferentTerminalFreeValencies
+        | UnsymmetricalMultiplicativeGroup::UnsymmetricallySubstitutedUnit
+            if has_distinction =>
+        {
+            Ok(())
+        }
+        _ => Err("P-15.3.3 unsymmetrical multiplicative group was not distinguished".into()),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MultiplicativeNomenclatureLimitation {
+    UnitsNotIdentical,
+    LinkageCannotBeOriented,
+    SubstitutiveNameIsPreferred,
+    AlkaneUnitsNotAllowedAsIdenticalUnits,
+}
+
+pub fn validate_multiplicative_nomenclature_limit(
+    limitation: Option<MultiplicativeNomenclatureLimitation>,
+) -> Result<(), String> {
+    match limitation {
+        None => Ok(()),
+        Some(MultiplicativeNomenclatureLimitation::UnitsNotIdentical) => {
+            Err("P-15.3.4 multiplicative nomenclature requires identical units".into())
+        }
+        Some(MultiplicativeNomenclatureLimitation::LinkageCannotBeOriented) => Err(
+            "P-15.3.4 multiplicative nomenclature requires an orientable multiplicative group"
+                .into(),
+        ),
+        Some(MultiplicativeNomenclatureLimitation::SubstitutiveNameIsPreferred) => Err(
+            "P-15.3.4 multiplicative nomenclature is not used when the substitutive name is required"
+                .into(),
+        ),
+        Some(MultiplicativeNomenclatureLimitation::AlkaneUnitsNotAllowedAsIdenticalUnits) => Err(
+            "P-15.3.4 alkanes are not accepted as identical units for this multiplicative construction"
+                .into(),
+        ),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReplacementNomenclatureKind {
+    Skeletal,
+    Functional,
+}
+
+pub const fn replacement_nomenclature_kind(
+    replaces_skeletal_atom: bool,
+) -> ReplacementNomenclatureKind {
+    if replaces_skeletal_atom {
+        ReplacementNomenclatureKind::Skeletal
+    } else {
+        ReplacementNomenclatureKind::Functional
+    }
+}
+
+pub const fn skeletal_replacement_prefix(element: Element) -> &'static str {
+    match element {
+        Element::B => "bora",
+        Element::Al => "alumina",
+        Element::Ga => "galla",
+        Element::In => "inda",
+        Element::Tl => "thalla",
+        Element::C => "carba",
+        Element::Si => "sila",
+        Element::Ge => "germa",
+        Element::Sn => "stanna",
+        Element::Pb => "plumba",
+        Element::N => "aza",
+        Element::P => "phospha",
+        Element::As => "arsa",
+        Element::Sb => "stiba",
+        Element::Bi => "bisma",
+        Element::O => "oxa",
+        Element::S => "thia",
+        Element::Se => "selena",
+        Element::Te => "tellura",
+        Element::Po => "polona",
+        Element::F => "fluora",
+        Element::Cl => "chlora",
+        Element::Br => "broma",
+        Element::I => "ioda",
+        Element::At => "astata",
+    }
+}
+
+pub const fn skeletal_replacement_seniority_rank(element: Element) -> u8 {
+    match element {
+        Element::F => 0,
+        Element::Cl => 1,
+        Element::Br => 2,
+        Element::I => 3,
+        Element::At => 4,
+        Element::O => 5,
+        Element::S => 6,
+        Element::Se => 7,
+        Element::Te => 8,
+        Element::Po => 9,
+        Element::N => 10,
+        Element::P => 11,
+        Element::As => 12,
+        Element::Sb => 13,
+        Element::Bi => 14,
+        Element::C => 15,
+        Element::Si => 16,
+        Element::Ge => 17,
+        Element::Sn => 18,
+        Element::Pb => 19,
+        Element::B => 20,
+        Element::Al => 21,
+        Element::Ga => 22,
+        Element::In => 23,
+        Element::Tl => 24,
+    }
+}
+
+pub fn compare_skeletal_replacement_seniority(a: Element, b: Element) -> Ordering {
+    skeletal_replacement_seniority_rank(a).cmp(&skeletal_replacement_seniority_rank(b))
+}
+
+pub fn validate_acyclic_skeletal_replacement_parent(
+    heteroatom_locants: &[usize],
+    terminal_atom_is_allowed: bool,
+) -> Result<(), String> {
+    if heteroatom_locants.is_empty() || heteroatom_locants.contains(&0) {
+        return Err(
+            "P-15.4.3 heteroacyclic parent hydrides require positive heteroatom locants".into(),
+        );
+    }
+    if !terminal_atom_is_allowed {
+        return Err(
+            "P-15.4.3 heteroacyclic chains must terminate on an allowed terminal atom".into(),
+        );
+    }
+    Ok(())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FunctionalReplacementTarget {
+    Prefix,
+    Suffix,
+    FunctionalParentCompound,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FunctionalReplacementToken {
+    Thio,
+    Seleno,
+    Telluro,
+    Imido,
+    Hydrazono,
+    Halogeno,
+}
+
+pub fn validate_functional_replacement_scope(
+    target: FunctionalReplacementTarget,
+    token: FunctionalReplacementToken,
+) -> Result<(), String> {
+    match (target, token) {
+        (
+            FunctionalReplacementTarget::Prefix
+            | FunctionalReplacementTarget::Suffix
+            | FunctionalReplacementTarget::FunctionalParentCompound,
+            FunctionalReplacementToken::Thio
+            | FunctionalReplacementToken::Seleno
+            | FunctionalReplacementToken::Telluro
+            | FunctionalReplacementToken::Imido
+            | FunctionalReplacementToken::Hydrazono
+            | FunctionalReplacementToken::Halogeno,
+        ) => Ok(()),
+    }
+}
+
 pub fn functional_replacement_name(
     parent: &str,
     oxygen_replacements: &[&str],
@@ -651,6 +917,60 @@ pub fn functional_replacement_name(
         );
     }
     Ok(format!("{}{parent}", oxygen_replacements.join("")))
+}
+
+pub fn functional_replacement_component(
+    parent: &str,
+    token: FunctionalReplacementToken,
+    as_suffix: bool,
+) -> Result<String, String> {
+    nonempty(parent, "functional replacement parent")?;
+    let token = match token {
+        FunctionalReplacementToken::Thio => "thio",
+        FunctionalReplacementToken::Seleno => "seleno",
+        FunctionalReplacementToken::Telluro => "telluro",
+        FunctionalReplacementToken::Imido => "imido",
+        FunctionalReplacementToken::Hydrazono => "hydrazono",
+        FunctionalReplacementToken::Halogeno => "halogeno",
+    };
+    if as_suffix {
+        Ok(format!("{parent}{token}"))
+    } else {
+        Ok(format!("{token}{parent}"))
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConjunctiveNameLimitation {
+    SideChainContainsRing,
+    PrincipalGroupNotInSideChain,
+    MoreThanOneDifferentSideChainCompetes,
+    SubstitutiveNameRequiredAsPin,
+}
+
+pub fn validate_conjunctive_nomenclature(
+    ring_component: &str,
+    side_chain: &str,
+    limitation: Option<ConjunctiveNameLimitation>,
+) -> Result<(), String> {
+    nonempty(ring_component, "cyclic component")?;
+    nonempty(side_chain, "side-chain component")?;
+    match limitation {
+        None => Ok(()),
+        Some(ConjunctiveNameLimitation::SideChainContainsRing) => {
+            Err("P-15.6.2 conjunctive nomenclature is not used when the side chain contains a ring".into())
+        }
+        Some(ConjunctiveNameLimitation::PrincipalGroupNotInSideChain) => Err(
+            "P-15.6.2 conjunctive nomenclature requires the principal characteristic group in the side chain"
+                .into(),
+        ),
+        Some(ConjunctiveNameLimitation::MoreThanOneDifferentSideChainCompetes) => Err(
+            "P-15.6.2 competing different side chains require substitutive analysis".into(),
+        ),
+        Some(ConjunctiveNameLimitation::SubstitutiveNameRequiredAsPin) => Err(
+            "P-15.6.2 the preferred IUPAC name is the substitutive name in this domain".into(),
+        ),
+    }
 }
 
 pub fn analyze_conjunctive_name<'a>(

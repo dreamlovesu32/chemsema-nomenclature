@@ -111,6 +111,33 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 
 - Do not copy large passages, tables, or complete examples from copyrighted reference works.
   Record a citation and section identifier, then express the executable rule independently.
+- A chapter is not "done" because its raw text, rule-doc card, or historical inventory exists.
+  Chapter completion requires every leaf in that chapter to be present in expanded evidence-v2 with
+  `coverageScope: whole-leaf`, both public directions cleared, exact PDF pages, section-audit entry,
+  strict rule-card entry, verified rule registration, and a unique test that executes every cited
+  implementation symbol.
+- For chapter-completion work, first compute the current strict denominator as `done/total` from
+  `coverage/blue-book-2013-v3-sections.json` plus expanded
+  `coverage/blue-book-2013-v3-evidence-v2.json`; never rely on unexpanded top-level ledger records
+  or legacy implementation overlay counts.
+- For any missing leaf, inspect the body pages of the frozen local PDF directly. If
+  `research/raw/` contains only TOC text, heading-only text, or a suspiciously short slice, repair
+  the ignored raw cache from the PDF body before promoting the rule. Use rendered page inspection
+  when page layout, tables, symbols, or duplicated TOC/body headings could affect interpretation.
+- A promoted leaf must have at least one reviewer-generated positive case, negative case, and
+  boundary case. Generated examples may be inspired by the section and external structure oracles,
+  but PubChem, OPSIN, Cactus, commercial engines, or AI guesses are never normative authority.
+- When a first-pass implementation is necessarily a foundational abstraction rather than a complete
+  molecule-family name generator, make that boundary explicit in the rule-card summary and evidence
+  proposition. Do not claim downstream family coverage from a chapter-level grammar primitive.
+- After each chapter-completion batch, run the focused Rust tests, `cargo fmt --check`,
+  `cargo run -p chemsema-casegen -- validate-coverage`, and the rule-doc validator when rule docs
+  are regenerated. If `cargo test --workspace` fails on pre-existing unrelated sections, report the
+  exact failing sections separately rather than hiding the failure or treating it as proof that the
+  current chapter failed.
+- After a coherent chapter or strict-evidence batch passes its focused gates, commit the completed
+  batch without asking for separate permission. The commit message must name the chapter/section
+  range and the evidence count. Do not commit failing, half-promoted, or unrelated dirty work.
 - Every implemented rule needs a stable internal rule id, source edition, source section,
   preconditions, decision trace, positive cases, negative cases, and an explicit coverage status.
 - Keep preferred IUPAC names, general systematic names, retained names, and common names distinct.

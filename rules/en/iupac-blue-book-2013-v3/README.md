@@ -1,0 +1,61 @@
+# English IUPAC Blue Book 2013 V3 rule-document cards
+
+This directory is generated from the local research cache and the frozen section
+catalog. It is designed to be commit-ready: it contains independent rule
+summaries, pseudocode scaffolds, citations, hashes, audit metadata, and structure
+lookup counts, but not bulk copied source text.
+
+Generated at: `2026-07-21`
+
+## Scope
+
+- Leaf rule cards: 1098
+- Rule set: `en-iupac-blue-book-2013-v3`
+- Machine index: `rule-doc-index.json`
+- Machine full records: `rule-docs.jsonl`
+- Structure summary: `structure-resolution-summary.json`
+- Human cards: `sections/<chapter>/<section>.md`
+
+## Status counts
+
+- `draft-from-raw`: 32
+- `draft-heading-only`: 262
+- `draft-needs-boundary-review`: 22
+- `strict-verified-existing-card`: 782
+
+## Family counts
+
+- `appendix-reference-data`: 3
+- `biochemical-nomenclature`: 210
+- `characteristic-group-nomenclature`: 78
+- `characteristic-groups`: 52
+- `general-principles`: 106
+- `ions-radicals-isotopes-stereo`: 87
+- `name-construction`: 81
+- `natural-products`: 37
+- `parent-hydrides`: 177
+- `pin-selection`: 79
+- `specific-compound-classes`: 188
+
+## Important interpretation
+
+These cards are not claims that every rule is implemented. They are the audit
+surface for implementation. A card becomes strict only after section-specific
+predicates, priority, conflicts, generated tests, and bidirectional
+`ChemicalGraphV1` behavior are reviewed and promoted to the evidence ledger.
+
+Fallback-boundary cards: 388. These should be audited
+before rule promotion because the PDF text boundary was not a clean heading match.
+
+## Structure lookup summary
+
+- Candidate references: 3936
+- Resolved references: 1807
+- Unresolved references: 2129
+- Unique queried names: 2207
+- Unique resolved names: 1080
+- Unique unresolved names: 1127
+- Providers: PubChem PUG REST, OPSIN web service, NCI/Cactus CIR
+
+Concrete source example names and raw lookup payloads remain in the ignored local
+research cache. The committed rule docs carry counts and stable section links.

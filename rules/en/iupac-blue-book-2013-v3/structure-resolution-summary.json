@@ -1,0 +1,19 @@
+{
+  "schema": "chemsema-nomenclature/rule-doc-structure-summary/1",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "generatedAt": "2026-07-21",
+  "copyrightPolicy": "Summary only; concrete source example names remain in the ignored research cache.",
+  "exampleFiles": 1098,
+  "candidateReferences": 3936,
+  "resolvedReferences": 1807,
+  "unresolvedReferences": 2129,
+  "uniqueQueried": 2207,
+  "uniqueResolved": 1080,
+  "uniqueUnresolved": 1127,
+  "providers": [
+    "PubChem PUG REST",
+    "OPSIN web service",
+    "NCI/Cactus CIR"
+  ],
+  "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)"
+}

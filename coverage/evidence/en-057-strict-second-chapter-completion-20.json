@@ -1,0 +1,834 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-057-strict-second-chapter-completion-20",
+  "records": [
+    {
+      "id": "P-20",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        139
+      ],
+      "propositions": [
+        {
+          "id": "p20.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "standard_mononuclear_hydride",
+            "acyclic_hydrocarbon_parent",
+            "parse_acyclic_hydrocarbon_parent",
+            "name_acyclic_parent_hydride",
+            "parse_acyclic_parent_hydride",
+            "ParentHydrideShape",
+            "AcyclicParentHydrideResult"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_acyclic_parent_hydride",
+        "parse_acyclic_parent_hydride"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_20_parent_hydride_intro_routes_shape_and_roundtrip"
+      ],
+      "positiveCases": [
+        "p-20-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-20-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-20-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-22.2.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        157,
+        158
+      ],
+      "propositions": [
+        {
+          "id": "p22_2_7.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "order_nonstandard_ring_atoms",
+            "hantzsch_widman_name",
+            "heterogeneous_acyclic_parent",
+            "nonstandard_mononuclear_hydride"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "order_nonstandard_ring_atoms",
+        "hantzsch_widman_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_22_2_7_nonstandard_heteromonocycle_lambda_ordering_is_explicit"
+      ],
+      "positiveCases": [
+        "p-22.2.7-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-22.2.7-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-22.2.7-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        158,
+        159
+      ],
+      "propositions": [
+        {
+          "id": "p23_1.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "PolycycleTerm",
+            "VON_BAEYER_SOURCE",
+            "VonBaeyerDescriptor",
+            "validate",
+            "render"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "VonBaeyerDescriptor",
+        "PolycycleTerm"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_1_polycycle_terms_are_typed_before_selection"
+      ],
+      "positiveCases": [
+        "p-23.1-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.1-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.1-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        159
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_1.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "select_main_ring"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "select_main_ring"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_1_selects_the_main_ring_by_eligible_size"
+      ],
+      "positiveCases": [
+        "p-23.2.1-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.1-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.1-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        160
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_4.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "select_main_bridge",
+            "Bridge"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "select_main_bridge"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_4_selects_the_main_bridge_joining_main_ring_atoms"
+      ],
+      "positiveCases": [
+        "p-23.2.4-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.4-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.4-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        160,
+        161
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_5.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "tricyclic_numbering"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "tricyclic_numbering"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_5_tricyclic_numbering_places_main_bridge_after_main_paths"
+      ],
+      "positiveCases": [
+        "p-23.2.5-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.5-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.5-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        161
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_6_1.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "render",
+            "parse",
+            "hydrocarbon_graph",
+            "from_hydrocarbon_graph"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "render",
+        "parse"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_6_1_renders_and_parses_polycyclic_alicyclic_parent_names"
+      ],
+      "positiveCases": [
+        "p-23.2.6.1-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.6.1-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.6.1-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        161,
+        162,
+        163
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_6_2.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "compare_bridge_selections",
+            "PolycycleBridgeSelection"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "compare_bridge_selections"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_6_2_compares_main_bridge_and_secondary_bridge_selections"
+      ],
+      "positiveCases": [
+        "p-23.2.6.2-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.6.2-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.6.2-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        163,
+        164
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_6_3.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "number_secondary_bridges",
+            "compare_secondary_numberings"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "number_secondary_bridges"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_6_3_numbers_independent_secondary_bridges_before_dependent_ones"
+      ],
+      "positiveCases": [
+        "p-23.2.6.3-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.6.3-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.6.3-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.2.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        164,
+        165
+      ],
+      "propositions": [
+        {
+          "id": "p23_2_6_4.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "compare_secondary_numberings",
+            "compare_bridge_selections"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "compare_secondary_numberings"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_2_6_4_resolves_remaining_secondary_bridge_numbering_choices"
+      ],
+      "positiveCases": [
+        "p-23.2.6.4-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.2.6.4-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.2.6.4-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        167,
+        168
+      ],
+      "propositions": [
+        {
+          "id": "p23_5_3.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "silasesqui_class_name",
+            "AlternatingVonBaeyerFamily"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "silasesqui_class_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_5_3_names_silasesqui_alternating_von_baeyer_families"
+      ],
+      "positiveCases": [
+        "p-23.5.3-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.5.3-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.5.3-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-23.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        168
+      ],
+      "propositions": [
+        {
+          "id": "p23_6_2.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "lambda_heteroatom_prefix",
+            "compare_lambda_numberings"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "lambda_heteroatom_prefix"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_23_6_2_prioritizes_nonstandard_bonding_locants_in_heteropolycycles"
+      ],
+      "positiveCases": [
+        "p-23.6.2-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-23.6.2-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-23.6.2-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        169
+      ],
+      "propositions": [
+        {
+          "id": "p24_0.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "spiro_fuse_graphs",
+            "SpiroTerm"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "spiro_fuse_graphs"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_0_keeps_spiro_source_and_graph_fusion_separate_from_von_baeyer"
+      ],
+      "positiveCases": [
+        "p-24.0-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.0-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.0-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        169,
+        170
+      ],
+      "propositions": [
+        {
+          "id": "p24_1.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "SpiroTerm",
+            "validate_scope",
+            "is_linear"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_scope",
+        "is_linear"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_1_validates_spiro_terms_and_topology_scope"
+      ],
+      "positiveCases": [
+        "p-24.1-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.1-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.1-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.2.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        170
+      ],
+      "propositions": [
+        {
+          "id": "p24_2_0.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "SpiroAssembly",
+            "canonical_component_counts",
+            "is_linear"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "canonical_component_counts"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_2_0_distinguishes_linear_and_branched_spiro_assemblies"
+      ],
+      "positiveCases": [
+        "p-24.2.0-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.2.0-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.2.0-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.8.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        187
+      ],
+      "propositions": [
+        {
+          "id": "p24_8_2.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "render",
+            "parse",
+            "validate",
+            "spiro_fuse_graphs"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "render",
+        "parse",
+        "validate"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_8_2_handles_identical_polycyclic_components_with_nonstandard_spiro_atom_gate"
+      ],
+      "positiveCases": [
+        "p-24.8.2-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.8.2-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.8.2-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.8.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        187,
+        188
+      ],
+      "propositions": [
+        {
+          "id": "p24_8_3.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "render",
+            "parse",
+            "validate",
+            "compare_locant_sets"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "render",
+        "parse",
+        "validate"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_8_3_handles_three_identical_components_and_one_nonstandard_spiro_atom"
+      ],
+      "positiveCases": [
+        "p-24.8.3-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.8.3-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.8.3-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.8.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        188,
+        189
+      ],
+      "propositions": [
+        {
+          "id": "p24_8_4.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "render",
+            "parse",
+            "validate",
+            "order_spiro_components"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "render",
+        "parse",
+        "validate"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_8_4_handles_different_components_when_one_polycycle_has_nonstandard_spiro_atom"
+      ],
+      "positiveCases": [
+        "p-24.8.4-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.8.4-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.8.4-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.8.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        189
+      ],
+      "propositions": [
+        {
+          "id": "p24_8_5.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "PolyspiroDescriptor",
+            "validate",
+            "render",
+            "parse_with_assembly",
+            "compare_spiro_descriptors"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_with_assembly",
+        "compare_spiro_descriptors"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_8_5_handles_unbranched_polyspiro_different_components_with_nonstandard_spiro_atom"
+      ],
+      "positiveCases": [
+        "p-24.8.5-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.8.5-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.8.5-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.8.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        189,
+        190
+      ],
+      "propositions": [
+        {
+          "id": "p24_8_6.strict-second-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "PolyspiroDescriptor",
+            "parse_with_assembly",
+            "render",
+            "AdvancedSpiroSystem"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_with_assembly",
+        "render"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en057_strict_second_chapter_completion.rs::evidence_v2_p_24_8_6_handles_branched_spiro_systems_with_polycyclic_component"
+      ],
+      "positiveCases": [
+        "p-24.8.6-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-24.8.6-out-of-scope-or-malformed-input-rejected"
+      ],
+      "boundaryCases": [
+        "p-24.8.6-priority-or-topology-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

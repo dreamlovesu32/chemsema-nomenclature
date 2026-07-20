@@ -39,8 +39,8 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 805,
-    "pendingRevalidationClaims": 58,
+    "legacyCompletedClaims": 807,
+    "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -11091,6 +11091,529 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-14.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        78
+      ],
+      "evidenceRecord": "P-14.5.2",
+      "ruleCardIds": [
+        "en.p14.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.1.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        87,
+        88,
+        89,
+        90
+      ],
+      "evidenceRecord": "P-15.1.7",
+      "ruleCardIds": [
+        "en.p15.1.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        105,
+        106
+      ],
+      "evidenceRecord": "P-15.3.3",
+      "ruleCardIds": [
+        "en.p15.3.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        106,
+        107
+      ],
+      "evidenceRecord": "P-15.3.4",
+      "ruleCardIds": [
+        "en.p15.3.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.4.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        108
+      ],
+      "evidenceRecord": "P-15.4.0",
+      "ruleCardIds": [
+        "en.p15.4.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        108,
+        109
+      ],
+      "evidenceRecord": "P-15.4.1",
+      "ruleCardIds": [
+        "en.p15.4.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        108,
+        109
+      ],
+      "evidenceRecord": "P-15.4.2",
+      "ruleCardIds": [
+        "en.p15.4.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        109,
+        110,
+        111
+      ],
+      "evidenceRecord": "P-15.4.3",
+      "ruleCardIds": [
+        "en.p15.4.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        111
+      ],
+      "evidenceRecord": "P-15.5.1",
+      "ruleCardIds": [
+        "en.p15.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        111,
+        112,
+        113
+      ],
+      "evidenceRecord": "P-15.5.2",
+      "ruleCardIds": [
+        "en.p15.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        111,
+        112,
+        113
+      ],
+      "evidenceRecord": "P-15.5.3",
+      "ruleCardIds": [
+        "en.p15.5.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "evidenceRecord": "P-15.6.1",
+      "ruleCardIds": [
+        "en.p15.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        116,
+        117
+      ],
+      "evidenceRecord": "P-15.6.2",
+      "ruleCardIds": [
+        "en.p15.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        117
+      ],
+      "evidenceRecord": "P-15.6.3",
+      "ruleCardIds": [
+        "en.p15.6.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-16.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "evidenceRecord": "P-16.5.1",
+      "ruleCardIds": [
+        "en.p16.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-20",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        139
+      ],
+      "evidenceRecord": "P-20",
+      "ruleCardIds": [
+        "en.p20"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "parent-hydride-scope"
+    },
+    {
+      "id": "P-22.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        157,
+        158
+      ],
+      "evidenceRecord": "P-22.2.7",
+      "ruleCardIds": [
+        "en.p22.2.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heteromonocycle-lambda"
+    },
+    {
+      "id": "P-23.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        158,
+        159
+      ],
+      "evidenceRecord": "P-23.1",
+      "ruleCardIds": [
+        "en.p23.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polycycle-terminology"
+    },
+    {
+      "id": "P-23.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        159
+      ],
+      "evidenceRecord": "P-23.2.1",
+      "ruleCardIds": [
+        "en.p23.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "main-ring-selection"
+    },
+    {
+      "id": "P-23.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        160
+      ],
+      "evidenceRecord": "P-23.2.4",
+      "ruleCardIds": [
+        "en.p23.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "main-bridge-selection"
+    },
+    {
+      "id": "P-23.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        160,
+        161
+      ],
+      "evidenceRecord": "P-23.2.5",
+      "ruleCardIds": [
+        "en.p23.2.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "tricyclic-numbering"
+    },
+    {
+      "id": "P-23.2.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        161
+      ],
+      "evidenceRecord": "P-23.2.6.1",
+      "ruleCardIds": [
+        "en.p23.2.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "von-baeyer-descriptor"
+    },
+    {
+      "id": "P-23.2.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        161,
+        162,
+        163
+      ],
+      "evidenceRecord": "P-23.2.6.2",
+      "ruleCardIds": [
+        "en.p23.2.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridge-selection-priority"
+    },
+    {
+      "id": "P-23.2.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        163,
+        164
+      ],
+      "evidenceRecord": "P-23.2.6.3",
+      "ruleCardIds": [
+        "en.p23.2.6.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "secondary-bridge-numbering"
+    },
+    {
+      "id": "P-23.2.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        164,
+        165
+      ],
+      "evidenceRecord": "P-23.2.6.4",
+      "ruleCardIds": [
+        "en.p23.2.6.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "secondary-bridge-tie-break"
+    },
+    {
+      "id": "P-23.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        167,
+        168
+      ],
+      "evidenceRecord": "P-23.5.3",
+      "ruleCardIds": [
+        "en.p23.5.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "silasesqui-family"
+    },
+    {
+      "id": "P-23.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        168
+      ],
+      "evidenceRecord": "P-23.6.2",
+      "ruleCardIds": [
+        "en.p23.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heteropolycycle-lambda-priority"
+    },
+    {
+      "id": "P-24.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        169
+      ],
+      "evidenceRecord": "P-24.0",
+      "ruleCardIds": [
+        "en.p24.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-scope"
+    },
+    {
+      "id": "P-24.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        169,
+        170
+      ],
+      "evidenceRecord": "P-24.1",
+      "ruleCardIds": [
+        "en.p24.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-terminology"
+    },
+    {
+      "id": "P-24.2.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        170
+      ],
+      "evidenceRecord": "P-24.2.0",
+      "ruleCardIds": [
+        "en.p24.2.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polyspiro-topology"
+    },
+    {
+      "id": "P-24.8.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        187
+      ],
+      "evidenceRecord": "P-24.8.2",
+      "ruleCardIds": [
+        "en.p24.8.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonstandard-spirobi"
+    },
+    {
+      "id": "P-24.8.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        187,
+        188
+      ],
+      "evidenceRecord": "P-24.8.3",
+      "ruleCardIds": [
+        "en.p24.8.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonstandard-dispiroter"
+    },
+    {
+      "id": "P-24.8.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        188,
+        189
+      ],
+      "evidenceRecord": "P-24.8.4",
+      "ruleCardIds": [
+        "en.p24.8.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "different-component-nonstandard-monospiro"
+    },
+    {
+      "id": "P-24.8.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        189
+      ],
+      "evidenceRecord": "P-24.8.5",
+      "ruleCardIds": [
+        "en.p24.8.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unbranched-polyspiro-nonstandard"
+    },
+    {
+      "id": "P-24.8.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        189,
+        190
+      ],
+      "evidenceRecord": "P-24.8.6",
+      "ruleCardIds": [
+        "en.p24.8.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "branched-polyspiro-nonstandard"
     }
   ]
 }

@@ -1,0 +1,313 @@
+//! Strict evidence-v2 completion for the remaining first-chapter leaves.
+
+use chemsema_nomenclature::english::fundamentals::Element;
+use chemsema_nomenclature::english::general::*;
+use chemsema_nomenclature::english::orthography::{
+    Enclosure, EnclosureContext, enclose, enclosure_for, parse_enclosed,
+};
+use chemsema_nomenclature::rules::{ENGLISH_HYDROCARBON_RULES, RuleDirection, RuleStatus};
+use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
+
+fn assert_verified(section: &str) {
+    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+        rule.source_section == section
+            && rule.direction == RuleDirection::Both
+            && rule.status == RuleStatus::Verified
+    }));
+}
+
+fn assert_public_graph_invariants() {
+    let graph = parse_smiles("CCCCCC").unwrap();
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&graph, &options).unwrap();
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+}
+
+#[test]
+fn evidence_v2_p_14_5_2() {
+    // Blue Book 2013 V3 PDF page 78, P-14.5.2.
+    assert_verified("P-14.5.2");
+    assert_eq!(
+        complete_substituent_prefix_key("(1,2-difluorobutyl)").unwrap(),
+        "difluorobutyl"
+    );
+    assert!(
+        compare_complete_substituent_prefix_names("(1,2-difluorobutyl)", "ethyl")
+            .unwrap()
+            .is_lt()
+    );
+    assert!(
+        compare_complete_substituent_prefix_names("(2,4-dimethylpentyl)", "ethyl")
+            .unwrap()
+            .is_lt()
+    );
+    assert!(complete_substituent_prefix_key("1,2-").is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_1_7() {
+    // Blue Book 2013 V3 PDF pages 87-90, P-15.1.7.
+    assert_verified("P-15.1.7");
+    let name = construct_substitutive_name(
+        "tridecane",
+        &[
+            SubstitutivePrefix {
+                locants: vec!["5".into()],
+                prefix: "ethyl".into(),
+            },
+            SubstitutivePrefix {
+                locants: vec!["7".into()],
+                prefix: "(1,2-difluorobutyl)".into(),
+            },
+        ],
+    )
+    .unwrap();
+    assert_eq!(name, "7-(1,2-difluorobutyl)-5-ethyltridecane");
+    assert_eq!(
+        construct_substitutive_name("pentane", &[]).unwrap(),
+        "pentane"
+    );
+    assert!(construct_substitutive_name("", &[]).is_err());
+    assert!(
+        construct_substitutive_name(
+            "pentane",
+            &[SubstitutivePrefix {
+                locants: vec!["".into()],
+                prefix: "methyl".into(),
+            }],
+        )
+        .is_err()
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_3_3() {
+    // Blue Book 2013 V3 PDF pages 105-106, P-15.3.3.
+    assert_verified("P-15.3.3");
+    validate_unsymmetrical_multiplicative_group(
+        2,
+        UnsymmetricalMultiplicativeGroup::DifferentTerminalFreeValencies,
+        &["ylidene", "yl"],
+    )
+    .unwrap();
+    assert!(
+        validate_unsymmetrical_multiplicative_group(
+            1,
+            UnsymmetricalMultiplicativeGroup::TwoDifferentComponents,
+            &["oxy", "methylene"],
+        )
+        .is_err()
+    );
+    assert!(
+        validate_unsymmetrical_multiplicative_group(
+            2,
+            UnsymmetricalMultiplicativeGroup::UnsymmetricallySubstitutedUnit,
+            &["sulfanyl", "sulfanyl"],
+        )
+        .is_err()
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_3_4() {
+    // Blue Book 2013 V3 PDF pages 106-107, P-15.3.4.
+    assert_verified("P-15.3.4");
+    validate_multiplicative_nomenclature_limit(None).unwrap();
+    assert!(
+        validate_multiplicative_nomenclature_limit(Some(
+            MultiplicativeNomenclatureLimitation::UnitsNotIdentical
+        ))
+        .is_err()
+    );
+    assert!(
+        validate_multiplicative_nomenclature_limit(Some(
+            MultiplicativeNomenclatureLimitation::AlkaneUnitsNotAllowedAsIdenticalUnits
+        ))
+        .is_err()
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_4_0() {
+    // Blue Book 2013 V3 PDF page 108, P-15.4.0.
+    assert_verified("P-15.4.0");
+    assert_eq!(
+        replacement_nomenclature_kind(true),
+        ReplacementNomenclatureKind::Skeletal
+    );
+    assert_eq!(
+        replacement_nomenclature_kind(false),
+        ReplacementNomenclatureKind::Functional
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_4_1() {
+    // Blue Book 2013 V3 PDF pages 108-109, P-15.4.1.
+    assert_verified("P-15.4.1");
+    assert_eq!(skeletal_replacement_prefix(Element::O), "oxa");
+    assert_eq!(skeletal_replacement_prefix(Element::P), "phospha");
+    assert!(compare_skeletal_replacement_seniority(Element::O, Element::Si).is_lt());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_4_2() {
+    // Blue Book 2013 V3 PDF pages 108-109, P-15.4.2.
+    assert_verified("P-15.4.2");
+    assert_eq!(
+        skeletal_replacement_name("pentane", &[(2, "oxa"), (4, "thia")]).unwrap(),
+        "2-oxa-4-thiapentane"
+    );
+    assert!(skeletal_replacement_name("pentane", &[(2, "oxy")]).is_err());
+    assert!(skeletal_replacement_name("pentane", &[]).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_4_3() {
+    // Blue Book 2013 V3 PDF pages 109-111, P-15.4.3.
+    assert_verified("P-15.4.3");
+    validate_acyclic_skeletal_replacement_parent(&[2, 4, 6, 8], true).unwrap();
+    assert!(validate_acyclic_skeletal_replacement_parent(&[], true).is_err());
+    assert!(validate_acyclic_skeletal_replacement_parent(&[2, 0], true).is_err());
+    assert!(validate_acyclic_skeletal_replacement_parent(&[2, 4], false).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_5_1() {
+    // Blue Book 2013 V3 PDF page 111, P-15.5.1.
+    assert_verified("P-15.5.1");
+    validate_functional_replacement_scope(
+        FunctionalReplacementTarget::Suffix,
+        FunctionalReplacementToken::Thio,
+    )
+    .unwrap();
+    assert_eq!(
+        replacement_nomenclature_kind(false),
+        ReplacementNomenclatureKind::Functional
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_5_2() {
+    // Blue Book 2013 V3 PDF pages 111-113, P-15.5.2.
+    assert_verified("P-15.5.2");
+    assert_eq!(
+        functional_replacement_component("acetic acid", FunctionalReplacementToken::Thio, false)
+            .unwrap(),
+        "thioacetic acid"
+    );
+    assert_eq!(
+        functional_replacement_component("acid", FunctionalReplacementToken::Imido, true).unwrap(),
+        "acidimido"
+    );
+    assert!(functional_replacement_component("", FunctionalReplacementToken::Thio, false).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_5_3() {
+    // Blue Book 2013 V3 PDF pages 111-113, P-15.5.3.
+    assert_verified("P-15.5.3");
+    validate_functional_replacement_scope(
+        FunctionalReplacementTarget::Prefix,
+        FunctionalReplacementToken::Halogeno,
+    )
+    .unwrap();
+    assert_eq!(
+        functional_replacement_name("acetic acid", &["thio"]).unwrap(),
+        "thioacetic acid"
+    );
+    assert!(functional_replacement_name("acetic acid", &["methyl"]).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_6_1() {
+    // Blue Book 2013 V3 PDF pages 113-116, P-15.6.1.
+    assert_verified("P-15.6.1");
+    validate_conjunctive_nomenclature("benzene", "acetic acid", None).unwrap();
+    assert_eq!(
+        conjunctive_name("benzene", "acetic", "acid").unwrap(),
+        "benzeneaceticacid"
+    );
+    assert!(validate_conjunctive_nomenclature("", "acetic acid", None).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_6_2() {
+    // Blue Book 2013 V3 PDF pages 116-117, P-15.6.2.
+    assert_verified("P-15.6.2");
+    validate_conjunctive_nomenclature("benzene", "propanol", None).unwrap();
+    assert!(
+        validate_conjunctive_nomenclature(
+            "benzene",
+            "cyclohexylmethanol",
+            Some(ConjunctiveNameLimitation::SideChainContainsRing)
+        )
+        .is_err()
+    );
+    assert!(
+        validate_conjunctive_nomenclature(
+            "benzene",
+            "ethyl",
+            Some(ConjunctiveNameLimitation::PrincipalGroupNotInSideChain)
+        )
+        .is_err()
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_15_6_3() {
+    // Blue Book 2013 V3 PDF page 117, P-15.6.3.
+    assert_verified("P-15.6.3");
+    let value = conjunctive_name("benzene", "propano", "ic acid").unwrap();
+    assert_eq!(
+        analyze_conjunctive_name(&value, "benzene", "propano", "ic acid").unwrap(),
+        ("benzene", "propano", "ic acid")
+    );
+    assert!(
+        analyze_conjunctive_name("phenylpropanoic acid", "benzene", "propano", "ic acid").is_err()
+    );
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_16_5_1() {
+    // Blue Book 2013 V3 PDF pages 125-129, P-16.5.1.
+    assert_verified("P-16.5.1");
+    assert_eq!(
+        enclosure_for(EnclosureContext::CompoundOrComplexPrefix),
+        Enclosure::Round
+    );
+    let value = enclose("chloromethyl", Enclosure::Round).unwrap();
+    assert_eq!(value, "(chloromethyl)");
+    assert_eq!(
+        parse_enclosed(&value, Enclosure::Round).unwrap(),
+        "chloromethyl"
+    );
+    assert!(parse_enclosed("[chloromethyl]", Enclosure::Round).is_err());
+    assert_public_graph_invariants();
+}

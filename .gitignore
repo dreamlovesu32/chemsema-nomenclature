@@ -2,6 +2,7 @@
 /tmp/
 /datasets/cache/
 /cases/external/cache/
+/research/raw/
 *.log
 *.tmp
 __pycache__/

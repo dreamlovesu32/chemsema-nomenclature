@@ -1718,7 +1718,7 @@
       "summaryEn": "Validate nonstandard spiro atom records with explicit element symbol, bonding number, and attached component count.",
       "summaryZh": "英文非标准 spiro atom 的元素和键合数验证已入库；中文价态/位次表示以后独立处理。",
       "priorityNotes": "The validation record is typed and rejects missing element symbols or insufficient bonding/component counts.",
-      "conflictNotes": "No unresolved English conflict; later P-24.8.2-P-24.8.6 details remain unpromoted in this batch."
+      "conflictNotes": "No unresolved English conflict; P-24.8.2-P-24.8.6 are now separately promoted with strict evidence records."
     },
     {
       "id": "en.p25.0",
@@ -10039,6 +10039,461 @@
       "summaryZh": "P-82.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
       "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.5.2",
+      "section": "P-14.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Order a substituent prefix from the first letter of its complete prefix name after locant/enclosure syntax is ignored.",
+      "summaryZh": "???????????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.1.7",
+      "section": "P-15.1.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Construct substitutive names by rendering valid locanted prefixes before the selected parent, using first-chapter ordering and component-boundary rules.",
+      "summaryZh": "?????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.3.3",
+      "section": "P-15.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent identical units linked by unsymmetrical multiplicative groups with explicit terminal distinctions.",
+      "summaryZh": "???????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.3.4",
+      "section": "P-15.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Reject multiplicative nomenclature when the section records a limitation such as nonidentical units, unorientable linkage, or required substitutive naming.",
+      "summaryZh": "??????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.4.0",
+      "section": "P-15.4.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Keep skeletal replacement distinct from functional replacement as separate replacement-nomenclature families.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.4.1",
+      "section": "P-15.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use typed skeletal replacement a-prefixes and the section seniority order for replacing skeletal atoms.",
+      "summaryZh": "???????? a-???????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.4.2",
+      "section": "P-15.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render skeletal replacement names as locanted a-prefixes attached to the parent hydride name.",
+      "summaryZh": "??????????????? a-??????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.4.3",
+      "section": "P-15.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Validate acyclic skeletal-replacement parent hydride boundaries, including positive heteroatom locants and allowed terminal atoms.",
+      "summaryZh": "???????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.5.1",
+      "section": "P-15.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Define functional replacement as replacement in functional groups rather than skeletal atoms.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.5.2",
+      "section": "P-15.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render functional replacement with controlled replacement tokens as prefixes or suffix-like components.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.5.3",
+      "section": "P-15.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Constrain functional replacement to documented prefix, suffix, and functional-parent target domains.",
+      "summaryZh": "???????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.6.1",
+      "section": "P-15.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Form conjunctive names by juxtaposing the cyclic component before the side-chain component bearing the principal group.",
+      "summaryZh": "????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.6.2",
+      "section": "P-15.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Reject conjunctive nomenclature in the recorded limitation cases and fall back to substitutive analysis.",
+      "summaryZh": "???????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.6.3",
+      "section": "P-15.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Analyze conjunctive names into ring, chain, and suffix components rather than treating them as opaque strings.",
+      "summaryZh": "?????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.5.1",
+      "section": "P-16.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use round parentheses for the documented simple prefix, locant-domain, parent-substituent, descriptor, and ambiguity-avoidance contexts.",
+      "summaryZh": "????????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p20",
+      "section": "P-20",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Chapter P-2 starts by routing parent hydrides through explicit skeletal shape and hydrogen-population families before applying the specialized P-21/P-22 constructors.",
+      "summaryZh": "????????????????????????? P-21/P-22 ????????",
+      "priorityNotes": "Priority profile: parent-hydride-scope; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p22.2.7",
+      "section": "P-22.2.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nonstandard bonding in heteromonocycles is treated as an explicit lambda-ordering concern; ordinary Hantzsch-Widman ring syntax remains bounded by ring-size rules.",
+      "summaryZh": "????????????????? ? ????? Hantzsch-Widman ????????????",
+      "priorityNotes": "Priority profile: heteromonocycle-lambda; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.1",
+      "section": "P-23.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Polycyclic parent naming begins with typed terminology for bridgehead, bridge, main ring, main bridge, and secondary bridge before descriptor construction.",
+      "summaryZh": "?????????????????????????????????????",
+      "priorityNotes": "Priority profile: polycycle-terminology; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.1",
+      "section": "P-23.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Main-ring selection is a bounded candidate-selection step that accepts eligible rings and rejects underspecified ties or ineligible rings.",
+      "summaryZh": "????????????????????????????????",
+      "priorityNotes": "Priority profile: main-ring-selection; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.4",
+      "section": "P-23.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Main-bridge selection only considers bridges connecting two main-ring atoms and chooses the largest eligible bridge within that scope.",
+      "summaryZh": "????????????????????????????????",
+      "priorityNotes": "Priority profile: main-bridge-selection; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.5",
+      "section": "P-23.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Tricyclic numbering traverses main-ring paths before numbering atoms of the main bridge, with incomplete path input rejected.",
+      "summaryZh": "????????????????????????????????",
+      "priorityNotes": "Priority profile: tricyclic-numbering; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.1",
+      "section": "P-23.2.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Polycyclic alicyclic hydrocarbon parents are represented by an extended von Baeyer descriptor that renders, parses, and roundtrips through graph reconstruction.",
+      "summaryZh": "?????????? von Baeyer ????????????????????????",
+      "priorityNotes": "Priority profile: von-baeyer-descriptor; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.2",
+      "section": "P-23.2.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Main-bridge and secondary-bridge alternatives are compared by a deterministic chain: main-bridge extent, main-ring symmetry, independent bridges, and locant sequence.",
+      "summaryZh": "?????????????????????????????????????",
+      "priorityNotes": "Priority profile: bridge-selection-priority; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.3",
+      "section": "P-23.2.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Secondary bridges are numbered after the existing main framework, with independent and longer bridge paths handled before dependent or shorter alternatives.",
+      "summaryZh": "??????????????????????????????",
+      "priorityNotes": "Priority profile: secondary-bridge-numbering; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.4",
+      "section": "P-23.2.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Remaining secondary-bridge numbering choices are resolved by comparing attachment locant sequences instead of atom storage order.",
+      "summaryZh": "??????????????????????????????????",
+      "priorityNotes": "Priority profile: secondary-bridge-tie-break; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.5.3",
+      "section": "P-23.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Silasesqui family names are restricted to valid alternating families and silicon counts of Si(2n), n at least two.",
+      "summaryZh": "silasesqui ?????????????????????? Si(2n)?? n ??? 2?",
+      "priorityNotes": "Priority profile: silasesqui-family; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.6.2",
+      "section": "P-23.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When nonstandard bonding heteroatoms create a numbering choice, lambda-bearing heteroatoms are compared by decreasing bonding number and locant sequence.",
+      "summaryZh": "?????????????????????????????? ? ????",
+      "priorityNotes": "Priority profile: heteropolycycle-lambda-priority; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.0",
+      "section": "P-24.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Spiro parent rules are treated as a separate topology family from von Baeyer polycycles and fuse graphs by identifying one common atom.",
+      "summaryZh": "??????????? von Baeyer ???????????????????????",
+      "priorityNotes": "Priority profile: spiro-scope; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.1",
+      "section": "P-24.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Spiro atom, spiro junction, and topology scope are explicit terms; invalid disconnected topology is rejected before naming.",
+      "summaryZh": "???????????????????????????????",
+      "priorityNotes": "Priority profile: spiro-terminology; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.2.0",
+      "section": "P-24.2.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The introduction to polyspiro naming separates linear and branched assemblies and canonicalizes component counts without relying on input order.",
+      "summaryZh": "??????????????????????????????????????",
+      "priorityNotes": "Priority profile: polyspiro-topology; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.2",
+      "section": "P-24.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Two identical polycyclic spiro components remain a spirobi form, while a nonstandard spiro atom must carry explicit element and bonding-number validation.",
+      "summaryZh": "???????????? spirobi ??????????????????????",
+      "priorityNotes": "Priority profile: nonstandard-spirobi; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.3",
+      "section": "P-24.8.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Three identical components use the dispiroter form and retain primed locant ordering when one spiro atom is nonstandard.",
+      "summaryZh": "???????? dispiroter ?????????????????????????",
+      "priorityNotes": "Priority profile: nonstandard-dispiroter; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.4",
+      "section": "P-24.8.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Different-component monospiro systems keep bracketed component order deterministic when at least one polycyclic component carries a nonstandard spiro atom.",
+      "summaryZh": "?????????????????????????????????????????",
+      "priorityNotes": "Priority profile: different-component-nonstandard-monospiro; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.5",
+      "section": "P-24.8.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Unbranched polyspiro systems with different components keep the linear polyspiro descriptor separate from advanced component-name rendering.",
+      "summaryZh": "???????????????? polyspiro ?????????????????",
+      "priorityNotes": "Priority profile: unbranched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.6",
+      "section": "P-24.8.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Branched spiro systems with a polycyclic component preserve branched assembly parsing while still supporting advanced component-level spiro roundtrip checks.",
+      "summaryZh": "?????????????????????????????????????",
+      "priorityNotes": "Priority profile: branched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
     }
   ]
 }
