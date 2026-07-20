@@ -46,6 +46,13 @@ authority; they are the searchable research layer used to avoid reopening the PD
 question. The detailed code and test mapping remains in evidence-v2 records, and the section audit
 database points to those records.
 
+`chapter-plans/en-whole-book-gap-audit.json` is the global anti-overclaim ledger. It records, by
+chapter, whether every frozen leaf has raw source text, examples, Phase 1 source location,
+evidence-v2 completion, a non-completion strict-attempt record, or a non-completion public fixture
+anchor. Its `unaccountedAfterThisAudit` list must stay empty before reporting that the whole book
+has a completion-or-gap record. This file is not implementation evidence; only evidence-v2 changes
+strict completion.
+
 ```text
 cargo run -p chemsema-casegen -- validate-coverage
 ```

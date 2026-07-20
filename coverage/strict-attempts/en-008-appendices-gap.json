@@ -1,0 +1,93 @@
+{
+  "schema": "chemsema-nomenclature/strict-section-attempt/1",
+  "id": "en-008-appendices-gap",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "requestedBatchSize": 3,
+  "actualSectionCount": 3,
+  "startedAt": "2026-07-21",
+  "completionPolicy": "This file records the strict-attempt audit for the three Blue Book appendix leaves. Appendix records do not count for evidence-v2 until the complete table or structure inventory is implemented as cited data and exercised through the public rule paths that consume it.",
+  "records": [
+    {
+      "id": "A-1",
+      "sourcePdfPages": [
+        36
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated appendix seniority/reference table case for Seniority list of elements and a terms used in skeletal replacement nomenclature should load the cited appendix data through a typed table-backed rule helper and use it from the public naming/parsing path that depends on the appendix."
+        ],
+        "negative": [
+          "An entry not present in A-1, or an entry belonging to another appendix, must not be silently accepted as authoritative appendix seniority/reference table; the runtime must reject it or route to the correct cited rule/table."
+        ],
+        "boundary": [
+          "The A-1 implementation must preserve table ordering, spelling, symbols/locants where relevant, citation identity, and name-to-structure or structure-to-name roundtrip behavior without fixture-string lookup or traversal-order dependence."
+        ]
+      },
+      "blockers": [
+        "Appendix A-1 is currently only phase1/source-located and raw-archived; it has no strict evidence-v2 record, section-audit row, rule card, or public fixture anchor.",
+        "Whole-leaf completion requires converting the appendix table/structure inventory into a machine-readable authoritative data source, linking every consuming rule section to it, and testing positive, negative, and boundary cases through public APIs.",
+        "Promotion to evidence-v2 must cite reviewed body pages, exact data provenance, consuming implementation symbols, generated reviewer cases, and graph/order invariants where the appendix affects structure interpretation."
+      ]
+    },
+    {
+      "id": "A-2",
+      "sourcePdfPages": [
+        36
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated detachable prefix reference table case for Detachable prefixes should load the cited appendix data through a typed table-backed rule helper and use it from the public naming/parsing path that depends on the appendix."
+        ],
+        "negative": [
+          "An entry not present in A-2, or an entry belonging to another appendix, must not be silently accepted as authoritative detachable prefix reference table; the runtime must reject it or route to the correct cited rule/table."
+        ],
+        "boundary": [
+          "The A-2 implementation must preserve table ordering, spelling, symbols/locants where relevant, citation identity, and name-to-structure or structure-to-name roundtrip behavior without fixture-string lookup or traversal-order dependence."
+        ]
+      },
+      "blockers": [
+        "Appendix A-2 is currently only phase1/source-located and raw-archived; it has no strict evidence-v2 record, section-audit row, rule card, or public fixture anchor.",
+        "Whole-leaf completion requires converting the appendix table/structure inventory into a machine-readable authoritative data source, linking every consuming rule section to it, and testing positive, negative, and boundary cases through public APIs.",
+        "Promotion to evidence-v2 must cite reviewed body pages, exact data provenance, consuming implementation symbols, generated reviewer cases, and graph/order invariants where the appendix affects structure interpretation."
+      ]
+    },
+    {
+      "id": "A-3",
+      "sourcePdfPages": [
+        36
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A reviewer-generated natural product parent-structure reference table case for Structures for alkaloids, steroids, terpenoids, and related parent structures should load the cited appendix data through a typed table-backed rule helper and use it from the public naming/parsing path that depends on the appendix."
+        ],
+        "negative": [
+          "An entry not present in A-3, or an entry belonging to another appendix, must not be silently accepted as authoritative natural product parent-structure reference table; the runtime must reject it or route to the correct cited rule/table."
+        ],
+        "boundary": [
+          "The A-3 implementation must preserve table ordering, spelling, symbols/locants where relevant, citation identity, and name-to-structure or structure-to-name roundtrip behavior without fixture-string lookup or traversal-order dependence."
+        ]
+      },
+      "blockers": [
+        "Appendix A-3 is currently only phase1/source-located and raw-archived; it has no strict evidence-v2 record, section-audit row, rule card, or public fixture anchor.",
+        "Whole-leaf completion requires converting the appendix table/structure inventory into a machine-readable authoritative data source, linking every consuming rule section to it, and testing positive, negative, and boundary cases through public APIs.",
+        "Promotion to evidence-v2 must cite reviewed body pages, exact data provenance, consuming implementation symbols, generated reviewer cases, and graph/order invariants where the appendix affects structure interpretation."
+      ]
+    }
+  ]
+}

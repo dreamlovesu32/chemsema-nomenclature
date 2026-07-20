@@ -63,6 +63,15 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   map in `coverage/chapter-plans/en-p10-tenth-chapter-gap-audit.json`. No Chapter P-10 leaf
   currently has a public fixture anchor. Do not confuse the first-chapter section `P-10` organic
   scope fixture with Chapter P-10; it must not be counted as a natural-product chapter anchor.
+- The three appendix leaves A-1/A-2/A-3 are 0/3 strict evidence-v2 complete and L5/L6/L7 = 0/3.
+  They are represented in `coverage/strict-attempts/en-008-appendices-gap.json`, with the
+  aggregated appendix map in `coverage/chapter-plans/en-appendices-gap-audit.json`. Appendix work
+  requires table/structure inventory implementation plus consuming public API tests; raw table
+  archival alone is not implementation.
+- The global anti-overclaim ledger is `coverage/chapter-plans/en-whole-book-gap-audit.json`.
+  It must show `unaccountedAfterThisAudit: []` before claiming that every Blue Book leaf has at
+  least a completion or gap record. It does not change strict implementation progress, which still
+  comes only from evidence-v2.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its
