@@ -1857,6 +1857,52 @@ pub enum RetainedSubstituentPrefixStatus {
     NotRecommended,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P5711ParentHydridePrefixStyle {
+    AlkylType,
+    AlkanylType,
+    RetainedMethylene,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P5711ParentHydrideKind {
+    Carbon,
+    Silicon,
+    Germanium,
+    Tin,
+    Lead,
+    AcyclicHydrocarbon,
+    OtherMononuclear,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P5712RetainedPreferredPrefix {
+    TertButyl,
+    Benzyl,
+    Benzylidene,
+    Benzylidyne,
+}
+
+impl P5712RetainedPreferredPrefix {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::TertButyl => "tert-butyl",
+            Self::Benzyl => "benzyl",
+            Self::Benzylidene => "benzylidene",
+            Self::Benzylidyne => "benzylidyne",
+        }
+    }
+
+    pub fn systematic_alternative(self) -> &'static str {
+        match self {
+            Self::TertButyl => "1,1-dimethylethyl",
+            Self::Benzyl => "phenylmethyl",
+            Self::Benzylidene => "phenylmethylidene",
+            Self::Benzylidyne => "phenylmethylidyne",
+        }
+    }
+}
+
 pub fn classify_substituent_prefix(prefix: &SubstituentPrefix) -> SubstituentPrefixClass {
     if prefix.substituents.is_empty() {
         SubstituentPrefixClass::Simple
@@ -1882,11 +1928,109 @@ pub fn classify_substituent_prefix_parent(parent: &str) -> SubstituentPrefixPare
     }
 }
 
+pub fn p57_1_1_parent_hydride_prefix_style(
+    kind: P5711ParentHydrideKind,
+    free_valence_locants: &[PrimeLocant],
+    free_valence: FreeValence,
+    saturated: bool,
+    creates_carbon_chain_with_methylene: bool,
+) -> Result<P5711ParentHydridePrefixStyle, String> {
+    if free_valence_locants.is_empty() {
+        return Err("P-57.1.1 prefix selection requires at least one free valence".into());
+    }
+    let all_position_one = free_valence_locants
+        .iter()
+        .all(|locant| locant.number == 1 && locant.primes == 0);
+    if kind == P5711ParentHydrideKind::Carbon
+        && free_valence == FreeValence::Ylidene
+        && all_position_one
+        && saturated
+        && !creates_carbon_chain_with_methylene
+    {
+        return Ok(P5711ParentHydridePrefixStyle::RetainedMethylene);
+    }
+    let alkyl_type_kind = matches!(
+        kind,
+        P5711ParentHydrideKind::Carbon
+            | P5711ParentHydrideKind::Silicon
+            | P5711ParentHydrideKind::Germanium
+            | P5711ParentHydrideKind::Tin
+            | P5711ParentHydrideKind::Lead
+            | P5711ParentHydrideKind::AcyclicHydrocarbon
+    );
+    if all_position_one && alkyl_type_kind {
+        Ok(P5711ParentHydridePrefixStyle::AlkylType)
+    } else {
+        Ok(P5711ParentHydridePrefixStyle::AlkanylType)
+    }
+}
+
+pub fn p57_1_1_preferred_prefix(
+    systematic_prefix: &SubstituentPrefix,
+    kind: P5711ParentHydrideKind,
+    saturated: bool,
+    creates_carbon_chain_with_methylene: bool,
+) -> Result<String, String> {
+    let style = p57_1_1_parent_hydride_prefix_style(
+        kind,
+        &systematic_prefix.free_valence_locants,
+        systematic_prefix.free_valence,
+        saturated,
+        creates_carbon_chain_with_methylene,
+    )?;
+    let rendered = systematic_prefix.render()?;
+    match style {
+        P5711ParentHydridePrefixStyle::RetainedMethylene => Ok("methylene".into()),
+        P5711ParentHydridePrefixStyle::AlkanylType => Ok(rendered),
+        P5711ParentHydridePrefixStyle::AlkylType => match rendered.as_str() {
+            "methanyl" => Ok("methyl".into()),
+            "methanylidene" => Ok("methylidene".into()),
+            "ethanylidyne" => Ok("ethylidyne".into()),
+            "silanyl" => Ok("silyl".into()),
+            "germanyl" => Ok("germyl".into()),
+            "stannanyl" => Ok("stannyl".into()),
+            "plumbanyl" => Ok("plumbyl".into()),
+            value if value.ends_with("an-1-ylidene") => {
+                Ok(value.replace("an-1-ylidene", "ylidene"))
+            }
+            value if value.ends_with("an-1-ylidyne") => {
+                Ok(value.replace("an-1-ylidyne", "ylidyne"))
+            }
+            value if value.ends_with("an-1-yl") => Ok(value.replace("an-1-yl", "yl")),
+            _ => Ok(rendered),
+        },
+    }
+}
+
+pub fn p57_1_2_retained_preferred_prefix(
+    prefix: &str,
+) -> Result<P5712RetainedPreferredPrefix, String> {
+    match prefix {
+        "tert-butyl" => Ok(P5712RetainedPreferredPrefix::TertButyl),
+        "benzyl" => Ok(P5712RetainedPreferredPrefix::Benzyl),
+        "benzylidene" => Ok(P5712RetainedPreferredPrefix::Benzylidene),
+        "benzylidyne" => Ok(P5712RetainedPreferredPrefix::Benzylidyne),
+        _ => Err("P-57.1.2 retained preferred prefix is not registered".into()),
+    }
+}
+
+pub fn validate_p57_1_2_retained_preferred_prefix_use(
+    prefix: &str,
+    substituted_retained_name: bool,
+) -> Result<P5712RetainedPreferredPrefix, String> {
+    let retained = p57_1_2_retained_preferred_prefix(prefix)?;
+    if substituted_retained_name {
+        Err("P-57.1.2 retained preferred prefixes are not recommended for substituted retained-name use".into())
+    } else {
+        Ok(retained)
+    }
+}
+
 pub fn retained_substituent_prefix_status(
     prefix: &str,
 ) -> Result<RetainedSubstituentPrefixStatus, String> {
     match prefix {
-        "phenyl" | "benzyl" | "vinyl" | "allyl" | "tert-butyl" => {
+        "phenyl" | "benzyl" | "benzylidene" | "benzylidyne" | "vinyl" | "allyl" | "tert-butyl" => {
             Ok(RetainedSubstituentPrefixStatus::Preferred)
         }
         "isopropyl" | "sec-butyl" | "isobutyl" => Ok(RetainedSubstituentPrefixStatus::GeneralOnly),

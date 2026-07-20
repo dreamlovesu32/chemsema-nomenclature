@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "draft-from-raw": 31,
-    "draft-heading-only": 251,
+    "draft-heading-only": 249,
     "draft-needs-boundary-review": 22,
-    "strict-verified-existing-card": 794
+    "strict-verified-existing-card": 796
   },
   "familyCounts": {
     "appendix-reference-data": 3,
@@ -1489,9 +1489,9 @@
         132
       ],
       "boundaryConfidence": "unknown",
-      "exampleCandidates": 28,
-      "resolvedStructureCandidates": 1,
-      "unresolvedStructureCandidates": 27
+      "exampleCandidates": 120,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.6.1",
@@ -1503,9 +1503,9 @@
       "pdfPages": [
         132
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 5,
-      "resolvedStructureCandidates": 5,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 23,
+      "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
     },
     {
@@ -1518,8 +1518,8 @@
       "pdfPages": [
         132
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 5,
       "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
     },
@@ -1533,10 +1533,10 @@
       "pdfPages": [
         132
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 1,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 4,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 1
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.6.4",
@@ -1546,11 +1546,10 @@
       "status": "strict-verified-existing-card",
       "markdown": "sections/P-01/P-16.6.4.md",
       "pdfPages": [
-        132,
-        133
+        132
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 16,
       "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
     },
@@ -1564,10 +1563,10 @@
       "pdfPages": [
         133
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 9,
-      "resolvedStructureCandidates": 7,
-      "unresolvedStructureCandidates": 2
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 62,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.7.2",
@@ -1580,10 +1579,10 @@
         133,
         134
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 6,
-      "resolvedStructureCandidates": 4,
-      "unresolvedStructureCandidates": 2
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 66,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.8.1",
@@ -1595,8 +1594,8 @@
       "pdfPages": [
         134
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 6,
       "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
     },
@@ -1610,9 +1609,9 @@
       "pdfPages": [
         134
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 4,
-      "resolvedStructureCandidates": 4,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 6,
+      "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
     },
     {
@@ -1626,9 +1625,9 @@
         134,
         135
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 2,
-      "resolvedStructureCandidates": 2,
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 13,
+      "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
     },
     {
@@ -1642,10 +1641,10 @@
         135,
         136
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 12,
-      "resolvedStructureCandidates": 6,
-      "unresolvedStructureCandidates": 6
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 43,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.9.3",
@@ -1658,10 +1657,10 @@
         136,
         137
       ],
-      "boundaryConfidence": "heading-match",
+      "boundaryConfidence": "unknown",
       "exampleCandidates": 6,
-      "resolvedStructureCandidates": 2,
-      "unresolvedStructureCandidates": 4
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.9.4",
@@ -1674,10 +1673,10 @@
         137,
         138
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 7,
-      "resolvedStructureCandidates": 1,
-      "unresolvedStructureCandidates": 6
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 27,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.9.5",
@@ -1689,10 +1688,10 @@
       "pdfPages": [
         138
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 11,
-      "resolvedStructureCandidates": 2,
-      "unresolvedStructureCandidates": 9
+      "boundaryConfidence": "unknown",
+      "exampleCandidates": 32,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 0
     },
     {
       "section": "P-16.9.6",
@@ -1705,7 +1704,7 @@
         138,
         139
       ],
-      "boundaryConfidence": "heading-match",
+      "boundaryConfidence": "unknown",
       "exampleCandidates": 0,
       "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0
@@ -7247,10 +7246,11 @@
       "title": "Prefixes derived from mononuclear and acyclic parent hydrides",
       "chapter": 5,
       "family": "pin-selection",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-05/P-57.1.1.md",
       "pdfPages": [
-        16
+        462,
+        463
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -7262,10 +7262,10 @@
       "title": "Retained names used as preferred prefixes",
       "chapter": 5,
       "family": "pin-selection",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-05/P-57.1.2.md",
       "pdfPages": [
-        16
+        463
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,

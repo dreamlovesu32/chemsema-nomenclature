@@ -10650,6 +10650,32 @@
       "summaryZh": "?????????????????????????",
       "priorityNotes": "This criterion compares substituent locant sets after substituent count ties.",
       "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp57_1_1",
+      "section": "P-57.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choose preferred prefixes from mononuclear and acyclic parent hydrides by distinguishing alkyl-type, alkanyl-type, and retained methylene cases.",
+      "summaryZh": "????????????????????? alkyl ??alkanyl ????? methylene ????",
+      "priorityNotes": "Position-1 C/Si/Ge/Sn/Pb and acyclic hydrocarbon free valences use alkyl type; other mononuclear hydrides and saturated non-position-1 cases use alkanyl type; methylene is retained unless it would create a carbon chain.",
+      "conflictNotes": "Reviewed against the cited P-5 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp57_1_2",
+      "section": "P-57.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Register tert-butyl, benzyl, benzylidene, and benzylidyne as retained preferred prefixes and reject substituted retained-name use as a preferred-prefix recommendation.",
+      "summaryZh": "?? tert-butyl?benzyl?benzylidene?benzylidyne ????????????????????????????",
+      "priorityNotes": "These retained prefixes outrank the listed systematic alternatives in the preferred-prefix slot, but substitution of the retained names is not recommended.",
+      "conflictNotes": "Reviewed against the cited P-5 local PDF slice; no conflict recorded."
     }
   ]
 }

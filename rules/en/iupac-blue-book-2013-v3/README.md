@@ -19,9 +19,9 @@ Generated at: `2026-07-21`
 ## Status counts
 
 - `draft-from-raw`: 31
-- `draft-heading-only`: 251
+- `draft-heading-only`: 249
 - `draft-needs-boundary-review`: 22
-- `strict-verified-existing-card`: 794
+- `strict-verified-existing-card`: 796
 
 ## Family counts
 

@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 819,
+    "legacyCompletedClaims": 821,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -11794,6 +11794,35 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "principal-substituent-chain-lowest-substituent-locants"
+    },
+    {
+      "id": "P-57.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        462,
+        463
+      ],
+      "evidenceRecord": "P-57.1.1",
+      "ruleCardIds": [
+        "en.pp57_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "parent-hydride-prefix-alkyl-alkanyl-methylene"
+    },
+    {
+      "id": "P-57.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        463
+      ],
+      "evidenceRecord": "P-57.1.2",
+      "ruleCardIds": [
+        "en.pp57_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-preferred-prefix-no-substitution"
     }
   ]
 }

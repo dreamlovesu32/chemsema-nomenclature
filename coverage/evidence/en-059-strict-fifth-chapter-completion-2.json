@@ -1,0 +1,98 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-059-strict-fifth-chapter-completion-2",
+  "records": [
+    {
+      "id": "P-57.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        462,
+        463
+      ],
+      "sourceTextSha256": "7b32216123598dbeb9b244a93bb04cd59beab07f93ac53996d1e42bbdeef3237",
+      "propositions": [
+        {
+          "id": "p57_1_1.strict-fifth-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "SubstituentPrefix",
+            "PrimeLocant",
+            "FreeValence",
+            "P5711ParentHydrideKind",
+            "P5711ParentHydridePrefixStyle",
+            "p57_1_1_parent_hydride_prefix_style",
+            "p57_1_1_preferred_prefix"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p57_1_1_parent_hydride_prefix_style",
+        "p57_1_1_preferred_prefix"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en059_strict_fifth_chapter_completion.rs::evidence_v2_p_57_1_1_selects_alkyl_alkanyl_and_methylene_prefix_styles"
+      ],
+      "positiveCases": [
+        "p-57.1.1-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-57.1.1-malformed-or-disallowed-prefix-rejected"
+      ],
+      "boundaryCases": [
+        "p-57.1.1-preferred-vs-general-or-systematic-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-57.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        463
+      ],
+      "sourceTextSha256": "23cabb06741021cfe9394fa95abd3afb503d6d138bb9fc050bcb4290582f0875",
+      "propositions": [
+        {
+          "id": "p57_1_2.strict-fifth-chapter-completion",
+          "direction": "both",
+          "implementation": [
+            "P5712RetainedPreferredPrefix",
+            "RetainedSubstituentPrefixStatus",
+            "p57_1_2_retained_preferred_prefix",
+            "validate_p57_1_2_retained_preferred_prefix_use",
+            "retained_substituent_prefix_status"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p57_1_2_retained_preferred_prefix",
+        "validate_p57_1_2_retained_preferred_prefix_use",
+        "retained_substituent_prefix_status"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en059_strict_fifth_chapter_completion.rs::evidence_v2_p_57_1_2_registers_retained_preferred_prefixes_without_substitution"
+      ],
+      "positiveCases": [
+        "p-57.1.2-positive-rule-example"
+      ],
+      "negativeCases": [
+        "p-57.1.2-malformed-or-disallowed-prefix-rejected"
+      ],
+      "boundaryCases": [
+        "p-57.1.2-preferred-vs-general-or-systematic-boundary-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

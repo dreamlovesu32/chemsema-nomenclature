@@ -1145,15 +1145,15 @@
     },
     {
       "id": "P-57.1.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only current mononuclear and acyclic hydrocarbon prefixes are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for mononuclear/acyclic parent-hydride prefix style selection: alkyl type, alkanyl type, and retained methylene boundary."
     },
     {
       "id": "P-57.1.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only retained prefixes required by the current slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for retained preferred prefixes tert-butyl, benzyl, benzylidene, and benzylidyne, including the no-substitution recommendation boundary."
     },
     {
       "id": "P-61.3.1",
