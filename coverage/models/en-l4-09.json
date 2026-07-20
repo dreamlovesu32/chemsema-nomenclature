@@ -1,0 +1,1346 @@
+{
+  "schema": "chemsema-nomenclature/l4-rule-model-batch/1",
+  "id": "en-l4-09",
+  "records": [
+    {
+      "id": "P-59.1.10",
+      "order": 161,
+      "title": "Numbering nomenclatural features",
+      "chapter": 5,
+      "sourcePdfPages": [
+        390
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_59_1_10.domain",
+            "kind": "locant-assignment",
+            "summary": "Model P-59.1.10 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-59.1.10",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-59.1.10",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-59"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-59.2.1",
+      "order": 162,
+      "title": "Selection of parent hydrides",
+      "chapter": 5,
+      "sourcePdfPages": [
+        390
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_59_2_1.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-59.2.1 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-59.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-59.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-59"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-59.2.2",
+      "order": 163,
+      "title": "Seniority of heteroatoms over suffixes",
+      "chapter": 5,
+      "sourcePdfPages": [
+        391
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_59_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-59.2.2 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-59.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-59.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-59"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-59.2.3",
+      "order": 164,
+      "title": "Seniority of principal characteristic groups over unsaturation",
+      "chapter": 5,
+      "sourcePdfPages": [
+        391
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_59_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-59.2.3 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-59.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-59.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-59"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-59.2.4",
+      "order": 165,
+      "title": "Seniority of 'ene' and 'yne' endins and hydro prefixes over detachable prefixes",
+      "chapter": 5,
+      "sourcePdfPages": [
+        391
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_59_2_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-59.2.4 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-59.2.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-59.2.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-59"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-59.2.5",
+      "order": 166,
+      "title": "Treatment of detachable prefixes",
+      "chapter": 5,
+      "sourcePdfPages": [
+        392
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_59_2_5.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-59.2.5 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-59.2.5",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-59.2.5",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-59"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-60.1",
+      "order": 167,
+      "title": "Topical Outline",
+      "chapter": 6,
+      "sourcePdfPages": [
+        392
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_60_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-60.1 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-60.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-60.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-60"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-60.2",
+      "order": 168,
+      "title": "Presentation of Names",
+      "chapter": 6,
+      "sourcePdfPages": [
+        393
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_60_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-60.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-60.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-60.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-60"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.0",
+      "order": 169,
+      "title": "Introduction",
+      "chapter": 6,
+      "sourcePdfPages": [
+        17
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_0.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.0 as a functional-class-and-replacement leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.0",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.1",
+      "order": 170,
+      "title": "General Methodology",
+      "chapter": 6,
+      "sourcePdfPages": [
+        17
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.1 as a functional-class-and-replacement leaf concerning General Methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.2.1",
+      "order": 171,
+      "title": "Acyclic hydrocarbons",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.2.1 as a functional-class-and-replacement leaf concerning Acyclic hydrocarbons. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.2.2",
+      "order": 172,
+      "title": "Cyclic hydrocarbons",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.2.2 as a functional-class-and-replacement leaf concerning Cyclic hydrocarbons. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.2.3",
+      "order": 173,
+      "title": "Hydrocarbons consisting of rings and chains",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.2.3 as a functional-class-and-replacement leaf concerning Hydrocarbons consisting of rings and chains. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.2.4",
+      "order": 174,
+      "title": "Structures containing heterocycles",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_2_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.2.4 as a functional-class-and-replacement leaf concerning Structures containing heterocycles. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.2.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.2.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.2.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.3.2",
+      "order": 175,
+      "title": "Halogen atoms attached to heteroatoms",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_3_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.3.2 as a functional-class-and-replacement leaf concerning Halogen atoms attached to heteroatoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.3.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.3.3",
+      "order": 176,
+      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_3_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.3.3 as a functional-class-and-replacement leaf concerning Compounds containing the group –I(OH)2 or similar groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.3.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.3.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.3.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.4",
+      "order": 177,
+      "title": "Diazo Compounds",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.4 as a functional-class-and-replacement leaf concerning Diazo Compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.5.1",
+      "order": 178,
+      "title": "Nitro and nitroso compounds",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_5_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.5.1 as a functional-class-and-replacement leaf concerning Nitro and nitroso compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.5.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.5.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.5.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.5.2",
+      "order": 179,
+      "title": "Nitro attached to heteroatoms",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.5.2 as a functional-class-and-replacement leaf concerning Nitro attached to heteroatoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.5.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-61.5.3",
+      "order": 180,
+      "title": "aci-Nitro compounds",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_61_5_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-61.5.3 as a functional-class-and-replacement leaf concerning aci-Nitro compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-61.5.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-61.5.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.5.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-61"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    }
+  ]
+}

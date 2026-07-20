@@ -1,0 +1,1406 @@
+{
+  "schema": "chemsema-nomenclature/l4-rule-model-batch/1",
+  "id": "en-l4-29",
+  "records": [
+    {
+      "id": "P-92.1.4.2",
+      "order": 561,
+      "title": "Double and triple bonds",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_1_4_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.1.4.2 as a stereochemical-specification leaf concerning Double and triple bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.1.4.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.1.4.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.1.4.3",
+      "order": 562,
+      "title": "Saturated rings and ring systems",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_1_4_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.1.4.3 as a stereochemical-specification leaf concerning Saturated rings and ring systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.1.4.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.1.4.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.1.4.4",
+      "order": 563,
+      "title": "Mancude rings and ring systems",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_1_4_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.1.4.4 as a stereochemical-specification leaf concerning Mancude rings and ring systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.1.4.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.1.4.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.1.5",
+      "order": 564,
+      "title": "Exploration of a hierarchical digraph",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_1_5.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.1.5 as a stereochemical-specification leaf concerning Exploration of a hierarchical digraph. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.1.5",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.1.5",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.5",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.1.6",
+      "order": 565,
+      "title": "Ligand ranking: application of the five Sequence Rules",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_1_6.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.1.6 as a stereochemical-specification leaf concerning Ligand ranking: application of the five Sequence Rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.1.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.1.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.6",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.2.1.1",
+      "order": 566,
+      "title": "Saturated compounds",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_2_1_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.2.1.1 as a stereochemical-specification leaf concerning Saturated compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.2.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.2.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.2.1.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.2.1.2",
+      "order": 567,
+      "title": "Double and triple bonds",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_2_1_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.2.1.2 as a stereochemical-specification leaf concerning Double and triple bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.2.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.2.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.2.1.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.2.1.3",
+      "order": 568,
+      "title": "Saturated rings and ring systems",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_2_1_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.2.1.3 as a stereochemical-specification leaf concerning Saturated rings and ring systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.2.1.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.2.1.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.2.1.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.2.2",
+      "order": 569,
+      "title": "Sequence Subrule 1b: Priority due to duplicate atoms",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.2.2 as a stereochemical-specification leaf concerning Sequence Subrule 1b: Priority due to duplicate atoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.3",
+      "order": 570,
+      "title": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.3 as a stereochemical-specification leaf concerning Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.4.1",
+      "order": 571,
+      "title": "‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’)",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_4_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.4.1 as a stereochemical-specification leaf concerning ‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’). The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.4.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.4.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.4.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.4.2",
+      "order": 572,
+      "title": "Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_4_2.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-92.4.2 as a stereochemical-specification leaf concerning Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-92.4.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.4.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.4.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.5.1",
+      "order": 573,
+      "title": "Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_5_1.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-92.5.1 as a stereochemical-specification leaf concerning Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-92.5.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.5.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.5.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.5.2",
+      "order": 574,
+      "title": "Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.5.2 as a stereochemical-specification leaf concerning Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.5.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.5.3",
+      "order": 575,
+      "title": "Sequence rule 4c: ‘r’ precedes ‘s’",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_5_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.5.3 as a stereochemical-specification leaf concerning Sequence rule 4c: ‘r’ precedes ‘s’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.5.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.5.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.5.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-92.6",
+      "order": 576,
+      "title": "Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_92_6.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.6 as a stereochemical-specification leaf concerning Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-92.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-92.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.6",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-92",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-93.0",
+      "order": 577,
+      "title": "Introduction",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_93_0.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-93.0 as a stereochemical-specification leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-93.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-93.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-93.0",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-93.1.1",
+      "order": 578,
+      "title": "Absolute configuration",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_93_1_1.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-93.1.1 as a stereochemical-specification leaf concerning Absolute configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-93.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-93.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-93.1.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-93.1.2",
+      "order": 579,
+      "title": "Relative configuration",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_93_1_2.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-93.1.2 as a stereochemical-specification leaf concerning Relative configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-93.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-93.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-93.1.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-93.1.3",
+      "order": 580,
+      "title": "Racemates",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_93_1_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-93.1.3 as a stereochemical-specification leaf concerning Racemates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-93.1.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-93.1.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-93.1.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    }
+  ]
+}

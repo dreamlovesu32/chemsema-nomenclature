@@ -502,6 +502,43 @@ fn strict_evidence_ids(root: &Path) -> Result<BTreeSet<String>, Box<dyn std::err
     Ok(ids)
 }
 
+fn strict_non_classifier_l4_ids(
+    root: &Path,
+) -> Result<BTreeSet<String>, Box<dyn std::error::Error>> {
+    let path = root.join("coverage/blue-book-2013-v3-evidence-v2.json");
+    let ledger: NormativeEvidenceLedgerV2 =
+        serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    let mut ids = BTreeSet::new();
+    for record in ledger.records {
+        if !evidence_record_is_classifier_only(&record) {
+            ids.insert(record.id);
+        }
+    }
+    for record_file in ledger.record_files {
+        let batch_path = root.join("coverage").join(record_file);
+        let batch: NormativeEvidenceBatchV2 =
+            serde_json::from_reader(BufReader::new(File::open(batch_path)?))?;
+        for record in batch.records {
+            if !evidence_record_is_classifier_only(&record) {
+                ids.insert(record.id);
+            }
+        }
+    }
+    Ok(ids)
+}
+
+fn evidence_record_is_classifier_only(record: &NormativeEvidenceRecordV2) -> bool {
+    let mut implementations = Vec::new();
+    for proposition in &record.propositions {
+        implementations.extend(proposition.implementation.iter().map(String::as_str));
+    }
+    !implementations.is_empty()
+        && implementations.iter().all(|implementation| {
+            implementation.starts_with("classify_")
+                || *implementation == "ModifiedSubstituentGroupClass"
+        })
+}
+
 fn validate_blue_book_maturity_report() -> Result<(), Box<dyn std::error::Error>> {
     let root = workspace_root();
     let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
@@ -723,6 +760,11 @@ fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
     if leaf_ids.len() != 1098 {
         return Err("invalid L4 model denominator".into());
     }
+    let non_classifier_ids = strict_non_classifier_l4_ids(&root)?;
+    let expected_model_ids: BTreeSet<String> = leaf_ids
+        .difference(&non_classifier_ids)
+        .map(ToOwned::to_owned)
+        .collect();
 
     let path = root.join("coverage/blue-book-2013-v3-l4-models.json");
     let db: Value = serde_json::from_reader(BufReader::new(File::open(path)?))?;
@@ -778,9 +820,13 @@ fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
             return Err(format!("incomplete L4 model record: {id}").into());
         }
     }
-    if records.len() != 100 {
+    if seen != expected_model_ids {
+        return Err("L4 model database does not exactly cover the non-modeled complement".into());
+    }
+    if records.len() != expected_model_ids.len() {
         return Err(format!(
-            "expected exactly 100 L4 model records, got {}",
+            "expected exactly {} L4 model records, got {}",
+            expected_model_ids.len(),
             records.len()
         )
         .into());
@@ -788,7 +834,8 @@ fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut batch_seen = BTreeSet::new();
     let model_dir = root.join("coverage/models");
-    for index in 1..=5 {
+    let expected_batch_count = records.len().div_ceil(20);
+    for index in 1..=expected_batch_count {
         let path = model_dir.join(format!("en-l4-{index:02}.json"));
         let batch: Value = serde_json::from_reader(BufReader::new(File::open(path)?))?;
         if batch["schema"] != "chemsema-nomenclature/l4-rule-model-batch/1"
@@ -799,7 +846,12 @@ fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
         let batch_records = batch["records"]
             .as_array()
             .ok_or_else(|| format!("invalid L4 batch records: {index:02}"))?;
-        if batch_records.len() != 20 {
+        let expected_batch_size = if index == expected_batch_count {
+            records.len() - ((expected_batch_count - 1) * 20)
+        } else {
+            20
+        };
+        if batch_records.len() != expected_batch_size {
             return Err(format!("invalid L4 batch size: {index:02}").into());
         }
         for record in batch_records {
@@ -812,10 +864,27 @@ fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
     if batch_seen != seen {
         return Err("L4 batches do not match main model database".into());
     }
+    for entry in fs::read_dir(&model_dir)? {
+        let path = entry?.path();
+        let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
+            continue;
+        };
+        if !name.starts_with("en-l4-") || !name.ends_with(".json") {
+            continue;
+        }
+        let number = name
+            .trim_start_matches("en-l4-")
+            .trim_end_matches(".json")
+            .parse::<usize>()?;
+        if number == 0 || number > expected_batch_count {
+            return Err(format!("unexpected L4 batch file: {name}").into());
+        }
+    }
 
     println!(
-        "validated Blue Book L4 models: {} structured model records in 5 groups; no evidence-v2 or public API execution claim",
-        records.len()
+        "validated Blue Book L4 models: {} structured model records in {} groups; no evidence-v2 or public API execution claim",
+        records.len(),
+        expected_batch_count
     );
     Ok(())
 }

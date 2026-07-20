@@ -38,8 +38,12 @@ def is_classifier_only(record) -> bool:
     )
 
 
+def non_classifier_l4_ids() -> set[str]:
+    return {record["id"] for record in evidence_records() if not is_classifier_only(record)}
+
+
 def current_l4_ids() -> set[str]:
-    ids = {record["id"] for record in evidence_records() if not is_classifier_only(record)}
+    ids = set(non_classifier_l4_ids())
     path = ROOT / "coverage/blue-book-2013-v3-l4-models.json"
     if path.exists():
         db = load_json(path)
@@ -172,18 +176,10 @@ def main():
     all_digest = digest_by_id()
     catalog = load_json(ROOT / "coverage/blue-book-2013-v3-sections.json")["sections"]
     leaves = [section for section in catalog if section["leaf"]]
-    l4 = current_l4_ids()
-    selected = [section["id"] for section in leaves if section["id"] not in l4][:100]
-    if len(selected) != 100:
-        raise SystemExit(f"expected 100 sections, got {len(selected)}")
+    selected = [section["id"] for section in leaves if section["id"] not in non_classifier_l4_ids()]
     records = [model_record(all_digest[sid], index + 1) for index, sid in enumerate(selected)]
 
     existing_path = ROOT / "coverage/blue-book-2013-v3-l4-models.json"
-    existing = []
-    if existing_path.exists():
-        existing = load_json(existing_path)["records"]
-    existing_ids = {record["id"] for record in existing}
-    combined = existing + [record for record in records if record["id"] not in existing_ids]
     dump_json(
         existing_path,
         {
@@ -194,12 +190,14 @@ def main():
                 "L4 records are structured rule models only. They do not count for evidence-v2, "
                 "structure-to-name, name-to-structure, or roundtrip coverage until public APIs execute them."
             ),
-            "records": combined,
+            "records": records,
         },
     )
 
     batch_dir = ROOT / "coverage/models"
     batch_dir.mkdir(exist_ok=True)
+    for old in batch_dir.glob("en-l4-*.json"):
+        old.unlink()
     for index in range(0, len(records), 20):
         group_no = index // 20 + 1
         group = records[index : index + 20]
@@ -211,7 +209,10 @@ def main():
                 "records": group,
             },
         )
-    print(f"wrote {len(records)} L4 model records in 5 groups: {selected[0]}..{selected[-1]}")
+    print(
+        f"wrote {len(records)} L4 model records in {(len(records) + 19) // 20} groups: "
+        f"{selected[0]}..{selected[-1]}"
+    )
 
 
 if __name__ == "__main__":
