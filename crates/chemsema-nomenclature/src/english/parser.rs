@@ -58,19 +58,11 @@ pub fn parse_hydrocarbon_name(name: &str) -> Result<EnglishHydrocarbonParseResul
             ),
         });
     }
-    let mut decisions = vec![RuleDecision {
-        rule_id: "en.iupac2013.parse.hydrocarbon.current-slice".into(),
-        source_section: "P-22, P-23, P-24, P-31".into(),
-        summary:
-            "parsed the supported English parent-hydride grammar and constructed ChemicalGraphV1"
-                .into(),
-    }];
-    decisions.extend(named.decisions);
     Ok(EnglishHydrocarbonParseResult {
         ast,
         graph,
         canonical_name: named.name,
-        decisions,
+        decisions: named.decisions,
     })
 }
 

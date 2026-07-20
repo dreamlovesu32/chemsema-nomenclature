@@ -95,6 +95,7 @@ fn assert_public_roundtrip_cites(
     assert_eq!(named.name, expected);
     assert_eq!(named.kind, kind);
     validate_decision_trace(&named.decisions).unwrap();
+    assert_no_internal_parse_rule_ids(&named.decisions);
     assert!(
         named
             .decisions
@@ -112,6 +113,8 @@ fn assert_public_roundtrip_cites(
     .unwrap();
     assert_eq!(parsed.canonical_name, expected);
     assert_eq!(parsed.kind, kind);
+    validate_decision_trace(&parsed.decisions).unwrap();
+    assert_no_internal_parse_rule_ids(&parsed.decisions);
     assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
     assert!(
         parsed
@@ -126,6 +129,15 @@ fn assert_public_roundtrip_cites(
     assert_eq!(
         structure_to_name(&relabeled, &options(kind)).unwrap().name,
         expected
+    );
+}
+
+fn assert_no_internal_parse_rule_ids(decisions: &[chemsema_nomenclature::RuleDecision]) {
+    assert!(
+        decisions
+            .iter()
+            .all(|decision| !decision.rule_id.contains(".parse.")),
+        "public trace must cite auditable section rules, not internal parse tags: {decisions:?}"
     );
 }
 

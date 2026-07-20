@@ -95,11 +95,6 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::StructureToName,
     ),
     rule(
-        "en.iupac2013.parse.hydrocarbon.current-slice",
-        "P-22, P-23, P-24, P-31",
-        RuleDirection::NameToStructure,
-    ),
-    rule(
         "en.iupac2013.parent.unbranched-functional-chain",
         "P-44",
         RuleDirection::Both,

@@ -168,12 +168,13 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         match parse_acyclic_parent_hydride(&input.name) {
             Ok(result) => {
                 let kind = parent_hydride_kind(&result);
+                let section = parent_hydride_source_section(&result);
                 parsed.push((
                     result.graph,
                     result.name,
                     vec![RuleDecision {
-                        rule_id: "en.iupac2013.parse.p21-parent-hydride".into(),
-                        source_section: "P-21".into(),
+                        rule_id: rule_id_for_section(section),
+                        source_section: section.into(),
                         summary: "parsed a P-21 acyclic parent-hydride name and constructed ChemicalGraphV1".into(),
                     }],
                     kind,
@@ -248,7 +249,7 @@ fn name_parent_hydride_graph(
             kind: NameKind::Retained,
             rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
             decisions: vec![RuleDecision {
-                rule_id: "en.iupac2013.p21.retained-parent-hydride".into(),
+                rule_id: rule_id_for_section(parent_hydride_source_section(&parsed)),
                 source_section: parent_hydride_source_section(&parsed).into(),
                 summary: "selected a retained or common P-21 parent-hydride name through the public graph API".into(),
             }],
@@ -710,10 +711,7 @@ fn naming_result(name: &str, kind: NameKind, section: &str, summary: &str) -> Na
 
 fn parse_decision(section: &str, summary: &str) -> RuleDecision {
     RuleDecision {
-        rule_id: format!(
-            "en.iupac2013.parse.{}",
-            section.to_ascii_lowercase().replace('-', "")
-        ),
+        rule_id: rule_id_for_section(section),
         source_section: section.into(),
         summary: summary.into(),
     }
