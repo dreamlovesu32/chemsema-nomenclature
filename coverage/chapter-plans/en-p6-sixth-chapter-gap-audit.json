@@ -1,0 +1,961 @@
+{
+  "schema": "chemsema-nomenclature/chapter-gap-audit/1",
+  "id": "en-p6-sixth-chapter-gap-audit-2026-07-21",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "chapter": "P-6",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "generatedAt": "2026-07-21",
+  "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
+  "denominator": 266,
+  "strictEvidenceV2Complete": 206,
+  "strictEvidenceV2Missing": 60,
+  "missingAttemptRecords": 60,
+  "missingWithoutAttemptRecords": 0,
+  "maturitySnapshot": {
+    "L0": 266,
+    "L1": 266,
+    "L2": 266,
+    "L3": 266,
+    "L4": 266,
+    "L5": 5,
+    "L6": 5,
+    "L7": 5
+  },
+  "missingByFamily": {
+    "P-61": 17,
+    "P-62": 13,
+    "P-63": 21,
+    "P-64": 4,
+    "P-65": 3,
+    "P-66": 2
+  },
+  "records": [
+    {
+      "id": "P-61.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        498,
+        499
+      ],
+      "blockers": [
+        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below."
+      ]
+    },
+    {
+      "id": "P-61.1",
+      "title": "General Methodology",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        498,
+        499
+      ],
+      "blockers": [
+        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set."
+      ]
+    },
+    {
+      "id": "P-61.2.1",
+      "title": "Acyclic hydrocarbons",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        499
+      ],
+      "blockers": [
+        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf."
+      ]
+    },
+    {
+      "id": "P-61.2.2",
+      "title": "Cyclic hydrocarbons",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        499
+      ],
+      "blockers": [
+        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf."
+      ]
+    },
+    {
+      "id": "P-61.2.3",
+      "title": "Hydrocarbons consisting of rings and chains",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        499,
+        500
+      ],
+      "blockers": [
+        "The rule depends on parent/seniority machinery beyond current simple graph naming slices."
+      ]
+    },
+    {
+      "id": "P-61.2.4",
+      "title": "Structures containing heterocycles",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        500
+      ],
+      "blockers": [
+        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4."
+      ]
+    },
+    {
+      "id": "P-61.3.2",
+      "title": "Halogen atoms attached to heteroatoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        503
+      ],
+      "blockers": [
+        "A mononuclear heteroatom-parent hydride public API slice is implemented and tested for supported B/Si/Ge/Sn-like halogen prefixes, but seniority exceptions for N/P/chalcogen acid derivatives, polynuclear heteroatom parents, and the whole P-61.3.2 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-61.3.3",
+      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        504
+      ],
+      "blockers": [
+        "Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine."
+      ]
+    },
+    {
+      "id": "P-61.4",
+      "title": "Diazo Compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        504
+      ],
+      "blockers": [
+        "A simple-parent diazo public API slice is implemented and tested for diazomethane and 2-diazopropane, but functional parent hydrides, senior characteristic groups, ester examples, and the whole P-61.4 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-61.5.1",
+      "title": "Nitro and nitroso compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        504,
+        505
+      ],
+      "blockers": [
+        "A simple-parent nitro/nitroso public API slice is implemented and tested for nitromethane, 2-nitropropane, 1,3-dinitrobenzene, nitrosobenzene, and mixed azido/nitro prefix ordering, but nitric/nitrous acid derivative seniority exceptions, broader parent selection, and the whole P-61.5.1 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-61.5.2",
+      "title": "Nitro attached to heteroatoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        505
+      ],
+      "blockers": [
+        "Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented."
+      ]
+    },
+    {
+      "id": "P-61.5.3",
+      "title": "aci-Nitro compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        505
+      ],
+      "blockers": [
+        "Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented."
+      ]
+    },
+    {
+      "id": "P-61.6",
+      "title": "Heterones",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        505,
+        506
+      ],
+      "blockers": [
+        "Requires P/As oxo valence and seniority modeling beyond current public graph naming."
+      ]
+    },
+    {
+      "id": "P-61.7",
+      "title": "Azides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        506
+      ],
+      "blockers": [
+        "A simple-parent azido public API slice is implemented and tested for methane/ethane/propane/benzene, locants, repeated azido, and mixed P-61 prefix ordering, but broader parent selection, senior suffix contexts, and the whole P-61.7 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-61.8",
+      "title": "Isocyanates",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        506,
+        507
+      ],
+      "blockers": [
+        "Simple hydrocarbon-parent and mononuclear heteroatom-parent isocyanato/isothiocyanato/isoselenocyanato/isotellurocyanato public API slices are implemented and tested for methane/ethane/propane/benzene, borane/silane/germane/stannane examples, locants where applicable, repeated isocyanato, mixed P-61 prefix ordering, functional-class rejection, valence boundaries, and storage-order invariance, but broader parent selection, functional parent hydrides, senior suffix contexts, acid-pseudohalide exceptions, and the whole P-61.8 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-61.9",
+      "title": "Isocyanides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        507
+      ],
+      "blockers": [
+        "A simple-parent isocyano public API slice is implemented and tested for methane/ethane/propane/benzene, locants, and mixed P-61 prefix ordering, but broader parent selection, senior suffix contexts, and the whole P-61.9 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-61.10",
+      "title": "Fulminates and Isofulminates",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        507
+      ],
+      "blockers": [
+        "Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology."
+      ]
+    },
+    {
+      "id": "P-62.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        508
+      ],
+      "blockers": [
+        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below."
+      ]
+    },
+    {
+      "id": "P-62.1",
+      "title": "General Methodology",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        508,
+        509
+      ],
+      "blockers": [
+        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API."
+      ]
+    },
+    {
+      "id": "P-62.2.1",
+      "title": "Primary amines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        509,
+        510
+      ],
+      "blockers": [
+        "A neutral primary alkane amine suffix public API slice is implemented and tested for methanamine, ethanamine, propan-1-amine, and propan-2-amine, including public name/structure roundtrip and noncanonical/common-name rejection. Retained aniline, anilino prefix, deprecated retained-name rejection, broader parents, N-substitution, and the whole P-62.2.1 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-62.2.2",
+      "title": "Secondary and tertiary amines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        510
+      ],
+      "blockers": [
+        "A neutral N-methyl/N-ethyl/N,N-dimethyl alkane-amine public API slice is implemented and tested through parse_p62_amine, name_p62_amine, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
+        "Whole-leaf completion still requires retained aniline substitution boundaries, broader parent selection, ring-vs-chain choice, mixed tertiary N-substitution, cyclic/aromatic parents, azane alternatives as non-PIN forms, and the full P-62.2.2 preferred-name priority chain."
+      ]
+    },
+    {
+      "id": "P-62.2.3",
+      "title": "The prefix ‘amino’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        510
+      ],
+      "blockers": [
+        "Requires characteristic-group seniority integration and N-locant prefix grammar."
+      ]
+    },
+    {
+      "id": "P-62.2.4",
+      "title": "Polyamines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        510,
+        511
+      ],
+      "blockers": [
+        "A neutral primary alkane diamine suffix public API slice is implemented and tested for ethane-1,2-diamine and propane-1,3-diamine, including graph-order invariance. Broader polyamines, complex parent selection, multiplicative nomenclature, and the whole P-62.2.4 leaf remain incomplete."
+      ]
+    },
+    {
+      "id": "P-62.2.5",
+      "title": "Multiplicative nomenclature",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        511
+      ],
+      "blockers": [
+        "Requires multi-parent assembly and multiplicative nomenclature infrastructure."
+      ]
+    },
+    {
+      "id": "P-62.2.6",
+      "title": "Modification of the degree of saturation/unsaturation of amines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        511
+      ],
+      "blockers": [
+        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules."
+      ]
+    },
+    {
+      "id": "P-62.3.1",
+      "title": "Substitutive names for imines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        511,
+        512
+      ],
+      "blockers": [
+        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy."
+      ]
+    },
+    {
+      "id": "P-62.4",
+      "title": "N-Substitution of Amines and Imines by Heteroatoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        512
+      ],
+      "blockers": [
+        "Requires heteroatom N-substituent grammar and valence validation."
+      ]
+    },
+    {
+      "id": "P-62.5",
+      "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "blockers": [
+        "Requires charged N-oxide graph handling and chalcogen replacement integration."
+      ]
+    },
+    {
+      "id": "P-62.6.1",
+      "title": "Cation and anion names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        513
+      ],
+      "blockers": [
+        "Requires ion center naming and charge-specific public API integration."
+      ]
+    },
+    {
+      "id": "P-62.6.2",
+      "title": "Salts of indefinite structure (adducts)",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        513
+      ],
+      "blockers": [
+        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming."
+      ]
+    },
+    {
+      "id": "P-63.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        397
+      ],
+      "blockers": [
+        "Family introduction depends on downstream P-63 subfamily closure."
+      ]
+    },
+    {
+      "id": "P-63.1.1",
+      "title": "Retained names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        18
+      ],
+      "blockers": [
+        "Requires retained hydroxy/phenol-family eligibility and name-kind priority."
+      ]
+    },
+    {
+      "id": "P-63.1.2",
+      "title": "Systematic names of alcohols, phenols, enols, and ynols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        18
+      ],
+      "blockers": [
+        "Current public API covers simple acyclic alcohol/diol cases only; phenol, enol, ynol, ring, broader unsaturation, and retained-name boundaries remain."
+      ]
+    },
+    {
+      "id": "P-63.1.3",
+      "title": "Heterols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        398
+      ],
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires heteroatom parent integration and public graph/name tests."
+      ]
+    },
+    {
+      "id": "P-63.1.4",
+      "title": "Substitutive nomenclature, prefix mode",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "Current public API covers a simple senior oxygen-function context only; broader seniority, rings, multiple prefixes, and chalcogen analogues remain."
+      ]
+    },
+    {
+      "id": "P-63.1.5",
+      "title": "Sulfur, selenium and tellurium analogues of hydroxy compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        398
+      ],
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires chalcogen graph semantics and public bidirectional tests."
+      ]
+    },
+    {
+      "id": "P-63.2.1",
+      "title": "Definitions and general methodology",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        398
+      ],
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires actual ether graph recognition and public name construction."
+      ]
+    },
+    {
+      "id": "P-63.2.2",
+      "title": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te–",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        399
+      ],
+      "blockers": [
+        "Requires free-valence substituent group representation and prefix semantics."
+      ]
+    },
+    {
+      "id": "P-63.2.3",
+      "title": "Retained names of ethers",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        399
+      ],
+      "blockers": [
+        "Requires retained ether name inventory, name-kind priority, and rejection boundaries."
+      ]
+    },
+    {
+      "id": "P-63.2.4",
+      "title": "Systematic names of ethers",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "A neutral simple acyclic ether public API slice is implemented and tested for methoxymethane, methoxyethane, and ethoxyethane through name_oxygen_compound, parse_oxygen_name, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
+        "Whole-leaf completion still requires broader ether parent/substituent selection, branches, longer alkyl groups, cyclic ethers, polyethers, unsaturation, retained ether boundaries, and chalcogen analogues."
+      ]
+    },
+    {
+      "id": "P-63.2.5",
+      "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "Requires chalcogen ether analogue graph semantics and replacement-name priority."
+      ]
+    },
+    {
+      "id": "P-63.3.1",
+      "title": "Peroxides, disulfides, diselenides, and ditellurides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "Requires O-O/S-S/Se-Se/Te-Te graph semantics and bidirectional naming."
+      ]
+    },
+    {
+      "id": "P-63.3.2",
+      "title": "Mixed chalcogen analogues of peroxides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "Requires mixed contiguous chalcogen-chain priority and graph semantics."
+      ]
+    },
+    {
+      "id": "P-63.4.1",
+      "title": "Hydroperoxides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "Requires peroxol/hydroperoxy semantics distinct from alcohol and ether grammar."
+      ]
+    },
+    {
+      "id": "P-63.4.2",
+      "title": "Chalcogen analogues of hydroperoxides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        19
+      ],
+      "blockers": [
+        "Requires chalcogen hydroperoxide analogue graph model and prefix/suffix semantics."
+      ]
+    },
+    {
+      "id": "P-63.5",
+      "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        543
+      ],
+      "blockers": [
+        "Previous topic evidence was downgraded; requires heterocycle integration and public graph/name tests."
+      ]
+    },
+    {
+      "id": "P-63.6",
+      "title": "Sulfoxides and Sulfones",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        544
+      ],
+      "blockers": [
+        "Previous topic evidence was downgraded; requires main-group valence and sulfur oxide graph semantics."
+      ]
+    },
+    {
+      "id": "P-63.7",
+      "title": "Polyfunctional Compounds",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        545
+      ],
+      "blockers": [
+        "Current public API covers simple acyclic polyols only; broader polyfunctional and chalcogen cases remain."
+      ]
+    },
+    {
+      "id": "P-63.8.1",
+      "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        547
+      ],
+      "blockers": [
+        "Previous topic evidence was downgraded; requires ion/multicomponent graph policy."
+      ]
+    },
+    {
+      "id": "P-63.8.2",
+      "title": "Cyclic salts are named as heterocycles",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        548
+      ],
+      "blockers": [
+        "Requires heterocycle routing plus salt policy."
+      ]
+    },
+    {
+      "id": "P-63.8.3",
+      "title": "Partial salts of polyols and their chalcogen",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        548
+      ],
+      "blockers": [
+        "Requires partial salt, stoichiometry, ion, and site-specific representation."
+      ]
+    },
+    {
+      "id": "P-64.2.1",
+      "title": "Retained names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        550,
+        551
+      ],
+      "blockers": [
+        "Current oxygen-functional slice recognizes only a few retained carbonyl names and simple alkanone construction; the whole retained ketone inventory, preferred/general split, cyclic/aromatic ketones, and source-table boundaries are not represented through public APIs."
+      ]
+    },
+    {
+      "id": "P-64.2.2.1",
+      "title": "Acyclic ketones",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        552
+      ],
+      "blockers": [
+        "Current public runtime covers a narrow C/O alkanone slice; full P-64.2.2.1 still needs complete acyclic parent selection, multiple ketone locants, unsaturation, branches, retained-vs-systematic priority, and inverse parsing coverage."
+      ]
+    },
+    {
+      "id": "P-64.5.1",
+      "title": "Ketones",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        562
+      ],
+      "blockers": [
+        "A public fixture roundtrip exists for 3-oxobutanoic acid in en051, proving the supported oxo-prefix slice only; whole-leaf carbonyl-prefix mode remains incomplete.",
+        "Requires characteristic-group seniority integration for carbonyl-as-prefix naming; current public oxygen slice names principal ketones but does not implement lower-priority ketone prefix mode as a complete public rule."
+      ]
+    },
+    {
+      "id": "P-64.7.1",
+      "title": "Ketones, pseudoketones and heterones, and their chalcogen analogues",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        566
+      ],
+      "blockers": [
+        "A public fixture roundtrip exists for 3-oxobutanoic acid in en051, proving one carbonyl seniority slice only; whole-leaf polyfunctional ketone/pseudoketone/heterone/chalcogen coverage remains incomplete.",
+        "Whole-leaf completion needs polyfunctional seniority across ketones, pseudoketones, heterones, and chalcogen analogues; current runtime does not implement this family as public structure/name behavior."
+      ]
+    },
+    {
+      "id": "P-65.1.1",
+      "title": "Retained names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        568,
+        569,
+        570,
+        571,
+        572
+      ],
+      "blockers": [
+        "Current slice supports only a few retained acids such as formic, acetic, and oxalic acid. The whole retained acid set, substitution boundaries, preferred/general distinction, and table-driven exceptions remain incomplete."
+      ]
+    },
+    {
+      "id": "P-65.1.2.1",
+      "title": "Carboxylic acid groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        572,
+        573,
+        574
+      ],
+      "blockers": [
+        "Current oxygen slice covers narrow unbranched/simple branched carboxylic acids. Full P-65.1.2.1 needs complete carboxylic acid group handling, multiacid boundaries, retained-name interaction, and seniority integration."
+      ]
+    },
+    {
+      "id": "P-65.1.2.4",
+      "title": "Polyfunctional carboxylic acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        575,
+        576
+      ],
+      "blockers": [
+        "A public fixture roundtrip exists for propanedioic acid in en051, proving one simple polyacid slice only; whole-leaf polyfunctional acid seniority remains incomplete.",
+        "Requires polyfunctional acid seniority, multiple suffixes, retained-name boundaries, and interaction with lower-priority prefixes; current runtime does not implement the whole leaf."
+      ]
+    },
+    {
+      "id": "P-66.6.1",
+      "title": "Systematic names of aldehydes",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        684,
+        685,
+        686
+      ],
+      "blockers": [
+        "Current oxygen slice covers a narrow aldehyde subset and a few retained names. Full P-66.6.1 requires broader aldehyde suffix construction, retained/systematic priority, ring/chain and unsaturation cases, and complete inverse parsing."
+      ]
+    },
+    {
+      "id": "P-66.6.4",
+      "title": "Polyfunctional aldehydes",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "sourcePdfPages": [
+        687
+      ],
+      "blockers": [
+        "A public fixture roundtrip exists for butanedial in en051, proving one dialdehyde slice only; whole-leaf polyfunctional aldehyde seniority remains incomplete.",
+        "Requires polyfunctional aldehyde seniority and prefix/suffix integration across P-64/P-65/P-66 families; current public runtime has no complete implementation for this leaf."
+      ]
+    }
+  ]
+}

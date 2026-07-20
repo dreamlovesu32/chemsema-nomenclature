@@ -1,0 +1,251 @@
+{
+  "schema": "chemsema-nomenclature/strict-section-attempt/1",
+  "id": "en-004-p64-p66-sixth-chapter-gap",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "requestedBatchSize": 9,
+  "actualSectionCount": 9,
+  "startedAt": "2026-07-21",
+  "completionPolicy": "This file closes the sixth-chapter strict-attempt audit gap for the remaining P-64/P-65/P-66 leaves that were missing from evidence-v2 and not already represented in earlier strict-attempt files. No record here counts for evidence-v2 until the whole leaf is implemented and tested through public structure_to_name/name_to_structure APIs.",
+  "records": [
+    {
+      "id": "P-64.2.1",
+      "sourcePdfPages": [
+        550,
+        551
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A ketone whose retained name is preferred should emit the retained preferred name only when that retained-name eligibility is explicitly listed for the authority."
+        ],
+        "negative": [
+          "A ketone outside the retained-name eligibility list must not be named by analogy with a familiar trivial ketone name."
+        ],
+        "boundary": [
+          "A retained ketone name and a systematic alkanone name for the same graph must expose the preferred/general distinction rather than depend on parser order."
+        ]
+      },
+      "blockers": [
+        "Current oxygen-functional slice recognizes only a few retained carbonyl names and simple alkanone construction; the whole retained ketone inventory, preferred/general split, cyclic/aromatic ketones, and source-table boundaries are not represented through public APIs."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-64.2.2.1",
+      "sourcePdfPages": [
+        552
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "An acyclic ketone should choose the correct parent chain and locants for the ketone suffix in a public structure-to-name roundtrip."
+        ],
+        "negative": [
+          "An aldehyde, pseudoketone, or chalcogen analogue must not be accepted by the acyclic-ketone suffix rule."
+        ],
+        "boundary": [
+          "A branched or unsaturated acyclic ketone must apply parent selection and ketone locant priority independently of input atom order."
+        ]
+      },
+      "blockers": [
+        "Current public runtime covers a narrow C/O alkanone slice; full P-64.2.2.1 still needs complete acyclic parent selection, multiple ketone locants, unsaturation, branches, retained-vs-systematic priority, and inverse parsing coverage."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-64.5.1",
+      "sourcePdfPages": [
+        562
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A ketone group that is not senior enough for suffix naming should be represented as the correct carbonyl/oxo prefix according to the section scope."
+        ],
+        "negative": [
+          "A principal ketone suffix case must not be downgraded to a prefix when no senior characteristic group is present."
+        ],
+        "boundary": [
+          "A molecule containing a ketone and a senior acid derivative should preserve both the senior suffix and the ketone-prefix locant in graph roundtrip."
+        ]
+      },
+      "blockers": [
+        "A public fixture roundtrip exists for 3-oxobutanoic acid in en051, proving the supported oxo-prefix slice only; whole-leaf carbonyl-prefix mode remains incomplete.",
+        "Requires characteristic-group seniority integration for carbonyl-as-prefix naming; current public oxygen slice names principal ketones but does not implement lower-priority ketone prefix mode as a complete public rule."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-64.7.1",
+      "sourcePdfPages": [
+        566
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A polyfunctional compound containing ketone, pseudoketone, heterone, or chalcogen analogue functions should select the cited senior suffix/prefix route."
+        ],
+        "negative": [
+          "A monofunctional simple ketone must not clear the polyfunctional rule merely because the ketone suffix works."
+        ],
+        "boundary": [
+          "A mixed oxygen/chalcogen analogue case should preserve seniority order and replacement semantics without flattening all functions to oxo."
+        ]
+      },
+      "blockers": [
+        "A public fixture roundtrip exists for 3-oxobutanoic acid in en051, proving one carbonyl seniority slice only; whole-leaf polyfunctional ketone/pseudoketone/heterone/chalcogen coverage remains incomplete.",
+        "Whole-leaf completion needs polyfunctional seniority across ketones, pseudoketones, heterones, and chalcogen analogues; current runtime does not implement this family as public structure/name behavior."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-65.1.1",
+      "sourcePdfPages": [
+        568,
+        569,
+        570,
+        571,
+        572
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A carboxylic acid with a retained preferred name should emit that retained preferred name and roundtrip to the same graph."
+        ],
+        "negative": [
+          "A retained acid name that is not preferred for the requested name kind must not be emitted as a preferred result."
+        ],
+        "boundary": [
+          "A retained acid with substitution or chain extension must preserve the retained-name eligibility boundary rather than mechanically applying a suffix."
+        ]
+      },
+      "blockers": [
+        "Current slice supports only a few retained acids such as formic, acetic, and oxalic acid. The whole retained acid set, substitution boundaries, preferred/general distinction, and table-driven exceptions remain incomplete."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-65.1.2.1",
+      "sourcePdfPages": [
+        572,
+        573,
+        574
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple acyclic carboxylic acid should choose the correct parent and carboxylic-acid suffix through the public APIs."
+        ],
+        "negative": [
+          "An ester, acid halide, anhydride, or carbonic-acid derivative must not be accepted as a plain carboxylic acid."
+        ],
+        "boundary": [
+          "A branched or unsaturated acid should apply parent and locant selection before suffix construction, with graph order invariance."
+        ]
+      },
+      "blockers": [
+        "Current oxygen slice covers narrow unbranched/simple branched carboxylic acids. Full P-65.1.2.1 needs complete carboxylic acid group handling, multiacid boundaries, retained-name interaction, and seniority integration."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-65.1.2.4",
+      "sourcePdfPages": [
+        575,
+        576
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A polyfunctional carboxylic acid should select acid suffixes and prefix treatment for lower-priority groups according to the section priority."
+        ],
+        "negative": [
+          "A monofunctional acid should not clear the polyfunctional-acid rule without another characteristic group."
+        ],
+        "boundary": [
+          "A diacid or acid-plus-aldehyde/ketone case should preserve seniority and locant order through both naming directions."
+        ]
+      },
+      "blockers": [
+        "A public fixture roundtrip exists for propanedioic acid in en051, proving one simple polyacid slice only; whole-leaf polyfunctional acid seniority remains incomplete.",
+        "Requires polyfunctional acid seniority, multiple suffixes, retained-name boundaries, and interaction with lower-priority prefixes; current runtime does not implement the whole leaf."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-66.6.1",
+      "sourcePdfPages": [
+        684,
+        685,
+        686
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "An aldehyde should use the correct systematic aldehyde suffix or retained preferred name where applicable through the public APIs."
+        ],
+        "negative": [
+          "A ketone, alcohol, acid, or acetal must not be accepted as the aldehyde suffix rule."
+        ],
+        "boundary": [
+          "A branched or unsaturated aldehyde should verify parent selection and aldehyde locant/suffix behavior independent of graph storage order."
+        ]
+      },
+      "blockers": [
+        "Current oxygen slice covers a narrow aldehyde subset and a few retained names. Full P-66.6.1 requires broader aldehyde suffix construction, retained/systematic priority, ring/chain and unsaturation cases, and complete inverse parsing."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-66.6.4",
+      "sourcePdfPages": [
+        687
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "generatedCaseIntents": {
+        "positive": [
+          "A polyfunctional aldehyde should keep aldehyde suffix treatment only when it is senior under the section-defined context and route lower-priority functions to prefixes."
+        ],
+        "negative": [
+          "A simple monofunctional aldehyde must not satisfy the polyfunctional aldehyde rule."
+        ],
+        "boundary": [
+          "A molecule containing aldehyde plus acid or ketone functionality should preserve seniority, prefix/suffix split, and graph roundtrip."
+        ]
+      },
+      "blockers": [
+        "A public fixture roundtrip exists for butanedial in en051, proving one dialdehyde slice only; whole-leaf polyfunctional aldehyde seniority remains incomplete.",
+        "Requires polyfunctional aldehyde seniority and prefix/suffix integration across P-64/P-65/P-66 families; current public runtime has no complete implementation for this leaf."
+      ],
+      "completionClaim": false,
+      "countsForEvidenceV2": false
+    }
+  ]
+}

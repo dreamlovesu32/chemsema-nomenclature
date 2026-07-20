@@ -32,9 +32,18 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 747/1098 (68.033%) after the P-62 and P-63
-  overclaim downgrades. Historical completed claims still pending strict revalidation: 58/805 legacy
-  completion claims. Do not report older larger inventory counts as implemented coverage.
+- Current strict English evidence-v2 progress is 796/1098 (72.495%) after the P-1 through P-5
+  strict-evidence passes and the P-62/P-63 overclaim downgrades. Historical completed claims still
+  pending strict revalidation: 25/821 legacy completion claims. Do not report older larger inventory
+  counts as implemented coverage.
+- Chapter P-6 is 206/266 strict evidence-v2 complete. Its remaining 60 strict gaps are tracked in
+  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; 51 of those gaps were already
+  represented by earlier strict-attempt files and the remaining 9 P-64/P-65/P-66 gaps are recorded
+  in `coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json`. This means the chapter gap
+  audit is complete, not that Chapter P-6 is fully implemented.
+- The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 5/266.
+  Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and
+  public roundtrip maturity are different ledgers, and neither may be substituted for the other.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its
@@ -244,6 +253,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   real structure (`NomenclatureEngine::name_graph`, `structure_to_name`, or `name_smiles`). The test
   must assert the expected systematic/preferred name, not merely that an internal helper renders
   something nonempty.
+- A chapter-level or family-level public API slice, including a slice that genuinely roundtrips
+  useful examples, must stay out of evidence-v2 when the section body names unimplemented
+  subdomains such as retained-name tables, functional-class alternatives, senior characteristic
+  groups, heteroatom exceptions, chalcogen analogues, ions, salts, cyclic/ring parents, or
+  polyfunctional priority. Record such work as a strict-attempt or L5-L7 fixture anchor and say
+  "partial public API slice", not "whole-leaf completion".
 - A strict `Verified` leaf means the whole frozen leaf is cleared, not that one useful vertical
   implementation slice exists. If the leaf title or reviewed source text names subdomains that the
   current runtime does not cover (for example alcohols plus phenols/enols/ynols, all seniority
