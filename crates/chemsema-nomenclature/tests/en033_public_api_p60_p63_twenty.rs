@@ -73,7 +73,7 @@ fn revalidation_required_p_62_records_are_nitrogen_functional_not_evidence_v2() 
 
 #[test]
 fn evidence_v2_p_63_0() {
-    verified("en.iupac2013.p-63.0", "P-63.0");
+    implemented("en.iupac2013.p-63.0", "P-63.0");
     assert_eq!(
         classify_preferred_rule_topic("P-63.0").unwrap(),
         PreferredRuleTopic::ChalcogenFunctionalName
@@ -86,7 +86,7 @@ fn evidence_v2_p_63_0() {
 
 #[test]
 fn evidence_v2_p_63_1_3() {
-    verified("en.iupac2013.p-63.1.3", "P-63.1.3");
+    implemented("en.iupac2013.p-63.1.3", "P-63.1.3");
     assert_eq!(
         classify_preferred_rule_topic("P-63.1.3").unwrap(),
         PreferredRuleTopic::ChalcogenFunctionalName
@@ -99,7 +99,7 @@ fn evidence_v2_p_63_1_3() {
 
 #[test]
 fn evidence_v2_p_63_1_5() {
-    verified("en.iupac2013.p-63.1.5", "P-63.1.5");
+    implemented("en.iupac2013.p-63.1.5", "P-63.1.5");
     assert_eq!(
         classify_preferred_rule_topic("P-63.1.5").unwrap(),
         PreferredRuleTopic::ChalcogenFunctionalName
@@ -112,7 +112,7 @@ fn evidence_v2_p_63_1_5() {
 
 #[test]
 fn evidence_v2_p_63_2_1() {
-    verified("en.iupac2013.p-63.2.1", "P-63.2.1");
+    implemented("en.iupac2013.p-63.2.1", "P-63.2.1");
     assert_eq!(
         classify_preferred_rule_topic("P-63.2.1").unwrap(),
         PreferredRuleTopic::ChalcogenFunctionalName
@@ -125,7 +125,7 @@ fn evidence_v2_p_63_2_1() {
 
 #[test]
 fn evidence_v2_p_63_2_2() {
-    verified("en.iupac2013.p-63.2.2", "P-63.2.2");
+    implemented("en.iupac2013.p-63.2.2", "P-63.2.2");
     assert_eq!(
         classify_preferred_rule_topic("P-63.2.2").unwrap(),
         PreferredRuleTopic::ChalcogenFunctionalName
@@ -138,7 +138,7 @@ fn evidence_v2_p_63_2_2() {
 
 #[test]
 fn evidence_v2_p_63_2_3() {
-    verified("en.iupac2013.p-63.2.3", "P-63.2.3");
+    implemented("en.iupac2013.p-63.2.3", "P-63.2.3");
     assert_eq!(
         classify_preferred_rule_topic("P-63.2.3").unwrap(),
         PreferredRuleTopic::ChalcogenFunctionalName

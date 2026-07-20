@@ -1,0 +1,76 @@
+{
+  "schema": "chemsema-nomenclature/blue-book-macro-task/1",
+  "id": "en-bluebook-macro-03-p63",
+  "title": "P-63 hydroxy compounds, ethers, peroxides, and chalcogen analogues",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "objective": "Rebuild Blue Book P-63 as a coherent hydroxy/chalcogen macro task after downgrading classifier-only historical strict evidence. Implement public bidirectional behavior only where a whole leaf or clearly labeled partial slice is supported.",
+  "macroTaskStatus": "in-progress",
+  "startedAt": "2026-07-20",
+  "leafDenominator": 21,
+  "wholeBookStrictBaselineBeforeDowngrade": {
+    "completed": 759,
+    "denominator": 1098,
+    "percent": 69.126
+  },
+  "wholeBookStrictBaselineAfterDowngrade": {
+    "completed": 747,
+    "denominator": 1098,
+    "percent": 68.033
+  },
+  "downgradedEvidenceV2Claims": [
+    "P-63.0",
+    "P-63.1.3",
+    "P-63.1.5",
+    "P-63.2.1",
+    "P-63.2.2",
+    "P-63.2.3",
+    "P-63.5",
+    "P-63.6",
+    "P-63.7",
+    "P-63.8.1",
+    "P-63.8.2",
+    "P-63.8.3"
+  ],
+  "downgradeReason": "The previous evidence-v2 records for these P-63 leaves were classifier-only or topic-routing records. They did not exercise complete leaf behavior through public structure_to_name/name_to_structure APIs with graph roundtrip, order invariance, and leaf-specific positive/negative/boundary cases.",
+  "macroStrictBaseline": {
+    "completed": 0,
+    "denominator": 21,
+    "percent": 0.0
+  },
+  "partialPublicApiSubdomains": [
+    "P-63.0",
+    "P-63.1.2",
+    "P-63.1.4",
+    "P-63.7"
+  ],
+  "records": [
+    {"id": "P-63.0", "status": "partial-public-api", "reason": "Alcohol family entry can route simple neutral acyclic alcohols through public APIs, but the full family introduction depends on P-63.1-P-63.8 closure."},
+    {"id": "P-63.1.1", "status": "implementation-required", "reason": "Retained names for hydroxy compounds need retained-name eligibility and preferred/general-name boundaries, including phenol-family behavior."},
+    {"id": "P-63.1.2", "status": "partial-public-api", "reason": "Simple neutral acyclic alcohol and diol suffix public API slices exist; phenols, enols, ynols, broader unsaturation, rings, and retained/seniority boundaries remain."},
+    {"id": "P-63.1.3", "status": "revalidation-required", "reason": "Historical classifier-only strict claim was downgraded; heterols require heteroatom parent integration and real graph/name roundtrip evidence."},
+    {"id": "P-63.1.4", "status": "partial-public-api", "reason": "Simple hydroxy-prefix public API slice exists when a senior oxygen function is present; broader seniority, multiple prefixes, rings, and chalcogen analogues remain."},
+    {"id": "P-63.1.5", "status": "revalidation-required", "reason": "Historical classifier-only strict claim was downgraded; sulfur/selenium/tellurium hydroxy analogues need graph semantics and public bidirectional tests."},
+    {"id": "P-63.2.1", "status": "revalidation-required", "reason": "Historical classifier-only strict claim was downgraded; ether definitions and methodology need actual ether graph recognition and name construction."},
+    {"id": "P-63.2.2", "status": "revalidation-required", "reason": "Historical classifier-only strict claim was downgraded; alkoxy/sulfanyl/selanyl/tellanyl substituent group names need free-valence and prefix semantics."},
+    {"id": "P-63.2.3", "status": "revalidation-required", "reason": "Historical classifier-only strict claim was downgraded; retained ether names require retained-name eligibility and rejection boundaries."},
+    {"id": "P-63.2.4", "status": "implementation-required", "reason": "Systematic ether names require ether graph recognition, parent/substituent selection, and name-to-structure support."},
+    {"id": "P-63.2.5", "status": "implementation-required", "reason": "Sulfides, selenides, and tellurides require chalcogen atom support and replacement naming, not oxygen-only helpers."},
+    {"id": "P-63.3.1", "status": "implementation-required", "reason": "Peroxides and homogeneous chalcogen analogues require O-O/S-S/Se-Se/Te-Te graph semantics and bidirectional naming."},
+    {"id": "P-63.3.2", "status": "implementation-required", "reason": "Mixed chalcogen analogues of peroxides require ordered heterogeneous chalcogen chains and priority rules."},
+    {"id": "P-63.4.1", "status": "implementation-required", "reason": "Hydroperoxides require peroxol/hydroperoxy semantics distinct from alcohols and ethers."},
+    {"id": "P-63.4.2", "status": "implementation-required", "reason": "Chalcogen analogues of hydroperoxides require main-group chalcogen valence and prefix/suffix semantics."},
+    {"id": "P-63.5", "status": "revalidation-required", "reason": "Historical specialized-topic strict claim was downgraded; cyclic ethers and chalcogen rings need heterocycle integration and public graph/name tests."},
+    {"id": "P-63.6", "status": "revalidation-required", "reason": "Historical specialized-topic strict claim was downgraded; sulfoxides and sulfones need charged/valence-safe S=O semantics and public roundtrip tests."},
+    {"id": "P-63.7", "status": "partial-public-api", "reason": "Simple acyclic polyol public API slice exists; broader polyfunctional hydroxy/chalcogen/seniority cases remain."},
+    {"id": "P-63.8.1", "status": "revalidation-required", "reason": "Historical specialized-topic strict claim was downgraded; neutral salts need ion/multicomponent graph policy."},
+    {"id": "P-63.8.2", "status": "revalidation-required", "reason": "Historical specialized-topic strict claim was downgraded; cyclic salts require heterocycle routing and salt policy."},
+    {"id": "P-63.8.3", "status": "revalidation-required", "reason": "Historical specialized-topic strict claim was downgraded; partial salts of polyols and chalcogen analogues require ion, stoichiometry, and partial-salt representation."}
+  ],
+  "currentMacroProgress": {
+    "strictEvidenceV2": "0/21",
+    "partialPublicApi": "4/21",
+    "wholeBookStrict": "747/1098"
+  },
+  "handoffPolicy": "Do not close Macro 03 until every P-63 leaf is either promoted with real whole-leaf evidence-v2 or has a precise blocker tied to a later macro dependency. Do not restore downgraded P-63 strict claims using classifier-only, topic-only, or non-constructive helper evidence."
+}

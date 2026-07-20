@@ -1,0 +1,537 @@
+{
+  "schema": "chemsema-nomenclature/strict-section-attempt/1",
+  "id": "en-003-p63-macro-task",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "requestedBatchSize": 21,
+  "actualSectionCount": 21,
+  "startedAt": "2026-07-20",
+  "completionPolicy": "This file records the Macro 03 P-63 revalidation attempt after downgrading classifier-only P-63 evidence. No record here counts for evidence-v2 until the whole leaf is implemented and tested through public structure_to_name/name_to_structure APIs.",
+  "records": [
+    {
+      "id": "P-63.0",
+      "sourcePdfPages": [
+        397
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple alcohol-family compound should route through the public oxygen naming API."
+        ],
+        "negative": [
+          "Ether, peroxide, salt, and chalcogen analogue cases must not be cleared by the alcohol-family entry alone."
+        ],
+        "boundary": [
+          "The family introduction cannot close before all P-63.1-P-63.8 subfamilies close."
+        ]
+      },
+      "blockers": [
+        "Family introduction depends on downstream P-63 subfamily closure."
+      ]
+    },
+    {
+      "id": "P-63.1.1",
+      "sourcePdfPages": [
+        18
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A retained hydroxy compound name should be accepted only when the source permits it."
+        ],
+        "negative": [
+          "A non-retained or deprecated hydroxy common name must not displace the preferred name."
+        ],
+        "boundary": [
+          "Retained-name eligibility must distinguish preferred retained, general systematic, and common categories."
+        ]
+      },
+      "blockers": [
+        "Requires retained hydroxy/phenol-family eligibility and name-kind priority."
+      ]
+    },
+    {
+      "id": "P-63.1.2",
+      "sourcePdfPages": [
+        18
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple neutral acyclic alcohol or diol should use the ol suffix with locants."
+        ],
+        "negative": [
+          "Phenols, enols, ynols, and unsupported rings must not be accepted by the acyclic alcohol slice."
+        ],
+        "boundary": [
+          "Equivalent atom-order permutations must keep the same lowest suffix locants."
+        ]
+      },
+      "blockers": [
+        "Current public API covers simple acyclic alcohol/diol cases only; phenol, enol, ynol, ring, broader unsaturation, and retained-name boundaries remain."
+      ]
+    },
+    {
+      "id": "P-63.1.3",
+      "sourcePdfPages": [
+        398
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A heterol should preserve the heteroatom parent and hydroxy suffix/prefix semantics."
+        ],
+        "negative": [
+          "A carbon alcohol must not be routed to the heterol rule."
+        ],
+        "boundary": [
+          "Heteroatom parent selection must be independent of atom storage order."
+        ]
+      },
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires heteroatom parent integration and public graph/name tests."
+      ]
+    },
+    {
+      "id": "P-63.1.4",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A hydroxy group subordinate to a senior characteristic group should render as a hydroxy prefix."
+        ],
+        "negative": [
+          "A principal alcohol must not be demoted to a hydroxy prefix when no senior group applies."
+        ],
+        "boundary": [
+          "Prefix locants and suffix locants must be ordered by their own rule chains."
+        ]
+      },
+      "blockers": [
+        "Current public API covers a simple senior oxygen-function context only; broader seniority, rings, multiple prefixes, and chalcogen analogues remain."
+      ]
+    },
+    {
+      "id": "P-63.1.5",
+      "sourcePdfPages": [
+        398
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A thiol/selenol/tellurol analogue should preserve the chalcogen atom and preferred suffix/prefix form."
+        ],
+        "negative": [
+          "An oxygen alcohol must not be emitted as a sulfur/selenium/tellurium analogue."
+        ],
+        "boundary": [
+          "Chalcogen replacement must preserve valence and name-kind classification."
+        ]
+      },
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires chalcogen graph semantics and public bidirectional tests."
+      ]
+    },
+    {
+      "id": "P-63.2.1",
+      "sourcePdfPages": [
+        398
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple ether should be recognized as an ether rather than an alcohol."
+        ],
+        "negative": [
+          "Alcohols and peroxides must not be routed to ether methodology."
+        ],
+        "boundary": [
+          "Parent/substituent selection must not depend on input atom order."
+        ]
+      },
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires actual ether graph recognition and public name construction."
+      ]
+    },
+    {
+      "id": "P-63.2.2",
+      "sourcePdfPages": [
+        399
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A supported alkoxy or chalcogen analogue substituent group should preserve free valence."
+        ],
+        "negative": [
+          "A fully substituted ether must not be accepted as a free-valence substituent group."
+        ],
+        "boundary": [
+          "O/S/Se/Te prefix names must keep distinct atom semantics."
+        ]
+      },
+      "blockers": [
+        "Requires free-valence substituent group representation and prefix semantics."
+      ]
+    },
+    {
+      "id": "P-63.2.3",
+      "sourcePdfPages": [
+        399
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A retained ether name should be accepted only inside its permitted retained-name domain."
+        ],
+        "negative": [
+          "A deprecated or nonpreferred ether common name must not replace the preferred systematic name."
+        ],
+        "boundary": [
+          "Retained ether eligibility must be traced separately from systematic ether naming."
+        ]
+      },
+      "blockers": [
+        "Requires retained ether name inventory, name-kind priority, and rejection boundaries."
+      ]
+    },
+    {
+      "id": "P-63.2.4",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple acyclic ether should render a systematic ether name and parse back to the same graph."
+        ],
+        "negative": [
+          "Peroxides and alcohols must not be accepted as simple ethers."
+        ],
+        "boundary": [
+          "Equivalent parent choices must use the documented P-63 priority chain."
+        ]
+      },
+      "blockers": [
+        "Requires ether graph recognition, parent/substituent selection, and inverse parser."
+      ]
+    },
+    {
+      "id": "P-63.2.5",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A sulfide/selenide/telluride should preserve the chalcogen atom through naming and parsing."
+        ],
+        "negative": [
+          "An oxygen ether must not be emitted as a chalcogen analogue."
+        ],
+        "boundary": [
+          "Chalcogen-specific prefix/suffix choice must remain order-independent."
+        ]
+      },
+      "blockers": [
+        "Requires chalcogen ether analogue graph semantics and replacement-name priority."
+      ]
+    },
+    {
+      "id": "P-63.3.1",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A peroxide/disulfide/diselenide/ditelluride should preserve the contiguous identical chalcogen bond."
+        ],
+        "negative": [
+          "A normal ether or sulfide must not be accepted as a peroxide/disulfide."
+        ],
+        "boundary": [
+          "The chalcogen-chain direction must not depend on atom storage order."
+        ]
+      },
+      "blockers": [
+        "Requires O-O/S-S/Se-Se/Te-Te graph semantics and bidirectional naming."
+      ]
+    },
+    {
+      "id": "P-63.3.2",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A mixed chalcogen peroxide analogue should preserve the heterogeneous contiguous chalcogen sequence."
+        ],
+        "negative": [
+          "A homogeneous peroxide/disulfide must not be routed to the mixed analogue rule."
+        ],
+        "boundary": [
+          "Mixed chalcogen ordering must use a normative priority chain, not atom order."
+        ]
+      },
+      "blockers": [
+        "Requires mixed contiguous chalcogen-chain priority and graph semantics."
+      ]
+    },
+    {
+      "id": "P-63.4.1",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A hydroperoxide/peroxol should preserve the terminal O-O-H semantics."
+        ],
+        "negative": [
+          "An alcohol must not be accepted as a hydroperoxide."
+        ],
+        "boundary": [
+          "Hydroperoxy prefix and peroxol suffix contexts must be distinguished."
+        ]
+      },
+      "blockers": [
+        "Requires peroxol/hydroperoxy semantics distinct from alcohol and ether grammar."
+      ]
+    },
+    {
+      "id": "P-63.4.2",
+      "sourcePdfPages": [
+        19
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A chalcogen analogue of a hydroperoxide should preserve the O/S/Se/Te terminal chain semantics."
+        ],
+        "negative": [
+          "A non-terminal chalcogen ether must not be routed to the hydroperoxide analogue rule."
+        ],
+        "boundary": [
+          "Replacement and terminal-hydrogen semantics must both survive graph roundtrip."
+        ]
+      },
+      "blockers": [
+        "Requires chalcogen hydroperoxide analogue graph model and prefix/suffix semantics."
+      ]
+    },
+    {
+      "id": "P-63.5",
+      "sourcePdfPages": [
+        543
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A cyclic ether or chalcogen analogue should route to heterocyclic naming when required."
+        ],
+        "negative": [
+          "An acyclic ether must not be cleared by the cyclic ether rule."
+        ],
+        "boundary": [
+          "Ring heteroatom priority must integrate with P-22/P-24 heterocycle machinery."
+        ]
+      },
+      "blockers": [
+        "Previous topic evidence was downgraded; requires heterocycle integration and public graph/name tests."
+      ]
+    },
+    {
+      "id": "P-63.6",
+      "sourcePdfPages": [
+        544
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A sulfoxide or sulfone should preserve sulfur-oxygen valence semantics."
+        ],
+        "negative": [
+          "A neutral sulfide must not be named as a sulfoxide or sulfone."
+        ],
+        "boundary": [
+          "S=O representation must remain charge/valence-safe under graph roundtrip."
+        ]
+      },
+      "blockers": [
+        "Previous topic evidence was downgraded; requires main-group valence and sulfur oxide graph semantics."
+      ]
+    },
+    {
+      "id": "P-63.7",
+      "sourcePdfPages": [
+        545
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple acyclic polyol should render multiplicative ol suffixes with locants."
+        ],
+        "negative": [
+          "Polyfunctional cases with senior non-hydroxy groups or chalcogen analogues must not be cleared by the simple polyol slice."
+        ],
+        "boundary": [
+          "Equivalent graph orderings must preserve the same polyol locant set."
+        ]
+      },
+      "blockers": [
+        "Current public API covers simple acyclic polyols only; broader polyfunctional and chalcogen cases remain."
+      ]
+    },
+    {
+      "id": "P-63.8.1",
+      "sourcePdfPages": [
+        547
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A neutral salt of a hydroxy compound should preserve metal/oxygen connectivity or ionic representation."
+        ],
+        "negative": [
+          "A neutral covalent ether must not be accepted as a salt."
+        ],
+        "boundary": [
+          "Salt representation must distinguish definite covalent, ionic, and multicomponent models."
+        ]
+      },
+      "blockers": [
+        "Previous topic evidence was downgraded; requires ion/multicomponent graph policy."
+      ]
+    },
+    {
+      "id": "P-63.8.2",
+      "sourcePdfPages": [
+        548
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A cyclic salt should route as a heterocycle when the rule requires it."
+        ],
+        "negative": [
+          "An acyclic salt must not be forced into cyclic heterocycle nomenclature."
+        ],
+        "boundary": [
+          "The salt/heterocycle routing priority must be explicit."
+        ]
+      },
+      "blockers": [
+        "Requires heterocycle routing plus salt policy."
+      ]
+    },
+    {
+      "id": "P-63.8.3",
+      "sourcePdfPages": [
+        548
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A partial salt of a polyol or chalcogen analogue should preserve which sites are saltified."
+        ],
+        "negative": [
+          "A fully neutral polyol must not be accepted as a partial salt."
+        ],
+        "boundary": [
+          "Partial salt stoichiometry and site identity must survive graph roundtrip."
+        ]
+      },
+      "blockers": [
+        "Requires partial salt, stoichiometry, ion, and site-specific representation."
+      ]
+    }
+  ]
+}

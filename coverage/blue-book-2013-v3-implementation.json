@@ -3340,42 +3340,6 @@
       "note": "The R2C=O ketone definition is an executable graph classifier; butan-2-one roundtrips through the closed ketone suffix grammar, while an aldehydic R=H boundary and terminal -1-one are rejected."
     },
     {
-      "id": "P-63.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
-    },
-    {
-      "id": "P-63.6",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
-    },
-    {
-      "id": "P-63.7",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
-    },
-    {
-      "id": "P-63.8.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
-    },
-    {
-      "id": "P-63.8.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
-    },
-    {
-      "id": "P-63.8.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
-    },
-    {
       "id": "P-64.0",
       "structureToName": "verified",
       "nameToStructure": "verified",

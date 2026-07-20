@@ -39,8 +39,8 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 811,
-    "pendingRevalidationClaims": 52,
+    "legacyCompletedClaims": 805,
+    "pendingRevalidationClaims": 58,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -6798,171 +6798,183 @@
     },
     {
       "id": "P-63.0",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         397
       ],
-      "evidenceRecord": "P-63.0",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p63.0"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.0 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.1.3",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "P-63.1.3",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p63.1.3"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.1.3 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.1.5",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "P-63.1.5",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p63.1.5"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.1.5 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.2.1",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "P-63.2.1",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p63.2.1"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.2.1 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.2.2",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         399
       ],
-      "evidenceRecord": "P-63.2.2",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p63.2.2"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.2.2 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.2.3",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         399
       ],
-      "evidenceRecord": "P-63.2.3",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p63.2.3"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.2.3 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.5",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         543
       ],
-      "evidenceRecord": "P-63.5",
+      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
       "ruleCardIds": [
         "en.pp63_5"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "specific-section-scope"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.5 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.6",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         544
       ],
-      "evidenceRecord": "P-63.6",
+      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
       "ruleCardIds": [
         "en.pp63_6"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "specific-section-scope"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.6 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.7",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         545
       ],
-      "evidenceRecord": "P-63.7",
+      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
       "ruleCardIds": [
         "en.pp63_7"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "specific-section-scope"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.7 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.8.1",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         547
       ],
-      "evidenceRecord": "P-63.8.1",
+      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
       "ruleCardIds": [
         "en.pp63_8_1"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "specific-section-scope"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.8.1 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.8.2",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         548
       ],
-      "evidenceRecord": "P-63.8.2",
+      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
       "ruleCardIds": [
         "en.pp63_8_2"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "specific-section-scope"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.8.2 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-63.8.3",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         548
       ],
-      "evidenceRecord": "P-63.8.3",
+      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
       "ruleCardIds": [
         "en.pp63_8_3"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "specific-section-scope"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record P-63.8.3 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
     },
     {
       "id": "P-64.0",

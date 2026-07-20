@@ -32,9 +32,9 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 759/1098 (69.126%) after the P-62 chalcogen-placeholder
-  overclaim downgrade. Historical completed claims still pending strict revalidation: 39/1098. Do not
-  report older larger inventory counts as implemented coverage.
+- Current strict English evidence-v2 progress is 747/1098 (68.033%) after the P-62 and P-63
+  overclaim downgrades. Historical completed claims still pending strict revalidation: 58/805 legacy
+  completion claims. Do not report older larger inventory counts as implemented coverage.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its
@@ -325,7 +325,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
   and graph semantics where applicable is not sufficient evidence for an individual completed leaf.
-- Batch `en-006-p63-p73-specialized-250` is frozen but not accepted. A section-specific evidence
+- Batch `en-006-p63-p73-specialized-250` is frozen but not accepted. It currently has 244/250
+  active-batch leaves with section-specific evidence and 6/250 pending after the P-63 downgrade. A section-specific evidence
   case must distinguish that leaf's actual rule from adjacent leaves, cite its PDF page, assert a
   normative forward result, assert inverse semantics or an explicitly justified not-applicable
   direction, and include a boundary or rejection case. Reusing one family probe under many test

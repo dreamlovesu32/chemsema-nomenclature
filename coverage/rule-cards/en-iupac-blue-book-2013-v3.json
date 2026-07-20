@@ -6065,158 +6065,158 @@
     {
       "id": "en.p63.0",
       "section": "P-63.0",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.0 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-63.0 ???????????????????????",
+      "summaryEn": "Model P-63.0 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.0 ??????????????????????? ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.p63.1.3",
       "section": "P-63.1.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.1.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-63.1.3 ???????????????????????",
+      "summaryEn": "Model P-63.1.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.1.3 ??????????????????????? ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.p63.1.5",
       "section": "P-63.1.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.1.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-63.1.5 ???????????????????????",
+      "summaryEn": "Model P-63.1.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.1.5 ??????????????????????? ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.p63.2.1",
       "section": "P-63.2.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-63.2.1 ???????????????????????",
+      "summaryEn": "Model P-63.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.2.1 ??????????????????????? ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.p63.2.2",
       "section": "P-63.2.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-63.2.2 ???????????????????????",
+      "summaryEn": "Model P-63.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.2.2 ??????????????????????? ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.p63.2.3",
       "section": "P-63.2.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-63.2.3 ???????????????????????",
+      "summaryEn": "Model P-63.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.2.3 ??????????????????????? ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp63_5",
       "section": "P-63.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.5 as a closed specialized rule-topic decision for Cyclic Ethers, Sulfides, Selenides, and Tellurides, with explicit route selection and malformed-section boundary rejection.",
-      "summaryZh": "P-63.5 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
+      "summaryEn": "Model P-63.5 as a closed specialized rule-topic decision for Cyclic Ethers, Sulfides, Selenides, and Tellurides, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.5 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp63_6",
       "section": "P-63.6",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.6 as a closed specialized rule-topic decision for Sulfoxides and Sulfones, with explicit route selection and malformed-section boundary rejection.",
-      "summaryZh": "P-63.6 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
+      "summaryEn": "Model P-63.6 as a closed specialized rule-topic decision for Sulfoxides and Sulfones, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.6 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp63_7",
       "section": "P-63.7",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.7 as a closed specialized rule-topic decision for Polyfunctional Compounds, with explicit route selection and malformed-section boundary rejection.",
-      "summaryZh": "P-63.7 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
+      "summaryEn": "Model P-63.7 as a closed specialized rule-topic decision for Polyfunctional Compounds, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.7 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp63_8_1",
       "section": "P-63.8.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.8.1 as a closed specialized rule-topic decision for Neutral salts of hydroxy compounds and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection.",
-      "summaryZh": "P-63.8.1 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
+      "summaryEn": "Model P-63.8.1 as a closed specialized rule-topic decision for Neutral salts of hydroxy compounds and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.8.1 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp63_8_2",
       "section": "P-63.8.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.8.2 as a closed specialized rule-topic decision for Cyclic salts are named as heterocycles, with explicit route selection and malformed-section boundary rejection.",
-      "summaryZh": "P-63.8.2 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
+      "summaryEn": "Model P-63.8.2 as a closed specialized rule-topic decision for Cyclic salts are named as heterocycles, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.8.2 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp63_8_3",
       "section": "P-63.8.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.8.3 as a closed specialized rule-topic decision for Partial salts of polyols and their chalcogen, with explicit route selection and malformed-section boundary rejection.",
-      "summaryZh": "P-63.8.3 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
+      "summaryEn": "Model P-63.8.3 as a closed specialized rule-topic decision for Partial salts of polyols and their chalcogen, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.8.3 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "No conflict recorded."
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp64_0",
