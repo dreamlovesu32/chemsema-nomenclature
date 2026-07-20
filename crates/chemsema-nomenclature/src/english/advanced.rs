@@ -1842,6 +1842,21 @@ pub enum SubstituentPrefixClass {
     Complex,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SubstituentPrefixParentClass {
+    MancudeParentHydride,
+    RingAssembly,
+    PhaneSystem,
+    Other,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RetainedSubstituentPrefixStatus {
+    Preferred,
+    GeneralOnly,
+    NotRecommended,
+}
+
 pub fn classify_substituent_prefix(prefix: &SubstituentPrefix) -> SubstituentPrefixClass {
     if prefix.substituents.is_empty() {
         SubstituentPrefixClass::Simple
@@ -1849,6 +1864,34 @@ pub fn classify_substituent_prefix(prefix: &SubstituentPrefix) -> SubstituentPre
         SubstituentPrefixClass::Compound
     } else {
         SubstituentPrefixClass::Complex
+    }
+}
+
+pub fn classify_substituent_prefix_parent(parent: &str) -> SubstituentPrefixParentClass {
+    if parent.ends_with("phane") {
+        SubstituentPrefixParentClass::PhaneSystem
+    } else if RingAssemblyName::parse(parent).is_ok() || parent.contains('-') {
+        SubstituentPrefixParentClass::RingAssembly
+    } else if matches!(
+        parent,
+        "benzene" | "pyridine" | "naphthalene" | "anthracene" | "phenanthrene"
+    ) {
+        SubstituentPrefixParentClass::MancudeParentHydride
+    } else {
+        SubstituentPrefixParentClass::Other
+    }
+}
+
+pub fn retained_substituent_prefix_status(
+    prefix: &str,
+) -> Result<RetainedSubstituentPrefixStatus, String> {
+    match prefix {
+        "phenyl" | "benzyl" | "vinyl" | "allyl" | "tert-butyl" => {
+            Ok(RetainedSubstituentPrefixStatus::Preferred)
+        }
+        "isopropyl" | "sec-butyl" | "isobutyl" => Ok(RetainedSubstituentPrefixStatus::GeneralOnly),
+        "amyl" | "isoamyl" => Ok(RetainedSubstituentPrefixStatus::NotRecommended),
+        _ => Err("P-29.6 unrecognized retained substituent prefix".into()),
     }
 }
 
@@ -1931,6 +1974,42 @@ impl SubstituentPrefix {
 pub enum HydrogenationOperation {
     Hydro,
     Dehydro,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParentHydrideModification {
+    UnsaturationEnding,
+    HydroPrefix,
+    DehydroPrefix,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnsaturatedParentHydrideClass {
+    Spiro,
+    Phane,
+    RingAssembly,
+    Other,
+}
+
+pub fn classify_unsaturated_parent_hydride(parent: &str) -> UnsaturatedParentHydrideClass {
+    if parent.starts_with("spiro[") {
+        UnsaturatedParentHydrideClass::Spiro
+    } else if parent.contains("phane") {
+        UnsaturatedParentHydrideClass::Phane
+    } else if RingAssemblyName::parse(parent).is_ok() || parent.contains('-') {
+        UnsaturatedParentHydrideClass::RingAssembly
+    } else {
+        UnsaturatedParentHydrideClass::Other
+    }
+}
+
+pub fn classify_parent_hydride_modification(
+    operation: HydrogenationOperation,
+) -> ParentHydrideModification {
+    match operation {
+        HydrogenationOperation::Hydro => ParentHydrideModification::HydroPrefix,
+        HydrogenationOperation::Dehydro => ParentHydrideModification::DehydroPrefix,
+    }
 }
 
 pub fn hydrogenation_prefix(

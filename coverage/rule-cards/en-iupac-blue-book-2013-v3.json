@@ -2671,6 +2671,206 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.p29.3.4",
+      "section": "P-29.3.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify mancude parent hydrides as valid source parents for detachable substituent prefixes.",
+      "summaryZh": "English mancude-derived prefixes are not Chinese prefix templates.",
+      "priorityNotes": "Mancude parent classification is retained separately from saturated, ring-assembly, and phane sources.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.3.5",
+      "section": "P-29.3.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify ring assemblies as valid source parents for substituent prefixes.",
+      "summaryZh": "Ring-assembly prefix derivation follows English P-29 and must not be merged with CCS wording.",
+      "priorityNotes": "Ring-assembly classification is detected before the generic other class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.3.6",
+      "section": "P-29.3.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify phane systems as a distinct source class for substituent prefixes.",
+      "summaryZh": "English phane-derived prefixes remain separate from future Chinese phane conventions.",
+      "priorityNotes": "Phane source detection has its own class instead of falling through to other parents.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.4.1",
+      "section": "P-29.4.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify and render substituted substituent groups as compound prefixes when one nested substituent is present.",
+      "summaryZh": "English compound-prefix classification is independent of Chinese substituent nesting rules.",
+      "priorityNotes": "Exactly one nested substituent maps to the compound class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.4.2",
+      "section": "P-29.4.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve catenated compound-prefix text and locants in the detachable prefix payload.",
+      "summaryZh": "Catenated English prefix text is not a CCS ordering rule.",
+      "priorityNotes": "Nested prefix order is deterministic and auditable.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.5.1",
+      "section": "P-29.5.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify multiply substituted substituent groups as complex prefixes.",
+      "summaryZh": "Complex English prefix classification is language-specific.",
+      "priorityNotes": "Two or more nested substituents map to the complex class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.5.2",
+      "section": "P-29.5.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve concatenated complex-prefix components so every nested prefix can be audited.",
+      "summaryZh": "Concatenated English complex prefixes stay separate from Chinese punctuation and order.",
+      "priorityNotes": "Multiple nested prefix payloads are retained rather than flattened away.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.6.1",
+      "section": "P-29.6.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Record preferred retained substituent prefixes as a distinct retained-prefix status.",
+      "summaryZh": "Preferred retained English prefixes are not automatically preferred Chinese prefixes.",
+      "priorityNotes": "Preferred retained prefixes are separated from general-only and not-recommended retained prefixes.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.6.2",
+      "section": "P-29.6.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Record retained prefixes available for general nomenclature but not as preferred prefixes.",
+      "summaryZh": "English general-only retained prefix status has no implied CCS equivalent.",
+      "priorityNotes": "General-only retained prefixes do not upgrade to preferred status by analogy.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.6.3",
+      "section": "P-29.6.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Record no-longer-recommended retained prefixes separately from approved retained prefixes.",
+      "summaryZh": "Deprecated English retained prefixes are not Chinese recommendations.",
+      "priorityNotes": "Unknown retained-prefix strings are rejected rather than silently categorized.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-30",
+      "section": "P-30",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Introduce parent-hydride modification as a separate operation family from parent selection.",
+      "summaryZh": "English parent-hydride modification is tracked separately from Chinese construction order.",
+      "priorityNotes": "Unsaturation endings and hydro/dehydro prefixes are explicit modification kinds.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.0",
+      "section": "P-31.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent changes in degree of hydrogenation through typed unsaturation and hydro/dehydro operations.",
+      "summaryZh": "English hydrogenation-degree operations remain separate from Chinese naming rules.",
+      "priorityNotes": "Hydro and dehydro are distinct operations with distinct graph effects.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.1.5",
+      "section": "P-31.1.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply ene/yne endings to unsaturated spiro parent hydrides while preserving the spiro parent class.",
+      "summaryZh": "Unsaturated spiro English syntax is not a CCS spiro rule.",
+      "priorityNotes": "Spiro parents are classified before phane or ring-assembly classes.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.1.6",
+      "section": "P-31.1.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply ene/yne endings to phane parent hydrides while preserving the phane class.",
+      "summaryZh": "Unsaturated phane English syntax is not imported into Chinese rules without a CCS source.",
+      "priorityNotes": "Phane parent classification is distinct from spiro and ring assemblies.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.1.7",
+      "section": "P-31.1.7",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply ene/yne endings to ring assemblies of unsaturated components while retaining the assembly class.",
+      "summaryZh": "English unsaturated ring assemblies stay separate from Chinese component-order conventions.",
+      "priorityNotes": "Ring assemblies are classified separately from spiro and phane parents.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.1",
+      "section": "P-31.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse hydro/dehydro prefixes with locants, multipliers, operation, and parent name.",
+      "summaryZh": "Hydro/dehydro English prefix syntax does not define Chinese hydrogenation wording.",
+      "priorityNotes": "Locants, multiplier, and operation must agree before accepting a name.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.2",
+      "section": "P-31.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Require hydro/dehydro multipliers to match the number of cited hydrogenation locants.",
+      "summaryZh": "English multiplier agreement is not assumed to match Chinese expression.",
+      "priorityNotes": "Mismatched multiplier and locant count is rejected.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.3.1",
+      "section": "P-31.2.3.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Model hydro saturation of monocyclic mancude compounds as double-bond-to-single-bond graph edits.",
+      "summaryZh": "English hydro graph edits are language-neutral chemistry facts, but naming syntax remains English-specific.",
+      "priorityNotes": "The target double bond must exist and be compatible with hydro operation.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.3.2",
+      "section": "P-31.2.3.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent saturated heteromonocyclic names as total hydro variants when locants are omitted by rule.",
+      "summaryZh": "English total-hydro omission is not a Chinese omission rule.",
+      "priorityNotes": "Total hydrogenation can omit locants only when requested by the typed operation.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p-31.2.3.3.1",
+      "section": "P-31.2.3.3.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve hydro locants for retained partially saturated polycyclic mancude parent names.",
+      "summaryZh": "Retained English polycyclic hydro names do not imply Chinese retained-name status.",
+      "priorityNotes": "Retained parent payload and hydro locants round-trip together.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",

@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 259,
+    "pendingRevalidationClaims": 239,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -2949,6 +2949,206 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "unsaturated-parent-hydrides"
+    },
+    {
+      "id": "P-29.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.3.4",
+      "ruleCardIds": ["en.p29.3.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "mancude-parent-prefixes"
+    },
+    {
+      "id": "P-29.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.3.5",
+      "ruleCardIds": ["en.p29.3.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-prefixes"
+    },
+    {
+      "id": "P-29.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.3.6",
+      "ruleCardIds": ["en.p29.3.6"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "phane-prefixes"
+    },
+    {
+      "id": "P-29.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.4.1",
+      "ruleCardIds": ["en.p29.4.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "compound-substituted-prefixes"
+    },
+    {
+      "id": "P-29.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.4.2",
+      "ruleCardIds": ["en.p29.4.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "compound-catenated-prefixes"
+    },
+    {
+      "id": "P-29.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.5.1",
+      "ruleCardIds": ["en.p29.5.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "complex-substituted-prefixes"
+    },
+    {
+      "id": "P-29.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.5.2",
+      "ruleCardIds": ["en.p29.5.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "complex-catenated-prefixes"
+    },
+    {
+      "id": "P-29.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.6.1",
+      "ruleCardIds": ["en.p29.6.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "preferred-retained-prefixes"
+    },
+    {
+      "id": "P-29.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.6.2",
+      "ruleCardIds": ["en.p29.6.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "general-retained-prefixes"
+    },
+    {
+      "id": "P-29.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315],
+      "evidenceRecord": "P-29.6.3",
+      "ruleCardIds": ["en.p29.6.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "not-recommended-retained-prefixes"
+    },
+    {
+      "id": "P-30",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [315, 316],
+      "evidenceRecord": "P-30",
+      "ruleCardIds": ["en.p-30"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "parent-hydride-modification-introduction"
+    },
+    {
+      "id": "P-31.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [316],
+      "evidenceRecord": "P-31.0",
+      "ruleCardIds": ["en.p-31.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "hydrogenation-degree-modification"
+    },
+    {
+      "id": "P-31.1.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [320],
+      "evidenceRecord": "P-31.1.5",
+      "ruleCardIds": ["en.p-31.1.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-spiro-parent-hydrides"
+    },
+    {
+      "id": "P-31.1.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [320],
+      "evidenceRecord": "P-31.1.6",
+      "ruleCardIds": ["en.p-31.1.6"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-phane-parent-hydrides"
+    },
+    {
+      "id": "P-31.1.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [320],
+      "evidenceRecord": "P-31.1.7",
+      "ruleCardIds": ["en.p-31.1.7"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-ring-assemblies"
+    },
+    {
+      "id": "P-31.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [321],
+      "evidenceRecord": "P-31.2.1",
+      "ruleCardIds": ["en.p-31.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "hydro-dehydro-prefixes"
+    },
+    {
+      "id": "P-31.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [321, 322],
+      "evidenceRecord": "P-31.2.2",
+      "ruleCardIds": ["en.p-31.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "hydro-prefix-methodology"
+    },
+    {
+      "id": "P-31.2.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [322, 323],
+      "evidenceRecord": "P-31.2.3.1",
+      "ruleCardIds": ["en.p-31.2.3.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "monocyclic-mancude-hydro"
+    },
+    {
+      "id": "P-31.2.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [323],
+      "evidenceRecord": "P-31.2.3.2",
+      "ruleCardIds": ["en.p-31.2.3.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "saturated-heteromonocycle-hydro"
+    },
+    {
+      "id": "P-31.2.3.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [323, 324],
+      "evidenceRecord": "P-31.2.3.3.1",
+      "ruleCardIds": ["en.p-31.2.3.3.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-polycyclic-mancude-hydro"
     },
     {
       "id": "P-44.3.2",
