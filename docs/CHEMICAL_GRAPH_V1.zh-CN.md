@@ -109,26 +109,28 @@ pub enum StereoElementV1 {
     Tetrahedral {
         id: StereoElementId,
         center: AtomId,
-        references: [StereoRef; 4],
-        parity: Parity,
+        references: [StereoReferenceV1; 4],
+        parity: TetrahedralParityV1,
     },
     DoubleBond {
         id: StereoElementId,
         bond: BondId,
         left_reference: AtomId,
         right_reference: AtomId,
-        relation: DoubleBondRelation,
+        relation: DoubleBondRelationV1,
     },
     EnhancedGroup {
         id: StereoElementId,
-        kind: EnhancedStereoKind,
+        group_kind: EnhancedStereoKindV1,
         members: Vec<StereoElementId>,
     },
 }
 ```
 
-V1 至少支持四面体中心、双键相对构型以及 `absolute`、`and`、`or` 增强立体组。
-`StereoRef` 可以引用原子或一个已确定的隐式氢。`R/S`、`E/Z` 是规则计算结果，不能
+V1 支持四面体中心、双键相对构型以及 `absolute`、`and`、`or` 增强立体组。
+`StereoReferenceV1` 可以引用原子或一个已确定的隐式氢。四面体引用不得重复，双键的两个
+参考原子必须分别连接在双键两端，增强组只能引用已存在的非组立体元素；这些条件由图校验器
+强制执行。`R/S`、`E/Z` 是规则计算结果，不能
 作为输入图中唯一的邻接定义。轴手性、螺旋手性及其他立体单元在新增正式变体前返回
 `unsupported`，不得复用现有变体猜测表达。
 
@@ -338,4 +340,3 @@ API 可以解析更宽的外部格式，但不得把无法无损落入 V1 的内
 - 名称到结构再到规范名称的测试；
 - 中文与英文各自独立的规范引用和人工复核记录；
 - 明确的 `invalid`、`ambiguous` 和 `unsupported` 边界。
-

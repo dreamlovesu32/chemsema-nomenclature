@@ -38,7 +38,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - English and Chinese nomenclature belong to one engine. They may share language-neutral chemistry
   facts, but candidate eligibility and construction are language-specific by default. Each rule set
   must produce its own naming plan and AST.
-- English authority starts with IUPAC Blue Book 2013 plus its current web corrections.
+- English authority starts with IUPAC Blue Book 2013 V3 plus the correction snapshot named by the
+  evidence ledger; a live web page is never an unversioned rule input.
 - Chinese authority starts with the Chinese Chemical Society's 2017 organic nomenclature rules.
 - Commercial engines and PubChem are test oracles only, not normative sources or runtime
   dependencies.
@@ -115,6 +116,43 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Preserve isotope, charge, radical, aromaticity, tautomer, and stereochemical assumptions in the
   result trace.
 
+## Section audit database and conflict governance
+
+- `coverage/blue-book-2013-v3-sections.json` is the frozen English leaf catalog. It answers
+  "which sections exist"; it does not answer "which code implements this rule".
+- `coverage/blue-book-2013-v3-section-audit.json` is the English section audit database. It must
+  connect strict leaves to evidence records, rule cards, source pages, conflict status, and the
+  policy used to choose between overlapping rules.
+- `coverage/rule-cards/en-iupac-blue-book-2013-v3.json` stores independent executable summaries in
+  English plus developer-facing Chinese explanations. These cards are implementation notes, not a
+  copied or translated replacement for the copyrighted book text.
+- The detailed section-to-code and section-to-test mapping remains in evidence-v2 records. The
+  audit database must point at those records, and `chemsema-casegen validate-coverage` must reject a
+  strict leaf that has evidence but no section-audit entry or no rule-card entry.
+- Every new strict batch must update all three layers in one change: evidence-v2, section audit
+  database, and rule cards. A leaf with code and tests but no audit entry remains unfinished.
+- Known rule overlaps, exceptions, divergences, and suspected contradictions must be recorded in
+  the section audit database before implementation relies on them. Do not bury conflict handling in
+  Rust control flow without a cited audit record.
+- Rule priority is a lexicographic normative chain, not a weighted score. Default precedence is:
+  same-authority correction snapshot over the base PDF wording; explicit exception over a general
+  statement; a more specific section-scoped rule over a broader introductory or family rule; stated
+  preferred-name rules over general systematic alternatives where the authority says so; parse
+  validation over lenient acceptance when the name form is outside the frozen rule set.
+- If two rules appear to conflict and the book gives a real ordering, store that ordering as a
+  priority profile with source sections and tests. If the book appears genuinely contradictory,
+  mark it as `suspected-conflict`, add both citations, keep the runtime result `unsupported` or
+  `ambiguous`, and do not promote the affected leaf to evidence-v2 until the contradiction is
+  resolved by an official correction or a documented project policy.
+- English and Chinese conflicts are never merged by translation. If IUPAC and CCS choose different
+  eligibility, ordering, punctuation, retained names, or realization, record a cross-language
+  divergence with two source citations. Until both sides are researched, the unresearched side is
+  `unsupported`, not "probably the same".
+- OCR, extracted PDF text, or AI-translated notes may be used as research aids only after visual
+  page review. Store concise executable summaries and citations, not raw OCR dumps or bulk
+  translations. A rule card is valid only when the reviewer can trace it back to exact pages and the
+  corresponding tests.
+
 ## Engineering expectations
 
 - Keep the core crate dependency-light and platform-neutral.
@@ -126,9 +164,18 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 
 - `coverage/blue-book-2013-v3-sections.json` is the frozen English book denominator. Its 1,098 leaf
   sections, not an engineering point estimate, define Blue Book normative progress.
-- `coverage/blue-book-2013-v3-implementation.json` is the reviewed implementation overlay. A leaf
-  counts as complete only when every normative rule in it is verified or reviewed not-applicable in
-  both structure-to-name and name-to-structure directions.
+- `coverage/blue-book-2013-v3-implementation.json` is a historical evidence-v1 mapping overlay.
+  `coverage/blue-book-2013-v3-evidence-v2.json` is the sole strict completion ledger. A leaf counts
+  only when all its normative propositions, exact pages, public entry points, unique section-specific
+  tests, positive/negative/boundary cases and bidirectional graph/order invariants pass the v2 validator.
+- The evidence ledger must name a tracked correction snapshot containing the exact normative PDF,
+  V3 correction-page, and consolidated-errata hashes. Upstream changes require a new snapshot and
+  targeted leaf revalidation.
+- Evidence-v1 `verified` values and en-003/en-004/en-005 audit manifests are retained as history and
+  implementation inventory. They do not contribute to strict progress until promoted individually.
+- `RuleStatus::Implemented` is the default for registered executable helpers. `Verified` must be
+  written explicitly and is valid only for a leaf present in evidence-v2. Never restore an automatic
+  verified constructor.
 - The CCS 2017 denominator must be frozen independently from its own document before any Chinese
   normative percentage is reported. Never reuse the English section count or infer Chinese coverage.
 - Engineering maturity, roadmap stages, passing-test rates, molecule counts, code volume, reviewed

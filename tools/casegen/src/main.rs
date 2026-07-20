@@ -114,6 +114,151 @@ struct NormativeAuditGroup {
     public_apis: Vec<String>,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NormativeEvidenceLedgerV2 {
+    schema: String,
+    catalog: String,
+    rule_set: String,
+    correction_snapshot: String,
+    #[serde(default)]
+    record_files: Vec<String>,
+    records: Vec<NormativeEvidenceRecordV2>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NormativeEvidenceBatchV2 {
+    schema: String,
+    id: String,
+    records: Vec<NormativeEvidenceRecordV2>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct CorrectionSnapshotV1 {
+    schema: String,
+    id: String,
+    rule_set: String,
+    retrieved_at: String,
+    latest_dated_entry_observed: String,
+    sources: Vec<CorrectionSourceV1>,
+    policy: String,
+}
+
+#[derive(Deserialize)]
+struct CorrectionSourceV1 {
+    role: String,
+    url: String,
+    sha256: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NormativeEvidenceRecordV2 {
+    id: String,
+    source_pdf_pages: Vec<usize>,
+    propositions: Vec<NormativePropositionV2>,
+    public_entry_points: Vec<String>,
+    tests: Vec<String>,
+    positive_cases: Vec<String>,
+    negative_cases: Vec<String>,
+    boundary_cases: Vec<String>,
+    invariants: NormativeInvariantsV2,
+}
+
+#[derive(Deserialize)]
+struct NormativePropositionV2 {
+    id: String,
+    direction: String,
+    implementation: Vec<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct NormativeInvariantsV2 {
+    structure_name_structure: bool,
+    name_structure_name: bool,
+    atom_order: bool,
+    bond_order: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SectionAuditDb {
+    schema: String,
+    catalog: String,
+    rule_set: String,
+    evidence_ledger: String,
+    rule_card_database: String,
+    source_policy: String,
+    translation_policy: String,
+    conflict_policy: ConflictPolicy,
+    historical_inventory: HistoricalInventory,
+    known_conflicts: Vec<Value>,
+    sections: Vec<SectionAuditRecord>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ConflictPolicy {
+    unresolved_conflict_runtime_status: String,
+    language_divergence_policy: String,
+    precedence: Vec<ConflictPrecedence>,
+}
+
+#[derive(Deserialize)]
+struct ConflictPrecedence {
+    rank: usize,
+    id: String,
+    meaning: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct HistoricalInventory {
+    implementation_overlay: String,
+    legacy_completed_claims: usize,
+    pending_revalidation_claims: usize,
+    policy: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SectionAuditRecord {
+    id: String,
+    audit_status: String,
+    language: String,
+    source_pdf_pages: Vec<usize>,
+    evidence_record: String,
+    rule_card_ids: Vec<String>,
+    conflict_status: String,
+    priority_profile: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleCardDb {
+    schema: String,
+    rule_set: String,
+    section_audit_db: String,
+    copyright_policy: String,
+    cards: Vec<RuleCard>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleCard {
+    id: String,
+    section: String,
+    status: String,
+    directions: Vec<String>,
+    summary_en: String,
+    summary_zh: String,
+    priority_notes: String,
+    conflict_notes: String,
+}
+
 fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
     let root = workspace_root();
     let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
@@ -180,7 +325,7 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
         .collect();
     let mut reviewed_ids = HashSet::new();
     let valid_statuses = ["unsupported", "partial", "verified", "not-applicable"];
-    let mut complete = 0usize;
+    let mut legacy_complete = 0usize;
     for record in &overlay.records {
         if !leaf_ids.contains(record.id.as_str()) || !reviewed_ids.insert(record.id.as_str()) {
             return Err(format!(
@@ -197,16 +342,42 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
         }
         let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
         if cleared(&record.structure_to_name) && cleared(&record.name_to_structure) {
-            complete += 1;
+            legacy_complete += 1;
         }
     }
+    let strict_ids = validate_normative_evidence_v2(&root, &leaf_ids, &overlay)?;
+    for rule in ENGLISH_HYDROCARBON_RULES
+        .iter()
+        .filter(|rule| rule.status == RuleStatus::Verified)
+    {
+        if !strict_ids.contains(rule.source_section) {
+            return Err(format!(
+                "verified rule {} is not backed by evidence-v2 leaf {}",
+                rule.rule_id, rule.source_section
+            )
+            .into());
+        }
+    }
+    let complete = strict_ids.len();
+    let legacy_pending = overlay
+        .records
+        .iter()
+        .filter(|record| {
+            let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
+            cleared(&record.structure_to_name)
+                && cleared(&record.name_to_structure)
+                && !strict_ids.contains(&record.id)
+        })
+        .count();
     println!(
-        "validated Blue Book coverage: {} catalog sections, {} leaf denominator, {} reviewed leaves, {} bidirectionally complete ({:.3}%)",
+        "validated Blue Book coverage: {} catalog sections, {} leaf denominator, {} mapped leaves, {} evidence-v2 complete ({:.3}%); {} of {} legacy completion claims await revalidation",
         catalog.section_count,
         catalog.leaf_section_count,
         overlay.records.len(),
         complete,
-        complete as f64 * 100.0 / catalog.leaf_section_count as f64
+        complete as f64 * 100.0 / catalog.leaf_section_count as f64,
+        legacy_pending,
+        legacy_complete
     );
     for chapter in 0..=10 {
         let denominator = catalog
@@ -224,16 +395,13 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
                     .any(|section| section.id == record.id && section.chapter == chapter)
             })
             .count();
-        let completed = overlay
-            .records
+        let completed = strict_ids
             .iter()
-            .filter(|record| {
-                let belongs = catalog
+            .filter(|id| {
+                catalog
                     .sections
                     .iter()
-                    .any(|section| section.id == record.id && section.chapter == chapter);
-                let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
-                belongs && cleared(&record.structure_to_name) && cleared(&record.name_to_structure)
+                    .any(|section| section.id == **id && section.chapter == chapter)
             })
             .count();
         let label = if chapter == 0 {
@@ -242,7 +410,7 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
             format!("P-{chapter}")
         };
         println!(
-            "  {label}: {completed}/{denominator} complete, {reviewed} reviewed/mapped, {} unmapped",
+            "  {label}: {completed}/{denominator} evidence-v2 complete, {reviewed} legacy mapped, {} unmapped",
             denominator - reviewed
         );
     }
@@ -277,10 +445,497 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
         &root,
         &catalog,
         &overlay,
+        &strict_ids,
         "en-006-p63-p73-specialized-250",
         543,
         250,
     )?;
+    validate_section_audit_database(&root, &catalog, &overlay, &strict_ids)?;
+    Ok(())
+}
+
+fn validate_normative_evidence_v2(
+    root: &Path,
+    leaf_ids: &HashSet<&str>,
+    overlay: &NormativeImplementationOverlay,
+) -> Result<HashSet<String>, Box<dyn std::error::Error>> {
+    let path = root.join("coverage/blue-book-2013-v3-evidence-v2.json");
+    let ledger: NormativeEvidenceLedgerV2 =
+        serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    let snapshot_path = root.join("coverage/blue-book-2013-v3-corrections-2026-07-20.json");
+    let snapshot: CorrectionSnapshotV1 =
+        serde_json::from_reader(BufReader::new(File::open(snapshot_path)?))?;
+    let expected_sources = BTreeMap::from([
+        (
+            "normative-pdf",
+            (
+                "https://iupac.qmul.ac.uk/BlueBook/PDF/BlueBookV3.pdf",
+                "F577437DA72309EE28B49D290A441BDD340E709225FD07794D7EFCFE5B593F74",
+            ),
+        ),
+        (
+            "v3-web-corrections",
+            (
+                "https://iupac.qmul.ac.uk/BlueBook/changes2.html",
+                "21B506EE8B9EA8ACBA2884D5154DAB55019C2FB65A58D8AB8FFF88919D0CDA92",
+            ),
+        ),
+        (
+            "consolidated-errata",
+            (
+                "https://iupac.qmul.ac.uk/bibliog/BBerrors.html",
+                "D38C74C4D642B84E4C10965EB305C56F17F0EC62078D0B2BA725FC218C9AEFA0",
+            ),
+        ),
+    ]);
+    let actual_sources: BTreeMap<&str, (&str, &str)> = snapshot
+        .sources
+        .iter()
+        .map(|source| {
+            (
+                source.role.as_str(),
+                (source.url.as_str(), source.sha256.as_str()),
+            )
+        })
+        .collect();
+    if snapshot.schema != "chemsema-nomenclature/correction-snapshot/1"
+        || snapshot.id != "blue-book-2013-v3-corrections-2026-07-20"
+        || snapshot.rule_set != "en-iupac-blue-book-2013-v3"
+        || snapshot.retrieved_at != "2026-07-20T00:00:00+08:00"
+        || snapshot.latest_dated_entry_observed != "2026-01-22"
+        || snapshot.policy.is_empty()
+        || actual_sources != expected_sources
+    {
+        return Err("invalid or changed Blue Book correction snapshot".into());
+    }
+    if ledger.schema != "chemsema-nomenclature/normative-evidence/2"
+        || ledger.catalog != "blue-book-2013-v3-sections.json"
+        || ledger.rule_set != "en-iupac-blue-book-2013-v3"
+        || ledger.correction_snapshot != snapshot.id
+    {
+        return Err("invalid evidence-v2 ledger metadata".into());
+    }
+    let mut all_records = ledger.records;
+    let mut batch_ids = HashSet::new();
+    for record_file in &ledger.record_files {
+        let relative = Path::new(record_file);
+        if relative.is_absolute()
+            || relative
+                .components()
+                .any(|component| matches!(component, std::path::Component::ParentDir))
+        {
+            return Err(format!("invalid evidence-v2 record file: {record_file}").into());
+        }
+        let batch_path = root.join("coverage").join(relative);
+        let batch: NormativeEvidenceBatchV2 =
+            serde_json::from_reader(BufReader::new(File::open(batch_path)?))?;
+        if batch.schema != "chemsema-nomenclature/normative-evidence-batch/2"
+            || batch.id.is_empty()
+            || !batch_ids.insert(batch.id)
+        {
+            return Err(format!("invalid evidence-v2 batch file: {record_file}").into());
+        }
+        all_records.extend(batch.records);
+    }
+    let overlay_by_id: BTreeMap<&str, &NormativeImplementationRecord> = overlay
+        .records
+        .iter()
+        .map(|record| (record.id.as_str(), record))
+        .collect();
+    let mut rust_sources = String::new();
+    append_source_tree(
+        &root.join("crates/chemsema-nomenclature/src"),
+        &mut rust_sources,
+    )?;
+    let mut accepted = HashSet::new();
+    let mut accepted_tests = HashSet::new();
+    for record in &all_records {
+        if !leaf_ids.contains(record.id.as_str()) || !accepted.insert(record.id.clone()) {
+            return Err(format!("invalid or duplicate evidence-v2 leaf: {}", record.id).into());
+        }
+        if record.source_pdf_pages.is_empty()
+            || record
+                .source_pdf_pages
+                .iter()
+                .any(|page| !(1..=1149).contains(page))
+            || record.propositions.is_empty()
+            || record.public_entry_points.is_empty()
+            || record.tests.is_empty()
+            || record.positive_cases.is_empty()
+            || record.negative_cases.is_empty()
+            || record.boundary_cases.is_empty()
+            || !record.invariants.structure_name_structure
+            || !record.invariants.name_structure_name
+            || !record.invariants.atom_order
+            || !record.invariants.bond_order
+        {
+            return Err(format!("incomplete evidence-v2 record: {}", record.id).into());
+        }
+        let implementation = overlay_by_id
+            .get(record.id.as_str())
+            .ok_or_else(|| format!("evidence-v2 leaf lacks an overlay record: {}", record.id))?;
+        let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
+        if !cleared(&implementation.structure_to_name)
+            || !cleared(&implementation.name_to_structure)
+        {
+            return Err(format!(
+                "evidence-v2 leaf is not cleared in both directions: {}",
+                record.id
+            )
+            .into());
+        }
+        if !ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+            rule.source_section == record.id
+                && rule.direction == RuleDirection::Both
+                && rule.status == RuleStatus::Verified
+        }) {
+            return Err(format!(
+                "evidence-v2 leaf lacks an explicitly verified rule: {}",
+                record.id
+            )
+            .into());
+        }
+        let mut proposition_ids = HashSet::new();
+        let mut structure_to_name = false;
+        let mut name_to_structure = false;
+        let mut required_symbols = HashSet::new();
+        for proposition in &record.propositions {
+            if proposition.id.is_empty()
+                || !proposition_ids.insert(proposition.id.as_str())
+                || proposition.implementation.is_empty()
+            {
+                return Err(format!("invalid evidence proposition for {}", record.id).into());
+            }
+            match proposition.direction.as_str() {
+                "structure-to-name" => structure_to_name = true,
+                "name-to-structure" => name_to_structure = true,
+                "both" => {
+                    structure_to_name = true;
+                    name_to_structure = true;
+                }
+                _ => {
+                    return Err(format!(
+                        "invalid proposition direction for {}: {}",
+                        record.id, proposition.direction
+                    )
+                    .into());
+                }
+            }
+            for symbol in &proposition.implementation {
+                required_symbols.insert(symbol.as_str());
+                if !rust_sources.contains(symbol) {
+                    return Err(format!(
+                        "evidence implementation symbol is absent for {}: {}",
+                        record.id, symbol
+                    )
+                    .into());
+                }
+            }
+        }
+        if !structure_to_name || !name_to_structure {
+            return Err(format!("evidence-v2 leaf lacks one direction: {}", record.id).into());
+        }
+        for entry_point in &record.public_entry_points {
+            if !rust_sources.contains(entry_point) {
+                return Err(format!(
+                    "evidence public entry point is absent for {}: {}",
+                    record.id, entry_point
+                )
+                .into());
+            }
+        }
+        let mut evidence_bodies = String::new();
+        for test in &record.tests {
+            if !accepted_tests.insert(test.as_str()) {
+                return Err(
+                    format!("evidence-v2 test is reused by more than one leaf: {test}").into(),
+                );
+            }
+            let (relative_path, symbol) = test.rsplit_once("::").ok_or_else(|| {
+                format!(
+                    "evidence test must be path::symbol for {}: {test}",
+                    record.id
+                )
+            })?;
+            let source = fs::read_to_string(root.join(relative_path))?;
+            let body = extract_test_body(&source, symbol)
+                .ok_or_else(|| format!("evidence test is absent for {}: {test}", record.id))?;
+            evidence_bodies.push_str(body);
+        }
+        if !evidence_bodies.contains(&format!("\"{}\"", record.id)) {
+            return Err(format!(
+                "evidence-v2 tests do not cite their exact leaf id: {}",
+                record.id
+            )
+            .into());
+        }
+        for symbol in required_symbols {
+            if !evidence_bodies.contains(symbol) {
+                return Err(format!(
+                    "evidence-v2 tests do not execute proposition symbol for {}: {}",
+                    record.id, symbol
+                )
+                .into());
+            }
+        }
+    }
+    Ok(accepted)
+}
+
+fn load_normative_evidence_records_v2(
+    root: &Path,
+) -> Result<Vec<NormativeEvidenceRecordV2>, Box<dyn std::error::Error>> {
+    let path = root.join("coverage/blue-book-2013-v3-evidence-v2.json");
+    let ledger: NormativeEvidenceLedgerV2 =
+        serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    if ledger.schema != "chemsema-nomenclature/normative-evidence/2"
+        || ledger.catalog != "blue-book-2013-v3-sections.json"
+        || ledger.rule_set != "en-iupac-blue-book-2013-v3"
+    {
+        return Err("invalid evidence-v2 ledger metadata for audit database".into());
+    }
+    let mut all_records = ledger.records;
+    for record_file in &ledger.record_files {
+        let relative = Path::new(record_file);
+        if relative.is_absolute()
+            || relative
+                .components()
+                .any(|component| matches!(component, std::path::Component::ParentDir))
+        {
+            return Err(format!("invalid evidence-v2 record file: {record_file}").into());
+        }
+        let batch_path = root.join("coverage").join(relative);
+        let batch: NormativeEvidenceBatchV2 =
+            serde_json::from_reader(BufReader::new(File::open(batch_path)?))?;
+        if batch.schema != "chemsema-nomenclature/normative-evidence-batch/2" || batch.id.is_empty()
+        {
+            return Err(format!("invalid evidence-v2 batch file: {record_file}").into());
+        }
+        all_records.extend(batch.records);
+    }
+    Ok(all_records)
+}
+
+fn validate_section_audit_database(
+    root: &Path,
+    catalog: &NormativeSectionCatalog,
+    overlay: &NormativeImplementationOverlay,
+    strict_ids: &HashSet<String>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let audit_path = root.join("coverage/blue-book-2013-v3-section-audit.json");
+    let audit: SectionAuditDb = serde_json::from_reader(BufReader::new(File::open(audit_path)?))?;
+    if audit.schema != "chemsema-nomenclature/section-audit-db/1"
+        || audit.catalog != "blue-book-2013-v3-sections.json"
+        || audit.rule_set != "en-iupac-blue-book-2013-v3"
+        || audit.evidence_ledger != "blue-book-2013-v3-evidence-v2.json"
+        || audit.rule_card_database != "rule-cards/en-iupac-blue-book-2013-v3.json"
+        || audit.source_policy.is_empty()
+        || audit.translation_policy.is_empty()
+    {
+        return Err("invalid section audit database metadata".into());
+    }
+    if audit.conflict_policy.unresolved_conflict_runtime_status != "unsupported-or-ambiguous"
+        || audit.conflict_policy.language_divergence_policy.is_empty()
+        || audit.conflict_policy.precedence.len() < 5
+    {
+        return Err("incomplete section audit conflict policy".into());
+    }
+    let mut precedence_ids = HashSet::new();
+    for (expected_rank, item) in (1usize..).zip(audit.conflict_policy.precedence.iter()) {
+        if item.rank != expected_rank
+            || item.id.is_empty()
+            || item.meaning.is_empty()
+            || !precedence_ids.insert(item.id.as_str())
+        {
+            return Err("invalid section audit conflict precedence chain".into());
+        }
+    }
+
+    let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
+    let legacy_complete = overlay
+        .records
+        .iter()
+        .filter(|record| cleared(&record.structure_to_name) && cleared(&record.name_to_structure))
+        .count();
+    if audit.historical_inventory.implementation_overlay != "blue-book-2013-v3-implementation.json"
+        || audit.historical_inventory.legacy_completed_claims != legacy_complete
+        || audit.historical_inventory.pending_revalidation_claims
+            != legacy_complete.saturating_sub(strict_ids.len())
+        || audit.historical_inventory.policy.is_empty()
+    {
+        return Err("section audit historical inventory is out of sync".into());
+    }
+    for conflict in &audit.known_conflicts {
+        let object = conflict
+            .as_object()
+            .ok_or("known conflict records must be objects")?;
+        if object.get("id").and_then(Value::as_str).is_none()
+            || object.get("status").and_then(Value::as_str).is_none()
+        {
+            return Err("known conflict records require id and status".into());
+        }
+    }
+
+    let leaf_ids: HashSet<&str> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| record.id.as_str())
+        .collect();
+    let evidence_records = load_normative_evidence_records_v2(root)?;
+    let evidence_by_id: BTreeMap<&str, &NormativeEvidenceRecordV2> = evidence_records
+        .iter()
+        .map(|record| (record.id.as_str(), record))
+        .collect();
+
+    let card_path = root.join("coverage/rule-cards/en-iupac-blue-book-2013-v3.json");
+    let cards: RuleCardDb = serde_json::from_reader(BufReader::new(File::open(card_path)?))?;
+    if cards.schema != "chemsema-nomenclature/rule-card-db/1"
+        || cards.rule_set != audit.rule_set
+        || cards.section_audit_db != "../blue-book-2013-v3-section-audit.json"
+        || cards.copyright_policy.is_empty()
+    {
+        return Err("invalid rule-card database metadata".into());
+    }
+    let mut card_ids = HashSet::new();
+    let mut cards_by_id = BTreeMap::<&str, &RuleCard>::new();
+    for card in &cards.cards {
+        if card.id.is_empty()
+            || !card_ids.insert(card.id.as_str())
+            || !leaf_ids.contains(card.section.as_str())
+            || card.summary_en.is_empty()
+            || card.summary_zh.is_empty()
+            || card.priority_notes.is_empty()
+            || card.conflict_notes.is_empty()
+            || card.directions.is_empty()
+        {
+            return Err(format!("invalid rule card: {}", card.id).into());
+        }
+        if card.status == "strict-verified" && !strict_ids.contains(card.section.as_str()) {
+            return Err(
+                format!("strict rule card lacks evidence-v2 acceptance: {}", card.id).into(),
+            );
+        }
+        let direction_set: HashSet<&str> = card.directions.iter().map(String::as_str).collect();
+        if card.status == "strict-verified"
+            && (!direction_set.contains("structure-to-name")
+                || !direction_set.contains("name-to-structure"))
+        {
+            return Err(format!("strict rule card lacks both directions: {}", card.id).into());
+        }
+        cards_by_id.insert(card.id.as_str(), card);
+    }
+
+    let mut audited_strict = HashSet::new();
+    let mut section_ids = HashSet::new();
+    for section in &audit.sections {
+        if !section_ids.insert(section.id.as_str())
+            || !leaf_ids.contains(section.id.as_str())
+            || section.language != "en"
+            || section.source_pdf_pages.is_empty()
+            || section.rule_card_ids.is_empty()
+            || section.conflict_status.is_empty()
+            || section.priority_profile.is_empty()
+        {
+            return Err(format!("invalid section audit record: {}", section.id).into());
+        }
+        match section.audit_status.as_str() {
+            "strict-verified" => {
+                if !strict_ids.contains(section.id.as_str()) {
+                    return Err(format!(
+                        "section audit claims strict verification without evidence-v2: {}",
+                        section.id
+                    )
+                    .into());
+                }
+                let evidence = evidence_by_id.get(section.id.as_str()).ok_or_else(|| {
+                    format!(
+                        "section audit lacks matching evidence record: {}",
+                        section.id
+                    )
+                })?;
+                if section.evidence_record.as_str() != section.id.as_str()
+                    || section.source_pdf_pages.as_slice() != evidence.source_pdf_pages.as_slice()
+                {
+                    return Err(format!(
+                        "section audit citation is out of sync with evidence-v2: {}",
+                        section.id
+                    )
+                    .into());
+                }
+                for card_id in &section.rule_card_ids {
+                    let card = cards_by_id.get(card_id.as_str()).ok_or_else(|| {
+                        format!("section audit references missing rule card: {card_id}")
+                    })?;
+                    if card.section.as_str() != section.id.as_str()
+                        || card.status != "strict-verified"
+                    {
+                        return Err(format!(
+                            "section audit rule-card mismatch for {}: {}",
+                            section.id, card_id
+                        )
+                        .into());
+                    }
+                }
+                audited_strict.insert(section.id.clone());
+            }
+            "pending-revalidation" | "partial" | "unsupported" | "not-applicable" => {}
+            _ => {
+                return Err(format!(
+                    "invalid section audit status for {}: {}",
+                    section.id, section.audit_status
+                )
+                .into());
+            }
+        }
+    }
+    if audited_strict != *strict_ids {
+        return Err(format!(
+            "section audit strict set mismatch: audit has {}, evidence-v2 has {}",
+            audited_strict.len(),
+            strict_ids.len()
+        )
+        .into());
+    }
+    println!(
+        "validated section audit database: {} strict leaves, {} rule cards, {} known conflicts",
+        audited_strict.len(),
+        cards.cards.len(),
+        audit.known_conflicts.len()
+    );
+    Ok(())
+}
+
+fn extract_test_body<'a>(source: &'a str, symbol: &str) -> Option<&'a str> {
+    let signature = format!("fn {symbol}()");
+    let start = source.find(&signature)?;
+    let open = source[start..].find('{')? + start;
+    let mut depth = 0usize;
+    for (offset, ch) in source[open..].char_indices() {
+        match ch {
+            '{' => depth += 1,
+            '}' => {
+                depth = depth.checked_sub(1)?;
+                if depth == 0 {
+                    return Some(&source[open..=open + offset]);
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+fn append_source_tree(path: &Path, output: &mut String) -> Result<(), Box<dyn std::error::Error>> {
+    for entry in fs::read_dir(path)? {
+        let entry = entry?;
+        let path = entry.path();
+        if path.is_dir() {
+            append_source_tree(&path, output)?;
+        } else if path.extension().and_then(|value| value.to_str()) == Some("rs") {
+            output.push_str(&fs::read_to_string(path)?);
+        }
+    }
     Ok(())
 }
 
@@ -288,6 +943,7 @@ fn validate_active_normative_batch(
     root: &Path,
     catalog: &NormativeSectionCatalog,
     overlay: &NormativeImplementationOverlay,
+    strict_ids: &HashSet<String>,
     batch_id: &str,
     baseline_unmapped_denominator: usize,
     required_sections: usize,
@@ -348,6 +1004,13 @@ fn validate_active_normative_batch(
                 }
             }
             "verified" => {
+                if !strict_ids.contains(section.id.as_str()) {
+                    return Err(format!(
+                        "verified active-batch section lacks evidence-v2 acceptance: {}",
+                        section.id
+                    )
+                    .into());
+                }
                 if !matches!(section.source_pdf_page, Some(543..=814)) {
                     return Err(format!(
                         "verified active-batch section lacks a valid body-page citation: {}",
@@ -494,7 +1157,7 @@ fn validate_normative_batch(
         }
     }
     let mut ids = HashSet::new();
-    let mut complete = 0usize;
+    let mut legacy_claimed = 0usize;
     for (index, section) in batch.sections.iter().enumerate() {
         if section.order != index + 1
             || section.workstream.is_empty()
@@ -529,10 +1192,10 @@ fn validate_normative_batch(
         if !ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
             rule.source_section == section.id
                 && rule.direction == RuleDirection::Both
-                && rule.status == RuleStatus::Verified
+                && matches!(rule.status, RuleStatus::Implemented | RuleStatus::Verified)
         }) {
             return Err(format!(
-                "active batch section lacks a verified bidirectional Rust rule record: {}",
+                "legacy batch section lacks a bidirectional Rust rule record: {}",
                 section.id
             )
             .into());
@@ -540,14 +1203,14 @@ fn validate_normative_batch(
         let cleared = |status: &str| matches!(status, "verified" | "not-applicable");
         if cleared(&implementation.structure_to_name) && cleared(&implementation.name_to_structure)
         {
-            complete += 1;
+            legacy_claimed += 1;
         }
     }
     if audited_sections.len() != batch.sections.len() {
         return Err("active-batch audit contains sections outside the fixed batch".into());
     }
     println!(
-        "normative batch {}: {required_sections}/{} previously-unmapped leaves processed ({:.3}%); {complete}/{required_sections} strictly complete",
+        "legacy normative batch {}: {required_sections}/{} leaves have historical artifacts ({:.3}%); {legacy_claimed}/{required_sections} legacy completion claims require evidence-v2 revalidation",
         batch.id,
         batch.baseline_unmapped_denominator,
         100.0 * required_sections as f64 / batch.baseline_unmapped_denominator as f64

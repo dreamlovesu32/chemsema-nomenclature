@@ -1,0 +1,91 @@
+{
+  "schema": "chemsema-nomenclature/section-audit-db/1",
+  "catalog": "blue-book-2013-v3-sections.json",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "evidenceLedger": "blue-book-2013-v3-evidence-v2.json",
+  "ruleCardDatabase": "rule-cards/en-iupac-blue-book-2013-v3.json",
+  "sourcePolicy": "Use exact reviewed PDF pages plus the frozen correction snapshot. Store concise executable summaries and citations, not bulk OCR or copied book text.",
+  "translationPolicy": "Rule-card Chinese text is developer guidance only. It is not a Chinese systematic nomenclature authority and must not be used to implement CCS 2017.",
+  "conflictPolicy": {
+    "unresolvedConflictRuntimeStatus": "unsupported-or-ambiguous",
+    "languageDivergencePolicy": "English and Chinese rules are independent; unresolved cross-language differences never inherit from either side.",
+    "precedence": [
+      {
+        "rank": 1,
+        "id": "frozen-correction-snapshot",
+        "meaning": "Official frozen corrections override the base PDF wording for the same authority and edition."
+      },
+      {
+        "rank": 2,
+        "id": "explicit-exception",
+        "meaning": "A cited exception, limitation, or exclusion overrides a general rule in its stated scope."
+      },
+      {
+        "rank": 3,
+        "id": "specific-section-scope",
+        "meaning": "A leaf or family rule with narrower chemical scope overrides introductory wording only inside that scope."
+      },
+      {
+        "rank": 4,
+        "id": "authority-name-mode",
+        "meaning": "Preferred, general systematic, retained, and common names remain distinct and are selected only where the authority says so."
+      },
+      {
+        "rank": 5,
+        "id": "parser-strictness",
+        "meaning": "Name parsing rejects unsupported or malformed forms instead of accepting them by analogy."
+      }
+    ]
+  },
+  "historicalInventory": {
+    "implementationOverlay": "blue-book-2013-v3-implementation.json",
+    "legacyCompletedClaims": 493,
+    "pendingRevalidationClaims": 451,
+    "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
+  },
+  "knownConflicts": [],
+  "sections": [
+    {"id":"P-14.1.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[64],"evidenceRecord":"P-14.1.1","ruleCardIds":["en.p14.1.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"local-definition"},
+    {"id":"P-14.1.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[64],"evidenceRecord":"P-14.1.2","ruleCardIds":["en.p14.1.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"closed-table"},
+    {"id":"P-14.1.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[65],"evidenceRecord":"P-14.1.3","ruleCardIds":["en.p14.1.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"descriptor-syntax"},
+    {"id":"P-14.2.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[65,66],"evidenceRecord":"P-14.2.1","ruleCardIds":["en.p14.2.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"closed-numerical-table"},
+    {"id":"P-14.2.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[66],"evidenceRecord":"P-14.2.2","ruleCardIds":["en.p14.2.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"complex-multiplication"},
+    {"id":"P-14.2.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[66],"evidenceRecord":"P-14.2.3","ruleCardIds":["en.p14.2.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"ring-assembly-numerical-series"},
+    {"id":"P-14.3.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[66],"evidenceRecord":"P-14.3.1","ruleCardIds":["en.p14.3.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"locant-style"},
+    {"id":"P-16.0","auditStatus":"strict-verified","language":"en","sourcePdfPages":[118],"evidenceRecord":"P-16.0","ruleCardIds":["en.p16.0"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"name-writing"},
+    {"id":"P-16.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[118],"evidenceRecord":"P-16.1","ruleCardIds":["en.p16.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"closed-spelling-table"},
+    {"id":"P-16.2.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[118],"evidenceRecord":"P-16.2.1","ruleCardIds":["en.p16.2.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"punctuation"},
+    {"id":"P-16.2.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[118],"evidenceRecord":"P-16.2.2","ruleCardIds":["en.p16.2.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"punctuation"},
+    {"id":"P-16.2.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[118,119],"evidenceRecord":"P-16.2.3","ruleCardIds":["en.p16.2.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"punctuation-hierarchy"},
+    {"id":"P-16.2.4","auditStatus":"strict-verified","language":"en","sourcePdfPages":[119],"evidenceRecord":"P-16.2.4","ruleCardIds":["en.p16.2.4"],"conflictStatus":"reviewed-with-correction","priorityProfile":"hyphen-and-adduct-boundary"},
+    {"id":"P-16.2.5","auditStatus":"strict-verified","language":"en","sourcePdfPages":[119,120],"evidenceRecord":"P-16.2.5","ruleCardIds":["en.p16.2.5"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"spacing-context"},
+    {"id":"P-16.3.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[120],"evidenceRecord":"P-16.3.1","ruleCardIds":["en.p16.3.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"multiplication"},
+    {"id":"P-16.3.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[120],"evidenceRecord":"P-16.3.2","ruleCardIds":["en.p16.3.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"basic-vs-complex"},
+    {"id":"P-16.3.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[120,121],"evidenceRecord":"P-16.3.3","ruleCardIds":["en.p16.3.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"basic-prefix-domains"},
+    {"id":"P-16.3.4","auditStatus":"strict-verified","language":"en","sourcePdfPages":[121,122],"evidenceRecord":"P-16.3.4","ruleCardIds":["en.p16.3.4"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"parenthesized-basic-prefixes"},
+    {"id":"P-16.3.5","auditStatus":"strict-verified","language":"en","sourcePdfPages":[122,123],"evidenceRecord":"P-16.3.5","ruleCardIds":["en.p16.3.5"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"complex-prefix-domains"},
+    {"id":"P-16.3.6","auditStatus":"strict-verified","language":"en","sourcePdfPages":[123,124],"evidenceRecord":"P-16.3.6","ruleCardIds":["en.p16.3.6"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"ambiguity-avoidance"},
+    {"id":"P-16.4.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[124],"evidenceRecord":"P-16.4.1","ruleCardIds":["en.p16.4.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"ring-assembly-prefix"},
+    {"id":"P-16.4.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[125],"evidenceRecord":"P-16.4.2","ruleCardIds":["en.p16.4.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"mono-context"},
+    {"id":"P-16.4.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[125],"evidenceRecord":"P-16.4.3","ruleCardIds":["en.p16.4.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"term-exclusion"},
+    {"id":"P-16.5.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[129,130],"evidenceRecord":"P-16.5.2","ruleCardIds":["en.p16.5.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"enclosure-domain"},
+    {"id":"P-16.5.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[130],"evidenceRecord":"P-16.5.3","ruleCardIds":["en.p16.5.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"enclosure-order"},
+    {"id":"P-16.5.4","auditStatus":"strict-verified","language":"en","sourcePdfPages":[130,131,132],"evidenceRecord":"P-16.5.4","ruleCardIds":["en.p16.5.4"],"conflictStatus":"reviewed-with-correction","priorityProfile":"nested-enclosure-cycle"},
+    {"id":"P-16.6.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[132],"evidenceRecord":"P-16.6.1","ruleCardIds":["en.p16.6.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"italic-domain"},
+    {"id":"P-16.6.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[132],"evidenceRecord":"P-16.6.2","ruleCardIds":["en.p16.6.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"element-locants"},
+    {"id":"P-16.6.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[132],"evidenceRecord":"P-16.6.3","ruleCardIds":["en.p16.6.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"hydrogen-locants"},
+    {"id":"P-16.6.4","auditStatus":"strict-verified","language":"en","sourcePdfPages":[132],"evidenceRecord":"P-16.6.4","ruleCardIds":["en.p16.6.4"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"descriptor-style"},
+    {"id":"P-16.7.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[133,134],"evidenceRecord":"P-16.7.1","ruleCardIds":["en.p16.7.1"],"conflictStatus":"reviewed-with-correction","priorityProfile":"elision"},
+    {"id":"P-16.7.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[133,134],"evidenceRecord":"P-16.7.2","ruleCardIds":["en.p16.7.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"no-elision-exception"},
+    {"id":"P-16.8.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[134],"evidenceRecord":"P-16.8.1","ruleCardIds":["en.p16.8.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"euphonic-insertion"},
+    {"id":"P-16.8.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[134],"evidenceRecord":"P-16.8.2","ruleCardIds":["en.p16.8.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"euphonic-insertion"},
+    {"id":"P-16.9.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[134,135],"evidenceRecord":"P-16.9.1","ruleCardIds":["en.p16.9.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"prime-locants"},
+    {"id":"P-16.9.2","auditStatus":"strict-verified","language":"en","sourcePdfPages":[135,136],"evidenceRecord":"P-16.9.2","ruleCardIds":["en.p16.9.2"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"heteroatom-superscripts"},
+    {"id":"P-16.9.3","auditStatus":"strict-verified","language":"en","sourcePdfPages":[136],"evidenceRecord":"P-16.9.3","ruleCardIds":["en.p16.9.3"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"nitrogen-prime-locants"},
+    {"id":"P-16.9.4","auditStatus":"strict-verified","language":"en","sourcePdfPages":[137],"evidenceRecord":"P-16.9.4","ruleCardIds":["en.p16.9.4"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"differentiated-locants"},
+    {"id":"P-16.9.5","auditStatus":"strict-verified","language":"en","sourcePdfPages":[138],"evidenceRecord":"P-16.9.5","ruleCardIds":["en.p16.9.5"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"other-prime-contexts"},
+    {"id":"P-16.9.6","auditStatus":"strict-verified","language":"en","sourcePdfPages":[138],"evidenceRecord":"P-16.9.6","ruleCardIds":["en.p16.9.6"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"prime-series-format"},
+    {"id":"P-61.3.4","auditStatus":"strict-verified","language":"en","sourcePdfPages":[504],"evidenceRecord":"P-61.3.4","ruleCardIds":["en.p61.3.4"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"retained-vs-substitutive"},
+    {"id":"P-64.1.1","auditStatus":"strict-verified","language":"en","sourcePdfPages":[549],"evidenceRecord":"P-64.1.1","ruleCardIds":["en.p64.1.1"],"conflictStatus":"reviewed-no-conflict","priorityProfile":"functional-class-definition"}
+  ]
+}

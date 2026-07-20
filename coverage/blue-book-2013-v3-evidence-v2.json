@@ -1,0 +1,95 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence/2",
+  "catalog": "blue-book-2013-v3-sections.json",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "correctionSnapshot": "blue-book-2013-v3-corrections-2026-07-20",
+  "recordFiles": [
+    "evidence/en-007-p14-p16-fundamentals-20.json",
+    "evidence/en-008-p16-name-writing-20.json"
+  ],
+  "records": [
+    {
+      "id": "P-61.3.4",
+      "sourcePdfPages": [504],
+      "propositions": [
+        {
+          "id": "p61.3.4.retained-haloform-domain",
+          "direction": "both",
+          "implementation": [
+            "name_haloform_retained",
+            "parse_halogen_name"
+          ]
+        },
+        {
+          "id": "p61.3.4.pin-remains-substitutive",
+          "direction": "both",
+          "implementation": [
+            "name_halogen_compound",
+            "parse_halogen_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/strict_section_evidence.rs::evidence_v2_p_61_3_4"
+      ],
+      "positiveCases": [
+        "bromoform-chloroform-iodoform-retained",
+        "haloform-substitutive-pin-separated"
+      ],
+      "negativeCases": [
+        "fluoroform-is-not-retained-by-p61.3.4"
+      ],
+      "boundaryCases": [
+        "tetrahalomethane-without-hydrogen-is-not-haloform"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-64.1.1",
+      "sourcePdfPages": [549],
+      "propositions": [
+        {
+          "id": "p64.1.1.ketone-center-definition",
+          "direction": "both",
+          "implementation": [
+            "classify_ketone_center",
+            "name_simple_suffix_graph",
+            "parse_simple_suffix_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_simple_suffix_graph",
+        "parse_simple_suffix_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en006_section_evidence.rs::en006_p_64_1_1",
+        "crates/chemsema-nomenclature/tests/english_specialized_suffixes.rs::ketone_graph_name_graph_roundtrip_p_64"
+      ],
+      "positiveCases": [
+        "butan-2-one-ketone-center"
+      ],
+      "negativeCases": [
+        "butanal-terminal-carbonyl-is-not-ketone"
+      ],
+      "boundaryCases": [
+        "butan-1-one-is-rejected"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

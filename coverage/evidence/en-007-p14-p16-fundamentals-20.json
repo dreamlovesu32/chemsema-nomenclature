@@ -1,0 +1,235 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-007-p14-p16-fundamentals-20",
+  "records": [
+    {
+      "id": "P-14.1.1",
+      "sourcePdfPages": [64],
+      "propositions": [{"id":"p14.1.1.bonding-equivalent-sum","direction":"both","implementation":["bonding_number"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "bonding_number"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_1_1"],
+      "positiveCases": ["hydrogen-only-and-skeletal-bond-equivalent-sums"],
+      "negativeCases": ["zero-and-five-order-pairwise-bonds-rejected"],
+      "boundaryCases": ["quadruple-bond-equivalent-counted"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-14.1.2",
+      "sourcePdfPages": [64],
+      "propositions": [{"id":"p14.1.2.closed-standard-bonding-table","direction":"both","implementation":["parse_standard_bonding_element","standard_bonding_number"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "standard_bonding_number"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_1_2"],
+      "positiveCases": ["all-25-elements-in-table-1.3"],
+      "negativeCases": ["iron-is-outside-table-1.3"],
+      "boundaryCases": ["astatine-standard-bonding-number-one"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-14.1.3",
+      "sourcePdfPages": [65],
+      "propositions": [{"id":"p14.1.3.lambda-descriptor-syntax-and-style","direction":"both","implementation":["render_lambda_descriptor","parse_lambda_descriptor"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "LambdaDescriptor"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_1_3"],
+      "positiveCases": ["located-lambda-six-descriptor-roundtrip"],
+      "negativeCases": ["spelled-lambda-and-zero-bonding-number-rejected"],
+      "boundaryCases": ["unlocated-lambda-five-descriptor"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-14.2.1",
+      "sourcePdfPages": [65,66],
+      "propositions": [
+        {"id":"p14.2.1.basic-numerical-terms-1-through-9999","direction":"both","implementation":["basic_numerical_term","parse_basic_numerical_term"]},
+        {"id":"p14.2.1.mono-use-policy","direction":"both","implementation":["mono_prefix"]}
+      ],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "basic_numerical_term"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_2_1"],
+      "positiveCases": ["all-basic-terms-1-through-9999-roundtrip"],
+      "negativeCases": ["zero-and-10000-outside-frozen-table"],
+      "boundaryCases": ["mono-context-and-9999"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-14.2.2",
+      "sourcePdfPages": [66],
+      "propositions": [{"id":"p14.2.2.complex-multiplicative-series","direction":"both","implementation":["complex_numerical_term","parse_complex_numerical_term"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "complex_numerical_term"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_2_2"],
+      "positiveCases": ["bis-tris-and-kis-series-through-9999"],
+      "negativeCases": ["monokis-and-count-one-rejected"],
+      "boundaryCases": ["hentriacontadictakis-231"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-14.2.3",
+      "sourcePdfPages": [66],
+      "propositions": [{"id":"p14.2.3.identical-ring-assembly-series","direction":"both","implementation":["assembly_numerical_term","parse_assembly_numerical_term"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "assembly_numerical_term"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_2_3"],
+      "positiveCases": ["bi-through-deci-and-systematic-i-series"],
+      "negativeCases": ["single-unit-assembly-has-no-prefix"],
+      "boundaryCases": ["undeci-at-eleven-and-9999-roundtrip"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-14.3.1",
+      "sourcePdfPages": [66],
+      "propositions": [
+        {"id":"p14.3.1.typed-traditional-and-composite-locants","direction":"both","implementation":["render_locant","parse_locant"]},
+        {"id":"p14.3.1.opm-preferred-name-exclusion","direction":"both","implementation":["benzene_relative_descriptor"]}
+      ],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "Locant"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_14_3_1"],
+      "positiveCases": ["arabic-prime-fused-element-greek-compound-composite-locants"],
+      "negativeCases": ["opm-not-preferred-and-misplaced-prime-rejected"],
+      "boundaryCases": ["4-prime-a-and-italic-iron-composite"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.6.2",
+      "sourcePdfPages": [132],
+      "propositions": [{"id":"p16.6.2.italic-element-attachment-locants","direction":"both","implementation":["element_attachment_locant","parse_element_attachment_locant"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "element_attachment_locant"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_6_2"],
+      "positiveCases": ["all-118-current-element-symbols-italic-roundtrip"],
+      "negativeCases": ["unknown-symbol-and-Roman-element-locant-rejected"],
+      "boundaryCases": ["hydrogen-and-oganesson-symbols"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.6.3",
+      "sourcePdfPages": [132],
+      "propositions": [{"id":"p16.6.3.italic-indicated-and-added-hydrogen","direction":"both","implementation":["indicated_hydrogen","parse_indicated_hydrogen"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "indicated_hydrogen"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_6_3"],
+      "positiveCases": ["Roman-locant-plus-italic-H-roundtrip"],
+      "negativeCases": ["empty-locant-and-Roman-H-rejected"],
+      "boundaryCases": ["unlocated-italic-H"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.6.4",
+      "sourcePdfPages": [132],
+      "propositions": [{"id":"p16.6.4.explicit-italic-and-Roman-descriptor-classes","direction":"both","implementation":["descriptor_style","styled_descriptor","parse_styled_descriptor"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "styled_descriptor"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_6_4"],
+      "positiveCases": ["all-explicit-italic-and-Roman-terms"],
+      "negativeCases": ["unknown-term-and-wrong-style-rejected"],
+      "boundaryCases": ["retro-italic-versus-seco-Roman"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.7.1",
+      "sourcePdfPages": [133,134],
+      "propositions": [{"id":"p16.7.1.six-systematic-elision-families-with-2024-correction","direction":"both","implementation":["join_vowel_junction","split_vowel_junction"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "join_vowel_junction"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_7_1"],
+      "positiveCases": ["all-six-elision-families-forward-and-inverse"],
+      "negativeCases": ["nonprescribed-following-consonant-rejected"],
+      "boundaryCases": ["benzo-before-vowel-exception-and-corrected-ending-text"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.7.2",
+      "sourcePdfPages": [133,134],
+      "propositions": [{"id":"p16.7.2.seven-protected-no-elision-families","direction":"both","implementation":["join_vowel_junction","split_vowel_junction"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "join_vowel_junction"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_7_2"],
+      "positiveCases": ["all-seven-protected-contexts-forward-and-inverse"],
+      "negativeCases": ["missing-right-component-rejected"],
+      "boundaryCases": ["fusion-attached-component-preserves-terminal-vowel"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.8.1",
+      "sourcePdfPages": [134],
+      "propositions": [{"id":"p16.8.1.euphonic-o-between-consonants","direction":"both","implementation":["functional_replacement_junction","split_functional_replacement_junction"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "functional_replacement_junction"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_8_1"],
+      "positiveCases": ["sulfonodiimidic-and-phosphononitridic-roundtrip"],
+      "negativeCases": ["vowel-boundary-and-missing-o-rejected"],
+      "boundaryCases": ["single-inserted-o-is-reversible"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.8.2",
+      "sourcePdfPages": [134],
+      "propositions": [{"id":"p16.8.2.euphonic-a-before-multiplied-ene-yne","direction":"both","implementation":["polyunsaturated_junction","split_polyunsaturated_junction"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "polyunsaturated_junction"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_8_2"],
+      "positiveCases": ["buta-1-3-diene-and-hexa-dien-yne-roundtrip"],
+      "negativeCases": ["single-ene-and-missing-a-rejected"],
+      "boundaryCases": ["mixed-polyenyne-ending"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.9.1",
+      "sourcePdfPages": [134,135],
+      "propositions": [{"id":"p16.9.1.prime-series-for-hydrazide-imidamide-families","direction":"both","implementation":["render_nitrogen_locant","parse_nitrogen_locant"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "NitrogenLocant"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_9_1"],
+      "positiveCases": ["unprimed-through-triple-prime-N-roundtrip"],
+      "negativeCases": ["parent-position-superscript-for-this-class-rejected"],
+      "boundaryCases": ["first-unprimed-N-and-third-triple-prime-N"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.9.2",
+      "sourcePdfPages": [135,136],
+      "propositions": [
+        {"id":"p16.9.2.symmetric-polyfunctional-N-superscripts","direction":"both","implementation":["render_nitrogen_locant","parse_nitrogen_locant"]},
+        {"id":"p16.9.2.chalcogen-superscripts","direction":"both","implementation":["render_chalcogen_locant","parse_chalcogen_locant"]}
+      ],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "NitrogenLocant", "ChalcogenLocant"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_9_2"],
+      "positiveCases": ["symmetric-N4-and-five-chalcogen-symbols-roundtrip"],
+      "negativeCases": ["prime-only-symmetric-N-and-iron-chalcogen-rejected"],
+      "boundaryCases": ["Po-superscript-parent-position"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.9.3",
+      "sourcePdfPages": [136],
+      "propositions": [{"id":"p16.9.3.primes-with-parent-position-for-other-N","direction":"both","implementation":["render_nitrogen_locant","parse_nitrogen_locant"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "NitrogenLocant"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_9_3"],
+      "positiveCases": ["N3-with-zero-through-three-primes-roundtrip"],
+      "negativeCases": ["missing-parent-position-and-wrong-class-rejected"],
+      "boundaryCases": ["unprimed-N3-first-member"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.9.4",
+      "sourcePdfPages": [137],
+      "propositions": [{"id":"p16.9.4.primes-for-multiplicative-spiro-and-ring-assembly-locants","direction":"both","implementation":["differentiated_locant","parse_differentiated_locant"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "differentiated_locant"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_9_4"],
+      "positiveCases": ["all-three-closed-application-domains"],
+      "negativeCases": ["zero-locant-and-prime-after-letter-rejected"],
+      "boundaryCases": ["4-prime-a-ordering"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.9.5",
+      "sourcePdfPages": [138],
+      "propositions": [{"id":"p16.9.5.fusion-fullerene-natural-product-domains","direction":"both","implementation":["other_prime_context_is_normative","render_other_prime_context","parse_other_prime_context"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "OtherPrimeContext"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_9_5"],
+      "positiveCases": ["all-three-additional-prime-domains-roundtrip"],
+      "negativeCases": ["ordinary-and-empty-domain-tags-rejected"],
+      "boundaryCases": ["natural-product-fusion-domain"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    },
+    {
+      "id": "P-16.9.6",
+      "sourcePdfPages": [138],
+      "propositions": [{"id":"p16.9.6.long-prime-series-grouped-in-threes","direction":"both","implementation":["render_primes","parse_primes"]}],
+      "publicEntryPoints": ["structure_to_name", "name_to_structure", "render_primes", "parse_primes"],
+      "tests": ["crates/chemsema-nomenclature/tests/en007_strict_section_evidence.rs::evidence_v2_p_16_9_6"],
+      "positiveCases": ["one-through-twelve-primes-roundtrip"],
+      "negativeCases": ["groups-of-four-and-double-space-rejected"],
+      "boundaryCases": ["eight-primes-as-three-three-two"],
+      "invariants": {"structureNameStructure":true,"nameStructureName":true,"atomOrder":true,"bondOrder":true}
+    }
+  ]
+}

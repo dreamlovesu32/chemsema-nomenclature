@@ -33,10 +33,43 @@ pub enum Element {
     At,
 }
 
+pub fn parse_standard_bonding_element(symbol: &str) -> Result<Element, String> {
+    match symbol {
+        "B" => Ok(Element::B),
+        "Al" => Ok(Element::Al),
+        "Ga" => Ok(Element::Ga),
+        "In" => Ok(Element::In),
+        "Tl" => Ok(Element::Tl),
+        "C" => Ok(Element::C),
+        "Si" => Ok(Element::Si),
+        "Ge" => Ok(Element::Ge),
+        "Sn" => Ok(Element::Sn),
+        "Pb" => Ok(Element::Pb),
+        "N" => Ok(Element::N),
+        "P" => Ok(Element::P),
+        "As" => Ok(Element::As),
+        "Sb" => Ok(Element::Sb),
+        "Bi" => Ok(Element::Bi),
+        "O" => Ok(Element::O),
+        "S" => Ok(Element::S),
+        "Se" => Ok(Element::Se),
+        "Te" => Ok(Element::Te),
+        "Po" => Ok(Element::Po),
+        "F" => Ok(Element::F),
+        "Cl" => Ok(Element::Cl),
+        "Br" => Ok(Element::Br),
+        "I" => Ok(Element::I),
+        "At" => Ok(Element::At),
+        _ => Err("P-14.1.2 element is outside the standard bonding-number table".into()),
+    }
+}
+
 /// P-14.1.1 bonding number: total bond equivalents to adjacent skeletal atoms plus hydrogens.
 pub fn bonding_number(bond_orders: &[u8], hydrogen_count: u8) -> Result<u8, String> {
-    if bond_orders.iter().any(|order| !matches!(order, 1..=3)) {
-        return Err("P-14.1.1 bonding equivalents must be single, double, or triple".into());
+    if bond_orders.iter().any(|order| !matches!(order, 1..=4)) {
+        return Err(
+            "P-14.1.1 bonding equivalents must be single, double, triple, or quadruple".into(),
+        );
     }
     bond_orders
         .iter()
@@ -64,14 +97,31 @@ pub struct LambdaDescriptor {
 impl LambdaDescriptor {
     /// P-14.1.3 uses λ followed by a nonitalic arabic number, immediately after its locant.
     pub fn render(&self) -> Result<String, String> {
+        Ok(self.render_styled()?.plain_text())
+    }
+
+    /// Preserve the convention's typography: the optional locant and bonding number are Roman,
+    /// while the lambda symbol is an italic semantic token.
+    pub fn render_styled(&self) -> Result<StyledText, String> {
         if self.bonding_number == 0 || self.locant.as_ref().is_some_and(String::is_empty) {
             return Err("P-14.1.3 requires a positive bonding number and a nonempty locant".into());
         }
-        Ok(format!(
-            "{}λ{}",
-            self.locant.as_deref().unwrap_or_default(),
-            self.bonding_number
-        ))
+        let mut segments = Vec::new();
+        if let Some(locant) = &self.locant {
+            segments.push(StyledToken {
+                text: locant.clone(),
+                style: TextStyle::Roman,
+            });
+        }
+        segments.push(StyledToken {
+            text: "λ".into(),
+            style: TextStyle::Italic,
+        });
+        segments.push(StyledToken {
+            text: self.bonding_number.to_string(),
+            style: TextStyle::Roman,
+        });
+        Ok(StyledText { segments })
     }
 
     pub fn parse(value: &str) -> Result<Self, String> {
@@ -92,6 +142,14 @@ impl LambdaDescriptor {
             bonding_number,
         })
     }
+}
+
+pub fn render_lambda_descriptor(value: &LambdaDescriptor) -> Result<StyledText, String> {
+    value.render_styled()
+}
+
+pub fn parse_lambda_descriptor(value: &str) -> Result<LambdaDescriptor, String> {
+    LambdaDescriptor::parse(value)
 }
 
 const UNIT: [&str; 10] = [
@@ -214,6 +272,9 @@ pub fn assembly_numerical_term(number: usize) -> Result<String, String> {
     let retained = [
         "", "", "bi", "ter", "quater", "quinque", "sexi", "septi", "octi", "novi", "deci",
     ];
+    if number < 2 {
+        return Err("P-14.2.3 an assembly multiplicative term requires at least two units".into());
+    }
     if let Some(term) = retained.get(number) {
         return Ok((*term).into());
     }
@@ -491,6 +552,14 @@ impl Locant {
     }
 }
 
+pub fn render_locant(value: &Locant) -> Result<StyledText, String> {
+    value.render()
+}
+
+pub fn parse_locant(value: &str, style: TextStyle) -> Result<Locant, String> {
+    Locant::parse(value, style)
+}
+
 fn is_number_character(character: char) -> bool {
     character.is_ascii_digit()
         || matches!(
@@ -503,13 +572,20 @@ fn leading_italic_symbol_length(value: &str) -> Option<usize> {
     if value.chars().next().is_some_and(is_lower_greek) {
         return value.chars().next().map(char::len_utf8);
     }
-    [
-        "Al", "Ga", "In", "Tl", "Si", "Ge", "Sn", "Pb", "As", "Sb", "Bi", "Se", "Te", "Po", "Cl",
-        "Br", "At", "B", "C", "N", "P", "O", "S", "F", "I",
-    ]
-    .into_iter()
-    .find(|symbol| value.starts_with(symbol))
-    .map(str::len)
+    let mut characters = value.char_indices();
+    let (_, first) = characters.next()?;
+    if !first.is_ascii_uppercase() {
+        return None;
+    }
+    if let Some((second_index, second)) = characters.next()
+        && second.is_ascii_lowercase()
+    {
+        let end = second_index + second.len_utf8();
+        if is_element_symbol(&value[..end]) {
+            return Some(end);
+        }
+    }
+    is_element_symbol(&value[..first.len_utf8()]).then_some(first.len_utf8())
 }
 
 fn is_lower_greek(character: char) -> bool {
@@ -544,30 +620,123 @@ fn is_lower_greek(character: char) -> bool {
 pub fn is_element_symbol(symbol: &str) -> bool {
     matches!(
         symbol,
-        "B" | "Al"
-            | "Ga"
-            | "In"
-            | "Tl"
+        "H" | "He"
+            | "Li"
+            | "Be"
+            | "B"
             | "C"
-            | "Si"
-            | "Ge"
-            | "Sn"
-            | "Pb"
             | "N"
-            | "P"
-            | "As"
-            | "Sb"
-            | "Bi"
             | "O"
-            | "S"
-            | "Se"
-            | "Te"
-            | "Po"
             | "F"
+            | "Ne"
+            | "Na"
+            | "Mg"
+            | "Al"
+            | "Si"
+            | "P"
+            | "S"
             | "Cl"
+            | "Ar"
+            | "K"
+            | "Ca"
+            | "Sc"
+            | "Ti"
+            | "V"
+            | "Cr"
+            | "Mn"
+            | "Fe"
+            | "Co"
+            | "Ni"
+            | "Cu"
+            | "Zn"
+            | "Ga"
+            | "Ge"
+            | "As"
+            | "Se"
             | "Br"
+            | "Kr"
+            | "Rb"
+            | "Sr"
+            | "Y"
+            | "Zr"
+            | "Nb"
+            | "Mo"
+            | "Tc"
+            | "Ru"
+            | "Rh"
+            | "Pd"
+            | "Ag"
+            | "Cd"
+            | "In"
+            | "Sn"
+            | "Sb"
+            | "Te"
             | "I"
+            | "Xe"
+            | "Cs"
+            | "Ba"
+            | "La"
+            | "Ce"
+            | "Pr"
+            | "Nd"
+            | "Pm"
+            | "Sm"
+            | "Eu"
+            | "Gd"
+            | "Tb"
+            | "Dy"
+            | "Ho"
+            | "Er"
+            | "Tm"
+            | "Yb"
+            | "Lu"
+            | "Hf"
+            | "Ta"
+            | "W"
+            | "Re"
+            | "Os"
+            | "Ir"
+            | "Pt"
+            | "Au"
+            | "Hg"
+            | "Tl"
+            | "Pb"
+            | "Bi"
+            | "Po"
             | "At"
+            | "Rn"
+            | "Fr"
+            | "Ra"
+            | "Ac"
+            | "Th"
+            | "Pa"
+            | "U"
+            | "Np"
+            | "Pu"
+            | "Am"
+            | "Cm"
+            | "Bk"
+            | "Cf"
+            | "Es"
+            | "Fm"
+            | "Md"
+            | "No"
+            | "Lr"
+            | "Rf"
+            | "Db"
+            | "Sg"
+            | "Bh"
+            | "Hs"
+            | "Mt"
+            | "Ds"
+            | "Rg"
+            | "Cn"
+            | "Nh"
+            | "Fl"
+            | "Mc"
+            | "Lv"
+            | "Ts"
+            | "Og"
     )
 }
 

@@ -46,7 +46,7 @@ pub struct RuleSetId {
 impl RuleSetId {
     pub const IUPAC_BLUE_BOOK_2013_EN: Self = Self {
         authority: "IUPAC Blue Book",
-        edition: "2013 + recorded web corrections",
+        edition: "2013 V3 + blue-book-2013-v3-corrections-2026-07-20",
         language: NamingLanguage::English,
     };
 
@@ -63,6 +63,22 @@ pub struct SmilesNamingRequest {
     pub smiles: String,
     pub language: NamingLanguage,
     pub kind: NameKind,
+}
+
+/// Options for graph-first structure-to-name conversion.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NamingOptions {
+    pub language: NamingLanguage,
+    pub kind: NameKind,
+}
+
+/// Explicit input for name-to-structure conversion.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NameInput {
+    pub name: String,
+    pub language: NamingLanguage,
+    /// When present, parsing also verifies that the canonical result has this name category.
+    pub kind: Option<NameKind>,
 }
 
 /// Why the current engine could not produce a supported final name.
@@ -92,9 +108,54 @@ pub struct NamingResult {
     pub warnings: Vec<String>,
 }
 
-/// Interface to be implemented after the graph and rule schemas are researched.
+/// Successful semantic name parsing. The graph, rather than a generated SMILES string, is the
+/// stable inverse result.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NameParseResult {
+    pub graph: ChemicalGraphV1,
+    pub canonical_name: String,
+    pub language: NamingLanguage,
+    pub kind: NameKind,
+    pub rule_set: RuleSetId,
+    pub decisions: Vec<RuleDecision>,
+    pub warnings: Vec<String>,
+}
+
+/// Graph-first bidirectional naming interface. Implementations must reject uncovered chemistry
+/// explicitly and must not use serialization or atom-storage order as a naming decision.
 pub trait NomenclatureEngine {
-    fn name_smiles(&self, request: &SmilesNamingRequest) -> Result<NamingResult, NamingFailure>;
+    fn name_graph(
+        &self,
+        graph: &ChemicalGraphV1,
+        options: &NamingOptions,
+    ) -> Result<NamingResult, NamingFailure>;
+
+    fn parse_name(&self, input: &NameInput) -> Result<NameParseResult, NamingFailure>;
+
+    fn name_smiles(&self, request: &SmilesNamingRequest) -> Result<NamingResult, NamingFailure> {
+        let graph = smiles::parse_smiles(&request.smiles)
+            .map_err(|message| NamingFailure::InvalidInput { message })?;
+        self.name_graph(
+            &graph,
+            &NamingOptions {
+                language: request.language,
+                kind: request.kind,
+            },
+        )
+    }
+}
+
+/// Stable graph-first convenience API.
+pub fn structure_to_name(
+    graph: &ChemicalGraphV1,
+    options: &NamingOptions,
+) -> Result<NamingResult, NamingFailure> {
+    EnglishIupac2013Engine.name_graph(graph, options)
+}
+
+/// Stable name-to-graph convenience API.
+pub fn name_to_structure(input: &NameInput) -> Result<NameParseResult, NamingFailure> {
+    EnglishIupac2013Engine.parse_name(input)
 }
 
 #[cfg(test)]

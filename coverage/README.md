@@ -10,20 +10,43 @@ Top-level engineering milestones, test counts, molecule counts, and partial exam
 this denominator and are not normative coverage percentages. If implementation reaches only part of
 a leaf section, that leaf remains incomplete.
 
-`blue-book-2013-v3-implementation.json` is the audited overlay. Direction statuses are
-`unsupported`, `partial`, `verified`, or `not-applicable`. Only a record whose two directions are
-both `verified` or reviewed `not-applicable` contributes one completed leaf. Run:
+`blue-book-2013-v3-implementation.json` is the evidence-v1 historical mapping overlay. Direction
+statuses are `unsupported`, `partial`, `verified`, or `not-applicable`; previous `verified` values
+are retained for history but no longer contribute to strict progress.
+
+`blue-book-2013-v3-evidence-v2.json` is the sole completion ledger. Every record requires exact
+propositions, pages, implementation symbols, public entry points, unique section-specific tests,
+positive/negative/boundary cases, and four bidirectional/order invariants. Run:
+
+The ledger may include reviewed record batches from `coverage/evidence/`. Included paths cannot be
+absolute or traverse outside `coverage/`; batch ids, leaf ids, and test functions must remain unique.
+
+`blue-book-2013-v3-corrections-2026-07-20.json` freezes the exact PDF and official correction-page
+hashes used by evidence-v2. An upstream errata update requires a new snapshot plus targeted
+revalidation; historical evidence is never silently interpreted against a moving web page.
+
+`blue-book-2013-v3-section-audit.json` is the section audit database. It connects every strict
+evidence-v2 leaf to reviewed pages, rule cards, conflict status, and a priority profile. It also
+records the conflict policy used when official corrections, explicit exceptions, specific sections,
+preferred/general name modes, or strict parsing boundaries overlap. A suspected real contradiction
+must be recorded there and must block strict promotion until resolved.
+
+`rule-cards/en-iupac-blue-book-2013-v3.json` stores concise executable summaries in English plus
+developer-facing Chinese notes. These cards are not copied book text or a substitute Chinese
+authority; they are the searchable research layer used to avoid reopening the PDF for every audit
+question. The detailed code and test mapping remains in evidence-v2 records, and the section audit
+database points to those records.
 
 ```text
 cargo run -p chemsema-casegen -- validate-coverage
 ```
 
-The command validates the source PDF hash, frozen counts, overlay ids and statuses, and prints the
-strict book percentage.
+The command validates the source PDF hash, frozen counts, overlay ids and statuses, evidence-v2
+records, section audit records, rule cards, conflict-policy metadata, and strict book percentage.
 
-`audits/` contains the evidence manifests required by newer batches. Validation requires every
-leaf in `en-003`, `en-004`, and `en-005` to occur in exactly one PDF/API group and to have its own
-batch-prefixed executable test. A registry row without those artifacts cannot clear a batch.
+`audits/` contains evidence-v1 historical manifests for `en-003`, `en-004`, and `en-005`. They prove
+that implementation artifacts exist but do not clear leaves. Those leaves must be promoted one by
+one into evidence-v2; shared family smoke tests and renamed macro invocations receive no credit.
 
 `batches/` contains fixed implementation batches drawn from the previously unmapped denominator.
 The first two immutable historical batches contain twenty leaves each. Batch `en-003` contains 100

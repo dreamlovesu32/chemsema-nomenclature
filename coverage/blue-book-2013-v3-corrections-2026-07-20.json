@@ -1,0 +1,25 @@
+{
+  "schema": "chemsema-nomenclature/correction-snapshot/1",
+  "id": "blue-book-2013-v3-corrections-2026-07-20",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "retrievedAt": "2026-07-20T00:00:00+08:00",
+  "latestDatedEntryObserved": "2026-01-22",
+  "sources": [
+    {
+      "role": "normative-pdf",
+      "url": "https://iupac.qmul.ac.uk/BlueBook/PDF/BlueBookV3.pdf",
+      "sha256": "F577437DA72309EE28B49D290A441BDD340E709225FD07794D7EFCFE5B593F74"
+    },
+    {
+      "role": "v3-web-corrections",
+      "url": "https://iupac.qmul.ac.uk/BlueBook/changes2.html",
+      "sha256": "21B506EE8B9EA8ACBA2884D5154DAB55019C2FB65A58D8AB8FFF88919D0CDA92"
+    },
+    {
+      "role": "consolidated-errata",
+      "url": "https://iupac.qmul.ac.uk/bibliog/BBerrors.html",
+      "sha256": "D38C74C4D642B84E4C10965EB305C56F17F0EC62078D0B2BA725FC218C9AEFA0"
+    }
+  ],
+  "policy": "A leaf is reviewed against the frozen V3 PDF and all applicable entries in both correction sources. A later upstream change requires a new snapshot id and targeted revalidation; it never mutates historical evidence silently."
+}

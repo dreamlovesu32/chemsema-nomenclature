@@ -12,7 +12,7 @@ fn assert_registered(section: &str) {
     let record = rule_record(&rule_id).expect("leaf has a Rust rule record");
     assert_eq!(record.source_section, section);
     assert_eq!(record.direction, RuleDirection::Both);
-    assert_eq!(record.status, RuleStatus::Verified);
+    assert_eq!(record.status, RuleStatus::Implemented);
 }
 
 fn probe_substituent(section: &str) {

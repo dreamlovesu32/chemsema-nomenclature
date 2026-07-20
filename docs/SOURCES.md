@@ -11,13 +11,17 @@ The PDFs themselves are ignored by Git to avoid redistributing copyrighted refer
 - IUPAC Blue Book, *Nomenclature of Organic Chemistry: IUPAC Recommendations and Preferred
   Names 2013* (HTML): <https://iupac.qmul.ac.uk/BlueBook/>
 - Blue Book V3 PDF: <https://iupac.qmul.ac.uk/BlueBook/PDF/BlueBookV3.pdf>
-- Web edition corrections and changes: <https://iupac.qmul.ac.uk/BlueBook/changes.html>
+- V3 web corrections (since December 2023): <https://iupac.qmul.ac.uk/BlueBook/changes2.html>
+- Consolidated printed-book errata: <https://iupac.qmul.ac.uk/bibliog/BBerrors.html>
 - IUPAC Brief Guides hub: <https://iupac.org/what-we-do/nomenclature/brief-guides/>
 - Organic nomenclature Brief Guide v1.1 (June 2021):
   <https://iupac.org/wp-content/uploads/2021/06/Organic-Brief-Guide-brochure_v1.1_June2021.pdf>
 
 The Blue Book is normative for this project's initial English research. The Brief Guide is an
 orientation and coverage map, not a replacement for the full rules.
+The exact PDF and correction-page hashes used for current evidence are frozen in
+`coverage/blue-book-2013-v3-corrections-2026-07-20.json`; a changed upstream page triggers a new
+snapshot and targeted revalidation rather than silently changing existing rule evidence.
 
 ## Chinese nomenclature — normative starting point
 

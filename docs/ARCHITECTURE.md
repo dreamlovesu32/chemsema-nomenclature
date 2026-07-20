@@ -53,9 +53,15 @@ semantically unordered; traversal or container order never breaks a tie.
 
 ## API boundary
 
-The public API should support both SMILES and a future ChemSema graph without making the naming
-engine depend on RDKit types. The current Rust crate defines only the request/result vocabulary;
-the graph and rule schemas must be researched before implementation.
+`ChemicalGraphV1` is the stable public naming boundary. `NomenclatureEngine::name_graph` and
+`NomenclatureEngine::parse_name` are the two authoritative directions; the free functions
+`structure_to_name` and `name_to_structure` provide the same contract without requiring callers to
+construct an engine. `name_smiles` is only an adapter that parses SMILES into the graph first.
+
+The engine never depends on RDKit or editor-native types. A ChemSema document, SMILES, Molfile, or
+another exchange format must be converted to the versioned graph contract before naming. Reverse
+parsing returns a graph, not a format-specific serialization. English and Chinese select independent
+rule sets through `NamingOptions`; unsupported languages or structures fail explicitly.
 
 ## Determinism
 

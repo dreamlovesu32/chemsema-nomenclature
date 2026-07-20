@@ -55,8 +55,69 @@ pub enum BondKind {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct StereoElementV1 {
-    pub kind: String,
+#[serde(
+    tag = "kind",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
+pub enum StereoElementV1 {
+    Tetrahedral {
+        id: String,
+        center: String,
+        references: [StereoReferenceV1; 4],
+        parity: TetrahedralParityV1,
+    },
+    DoubleBond {
+        id: String,
+        bond: String,
+        left_reference: String,
+        right_reference: String,
+        relation: DoubleBondRelationV1,
+    },
+    EnhancedGroup {
+        id: String,
+        group_kind: EnhancedStereoKindV1,
+        members: Vec<String>,
+    },
+}
+
+impl StereoElementV1 {
+    fn id(&self) -> &str {
+        match self {
+            Self::Tetrahedral { id, .. }
+            | Self::DoubleBond { id, .. }
+            | Self::EnhancedGroup { id, .. } => id,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", content = "value", rename_all = "camelCase")]
+pub enum StereoReferenceV1 {
+    Atom(String),
+    ImplicitHydrogen,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum TetrahedralParityV1 {
+    Clockwise,
+    Anticlockwise,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DoubleBondRelationV1 {
+    Together,
+    Opposite,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum EnhancedStereoKindV1 {
+    Absolute,
+    And,
+    Or,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -99,11 +160,13 @@ impl IndexedGraph {
         let mut bond_kinds = HashMap::new();
         let mut dative_directions = HashMap::new();
         let mut bond_ids = HashSet::new();
+        let mut bonds_by_id = HashMap::new();
         let mut endpoints = HashSet::new();
         for bond in &graph.bonds {
             if !bond_ids.insert(bond.id.as_str()) {
                 return Err(format!("duplicate bond id: {}", bond.id));
             }
+            bonds_by_id.insert(bond.id.as_str(), bond);
             let left = *by_id
                 .get(bond.atoms[0].as_str())
                 .ok_or_else(|| format!("bond {} references a missing atom", bond.id))?;
@@ -167,6 +230,102 @@ impl IndexedGraph {
         }
         if component_atoms.len() != graph.atoms.len() {
             return Err("components do not cover every atom exactly once".into());
+        }
+
+        let mut stereo_ids = HashSet::new();
+        let mut stereo_kinds = HashMap::new();
+        for stereo in &graph.stereo {
+            if stereo.id().is_empty() || !stereo_ids.insert(stereo.id()) {
+                return Err(format!("empty or duplicate stereo id: {}", stereo.id()));
+            }
+            stereo_kinds.insert(
+                stereo.id(),
+                matches!(stereo, StereoElementV1::EnhancedGroup { .. }),
+            );
+        }
+        for stereo in &graph.stereo {
+            match stereo {
+                StereoElementV1::Tetrahedral {
+                    id,
+                    center,
+                    references,
+                    ..
+                } => {
+                    if !by_id.contains_key(center.as_str()) {
+                        return Err(format!(
+                            "tetrahedral stereo {id} references a missing center"
+                        ));
+                    }
+                    let mut atom_references = HashSet::new();
+                    let mut implicit_hydrogens = 0usize;
+                    for reference in references {
+                        match reference {
+                            StereoReferenceV1::Atom(atom) => {
+                                if atom == center
+                                    || !by_id.contains_key(atom.as_str())
+                                    || !atom_references.insert(atom.as_str())
+                                {
+                                    return Err(format!(
+                                        "tetrahedral stereo {id} has an invalid or repeated reference"
+                                    ));
+                                }
+                            }
+                            StereoReferenceV1::ImplicitHydrogen => implicit_hydrogens += 1,
+                        }
+                    }
+                    if implicit_hydrogens > 1 {
+                        return Err(format!(
+                            "tetrahedral stereo {id} repeats the implicit-hydrogen reference"
+                        ));
+                    }
+                }
+                StereoElementV1::DoubleBond {
+                    id,
+                    bond,
+                    left_reference,
+                    right_reference,
+                    ..
+                } => {
+                    let double_bond = bonds_by_id.get(bond.as_str()).ok_or_else(|| {
+                        format!("double-bond stereo {id} references a missing bond")
+                    })?;
+                    if double_bond.kind != BondKind::Double {
+                        return Err(format!(
+                            "double-bond stereo {id} references a nondouble bond"
+                        ));
+                    }
+                    let left = *by_id.get(double_bond.atoms[0].as_str()).unwrap();
+                    let right = *by_id.get(double_bond.atoms[1].as_str()).unwrap();
+                    let left_ref = *by_id.get(left_reference.as_str()).ok_or_else(|| {
+                        format!("double-bond stereo {id} has a missing left reference")
+                    })?;
+                    let right_ref = *by_id.get(right_reference.as_str()).ok_or_else(|| {
+                        format!("double-bond stereo {id} has a missing right reference")
+                    })?;
+                    let direct = adjacency[left].contains(&left_ref)
+                        && adjacency[right].contains(&right_ref);
+                    let reversed = adjacency[left].contains(&right_ref)
+                        && adjacency[right].contains(&left_ref);
+                    if left_ref == right_ref || (!direct && !reversed) {
+                        return Err(format!(
+                            "double-bond stereo {id} references must lie on opposite bond ends"
+                        ));
+                    }
+                }
+                StereoElementV1::EnhancedGroup { id, members, .. } => {
+                    let mut unique = HashSet::new();
+                    if members.is_empty()
+                        || members.iter().any(|member| {
+                            !unique.insert(member.as_str())
+                                || !matches!(stereo_kinds.get(member.as_str()), Some(false))
+                        })
+                    {
+                        return Err(format!(
+                            "enhanced stereo group {id} has missing, repeated, or group members"
+                        ));
+                    }
+                }
+            }
         }
 
         for neighbors in &mut adjacency {
@@ -237,7 +396,19 @@ impl ChemicalGraphV1 {
         if left.atoms.len() != right.atoms.len() || self.bonds.len() != other.bonds.len() {
             return Ok(false);
         }
-        if self.stereo != other.stereo || self.assumptions != other.assumptions {
+        let mut left_assumptions: Vec<_> = self
+            .assumptions
+            .iter()
+            .map(|value| (&value.code, &value.detail))
+            .collect();
+        let mut right_assumptions: Vec<_> = other
+            .assumptions
+            .iter()
+            .map(|value| (&value.code, &value.detail))
+            .collect();
+        left_assumptions.sort();
+        right_assumptions.sort();
+        if left_assumptions != right_assumptions {
             return Ok(false);
         }
 
@@ -303,20 +474,26 @@ impl ChemicalGraphV1 {
         let mut mapping = vec![None; left.atoms.len()];
         let mut used = vec![false; right.atoms.len()];
 
+        struct IsomorphismSearch<'a> {
+            order: &'a [usize],
+            candidates: &'a [Vec<usize>],
+            left: &'a IndexedGraph,
+            right: &'a IndexedGraph,
+            left_graph: &'a ChemicalGraphV1,
+            right_graph: &'a ChemicalGraphV1,
+        }
+
         fn search(
             depth: usize,
-            order: &[usize],
-            candidates: &[Vec<usize>],
             mapping: &mut [Option<usize>],
             used: &mut [bool],
-            left: &IndexedGraph,
-            right: &IndexedGraph,
+            context: &IsomorphismSearch<'_>,
         ) -> bool {
-            if depth == order.len() {
-                return true;
+            if depth == context.order.len() {
+                return stereo_isomorphic(context.left_graph, context.right_graph, mapping);
             }
-            let left_node = order[depth];
-            for &right_node in &candidates[left_node] {
+            let left_node = context.order[depth];
+            for &right_node in &context.candidates[left_node] {
                 if used[right_node] {
                     continue;
                 }
@@ -324,13 +501,13 @@ impl ChemicalGraphV1 {
                     let Some(other_right) = mapped else {
                         return true;
                     };
-                    let left_kind = left.bond_kind(left_node, other_left);
-                    let right_kind = right.bond_kind(right_node, *other_right);
+                    let left_kind = context.left.bond_kind(left_node, other_left);
+                    let right_kind = context.right.bond_kind(right_node, *other_right);
                     left_kind == right_kind
                         && (left_kind != Some(BondKind::Dative)
                             || match (
-                                left.dative_direction(left_node, other_left),
-                                right.dative_direction(right_node, *other_right),
+                                context.left.dative_direction(left_node, other_left),
+                                context.right.dative_direction(right_node, *other_right),
                             ) {
                                 (Some((left_donor, _)), Some((right_donor, _))) => {
                                     (left_donor == left_node) == (right_donor == right_node)
@@ -343,7 +520,7 @@ impl ChemicalGraphV1 {
                 }
                 mapping[left_node] = Some(right_node);
                 used[right_node] = true;
-                if search(depth + 1, order, candidates, mapping, used, left, right) {
+                if search(depth + 1, mapping, used, context) {
                     return true;
                 }
                 used[right_node] = false;
@@ -352,14 +529,136 @@ impl ChemicalGraphV1 {
             false
         }
 
-        Ok(search(
-            0,
-            &order,
-            &candidates,
-            &mut mapping,
-            &mut used,
-            &left,
-            &right,
-        ))
+        let context = IsomorphismSearch {
+            order: &order,
+            candidates: &candidates,
+            left: &left,
+            right: &right,
+            left_graph: self,
+            right_graph: other,
+        };
+        Ok(search(0, &mut mapping, &mut used, &context))
     }
+}
+
+fn stereo_isomorphic(
+    left: &ChemicalGraphV1,
+    right: &ChemicalGraphV1,
+    mapping: &[Option<usize>],
+) -> bool {
+    if left.stereo.len() != right.stereo.len() {
+        return false;
+    }
+    let left_atoms: HashMap<&str, usize> = left
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| (atom.id.as_str(), index))
+        .collect();
+    let right_atoms: HashMap<&str, usize> = right
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| (atom.id.as_str(), index))
+        .collect();
+    let mapped = |id: &str| {
+        left_atoms
+            .get(id)
+            .and_then(|index| mapping[*index])
+            .unwrap_or(usize::MAX)
+    };
+    let identity = |id: &str| *right_atoms.get(id).unwrap_or(&usize::MAX);
+    let left_signatures = stereo_signatures(left, &mapped);
+    let right_signatures = stereo_signatures(right, &identity);
+    left_signatures == right_signatures
+}
+
+fn stereo_signatures<F>(graph: &ChemicalGraphV1, atom: &F) -> (Vec<String>, Vec<String>)
+where
+    F: Fn(&str) -> usize,
+{
+    let bonds: HashMap<&str, &BondV1> = graph
+        .bonds
+        .iter()
+        .map(|bond| (bond.id.as_str(), bond))
+        .collect();
+    let adjacency = IndexedGraph::from_chemical_graph(graph).ok();
+    let atom_indices: HashMap<&str, usize> = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, value)| (value.id.as_str(), index))
+        .collect();
+    let mut base_by_id = HashMap::new();
+    for stereo in &graph.stereo {
+        let signature = match stereo {
+            StereoElementV1::Tetrahedral {
+                center,
+                references,
+                parity,
+                ..
+            } => {
+                let references = references
+                    .iter()
+                    .map(|reference| match reference {
+                        StereoReferenceV1::Atom(id) => atom(id).to_string(),
+                        StereoReferenceV1::ImplicitHydrogen => "H".into(),
+                    })
+                    .collect::<Vec<String>>()
+                    .join(",");
+                Some(format!("T:{}:{references}:{parity:?}", atom(center)))
+            }
+            StereoElementV1::DoubleBond {
+                bond,
+                left_reference,
+                right_reference,
+                relation,
+                ..
+            } => {
+                let bond = bonds[bond.as_str()];
+                let indexed = adjacency
+                    .as_ref()
+                    .expect("validated stereo graph has an indexed representation");
+                let left = atom_indices[bond.atoms[0].as_str()];
+                let left_ref = atom_indices[left_reference.as_str()];
+                let mut pairs = if indexed.adjacency[left].contains(&left_ref) {
+                    vec![
+                        (atom(&bond.atoms[0]), atom(left_reference)),
+                        (atom(&bond.atoms[1]), atom(right_reference)),
+                    ]
+                } else {
+                    vec![
+                        (atom(&bond.atoms[0]), atom(right_reference)),
+                        (atom(&bond.atoms[1]), atom(left_reference)),
+                    ]
+                };
+                pairs.sort_unstable();
+                Some(format!("D:{pairs:?}:{relation:?}"))
+            }
+            StereoElementV1::EnhancedGroup { .. } => None,
+        };
+        if let Some(signature) = signature {
+            base_by_id.insert(stereo.id(), signature);
+        }
+    }
+    let mut base: Vec<String> = base_by_id.values().cloned().collect();
+    base.sort();
+    let mut groups = Vec::new();
+    for stereo in &graph.stereo {
+        if let StereoElementV1::EnhancedGroup {
+            group_kind,
+            members,
+            ..
+        } = stereo
+        {
+            let mut member_signatures: Vec<String> = members
+                .iter()
+                .map(|member| base_by_id.get(member.as_str()).cloned().unwrap_or_default())
+                .collect();
+            member_signatures.sort();
+            groups.push(format!("G:{group_kind:?}:{member_signatures:?}"));
+        }
+    }
+    groups.sort();
+    (base, groups)
 }

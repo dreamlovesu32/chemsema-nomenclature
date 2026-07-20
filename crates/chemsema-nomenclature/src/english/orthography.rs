@@ -152,6 +152,54 @@ pub enum OtherPrimeContext {
     NaturalProductFusion,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DifferentiatedPrimeContext {
+    MultiplicativeNomenclature,
+    SpiroFusedSystem,
+    RingAssembly,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MultipliedNameComponent {
+    pub count: usize,
+    pub component: String,
+    pub kind: MultipliedComponent,
+}
+
+/// P-16.0 applies case to the lexical name word, after any locants or descriptors.
+pub fn render_name_initial(word: &str, sentence_initial: bool) -> Result<String, String> {
+    let mut characters = word.chars();
+    let first = characters
+        .next()
+        .filter(|character| character.is_alphabetic())
+        .ok_or("P-16.0 requires a nonempty lexical name word")?;
+    let mut rendered = String::new();
+    if sentence_initial {
+        rendered.extend(first.to_uppercase());
+    } else {
+        rendered.extend(first.to_lowercase());
+    }
+    rendered.extend(characters);
+    Ok(rendered)
+}
+
+pub fn parse_name_initial(value: &str, sentence_initial: bool) -> Result<String, String> {
+    let first = value
+        .chars()
+        .next()
+        .filter(|character| character.is_alphabetic())
+        .ok_or("P-16.0 requires a nonempty lexical name word")?;
+    let expected_case = if sentence_initial {
+        first.is_uppercase()
+    } else {
+        first.is_lowercase()
+    };
+    if !expected_case {
+        return Err("P-16.0 lexical name word has the wrong initial case".into());
+    }
+    render_name_initial(value, false)
+}
+
 pub fn normalize_element_spelling(value: &str) -> Result<&str, String> {
     match value {
         "sulfur" | "aluminium" | "caesium" => Ok(value),
@@ -159,6 +207,158 @@ pub fn normalize_element_spelling(value: &str) -> Result<&str, String> {
         "aluminum" => Err("P-16.1 requires aluminium, not aluminum".into()),
         "cesium" => Err("P-16.1 requires caesium, not cesium".into()),
         _ => Ok(value),
+    }
+}
+
+const IUPAC_ELEMENT_NAMES_1_59: [&str; 59] = [
+    "hydrogen",
+    "helium",
+    "lithium",
+    "beryllium",
+    "boron",
+    "carbon",
+    "nitrogen",
+    "oxygen",
+    "fluorine",
+    "neon",
+    "sodium",
+    "magnesium",
+    "aluminium",
+    "silicon",
+    "phosphorus",
+    "sulfur",
+    "chlorine",
+    "argon",
+    "potassium",
+    "calcium",
+    "scandium",
+    "titanium",
+    "vanadium",
+    "chromium",
+    "manganese",
+    "iron",
+    "cobalt",
+    "nickel",
+    "copper",
+    "zinc",
+    "gallium",
+    "germanium",
+    "arsenic",
+    "selenium",
+    "bromine",
+    "krypton",
+    "rubidium",
+    "strontium",
+    "yttrium",
+    "zirconium",
+    "niobium",
+    "molybdenum",
+    "technetium",
+    "ruthenium",
+    "rhodium",
+    "palladium",
+    "silver",
+    "cadmium",
+    "indium",
+    "tin",
+    "antimony",
+    "tellurium",
+    "iodine",
+    "xenon",
+    "caesium",
+    "barium",
+    "lanthanum",
+    "cerium",
+    "praseodymium",
+];
+
+const IUPAC_ELEMENT_NAMES_60_89: [&str; 30] = [
+    "neodymium",
+    "promethium",
+    "samarium",
+    "europium",
+    "gadolinium",
+    "terbium",
+    "dysprosium",
+    "holmium",
+    "erbium",
+    "thulium",
+    "ytterbium",
+    "lutetium",
+    "hafnium",
+    "tantalum",
+    "tungsten",
+    "rhenium",
+    "osmium",
+    "iridium",
+    "platinum",
+    "gold",
+    "mercury",
+    "thallium",
+    "lead",
+    "bismuth",
+    "polonium",
+    "astatine",
+    "radon",
+    "francium",
+    "radium",
+    "actinium",
+];
+
+const IUPAC_ELEMENT_NAMES_90_103: [&str; 14] = [
+    "thorium",
+    "protactinium",
+    "uranium",
+    "neptunium",
+    "plutonium",
+    "americium",
+    "curium",
+    "berkelium",
+    "californium",
+    "einsteinium",
+    "fermium",
+    "mendelevium",
+    "nobelium",
+    "lawrencium",
+];
+
+const IUPAC_ELEMENT_NAMES_104_118: [&str; 15] = [
+    "rutherfordium",
+    "dubnium",
+    "seaborgium",
+    "bohrium",
+    "hassium",
+    "meitnerium",
+    "darmstadtium",
+    "roentgenium",
+    "copernicium",
+    "nihonium",
+    "flerovium",
+    "moscovium",
+    "livermorium",
+    "tennessine",
+    "oganesson",
+];
+
+pub fn iupac_element_names() -> impl Iterator<Item = &'static str> {
+    IUPAC_ELEMENT_NAMES_1_59
+        .iter()
+        .chain(IUPAC_ELEMENT_NAMES_60_89.iter())
+        .chain(IUPAC_ELEMENT_NAMES_90_103.iter())
+        .chain(IUPAC_ELEMENT_NAMES_104_118.iter())
+        .copied()
+}
+
+pub fn parse_iupac_element_name(value: &str) -> Result<&str, String> {
+    normalize_element_spelling(value)?;
+    if IUPAC_ELEMENT_NAMES_1_59.contains(&value)
+        || IUPAC_ELEMENT_NAMES_60_89.contains(&value)
+        || IUPAC_ELEMENT_NAMES_90_103.contains(&value)
+        || IUPAC_ELEMENT_NAMES_104_118.contains(&value)
+    {
+        Ok(value)
+    } else {
+        Err("P-16.1 name is not a canonical IUPAC element spelling".into())
     }
 }
 
@@ -183,6 +383,60 @@ pub fn comma_separated<T: ToString>(items: &[T]) -> Result<String, String> {
         .join(","))
 }
 
+pub fn parse_comma_separated(value: &str) -> Result<Vec<String>, String> {
+    let items = value.split(',').map(str::to_owned).collect::<Vec<_>>();
+    if items.is_empty() || items.iter().any(String::is_empty) {
+        return Err("P-16.2.1 comma-separated items must be nonempty".into());
+    }
+    Ok(items)
+}
+
+pub fn fusion_letter_sequence(
+    letters: &[char],
+    separate_components: bool,
+) -> Result<String, String> {
+    if letters.is_empty() || letters.iter().any(|letter| !letter.is_ascii_lowercase()) {
+        return Err("P-16.2.1 fusion letters must be lower-case letters".into());
+    }
+    let separator = if separate_components { "," } else { "" };
+    Ok(letters
+        .iter()
+        .map(char::to_string)
+        .collect::<Vec<_>>()
+        .join(separator))
+}
+
+pub fn parse_fusion_letter_sequence(
+    value: &str,
+    separate_components: bool,
+) -> Result<Vec<char>, String> {
+    let letters = if separate_components {
+        parse_comma_separated(value)?
+            .into_iter()
+            .map(|item| {
+                let mut characters = item.chars();
+                let letter = characters
+                    .next()
+                    .filter(|character| character.is_ascii_lowercase())
+                    .ok_or("P-16.2.1 invalid fusion letter")?;
+                if characters.next().is_some() {
+                    return Err("P-16.2.1 separated fusion items must be single letters".into());
+                }
+                Ok(letter)
+            })
+            .collect::<Result<Vec<_>, String>>()?
+    } else {
+        if value.contains(',') {
+            return Err("P-16.2.1 peri-fused letters are not comma-separated".into());
+        }
+        value.chars().collect()
+    };
+    if fusion_letter_sequence(&letters, separate_components)? != value {
+        return Err("P-16.2.1 noncanonical fusion-letter sequence".into());
+    }
+    Ok(letters)
+}
+
 pub fn full_stop_separated(numbers: &[usize]) -> Result<String, String> {
     if numbers.len() < 2 {
         return Err("P-16.2.2 bridge or spiro-chain descriptors require multiple lengths".into());
@@ -194,12 +448,44 @@ pub fn full_stop_separated(numbers: &[usize]) -> Result<String, String> {
         .join("."))
 }
 
+pub fn parse_full_stop_separated(value: &str) -> Result<Vec<usize>, String> {
+    let numbers = value
+        .split('.')
+        .map(|item| {
+            if item.is_empty() || (item.len() > 1 && item.starts_with('0')) {
+                return Err("P-16.2.2 bridge lengths must be canonical numerals".into());
+            }
+            item.parse::<usize>()
+                .map_err(|_| "P-16.2.2 bridge lengths must be numerals".into())
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    if full_stop_separated(&numbers)? != value {
+        return Err("P-16.2.2 noncanonical full-stop descriptor".into());
+    }
+    Ok(numbers)
+}
+
 pub fn related_locant_sets(groups: &[Vec<String>]) -> Result<String, String> {
-    if groups.is_empty() || groups.iter().any(Vec::is_empty) {
+    if groups.is_empty()
+        || groups
+            .iter()
+            .any(|group| group.is_empty() || group.iter().any(String::is_empty))
+    {
         return Err("P-16.2.3 locant groups must be nonempty".into());
     }
     let rendered: Vec<String> = groups.iter().map(|group| group.join(":")).collect();
     Ok(rendered.join(";"))
+}
+
+pub fn parse_related_locant_sets(value: &str) -> Result<Vec<Vec<String>>, String> {
+    let groups = value
+        .split(';')
+        .map(|group| group.split(':').map(str::to_owned).collect::<Vec<_>>())
+        .collect::<Vec<_>>();
+    if related_locant_sets(&groups)? != value {
+        return Err("P-16.2.3 noncanonical colon/semicolon locant hierarchy".into());
+    }
+    Ok(groups)
 }
 
 pub fn locanted_fragment(locants: &str, fragment: &str) -> Result<String, String> {
@@ -209,11 +495,62 @@ pub fn locanted_fragment(locants: &str, fragment: &str) -> Result<String, String
     Ok(format!("{locants}-{fragment}"))
 }
 
+pub fn parse_locanted_fragment(value: &str) -> Result<(String, String), String> {
+    let (locants, fragment) = value
+        .split_once('-')
+        .ok_or("P-16.2.4 locanted fragment requires a hyphen")?;
+    if locanted_fragment(locants, fragment)? != value {
+        return Err("P-16.2.4 noncanonical locant/fragment junction".into());
+    }
+    Ok((locants.into(), fragment.into()))
+}
+
+pub fn italic_roman_hyphen(italic: &StyledToken, roman: &StyledToken) -> Result<String, String> {
+    if italic.text.is_empty()
+        || roman.text.is_empty()
+        || italic.style != TextStyle::Italic
+        || roman.style != TextStyle::Roman
+    {
+        return Err("P-16.2.4.1(d) requires an italic/Roman token boundary".into());
+    }
+    Ok(format!("{}-{}", italic.text, roman.text))
+}
+
+pub fn parse_italic_roman_hyphen(value: &str) -> Result<(StyledToken, StyledToken), String> {
+    let (italic, roman) = value
+        .split_once('-')
+        .ok_or("P-16.2.4.1(d) italic/Roman boundary requires a hyphen")?;
+    let parsed = (
+        StyledToken {
+            text: italic.into(),
+            style: TextStyle::Italic,
+        },
+        StyledToken {
+            text: roman.into(),
+            style: TextStyle::Roman,
+        },
+    );
+    if italic_roman_hyphen(&parsed.0, &parsed.1)? != value {
+        return Err("P-16.2.4.1(d) noncanonical italic/Roman boundary".into());
+    }
+    Ok(parsed)
+}
+
 pub fn fusion_descriptor(numbers: &str, letters: &str) -> Result<String, String> {
     if numbers.is_empty() || letters.is_empty() {
         return Err("P-16.2.4.3 requires both halves of a fusion descriptor".into());
     }
     Ok(format!("{numbers}-{letters}"))
+}
+
+pub fn parse_fusion_descriptor(value: &str) -> Result<(String, String), String> {
+    let (numbers, letters) = value
+        .rsplit_once('-')
+        .ok_or("P-16.2.4.3 fusion descriptor requires a hyphen")?;
+    if fusion_descriptor(numbers, letters)? != value {
+        return Err("P-16.2.4.3 noncanonical fusion descriptor".into());
+    }
+    Ok((numbers.into(), letters.into()))
 }
 
 pub fn stereodescriptor(descriptor: &str, name: &str) -> Result<String, String> {
@@ -223,11 +560,33 @@ pub fn stereodescriptor(descriptor: &str, name: &str) -> Result<String, String> 
     Ok(format!("({descriptor})-{name}"))
 }
 
+pub fn parse_stereodescriptor(value: &str) -> Result<(String, String), String> {
+    let rest = value
+        .strip_prefix('(')
+        .ok_or("P-16.2.4.4 stereodescriptor must begin with an opening parenthesis")?;
+    let (descriptor, name) = rest
+        .split_once(")-")
+        .ok_or("P-16.2.4.4 stereodescriptor requires ')-'")?;
+    if stereodescriptor(descriptor, name)? != value {
+        return Err("P-16.2.4.4 noncanonical stereodescriptor junction".into());
+    }
+    Ok((descriptor.into(), name.into()))
+}
+
 pub fn adduct_name(components: &[&str]) -> Result<String, String> {
     if components.len() < 2 || components.iter().any(|component| component.is_empty()) {
         return Err("P-16.2.4.5 adducts require at least two named components".into());
     }
     Ok(components.join("—"))
+}
+
+pub fn parse_adduct_name(value: &str) -> Result<Vec<String>, String> {
+    let components = value.split('—').map(str::to_owned).collect::<Vec<_>>();
+    let borrowed = components.iter().map(String::as_str).collect::<Vec<_>>();
+    if adduct_name(&borrowed)? != value {
+        return Err("P-16.2.4.5 noncanonical adduct component separator".into());
+    }
+    Ok(components)
 }
 
 pub fn spaced_components(context: SpaceContext, components: &[&str]) -> Result<String, String> {
@@ -238,6 +597,22 @@ pub fn spaced_components(context: SpaceContext, components: &[&str]) -> Result<S
         return Err("P-16.2.5 substitutive names are continuous and do not insert spaces".into());
     }
     Ok(components.join(" "))
+}
+
+pub fn parse_spaced_components(context: SpaceContext, value: &str) -> Result<Vec<String>, String> {
+    if value.trim() != value || value.contains("  ") {
+        return Err("P-16.2.5 spaces must occur exactly at component boundaries".into());
+    }
+    let components = if context == SpaceContext::SubstitutiveName {
+        vec![value.to_owned()]
+    } else {
+        value.split(' ').map(str::to_owned).collect::<Vec<_>>()
+    };
+    let borrowed = components.iter().map(String::as_str).collect::<Vec<_>>();
+    if spaced_components(context, &borrowed)? != value {
+        return Err("P-16.2.5 noncanonical name spacing".into());
+    }
+    Ok(components)
 }
 
 pub fn multiplicative_style(component: MultipliedComponent) -> MultiplicativeStyle {
@@ -332,6 +707,16 @@ pub fn complex_multiplicative_prefix(count: usize) -> Option<&'static str> {
     .copied()
 }
 
+pub fn render_multiplicative_prefix(
+    count: usize,
+    style: MultiplicativeStyle,
+) -> Result<String, String> {
+    match style {
+        MultiplicativeStyle::Basic => super::fundamentals::basic_numerical_term(count),
+        MultiplicativeStyle::Complex => super::fundamentals::complex_numerical_term(count),
+    }
+}
+
 pub fn multiply_component(
     count: usize,
     component: &str,
@@ -343,16 +728,39 @@ pub fn multiply_component(
         );
     }
     let style = multiplicative_style(kind);
-    let prefix = match style {
-        MultiplicativeStyle::Basic => basic_multiplicative_prefix(count),
-        MultiplicativeStyle::Complex => complex_multiplicative_prefix(count),
-    }
-    .ok_or("multiplicity is outside the implemented systematic numerical table")?;
+    let prefix = render_multiplicative_prefix(count, style)?;
     if requires_parentheses(kind) {
         Ok(format!("{prefix}({component})"))
     } else {
         Ok(format!("{prefix}{component}"))
     }
+}
+
+pub fn parse_multiplied_component(
+    value: &str,
+    kind: MultipliedComponent,
+) -> Result<MultipliedNameComponent, String> {
+    let style = multiplicative_style(kind);
+    for count in (2..=9999).rev() {
+        let prefix = render_multiplicative_prefix(count, style)?;
+        let component = if requires_parentheses(kind) {
+            value
+                .strip_prefix(&format!("{prefix}("))
+                .and_then(|rest| rest.strip_suffix(')'))
+        } else {
+            value.strip_prefix(&prefix)
+        };
+        if let Some(component) = component.filter(|component| !component.is_empty())
+            && multiply_component(count, component, kind)? == value
+        {
+            return Ok(MultipliedNameComponent {
+                count,
+                component: component.into(),
+                kind,
+            });
+        }
+    }
+    Err("P-16.3 value is not a canonical multiplied component of the requested class".into())
 }
 
 pub fn ring_assembly_prefix(count: usize) -> Option<&'static str> {
@@ -363,8 +771,27 @@ pub fn ring_assembly_prefix(count: usize) -> Option<&'static str> {
     .copied()
 }
 
+pub fn render_ring_assembly_prefix(count: usize) -> Result<String, String> {
+    super::fundamentals::assembly_numerical_term(count)
+}
+
+pub fn parse_ring_assembly_prefix(value: &str) -> Result<usize, String> {
+    super::fundamentals::parse_assembly_numerical_term(value)
+}
+
 pub fn mono_prefix(characteristic_group_modified: bool) -> Option<&'static str> {
     characteristic_group_modified.then_some("mono")
+}
+
+pub fn parse_mono_prefix(
+    value: Option<&str>,
+    characteristic_group_modified: bool,
+) -> Result<(), String> {
+    if value == mono_prefix(characteristic_group_modified) {
+        Ok(())
+    } else {
+        Err("P-16.4.2 mono is omitted except for one modified characteristic group".into())
+    }
 }
 
 pub fn validate_numerical_term(term: &str, iupac_name: bool) -> Result<(), String> {
@@ -418,6 +845,23 @@ pub fn enclose(value: &str, enclosure: Enclosure) -> Result<String, String> {
     Ok(format!("{open}{value}{close}"))
 }
 
+pub fn parse_enclosed(value: &str, enclosure: Enclosure) -> Result<String, String> {
+    let (open, close) = match enclosure {
+        Enclosure::Round => ('(', ')'),
+        Enclosure::Square => ('[', ']'),
+        Enclosure::Curly => ('{', '}'),
+    };
+    let inner = value
+        .strip_prefix(open)
+        .and_then(|rest| rest.strip_suffix(close))
+        .ok_or("P-16.5 enclosing mark does not match its semantic context")?;
+    if enclose(inner, enclosure)? != value {
+        return Err("P-16.5 noncanonical enclosing marks".into());
+    }
+    validate_balanced_enclosures(inner)?;
+    Ok(inner.into())
+}
+
 pub fn nested_enclose(value: &str, levels: usize) -> Result<String, String> {
     if levels == 0 {
         return Ok(value.into());
@@ -427,6 +871,43 @@ pub fn nested_enclose(value: &str, levels: usize) -> Result<String, String> {
         output = enclose(&output, nesting_enclosure(depth))?;
     }
     Ok(output)
+}
+
+pub fn parse_nested_enclose(value: &str, levels: usize) -> Result<String, String> {
+    if levels == 0 {
+        return Ok(value.into());
+    }
+    let mut inner = value.to_owned();
+    for depth in (0..levels).rev() {
+        inner = parse_enclosed(&inner, nesting_enclosure(depth))?;
+    }
+    if nested_enclose(&inner, levels)? != value {
+        return Err("P-16.5.4 noncanonical nesting order".into());
+    }
+    Ok(inner)
+}
+
+pub fn nested_enclose_with_roles(value: &str, roles: &[NestingMarkRole]) -> Result<String, String> {
+    nested_enclose(
+        value,
+        roles
+            .iter()
+            .filter(|role| counts_for_nesting(**role))
+            .count(),
+    )
+}
+
+pub fn parse_nested_enclose_with_roles(
+    value: &str,
+    roles: &[NestingMarkRole],
+) -> Result<String, String> {
+    parse_nested_enclose(
+        value,
+        roles
+            .iter()
+            .filter(|role| counts_for_nesting(**role))
+            .count(),
+    )
 }
 
 pub fn validate_balanced_enclosures(value: &str) -> Result<(), String> {
@@ -460,6 +941,20 @@ pub fn fusion_site_letter(value: char) -> Result<StyledToken, String> {
     })
 }
 
+pub fn parse_fusion_site_letter(token: &StyledToken) -> Result<char, String> {
+    let mut characters = token.text.chars();
+    let letter = characters
+        .next()
+        .ok_or("P-16.6.1 fusion-site descriptor cannot be empty")?;
+    if characters.next().is_some()
+        || token.style != TextStyle::Italic
+        || fusion_site_letter(letter)? != *token
+    {
+        return Err("P-16.6.1 fusion-site descriptor must be one lower-case italic letter".into());
+    }
+    Ok(letter)
+}
+
 pub fn benzene_relative_descriptor(value: char, preferred: bool) -> Result<StyledToken, String> {
     if !matches!(value, 'o' | 'm' | 'p') {
         return Err("benzene relative descriptor must be o, m, or p".into());
@@ -475,6 +970,17 @@ pub fn benzene_relative_descriptor(value: char, preferred: bool) -> Result<Style
     })
 }
 
+pub fn parse_benzene_relative_descriptor(
+    token: &StyledToken,
+    preferred: bool,
+) -> Result<char, String> {
+    let letter = parse_fusion_site_letter(token)?;
+    if benzene_relative_descriptor(letter, preferred)? != *token {
+        return Err("P-16.6.1 invalid benzene relative descriptor".into());
+    }
+    Ok(letter)
+}
+
 /// P-16.6.2 element symbols used as attachment locants are semantic italic tokens.
 pub fn element_attachment_locant(symbol: &str) -> Result<StyledToken, String> {
     if !super::fundamentals::is_element_symbol(symbol) {
@@ -484,6 +990,13 @@ pub fn element_attachment_locant(symbol: &str) -> Result<StyledToken, String> {
         text: symbol.into(),
         style: TextStyle::Italic,
     })
+}
+
+pub fn parse_element_attachment_locant(token: &StyledToken) -> Result<String, String> {
+    if token.style != TextStyle::Italic || !super::fundamentals::is_element_symbol(&token.text) {
+        return Err("P-16.6.2 attachment locant must be an italic element symbol".into());
+    }
+    Ok(token.text.clone())
 }
 
 /// P-16.6.3 indicated/added hydrogen keeps the locant Roman and H italic.
@@ -503,6 +1016,21 @@ pub fn indicated_hydrogen(locant: Option<&str>) -> Result<StyledText, String> {
         style: TextStyle::Italic,
     });
     Ok(StyledText { segments })
+}
+
+pub fn parse_indicated_hydrogen(value: &StyledText) -> Result<Option<String>, String> {
+    match value.segments.as_slice() {
+        [hydrogen] if hydrogen.text == "H" && hydrogen.style == TextStyle::Italic => Ok(None),
+        [locant, hydrogen]
+            if !locant.text.is_empty()
+                && locant.style == TextStyle::Roman
+                && hydrogen.text == "H"
+                && hydrogen.style == TextStyle::Italic =>
+        {
+            Ok(Some(locant.text.clone()))
+        }
+        _ => Err("P-16.6.3 indicated hydrogen requires Roman locant plus italic H".into()),
+    }
 }
 
 /// P-16.6.4 classifies the terms explicitly identified by the recommendations.
@@ -549,6 +1077,20 @@ pub fn descriptor_style(term: &str) -> Result<TextStyle, String> {
     } else {
         Err("P-16.6.4 descriptor is not in the explicit italic/Roman classification".into())
     }
+}
+
+pub fn styled_descriptor(term: &str) -> Result<StyledToken, String> {
+    Ok(StyledToken {
+        text: term.into(),
+        style: descriptor_style(term)?,
+    })
+}
+
+pub fn parse_styled_descriptor(token: &StyledToken) -> Result<String, String> {
+    if descriptor_style(&token.text)? != token.style {
+        return Err("P-16.6.4 descriptor uses the wrong italic/Roman style".into());
+    }
+    Ok(token.text.clone())
 }
 
 fn begins_with_vowel(value: &str) -> bool {
@@ -610,6 +1152,45 @@ pub fn join_vowel_junction(
     Ok(joined)
 }
 
+pub fn split_vowel_junction(
+    joined: &str,
+    right: &str,
+    context: VowelJunction,
+) -> Result<(String, String), String> {
+    if right.is_empty() || !joined.ends_with(right) {
+        return Err("P-16.7 joined form does not end with the expected right component".into());
+    }
+    let protected = matches!(
+        context,
+        VowelJunction::ConjunctiveName
+            | VowelJunction::SkeletalReplacementPrefix
+            | VowelJunction::HomogeneousAcyclicHeterohydride
+            | VowelJunction::MultiplicativeParentCompound
+            | VowelJunction::MultiplicativePrefixBeforeSubstituent
+            | VowelJunction::CompoundOrComplexPrefix
+            | VowelJunction::FusionAttachedComponent
+    );
+    let prefix = &joined[..joined.len() - right.len()];
+    let left = if protected {
+        prefix.to_owned()
+    } else {
+        let terminal = match context {
+            VowelJunction::ParentHydrideOrUnsaturationEnding => 'e',
+            VowelJunction::HantzschWidmanAPrefix
+            | VowelJunction::MultiplicativePrefixBeforeAOrO
+            | VowelJunction::ElementAPrefixInRepeatingUnit => 'a',
+            VowelJunction::FunctionalReplacementInfix
+            | VowelJunction::BenzoBeforeVowelInitialHeterocycle => 'o',
+            _ => unreachable!(),
+        };
+        format!("{prefix}{terminal}")
+    };
+    if join_vowel_junction(&left, right, context)? != joined {
+        return Err("P-16.7 joined form is not canonical for its vowel context".into());
+    }
+    Ok((left, right.into()))
+}
+
 /// P-16.8.1 inserts o between consonants in functional replacement nomenclature.
 pub fn functional_replacement_junction(left: &str, right: &str) -> Result<String, String> {
     let final_character = left
@@ -630,6 +1211,20 @@ pub fn functional_replacement_junction(left: &str, right: &str) -> Result<String
     Ok(format!("{left}o{right}"))
 }
 
+pub fn split_functional_replacement_junction(
+    joined: &str,
+    right: &str,
+) -> Result<(String, String), String> {
+    let prefix = joined
+        .strip_suffix(right)
+        .and_then(|value| value.strip_suffix('o'))
+        .ok_or("P-16.8.1 joined form lacks the euphonic o before the expected component")?;
+    if functional_replacement_junction(prefix, right)? != joined {
+        return Err("P-16.8.1 joined form is not a canonical consonant junction".into());
+    }
+    Ok((prefix.into(), right.into()))
+}
+
 /// P-16.8.2 inserts a between a polyunsaturated parent root and the multiplied ene/yne ending.
 pub fn polyunsaturated_junction(root: &str, ending: &str) -> Result<String, String> {
     let multiplied = (2..=9999).any(|number| {
@@ -641,6 +1236,20 @@ pub fn polyunsaturated_junction(root: &str, ending: &str) -> Result<String, Stri
         return Err("P-16.8.2 requires a polyene, polyyne, or polyenyne ending".into());
     }
     Ok(format!("{root}a{ending}"))
+}
+
+pub fn split_polyunsaturated_junction(
+    joined: &str,
+    ending: &str,
+) -> Result<(String, String), String> {
+    let root = joined
+        .strip_suffix(ending)
+        .and_then(|value| value.strip_suffix('a'))
+        .ok_or("P-16.8.2 joined form lacks the euphonic a before the expected ending")?;
+    if polyunsaturated_junction(root, ending)? != joined {
+        return Err("P-16.8.2 joined form is not a canonical polyunsaturation junction".into());
+    }
+    Ok((root.into(), ending.into()))
 }
 
 /// P-16.9.6 groups four or more prime marks into groups of three.
@@ -736,11 +1345,15 @@ impl NitrogenLocant {
                 return Err("P-16.9.1 uses primes without a parent-position superscript".into());
             }
             NitrogenLocantClass::SymmetricPolyfunctional
-                if self.parent_position.is_none() || self.primes != 0 =>
+                if self.parent_position.is_none()
+                    || self.parent_position == Some(0)
+                    || self.primes != 0 =>
             {
                 return Err("P-16.9.2 uses a superscript parent locant without primes".into());
             }
-            NitrogenLocantClass::OtherOrNonsymmetric if self.parent_position.is_none() => {
+            NitrogenLocantClass::OtherOrNonsymmetric
+                if self.parent_position.is_none() || self.parent_position == Some(0) =>
+            {
                 return Err(
                     "P-16.9.3 requires a superscript parent locant with the prime series".into(),
                 );
@@ -790,6 +1403,17 @@ impl NitrogenLocant {
     }
 }
 
+pub fn render_nitrogen_locant(value: &NitrogenLocant) -> Result<StyledText, String> {
+    value.render()
+}
+
+pub fn parse_nitrogen_locant(
+    value: &str,
+    class: NitrogenLocantClass,
+) -> Result<NitrogenLocant, String> {
+    NitrogenLocant::parse(value, class)
+}
+
 impl ChalcogenLocant {
     pub fn render(&self) -> Result<StyledText, String> {
         if !matches!(self.symbol.as_str(), "O" | "S" | "Se" | "Te" | "Po")
@@ -836,12 +1460,29 @@ impl ChalcogenLocant {
     }
 }
 
+pub fn render_chalcogen_locant(value: &ChalcogenLocant) -> Result<StyledText, String> {
+    value.render()
+}
+
+pub fn parse_chalcogen_locant(value: &str) -> Result<ChalcogenLocant, String> {
+    ChalcogenLocant::parse(value)
+}
+
 /// P-16.9.4 puts primes after the number and before a fused-ring letter.
 pub fn differentiated_locant(
+    context: DifferentiatedPrimeContext,
     number: usize,
     primes: usize,
     fused_letter: Option<char>,
 ) -> Result<String, String> {
+    let _closed_domain = match context {
+        DifferentiatedPrimeContext::MultiplicativeNomenclature
+        | DifferentiatedPrimeContext::SpiroFusedSystem
+        | DifferentiatedPrimeContext::RingAssembly => true,
+    };
+    if number == 0 {
+        return Err("P-16.9.4 differentiated locants require a positive number".into());
+    }
     if fused_letter.is_some_and(|letter| !letter.is_ascii_lowercase()) {
         return Err("P-16.9.4 fused-ring locant letter must be lower case".into());
     }
@@ -854,6 +1495,34 @@ pub fn differentiated_locant(
     ))
 }
 
+pub fn parse_differentiated_locant(
+    value: &str,
+    context: DifferentiatedPrimeContext,
+) -> Result<(usize, usize, Option<char>), String> {
+    let digit_end = value
+        .char_indices()
+        .find(|(_, character)| !character.is_ascii_digit())
+        .map_or(value.len(), |(index, _)| index);
+    if digit_end == 0 {
+        return Err("P-16.9.4 differentiated locant must begin with a number".into());
+    }
+    let number = value[..digit_end]
+        .parse::<usize>()
+        .map_err(|_| "P-16.9.4 invalid locant number")?;
+    let tail = &value[digit_end..];
+    let fused_letter = tail.chars().last().filter(char::is_ascii_lowercase);
+    let prime_text = if let Some(letter) = fused_letter {
+        &tail[..tail.len() - letter.len_utf8()]
+    } else {
+        tail
+    };
+    let primes = parse_primes(prime_text)?;
+    if differentiated_locant(context, number, primes, fused_letter)? != value {
+        return Err("P-16.9.4 differentiated locant is not canonical".into());
+    }
+    Ok((number, primes, fused_letter))
+}
+
 /// P-16.9.5 records the three additional normative domains rather than accepting free-form primes.
 pub const fn other_prime_context_is_normative(context: OtherPrimeContext) -> bool {
     matches!(
@@ -862,6 +1531,23 @@ pub const fn other_prime_context_is_normative(context: OtherPrimeContext) -> boo
             | OtherPrimeContext::FullereneFusion
             | OtherPrimeContext::NaturalProductFusion
     )
+}
+
+pub const fn render_other_prime_context(context: OtherPrimeContext) -> &'static str {
+    match context {
+        OtherPrimeContext::Fusion => "fusion",
+        OtherPrimeContext::FullereneFusion => "fullerene-fusion",
+        OtherPrimeContext::NaturalProductFusion => "natural-product-fusion",
+    }
+}
+
+pub fn parse_other_prime_context(value: &str) -> Result<OtherPrimeContext, String> {
+    match value {
+        "fusion" => Ok(OtherPrimeContext::Fusion),
+        "fullerene-fusion" => Ok(OtherPrimeContext::FullereneFusion),
+        "natural-product-fusion" => Ok(OtherPrimeContext::NaturalProductFusion),
+        _ => Err("P-16.9.5 unknown additional prime domain".into()),
+    }
 }
 
 #[cfg(test)]
@@ -1216,9 +1902,30 @@ mod tests {
 
     #[test]
     fn p16_9_4_and_9_5_prime_positions_and_domains_are_typed() {
-        assert_eq!(differentiated_locant(1, 2, None).unwrap(), "1′′");
-        assert_eq!(differentiated_locant(4, 1, Some('a')).unwrap(), "4′a");
-        assert!(differentiated_locant(4, 1, Some('A')).is_err());
+        assert_eq!(
+            differentiated_locant(
+                DifferentiatedPrimeContext::MultiplicativeNomenclature,
+                1,
+                2,
+                None
+            )
+            .unwrap(),
+            "1′′"
+        );
+        assert_eq!(
+            differentiated_locant(
+                DifferentiatedPrimeContext::SpiroFusedSystem,
+                4,
+                1,
+                Some('a')
+            )
+            .unwrap(),
+            "4′a"
+        );
+        assert!(
+            differentiated_locant(DifferentiatedPrimeContext::RingAssembly, 4, 1, Some('A'))
+                .is_err()
+        );
         for context in [
             OtherPrimeContext::Fusion,
             OtherPrimeContext::FullereneFusion,
