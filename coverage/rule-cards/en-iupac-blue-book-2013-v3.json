@@ -1861,6 +1861,216 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.p25.3.4.2.3",
+      "section": "P-25.3.4.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep pnictogen-containing fused parent names parseable through the P-25 fused-name AST and parent-comparison boundary.",
+      "summaryZh": "English pnictogen fused-parent tokens are English-only; Chinese heteroatom/fused-parent wording is a separate CCS rule family.",
+      "priorityNotes": "Extends the P-25.3.4.2 parent-token catalog without changing bridge or replacement-prefix priority.",
+      "conflictNotes": "No unresolved English conflict; no Chinese inference is made from the English token."
+    },
+    {
+      "id": "en.p25.3.4.2.4",
+      "section": "P-25.3.4.2.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep bismuth-containing fused parent names parseable through the P-25 fused-name AST and ortho-fusion validation boundary.",
+      "summaryZh": "English bismuth fused-parent tokens remain independent from Chinese element-prefix naming.",
+      "priorityNotes": "Completes the P-25.3.4.2 hetero fused-parent token span for the current typed boundary.",
+      "conflictNotes": "No unresolved English conflict; Chinese system naming must consult CCS evidence separately."
+    },
+    {
+      "id": "en.p25.3.5",
+      "section": "P-25.3.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize benzofuran as a retained fused parent and keep it comparable with constructed fused names.",
+      "summaryZh": "benzofuran retained-parent handling is English-specific; Chinese retained-name choices require independent CCS registration.",
+      "priorityNotes": "Retained fused parents are compared at the P-25 parent-candidate layer before generated alternatives.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.6",
+      "section": "P-25.3.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize benzothiophene as a retained fused parent while preserving fused-name AST round trips.",
+      "summaryZh": "benzothiophene retained-parent behavior is not reused as a Chinese rule without CCS evidence.",
+      "priorityNotes": "Closed retained-parent catalog entries do not silently admit unrelated carbocycles.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.7",
+      "section": "P-25.3.7",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize indole as a retained fused parent and keep senior-parent comparison deterministic.",
+      "summaryZh": "indole retained-parent coverage is English Blue Book coverage; Chinese retained-name priority remains independent.",
+      "priorityNotes": "Retained-name seniority is exercised through compare_fused_parent_candidates.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.3.8",
+      "section": "P-25.3.8",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse multiple fusion descriptors while preserving bracket and colon descriptor bodies.",
+      "summaryZh": "English fusion-descriptor syntax is tracked separately from Chinese fused-ring typography and word order.",
+      "priorityNotes": "Descriptor rendering is local to the fused-name AST and does not override retained-parent selection.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.1",
+      "section": "P-25.4.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render bridge prefixes for bridged fused systems at the P-25 typed boundary.",
+      "summaryZh": "English bridge-prefix wording and punctuation are not assumed to match Chinese bridge descriptors.",
+      "priorityNotes": "Bridge prefix construction is tested before bridged-fused parent assembly.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.2.1",
+      "section": "P-25.4.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse bridged fused names with bridge prefixes plus fused parent components.",
+      "summaryZh": "English bridged-fused composition is independent from Chinese ordering conventions.",
+      "priorityNotes": "Bridge prefixes compose with fused-name parents without changing the parent token catalog.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.2.2",
+      "section": "P-25.4.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Compare bridged-fused parent candidates deterministically against nonbridged fused alternatives.",
+      "summaryZh": "English bridged-fused priority is not reused as Chinese priority without CCS rule cards.",
+      "priorityNotes": "Candidate comparison is explicit and section-scoped.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.2.3",
+      "section": "P-25.4.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Number bridge atoms for bridged fused systems through the public advanced API.",
+      "summaryZh": "English bridge-atom numbering is documented separately from Chinese locant presentation.",
+      "priorityNotes": "Bridge atom numbering remains a typed helper with explicit positive and boundary cases.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.3",
+      "section": "P-25.4.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Reject invalid bridged-fused graph states before naming.",
+      "summaryZh": "English graph-validation failures do not prescribe Chinese wording; they only constrain the shared structure boundary.",
+      "priorityNotes": "Validation precedes rendering and parsing at the P-25 bridged-fused boundary.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.4",
+      "section": "P-25.4.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep bridge numbering continuous and reproducible for bridged fused systems.",
+      "summaryZh": "English numbering continuity is a structural invariant; Chinese printed locants remain separately specified.",
+      "priorityNotes": "Numbering continuity is checked as a boundary condition on bridge-atom numbering.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.4.5",
+      "section": "P-25.4.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve bridged-fused comparison boundaries when bridge data differ.",
+      "summaryZh": "English comparison boundaries are not a shortcut for Chinese fused-system priority.",
+      "priorityNotes": "Bridge-specific comparison is isolated from retained-parent recognition.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.5.1",
+      "section": "P-25.5.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse fused-prefix locants at the P-25 typed boundary.",
+      "summaryZh": "English fused-prefix locants are not assumed to share Chinese punctuation or ordering.",
+      "priorityNotes": "Locanted fusion prefixes are exercised independently from bridge prefixes.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.5.2",
+      "section": "P-25.5.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render heterocycle fused-prefix locants without conflating them with retained parent tokens.",
+      "summaryZh": "English heterocycle fused-prefix locants remain separate from Chinese heterocycle prefix conventions.",
+      "priorityNotes": "Prefix locants are tested as syntax, not as an automatic retained-parent promotion.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.5.3",
+      "section": "P-25.5.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Order fused prefixes deterministically when multiple prefix components are present.",
+      "summaryZh": "English prefix ordering is explicit; Chinese component order needs CCS evidence before reuse.",
+      "priorityNotes": "Ordering is validated at the prefix-list boundary before final rendering.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.6",
+      "section": "P-25.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize phenazine as a retained fused parent and keep it inside the P-25 retained-parent catalog.",
+      "summaryZh": "phenazine retained-parent recognition is English Blue Book coverage; Chinese retained-name adoption is separate.",
+      "priorityNotes": "Retained parent lookup is closed and explicitly tested.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.7.1",
+      "section": "P-25.7.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Parse skeletal-replacement leaders before fused-name body rendering.",
+      "summaryZh": "English skeletal-replacement leader syntax is not reused for Chinese replacement-prefix wording.",
+      "priorityNotes": "Leader fields are parsed before the first fused parent component.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.7.2",
+      "section": "P-25.7.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render delta descriptors with Greek delta and valence superscript digits at the fused-name leader boundary.",
+      "summaryZh": "English delta notation uses Greek delta here; Chinese valence notation and typography are independent.",
+      "priorityNotes": "This card explicitly guards against the historical mojibake form by testing real Greek delta output.",
+      "conflictNotes": "No unresolved English conflict; Chinese valence notation must be specified separately."
+    },
+    {
+      "id": "en.p25.8.1",
+      "section": "P-25.8.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep the final bridged-fused boundary parseable after bridge and prefix components have been assembled.",
+      "summaryZh": "English final-name assembly is independent from Chinese final fused-name surface order.",
+      "priorityNotes": "Final assembly does not bypass earlier validation, numbering, or prefix ordering gates.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p25.8.2",
+      "section": "P-25.8.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Combine delta descriptors and bridged-fused boundaries while preserving Greek delta rendering.",
+      "summaryZh": "English delta/bridge combination is documented separately from Chinese bridge and valence notation.",
+      "priorityNotes": "Delta and bridge components are tested together so neither renderer corrupts the other.",
+      "conflictNotes": "No unresolved English conflict; Chinese rendering remains a separate CCS implementation target."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",

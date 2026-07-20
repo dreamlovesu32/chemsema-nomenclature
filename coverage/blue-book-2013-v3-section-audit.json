@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 340,
+    "pendingRevalidationClaims": 319,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -2081,6 +2081,216 @@
       "ruleCardIds": ["en.p25.3.4.2.2"],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "tellurium-fused-parent"
+    },
+    {
+      "id": "P-25.3.4.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.4.2.3",
+      "ruleCardIds": ["en.p25.3.4.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "pnictogen-fused-parent"
+    },
+    {
+      "id": "P-25.3.4.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.4.2.4",
+      "ruleCardIds": ["en.p25.3.4.2.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bismuth-fused-parent"
+    },
+    {
+      "id": "P-25.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.5",
+      "ruleCardIds": ["en.p25.3.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "benzofuran-retained-parent"
+    },
+    {
+      "id": "P-25.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.6",
+      "ruleCardIds": ["en.p25.3.6"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "benzothiophene-retained-parent"
+    },
+    {
+      "id": "P-25.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.7",
+      "ruleCardIds": ["en.p25.3.7"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "indole-retained-parent"
+    },
+    {
+      "id": "P-25.3.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.3.8",
+      "ruleCardIds": ["en.p25.3.8"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "multiple-fusion-descriptor-render-parse"
+    },
+    {
+      "id": "P-25.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.1",
+      "ruleCardIds": ["en.p25.4.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridge-prefix-rendering"
+    },
+    {
+      "id": "P-25.4.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.2.1",
+      "ruleCardIds": ["en.p25.4.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridged-fused-render-parse"
+    },
+    {
+      "id": "P-25.4.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.2.2",
+      "ruleCardIds": ["en.p25.4.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridged-fused-parent-comparison"
+    },
+    {
+      "id": "P-25.4.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.2.3",
+      "ruleCardIds": ["en.p25.4.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridge-atom-numbering"
+    },
+    {
+      "id": "P-25.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.3",
+      "ruleCardIds": ["en.p25.4.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridged-fused-graph-validation"
+    },
+    {
+      "id": "P-25.4.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.4",
+      "ruleCardIds": ["en.p25.4.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridge-numbering-continuity"
+    },
+    {
+      "id": "P-25.4.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.4.5",
+      "ruleCardIds": ["en.p25.4.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridge-comparison-boundary"
+    },
+    {
+      "id": "P-25.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.5.1",
+      "ruleCardIds": ["en.p25.5.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-prefix-locants"
+    },
+    {
+      "id": "P-25.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.5.2",
+      "ruleCardIds": ["en.p25.5.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heterocycle-fused-prefix-locants"
+    },
+    {
+      "id": "P-25.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.5.3",
+      "ruleCardIds": ["en.p25.5.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-prefix-ordering"
+    },
+    {
+      "id": "P-25.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.6",
+      "ruleCardIds": ["en.p25.6"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "phenazine-retained-fused-parent"
+    },
+    {
+      "id": "P-25.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.7.1",
+      "ruleCardIds": ["en.p25.7.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "skeletal-replacement-leader"
+    },
+    {
+      "id": "P-25.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.7.2",
+      "ruleCardIds": ["en.p25.7.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "delta-descriptor"
+    },
+    {
+      "id": "P-25.8.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.8.1",
+      "ruleCardIds": ["en.p25.8.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridged-fused-final-boundary"
+    },
+    {
+      "id": "P-25.8.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [190, 260],
+      "evidenceRecord": "P-25.8.2",
+      "ruleCardIds": ["en.p25.8.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "delta-and-bridge-boundary"
     },
     {
       "id": "P-31.1.1",
