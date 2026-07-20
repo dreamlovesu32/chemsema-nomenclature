@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 807,
+    "legacyCompletedClaims": 819,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -11614,6 +11614,186 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "branched-polyspiro-nonstandard"
+    },
+    {
+      "id": "P-46.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        421
+      ],
+      "evidenceRecord": "P-46.1.2",
+      "ruleCardIds": [
+        "en.pp46_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-greater-skeletal-atoms"
+    },
+    {
+      "id": "P-32.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        335,
+        336,
+        337
+      ],
+      "evidenceRecord": "P-32.1.1",
+      "ruleCardIds": [
+        "en.pp32_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-acyclic-substituent-free-valence-suffix"
+    },
+    {
+      "id": "P-46.1.11",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        423,
+        424
+      ],
+      "evidenceRecord": "P-46.1.11",
+      "ruleCardIds": [
+        "en.pp46_1_11"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-greatest-substituent-count"
+    },
+    {
+      "id": "P-46.1.13",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        425
+      ],
+      "evidenceRecord": "P-46.1.13",
+      "ruleCardIds": [
+        "en.pp46_1_13"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-alphabetically-earlier-substituent-locants"
+    },
+    {
+      "id": "P-46.1.9",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        423
+      ],
+      "evidenceRecord": "P-46.1.9",
+      "ruleCardIds": [
+        "en.pp46_1_9"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-multiple-bond-then-double-bond-locants"
+    },
+    {
+      "id": "P-41",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        355,
+        356,
+        357
+      ],
+      "evidenceRecord": "P-41",
+      "ruleCardIds": [
+        "en.pp41"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "compound-class-seniority-table-and-senior-atom-order"
+    },
+    {
+      "id": "P-44.4.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        396,
+        397
+      ],
+      "evidenceRecord": "P-44.4.1.2",
+      "ruleCardIds": [
+        "en.pp44_4_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "parent-greater-double-bond-count"
+    },
+    {
+      "id": "P-44.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        369,
+        370,
+        371
+      ],
+      "evidenceRecord": "P-44.1.2",
+      "ruleCardIds": [
+        "en.pp44_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "senior-parent-by-p41-senior-atom"
+    },
+    {
+      "id": "P-46.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        421,
+        422
+      ],
+      "evidenceRecord": "P-46.1.4",
+      "ruleCardIds": [
+        "en.pp46_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-multiple-then-double-bonds"
+    },
+    {
+      "id": "P-45.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        417,
+        418
+      ],
+      "evidenceRecord": "P-45.5.1",
+      "ruleCardIds": [
+        "en.pp45_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "preferred-name-earlier-alphanumerical-order"
+    },
+    {
+      "id": "P-46.1.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        422,
+        423
+      ],
+      "evidenceRecord": "P-46.1.8",
+      "ruleCardIds": [
+        "en.pp46_1_8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-free-valence-locants-yl-ylidene-ylidyne"
+    },
+    {
+      "id": "P-46.1.12",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        424,
+        425
+      ],
+      "evidenceRecord": "P-46.1.12",
+      "ruleCardIds": [
+        "en.pp46_1_12"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-lowest-substituent-locants"
     }
   ]
 }

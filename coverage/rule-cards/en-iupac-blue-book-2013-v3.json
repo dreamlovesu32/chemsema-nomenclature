@@ -10494,6 +10494,162 @@
       "summaryZh": "?????????????????????????????????????",
       "priorityNotes": "Priority profile: branched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
       "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.pp46_1_2",
+      "section": "P-46.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the greater number of skeletal atoms.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "This criterion is the substituent-chain longest-chain rule and applies to both listed P-46.0 methods.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp32_1_1",
+      "section": "P-32.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Form substituent prefixes from unsaturated acyclic parent hydrides by retaining the ene/yne parent and applying yl/ylidene/ylidyne free-valence suffixes with locants.",
+      "summaryZh": "????????????????????? ene/yne ???????????? yl/ylidene/ylidyne?",
+      "priorityNotes": "Free-valence suffix formation follows P-29; retained unsaturated acyclic exceptions remain separately tracked in P-32.3.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_11",
+      "section": "P-46.1.11",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the greatest number of substituents of any kind.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "This criterion is reached after the preceding P-46.1 criteria tie.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_13",
+      "section": "P-46.1.13",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the lower locants for the substituent cited earlier alphabetically.",
+      "summaryZh": "????????????????????????????",
+      "priorityNotes": "The ordered alphabetic substituent locant sequence is preserved; re-sorting would erase the rule distinction.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_9",
+      "section": "P-46.1.9",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, compare lowest multiple-bond locants, then lowest double-bond locants.",
+      "summaryZh": "?????????????????????????????",
+      "priorityNotes": "Locant comparison follows the same lower-set semantics used elsewhere for unsaturation positions.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp41",
+      "section": "P-41",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use the Blue Book class seniority table for principal class choice, including characteristic-group seniority and the class senior-atom order used by P-44.",
+      "summaryZh": "?? Blue Book ??????????????????????? P-44 ????????????",
+      "priorityNotes": "Class seniority precedes parent-structure tie-breaks; P-44.1.2 consumes the senior-atom slice.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp44_4_1_2",
+      "section": "P-44.4.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "After multiple-bond count ties, choose the ring, ring system, or principal chain with the greater number of double bonds.",
+      "summaryZh": "????????????????????????",
+      "priorityNotes": "Applied after P-44.4.1.1 multiple-bond count; double bonds outrank triple bonds only at this tie-break.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp44_1_2",
+      "section": "P-44.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When parent choice depends on atoms denoting different classes, choose the parent containing the senior atom in the P-41 class order.",
+      "summaryZh": "???????????????????? P-41 ???????????????????",
+      "priorityNotes": "This criterion selects between parent atoms/classes; it does not replace ring-only or chain-only seniority rules.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_4",
+      "section": "P-46.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with more multiple bonds, then more double bonds.",
+      "summaryZh": "??????????????????????",
+      "priorityNotes": "Multiple-bond count is compared before double-bond count.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp45_5_1",
+      "section": "P-45.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "If earlier preferred-name criteria still tie, choose the name earlier in alphanumerical order, considering letters before numerical locants.",
+      "summaryZh": "??????????????????????????????????????",
+      "priorityNotes": "PDF body heading is P-45.5; catalog leaf P-45.5.1 records the earlier-alphanumerical-order rule.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_8",
+      "section": "P-46.1.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, compare lowest free-valence locants in the order yl, ylidene, then ylidyne.",
+      "summaryZh": "?????????? yl?ylidene?ylidyne ????????????",
+      "priorityNotes": "The locant sequence must preserve the free-valence order; it is not a flat unordered set.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_12",
+      "section": "P-46.1.12",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the lowest locants for substituents.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "This criterion compares substituent locant sets after substituent count ties.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     }
   ]
 }

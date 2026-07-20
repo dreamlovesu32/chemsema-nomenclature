@@ -893,6 +893,202 @@ pub fn compare_locant_sets(left: &[usize], right: &[usize]) -> Ordering {
     lower_set(left, right)
 }
 
+pub const P41_CLASS_SENIOR_ATOM_ORDER: &[u8] = &[
+    7, 15, 33, 51, 83, 14, 32, 50, 82, 5, 13, 31, 49, 81, 8, 16, 34, 52, 6,
+];
+
+pub fn p41_class_senior_atom_rank(atomic_number: u8) -> Option<usize> {
+    P41_CLASS_SENIOR_ATOM_ORDER
+        .iter()
+        .position(|candidate| *candidate == atomic_number)
+}
+
+pub fn compare_senior_atoms_by_p41_class_order(left: &[u8], right: &[u8]) -> Ordering {
+    let mut left_key = left
+        .iter()
+        .map(|z| p41_class_senior_atom_rank(*z).unwrap_or(usize::MAX))
+        .collect::<Vec<_>>();
+    let mut right_key = right
+        .iter()
+        .map(|z| p41_class_senior_atom_rank(*z).unwrap_or(usize::MAX))
+        .collect::<Vec<_>>();
+    left_key.sort_unstable();
+    right_key.sort_unstable();
+    left_key.cmp(&right_key)
+}
+
+pub fn compare_characteristic_groups_by_p41_seniority(
+    left: CharacteristicGroup,
+    right: CharacteristicGroup,
+) -> Ordering {
+    characteristic_group_spec(right)
+        .seniority
+        .cmp(&characteristic_group_spec(left).seniority)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubstituentLocant {
+    pub name: String,
+    pub locant: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParentSelectionTieBreakProfile {
+    pub name: String,
+    pub skeletal_atoms: usize,
+    pub multiple_bonds: usize,
+    pub double_bonds: usize,
+    pub free_valences: Vec<FreeValence>,
+    pub multiple_bond_locants: Vec<usize>,
+    pub double_bond_locants: Vec<usize>,
+    pub substituents: Vec<SubstituentLocant>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ParentSelectionTieBreakCriterion {
+    GreaterSkeletalAtoms,
+    GreaterMultipleBondsThenDoubleBonds,
+    GreaterDoubleBonds,
+    LowestFreeValenceLocantsYlYlideneYlidyne,
+    LowestMultipleBondLocantsThenDoubleBondLocants,
+    GreatestSubstituentCount,
+    LowestSubstituentLocants,
+    LowestLocantsForAlphabeticallyEarlierSubstituents,
+    EarlierAlphanumericalName,
+}
+
+fn locants_by_free_valence_order(
+    free_valences: &[FreeValence],
+    order: FreeValenceOrder,
+) -> Vec<usize> {
+    let mut locants = free_valences
+        .iter()
+        .filter(|v| v.order == order)
+        .map(|v| v.locant)
+        .collect::<Vec<_>>();
+    locants.sort_unstable();
+    locants
+}
+
+fn substituent_locants(substituents: &[SubstituentLocant]) -> Vec<usize> {
+    let mut locants = substituents.iter().map(|s| s.locant).collect::<Vec<_>>();
+    locants.sort_unstable();
+    locants
+}
+
+fn alphabetized_substituent_locants(substituents: &[SubstituentLocant]) -> Vec<usize> {
+    let mut keyed = substituents
+        .iter()
+        .map(|s| (alphabetic_key(&s.name), s.locant))
+        .collect::<Vec<_>>();
+    keyed.sort();
+    keyed.into_iter().map(|(_, locant)| locant).collect()
+}
+
+fn numerical_tokens_in_order(value: &str) -> Vec<usize> {
+    let mut out = Vec::new();
+    let mut current = String::new();
+    for ch in value.chars() {
+        if ch.is_ascii_digit() {
+            current.push(ch);
+        } else if !current.is_empty() {
+            if let Ok(n) = current.parse() {
+                out.push(n);
+            }
+            current.clear();
+        }
+    }
+    if !current.is_empty() {
+        if let Ok(n) = current.parse() {
+            out.push(n);
+        }
+    }
+    out
+}
+
+pub fn compare_iupac_alphanumerical_names(left: &str, right: &str) -> Ordering {
+    alphabetic_key(left)
+        .cmp(&alphabetic_key(right))
+        .then_with(|| numerical_tokens_in_order(left).cmp(&numerical_tokens_in_order(right)))
+        .then_with(|| left.cmp(right))
+}
+
+pub fn compare_parent_selection_tie_breaks(
+    left: &ParentSelectionTieBreakProfile,
+    right: &ParentSelectionTieBreakProfile,
+    criterion: ParentSelectionTieBreakCriterion,
+) -> Ordering {
+    match criterion {
+        ParentSelectionTieBreakCriterion::GreaterSkeletalAtoms => {
+            right.skeletal_atoms.cmp(&left.skeletal_atoms)
+        }
+        ParentSelectionTieBreakCriterion::GreaterMultipleBondsThenDoubleBonds => right
+            .multiple_bonds
+            .cmp(&left.multiple_bonds)
+            .then_with(|| right.double_bonds.cmp(&left.double_bonds)),
+        ParentSelectionTieBreakCriterion::GreaterDoubleBonds => {
+            right.double_bonds.cmp(&left.double_bonds)
+        }
+        ParentSelectionTieBreakCriterion::LowestFreeValenceLocantsYlYlideneYlidyne => [
+            FreeValenceOrder::Single,
+            FreeValenceOrder::Double,
+            FreeValenceOrder::Triple,
+        ]
+        .into_iter()
+        .map(|order| {
+            lower_set(
+                &locants_by_free_valence_order(&left.free_valences, order),
+                &locants_by_free_valence_order(&right.free_valences, order),
+            )
+        })
+        .find(|ordering| *ordering != Ordering::Equal)
+        .unwrap_or(Ordering::Equal),
+        ParentSelectionTieBreakCriterion::LowestMultipleBondLocantsThenDoubleBondLocants => {
+            lower_set(&left.multiple_bond_locants, &right.multiple_bond_locants)
+                .then_with(|| lower_set(&left.double_bond_locants, &right.double_bond_locants))
+        }
+        ParentSelectionTieBreakCriterion::GreatestSubstituentCount => {
+            right.substituents.len().cmp(&left.substituents.len())
+        }
+        ParentSelectionTieBreakCriterion::LowestSubstituentLocants => lower_set(
+            &substituent_locants(&left.substituents),
+            &substituent_locants(&right.substituents),
+        ),
+        ParentSelectionTieBreakCriterion::LowestLocantsForAlphabeticallyEarlierSubstituents => {
+            alphabetized_substituent_locants(&left.substituents)
+                .cmp(&alphabetized_substituent_locants(&right.substituents))
+        }
+        ParentSelectionTieBreakCriterion::EarlierAlphanumericalName => {
+            compare_iupac_alphanumerical_names(&left.name, &right.name)
+        }
+    }
+}
+
+pub fn select_parent_by_tie_breaks<'a>(
+    candidates: &'a [ParentSelectionTieBreakProfile],
+    criteria: &[ParentSelectionTieBreakCriterion],
+) -> Result<&'a ParentSelectionTieBreakProfile, String> {
+    if candidates.is_empty() || criteria.is_empty() {
+        return Err("parent tie-break selection needs candidates and criteria".into());
+    }
+    let mut survivors = candidates.iter().collect::<Vec<_>>();
+    for criterion in criteria {
+        let best = survivors
+            .iter()
+            .copied()
+            .min_by(|a, b| compare_parent_selection_tie_breaks(a, b, *criterion))
+            .expect("nonempty");
+        survivors.retain(|x| {
+            compare_parent_selection_tie_breaks(x, best, *criterion) == Ordering::Equal
+        });
+        if survivors.len() == 1 {
+            return Ok(survivors[0]);
+        }
+    }
+    survivors.sort_by(|a, b| compare_iupac_alphanumerical_names(&a.name, &b.name));
+    Ok(survivors[0])
+}
+
 pub fn classify_locant_assignment(
     locants: &[usize],
     component: SubstitutiveComponent,
@@ -943,11 +1139,7 @@ pub fn compare_parent_candidates(
         ParentCriterion::SkeletalAtoms => right.skeletal_atoms.cmp(&left.skeletal_atoms),
         ParentCriterion::Heteroatoms => right.heteroatoms.len().cmp(&left.heteroatoms.len()),
         ParentCriterion::SeniorHeteroatoms => {
-            let mut l = left.heteroatoms.clone();
-            let mut r = right.heteroatoms.clone();
-            l.sort_unstable_by(|a, b| b.cmp(a));
-            r.sort_unstable_by(|a, b| b.cmp(a));
-            r.cmp(&l)
+            compare_senior_atoms_by_p41_class_order(&left.heteroatoms, &right.heteroatoms)
         }
         ParentCriterion::NonstandardBonding => right
             .nonstandard_bonding_atoms

@@ -54,11 +54,9 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p31.1.2.2.1", "P-31.1.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p31.1.3", "P-31.1.3", RuleDirection::Both),
     verified_rule("en.iupac2013.p31.1.4.1", "P-31.1.4", RuleDirection::Both),
-    rule(
-        "en.iupac2013.p32.1.1",
-        "P-32.1.1",
-        RuleDirection::StructureToName,
-    ),
+    verified_rule("en.iupac2013.p32.1.1", "P-32.1.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p41", "P-41", RuleDirection::Both),
+    verified_rule("en.iupac2013.p44.1.2", "P-44.1.2", RuleDirection::Both),
     rule(
         "en.iupac2013.p44.1.2.2",
         "P-44.1.2.2",
@@ -66,11 +64,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     ),
     verified_rule("en.iupac2013.p44.3.2", "P-44.3.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p44.4.1.1", "P-44.4.1.1", RuleDirection::Both),
-    rule(
-        "en.iupac2013.p44.4.1.2",
-        "P-44.4.1.2",
-        RuleDirection::StructureToName,
-    ),
+    verified_rule("en.iupac2013.p44.4.1.2", "P-44.4.1.2", RuleDirection::Both),
     rule(
         "en.iupac2013.p45.2",
         "P-45.2",
@@ -79,6 +73,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p45.2.1", "P-45.2.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p45.2.2", "P-45.2.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p45.2.3", "P-45.2.3", RuleDirection::Both),
+    verified_rule("en.iupac2013.p45.5.1", "P-45.5.1", RuleDirection::Both),
     rule(
         "en.iupac2013.p46.1",
         "P-46.1",
@@ -89,6 +84,13 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-46.1",
         RuleDirection::StructureToName,
     ),
+    verified_rule("en.iupac2013.p46.1.2", "P-46.1.2", RuleDirection::Both),
+    verified_rule("en.iupac2013.p46.1.4", "P-46.1.4", RuleDirection::Both),
+    verified_rule("en.iupac2013.p46.1.8", "P-46.1.8", RuleDirection::Both),
+    verified_rule("en.iupac2013.p46.1.9", "P-46.1.9", RuleDirection::Both),
+    verified_rule("en.iupac2013.p46.1.11", "P-46.1.11", RuleDirection::Both),
+    verified_rule("en.iupac2013.p46.1.12", "P-46.1.12", RuleDirection::Both),
+    verified_rule("en.iupac2013.p46.1.13", "P-46.1.13", RuleDirection::Both),
     rule(
         "en.iupac2013.p57.1",
         "P-57.1",

@@ -5,10 +5,10 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "draft-from-raw": 32,
-    "draft-heading-only": 262,
+    "draft-from-raw": 31,
+    "draft-heading-only": 251,
     "draft-needs-boundary-review": 22,
-    "strict-verified-existing-card": 782
+    "strict-verified-existing-card": 794
   },
   "familyCounts": {
     "appendix-reference-data": 3,
@@ -23,7 +23,7 @@
     "pin-selection": 79,
     "specific-compound-classes": 188
   },
-  "fallbackBoundaryCount": 388,
+  "fallbackBoundaryCount": 402,
   "structureTotals": {
     "exampleFiles": 1098,
     "candidateReferences": 3936,
@@ -4844,10 +4844,12 @@
       "title": "Substituents derived from unsaturated acyclic compounds",
       "chapter": 3,
       "family": "characteristic-groups",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-03/P-32.1.1.md",
       "pdfPages": [
-        11
+        335,
+        336,
+        337
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -5340,10 +5342,12 @@
       "title": "Seniority Order for Classes",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-41.md",
       "pdfPages": [
-        12
+        355,
+        356,
+        357
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -5490,10 +5494,12 @@
       "title": "Senior atom in accordance with the seniority of classes",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-44.1.2.md",
       "pdfPages": [
-        13
+        369,
+        370,
+        371
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -5852,10 +5858,11 @@
       "title": "Greater number of double bonds",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-44.4.1.2.md",
       "pdfPages": [
-        13
+        396,
+        397
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6185,10 +6192,11 @@
       "title": "Earlier in alphanumerical order",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-45.5.1.md",
       "pdfPages": [
-        14
+        417,
+        418
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6305,10 +6313,10 @@
       "title": "Greater number of skeletal atoms",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.2.md",
       "pdfPages": [
-        14
+        421
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6335,10 +6343,11 @@
       "title": "Greater number of multiple bonds, then double bonds",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.4.md",
       "pdfPages": [
-        14
+        421,
+        422
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6395,11 +6404,11 @@
       "title": "Lowest locants for free valences of any kind in the order ‘yl’ > ‘ylidene’ > ‘ylidyne’",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.8.md",
       "pdfPages": [
-        14,
-        15
+        422,
+        423
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6411,10 +6420,10 @@
       "title": "Lowest locant(s) for multiple bonds, then double bonds",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.9.md",
       "pdfPages": [
-        15
+        423
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6441,10 +6450,11 @@
       "title": "Greatest number of substituents of any kind",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.11.md",
       "pdfPages": [
-        15
+        423,
+        424
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6456,10 +6466,11 @@
       "title": "Lowest locants for substituents",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-heading-only",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.12.md",
       "pdfPages": [
-        15
+        424,
+        425
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
@@ -6471,10 +6482,10 @@
       "title": "Lowest locants for the substituent(s) cited earlier in alphanumerical order",
       "chapter": 4,
       "family": "name-construction",
-      "status": "draft-from-raw",
+      "status": "strict-verified-existing-card",
       "markdown": "sections/P-04/P-46.1.13.md",
       "pdfPages": [
-        15
+        425
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,

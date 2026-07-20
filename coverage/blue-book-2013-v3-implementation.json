@@ -1043,21 +1043,21 @@
     },
     {
       "id": "P-32.1.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only current acyclic hydrocarbon substituent forms are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for unsaturated acyclic substituent suffix rendering/parsing with explicit free-valence order and negative malformed-name coverage."
     },
     {
       "id": "P-41",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only the acid, aldehyde, ketone, and alcohol seniority slice is implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for characteristic-group seniority and P-41/P-44 senior-atom class order used by parent selection."
     },
     {
       "id": "P-44.1.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Parent class selection is implemented only in current carbon domains."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for senior-atom parent selection using the P-41 class order N > P > ... > C."
     },
     {
       "id": "P-44.3.2",
@@ -1073,9 +1073,9 @@
     },
     {
       "id": "P-44.4.1.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Double-bond comparison is limited to current carbon parents."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for greater double-bond tie-breaks after multiple-bond equality."
     },
     {
       "id": "P-45.2.1",
@@ -1097,51 +1097,51 @@
     },
     {
       "id": "P-45.5.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Alphanumerical comparison is limited to current ASCII English prefixes."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for earlier alphanumerical name selection after prior locant criteria tie; body evidence maps to PDF P-45.5."
     },
     {
       "id": "P-46.1.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Compound substituent skeletal-atom comparison is limited to carbon chains."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for principal substituent chain selection by greater skeletal atom count."
     },
     {
       "id": "P-46.1.4",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Compound substituent multiple-bond comparison is bounded."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for principal substituent chain selection by greater multiple bonds, then greater double bonds."
     },
     {
       "id": "P-46.1.8",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Free-valence handling covers only current yl, ylidene, and ylidyne forms."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest free-valence locants in yl > ylidene > ylidyn(e) order."
     },
     {
       "id": "P-46.1.9",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Multiple-bond locants are bounded to current substituent grammar."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest multiple-bond locants followed by lowest double-bond locants."
     },
     {
       "id": "P-46.1.11",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Substituent-count comparison is bounded to current carbon prefixes."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for greatest number of substituents of any kind in principal substituent chain selection."
     },
     {
       "id": "P-46.1.12",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Substituent locants are bounded to current carbon prefixes."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest locants for substituents in principal substituent chain selection."
     },
     {
       "id": "P-46.1.13",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Alphanumerical locants are bounded to current carbon prefixes."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest locants for substituents cited earlier in alphanumerical order, preserving ordered locant comparison."
     },
     {
       "id": "P-57.1.1",
