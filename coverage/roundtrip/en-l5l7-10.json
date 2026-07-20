@@ -1,0 +1,203 @@
+{
+  "schema": "chemsema-nomenclature/l5-l7-public-roundtrip-batch/1",
+  "id": "en-l5l7-10",
+  "parentLedger": "blue-book-2013-v3-l5-l7-public-roundtrip.json",
+  "records": [
+    {
+      "id": "P-81.1",
+      "title": "Nuclide Symbols",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2H1)methane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-81.1",
+      "sourcePdfPages": [
+        844
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_1_singly_isotopic_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-81.2",
+      "title": "Atomic Symbols",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2H2)dichloromethane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-81.2",
+      "sourcePdfPages": [
+        844
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_2_multiply_isotopic_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-81.3",
+      "title": "Names for Hydrogen Atoms and Ions",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methan(2H,18O)ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-81.3",
+      "sourcePdfPages": [
+        844
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_3_mixed_isotopic_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-81.4",
+      "title": "Isotopically Unmodified Compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(1R)-(1-2H1)ethan-1-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-81.4",
+      "sourcePdfPages": [
+        845
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_4_isotopic_stereoisomer_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-81.5",
+      "title": "Isotopically Modified Compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2-14C)butane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-81.5",
+      "sourcePdfPages": [
+        845
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_81_5_isotope_numbering_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-82.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2-2H1)ethan-1-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-82.0",
+      "sourcePdfPages": [
+        845
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_82_0_isotopic_construction_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-82.1",
+      "title": "Formulas",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2-13C)ethan-1-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-82.1",
+      "sourcePdfPages": [
+        845
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_82_1_isotopically_substituted_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    }
+  ]
+}

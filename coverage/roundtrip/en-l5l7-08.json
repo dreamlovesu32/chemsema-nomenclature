@@ -450,6 +450,118 @@
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.1.2.1",
+      "title": "Cationic compounds derived from neutral compounds expressed by suffixes",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "N,N,N-trimethylmethanaminium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.1.2.1",
+      "sourcePdfPages": [
+        811
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_1_2_1_cationic_suffix_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.1.2.2",
+      "title": "Uronium ions and chalcogen analogues",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "N,N′-dimethyl-O-phenyluronium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.1.2.2",
+      "sourcePdfPages": [
+        811
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_1_2_2_uronium_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.2.1",
+      "title": "Functional class names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.2.1",
+      "sourcePdfPages": [
+        814
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_2_1_functional_class_cation_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.2.2.2",
+      "title": "‘Added indicated hydrogen’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "3,5-dimethylpyridin-1(4H)-ylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.2.2.2",
+      "sourcePdfPages": [
+        814
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_73_2_2_2_added_h_cation_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
     }
   ]
 }

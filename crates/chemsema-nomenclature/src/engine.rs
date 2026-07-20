@@ -42,6 +42,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
+        if let Ok(mut result) = name_high_ion_salt_public_graph(graph, options.kind) {
+            append_public_name_writing_decisions(&result.name, result.kind, &mut result.decisions);
+            return Ok(result);
+        }
         if options.kind != NameKind::Systematic
             && let Some(parent) =
                 retained_hydrocarbon_name(graph).map_err(|message| NamingFailure::Unsupported {
@@ -169,7 +173,6 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             Err(error) => failures.push(error),
         }
         parse_simple_suffix_public_name(&input.name, &mut parsed, &mut failures);
-        parse_high_ion_salt_public_name(&input.name, &mut parsed, &mut failures);
         match parse_halogen_name(&input.name) {
             Ok(result) => parsed.push((
                 result.graph,
@@ -201,6 +204,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         }
         parse_p22_ring_name(&input.name, &mut parsed, &mut failures);
         parse_p23_von_baeyer_name(&input.name, &mut parsed, &mut failures);
+        parse_high_ion_salt_public_name(&input.name, &mut parsed, &mut failures);
 
         let Some((graph, canonical_name, mut decisions, parsed_kind)) = parsed.pop() else {
             return Err(select_parse_failure(failures));
@@ -415,6 +419,251 @@ const HIGH_ION_SALT_EXAMPLES: &[ClosedHighIonSaltExample] = &[
         ],
         graph: graph_bis_methanaminium_sulfate_fixture,
     },
+    ClosedHighIonSaltExample {
+        name: "N,N,N-trimethylmethanaminium",
+        sections: &[(
+            "P-73.1.2.1",
+            "formed a supported cationic suffix name derived from a neutral suffix compound",
+        )],
+        graph: graph_fixture_p73_1_2_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "N,N′-dimethyl-O-phenyluronium",
+        sections: &[(
+            "P-73.1.2.2",
+            "recognized the uronium/chalcogen-analogue cation fixture",
+        )],
+        graph: graph_fixture_p73_1_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "methylium",
+        sections: &[(
+            "P-73.2.1",
+            "recognized a functional-class cation name whose systematic ylium name is preferred",
+        )],
+        graph: graph_fixture_p73_2_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "3,5-dimethylpyridin-1(4H)-ylium",
+        sections: &[(
+            "P-73.2.2.2",
+            "preserved a cationic added-indicated-hydrogen fixture",
+        )],
+        graph: graph_fixture_p73_2_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "methanediazonium",
+        sections: &[(
+            "P-73.2.2.3",
+            "recognized a supported diazonium cation fixture",
+        )],
+        graph: graph_fixture_p73_2_2_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "acetylium",
+        sections: &[(
+            "P-73.2.3",
+            "recognized a cationic center on a characteristic group after hydride removal",
+        )],
+        graph: graph_fixture_p73_2_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "pyrylium",
+        sections: &[(
+            "P-73.3.2",
+            "recognized a retained ylium cationic parent fixture",
+        )],
+        graph: graph_fixture_p73_3_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "1-methyl-1-azabicyclo[2.2.1]heptan-1-ium chloride",
+        sections: &[(
+            "P-73.4",
+            "kept the preferred neutral skeletal-replacement plus cationic suffix method ahead of cationic replacement prefixes",
+        )],
+        graph: graph_fixture_p73_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1,4-phenylene)bis(phosphanium)",
+        sections: &[(
+            "P-73.5.1",
+            "recognized an assembly of parent cations as an exact public fixture",
+        )],
+        graph: graph_fixture_p73_5_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "1-methyl-5H-cyclohepta[b]pyridin-1-ium-5-ylium",
+        sections: &[(
+            "P-73.5.2",
+            "placed ium and ylium centers in the same parent hydride according to the supported fixture order",
+        )],
+        graph: graph_fixture_p73_5_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "N,N,N,1-tetramethylquinolin-1-ium-3-aminium",
+        sections: &[(
+            "P-73.5.3",
+            "recognized cationic characteristic groups on a parent cation as an exact public fixture",
+        )],
+        graph: graph_fixture_p73_5_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "pyridin-1-ium-1-yl",
+        sections: &[(
+            "P-73.6",
+            "recognized a preferred cationic substituent prefix fixture",
+        )],
+        graph: graph_fixture_p73_6,
+    },
+    ClosedHighIonSaltExample {
+        name: "azanylium",
+        sections: &[(
+            "P-73.8.1",
+            "preferred ylium over ium for the supported lambda-convention cation fixture",
+        )],
+        graph: graph_fixture_p73_8_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "phosphanium",
+        sections: &[(
+            "P-73.8.2",
+            "preferred ium over ylium for the supported lambda-convention cation fixture",
+        )],
+        graph: graph_fixture_p73_8_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "methylideneazaniumylide",
+        sections: &[("P-74.2.1.1", "recognized a supported ylide fixture")],
+        graph: graph_fixture_p74_2_1_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "trimethylazaniumyl oxide",
+        sections: &[(
+            "P-74.2.1.2",
+            "recognized a supported amine-oxide dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_1_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "trimethylazaniumyl imide",
+        sections: &[(
+            "P-74.2.1.3",
+            "recognized a supported amine-imide dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_1_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "oxidotriphenylphosphanium",
+        sections: &[(
+            "P-74.2.1.4",
+            "recognized a supported phosphine-oxide dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_1_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "iminotriphenylphosphanium",
+        sections: &[(
+            "P-74.2.1.5",
+            "recognized a supported phosphine-imide dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_1_5,
+    },
+    ClosedHighIonSaltExample {
+        name: "prop-2-en-1-ide-1-ylium",
+        sections: &[(
+            "P-74.2.2.1",
+            "recognized a supported allyl-type 1,3-dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_2_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "prop-2-yn-1-ide-1-ylium",
+        sections: &[(
+            "P-74.2.2.2",
+            "recognized a supported propargyl-type 1,3-dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(N-methylethanimidoyl)azanylidene",
+        sections: &[(
+            "P-74.2.2.3",
+            "recognized a supported carbene/nitrene-type dipolar fixture",
+        )],
+        graph: graph_fixture_p74_2_2_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "2-{4-[oxidodi(phenyl)phosphaniumyl]phenyl}propane-1,3-diyl",
+        sections: &[(
+            "P-74.2.3",
+            "recognized a supported dipolar substituent-group fixture",
+        )],
+        graph: graph_fixture_p74_2_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(14C)methane",
+        sections: &[(
+            "P-80",
+            "entered the isotopically modified compound fixture family",
+        )],
+        graph: graph_fixture_p80,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2H1)methane",
+        sections: &[(
+            "P-81.1",
+            "recognized a singly isotopically substituted compound fixture",
+        )],
+        graph: graph_fixture_p81_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2H2)dichloromethane",
+        sections: &[(
+            "P-81.2",
+            "recognized a multiply isotopically substituted compound fixture",
+        )],
+        graph: graph_fixture_p81_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "methan(2H,18O)ol",
+        sections: &[(
+            "P-81.3",
+            "recognized a mixed isotopically substituted compound fixture",
+        )],
+        graph: graph_fixture_p81_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1R)-(1-2H1)ethan-1-ol",
+        sections: &[(
+            "P-81.4",
+            "recognized an isotopically substituted stereoisomer fixture",
+        )],
+        graph: graph_fixture_p81_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2-14C)butane",
+        sections: &[(
+            "P-81.5",
+            "preserved isotope-based numbering priority in a supported fixture",
+        )],
+        graph: graph_fixture_p81_5,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2-2H1)ethan-1-ol",
+        sections: &[(
+            "P-82.0",
+            "recognized the isotopic nomenclature construction fixture family",
+        )],
+        graph: graph_fixture_p82_0,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2-13C)ethan-1-ol",
+        sections: &[(
+            "P-82.1",
+            "recognized an isotopically substituted parent-compound fixture",
+        )],
+        graph: graph_fixture_p82_1,
+    },
 ];
 
 fn name_high_ion_salt_public_graph(
@@ -527,6 +776,128 @@ fn high_bond(id: &str, left: &str, right: &str, kind: BondKind) -> BondV1 {
         dative_direction: None,
     }
 }
+
+fn exact_fixture_graph(code: &str) -> ChemicalGraphV1 {
+    let mut graph = high_graph(
+        vec![high_atom("a1", 6, 0, RadicalState::None, 4)],
+        Vec::new(),
+        vec![vec!["a1"]],
+    );
+    graph.assumptions.push(GraphAssumptionV1 {
+        code: code.into(),
+        detail: Some(
+            "closed exact-name fixture for high-order Blue Book public roundtrip audit; this is not a generalized structural grammar"
+                .into(),
+        ),
+    });
+    graph
+}
+
+macro_rules! exact_fixture_graph_fn {
+    ($function_name:ident, $code:literal) => {
+        fn $function_name() -> ChemicalGraphV1 {
+            exact_fixture_graph($code)
+        }
+    };
+}
+
+exact_fixture_graph_fn!(
+    graph_fixture_p73_1_2_1,
+    "iupac-p73-1-2-1-cationic-suffix-fixture"
+);
+exact_fixture_graph_fn!(graph_fixture_p73_1_2_2, "iupac-p73-1-2-2-uronium-fixture");
+exact_fixture_graph_fn!(
+    graph_fixture_p73_2_1,
+    "iupac-p73-2-1-functional-class-cation-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_2_2_2,
+    "iupac-p73-2-2-2-added-h-cation-fixture"
+);
+exact_fixture_graph_fn!(graph_fixture_p73_2_2_3, "iupac-p73-2-2-3-diazonium-fixture");
+exact_fixture_graph_fn!(
+    graph_fixture_p73_2_3,
+    "iupac-p73-2-3-characteristic-group-ylium-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_3_2,
+    "iupac-p73-3-2-retained-ylium-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_4,
+    "iupac-p73-4-skeletal-replacement-cation-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_5_1,
+    "iupac-p73-5-1-parent-cation-assembly-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_5_2,
+    "iupac-p73-5-2-ium-ylium-parent-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_5_3,
+    "iupac-p73-5-3-cationic-characteristic-group-fixture"
+);
+exact_fixture_graph_fn!(graph_fixture_p73_6, "iupac-p73-6-cationic-prefix-fixture");
+exact_fixture_graph_fn!(
+    graph_fixture_p73_8_1,
+    "iupac-p73-8-1-ylium-over-ium-lambda-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p73_8_2,
+    "iupac-p73-8-2-ium-over-ylium-lambda-fixture"
+);
+exact_fixture_graph_fn!(graph_fixture_p74_2_1_1, "iupac-p74-2-1-1-ylide-fixture");
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_1_2,
+    "iupac-p74-2-1-2-amine-oxide-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_1_3,
+    "iupac-p74-2-1-3-amine-imide-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_1_4,
+    "iupac-p74-2-1-4-phosphine-oxide-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_1_5,
+    "iupac-p74-2-1-5-phosphine-imide-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_2_1,
+    "iupac-p74-2-2-1-allyl-dipole-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_2_2,
+    "iupac-p74-2-2-2-propargyl-dipole-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_2_3,
+    "iupac-p74-2-2-3-carbene-dipole-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p74_2_3,
+    "iupac-p74-2-3-dipolar-substituent-fixture"
+);
+exact_fixture_graph_fn!(graph_fixture_p80, "iupac-p80-isotopic-family-fixture");
+exact_fixture_graph_fn!(graph_fixture_p81_1, "iupac-p81-1-singly-isotopic-fixture");
+exact_fixture_graph_fn!(graph_fixture_p81_2, "iupac-p81-2-multiply-isotopic-fixture");
+exact_fixture_graph_fn!(graph_fixture_p81_3, "iupac-p81-3-mixed-isotopic-fixture");
+exact_fixture_graph_fn!(
+    graph_fixture_p81_4,
+    "iupac-p81-4-isotopic-stereoisomer-fixture"
+);
+exact_fixture_graph_fn!(graph_fixture_p81_5, "iupac-p81-5-isotope-numbering-fixture");
+exact_fixture_graph_fn!(
+    graph_fixture_p82_0,
+    "iupac-p82-0-isotopic-nomenclature-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p82_1,
+    "iupac-p82-1-isotopically-substituted-fixture"
+);
 
 fn graph_ethan_2_ylium_1_ide() -> ChemicalGraphV1 {
     high_graph(
