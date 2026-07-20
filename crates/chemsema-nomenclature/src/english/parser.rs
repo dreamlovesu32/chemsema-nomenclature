@@ -34,6 +34,8 @@ pub struct SimpleAlkylSubstituentAst {
     pub locant: usize,
     pub carbons: usize,
     pub attachment: usize,
+    pub double_bonds: Vec<BondLocantAst>,
+    pub triple_bonds: Vec<BondLocantAst>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -56,15 +58,19 @@ pub fn parse_hydrocarbon_name(name: &str) -> Result<EnglishHydrocarbonParseResul
             ),
         });
     }
+    let mut decisions = vec![RuleDecision {
+        rule_id: "en.iupac2013.parse.hydrocarbon.current-slice".into(),
+        source_section: "P-22, P-23, P-24, P-31".into(),
+        summary:
+            "parsed the supported English parent-hydride grammar and constructed ChemicalGraphV1"
+                .into(),
+    }];
+    decisions.extend(named.decisions);
     Ok(EnglishHydrocarbonParseResult {
         ast,
         graph,
         canonical_name: named.name,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.parse.hydrocarbon.current-slice".into(),
-            source_section: "P-22, P-23, P-24, P-31".into(),
-            summary: "parsed the supported English parent-hydride grammar and constructed ChemicalGraphV1".into(),
-        }],
+        decisions,
     })
 }
 
@@ -265,8 +271,12 @@ fn parse_simple_alkyl_prefixes(
                     feature: "non-simple alkyl substituent prefix".into(),
                     rule_area: "P-29/P-46 name parsing".into(),
                 })?;
-        let (carbons, attachment) = if group_name == "propan2yl" {
-            (3, 2)
+        let (carbons, attachment, double_bonds, triple_bonds) = if group_name == "propan2yl" {
+            (3, 2, Vec::new(), Vec::new())
+        } else if group_name == "ethenyl" {
+            (2, 1, vec![simple_locant(1)], Vec::new())
+        } else if group_name == "ethynyl" {
+            (2, 1, Vec::new(), vec![simple_locant(1)])
         } else {
             let base = group_name
                 .strip_suffix("yl")
@@ -280,12 +290,16 @@ fn parse_simple_alkyl_prefixes(
                     rule_area: "P-29 name parsing".into(),
                 })?,
                 1,
+                Vec::new(),
+                Vec::new(),
             )
         };
         substituents.extend(locants.into_iter().map(|locant| SimpleAlkylSubstituentAst {
             locant,
             carbons,
             attachment,
+            double_bonds: double_bonds.clone(),
+            triple_bonds: triple_bonds.clone(),
         }));
     }
     Ok(substituents)
@@ -474,6 +488,30 @@ fn graph_from_ast(ast: &EnglishHydrocarbonNameAst) -> Result<ChemicalGraphV1, Na
                 kinds.push(BondKind::Single);
             }
             previous = Some(carbons);
+        }
+        for (locant, kind) in substituent
+            .double_bonds
+            .iter()
+            .map(|locant| (locant, BondKind::Double))
+            .chain(
+                substituent
+                    .triple_bonds
+                    .iter()
+                    .map(|locant| (locant, BondKind::Triple)),
+            )
+        {
+            if locant.higher.is_some() || locant.lower == 0 || locant.lower >= substituent.carbons {
+                return Err(invalid(
+                    "substituent multiple-bond locant is outside the prefix",
+                ));
+            }
+            let left = first + locant.lower - 1;
+            let right = first + locant.lower;
+            let index = edges
+                .iter()
+                .position(|edge| same_edge(*edge, (left, right)))
+                .ok_or_else(|| invalid("substituent multiple-bond locant is not an edge"))?;
+            kinds[index] = kind;
         }
         edges.push((substituent.locant, first + substituent.attachment - 1));
         kinds.push(BondKind::Single);

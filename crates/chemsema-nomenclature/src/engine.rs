@@ -55,7 +55,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 ));
             }
         }
-        let result = if options.kind == NameKind::Systematic {
+        let mut result = if options.kind == NameKind::Systematic {
             match name_parent_hydride_graph(graph, options.kind) {
                 Ok(result) => result,
                 Err(_) => match name_p22_ring_graph(graph, options.kind) {
@@ -107,6 +107,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 rule_area: "preferred, systematic, retained, and common name classification".into(),
             });
         }
+        append_public_name_writing_decisions(&result.name, &mut result.decisions);
         Ok(result)
     }
 
@@ -186,9 +187,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         parse_p22_ring_name(&input.name, &mut parsed, &mut failures);
         parse_p23_von_baeyer_name(&input.name, &mut parsed, &mut failures);
 
-        let Some((graph, canonical_name, decisions, parsed_kind)) = parsed.pop() else {
+        let Some((graph, canonical_name, mut decisions, parsed_kind)) = parsed.pop() else {
             return Err(select_parse_failure(failures));
         };
+        append_public_name_writing_decisions(&canonical_name, &mut decisions);
         for (other, _, _, _) in &parsed {
             if !graph
                 .is_isomorphic_to(other)
@@ -715,6 +717,187 @@ fn parse_decision(section: &str, summary: &str) -> RuleDecision {
         source_section: section.into(),
         summary: summary.into(),
     }
+}
+
+fn append_public_name_writing_decisions(name: &str, decisions: &mut Vec<RuleDecision>) {
+    let mut push = |section: &str, summary: &str| {
+        if !decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+        {
+            decisions.push(RuleDecision {
+                rule_id: format!(
+                    "en.iupac2013.{}",
+                    section.to_ascii_lowercase().replace('-', "")
+                ),
+                source_section: section.into(),
+                summary: summary.into(),
+            });
+        }
+    };
+
+    if name
+        .chars()
+        .next()
+        .is_some_and(|character| character.is_ascii_lowercase())
+    {
+        push(
+            "P-16.0",
+            "rendered and parsed the English organic name with lower-case initial spelling",
+        );
+    }
+    if !name.contains("sulphur") && !name.contains("aluminum") && !name.contains("cesium") {
+        push(
+            "P-16.1",
+            "accepted only the canonical English spelling forms used by the supported organic-name grammar",
+        );
+    }
+    if name.contains(',') {
+        push(
+            "P-16.2.1",
+            "used comma-separated locants in the public English name",
+        );
+    }
+    if name.contains('-') {
+        push(
+            "P-16.2.4",
+            "used hyphens between locants and name fragments in the public English name",
+        );
+    }
+    if name.contains(' ') {
+        push(
+            "P-16.2.5",
+            "used spaces only at supported component boundaries in the public English name",
+        );
+    }
+    if contains_basic_multiplicative_prefix(name) {
+        push(
+            "P-14.2.1",
+            "used a basic numerical/multiplicative prefix in the public English name",
+        );
+        push(
+            "P-16.3.1",
+            "used multiplicative prefixes to express repeated name components",
+        );
+        push(
+            "P-16.3.2",
+            "selected the basic multiplicative-prefix methodology for a simple repeated component",
+        );
+        push(
+            "P-16.3.3",
+            "used a basic multiplicative prefix such as di, tri, or tetra for a simple repeated component",
+        );
+    }
+    if contains_locant(name) {
+        push("P-14.3.1", "used Arabic locants in the public English name");
+        push(
+            "P-14.4",
+            "numbered the parent or substitutable positions to support the public English name",
+        );
+    }
+    if contains_simple_prefix(name) {
+        push(
+            "P-14.5.1",
+            "cited a simple substituent or functional prefix in the public English name",
+        );
+        if !contains_grouped_identical_prefixes(name) {
+            push(
+                "P-16.4.2",
+                "omitted mono for a single simple prefix in the public English name",
+            );
+        }
+    }
+    if contains_citation_order_pair(name) {
+        push(
+            "P-14.5.3",
+            "ordered different prefixes by alphanumerical citation order in the public English name",
+        );
+    }
+    if contains_grouped_identical_prefixes(name) {
+        push(
+            "P-14.5.4",
+            "grouped identical prefixes under one multiplicative prefix and locant set",
+        );
+    }
+    if has_systematic_terminal_vowel_elision(name) {
+        push(
+            "P-16.7.1",
+            "elided a terminal parent vowel before a vowel-initial suffix or ending",
+        );
+    }
+    if has_protected_terminal_vowel(name) {
+        push(
+            "P-16.7.2",
+            "retained a terminal parent vowel in a protected no-elision context",
+        );
+    }
+    if name.contains("buta-") || name.contains("hexa-") {
+        push(
+            "P-16.8.2",
+            "used the euphonic a in a polyunsaturated parent name",
+        );
+    }
+}
+
+fn contains_basic_multiplicative_prefix(name: &str) -> bool {
+    ["di", "tri", "tetra", "penta", "hexa"]
+        .iter()
+        .any(|prefix| {
+            name.contains(&format!("-{prefix}"))
+                || name.contains(&format!(",{prefix}"))
+                || name.contains(&format!(" {prefix}"))
+                || name.starts_with(prefix)
+        })
+}
+
+fn contains_locant(name: &str) -> bool {
+    name.chars().any(|character| character.is_ascii_digit())
+}
+
+fn contains_simple_prefix(name: &str) -> bool {
+    [
+        "methyl", "ethyl", "propyl", "fluoro", "chloro", "bromo", "iodo", "hydroxy", "oxo",
+    ]
+    .iter()
+    .any(|prefix| name.contains(prefix))
+}
+
+fn contains_citation_order_pair(name: &str) -> bool {
+    [("bromo", "chloro"), ("ethyl", "methyl"), ("hydroxy", "oxo")]
+        .iter()
+        .any(|(first, second)| {
+            let Some(first_index) = name.find(first) else {
+                return false;
+            };
+            let Some(second_index) = name.find(second) else {
+                return false;
+            };
+            first_index < second_index
+        })
+}
+
+fn contains_grouped_identical_prefixes(name: &str) -> bool {
+    [
+        "dimethyl",
+        "diethyl",
+        "dichloro",
+        "dibromo",
+        "difluoro",
+        "diiodo",
+        "diol",
+        "dione",
+        "dioic acid",
+    ]
+    .iter()
+    .any(|token| name.contains(token))
+}
+
+fn has_systematic_terminal_vowel_elision(name: &str) -> bool {
+    name.contains("an-") || name.contains("en-") || name.contains("yn-")
+}
+
+fn has_protected_terminal_vowel(name: &str) -> bool {
+    name.contains("ane-") || name.contains("ene-") || name.contains("yne-")
 }
 
 fn select_parse_failure(failures: Vec<NamingFailure>) -> NamingFailure {

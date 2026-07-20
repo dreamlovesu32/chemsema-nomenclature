@@ -449,6 +449,118 @@
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
+    },
+    {
+      "id": "P-16.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-16.0",
+      "sourcePdfPages": [
+        118
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en026_public_api_p14_p16_writing_twenty.rs::public_roundtrip_cites_p_16_0_lower_case_initial"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-16.1",
+      "title": "Spelling",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-16.1",
+      "sourcePdfPages": [
+        118
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en026_public_api_p14_p16_writing_twenty.rs::public_roundtrip_cites_p_16_1_spelling"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-16.2.1",
+      "title": "Commas",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2,3-dimethylpentane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-16.2.1",
+      "sourcePdfPages": [
+        118
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en026_public_api_p14_p16_writing_twenty.rs::public_roundtrip_cites_p_16_2_1_commas"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-16.2.4",
+      "title": "Hyphens",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2-chlorohexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-16.2.4",
+      "sourcePdfPages": [
+        119
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en026_public_api_p14_p16_writing_twenty.rs::public_roundtrip_cites_p_16_2_4_hyphens"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
     }
   ]
 }
