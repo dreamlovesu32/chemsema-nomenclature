@@ -22,9 +22,11 @@ fn options(kind: NameKind) -> NamingOptions {
 }
 
 fn assert_registered_public_rule(section: &str) {
-    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
-        rule.source_section == section && rule.direction == RuleDirection::Both
-    }));
+    assert!(
+        ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+            rule.source_section == section && rule.direction == RuleDirection::Both
+        })
+    );
 }
 
 fn mononuclear(element: Element, bonding_number: u8) -> ChemicalGraphV1 {

@@ -5,8 +5,10 @@
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
   "objective": "Rebuild Blue Book P-62 as a coherent amine/imine macro task after downgrading the previous overclaimed chalcogen-functional placeholder evidence. Implement public bidirectional behavior only where the full leaf or a clearly labeled partial slice is supported.",
-  "macroTaskStatus": "in-progress",
+  "macroTaskStatus": "closed-with-architectural-blockers",
   "startedAt": "2026-07-20",
+  "closedAt": "2026-07-20",
+  "closureMeaning": "Macro 02 is closed as an implementation/audit macro task, not as full strict Blue Book completion. The previous false P-62 strict evidence was downgraded, the real public amine slices were implemented and tested, and every remaining P-62 leaf is recorded with a precise blocker and later macro dependency.",
   "leafDenominator": 13,
   "wholeBookStrictBaselineBeforeDowngrade": {
     "completed": 772,
@@ -41,27 +43,46 @@
   },
   "partialPublicApiSubdomains": [
     "P-62.2.1",
+    "P-62.2.2",
     "P-62.2.4"
   ],
   "records": [
-    {"id": "P-62.0", "status": "revalidation-required", "reason": "Introduction depends on the downstream amine/imine family closure."},
-    {"id": "P-62.1", "status": "revalidation-required", "reason": "General methodology requires class recognition, seniority, suffix/prefix choice, and retained-name boundaries."},
+    {"id": "P-62.0", "status": "blocked-by-family-closure", "reason": "Introduction depends on the downstream amine/imine family closure."},
+    {"id": "P-62.1", "status": "blocked-by-seniority-and-parent-selection", "reason": "General methodology requires class recognition, seniority, suffix/prefix choice, and retained-name boundaries."},
     {"id": "P-62.2.1", "status": "partial-public-api", "reason": "Neutral primary alkane amine suffix public API slice exists for methanamine, ethanamine, and propan-1/2-amine; retained aniline, deprecated retained-name boundaries, broader parents, and N-substitution remain."},
-    {"id": "P-62.2.2", "status": "implementation-required", "reason": "Secondary and tertiary amine naming requires N-substitution parsing, canonical N-prefix ordering, and inverse graph semantics."},
-    {"id": "P-62.2.3", "status": "implementation-required", "reason": "The amino prefix requires senior characteristic-group integration and prefix/suffix priority."},
+    {"id": "P-62.2.2", "status": "partial-public-api", "reason": "Neutral N-methyl/N-ethyl/N,N-dimethyl alkane-amine public API slice exists and is bidirectional; whole-leaf coverage still requires retained aniline substitution boundaries, broader parent selection, ring-vs-chain choice, mixed tertiary N-substitution, cyclic/aromatic parents, azane alternatives as non-PIN forms, and the full preferred-name priority chain."},
+    {"id": "P-62.2.3", "status": "blocked-by-senior-characteristic-group-integration", "reason": "The amino prefix requires senior characteristic-group integration and prefix/suffix priority."},
     {"id": "P-62.2.4", "status": "partial-public-api", "reason": "Neutral primary alkane diamine suffix public API slice exists for ethane-1,2-diamine and propane-1,3-diamine; broader polyamines, complex parent selection, multiplicative nomenclature, and whole-leaf coverage remain."},
-    {"id": "P-62.2.5", "status": "implementation-required", "reason": "Multiplicative nomenclature requires multi-parent assembly beyond the current simple nitrogen helper."},
-    {"id": "P-62.2.6", "status": "implementation-required", "reason": "Saturation/unsaturation modification of amines requires unsaturation and parent modification integration."},
-    {"id": "P-62.3.1", "status": "implementation-required", "reason": "Substitutive imine names require C=N recognition, locants, E/Z or stereochemical boundaries where relevant, and inverse graph semantics."},
-    {"id": "P-62.4", "status": "implementation-required", "reason": "N-substitution by heteroatoms requires heteroatom substituent locants and valence validation."},
-    {"id": "P-62.5", "status": "implementation-required", "reason": "Amine/imine oxides and chalcogen analogues require charged N-oxide and replacement semantics."},
-    {"id": "P-62.6.1", "status": "implementation-required", "reason": "Cation and anion names require ion center naming and charge-preserving graph roundtrip."},
-    {"id": "P-62.6.2", "status": "implementation-required", "reason": "Indefinite-structure salts/adducts require multicomponent and non-stoichiometric representation policy."}
+    {"id": "P-62.2.5", "status": "blocked-by-multiplicative-nomenclature", "reason": "Multiplicative nomenclature requires multi-parent assembly beyond the current simple nitrogen helper."},
+    {"id": "P-62.2.6", "status": "blocked-by-unsaturation-and-parent-modification", "reason": "Saturation/unsaturation modification of amines requires unsaturation and parent modification integration."},
+    {"id": "P-62.3.1", "status": "blocked-by-imine-and-stereo-model", "reason": "Substitutive imine names require C=N recognition, locants, E/Z or stereochemical boundaries where relevant, and inverse graph semantics."},
+    {"id": "P-62.4", "status": "blocked-by-heteroatom-n-substitution", "reason": "N-substitution by heteroatoms requires heteroatom substituent locants and valence validation."},
+    {"id": "P-62.5", "status": "blocked-by-oxide-charge-and-functional-replacement", "reason": "Amine/imine oxides and chalcogen analogues require charged N-oxide and replacement semantics."},
+    {"id": "P-62.6.1", "status": "blocked-by-ion-center-model", "reason": "Cation and anion names require ion center naming and charge-preserving graph roundtrip."},
+    {"id": "P-62.6.2", "status": "blocked-by-multicomponent-adduct-policy", "reason": "Indefinite-structure salts/adducts require multicomponent and non-stoichiometric representation policy."}
   ],
   "currentMacroProgress": {
     "strictEvidenceV2": "0/13",
-    "partialPublicApi": "2/13",
+    "partialPublicApi": "3/13",
     "wholeBookStrict": "759/1098"
   },
-  "handoffPolicy": "Do not close Macro 02 until every P-62 leaf is either promoted with real whole-leaf evidence-v2 or has a precise blocker tied to a later macro dependency. Do not restore any downgraded P-62 strict claim using classifier-only, rule-card-only, or non-amine helper evidence."
+  "closureSummary": {
+    "strictEvidenceV2PromotedInMacro": [],
+    "strictEvidenceV2CompleteTotal": [],
+    "partialPublicApiImplemented": ["P-62.2.1", "P-62.2.2", "P-62.2.4"],
+    "blockedLeaves": ["P-62.0", "P-62.1", "P-62.2.3", "P-62.2.5", "P-62.2.6", "P-62.3.1", "P-62.4", "P-62.5", "P-62.6.1", "P-62.6.2"],
+    "wholeBookStrictAfterClosure": "759/1098",
+    "macroStrictAfterClosure": "0/13"
+  },
+  "nextMacroDependencies": [
+    {"macro": "03", "title": "P-63 chalcogen, alcohol, phenol, ether residue", "unblocks": ["P-62.2.3", "P-62.5"], "reason": "Amino-prefix seniority and chalcogen replacement cannot close before characteristic-group and chalcogen-function integration."},
+    {"macro": "05", "title": "P-65 acids and acid derivatives", "unblocks": ["P-62.2.3"], "reason": "Amino prefix under senior acid and acid-derivative suffix contexts depends on the senior characteristic-group route."},
+    {"macro": "08", "title": "P-68 main-group parent hydrides and organoelement compounds", "unblocks": ["P-62.4", "P-62.5"], "reason": "Heteroatom N-substitution, N-oxide, and functional-replacement analogues require main-group valence and replacement semantics."},
+    {"macro": "10", "title": "P-7 charged compounds and radical/ion naming", "unblocks": ["P-62.5", "P-62.6.1"], "reason": "Amine oxides and amine/imine ions require charge-preserving graph semantics and ion center naming."},
+    {"macro": "12", "title": "multicomponent salts/adducts", "unblocks": ["P-62.6.2"], "reason": "Indefinite-structure salts/adducts need explicit component, stoichiometry, and non-covalent representation policy."},
+    {"macro": "14", "title": "stereochemistry", "unblocks": ["P-62.3.1"], "reason": "Imines require C=N and stereochemical boundary policy where relevant."},
+    {"macro": "16", "title": "P-1/P-2/P-3/P-4/P-5 residual general rules", "unblocks": ["P-62.0", "P-62.1", "P-62.2.1", "P-62.2.2", "P-62.2.4", "P-62.2.6", "P-62.3.1"], "reason": "Family closure, parent selection, ring-vs-chain choice, unsaturation modification, and preferred-name priority chains require residual general-rule reconciliation."},
+    {"macro": "19", "title": "multiplicative nomenclature and complex assembly", "unblocks": ["P-62.2.5"], "reason": "Repeated parent-unit amines require multiplicative nomenclature infrastructure rather than one-parent suffix rendering."}
+  ],
+  "handoffPolicy": "Macro 02 is now closed for standalone P-62 work. Do not reopen it for micro-slices unless a listed dependency macro has delivered the missing architecture and a specific P-62 leaf is ready for whole-leaf evidence-v2 promotion. Do not restore any downgraded P-62 strict claim using classifier-only, rule-card-only, or non-amine helper evidence."
 }

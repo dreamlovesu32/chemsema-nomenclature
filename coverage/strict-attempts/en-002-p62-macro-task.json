@@ -14,23 +14,24 @@
         510
       ],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
-          "A secondary or tertiary amine should use N-substitution and a canonical parent amine name."
+          "A supported neutral secondary or tertiary alkane amine should use N-substitution and a canonical parent amine name."
         ],
         "negative": [
-          "N-substituent order must not depend on graph atom order or input name order."
+          "Deprecated functional-class names such as dimethylamine and triethylamine, and unsupported azane alternatives, must be rejected by the public parser."
         ],
         "boundary": [
-          "Equivalent N-alkyl alternatives must select the preferred parent according to P-62 rather than by lexical accident."
+          "Equivalent N-alkyl alternatives in the supported methyl/ethyl/propyl slice must select the same preferred parent under graph storage-order permutations."
         ]
       },
       "blockers": [
-        "Requires N-substituent parsing/rendering, parent selection among nitrogen substituents, and graph-order invariance."
+        "A neutral N-methyl/N-ethyl/N,N-dimethyl alkane-amine public API slice is implemented and tested through parse_p62_amine, name_p62_amine, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
+        "Whole-leaf completion still requires retained aniline substitution boundaries, broader parent selection, ring-vs-chain choice, mixed tertiary N-substitution, cyclic/aromatic parents, azane alternatives as non-PIN forms, and the full P-62.2.2 preferred-name priority chain."
       ]
     },
     {

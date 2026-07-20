@@ -44,6 +44,16 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     }
 
     let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    if indexed
+        .atoms
+        .iter()
+        .filter(|atom| atom.atomic_number == 7)
+        .count()
+        == 1
+        && let Ok(result) = name_n_substituted_alkane_amine(graph, &indexed)
+    {
+        return Ok(result);
+    }
     let amines = find_primary_amines(graph, &indexed)?;
     if amines.is_empty() {
         return Err(unsupported("no supported primary amine group"));
@@ -60,6 +70,29 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Err(invalid(
             "P-62 amine name has surrounding whitespace or is empty",
         ));
+    }
+    if let Some((base_name, n_substituents)) = parse_n_substituted_prefix(name) {
+        let (parent_name, placements) = parse_amine_name(base_name)?;
+        if placements.len() != 1 {
+            return Err(unsupported(
+                "N-substitution in the P-62.2.2 slice currently requires a monoamine parent",
+            ));
+        }
+        let parent = parse_hydrocarbon_name(&parent_name)?;
+        let mut graph = attach_amines_to_parent(parent.graph, &placements)?;
+        attach_n_substituents(&mut graph, &n_substituents)?;
+        let named = name_p62_amine(&graph)?;
+        if named.name != name {
+            return Err(invalid(format!(
+                "P-62 N-substituted amine name is not canonical in the supported slice; canonical form is {}",
+                named.name
+            )));
+        }
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     let (parent_name, placements) = parse_amine_name(name)?;
     let parent = parse_hydrocarbon_name(&parent_name)?;
@@ -361,6 +394,235 @@ fn parse_amine_name(name: &str) -> Result<(String, Vec<AminePlacement>), NamingF
         }
     }
     Err(unsupported("unsupported P-62 primary amine suffix name"))
+}
+
+fn name_n_substituted_alkane_amine(
+    graph: &ChemicalGraphV1,
+    indexed: &IndexedGraph,
+) -> Result<NamingResult, NamingFailure> {
+    let nitrogen = indexed
+        .atoms
+        .iter()
+        .position(|atom| atom.atomic_number == 7)
+        .ok_or_else(|| unsupported("no nitrogen atom for P-62.2.2"))?;
+    let nitrogen_atom = &indexed.atoms[nitrogen];
+    if !matches!(nitrogen_atom.implicit_hydrogens, 0 | 1)
+        || nitrogen_atom.formal_charge != 0
+        || indexed.adjacency[nitrogen].len() + usize::from(nitrogen_atom.implicit_hydrogens) != 3
+    {
+        return Err(unsupported(
+            "P-62.2.2 slice supports only neutral secondary or tertiary amines",
+        ));
+    }
+    let mut groups = indexed.adjacency[nitrogen]
+        .iter()
+        .copied()
+        .map(|neighbor| alkyl_group_from_n_neighbor(graph, indexed, nitrogen, neighbor))
+        .collect::<Result<Vec<_>, _>>()?;
+    groups.sort_by_key(|group| (std::cmp::Reverse(group.carbon_count), group.prefix.clone()));
+    let parent = groups.remove(0);
+    let parent_name = render_parent_amine_for_alkyl(&parent)?;
+    let substituent_prefix = render_n_substituent_prefix(&groups)?;
+    let name = format!("{substituent_prefix}{parent_name}");
+    Ok(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.2.2.n-substituted-amine".into(),
+            source_section: "P-62.2.2".into(),
+            summary: "used N-substitution with an amine suffix for a supported neutral secondary or tertiary alkane amine public API slice".into(),
+        }],
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.2.2 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+#[derive(Debug, Clone)]
+struct AlkylNGroup {
+    carbon_count: usize,
+    attachment_locant: usize,
+    prefix: String,
+}
+
+fn alkyl_group_from_n_neighbor(
+    graph: &ChemicalGraphV1,
+    indexed: &IndexedGraph,
+    nitrogen: usize,
+    neighbor: usize,
+) -> Result<AlkylNGroup, NamingFailure> {
+    if indexed.atoms[neighbor].atomic_number != 6
+        || indexed.bond_kind(nitrogen, neighbor) != Some(BondKind::Single)
+    {
+        return Err(unsupported("N-substituent is not a carbon alkyl group"));
+    }
+    let mut stack = vec![neighbor];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(node) = stack.pop() {
+        if !seen.insert(node) {
+            continue;
+        }
+        if indexed.atoms[node].atomic_number != 6 {
+            return Err(unsupported("N-substituent contains a heteroatom"));
+        }
+        for &next in &indexed.adjacency[node] {
+            if next != nitrogen && !seen.contains(&next) {
+                stack.push(next);
+            }
+        }
+    }
+    if seen.len() > 3 {
+        return Err(unsupported(
+            "P-62.2.2 N-substituent slice currently supports methyl, ethyl, and propyl",
+        ));
+    }
+    let carbon_set = seen.clone();
+    for &node in &carbon_set {
+        let carbon_neighbors = indexed.adjacency[node]
+            .iter()
+            .filter(|next| carbon_set.contains(next))
+            .count();
+        if carbon_neighbors > 2 {
+            return Err(unsupported("branched N-alkyl substituent"));
+        }
+    }
+    let ends = carbon_set
+        .iter()
+        .copied()
+        .filter(|node| {
+            indexed.adjacency[*node]
+                .iter()
+                .filter(|next| carbon_set.contains(next))
+                .count()
+                <= 1
+        })
+        .collect::<Vec<_>>();
+    if seen.len() > 1 && !ends.contains(&neighbor) {
+        return Err(unsupported(
+            "P-62.2.2 N-alkyl slice requires terminal attachment",
+        ));
+    }
+    let prefix = match seen.len() {
+        1 => "methyl",
+        2 => "ethyl",
+        3 => "propyl",
+        _ => return Err(unsupported("unsupported N-alkyl size")),
+    }
+    .to_owned();
+    let _ = graph;
+    Ok(AlkylNGroup {
+        carbon_count: seen.len(),
+        attachment_locant: 1,
+        prefix,
+    })
+}
+
+fn render_parent_amine_for_alkyl(group: &AlkylNGroup) -> Result<String, NamingFailure> {
+    match group.carbon_count {
+        1 => Ok("methanamine".into()),
+        2 if group.attachment_locant == 1 => Ok("ethanamine".into()),
+        3 => Ok("propan-1-amine".into()),
+        _ => Err(unsupported("unsupported N-substituted parent amine")),
+    }
+}
+
+fn render_n_substituent_prefix(groups: &[AlkylNGroup]) -> Result<String, NamingFailure> {
+    if groups.is_empty() {
+        return Ok(String::new());
+    }
+    let prefixes = groups
+        .iter()
+        .map(|group| group.prefix.as_str())
+        .collect::<Vec<_>>();
+    if prefixes.len() == 1 {
+        return Ok(format!("N-{}", prefixes[0]));
+    }
+    if prefixes.len() == 2 && prefixes[0] == prefixes[1] {
+        return Ok(format!("N,N-di{}", prefixes[0]));
+    }
+    Err(unsupported(
+        "mixed tertiary N-substitution is not yet supported in the P-62.2.2 slice",
+    ))
+}
+
+fn parse_n_substituted_prefix(name: &str) -> Option<(&str, Vec<String>)> {
+    for (prefix, substituents) in [
+        ("N,N-dimethyl", vec!["methyl".into(), "methyl".into()]),
+        ("N,N-diethyl", vec!["ethyl".into(), "ethyl".into()]),
+        ("N-methyl", vec!["methyl".into()]),
+        ("N-ethyl", vec!["ethyl".into()]),
+        ("N-propyl", vec!["propyl".into()]),
+    ] {
+        if let Some(base) = name.strip_prefix(prefix) {
+            return Some((base, substituents));
+        }
+    }
+    None
+}
+
+fn attach_n_substituents(
+    graph: &mut ChemicalGraphV1,
+    substituents: &[String],
+) -> Result<(), NamingFailure> {
+    let nitrogen_index = graph
+        .atoms
+        .iter()
+        .position(|atom| atom.atomic_number == 7)
+        .ok_or_else(|| invalid("P-62 N-substitution requires an amine nitrogen"))?;
+    for substituent in substituents {
+        if graph.atoms[nitrogen_index].implicit_hydrogens == 0 {
+            return Err(invalid("amine nitrogen has no hydrogen for N-substitution"));
+        }
+        graph.atoms[nitrogen_index].implicit_hydrogens -= 1;
+        let chain_len = match substituent.as_str() {
+            "methyl" => 1,
+            "ethyl" => 2,
+            "propyl" => 3,
+            _ => return Err(unsupported("unsupported N-alkyl substituent")),
+        };
+        let first = graph.atoms.len() + 1;
+        for offset in 0..chain_len {
+            let implicit_hydrogens = if chain_len == 1 {
+                3
+            } else if offset == 0 {
+                2
+            } else if offset + 1 == chain_len {
+                3
+            } else {
+                2
+            };
+            graph.atoms.push(AtomV1 {
+                id: format!("a{}", first + offset),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens,
+            });
+        }
+        graph.bonds.push(BondV1 {
+            id: format!("b{}", graph.bonds.len() + 1),
+            atoms: [graph.atoms[nitrogen_index].id.clone(), format!("a{first}")],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+        for offset in 0..chain_len.saturating_sub(1) {
+            graph.bonds.push(BondV1 {
+                id: format!("b{}", graph.bonds.len() + 1),
+                atoms: [
+                    format!("a{}", first + offset),
+                    format!("a{}", first + offset + 1),
+                ],
+                kind: BondKind::Single,
+                dative_direction: None,
+            });
+        }
+    }
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    Ok(())
 }
 
 fn attach_amines_to_parent(

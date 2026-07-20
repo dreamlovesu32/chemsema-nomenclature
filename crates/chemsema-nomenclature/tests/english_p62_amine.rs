@@ -25,10 +25,25 @@ fn p62_2_4_primary_alkane_diamine_slice_is_bidirectional() {
 }
 
 #[test]
-fn p62_primary_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
+fn p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional() {
+    for name in [
+        "N-methylmethanamine",
+        "N,N-dimethylmethanamine",
+        "N-methylethanamine",
+        "N-ethylethanamine",
+    ] {
+        assert_p62_amine_roundtrip("P-62.2.2", name);
+    }
+}
+
+#[test]
+fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("ethan-1-amine").is_err());
     assert!(parse_p62_amine("ethylamine").is_err());
     assert!(parse_p62_amine("dimethylamine").is_err());
+    assert!(parse_p62_amine("triethylamine").is_err());
+    assert!(parse_p62_amine("methyl(ethyl)azane").is_err());
+    assert!(parse_p62_amine("N,N-diethylmethanamine").is_err());
     assert!(parse_p62_amine("aniline").is_err());
     assert!(parse_p62_amine("2,1-ethanediamine").is_err());
 }
@@ -41,6 +56,17 @@ fn p62_primary_amine_structure_to_name_is_storage_order_invariant() {
     assert_eq!(
         name_p62_amine(&reordered).unwrap().name,
         "propane-1,3-diamine"
+    );
+}
+
+#[test]
+fn p62_n_substituted_amine_structure_to_name_is_storage_order_invariant() {
+    let graph = parse_p62_amine("N-methylethanamine").unwrap().graph;
+    let reordered = reversed_storage_order(graph.clone());
+    assert!(graph.is_isomorphic_to(&reordered).unwrap());
+    assert_eq!(
+        name_p62_amine(&reordered).unwrap().name,
+        "N-methylethanamine"
     );
 }
 
