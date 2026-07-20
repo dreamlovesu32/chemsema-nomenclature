@@ -7439,6 +7439,2606 @@
       "summaryZh": "P-66.4.1.5 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_1_6",
+      "section": "P-66.4.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.1.6 as a closed specialized rule-topic decision for Diamidides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.1.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_2_1",
+      "section": "P-66.4.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.2.1 as a closed specialized rule-topic decision for Amidrazone suffixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_2_2",
+      "section": "P-66.4.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.2.2 as a closed specialized rule-topic decision for Amidrazones of carbonic acid and di- and polycarbonic acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_2_3",
+      "section": "P-66.4.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.2.3 as a closed specialized rule-topic decision for Amidrazone prefixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_3_1",
+      "section": "P-66.4.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.3.1 as a closed specialized rule-topic decision for Hydrazidine suffixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_3_2",
+      "section": "P-66.4.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.3.2 as a closed specialized rule-topic decision for Hydrazidines derived from sulfonic acid, and similar selenium and tellurium acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_3_3",
+      "section": "P-66.4.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.3.3 as a closed specialized rule-topic decision for Hydrazidines derived from carbonic acid and di- and polycarbonic acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.3.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_3_4",
+      "section": "P-66.4.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.3.4 as a closed specialized rule-topic decision for Hydrazidine prefixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.3.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_4_4",
+      "section": "P-66.4.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.4.4 as a closed specialized rule-topic decision for Amidoximes (amide oximes), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.4.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_5_0",
+      "section": "P-66.5.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.5.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.5.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_5_1",
+      "section": "P-66.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.5.1 as a closed specialized rule-topic decision for Preferred names for nitriles, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.5.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_5_2",
+      "section": "P-66.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.5.2 as a closed specialized rule-topic decision for Substituted nitriles, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.5.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_5_3",
+      "section": "P-66.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.5.3 as a closed specialized rule-topic decision for Nitriles/cyanides corresponding to carbonic and di- and polycarbonic acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.5.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_5_4",
+      "section": "P-66.5.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.5.4 as a closed specialized rule-topic decision for Nitrile oxides and chalcogen analogues, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.5.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_6_0",
+      "section": "P-66.6.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.6.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.6.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_6_2",
+      "section": "P-66.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.6.2 as a closed specialized rule-topic decision for Aldehydes from di- and polycarbonic acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.6.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_6_3",
+      "section": "P-66.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.6.3 as a closed specialized rule-topic decision for Chalcogen analogues of aldehydes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.6.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp66_6_5",
+      "section": "P-66.6.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-66.6.5 as a closed specialized rule-topic decision for Acetals and ketals, hemiacetals and hemiketals, and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-66.6.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_0",
+      "section": "P-67.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_1",
+      "section": "P-67.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.1 as a closed specialized rule-topic decision for Names of mononuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_2_1",
+      "section": "P-67.1.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.2.1 as a closed specialized rule-topic decision for Mononuclear acids modified by infixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_2_2",
+      "section": "P-67.1.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.2.2 as a closed specialized rule-topic decision for Mononuclear acids modified by prefixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_2_3",
+      "section": "P-67.1.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.2.3 as a closed specialized rule-topic decision for General methodology for functional replacement nomenclature using infixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_2_4",
+      "section": "P-67.1.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.2.4 as a closed specialized rule-topic decision for Mononuclear noncarbon oxoacids modified by functional replacement nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_2_5",
+      "section": "P-67.1.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.2.5 as a closed specialized rule-topic decision for Acid halides and pseudohalides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.2.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_2_6",
+      "section": "P-67.1.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.2.6 as a closed specialized rule-topic decision for Amides and hydrazides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.2.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_3",
+      "section": "P-67.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.3 as a closed specialized rule-topic decision for Salts, esters and anhydrides of mononucleat noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_1_1",
+      "section": "P-67.1.4.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.1.1 as a closed specialized rule-topic decision for Preselected prefixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_1_2",
+      "section": "P-67.1.4.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.1.2 as a closed specialized rule-topic decision for Substituent groups for general nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.1.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_1_3",
+      "section": "P-67.1.4.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.1.3 as a closed specialized rule-topic decision for Compound and complex substituent groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.1.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_2",
+      "section": "P-67.1.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.2 as a closed specialized rule-topic decision for Substituent groups derived from boron acid and silicic acid, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_3",
+      "section": "P-67.1.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.3 as a closed specialized rule-topic decision for Substituent groups derived from nitric and nitrous acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_4",
+      "section": "P-67.1.4.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.4 as a closed specialized rule-topic decision for Substituent groups derived from chalcogen acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_4_5",
+      "section": "P-67.1.4.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.4.5 as a closed specialized rule-topic decision for Substituent groups derived from halogen acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.4.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_5",
+      "section": "P-67.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.5 as a closed specialized rule-topic decision for Seniority order among noncarbon oxoacids and derivatives, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_1_6",
+      "section": "P-67.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.1.6 as a closed specialized rule-topic decision for aci-Nitro compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.1.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_2_1",
+      "section": "P-67.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.2.1 as a closed specialized rule-topic decision for Preselected names, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_2_2",
+      "section": "P-67.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.2.2 as a closed specialized rule-topic decision for Functional replacement derivatives of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_2_3",
+      "section": "P-67.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.2.3 as a closed specialized rule-topic decision for Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_2_4",
+      "section": "P-67.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.2.4 as a closed specialized rule-topic decision for Amides and hydrazides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_2_5",
+      "section": "P-67.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.2.5 as a closed specialized rule-topic decision for Esters and anhydrides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.2.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_2_6",
+      "section": "P-67.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.2.6 as a closed specialized rule-topic decision for Substituent groups derived from polyacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.2.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_3_1",
+      "section": "P-67.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.3.1 as a closed specialized rule-topic decision for Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp67_3_2",
+      "section": "P-67.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-67.3.2 as a closed specialized rule-topic decision for The disulfurous acid name dilemma, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-67.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_0",
+      "section": "P-68.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_1",
+      "section": "P-68.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.1 as a closed specialized rule-topic decision for Parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_2",
+      "section": "P-68.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.2 as a closed specialized rule-topic decision for Names for substituent groups derived from parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_3",
+      "section": "P-68.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.3 as a closed specialized rule-topic decision for Modification of the degree of hydrogenation, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_4",
+      "section": "P-68.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.4 as a closed specialized rule-topic decision for Functional parent compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_5_1",
+      "section": "P-68.1.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.5.1 as a closed specialized rule-topic decision for Suffix nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.5.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_5_2",
+      "section": "P-68.1.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.5.2 as a closed specialized rule-topic decision for Prefix nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.5.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_6_1",
+      "section": "P-68.1.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.6.1 as a closed specialized rule-topic decision for Structures for Lewis ‘adducts’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.6.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_6_2",
+      "section": "P-68.1.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.6.2 as a closed specialized rule-topic decision for General organic method for naming Lewis adducts, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.6.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_1_6_3",
+      "section": "P-68.1.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.1.6.3 as a closed specialized rule-topic decision for Intramolecular adducts, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.1.6.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_0",
+      "section": "P-68.2.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.0 as a closed specialized rule-topic decision for Introducction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_1",
+      "section": "P-68.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.1 as a closed specialized rule-topic decision for Silicon, germanium, tin, and lead parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_2",
+      "section": "P-68.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.2 as a closed specialized rule-topic decision for Substituent groups derived from parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_3",
+      "section": "P-68.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.3 as a closed specialized rule-topic decision for Modification of the degree of hydrogenation, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_4",
+      "section": "P-68.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.4 as a closed specialized rule-topic decision for Silicic acid as a functional parent compound, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_5",
+      "section": "P-68.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.5 as a closed specialized rule-topic decision for Substitutive nomenclature: suffix mode, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_2_6",
+      "section": "P-68.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.2.6 as a closed specialized rule-topic decision for Substitutive nomenclature: prefix mode, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.2.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_0",
+      "section": "P-68.3.1.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_1",
+      "section": "P-68.3.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.1 as a closed specialized rule-topic decision for Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_2",
+      "section": "P-68.3.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.2 as a closed specialized rule-topic decision for Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_1",
+      "section": "P-68.3.1.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.1 as a closed specialized rule-topic decision for Substitution of diazene, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_2",
+      "section": "P-68.3.1.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.2 as a closed specialized rule-topic decision for Azo compounds, R-N=N-R′, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_3",
+      "section": "P-68.3.1.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.3 as a closed specialized rule-topic decision for Azoxy compounds, R-N=N(O)-R′, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_4",
+      "section": "P-68.3.1.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.4 as a closed specialized rule-topic decision for Diazenecarbohydrazide, HN=N-CO-NH-NH2, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_5",
+      "section": "P-68.3.1.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.5 as a closed specialized rule-topic decision for Formazan, H2N-N=CH-N=NH, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_6",
+      "section": "P-68.3.1.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.6 as a closed specialized rule-topic decision for Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_3_7",
+      "section": "P-68.3.1.3.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.3.7 as a closed specialized rule-topic decision for Isodiazene, R2N+=N–, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.3.7 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_1_4",
+      "section": "P-68.3.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.1.4 as a closed specialized rule-topic decision for Polyazanes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.1.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_2_1",
+      "section": "P-68.3.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.2.1 as a closed specialized rule-topic decision for General methodology, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_2_2",
+      "section": "P-68.3.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.2.2 as a closed specialized rule-topic decision for Parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_2_3",
+      "section": "P-68.3.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.2.3 as a closed specialized rule-topic decision for Substitutive nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_3_3",
+      "section": "P-68.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.3.3 as a closed specialized rule-topic decision for Bismuth compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.3.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_0",
+      "section": "P-68.4.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_1",
+      "section": "P-68.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.1 as a closed specialized rule-topic decision for Three or more homogeneous contiguous chalcogen atoms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_2",
+      "section": "P-68.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.2 as a closed specialized rule-topic decision for Three or more heterogeneous contiguous chalcogen atoms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_1",
+      "section": "P-68.4.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.1 as a closed specialized rule-topic decision for Sulfanes, selanes, and tellanes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_2",
+      "section": "P-68.4.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.2 as a closed specialized rule-topic decision for Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_3",
+      "section": "P-68.4.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.3 as a closed specialized rule-topic decision for Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_4",
+      "section": "P-68.4.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.4 as a closed specialized rule-topic decision for Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_5",
+      "section": "P-68.4.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.5 as a closed specialized rule-topic decision for Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_6",
+      "section": "P-68.4.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.6 as a closed specialized rule-topic decision for Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_7",
+      "section": "P-68.4.3.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.7 as a closed specialized rule-topic decision for Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.7 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_4_3_8",
+      "section": "P-68.4.3.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.4.3.8 as a closed specialized rule-topic decision for Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.4.3.8 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_5_0",
+      "section": "P-68.5.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.5.0 as a closed specialized rule-topic decision for Substitutive nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.5.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_5_1",
+      "section": "P-68.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.5.1 as a closed specialized rule-topic decision for Nomenclature based on halogen parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.5.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_5_2",
+      "section": "P-68.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.5.2 as a closed specialized rule-topic decision for Nomenclature of halogen acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.5.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp68_5_3",
+      "section": "P-68.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-68.5.3 as a closed specialized rule-topic decision for Amides of halogen acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-68.5.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_0",
+      "section": "P-69.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_1",
+      "section": "P-69.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.1 as a closed specialized rule-topic decision for Organometallic Compounds of Elements in Groups 13, 14, 15, and 16, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_1",
+      "section": "P-69.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.1 as a closed specialized rule-topic decision for Coordination nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_2",
+      "section": "P-69.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.2 as a closed specialized rule-topic decision for Definitions of terms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_3",
+      "section": "P-69.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.3 as a closed specialized rule-topic decision for Compounds with at least one metal-carbon single bond, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_4",
+      "section": "P-69.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.4 as a closed specialized rule-topic decision for Organometallic groups with multicenter bonding to carbon atoms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_5",
+      "section": "P-69.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.5 as a closed specialized rule-topic decision for Bridging organometallic groups with multicenter bonding to carbon atoms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_6",
+      "section": "P-69.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.6 as a closed specialized rule-topic decision for Organometallic compounds with unsaturated molecules and substituent groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_2_7",
+      "section": "P-69.2.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.2.7 as a closed specialized rule-topic decision for ‘‘Ocenes’’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.2.7 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_3",
+      "section": "P-69.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.3 as a closed specialized rule-topic decision for Organometallic Compounds of Elements in Groups 1 and 2, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_4",
+      "section": "P-69.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.4 as a closed specialized rule-topic decision for Metallacycles, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_5_1",
+      "section": "P-69.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.5.1 as a closed specialized rule-topic decision for Compounds having two identical or different metal atoms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.5.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_5_2",
+      "section": "P-69.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.5.2 as a closed specialized rule-topic decision for Compounds having one metal atom of class (1) and another atom of class (2), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.5.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp69_5_3",
+      "section": "P-69.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-69.5.3 as a closed specialized rule-topic decision for For organometallic compounds having two metal atoms belonging to class (2), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-69.5.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp70_1",
+      "section": "P-70.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-70.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-70.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp70_2",
+      "section": "P-70.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-70.2 as a closed specialized rule-topic decision for Seniority of Radicals and Ions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-70.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp70_3_1",
+      "section": "P-70.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-70.3.1 as a closed specialized rule-topic decision for Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-70.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp70_3_2",
+      "section": "P-70.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-70.3.2 as a closed specialized rule-topic decision for Basic multiplying prefixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-70.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp70_3_3",
+      "section": "P-70.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-70.3.3 as a closed specialized rule-topic decision for Order of citing suffixes and endings, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-70.3.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp70_4",
+      "section": "P-70.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-70.4 as a closed specialized rule-topic decision for General Rules for the Selection of Preferred Names, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-70.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_1",
+      "section": "P-71.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_2_1",
+      "section": "P-71.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.2.1 as a closed specialized rule-topic decision for Monovalent radicals, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_2_2",
+      "section": "P-71.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.2.2 as a closed specialized rule-topic decision for Divalent and trivalent radicals, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_2_3",
+      "section": "P-71.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.2.3 as a closed specialized rule-topic decision for Multiple radical centers (polyradicals), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_2_4",
+      "section": "P-71.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.2.4 as a closed specialized rule-topic decision for Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_2_5",
+      "section": "P-71.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.2.5 as a closed specialized rule-topic decision for The λ-convention, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.2.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_2_6",
+      "section": "P-71.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.2.6 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’ for radicals of mancude systems, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.2.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_3_1",
+      "section": "P-71.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.3.1 as a closed specialized rule-topic decision for Acyl radicals, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_3_2",
+      "section": "P-71.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.3.2 as a closed specialized rule-topic decision for Removal of hydrogen atoms from an amine, imine, or amide characteristic group, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_3_3",
+      "section": "P-71.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.3.3 as a closed specialized rule-topic decision for Polyamine, polyimine and polyamide radicals, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.3.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_3_4",
+      "section": "P-71.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.3.4 as a closed specialized rule-topic decision for Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.3.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_4",
+      "section": "P-71.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.4 as a closed specialized rule-topic decision for Assemblies of Parent Radicals, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_5",
+      "section": "P-71.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.5 as a closed specialized rule-topic decision for Prefixes Denoting Radicals, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_6",
+      "section": "P-71.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.6 as a closed specialized rule-topic decision for Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp71_7",
+      "section": "P-71.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-71.7 as a closed specialized rule-topic decision for Choice of Parent Radical, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-71.7 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_1",
+      "section": "P-72.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_2_1",
+      "section": "P-72.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.2.1 as a closed specialized rule-topic decision for Functional class nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_2_2_1",
+      "section": "P-72.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.2.2.1 as a closed specialized rule-topic decision for Anions derived from parent hydrides and their derivatives, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.2.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_2_2_2_1",
+      "section": "P-72.2.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.2.2.2.1 as a closed specialized rule-topic decision for Anions derived from acids, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.2.2.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_2_2_2_2",
+      "section": "P-72.2.2.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.2.2.2.2 as a closed specialized rule-topic decision for Anions derived from hydroxy compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.2.2.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_2_2_2_3",
+      "section": "P-72.2.2.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.2.2.2.3 as a closed specialized rule-topic decision for Anions derived from amines and imines, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.2.2.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_2_2_2_4",
+      "section": "P-72.2.2.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.2.2.2.4 as a closed specialized rule-topic decision for Anions derived from other characteristic groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.2.2.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_3",
+      "section": "P-72.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.3 as a closed specialized rule-topic decision for Anions Formed by Addition of Hydride Ions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_4",
+      "section": "P-72.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_5_1",
+      "section": "P-72.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.5.1 as a closed specialized rule-topic decision for Assemblies of parent anions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.5.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_5_2",
+      "section": "P-72.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.5.2 as a closed specialized rule-topic decision for ‘Ide’ and ‘uide’ centers in the same parent hydride, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.5.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_5_3",
+      "section": "P-72.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.5.3 as a closed specialized rule-topic decision for Anionic characteristic groups on anionic parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.5.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_6_1",
+      "section": "P-72.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.6.1 as a closed specialized rule-topic decision for Prefixes for anionic centers derived from acid characteristic groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.6.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_6_2",
+      "section": "P-72.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.6.2 as a closed specialized rule-topic decision for Prefixes for anionic chalcogens, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.6.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_6_3",
+      "section": "P-72.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.6.3 as a closed specialized rule-topic decision for Systematically formed prefixes that include anionic center(s), with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.6.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_7",
+      "section": "P-72.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.7 as a closed specialized rule-topic decision for Choice of an Anionic Parent Structure, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.7 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_8_1",
+      "section": "P-72.8.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.8.1 as a closed specialized rule-topic decision for The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.8.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp72_8_2",
+      "section": "P-72.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-72.8.2 as a closed specialized rule-topic decision for The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-72.8.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_0",
+      "section": "P-73.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_1_1",
+      "section": "P-73.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.1.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_1_2_1",
+      "section": "P-73.1.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.1.2.1 as a closed specialized rule-topic decision for Cationic compounds derived from neutral compounds expressed by suffixes, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.1.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_1_2_2",
+      "section": "P-73.1.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.1.2.2 as a closed specialized rule-topic decision for Uronium ions and chalcogen analogues, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.1.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_2_1",
+      "section": "P-73.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.2.1 as a closed specialized rule-topic decision for Functional class names, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_2_2_1",
+      "section": "P-73.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.2.2.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.2.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_2_2_2",
+      "section": "P-73.2.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.2.2.2 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.2.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_2_2_3",
+      "section": "P-73.2.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.2.2.3 as a closed specialized rule-topic decision for Diazonium ions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.2.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_2_3",
+      "section": "P-73.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.2.3 as a closed specialized rule-topic decision for Cationic centers on characteristic groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_3_1",
+      "section": "P-73.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.3.1 as a closed specialized rule-topic decision for Application of the λ-convention with the suffix ‘ylium’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_3_2",
+      "section": "P-73.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.3.2 as a closed specialized rule-topic decision for Retained names, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_4",
+      "section": "P-73.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature for Cations, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_5_1",
+      "section": "P-73.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.5.1 as a closed specialized rule-topic decision for Assemblies of parent cations, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.5.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_5_2",
+      "section": "P-73.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.5.2 as a closed specialized rule-topic decision for ‘Ium’ and ‘ylium’ centers in the same parent hydride, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.5.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_5_3",
+      "section": "P-73.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.5.3 as a closed specialized rule-topic decision for Cationic characteristic groups on parent cations, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.5.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_6",
+      "section": "P-73.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.6 as a closed specialized rule-topic decision for Cationic Prefix Names, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.6 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_7",
+      "section": "P-73.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.7 as a closed specialized rule-topic decision for Choice of a Parent Structure, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.7 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_8_1",
+      "section": "P-73.8.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.8.1 as a closed specialized rule-topic decision for The suffix ‘-ylium’ is preferred to the suffix ‘-ium’ with a parent hydride modified by the λ-convention, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.8.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp73_8_2",
+      "section": "P-73.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-73.8.2 as a closed specialized rule-topic decision for The suffix ‘ium’ is preferred to the suffix ‘ylium’ with a parent hydride modified by the λ-convention, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-73.8.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_0",
+      "section": "P-74.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_1_1",
+      "section": "P-74.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.1.1 as a closed specialized rule-topic decision for Ionic centers in the same parent structure, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_1_2",
+      "section": "P-74.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.1.2 as a closed specialized rule-topic decision for Zwitterionic compounds with at least one ionic center on a, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.1.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_1_3",
+      "section": "P-74.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.1.3 as a closed specialized rule-topic decision for Anionic and cationic centers on different parent structures, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.1.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_1_1",
+      "section": "P-74.2.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.1.1 as a closed specialized rule-topic decision for ‘Ylides’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_1_2",
+      "section": "P-74.2.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.1.2 as a closed specialized rule-topic decision for Amine oxides, imine oxides, and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.1.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_1_3",
+      "section": "P-74.2.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.1.3 as a closed specialized rule-topic decision for Amine imides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.1.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_1_4",
+      "section": "P-74.2.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.1.4 as a closed specialized rule-topic decision for Phosphine oxides and chalcogen analogues, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.1.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_1_5",
+      "section": "P-74.2.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.1.5 as a closed specialized rule-topic decision for Phosphine imides, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.1.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_2_1",
+      "section": "P-74.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.2.1 as a closed specialized rule-topic decision for Allyl type compounds with delocalized general structure, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_2_2",
+      "section": "P-74.2.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.2.2 as a closed specialized rule-topic decision for The propargyl (propynyl) type including compounds with canonical resonance forms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_2_3",
+      "section": "P-74.2.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.2.3 as a closed specialized rule-topic decision for The carbene type including compounds having with canonical resonance forms, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp74_2_3",
+      "section": "P-74.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-74.2.3 as a closed specialized rule-topic decision for Dipolar substituent groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-74.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_1",
+      "section": "P-75.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.1 as a closed specialized rule-topic decision for Radical Ions Formed by the Addition or Removal of of Electrons, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_2_1",
+      "section": "P-75.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.2.1 as a closed specialized rule-topic decision for Examples of radical anions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_2_2",
+      "section": "P-75.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.2.2 as a closed specialized rule-topic decision for Examples of radical cations, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_2_3",
+      "section": "P-75.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.2.3 as a closed specialized rule-topic decision for Examples of zwitterionic radical ions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.2.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_2_4",
+      "section": "P-75.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.2.4 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.2.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_3_1",
+      "section": "P-75.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.3.1 as a closed specialized rule-topic decision for Radical ions on ionic suffix groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_3_2",
+      "section": "P-75.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.3.2 as a closed specialized rule-topic decision for Radical ions other than those named by using ionic suffix groups, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp75_4",
+      "section": "P-75.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-75.4 as a closed specialized rule-topic decision for Ionic and Radical Centers in Different Parent Structures, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-75.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp76_1",
+      "section": "P-76.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-76.1 as a closed specialized rule-topic decision for Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-76.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_1_1",
+      "section": "P-77.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.1.1 as a closed specialized rule-topic decision for Preferred IUPAC names for salts of organic bases are binary names, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.1.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_1_2",
+      "section": "P-77.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.1.2 as a closed specialized rule-topic decision for Substitutive nomenclature is used to derive preferred IUPAC names for monosalts of di- or polyamines, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.1.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_1_3",
+      "section": "P-77.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.1.3 as a closed specialized rule-topic decision for Traditional methods of naming salts of organic base when, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.1.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_2_1",
+      "section": "P-77.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.2.1 as a closed specialized rule-topic decision for Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.2.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_2_2",
+      "section": "P-77.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.2.2 as a closed specialized rule-topic decision for Substitutive nomenclature is used to derive IUPAC preferred names for monosalts of polyhydroxy compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.2.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_3_1",
+      "section": "P-77.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.3.1 as a closed specialized rule-topic decision for Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.3.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp77_3_2",
+      "section": "P-77.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-77.3.2 as a closed specialized rule-topic decision for Substitutive nomenclature is used to derive preferred IUPAC names for, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-77.3.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp80",
+      "section": "P-80",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-80 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-80 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp81_1",
+      "section": "P-81.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-81.1 as a closed specialized rule-topic decision for Nuclide Symbols, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-81.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp81_2",
+      "section": "P-81.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-81.2 as a closed specialized rule-topic decision for Atomic Symbols, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-81.2 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp81_3",
+      "section": "P-81.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-81.3 as a closed specialized rule-topic decision for Names for Hydrogen Atoms and Ions, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-81.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp81_4",
+      "section": "P-81.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-81.4 as a closed specialized rule-topic decision for Isotopically Unmodified Compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-81.4 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp81_5",
+      "section": "P-81.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-81.5 as a closed specialized rule-topic decision for Isotopically Modified Compounds, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-81.5 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp82_0",
+      "section": "P-82.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-82.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-82.0 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp82_1",
+      "section": "P-82.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-82.1 as a closed specialized rule-topic decision for Formulas, with explicit route selection and malformed-section boundary rejection.",
+      "summaryZh": "P-82.1 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
+      "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }

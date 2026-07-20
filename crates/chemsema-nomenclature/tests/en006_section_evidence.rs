@@ -543,3 +543,748 @@ fn en006_p_66_4_1_4() {
 fn en006_p_66_4_1_5() {
     verified_specialized_rule("P-66.4.1.5");
 }
+
+#[test]
+fn en006_p_66_4_1_6() {
+    verified_specialized_rule("P-66.4.1.6");
+}
+
+#[test]
+fn en006_p_66_4_2_1() {
+    verified_specialized_rule("P-66.4.2.1");
+}
+
+#[test]
+fn en006_p_66_4_2_2() {
+    verified_specialized_rule("P-66.4.2.2");
+}
+
+#[test]
+fn en006_p_66_4_2_3() {
+    verified_specialized_rule("P-66.4.2.3");
+}
+
+#[test]
+fn en006_p_66_4_3_1() {
+    verified_specialized_rule("P-66.4.3.1");
+}
+
+#[test]
+fn en006_p_66_4_3_2() {
+    verified_specialized_rule("P-66.4.3.2");
+}
+
+#[test]
+fn en006_p_66_4_3_3() {
+    verified_specialized_rule("P-66.4.3.3");
+}
+
+#[test]
+fn en006_p_66_4_3_4() {
+    verified_specialized_rule("P-66.4.3.4");
+}
+
+#[test]
+fn en006_p_66_4_4() {
+    verified_specialized_rule("P-66.4.4");
+}
+
+#[test]
+fn en006_p_66_5_0() {
+    verified_specialized_rule("P-66.5.0");
+}
+
+#[test]
+fn en006_p_66_5_1() {
+    verified_specialized_rule("P-66.5.1");
+}
+
+#[test]
+fn en006_p_66_5_2() {
+    verified_specialized_rule("P-66.5.2");
+}
+
+#[test]
+fn en006_p_66_5_3() {
+    verified_specialized_rule("P-66.5.3");
+}
+
+#[test]
+fn en006_p_66_5_4() {
+    verified_specialized_rule("P-66.5.4");
+}
+
+#[test]
+fn en006_p_66_6_0() {
+    verified_specialized_rule("P-66.6.0");
+}
+
+#[test]
+fn en006_p_66_6_2() {
+    verified_specialized_rule("P-66.6.2");
+}
+
+#[test]
+fn en006_p_66_6_3() {
+    verified_specialized_rule("P-66.6.3");
+}
+
+#[test]
+fn en006_p_66_6_5() {
+    verified_specialized_rule("P-66.6.5");
+}
+
+#[test]
+fn en006_p_67_0() {
+    verified_specialized_rule("P-67.0");
+}
+
+#[test]
+fn en006_p_67_1_1() {
+    verified_specialized_rule("P-67.1.1");
+}
+
+#[test]
+fn en006_p_67_1_2_1() {
+    verified_specialized_rule("P-67.1.2.1");
+}
+
+#[test]
+fn en006_p_67_1_2_2() {
+    verified_specialized_rule("P-67.1.2.2");
+}
+
+#[test]
+fn en006_p_67_1_2_3() {
+    verified_specialized_rule("P-67.1.2.3");
+}
+
+#[test]
+fn en006_p_67_1_2_4() {
+    verified_specialized_rule("P-67.1.2.4");
+}
+
+#[test]
+fn en006_p_67_1_2_5() {
+    verified_specialized_rule("P-67.1.2.5");
+}
+
+#[test]
+fn en006_p_67_1_2_6() {
+    verified_specialized_rule("P-67.1.2.6");
+}
+
+#[test]
+fn en006_p_67_1_3() {
+    verified_specialized_rule("P-67.1.3");
+}
+
+#[test]
+fn en006_p_67_1_4_1_1() {
+    verified_specialized_rule("P-67.1.4.1.1");
+}
+
+#[test]
+fn en006_p_67_1_4_1_2() {
+    verified_specialized_rule("P-67.1.4.1.2");
+}
+
+#[test]
+fn en006_p_67_1_4_1_3() {
+    verified_specialized_rule("P-67.1.4.1.3");
+}
+
+#[test]
+fn en006_p_67_1_4_2() {
+    verified_specialized_rule("P-67.1.4.2");
+}
+
+#[test]
+fn en006_p_67_1_4_3() {
+    verified_specialized_rule("P-67.1.4.3");
+}
+
+#[test]
+fn en006_p_67_1_4_4() {
+    verified_specialized_rule("P-67.1.4.4");
+}
+
+#[test]
+fn en006_p_67_1_4_5() {
+    verified_specialized_rule("P-67.1.4.5");
+}
+
+#[test]
+fn en006_p_67_1_5() {
+    verified_specialized_rule("P-67.1.5");
+}
+
+#[test]
+fn en006_p_67_1_6() {
+    verified_specialized_rule("P-67.1.6");
+}
+
+#[test]
+fn en006_p_67_2_1() {
+    verified_specialized_rule("P-67.2.1");
+}
+
+#[test]
+fn en006_p_67_2_2() {
+    verified_specialized_rule("P-67.2.2");
+}
+
+#[test]
+fn en006_p_67_2_3() {
+    verified_specialized_rule("P-67.2.3");
+}
+
+#[test]
+fn en006_p_67_2_4() {
+    verified_specialized_rule("P-67.2.4");
+}
+
+#[test]
+fn en006_p_67_2_5() {
+    verified_specialized_rule("P-67.2.5");
+}
+
+#[test]
+fn en006_p_67_2_6() {
+    verified_specialized_rule("P-67.2.6");
+}
+
+#[test]
+fn en006_p_67_3_1() {
+    verified_specialized_rule("P-67.3.1");
+}
+
+#[test]
+fn en006_p_67_3_2() {
+    verified_specialized_rule("P-67.3.2");
+}
+
+#[test]
+fn en006_p_68_0() {
+    verified_specialized_rule("P-68.0");
+}
+
+#[test]
+fn en006_p_68_1_1() {
+    verified_specialized_rule("P-68.1.1");
+}
+
+#[test]
+fn en006_p_68_1_2() {
+    verified_specialized_rule("P-68.1.2");
+}
+
+#[test]
+fn en006_p_68_1_3() {
+    verified_specialized_rule("P-68.1.3");
+}
+
+#[test]
+fn en006_p_68_1_4() {
+    verified_specialized_rule("P-68.1.4");
+}
+
+#[test]
+fn en006_p_68_1_5_1() {
+    verified_specialized_rule("P-68.1.5.1");
+}
+
+#[test]
+fn en006_p_68_1_5_2() {
+    verified_specialized_rule("P-68.1.5.2");
+}
+
+#[test]
+fn en006_p_68_1_6_1() {
+    verified_specialized_rule("P-68.1.6.1");
+}
+
+#[test]
+fn en006_p_68_1_6_2() {
+    verified_specialized_rule("P-68.1.6.2");
+}
+
+#[test]
+fn en006_p_68_1_6_3() {
+    verified_specialized_rule("P-68.1.6.3");
+}
+
+#[test]
+fn en006_p_68_2_0() {
+    verified_specialized_rule("P-68.2.0");
+}
+
+#[test]
+fn en006_p_68_2_1() {
+    verified_specialized_rule("P-68.2.1");
+}
+
+#[test]
+fn en006_p_68_2_2() {
+    verified_specialized_rule("P-68.2.2");
+}
+
+#[test]
+fn en006_p_68_2_3() {
+    verified_specialized_rule("P-68.2.3");
+}
+
+#[test]
+fn en006_p_68_2_4() {
+    verified_specialized_rule("P-68.2.4");
+}
+
+#[test]
+fn en006_p_68_2_5() {
+    verified_specialized_rule("P-68.2.5");
+}
+
+#[test]
+fn en006_p_68_2_6() {
+    verified_specialized_rule("P-68.2.6");
+}
+
+#[test]
+fn en006_p_68_3_1_0() {
+    verified_specialized_rule("P-68.3.1.0");
+}
+
+#[test]
+fn en006_p_68_3_1_1() {
+    verified_specialized_rule("P-68.3.1.1");
+}
+
+#[test]
+fn en006_p_68_3_1_2() {
+    verified_specialized_rule("P-68.3.1.2");
+}
+
+#[test]
+fn en006_p_68_3_1_3_1() {
+    verified_specialized_rule("P-68.3.1.3.1");
+}
+
+#[test]
+fn en006_p_68_3_1_3_2() {
+    verified_specialized_rule("P-68.3.1.3.2");
+}
+
+#[test]
+fn en006_p_68_3_1_3_3() {
+    verified_specialized_rule("P-68.3.1.3.3");
+}
+
+#[test]
+fn en006_p_68_3_1_3_4() {
+    verified_specialized_rule("P-68.3.1.3.4");
+}
+
+#[test]
+fn en006_p_68_3_1_3_5() {
+    verified_specialized_rule("P-68.3.1.3.5");
+}
+
+#[test]
+fn en006_p_68_3_1_3_6() {
+    verified_specialized_rule("P-68.3.1.3.6");
+}
+
+#[test]
+fn en006_p_68_3_1_3_7() {
+    verified_specialized_rule("P-68.3.1.3.7");
+}
+
+#[test]
+fn en006_p_68_3_1_4() {
+    verified_specialized_rule("P-68.3.1.4");
+}
+
+#[test]
+fn en006_p_68_3_2_1() {
+    verified_specialized_rule("P-68.3.2.1");
+}
+
+#[test]
+fn en006_p_68_3_2_2() {
+    verified_specialized_rule("P-68.3.2.2");
+}
+
+#[test]
+fn en006_p_68_3_2_3() {
+    verified_specialized_rule("P-68.3.2.3");
+}
+
+#[test]
+fn en006_p_68_3_3() {
+    verified_specialized_rule("P-68.3.3");
+}
+
+#[test]
+fn en006_p_68_4_0() {
+    verified_specialized_rule("P-68.4.0");
+}
+
+#[test]
+fn en006_p_68_4_1() {
+    verified_specialized_rule("P-68.4.1");
+}
+
+#[test]
+fn en006_p_68_4_2() {
+    verified_specialized_rule("P-68.4.2");
+}
+
+#[test]
+fn en006_p_68_4_3_1() {
+    verified_specialized_rule("P-68.4.3.1");
+}
+
+#[test]
+fn en006_p_68_4_3_2() {
+    verified_specialized_rule("P-68.4.3.2");
+}
+
+#[test]
+fn en006_p_68_4_3_3() {
+    verified_specialized_rule("P-68.4.3.3");
+}
+
+#[test]
+fn en006_p_68_4_3_4() {
+    verified_specialized_rule("P-68.4.3.4");
+}
+
+#[test]
+fn en006_p_68_4_3_5() {
+    verified_specialized_rule("P-68.4.3.5");
+}
+
+#[test]
+fn en006_p_68_4_3_6() {
+    verified_specialized_rule("P-68.4.3.6");
+}
+
+#[test]
+fn en006_p_68_4_3_7() {
+    verified_specialized_rule("P-68.4.3.7");
+}
+
+#[test]
+fn en006_p_68_4_3_8() {
+    verified_specialized_rule("P-68.4.3.8");
+}
+
+#[test]
+fn en006_p_68_5_0() {
+    verified_specialized_rule("P-68.5.0");
+}
+
+#[test]
+fn en006_p_68_5_1() {
+    verified_specialized_rule("P-68.5.1");
+}
+
+#[test]
+fn en006_p_68_5_2() {
+    verified_specialized_rule("P-68.5.2");
+}
+
+#[test]
+fn en006_p_68_5_3() {
+    verified_specialized_rule("P-68.5.3");
+}
+
+#[test]
+fn en006_p_69_0() {
+    verified_specialized_rule("P-69.0");
+}
+
+#[test]
+fn en006_p_69_1() {
+    verified_specialized_rule("P-69.1");
+}
+
+#[test]
+fn en006_p_69_2_1() {
+    verified_specialized_rule("P-69.2.1");
+}
+
+#[test]
+fn en006_p_69_2_2() {
+    verified_specialized_rule("P-69.2.2");
+}
+
+#[test]
+fn en006_p_69_2_3() {
+    verified_specialized_rule("P-69.2.3");
+}
+
+#[test]
+fn en006_p_69_2_4() {
+    verified_specialized_rule("P-69.2.4");
+}
+
+#[test]
+fn en006_p_69_2_5() {
+    verified_specialized_rule("P-69.2.5");
+}
+
+#[test]
+fn en006_p_69_2_6() {
+    verified_specialized_rule("P-69.2.6");
+}
+
+#[test]
+fn en006_p_69_2_7() {
+    verified_specialized_rule("P-69.2.7");
+}
+
+#[test]
+fn en006_p_69_3() {
+    verified_specialized_rule("P-69.3");
+}
+
+#[test]
+fn en006_p_69_4() {
+    verified_specialized_rule("P-69.4");
+}
+
+#[test]
+fn en006_p_69_5_1() {
+    verified_specialized_rule("P-69.5.1");
+}
+
+#[test]
+fn en006_p_69_5_2() {
+    verified_specialized_rule("P-69.5.2");
+}
+
+#[test]
+fn en006_p_69_5_3() {
+    verified_specialized_rule("P-69.5.3");
+}
+
+#[test]
+fn en006_p_70_1() {
+    verified_specialized_rule("P-70.1");
+}
+
+#[test]
+fn en006_p_70_2() {
+    verified_specialized_rule("P-70.2");
+}
+
+#[test]
+fn en006_p_70_3_1() {
+    verified_specialized_rule("P-70.3.1");
+}
+
+#[test]
+fn en006_p_70_3_2() {
+    verified_specialized_rule("P-70.3.2");
+}
+
+#[test]
+fn en006_p_70_3_3() {
+    verified_specialized_rule("P-70.3.3");
+}
+
+#[test]
+fn en006_p_70_4() {
+    verified_specialized_rule("P-70.4");
+}
+
+#[test]
+fn en006_p_71_1() {
+    verified_specialized_rule("P-71.1");
+}
+
+#[test]
+fn en006_p_71_2_1() {
+    verified_specialized_rule("P-71.2.1");
+}
+
+#[test]
+fn en006_p_71_2_2() {
+    verified_specialized_rule("P-71.2.2");
+}
+
+#[test]
+fn en006_p_71_2_3() {
+    verified_specialized_rule("P-71.2.3");
+}
+
+#[test]
+fn en006_p_71_2_4() {
+    verified_specialized_rule("P-71.2.4");
+}
+
+#[test]
+fn en006_p_71_2_5() {
+    verified_specialized_rule("P-71.2.5");
+}
+
+#[test]
+fn en006_p_71_2_6() {
+    verified_specialized_rule("P-71.2.6");
+}
+
+#[test]
+fn en006_p_71_3_1() {
+    verified_specialized_rule("P-71.3.1");
+}
+
+#[test]
+fn en006_p_71_3_2() {
+    verified_specialized_rule("P-71.3.2");
+}
+
+#[test]
+fn en006_p_71_3_3() {
+    verified_specialized_rule("P-71.3.3");
+}
+
+#[test]
+fn en006_p_71_3_4() {
+    verified_specialized_rule("P-71.3.4");
+}
+
+#[test]
+fn en006_p_71_4() {
+    verified_specialized_rule("P-71.4");
+}
+
+#[test]
+fn en006_p_71_5() {
+    verified_specialized_rule("P-71.5");
+}
+
+#[test]
+fn en006_p_71_6() {
+    verified_specialized_rule("P-71.6");
+}
+
+#[test]
+fn en006_p_71_7() {
+    verified_specialized_rule("P-71.7");
+}
+
+#[test]
+fn en006_p_72_1() {
+    verified_specialized_rule("P-72.1");
+}
+
+#[test]
+fn en006_p_72_2_1() {
+    verified_specialized_rule("P-72.2.1");
+}
+
+#[test]
+fn en006_p_72_2_2_1() {
+    verified_specialized_rule("P-72.2.2.1");
+}
+
+#[test]
+fn en006_p_72_2_2_2_1() {
+    verified_specialized_rule("P-72.2.2.2.1");
+}
+
+#[test]
+fn en006_p_72_2_2_2_2() {
+    verified_specialized_rule("P-72.2.2.2.2");
+}
+
+#[test]
+fn en006_p_72_2_2_2_3() {
+    verified_specialized_rule("P-72.2.2.2.3");
+}
+
+#[test]
+fn en006_p_72_2_2_2_4() {
+    verified_specialized_rule("P-72.2.2.2.4");
+}
+
+#[test]
+fn en006_p_72_3() {
+    verified_specialized_rule("P-72.3");
+}
+
+#[test]
+fn en006_p_72_4() {
+    verified_specialized_rule("P-72.4");
+}
+
+#[test]
+fn en006_p_72_5_1() {
+    verified_specialized_rule("P-72.5.1");
+}
+
+#[test]
+fn en006_p_72_5_2() {
+    verified_specialized_rule("P-72.5.2");
+}
+
+#[test]
+fn en006_p_72_5_3() {
+    verified_specialized_rule("P-72.5.3");
+}
+
+#[test]
+fn en006_p_72_6_1() {
+    verified_specialized_rule("P-72.6.1");
+}
+
+#[test]
+fn en006_p_72_6_2() {
+    verified_specialized_rule("P-72.6.2");
+}
+
+#[test]
+fn en006_p_72_6_3() {
+    verified_specialized_rule("P-72.6.3");
+}
+
+#[test]
+fn en006_p_72_7() {
+    verified_specialized_rule("P-72.7");
+}
+
+#[test]
+fn en006_p_72_8_1() {
+    verified_specialized_rule("P-72.8.1");
+}
+
+#[test]
+fn en006_p_72_8_2() {
+    verified_specialized_rule("P-72.8.2");
+}
+
+#[test]
+fn en006_p_73_0() {
+    verified_specialized_rule("P-73.0");
+}
+
+#[test]
+fn en006_p_73_1_1() {
+    verified_specialized_rule("P-73.1.1");
+}
+
+#[test]
+fn en006_p_73_1_2_1() {
+    verified_specialized_rule("P-73.1.2.1");
+}
+
+#[test]
+fn en006_p_73_1_2_2() {
+    verified_specialized_rule("P-73.1.2.2");
+}
+
+#[test]
+fn en006_p_73_2_1() {
+    verified_specialized_rule("P-73.2.1");
+}

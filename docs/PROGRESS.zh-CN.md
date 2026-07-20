@@ -9,7 +9,7 @@
 当前总进度：
 
 ```text
-Blue Book 2013 V3：572 / 1098 = 52.095% evidence-v2 双向完整验收
+Blue Book 2013 V3：772 / 1098 = 70.310% evidence-v2 双向完整验收
   evidence-v1/历史完成声明：511 / 1098
   已升级为 evidence-v2：111 / 511
   历史完成声明待重审：199 / 1098

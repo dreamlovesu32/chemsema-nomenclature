@@ -1,0 +1,469 @@
+{
+  "schema": "chemsema-nomenclature/normative-batch/1",
+  "id": "en-007-p73-p82-high-order-51",
+  "language": "en",
+  "document": "IUPAC Blue Book 2013 V3",
+  "baselineUnmappedDenominator": 326,
+  "target": "Continue strict verification beyond the active en-006 batch into cations, zwitterions, radical ions, salts, and isotope nomenclature.",
+  "sections": [
+    {
+      "order": 1,
+      "id": "P-73.2.2.1",
+      "workstream": "chapter-7",
+      "title": "Cationic centers in parent hydrides",
+      "sourcePdfPage": 814,
+      "researchPdfPage": 814,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 2,
+      "id": "P-73.2.2.2",
+      "workstream": "chapter-7",
+      "title": "‘Added indicated hydrogen’",
+      "sourcePdfPage": 814,
+      "researchPdfPage": 814,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 3,
+      "id": "P-73.2.2.3",
+      "workstream": "chapter-7",
+      "title": "Diazonium ions",
+      "sourcePdfPage": 814,
+      "researchPdfPage": 814,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 4,
+      "id": "P-73.2.3",
+      "workstream": "chapter-7",
+      "title": "Cationic centers on characteristic groups",
+      "sourcePdfPage": 814,
+      "researchPdfPage": 814,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 5,
+      "id": "P-73.3.1",
+      "workstream": "chapter-7",
+      "title": "Application of the λ-convention with the suffix ‘ylium’",
+      "sourcePdfPage": 819,
+      "researchPdfPage": 819,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 6,
+      "id": "P-73.3.2",
+      "workstream": "chapter-7",
+      "title": "Retained names",
+      "sourcePdfPage": 820,
+      "researchPdfPage": 820,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 7,
+      "id": "P-73.4",
+      "workstream": "chapter-7",
+      "title": "Skeletal Replacement (‘a’) Nomenclature for Cations",
+      "sourcePdfPage": 819,
+      "researchPdfPage": 819,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 8,
+      "id": "P-73.5.1",
+      "workstream": "chapter-7",
+      "title": "Assemblies of parent cations",
+      "sourcePdfPage": 823,
+      "researchPdfPage": 823,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 9,
+      "id": "P-73.5.2",
+      "workstream": "chapter-7",
+      "title": "‘Ium’ and ‘ylium’ centers in the same parent hydride",
+      "sourcePdfPage": 823,
+      "researchPdfPage": 823,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 10,
+      "id": "P-73.5.3",
+      "workstream": "chapter-7",
+      "title": "Cationic characteristic groups on parent cations",
+      "sourcePdfPage": 823,
+      "researchPdfPage": 823,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 11,
+      "id": "P-73.6",
+      "workstream": "chapter-7",
+      "title": "Cationic Prefix Names",
+      "sourcePdfPage": 825,
+      "researchPdfPage": 825,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 12,
+      "id": "P-73.7",
+      "workstream": "chapter-7",
+      "title": "Choice of a Parent Structure",
+      "sourcePdfPage": 826,
+      "researchPdfPage": 826,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 13,
+      "id": "P-73.8.1",
+      "workstream": "chapter-7",
+      "title": "The suffix ‘-ylium’ is preferred to the suffix ‘-ium’ with a parent hydride modified by the λ-convention",
+      "sourcePdfPage": 827,
+      "researchPdfPage": 827,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 14,
+      "id": "P-73.8.2",
+      "workstream": "chapter-7",
+      "title": "The suffix ‘ium’ is preferred to the suffix ‘ylium’ with a parent hydride modified by the λ-convention",
+      "sourcePdfPage": 826,
+      "researchPdfPage": 826,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 15,
+      "id": "P-74.0",
+      "workstream": "chapter-7",
+      "title": "Introduction",
+      "sourcePdfPage": 828,
+      "researchPdfPage": 828,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 16,
+      "id": "P-74.1.1",
+      "workstream": "chapter-7",
+      "title": "Ionic centers in the same parent structure",
+      "sourcePdfPage": 828,
+      "researchPdfPage": 828,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 17,
+      "id": "P-74.1.2",
+      "workstream": "chapter-7",
+      "title": "Zwitterionic compounds with at least one ionic center on a",
+      "sourcePdfPage": 829,
+      "researchPdfPage": 829,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 18,
+      "id": "P-74.1.3",
+      "workstream": "chapter-7",
+      "title": "Anionic and cationic centers on different parent structures",
+      "sourcePdfPage": 829,
+      "researchPdfPage": 829,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 19,
+      "id": "P-74.2.1.1",
+      "workstream": "chapter-7",
+      "title": "‘Ylides’",
+      "sourcePdfPage": 830,
+      "researchPdfPage": 830,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 20,
+      "id": "P-74.2.1.2",
+      "workstream": "chapter-7",
+      "title": "Amine oxides, imine oxides, and their chalcogen analogues",
+      "sourcePdfPage": 831,
+      "researchPdfPage": 831,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 21,
+      "id": "P-74.2.1.3",
+      "workstream": "chapter-7",
+      "title": "Amine imides",
+      "sourcePdfPage": 831,
+      "researchPdfPage": 831,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 22,
+      "id": "P-74.2.1.4",
+      "workstream": "chapter-7",
+      "title": "Phosphine oxides and chalcogen analogues",
+      "sourcePdfPage": 832,
+      "researchPdfPage": 832,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 23,
+      "id": "P-74.2.1.5",
+      "workstream": "chapter-7",
+      "title": "Phosphine imides",
+      "sourcePdfPage": 832,
+      "researchPdfPage": 832,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 24,
+      "id": "P-74.2.2.1",
+      "workstream": "chapter-7",
+      "title": "Allyl type compounds with delocalized general structure",
+      "sourcePdfPage": 832,
+      "researchPdfPage": 832,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 25,
+      "id": "P-74.2.2.2",
+      "workstream": "chapter-7",
+      "title": "The propargyl (propynyl) type including compounds with canonical resonance forms",
+      "sourcePdfPage": 832,
+      "researchPdfPage": 832,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 26,
+      "id": "P-74.2.2.3",
+      "workstream": "chapter-7",
+      "title": "The carbene type including compounds having with canonical resonance forms",
+      "sourcePdfPage": 832,
+      "researchPdfPage": 832,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 27,
+      "id": "P-74.2.3",
+      "workstream": "chapter-7",
+      "title": "Dipolar substituent groups",
+      "sourcePdfPage": 830,
+      "researchPdfPage": 830,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 28,
+      "id": "P-75.1",
+      "workstream": "chapter-7",
+      "title": "Radical Ions Formed by the Addition or Removal of of Electrons",
+      "sourcePdfPage": 837,
+      "researchPdfPage": 837,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 29,
+      "id": "P-75.2.1",
+      "workstream": "chapter-7",
+      "title": "Examples of radical anions",
+      "sourcePdfPage": 838,
+      "researchPdfPage": 838,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 30,
+      "id": "P-75.2.2",
+      "workstream": "chapter-7",
+      "title": "Examples of radical cations",
+      "sourcePdfPage": 838,
+      "researchPdfPage": 838,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 31,
+      "id": "P-75.2.3",
+      "workstream": "chapter-7",
+      "title": "Examples of zwitterionic radical ions",
+      "sourcePdfPage": 839,
+      "researchPdfPage": 839,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 32,
+      "id": "P-75.2.4",
+      "workstream": "chapter-7",
+      "title": "‘Added indicated hydrogen’",
+      "sourcePdfPage": 839,
+      "researchPdfPage": 839,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 33,
+      "id": "P-75.3.1",
+      "workstream": "chapter-7",
+      "title": "Radical ions on ionic suffix groups",
+      "sourcePdfPage": 840,
+      "researchPdfPage": 840,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 34,
+      "id": "P-75.3.2",
+      "workstream": "chapter-7",
+      "title": "Radical ions other than those named by using ionic suffix groups",
+      "sourcePdfPage": 840,
+      "researchPdfPage": 840,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 35,
+      "id": "P-75.4",
+      "workstream": "chapter-7",
+      "title": "Ionic and Radical Centers in Different Parent Structures",
+      "sourcePdfPage": 837,
+      "researchPdfPage": 837,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 36,
+      "id": "P-76.1",
+      "workstream": "chapter-7",
+      "title": "Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants",
+      "sourcePdfPage": 841,
+      "researchPdfPage": 841,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 37,
+      "id": "P-77.1.1",
+      "workstream": "chapter-7",
+      "title": "Preferred IUPAC names for salts of organic bases are binary names",
+      "sourcePdfPage": 841,
+      "researchPdfPage": 841,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 38,
+      "id": "P-77.1.2",
+      "workstream": "chapter-7",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for monosalts of di- or polyamines",
+      "sourcePdfPage": 842,
+      "researchPdfPage": 842,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 39,
+      "id": "P-77.1.3",
+      "workstream": "chapter-7",
+      "title": "Traditional methods of naming salts of organic base when",
+      "sourcePdfPage": 842,
+      "researchPdfPage": 842,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 40,
+      "id": "P-77.2.1",
+      "workstream": "chapter-7",
+      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "sourcePdfPage": 842,
+      "researchPdfPage": 842,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 41,
+      "id": "P-77.2.2",
+      "workstream": "chapter-7",
+      "title": "Substitutive nomenclature is used to derive IUPAC preferred names for monosalts of polyhydroxy compounds",
+      "sourcePdfPage": 842,
+      "researchPdfPage": 842,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 42,
+      "id": "P-77.3.1",
+      "workstream": "chapter-7",
+      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "sourcePdfPage": 842,
+      "researchPdfPage": 842,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 43,
+      "id": "P-77.3.2",
+      "workstream": "chapter-7",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for",
+      "sourcePdfPage": 843,
+      "researchPdfPage": 843,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 44,
+      "id": "P-80",
+      "workstream": "chapter-8",
+      "title": "Introduction",
+      "sourcePdfPage": 844,
+      "researchPdfPage": 844,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 45,
+      "id": "P-81.1",
+      "workstream": "chapter-8",
+      "title": "Nuclide Symbols",
+      "sourcePdfPage": 844,
+      "researchPdfPage": 844,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 46,
+      "id": "P-81.2",
+      "workstream": "chapter-8",
+      "title": "Atomic Symbols",
+      "sourcePdfPage": 844,
+      "researchPdfPage": 844,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 47,
+      "id": "P-81.3",
+      "workstream": "chapter-8",
+      "title": "Names for Hydrogen Atoms and Ions",
+      "sourcePdfPage": 844,
+      "researchPdfPage": 844,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 48,
+      "id": "P-81.4",
+      "workstream": "chapter-8",
+      "title": "Isotopically Unmodified Compounds",
+      "sourcePdfPage": 845,
+      "researchPdfPage": 845,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 49,
+      "id": "P-81.5",
+      "workstream": "chapter-8",
+      "title": "Isotopically Modified Compounds",
+      "sourcePdfPage": 845,
+      "researchPdfPage": 845,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 50,
+      "id": "P-82.0",
+      "workstream": "chapter-8",
+      "title": "Introduction",
+      "sourcePdfPage": 845,
+      "researchPdfPage": 845,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 51,
+      "id": "P-82.1",
+      "workstream": "chapter-8",
+      "title": "Formulas",
+      "sourcePdfPage": 845,
+      "researchPdfPage": 845,
+      "evidenceStatus": "verified"
+    }
+  ]
+}
