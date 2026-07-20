@@ -1,28 +1,34 @@
-# Blue Book 宏任务 03 收口报告：P-63 hydroxy compounds, ethers, peroxides, and chalcogen analogues
+# Blue Book 宏任务 03 撤回的收口报告：P-63 hydroxy compounds, ethers, peroxides, and chalcogen analogues
 
 日期：2026-07-20
 
-## 结论
+## 更正结论
 
-宏任务 03 已收口，但不是 P-63 全章 strict evidence-v2 完成。
+这份文件原本把 Macro 03 写成“已收口”。该口径已经撤回，不能作为“任务3完成”的依据。
 
-本任务先把 12 个 classifier-only / topic-routing 的 P-63 历史 strict claims 降级，然后保留并扩展真实 public API 切片。当前状态：
+用户指出得对：任务3原定义是 P-63 全章完成，而不是一次 partial public API / audit pass。因此当前真实状态是：
 
 ```text
+任务3 / Macro 03：open / in-progress
 P-63 strict evidence-v2：0/21
 P-63 partial public API：5/21
 全书 strict evidence-v2：747/1098 = 68.033%
 ```
 
-这次没有新增 strict evidence-v2 leaf。原因是 P-63 每个 leaf 都跨 retained names、phenols/enols/ynols、ethers、peroxides、chalcogen analogues、cyclic systems、salts 或 polyfunctional priority 等更大结构能力；当前新增实现是可测试子域，不满足 whole-leaf 标准。
+上一版所谓“closeout”的有效部分只有两点：
+
+1. 旧账中 12 个 classifier-only / topic-routing 的 P-63 strict claims 被正确降级。
+2. 新增了一个真实但很窄的 P-63.2.4 简单系统醚 public API 子域。
+
+这两点都不等于 P-63 全章完成。
 
 ## 本轮实际新增实现
 
 新增 P-63.2.4 简单系统醚 public API 切片：
 
-- methoxymethane
-- methoxyethane
-- ethoxyethane
+- `methoxymethane`
+- `methoxyethane`
+- `ethoxyethane`
 
 覆盖能力：
 
@@ -32,7 +38,7 @@ P-63 partial public API：5/21
 - `name_to_structure`
 - 图同构 roundtrip
 - 存储顺序不变性
-- 非规范/过时/超域名称拒绝，例如 `ethoxymethane`、`dimethyl ether`、`diethyl ether`、`1-methoxypropane`
+- 非规范、过时或超域名称拒绝，例如 `ethoxymethane`、`dimethyl ether`、`diethyl ether`、`1-methoxypropane`
 
 这只是 P-63.2.4 的中性简单无环 ether 子域，不覆盖 retained ether names、cyclic ethers、polyethers、branched/longer alkyl ethers、unsaturated ethers 或 chalcogen analogues。
 
@@ -44,7 +50,7 @@ P-63 partial public API：5/21
 - P-63.2.4：简单中性无环 systematic ether 切片。
 - P-63.7：简单中性无环 polyol 切片。
 
-## P-63 leaf 收口状态
+## P-63 当前 leaf 状态
 
 | leaf | 状态 | 说明 |
 | --- | --- | --- |
@@ -70,17 +76,14 @@ P-63 partial public API：5/21
 | P-63.8.2 | blocked | cyclic salts 需要 heterocycle + salt routing。 |
 | P-63.8.3 | blocked | partial salts 需要 stoichiometry、ion、site-specific representation。 |
 
-## 后续依赖
+## 进入任务4前的规则
 
-- Macro 04：carbonyl 与 senior characteristic group，用于完整 hydroxy prefix priority。
-- Macro 08：main-group/chalcogen parent hydrides、valence、functional replacement。
-- Macro 10：charge/ion naming，用于 salts、sulfoxides/sulfones 和 ionic forms。
-- Macro 12：multicomponent salts/adducts。
-- Macro 16：retained-name eligibility、phenol/enol/ynol routing、parent selection、general priority。
-- Macro 19：multiplicative nomenclature、polyethers、polyfunctional assembly。
+Macro 03 已重新打开。除非用户明确改变任务定义，否则不能把任务4作为下一个主任务启动。
 
-## 后续规则
+后续必须继续推进 P-63，直到：
 
-Macro 03 不应继续用零散微切片反复打开。后续只有当某个依赖宏任务交付了对应架构，并且某个 P-63 leaf 能一次满足 whole-leaf evidence-v2 标准时，才回到 P-63 升级 strict。
+1. P-63 达到 21/21 strict evidence-v2；或
+2. 用户明确改变任务3定义；或
+3. 某些 leaf 因当前结构模型或规范冲突暂时无法完成，并被记录为真正 blocker。
 
-这轮的价值不是把数字做漂亮，而是让任务 3 变成可信的研发边界：哪里能跑，哪里不能跑，为什么不能跑，全部写到账本里。
+partial slices 必须继续标为 partial，不能再被包装成任务完成。
