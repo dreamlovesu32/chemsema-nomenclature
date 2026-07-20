@@ -207,8 +207,8 @@
       "id": "P-61.7",
       "sourcePdfPages": [506],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -216,14 +216,14 @@
         "negative": ["A diazo =N2 compound must not be named as azido."],
         "boundary": ["An azido compound with a senior sulfonic-acid suffix should keep azido as prefix and preserve suffix seniority."]
       },
-      "blockers": ["Azide graph recognition, public naming, and inverse parser are not implemented."]
+      "blockers": ["A minimal methane/benzene azido public API slice is implemented and tested, but locanted parents, multiple prefixes, senior suffix contexts, and the whole P-61.7 leaf remain incomplete."]
     },
     {
       "id": "P-61.8",
       "sourcePdfPages": [506, 507],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -231,14 +231,14 @@
         "negative": ["Functional-class output such as alkyl isocyanate must not be emitted as the preferred IUPAC name."],
         "boundary": ["Thio/seleno/telluro analogues should insert the replacement infix after iso and keep senior acid-pseudohalide exceptions separate."]
       },
-      "blockers": ["Isocyanato and chalcogen analogue graph patterns, replacement infixes, and seniority exceptions are not implemented."]
+      "blockers": ["A minimal methane/benzene isocyanato public API slice is implemented and tested, but locanted parents, multiple prefixes, chalcogen analogues, acid-pseudohalide exceptions, and the whole P-61.8 leaf remain incomplete."]
     },
     {
       "id": "P-61.9",
       "sourcePdfPages": [507],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -246,7 +246,7 @@
         "negative": ["Functional-class output such as aryl isocyanide must not be emitted as the preferred IUPAC name."],
         "boundary": ["A molecule with a senior suffix and an isocyano group should keep isocyano as prefix while preserving suffix priority."]
       },
-      "blockers": ["Isocyano graph recognition and inverse parsing are not implemented."]
+      "blockers": ["A minimal methane/benzene isocyano public API slice is implemented and tested, but locanted parents, multiple prefixes, senior suffix contexts, and the whole P-61.9 leaf remain incomplete."]
     },
     {
       "id": "P-61.10",

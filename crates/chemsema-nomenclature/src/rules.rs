@@ -151,6 +151,21 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     ),
     verified_rule("en.iupac2013.p61.11.1", "P-61.11.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p61.11.2", "P-61.11.2", RuleDirection::Both),
+    rule(
+        "en.iupac2013.p61.7.azido-prefix",
+        "P-61.7",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p61.8.isocyanato-prefix",
+        "P-61.8",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p61.9.isocyano-prefix",
+        "P-61.9",
+        RuleDirection::Both,
+    ),
     verified_rule(
         "en.iupac2013.p61.3.4.haloform-retained",
         "P-61.3.4",
