@@ -7,19 +7,36 @@ use chemsema_nomenclature::{
 #[test]
 fn p61_7_azido_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.7", "azidomethane");
+    assert_p61_prefix_roundtrip("P-61.7", "azidoethane");
+    assert_p61_prefix_roundtrip("P-61.7", "1-azidopropane");
+    assert_p61_prefix_roundtrip("P-61.7", "2-azidopropane");
+    assert_p61_prefix_roundtrip("P-61.7", "1,2-diazidoethane");
     assert_p61_prefix_roundtrip("P-61.7", "azidobenzene");
 }
 
 #[test]
 fn p61_8_isocyanato_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.8", "isocyanatomethane");
+    assert_p61_prefix_roundtrip("P-61.8", "isocyanatoethane");
+    assert_p61_prefix_roundtrip("P-61.8", "2-isocyanatopropane");
+    assert_p61_prefix_roundtrip("P-61.8", "1,3-diisocyanatopropane");
     assert_p61_prefix_roundtrip("P-61.8", "isocyanatobenzene");
 }
 
 #[test]
 fn p61_9_isocyano_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.9", "isocyanomethane");
+    assert_p61_prefix_roundtrip("P-61.9", "isocyanoethane");
+    assert_p61_prefix_roundtrip("P-61.9", "2-isocyanopropane");
     assert_p61_prefix_roundtrip("P-61.9", "isocyanobenzene");
+}
+
+#[test]
+fn p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes() {
+    assert_p61_prefix_roundtrip("P-61.7", "1-azido-4-isocyanatobenzene");
+    assert_p61_prefix_roundtrip("P-61.8", "1-azido-4-isocyanatobenzene");
+    assert_p61_prefix_roundtrip("P-61.7", "1-azido-2-isocyanopropane");
+    assert_p61_prefix_roundtrip("P-61.9", "1-azido-2-isocyanopropane");
 }
 
 #[test]
@@ -28,6 +45,8 @@ fn p61_prefix_slice_rejects_adjacent_or_older_functional_class_names() {
     assert!(parse_p61_prefix_name("methyl azide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanate").is_err());
+    assert!(parse_p61_prefix_name("2-azidoethane").is_err());
+    assert!(parse_p61_prefix_name("2,1-diazidoethane").is_err());
 }
 
 #[test]

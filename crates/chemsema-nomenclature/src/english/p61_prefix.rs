@@ -5,6 +5,8 @@ use crate::graph::{
 };
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
+use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P61PrefixGroup {
     Azido,
@@ -38,6 +40,19 @@ impl P61PrefixGroup {
     }
 }
 
+#[derive(Debug, Clone)]
+struct AttachedPrefix {
+    group: P61PrefixGroup,
+    parent_carbon: usize,
+    group_atoms: Vec<usize>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct PrefixPlacement {
+    group: P61PrefixGroup,
+    locant: usize,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct P61PrefixNameParseResult {
     pub group: P61PrefixGroup,
@@ -65,21 +80,21 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
     }
 
     let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
-    let Some((group, parent_carbon, group_atoms)) = find_one_p61_prefix_group(graph, &indexed)?
-    else {
+    let groups = find_p61_prefix_groups(graph, &indexed)?;
+    if groups.is_empty() {
         return Err(unsupported(
             "no supported P-61.7/P-61.8/P-61.9 prefix group",
         ));
-    };
-    let parent = parent_graph_after_removing_group(graph, parent_carbon, &group_atoms)?;
-    let parent_name = name_hydrocarbon(&parent)?;
-    if !matches!(parent_name.name.as_str(), "methane" | "benzene") {
-        return Err(unsupported(
-            "only methane and benzene parents are covered by the first P-61 prefix public slice",
-        ));
     }
-    let name = format!("{}{}", group.prefix(), parent_name.name);
-    Ok(result(group, &name, parent_name.decisions))
+    let parent = parent_graph_after_removing_groups(graph, &groups)?;
+    let parent_name = name_hydrocarbon(&parent)?;
+    let placements = canonical_prefix_placements(&parent, &groups)?;
+    let name = format!(
+        "{}{}",
+        render_prefixes(&placements, &parent_name.name)?,
+        parent_name.name
+    );
+    Ok(result(&placements, &name, parent_name.decisions))
 }
 
 pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, NamingFailure> {
@@ -88,29 +103,19 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
             "P-61 prefix name has surrounding whitespace or is empty",
         ));
     }
-    let (group, parent_name) = [
-        P61PrefixGroup::Isocyanato,
-        P61PrefixGroup::Isocyano,
-        P61PrefixGroup::Azido,
-    ]
-    .into_iter()
-    .find_map(|group| name.strip_prefix(group.prefix()).map(|rest| (group, rest)))
-    .ok_or_else(|| unsupported("name does not start with azido, isocyanato, or isocyano"))?;
-    if !matches!(parent_name, "methane" | "benzene") {
-        return Err(unsupported(
-            "only methane and benzene parents are covered by the first P-61 prefix parser slice",
-        ));
-    }
+    let (prefix_text, parent_name) = split_prefix_parent(name)?;
+    let placements = parse_prefix_placements(prefix_text, parent_name)?;
     let parsed_parent = parse_hydrocarbon_name(parent_name)?;
-    let graph = attach_group_to_first_available_carbon(parsed_parent.graph, group)?;
+    let graph = attach_groups_to_parent(parsed_parent.graph, &placements)?;
     let named = name_p61_prefix_compound(&graph)?;
     if named.name != name {
-        return Err(invalid(
-            "P-61 prefix name is not canonical in the supported slice",
-        ));
+        return Err(invalid(format!(
+            "P-61 prefix name is not canonical in the supported slice; canonical form is {}",
+            named.name
+        )));
     }
     Ok(P61PrefixNameParseResult {
-        group,
+        group: placements[0].group,
         parent_name: parent_name.into(),
         graph,
         canonical_name: named.name,
@@ -118,10 +123,10 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
     })
 }
 
-fn find_one_p61_prefix_group(
+fn find_p61_prefix_groups(
     graph: &ChemicalGraphV1,
     indexed: &IndexedGraph,
-) -> Result<Option<(P61PrefixGroup, usize, Vec<usize>)>, NamingFailure> {
+) -> Result<Vec<AttachedPrefix>, NamingFailure> {
     let mut found = Vec::new();
     for (carbon, atom) in indexed.atoms.iter().enumerate() {
         if atom.atomic_number != 6 {
@@ -136,16 +141,15 @@ fn find_one_p61_prefix_group(
             if let Some((group, atoms)) =
                 match_group_from_attached_nitrogen(graph, indexed, carbon, neighbor)
             {
-                found.push((group, carbon, atoms));
+                found.push(AttachedPrefix {
+                    group,
+                    parent_carbon: carbon,
+                    group_atoms: atoms,
+                });
             }
         }
     }
-    if found.len() > 1 {
-        return Err(unsupported(
-            "multiple P-61 prefix groups need locants and prefix ordering before completion",
-        ));
-    }
-    Ok(found.pop())
+    Ok(found)
 }
 
 fn match_group_from_attached_nitrogen(
@@ -257,11 +261,16 @@ fn match_isocyano(
     }
 }
 
-fn parent_graph_after_removing_group(
+fn parent_graph_after_removing_groups(
     graph: &ChemicalGraphV1,
-    parent_carbon: usize,
-    group_atoms: &[usize],
+    groups: &[AttachedPrefix],
 ) -> Result<ChemicalGraphV1, NamingFailure> {
+    let group_atoms: std::collections::HashSet<usize> = groups
+        .iter()
+        .flat_map(|group| group.group_atoms.iter().copied())
+        .collect();
+    let parent_carbons: std::collections::HashSet<usize> =
+        groups.iter().map(|group| group.parent_carbon).collect();
     let group_ids: std::collections::HashSet<&str> = group_atoms
         .iter()
         .map(|index| graph.atoms[*index].id.as_str())
@@ -272,10 +281,14 @@ fn parent_graph_after_removing_group(
             continue;
         }
         let mut atom = atom.clone();
-        if index == parent_carbon {
+        let add_hydrogens = groups
+            .iter()
+            .filter(|group| group.parent_carbon == index)
+            .count() as u8;
+        if parent_carbons.contains(&index) {
             atom.implicit_hydrogens = atom
                 .implicit_hydrogens
-                .checked_add(1)
+                .checked_add(add_hydrogens)
                 .ok_or_else(|| invalid("parent carbon hydrogen count overflow"))?;
         }
         atoms.push(atom);
@@ -304,54 +317,60 @@ fn parent_graph_after_removing_group(
     })
 }
 
-fn attach_group_to_first_available_carbon(
+fn attach_groups_to_parent(
     mut graph: ChemicalGraphV1,
-    group: P61PrefixGroup,
+    placements: &[PrefixPlacement],
 ) -> Result<ChemicalGraphV1, NamingFailure> {
-    let attach_index = graph
-        .atoms
-        .iter()
-        .position(|atom| atom.atomic_number == 6 && atom.implicit_hydrogens > 0)
-        .ok_or_else(|| invalid("parent has no hydrogen available for P-61 prefix substitution"))?;
-    graph.atoms[attach_index].implicit_hydrogens -= 1;
-    let attach_id = graph.atoms[attach_index].id.clone();
-    let next = graph.atoms.len() + 1;
-    match group {
-        P61PrefixGroup::Azido => {
-            push_atom(&mut graph, next, 7, 0, 0);
-            push_atom(&mut graph, next + 1, 7, 1, 0);
-            push_atom(&mut graph, next + 2, 7, -1, 0);
-            push_bond(&mut graph, &attach_id, next, BondKind::Single);
-            push_bond(&mut graph, &format!("a{next}"), next + 1, BondKind::Double);
-            push_bond(
-                &mut graph,
-                &format!("a{}", next + 1),
-                next + 2,
-                BondKind::Double,
-            );
-        }
-        P61PrefixGroup::Isocyanato => {
-            push_atom(&mut graph, next, 7, 0, 0);
-            push_atom(&mut graph, next + 1, 6, 0, 0);
-            push_atom(&mut graph, next + 2, 8, 0, 0);
-            push_bond(&mut graph, &attach_id, next, BondKind::Single);
-            push_bond(&mut graph, &format!("a{next}"), next + 1, BondKind::Double);
-            push_bond(
-                &mut graph,
-                &format!("a{}", next + 1),
-                next + 2,
-                BondKind::Double,
-            );
-        }
-        P61PrefixGroup::Isocyano => {
-            push_atom(&mut graph, next, 7, 1, 0);
-            push_atom(&mut graph, next + 1, 6, -1, 0);
-            push_bond(&mut graph, &attach_id, next, BondKind::Single);
-            push_bond(&mut graph, &format!("a{next}"), next + 1, BondKind::Triple);
-        }
+    for placement in placements {
+        attach_group_to_parent(&mut graph, *placement)?;
     }
     graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
     Ok(graph)
+}
+
+fn attach_group_to_parent(
+    graph: &mut ChemicalGraphV1,
+    placement: PrefixPlacement,
+) -> Result<(), NamingFailure> {
+    if placement.locant == 0 || placement.locant > graph.atoms.len() {
+        return Err(invalid("P-61 prefix locant is outside the parent"));
+    }
+    let attach_index = placement.locant - 1;
+    if graph.atoms[attach_index].atomic_number != 6
+        || graph.atoms[attach_index].implicit_hydrogens == 0
+    {
+        return Err(invalid(
+            "parent locant has no hydrogen available for P-61 prefix substitution",
+        ));
+    }
+    graph.atoms[attach_index].implicit_hydrogens -= 1;
+    let attach_id = graph.atoms[attach_index].id.clone();
+    let next = graph.atoms.len() + 1;
+    match placement.group {
+        P61PrefixGroup::Azido => {
+            push_atom(graph, next, 7, 0, 0);
+            push_atom(graph, next + 1, 7, 1, 0);
+            push_atom(graph, next + 2, 7, -1, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+            push_bond(graph, &format!("a{}", next + 1), next + 2, BondKind::Double);
+        }
+        P61PrefixGroup::Isocyanato => {
+            push_atom(graph, next, 7, 0, 0);
+            push_atom(graph, next + 1, 6, 0, 0);
+            push_atom(graph, next + 2, 8, 0, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+            push_bond(graph, &format!("a{}", next + 1), next + 2, BondKind::Double);
+        }
+        P61PrefixGroup::Isocyano => {
+            push_atom(graph, next, 7, 1, 0);
+            push_atom(graph, next + 1, 6, -1, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Triple);
+        }
+    }
+    Ok(())
 }
 
 fn push_atom(
@@ -380,15 +399,25 @@ fn push_bond(graph: &mut ChemicalGraphV1, left: &str, right: usize, kind: BondKi
     });
 }
 
-fn result(group: P61PrefixGroup, name: &str, mut decisions: Vec<RuleDecision>) -> NamingResult {
-    decisions.push(RuleDecision {
-        rule_id: group.rule_id().into(),
-        source_section: group.section().into(),
-        summary: format!(
-            "used the {} prefix for the supported one-prefix simple-parent public API slice",
-            group.prefix()
-        ),
-    });
+fn result(
+    placements: &[PrefixPlacement],
+    name: &str,
+    mut decisions: Vec<RuleDecision>,
+) -> NamingResult {
+    let mut groups: Vec<P61PrefixGroup> =
+        placements.iter().map(|placement| placement.group).collect();
+    groups.sort_by_key(|group| group.prefix());
+    groups.dedup();
+    for group in groups {
+        decisions.push(RuleDecision {
+            rule_id: group.rule_id().into(),
+            source_section: group.section().into(),
+            summary: format!(
+                "used the {} prefix for the supported simple-parent public API slice",
+                group.prefix()
+            ),
+        });
+    }
     NamingResult {
         name: name.into(),
         language: NamingLanguage::English,
@@ -399,6 +428,322 @@ fn result(group: P61PrefixGroup, name: &str, mut decisions: Vec<RuleDecision>) -
             "This is a narrow public API subdomain for P-61.7/P-61.8/P-61.9 and is not whole-leaf completion.".into(),
         ],
     }
+}
+
+fn split_prefix_parent(name: &str) -> Result<(&str, &str), NamingFailure> {
+    if let Some(prefix_text) = name.strip_suffix("benzene") {
+        if !prefix_text.is_empty() {
+            return Ok((prefix_text, "benzene"));
+        }
+    }
+    let mut alkane_parents = (1..ALKANE_ROOTS.len())
+        .map(|carbons| format!("{}ane", ALKANE_ROOTS[carbons]))
+        .collect::<Vec<_>>();
+    alkane_parents.sort_by_key(|parent| std::cmp::Reverse(parent.len()));
+    for parent in alkane_parents {
+        if let Some(prefix_text) = name.strip_suffix(&parent)
+            && !prefix_text.is_empty()
+        {
+            return Ok((prefix_text, Box::leak(parent.into_boxed_str())));
+        }
+    }
+    Err(unsupported(
+        "P-61 prefix name must end in a supported alkane or benzene parent",
+    ))
+}
+
+fn parse_prefix_placements(
+    prefix_text: &str,
+    parent_name: &str,
+) -> Result<Vec<PrefixPlacement>, NamingFailure> {
+    let parent_size = parent_size(parent_name)?;
+    let mut placements = Vec::new();
+    let mut text = prefix_text.trim_end_matches('-');
+    while !text.is_empty() {
+        let (locants, rest) = if text.as_bytes().first().is_some_and(u8::is_ascii_digit) {
+            let (locant_text, rest) = text
+                .split_once('-')
+                .ok_or_else(|| invalid("locanted P-61 prefix lacks a prefix name"))?;
+            let locants = locant_text
+                .split(',')
+                .map(|value| {
+                    value
+                        .parse::<usize>()
+                        .map_err(|_| invalid("invalid P-61 prefix locant"))
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            (locants, rest)
+        } else {
+            (vec![1], text)
+        };
+        let (group, consumed) = parse_group_token(rest, locants.len())?;
+        for locant in locants {
+            if locant == 0 || locant > parent_size {
+                return Err(invalid("P-61 prefix locant is outside the parent"));
+            }
+            placements.push(PrefixPlacement { group, locant });
+        }
+        text = rest[consumed..]
+            .strip_prefix('-')
+            .unwrap_or(&rest[consumed..]);
+    }
+    if placements.is_empty() {
+        return Err(unsupported("no supported P-61 prefix was parsed"));
+    }
+    let mut canonical = placements.clone();
+    canonical.sort_by_key(|placement| (placement.locant, placement.group.prefix()));
+    canonical.dedup_by_key(|placement| (placement.locant, placement.group));
+    if canonical.len() != placements.len() {
+        return Err(invalid("duplicate P-61 prefix at the same locant"));
+    }
+    Ok(placements)
+}
+
+fn parse_group_token(
+    text: &str,
+    locant_count: usize,
+) -> Result<(P61PrefixGroup, usize), NamingFailure> {
+    for group in [
+        P61PrefixGroup::Isocyanato,
+        P61PrefixGroup::Isocyano,
+        P61PrefixGroup::Azido,
+    ] {
+        let token = if locant_count == 1 {
+            group.prefix().to_owned()
+        } else {
+            format!("{}{}", MULTIPLIERS[locant_count], group.prefix())
+        };
+        if text.starts_with(&token) {
+            return Ok((group, token.len()));
+        }
+    }
+    Err(unsupported(
+        "unsupported P-61 prefix token or multiplicative prefix",
+    ))
+}
+
+fn parent_size(parent_name: &str) -> Result<usize, NamingFailure> {
+    if parent_name == "benzene" {
+        return Ok(6);
+    }
+    for (carbons, root) in ALKANE_ROOTS.iter().enumerate().skip(1) {
+        if parent_name == format!("{root}ane") {
+            return Ok(carbons);
+        }
+    }
+    Err(unsupported("unsupported P-61 prefix parent"))
+}
+
+fn canonical_prefix_placements(
+    parent: &ChemicalGraphV1,
+    groups: &[AttachedPrefix],
+) -> Result<Vec<PrefixPlacement>, NamingFailure> {
+    let indexed = IndexedGraph::from_chemical_graph(parent).map_err(invalid)?;
+    let carbons: Vec<usize> = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .collect();
+    if carbons.is_empty() {
+        return Err(unsupported("P-61 prefix parent has no carbon atoms"));
+    }
+    let mut candidates = if is_benzene_like(&indexed, &carbons) {
+        ring_numberings(&carbons)
+    } else {
+        acyclic_chain_numberings(&indexed, &carbons)?
+    };
+    if candidates.is_empty() {
+        return Err(unsupported(
+            "P-61 prefix slice currently requires an unbranched alkane or benzene parent",
+        ));
+    }
+    candidates.sort_by_key(|order| placement_key(order, &indexed, groups));
+    let order = &candidates[0];
+    let positions = order
+        .iter()
+        .enumerate()
+        .map(|(position, node)| (*node, position + 1))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut placements = groups
+        .iter()
+        .map(|group| {
+            Ok(PrefixPlacement {
+                group: group.group,
+                locant: *positions.get(&group.parent_carbon).ok_or_else(|| {
+                    unsupported("P-61 prefix is not attached to the selected parent")
+                })?,
+            })
+        })
+        .collect::<Result<Vec<_>, NamingFailure>>()?;
+    placements.sort_by_key(|placement| (placement.group.prefix(), placement.locant));
+    Ok(placements)
+}
+
+fn placement_key(
+    order: &[usize],
+    _indexed: &IndexedGraph,
+    groups: &[AttachedPrefix],
+) -> (Vec<usize>, Vec<usize>) {
+    let positions = order
+        .iter()
+        .enumerate()
+        .map(|(position, node)| (*node, position + 1))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut locants = groups
+        .iter()
+        .filter_map(|group| positions.get(&group.parent_carbon).copied())
+        .collect::<Vec<_>>();
+    locants.sort_unstable();
+    let mut cited = groups
+        .iter()
+        .filter_map(|group| {
+            positions
+                .get(&group.parent_carbon)
+                .copied()
+                .map(|locant| (group.group.prefix(), locant))
+        })
+        .collect::<Vec<_>>();
+    cited.sort_by_key(|(prefix, _)| *prefix);
+    (
+        locants,
+        cited.into_iter().map(|(_, locant)| locant).collect(),
+    )
+}
+
+fn acyclic_chain_numberings(
+    indexed: &IndexedGraph,
+    carbons: &[usize],
+) -> Result<Vec<Vec<usize>>, NamingFailure> {
+    let carbon_set = carbons
+        .iter()
+        .copied()
+        .collect::<std::collections::HashSet<_>>();
+    let mut adjacency = std::collections::HashMap::<usize, Vec<usize>>::new();
+    for &carbon in carbons {
+        let neighbors = indexed.adjacency[carbon]
+            .iter()
+            .copied()
+            .filter(|node| carbon_set.contains(node))
+            .collect::<Vec<_>>();
+        if neighbors.len() > 2 {
+            return Err(unsupported(
+                "branched P-61 prefix parent needs full parent selection",
+            ));
+        }
+        adjacency.insert(carbon, neighbors);
+    }
+    let ends = carbons
+        .iter()
+        .copied()
+        .filter(|carbon| adjacency[carbon].len() <= 1)
+        .collect::<Vec<_>>();
+    if carbons.len() == 1 {
+        return Ok(vec![vec![carbons[0]]]);
+    }
+    if ends.len() != 2 {
+        return Ok(Vec::new());
+    }
+    let forward = path_between(ends[0], ends[1], &adjacency);
+    let mut reverse = forward.clone();
+    reverse.reverse();
+    Ok(vec![forward, reverse])
+}
+
+fn path_between(
+    start: usize,
+    target: usize,
+    adjacency: &std::collections::HashMap<usize, Vec<usize>>,
+) -> Vec<usize> {
+    let mut path = vec![start];
+    let mut previous = None;
+    let mut current = start;
+    while current != target {
+        let Some(next) = adjacency[&current]
+            .iter()
+            .copied()
+            .find(|node| Some(*node) != previous)
+        else {
+            break;
+        };
+        previous = Some(current);
+        current = next;
+        path.push(current);
+    }
+    path
+}
+
+fn is_benzene_like(indexed: &IndexedGraph, carbons: &[usize]) -> bool {
+    carbons.len() == 6
+        && carbons.iter().all(|carbon| {
+            indexed.atoms[*carbon].implicit_hydrogens <= 1
+                && indexed.adjacency[*carbon]
+                    .iter()
+                    .filter(|neighbor| indexed.atoms[**neighbor].atomic_number == 6)
+                    .count()
+                    == 2
+        })
+}
+
+fn ring_numberings(carbons: &[usize]) -> Vec<Vec<usize>> {
+    let mut output = Vec::new();
+    for start in 0..carbons.len() {
+        for reverse in [false, true] {
+            output.push(
+                (0..carbons.len())
+                    .map(|offset| {
+                        let index = if reverse {
+                            (start + carbons.len() - offset) % carbons.len()
+                        } else {
+                            (start + offset) % carbons.len()
+                        };
+                        carbons[index]
+                    })
+                    .collect(),
+            );
+        }
+    }
+    output
+}
+
+fn render_prefixes(
+    placements: &[PrefixPlacement],
+    parent_name: &str,
+) -> Result<String, NamingFailure> {
+    let mut by_group = std::collections::BTreeMap::<&str, (P61PrefixGroup, Vec<usize>)>::new();
+    for placement in placements {
+        by_group
+            .entry(placement.group.prefix())
+            .or_insert((placement.group, Vec::new()))
+            .1
+            .push(placement.locant);
+    }
+    let mut rendered = Vec::new();
+    for (_, (group, mut locants)) in by_group {
+        locants.sort_unstable();
+        let omit_locant = placements.len() == 1
+            && locants == [1]
+            && matches!(parent_name, "methane" | "ethane" | "benzene");
+        let prefix = if locants.len() == 1 {
+            group.prefix().to_owned()
+        } else {
+            format!("{}{}", MULTIPLIERS[locants.len()], group.prefix())
+        };
+        if omit_locant {
+            rendered.push(prefix);
+        } else {
+            rendered.push(format!("{}-{prefix}", comma_join(&locants)));
+        }
+    }
+    Ok(rendered.join("-"))
+}
+
+fn comma_join(values: &[usize]) -> String {
+    values
+        .iter()
+        .map(usize::to_string)
+        .collect::<Vec<_>>()
+        .join(",")
 }
 
 fn invalid(message: impl Into<String>) -> NamingFailure {
