@@ -1,6 +1,6 @@
 use chemsema_nomenclature::english::preferred::{
-    Chalcogen, ChalcogenFunction, ChalcogenFunctionName, PreferredRuleTopic,
-    classify_preferred_rule_topic,
+    AmineImineName, Chalcogen, ChalcogenFunction, ChalcogenFunctionName, NitrogenFunction,
+    PreferredRuleTopic, classify_preferred_rule_topic,
 };
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
 
@@ -8,6 +8,13 @@ fn verified(rule_id: &str, section: &str) {
     let record = rule_record(rule_id).expect("rule exists");
     assert_eq!(record.source_section, section);
     assert_eq!(record.status, RuleStatus::Verified);
+    assert_eq!(record.direction, RuleDirection::Both);
+}
+
+fn implemented(rule_id: &str, section: &str) {
+    let record = rule_record(rule_id).expect("rule exists");
+    assert_eq!(record.source_section, section);
+    assert_eq!(record.status, RuleStatus::Implemented);
     assert_eq!(record.direction, RuleDirection::Both);
 }
 
@@ -31,172 +38,37 @@ fn evidence_v2_p_60_2() {
 }
 
 #[test]
-fn evidence_v2_p_62_0() {
-    verified("en.iupac2013.p-62.0", "P-62.0");
+fn revalidation_required_p_62_records_are_nitrogen_functional_not_evidence_v2() {
+    for section in [
+        "P-62.0", "P-62.1", "P-62.2.1", "P-62.2.2", "P-62.2.3", "P-62.2.4", "P-62.2.5", "P-62.2.6",
+        "P-62.3.1", "P-62.4", "P-62.5", "P-62.6.1", "P-62.6.2",
+    ] {
+        implemented(&format!("en.iupac2013.p-{}", &section[2..]), section);
+        assert_eq!(
+            classify_preferred_rule_topic(section).unwrap(),
+            PreferredRuleTopic::NitrogenFunctionalName
+        );
+    }
+    let amine = AmineImineName {
+        parent: "ethane".into(),
+        nitrogen_substituents: Vec::new(),
+        locant: 1,
+        function: NitrogenFunction::PrimaryAmine,
+    };
     assert_eq!(
-        classify_preferred_rule_topic("P-62.0").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
+        AmineImineName::parse(&amine.render().unwrap()).unwrap(),
+        amine
     );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_1() {
-    verified("en.iupac2013.p-62.1", "P-62.1");
+    let imine = AmineImineName {
+        parent: "ethane".into(),
+        nitrogen_substituents: Vec::new(),
+        locant: 1,
+        function: NitrogenFunction::Imine,
+    };
     assert_eq!(
-        classify_preferred_rule_topic("P-62.1").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
+        AmineImineName::parse(&imine.render().unwrap()).unwrap(),
+        imine
     );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_2_1() {
-    verified("en.iupac2013.p-62.2.1", "P-62.2.1");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.2.1").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_2_2() {
-    verified("en.iupac2013.p-62.2.2", "P-62.2.2");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.2.2").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_2_3() {
-    verified("en.iupac2013.p-62.2.3", "P-62.2.3");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.2.3").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_2_4() {
-    verified("en.iupac2013.p-62.2.4", "P-62.2.4");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.2.4").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_2_5() {
-    verified("en.iupac2013.p-62.2.5", "P-62.2.5");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.2.5").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_2_6() {
-    verified("en.iupac2013.p-62.2.6", "P-62.2.6");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.2.6").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_3_1() {
-    verified("en.iupac2013.p-62.3.1", "P-62.3.1");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.3.1").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Oxygen, ChalcogenFunction::Hydroxy)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_4() {
-    verified("en.iupac2013.p-62.4", "P-62.4");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.4").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Selenium, ChalcogenFunction::Ether)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_5() {
-    verified("en.iupac2013.p-62.5", "P-62.5");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.5").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Selenium, ChalcogenFunction::Ether)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_6_1() {
-    verified("en.iupac2013.p-62.6.1", "P-62.6.1");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.6.1").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Selenium, ChalcogenFunction::Ether)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
-}
-
-#[test]
-fn evidence_v2_p_62_6_2() {
-    verified("en.iupac2013.p-62.6.2", "P-62.6.2");
-    assert_eq!(
-        classify_preferred_rule_topic("P-62.6.2").unwrap(),
-        PreferredRuleTopic::ChalcogenFunctionalName
-    );
-    let rendered = chalcogen_name(Chalcogen::Selenium, ChalcogenFunction::Ether)
-        .render()
-        .unwrap();
-    assert!(!rendered.is_empty());
 }
 
 #[test]

@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 811,
-    "pendingRevalidationClaims": 39,
+    "pendingRevalidationClaims": 52,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -6603,185 +6603,198 @@
     },
     {
       "id": "P-62.0",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         393
       ],
-      "evidenceRecord": "P-62.0",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.0"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.1",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         393
       ],
-      "evidenceRecord": "P-62.1",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.1"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.2.1",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         394
       ],
-      "evidenceRecord": "P-62.2.1",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.2.1"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.2.2",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         394
       ],
-      "evidenceRecord": "P-62.2.2",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.2.2"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.2.3",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         394
       ],
-      "evidenceRecord": "P-62.2.3",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.2.3"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.2.4",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         395
       ],
-      "evidenceRecord": "P-62.2.4",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.2.4"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.2.5",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         395
       ],
-      "evidenceRecord": "P-62.2.5",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.2.5"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.2.6",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         395
       ],
-      "evidenceRecord": "P-62.2.6",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.2.6"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.3.1",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         396
       ],
-      "evidenceRecord": "P-62.3.1",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.3.1"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.4",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         396
       ],
-      "evidenceRecord": "P-62.4",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.4"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.5",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         396
       ],
-      "evidenceRecord": "P-62.5",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.5"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.6.1",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         397
       ],
-      "evidenceRecord": "P-62.6.1",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.6.1"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-62.6.2",
-      "auditStatus": "strict-verified",
+      "auditStatus": "pending-revalidation",
       "language": "en",
       "sourcePdfPages": [
         397
       ],
-      "evidenceRecord": "P-62.6.2",
+      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
       "ruleCardIds": [
         "en.p62.6.2"
       ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "chalcogen-functional-rules"
+      "conflictStatus": "overclaimed-evidence-downgraded",
+      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
       "id": "P-63.0",

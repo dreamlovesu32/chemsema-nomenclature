@@ -1,0 +1,265 @@
+{
+  "schema": "chemsema-nomenclature/strict-section-attempt/1",
+  "id": "en-002-p62-macro-task",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "requestedBatchSize": 10,
+  "actualSectionCount": 10,
+  "startedAt": "2026-07-20",
+  "completionPolicy": "This file records the Macro 02 P-62 revalidation attempt after downgrading the old chalcogen-placeholder evidence. No record here counts for evidence-v2 until the whole leaf is implemented and tested through public structure_to_name/name_to_structure APIs. P-62.0, P-62.1, and P-62.2.1 were already attempted in en-001-p61-p62-twenty and are intentionally not duplicated here.",
+  "records": [
+    {
+      "id": "P-62.2.2",
+      "sourcePdfPages": [
+        510
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A secondary or tertiary amine should use N-substitution and a canonical parent amine name."
+        ],
+        "negative": [
+          "N-substituent order must not depend on graph atom order or input name order."
+        ],
+        "boundary": [
+          "Equivalent N-alkyl alternatives must select the preferred parent according to P-62 rather than by lexical accident."
+        ]
+      },
+      "blockers": [
+        "Requires N-substituent parsing/rendering, parent selection among nitrogen substituents, and graph-order invariance."
+      ]
+    },
+    {
+      "id": "P-62.2.3",
+      "sourcePdfPages": [
+        510
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A lower-priority amino group should be named with the amino prefix when a senior characteristic group is present."
+        ],
+        "negative": [
+          "A principal amine suffix case must not be downgraded to amino prefix without a senior group."
+        ],
+        "boundary": [
+          "N-substituted amino prefixes must preserve N-locants and substituent order."
+        ]
+      },
+      "blockers": [
+        "Requires characteristic-group seniority integration and N-locant prefix grammar."
+      ]
+    },
+    {
+      "id": "P-62.2.4",
+      "sourcePdfPages": [
+        510,
+        511
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A simple polyamine should render suffix locants and multiplicative amine suffixes on one parent hydride."
+        ],
+        "negative": [
+          "A complex polyamine requiring multiple parent hydrides must not be cleared by the simple-polyamine branch."
+        ],
+        "boundary": [
+          "Storage-order permutations must preserve the same suffix locant set."
+        ]
+      },
+      "blockers": [
+        "Requires multiple amino-group detection, suffix locant set selection, and public graph inverse parsing."
+      ]
+    },
+    {
+      "id": "P-62.2.5",
+      "sourcePdfPages": [
+        511
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A complex amine with repeated identical parent units should use multiplicative nomenclature when P-62.2.5 applies."
+        ],
+        "negative": [
+          "A simple polyamine on one parent must not be forced into multiplicative nomenclature."
+        ],
+        "boundary": [
+          "Identical multiplied units must be detected graph-semantically, not by name string duplication."
+        ]
+      },
+      "blockers": [
+        "Requires multi-parent assembly and multiplicative nomenclature infrastructure."
+      ]
+    },
+    {
+      "id": "P-62.2.6",
+      "sourcePdfPages": [
+        511
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "An amine whose parent requires saturation or unsaturation modification should preserve that modification in the preferred name."
+        ],
+        "negative": [
+          "An unmodified saturated amine must not acquire an unnecessary hydro/dehydro operation."
+        ],
+        "boundary": [
+          "Modification locants and amine suffix locants must be ordered independently."
+        ]
+      },
+      "blockers": [
+        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules."
+      ]
+    },
+    {
+      "id": "P-62.3.1",
+      "sourcePdfPages": [
+        511,
+        512
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A C=N imine should render a substitutive imine name with the correct parent and locant."
+        ],
+        "negative": [
+          "An amine with only single-bonded nitrogen must not be named as an imine."
+        ],
+        "boundary": [
+          "Imines with N-substitution or stereochemical descriptors must keep those semantics separate from the C=N locant."
+        ]
+      },
+      "blockers": [
+        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy."
+      ]
+    },
+    {
+      "id": "P-62.4",
+      "sourcePdfPages": [
+        512
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "An amine or imine N-substituted by a supported heteroatom substituent should preserve N-attachment semantics."
+        ],
+        "negative": [
+          "A carbon substituent on nitrogen must not be routed to the heteroatom-substitution rule."
+        ],
+        "boundary": [
+          "Valence and charge of the heteroatom substituent must be preserved through name-to-structure."
+        ]
+      },
+      "blockers": [
+        "Requires heteroatom N-substituent grammar and valence validation."
+      ]
+    },
+    {
+      "id": "P-62.5",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "An amine oxide or imine oxide should preserve charged N-O graph semantics and preferred name category."
+        ],
+        "negative": [
+          "A neutral hydroxylamine or nitroso compound must not be accepted as an amine oxide by connectivity alone."
+        ],
+        "boundary": [
+          "Thio/seleno/telluro analogues must use functional replacement without erasing charge semantics."
+        ]
+      },
+      "blockers": [
+        "Requires charged N-oxide graph handling and chalcogen replacement integration."
+      ]
+    },
+    {
+      "id": "P-62.6.1",
+      "sourcePdfPages": [
+        513
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "Amine and imine cation or anion names should preserve formal charge in graph roundtrip."
+        ],
+        "negative": [
+          "A neutral amine must not be emitted as an ion name."
+        ],
+        "boundary": [
+          "Cationic and anionic center names must not collapse into salt names unless a salt rule applies."
+        ]
+      },
+      "blockers": [
+        "Requires ion center naming and charge-specific public API integration."
+      ]
+    },
+    {
+      "id": "P-62.6.2",
+      "sourcePdfPages": [
+        513
+      ],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": [
+          "A salt/adduct of indefinite structure should be represented without pretending to know exact covalent connectivity."
+        ],
+        "negative": [
+          "A definite covalent ammonium salt must not be routed to indefinite-adduct nomenclature."
+        ],
+        "boundary": [
+          "Stoichiometry and component count must be explicit and versioned in the graph contract."
+        ]
+      },
+      "blockers": [
+        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming."
+      ]
+    }
+  ]
+}

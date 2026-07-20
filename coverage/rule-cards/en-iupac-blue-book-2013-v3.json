@@ -5896,171 +5896,171 @@
     {
       "id": "en.p62.0",
       "section": "P-62.0",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.0 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.0 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.0 concerns amine/imine nomenclature (Introduction) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.0 ???/???????Introduction??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.1",
       "section": "P-62.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.1 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.1 concerns amine/imine nomenclature (General methodology) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.1 ???/???????General methodology??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.2.1",
       "section": "P-62.2.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.2.1 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.2.1 concerns amine/imine nomenclature (Primary amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.1 ???/???????Primary amines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.2.2",
       "section": "P-62.2.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.2.2 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.2.2 concerns amine/imine nomenclature (Secondary and tertiary amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.2 ???/???????Secondary and tertiary amines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.2.3",
       "section": "P-62.2.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.2.3 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.2.3 concerns amine/imine nomenclature (The amino prefix) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.3 ???/???????The amino prefix??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.2.4",
       "section": "P-62.2.4",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.2.4 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.2.4 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.2.4 concerns amine/imine nomenclature (Polyamines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.4 ???/???????Polyamines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.2.5",
       "section": "P-62.2.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.2.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.2.5 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.2.5 concerns amine/imine nomenclature (Multiplicative amine nomenclature) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.5 ???/???????Multiplicative amine nomenclature??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.2.6",
       "section": "P-62.2.6",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.2.6 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.2.6 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.2.6 concerns amine/imine nomenclature (Saturation/unsaturation modification of amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.6 ???/???????Saturation/unsaturation modification of amines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.3.1",
       "section": "P-62.3.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.3.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.3.1 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.3.1 concerns amine/imine nomenclature (Substitutive imine names) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.3.1 ???/???????Substitutive imine names??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.4",
       "section": "P-62.4",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.4 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.4 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.4 concerns amine/imine nomenclature (N-substitution by heteroatoms) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.4 ???/???????N-substitution by heteroatoms??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.5",
       "section": "P-62.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.5 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.5 concerns amine/imine nomenclature (Amine/imine oxides and chalcogen analogues) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.5 ???/???????Amine/imine oxides and chalcogen analogues??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.6.1",
       "section": "P-62.6.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.6.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.6.1 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.6.1 concerns amine/imine nomenclature (Amine/imine cation and anion names) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.6.1 ???/???????Amine/imine cation and anion names??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p62.6.2",
       "section": "P-62.6.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-62.6.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-62.6.2 ???????????????????????",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "P-62.6.2 concerns amine/imine nomenclature (Salts of indefinite structure) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.6.2 ???/???????Salts of indefinite structure??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
       "id": "en.p63.0",
