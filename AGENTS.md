@@ -297,6 +297,14 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   evidence-v2 only after the whole frozen leaf passes the complete-section standard above, including
   public structure-to-name, public name-to-structure, graph/order invariants where applicable, and
   generated tests that would fail if an adjacent or weaker rule were substituted.
+- Requested implementation probes such as "do 20 sections and time it" must be recorded before any
+  progress claim. Use `coverage/strict-attempts/*.json` for a real attempt that has selected leaves,
+  source pages, paraphrased rule understanding, generated positive/negative/boundary case intents,
+  blockers, and explicit `countsForEvidenceV2: false`. Run
+  `cargo run -p chemsema-casegen -- validate-strict-attempts` after adding or changing these files.
+  A strict-attempt file is an audit artifact only: it may show that a leaf was investigated or found
+  blocked, but it never increments Blue Book completion. Promote a leaf to evidence-v2 only after
+  implementing and testing the complete-section standard through public APIs.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,

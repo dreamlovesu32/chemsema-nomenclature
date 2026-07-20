@@ -23,6 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate-maturity-report" => validate_blue_book_maturity_report(),
         [command] if command == "validate-l2-l3-digest" => validate_blue_book_l2_l3_digest(),
         [command] if command == "validate-l4-models" => validate_blue_book_l4_models(),
+        [command] if command == "validate-strict-attempts" => validate_strict_attempt_batches(),
         [command] if command == "validate-l5-public-api" => validate_blue_book_l5_l7_public_roundtrip(),
         [command] if command == "validate-l5-l7-public-roundtrip" => {
             validate_blue_book_l5_l7_public_roundtrip()
@@ -31,7 +32,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-l5-l7-public-roundtrip | validate-l5-public-api | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-strict-attempts | validate-l5-l7-public-roundtrip | validate-l5-public-api | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -175,6 +176,42 @@ struct NormativeEvidenceRecordV2 {
     negative_cases: Vec<String>,
     boundary_cases: Vec<String>,
     invariants: NormativeInvariantsV2,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct StrictAttemptBatch {
+    schema: String,
+    id: String,
+    rule_set: String,
+    source_pdf: String,
+    requested_batch_size: usize,
+    actual_section_count: usize,
+    started_at: String,
+    completion_policy: String,
+    records: Vec<StrictAttemptRecord>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct StrictAttemptRecord {
+    id: String,
+    source_pdf_pages: Vec<usize>,
+    rule_translation_status: String,
+    implementation_status: String,
+    public_api_test_status: String,
+    completion_claim: bool,
+    counts_for_evidence_v2: bool,
+    generated_case_intents: StrictAttemptCaseIntents,
+    blockers: Vec<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct StrictAttemptCaseIntents {
+    positive: Vec<String>,
+    negative: Vec<String>,
+    boundary: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -1109,6 +1146,109 @@ fn validate_l5_l7_public_roundtrip_record(
             );
         }
     }
+    Ok(())
+}
+
+fn validate_strict_attempt_batches() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    if catalog.schema != "chemsema-nomenclature/normative-section-catalog/1" {
+        return Err("invalid normative section catalog schema".into());
+    }
+    let leaf_ids: HashSet<&str> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| record.id.as_str())
+        .collect();
+    let strict_dir = root.join("coverage/strict-attempts");
+    if !strict_dir.exists() {
+        return Err("coverage/strict-attempts is missing".into());
+    }
+    let mut batch_count = 0usize;
+    let mut record_count = 0usize;
+    let mut ids = HashSet::new();
+    let valid_translation = ["not-started", "partial", "complete"];
+    let valid_runtime = [
+        "not-started",
+        "unsupported-by-current-graph",
+        "implementation-required",
+        "partial",
+        "public-api-verified",
+    ];
+    for entry in fs::read_dir(strict_dir)? {
+        let path = entry?.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("json") {
+            continue;
+        }
+        let batch: StrictAttemptBatch =
+            serde_json::from_reader(BufReader::new(File::open(&path)?))?;
+        if batch.schema != "chemsema-nomenclature/strict-section-attempt/1"
+            || batch.id.is_empty()
+            || batch.rule_set != "en-iupac-blue-book-2013-v3"
+            || batch.source_pdf != "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf"
+            || batch.requested_batch_size == 0
+            || batch.actual_section_count != batch.records.len()
+            || batch.started_at.is_empty()
+            || batch.completion_policy.is_empty()
+        {
+            return Err(format!("invalid strict attempt batch: {}", path.display()).into());
+        }
+        if batch.actual_section_count > batch.requested_batch_size {
+            return Err(format!("strict attempt batch overfills request: {}", batch.id).into());
+        }
+        batch_count += 1;
+        for record in &batch.records {
+            if !leaf_ids.contains(record.id.as_str()) || !ids.insert(record.id.clone()) {
+                return Err(
+                    format!("invalid or duplicate strict attempt leaf: {}", record.id).into(),
+                );
+            }
+            if record.source_pdf_pages.is_empty()
+                || record
+                    .source_pdf_pages
+                    .iter()
+                    .any(|page| !(1..=1149).contains(page))
+                || !valid_translation.contains(&record.rule_translation_status.as_str())
+                || !valid_runtime.contains(&record.implementation_status.as_str())
+                || !valid_runtime.contains(&record.public_api_test_status.as_str())
+                || record.generated_case_intents.positive.is_empty()
+                || record.generated_case_intents.negative.is_empty()
+                || record.generated_case_intents.boundary.is_empty()
+            {
+                return Err(format!("incomplete strict attempt record: {}", record.id).into());
+            }
+            if record.counts_for_evidence_v2 {
+                return Err(format!(
+                    "strict attempt must not count for evidence-v2: {}",
+                    record.id
+                )
+                .into());
+            }
+            if !record.completion_claim && record.blockers.is_empty() {
+                return Err(
+                    format!("non-complete strict attempt lacks blockers: {}", record.id).into(),
+                );
+            }
+            if record.completion_claim
+                && (record.rule_translation_status != "complete"
+                    || record.implementation_status != "public-api-verified"
+                    || record.public_api_test_status != "public-api-verified")
+            {
+                return Err(format!(
+                    "strict attempt completion claim lacks complete gates: {}",
+                    record.id
+                )
+                .into());
+            }
+            record_count += 1;
+        }
+    }
+    println!(
+        "validated strict attempt batches: {record_count} records in {batch_count} batches; none count for evidence-v2"
+    );
     Ok(())
 }
 

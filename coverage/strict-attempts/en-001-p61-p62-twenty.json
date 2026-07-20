@@ -1,0 +1,312 @@
+{
+  "schema": "chemsema-nomenclature/strict-section-attempt/1",
+  "id": "en-001-p61-p62-twenty",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "requestedBatchSize": 20,
+  "actualSectionCount": 20,
+  "startedAt": "2026-07-20",
+  "completionPolicy": "This batch records a strict implementation attempt only. A record may not enter evidence-v2 until the whole leaf is translated into executable rules, implemented, covered by generated positive/negative/boundary cases, and verified through public structure_to_name and name_to_structure APIs.",
+  "records": [
+    {
+      "id": "P-61.0",
+      "sourcePdfPages": [498, 499],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A nontrivial compound class entering P-61 non-suffix prefix treatment should route to the correct P-61 family rather than a parent-hydride-only rule."],
+        "negative": ["A plain hydrocarbon with no P-61 prefix-class feature must not be accepted as a P-61 family case."],
+        "boundary": ["A compound with a higher-priority suffix group plus one P-61 prefix must defer final parent/suffix choice to the seniority rules it references."]
+      },
+      "blockers": ["Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below."]
+    },
+    {
+      "id": "P-61.1",
+      "sourcePdfPages": [498, 499],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A structure containing a P-61 prefix group and a parent hydride should select substitutive naming when preferred over functional-class naming."],
+        "negative": ["A structure where a senior characteristic group controls the parent must not be named by a lower-priority P-61 shortcut."],
+        "boundary": ["A case with both substitutive and functional-class alternatives should expose the preferred-name decision."]
+      },
+      "blockers": ["General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set."]
+    },
+    {
+      "id": "P-61.2.1",
+      "sourcePdfPages": [499],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["An acyclic hydrocarbon bearing a P-61 prefix should keep the acyclic parent selected by the parent-selection rules."],
+        "negative": ["A cyclic parent with the same substituent must not be cleared by the acyclic-only branch."],
+        "boundary": ["A longest-chain tie with a P-61 prefix should preserve the normal lower-locant and prefix-order tie breaks."]
+      },
+      "blockers": ["Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf."]
+    },
+    {
+      "id": "P-61.2.2",
+      "sourcePdfPages": [499],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A monocyclic hydrocarbon with a P-61 prefix group should retain the ring parent when ring seniority requires it."],
+        "negative": ["An acyclic analogue must not be accepted by the cyclic-specific rule."],
+        "boundary": ["A ring/chain tie should verify the P-44 dependency rather than atom input order."]
+      },
+      "blockers": ["Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf."]
+    },
+    {
+      "id": "P-61.2.3",
+      "sourcePdfPages": [499, 500],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A ring-chain hydrocarbon with a P-61 prefix should choose the parent required by ring-vs-chain seniority."],
+        "negative": ["A pure chain or pure ring case must not satisfy the mixed ring-chain rule."],
+        "boundary": ["A substituted ring-chain case should verify preferred substituent-prefix construction."]
+      },
+      "blockers": ["The rule depends on parent/seniority machinery beyond current simple graph naming slices."]
+    },
+    {
+      "id": "P-61.2.4",
+      "sourcePdfPages": [500],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A heterocycle substituted by a chain/ring system should choose the heterocyclic parent when the seniority rules require it."],
+        "negative": ["A carbocycle-only structure must not clear the heterocycle-specific rule."],
+        "boundary": ["A heterocycle with competing ring-system substituent parents should verify P-44.2 priority."]
+      },
+      "blockers": ["Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4."]
+    },
+    {
+      "id": "P-61.3.2",
+      "sourcePdfPages": [503],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A halogen attached to B/Si/Ge/Sn-like parent hydrides should be named with bromo/chloro/fluoro/iodo prefixes when this class remains senior."],
+        "negative": ["A halogen attached to nitrogen, phosphorus, or chalcogen that creates a senior inorganic-acid derivative must not be named by the simple halo rule."],
+        "boundary": ["Halogen-oxo groups such as chlorosyl/chloryl/perchloryl should use the compulsory prefix family rather than simple chloro."]
+      },
+      "blockers": ["Current halogen implementation covers neutral carbon-attached halogens, not heteroatom-attached halogens and seniority exceptions."]
+    },
+    {
+      "id": "P-61.3.3",
+      "sourcePdfPages": [504],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["An iodine hydride derivative containing an I(OH)2-like group should use the preselected iodane-based substituent prefix."],
+        "negative": ["A simple iodoalkane must not be accepted by the iodane-oxide family rule."],
+        "boundary": ["Valence-expanded iodine centers should preserve valence and charge semantics rather than being flattened to ordinary single bonds."]
+      },
+      "blockers": ["Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine."]
+    },
+    {
+      "id": "P-61.4",
+      "sourcePdfPages": [504],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A carbon atom bearing an =N2 group should be named using the diazo prefix on the appropriate parent."],
+        "negative": ["An azide group attached by N3 must not be parsed as diazo."],
+        "boundary": ["A diazo compound with a senior functional parent should keep the senior parent and place diazo as prefix."]
+      },
+      "blockers": ["Diazo group recognition, graph validation, and inverse parsing are not implemented."]
+    },
+    {
+      "id": "P-61.5.1",
+      "sourcePdfPages": [504, 505],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A carbon-attached NO2 or NO group should use nitro or nitroso prefix naming when no senior nitric/nitrous acid derivative rule applies."],
+        "negative": ["A nitric-acid ester or amide must route to the senior P-67 derivative rules instead of P-61.5.1 prefix naming."],
+        "boundary": ["A molecule containing both halogen and nitro prefixes should verify combined prefix ordering and locants."]
+      },
+      "blockers": ["Nitro/nitroso graph patterns, seniority exceptions, and public inverse parser are missing."]
+    },
+    {
+      "id": "P-61.5.2",
+      "sourcePdfPages": [505],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A nitro or nitroso group attached to a heteroatom under a senior suffix parent should be expressed as an attached prefix without extending a nitrogen chain."],
+        "negative": ["A carbon-attached nitro compound without heteroatom attachment must not clear the heteroatom-specific behavior."],
+        "boundary": ["N-nitroso and N-nitro forms should retain atom attachment semantics in name-to-structure."]
+      },
+      "blockers": ["Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented."]
+    },
+    {
+      "id": "P-61.5.3",
+      "sourcePdfPages": [505],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["An aci-nitro structure should be named as an azinic-acid derivative or as the specified hydroxy(oxo)azanylidene prefix when a senior suffix is present."],
+        "negative": ["A normal nitroalkane must not be accepted as the aci-nitro tautomeric rule."],
+        "boundary": ["The general-name aci-nitro synonym should not override the preferred systematic output."]
+      },
+      "blockers": ["Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented."]
+    },
+    {
+      "id": "P-61.6",
+      "sourcePdfPages": [505, 506],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A P/As oxo or dioxo heterone should use the specified oxo/dioxo phosphanyl or arsanyl prefix when a more senior group is present."],
+        "negative": ["Deprecated phospho/phosphoroso/arso-style terms must not be emitted as preferred names."],
+        "boundary": ["The same PO2-like group linked to heteroatoms in biochemical-style usage must not be silently accepted as Blue Book preferred organic output."]
+      },
+      "blockers": ["Requires P/As oxo valence and seniority modeling beyond current public graph naming."]
+    },
+    {
+      "id": "P-61.7",
+      "sourcePdfPages": [506],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A parent hydride bearing an N3 group should use the azido prefix in substitutive nomenclature."],
+        "negative": ["A diazo =N2 compound must not be named as azido."],
+        "boundary": ["An azido compound with a senior sulfonic-acid suffix should keep azido as prefix and preserve suffix seniority."]
+      },
+      "blockers": ["Azide graph recognition, public naming, and inverse parser are not implemented."]
+    },
+    {
+      "id": "P-61.8",
+      "sourcePdfPages": [506, 507],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["An N=C=O group attached to a parent hydride should use isocyanato as the preferred substitutive prefix."],
+        "negative": ["Functional-class output such as alkyl isocyanate must not be emitted as the preferred IUPAC name."],
+        "boundary": ["Thio/seleno/telluro analogues should insert the replacement infix after iso and keep senior acid-pseudohalide exceptions separate."]
+      },
+      "blockers": ["Isocyanato and chalcogen analogue graph patterns, replacement infixes, and seniority exceptions are not implemented."]
+    },
+    {
+      "id": "P-61.9",
+      "sourcePdfPages": [507],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["An NC group attached to a parent hydride should use isocyano as the preferred substitutive prefix."],
+        "negative": ["Functional-class output such as aryl isocyanide must not be emitted as the preferred IUPAC name."],
+        "boundary": ["A molecule with a senior suffix and an isocyano group should keep isocyano as prefix while preserving suffix priority."]
+      },
+      "blockers": ["Isocyano graph recognition and inverse parsing are not implemented."]
+    },
+    {
+      "id": "P-61.10",
+      "sourcePdfPages": [507],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["HCNO should use the systematic preferred name formonitrile oxide rather than fulminic acid terminology."],
+        "negative": ["Names based on fulminate, isofulminate, fulminic acid, or isofulminic acid must be rejected as preferred output."],
+        "boundary": ["The isomeric HO-N=C form must route to hydroxylamine-based naming, not to formonitrile oxide."]
+      },
+      "blockers": ["Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology."]
+    },
+    {
+      "id": "P-62.0",
+      "sourcePdfPages": [508],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["An amine or imine example should route into the P-62 family rather than the generic parent-hydride-only path."],
+        "negative": ["A non-amine/non-imine nitrogen compound must not be accepted by the P-62 introduction scope."],
+        "boundary": ["A traditional amine name retained only in limited scope should expose the preferred/general distinction."]
+      },
+      "blockers": ["P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below."]
+    },
+    {
+      "id": "P-62.1",
+      "sourcePdfPages": [508, 509],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["Primary, secondary, tertiary amines and imines should be classified by the P-62 definitions before naming."],
+        "negative": ["A nitro/nitroso or azide compound must not be classified as an amine/imine merely because it contains nitrogen."],
+        "boundary": ["A molecule containing both amine and imine features should apply the stated amine-over-imine seniority."]
+      },
+      "blockers": ["Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API."]
+    },
+    {
+      "id": "P-62.2.1",
+      "sourcePdfPages": [509, 510],
+      "ruleTranslationStatus": "partial",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "completionClaim": false,
+      "countsForEvidenceV2": false,
+      "generatedCaseIntents": {
+        "positive": ["A primary amine should generate a suffix amine name or an allowed retained primary-amine name when the rule permits it."],
+        "negative": ["Deprecated toluidine/anisidine/phenetidine/xylidine-style retained names must not be emitted as preferred names."],
+        "boundary": ["Aniline should remain a retained preferred parent with allowed ring and nitrogen substitution, while benzenamine remains general nomenclature."]
+      },
+      "blockers": ["Primary amine suffix naming, aniline retention rules, deprecated retained-name rejection, and inverse parsing are not implemented as a whole leaf."]
+    }
+  ]
+}
