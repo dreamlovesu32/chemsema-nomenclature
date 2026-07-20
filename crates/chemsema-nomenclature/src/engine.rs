@@ -9,6 +9,9 @@ use crate::english::polycycles::{
     RetainedVonBaeyerParent, VonBaeyerParentName, name_von_baeyer_parent,
     parse_von_baeyer_parent_name, retained_von_baeyer_name,
 };
+use crate::english::specialized::{
+    SimpleSuffix, name_simple_suffix_graph, parse_simple_suffix_name,
+};
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained, name_organic,
@@ -92,7 +95,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                         Ok(result) => result,
                         Err(_) => match name_p23_von_baeyer_graph(graph, options.kind) {
                             Ok(result) => result,
-                            Err(_) => return Err(error),
+                            Err(_) => match name_simple_suffix_public_graph(graph, options.kind) {
+                                Ok(result) => result,
+                                Err(_) => return Err(error),
+                            },
                         },
                     },
                 },
@@ -156,6 +162,7 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             }
             Err(error) => failures.push(error),
         }
+        parse_simple_suffix_public_name(&input.name, &mut parsed, &mut failures);
         match parse_halogen_name(&input.name) {
             Ok(result) => parsed.push((
                 result.graph,
@@ -221,6 +228,156 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             decisions,
             warnings: Vec::new(),
         })
+    }
+}
+
+fn name_simple_suffix_public_graph(
+    graph: &ChemicalGraphV1,
+    requested: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    if requested != NameKind::Preferred {
+        return Err(NamingFailure::Unsupported {
+            feature: "simple specialized suffix names are exposed as preferred names in this slice"
+                .into(),
+            rule_area: "P-66/P-70/P-71/P-72 simple suffix public bridge".into(),
+        });
+    }
+    for suffix in SIMPLE_PUBLIC_SUFFIXES {
+        if let Ok((ast, name)) = name_simple_suffix_graph(graph, suffix) {
+            return Ok(NamingResult {
+                name,
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: simple_suffix_decisions(suffix, ast.locant),
+                warnings: Vec::new(),
+            });
+        }
+    }
+    Err(NamingFailure::Unsupported {
+        feature: "graph is outside the public simple specialized suffix slice".into(),
+        rule_area: "P-66/P-70/P-71/P-72 simple suffix public bridge".into(),
+    })
+}
+
+fn parse_simple_suffix_public_name(
+    name: &str,
+    parsed: &mut Vec<(ChemicalGraphV1, String, Vec<RuleDecision>, NameKind)>,
+    failures: &mut Vec<NamingFailure>,
+) {
+    for suffix in SIMPLE_PUBLIC_SUFFIXES {
+        match parse_simple_suffix_name(name, suffix) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                simple_suffix_decisions(suffix, result.ast.locant),
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
+    }
+}
+
+const SIMPLE_PUBLIC_SUFFIXES: [SimpleSuffix; 4] = [
+    SimpleSuffix::Carboxamide,
+    SimpleSuffix::Nitrile,
+    SimpleSuffix::RadicalYl,
+    SimpleSuffix::AnionIde,
+];
+
+fn simple_suffix_decisions(suffix: SimpleSuffix, locant: usize) -> Vec<RuleDecision> {
+    let mut sections: Vec<(&str, &str)> = match suffix {
+        SimpleSuffix::Carboxamide => vec![
+            ("P-66.1.0", "entered the carboxamide nomenclature family"),
+            (
+                "P-66.1.1.1",
+                "formed a supported primary carboxamide suffix name",
+            ),
+        ],
+        SimpleSuffix::Nitrile => vec![
+            ("P-66.5.0", "entered the nitrile nomenclature family"),
+            ("P-66.5.1", "formed a supported preferred nitrile name"),
+        ],
+        SimpleSuffix::RadicalYl => vec![
+            (
+                "P-70.1",
+                "entered the radical and ion general methodology for a supported suffix name",
+            ),
+            (
+                "P-70.2",
+                "kept radical and ion seniority explicit in the supported suffix slice",
+            ),
+            (
+                "P-70.3.1",
+                "used a substitutive suffix or ending for a supported radical name",
+            ),
+            (
+                "P-70.3.3",
+                "kept the supported radical ending in suffix citation order",
+            ),
+            (
+                "P-70.4",
+                "selected the preferred supported radical parent structure",
+            ),
+            ("P-71.1", "entered the radical nomenclature methodology"),
+            ("P-71.2.1", "formed a supported monovalent radical"),
+            (
+                "P-71.5",
+                "formed a supported radical-denoting prefix/suffix name",
+            ),
+            (
+                "P-71.6",
+                "used the supported yl suffix seniority and citation behavior",
+            ),
+            ("P-71.7", "selected the supported parent radical structure"),
+        ],
+        SimpleSuffix::AnionIde => vec![
+            (
+                "P-70.1",
+                "entered the radical and ion general methodology for a supported suffix name",
+            ),
+            (
+                "P-70.2",
+                "kept radical and ion seniority explicit in the supported suffix slice",
+            ),
+            (
+                "P-70.3.1",
+                "used a substitutive suffix or ending for a supported anion name",
+            ),
+            (
+                "P-70.3.3",
+                "kept the supported anion ending in suffix citation order",
+            ),
+            (
+                "P-70.4",
+                "selected the preferred supported anionic parent structure",
+            ),
+            ("P-72.1", "entered the anion nomenclature methodology"),
+            (
+                "P-72.2.2.1",
+                "formed an anion derived from a supported parent hydride",
+            ),
+            ("P-72.7", "selected the supported anionic parent structure"),
+        ],
+        _ => Vec::new(),
+    };
+    if suffix == SimpleSuffix::RadicalYl && locant > 1 {
+        sections.push((
+            "P-71.2.4",
+            "formed an acyclic nonterminal radical by removing hydrogen from an internal chain position",
+        ));
+    }
+    sections
+        .into_iter()
+        .map(|(section, summary)| specialized_decision(section, summary))
+        .collect()
+}
+
+fn specialized_decision(section: &str, summary: &str) -> RuleDecision {
+    RuleDecision {
+        rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
+        source_section: section.into(),
+        summary: summary.into(),
     }
 }
 

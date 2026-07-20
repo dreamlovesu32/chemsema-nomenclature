@@ -999,6 +999,36 @@ fn render_result(
             "selected and numbered the unbranched carbon parent for lowest characteristic-group locants"
                 .into(),
     }];
+    match class {
+        OxygenFunctionClass::Alcohol => decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary: "entered the alcohol and related hydroxy-compound nomenclature family".into(),
+        }),
+        OxygenFunctionClass::Ketone => decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-64.0".into(),
+            source_section: "P-64.0".into(),
+            summary: "entered the ketone and related carbonyl-compound nomenclature family".into(),
+        }),
+        OxygenFunctionClass::CarboxylicAcid => decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-65.0".into(),
+            source_section: "P-65.0".into(),
+            summary: "entered the carboxylic-acid nomenclature family".into(),
+        }),
+        OxygenFunctionClass::Aldehyde => decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-66.0".into(),
+            source_section: "P-66.0".into(),
+            summary: "entered the nitrogen-family and aldehyde-related P-66 nomenclature area"
+                .into(),
+        }),
+    }
+    if class == OxygenFunctionClass::Aldehyde {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-66.6.0".into(),
+            source_section: "P-66.6.0".into(),
+            summary: "entered the aldehyde name-formation subfamily".into(),
+        });
+    }
     if class == OxygenFunctionClass::Ketone {
         decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p-64.1.1".into(),
@@ -1024,6 +1054,13 @@ fn render_result(
         });
     }
     if class == OxygenFunctionClass::CarboxylicAcid {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-65.1.7.1".into(),
+            source_section: "P-65.1.7.1".into(),
+            summary:
+                "applied the supported carboxylic-acid retained/systematic name-formation rule"
+                    .into(),
+        });
         decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p-65.1.2.3".into(),
             source_section: "P-65.1.2.3".into(),
@@ -1058,6 +1095,14 @@ fn render_result(
                 rule_id: "en.iupac2013.p-65.1.2.4".into(),
                 source_section: "P-65.1.2.4".into(),
                 summary: "rendered multiple carboxylic acid groups as a polyfunctional acid name"
+                    .into(),
+            });
+        }
+        if retained.is_none() {
+            decisions.push(RuleDecision {
+                rule_id: "en.iupac2013.p-65.1.7.4".into(),
+                source_section: "P-65.1.7.4".into(),
+                summary: "formed a systematically named carboxylic acid in the supported slice"
                     .into(),
             });
         }

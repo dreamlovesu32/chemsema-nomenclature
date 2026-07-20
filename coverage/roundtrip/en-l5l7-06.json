@@ -3,8 +3,8 @@
   "id": "en-l5l7-06",
   "records": [
     {
-      "id": "P-23.2.4",
-      "title": "Selection of the main bridge",
+      "id": "P-65.0",
+      "title": "Introduction",
       "maturityLevels": [
         "L5-structure-to-name",
         "L6-name-to-structure",
@@ -15,22 +15,22 @@
         "structure_to_name",
         "name_to_structure"
       ],
-      "expectedName": "tricyclo[5.1.1.1?,?]decane",
+      "expectedName": "butanoic acid",
       "nameKind": "Preferred",
-      "sectionCitation": "P-23.2.4",
+      "sectionCitation": "P-65.0",
       "sourcePdfPages": [],
       "testRefs": [
-        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_4_bridge_order_is_public_roundtrip"
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_0_carboxylic_acid_family_entry_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
     },
     {
-      "id": "P-23.2.5",
-      "title": "Naming and numbering tricyclic alicyclic hydrocarbons",
+      "id": "P-65.1.1",
+      "title": "Retained names",
       "maturityLevels": [
         "L5-structure-to-name",
         "L6-name-to-structure",
@@ -41,22 +41,22 @@
         "structure_to_name",
         "name_to_structure"
       ],
-      "expectedName": "tricyclo[5.1.1.1?,?]decane",
-      "nameKind": "Preferred",
-      "sectionCitation": "P-23.2.5",
+      "expectedName": "formic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-65.1.1",
       "sourcePdfPages": [],
       "testRefs": [
-        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_5_bridgehead_numbering_is_public_roundtrip"
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_1_retained_carboxylic_acid_names_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
     },
     {
-      "id": "P-23.2.6.1",
-      "title": "Naming polycyclic alicyclic hydrocarbons",
+      "id": "P-65.1.2.1",
+      "title": "Carboxylic acid groups",
       "maturityLevels": [
         "L5-structure-to-name",
         "L6-name-to-structure",
@@ -67,22 +67,22 @@
         "structure_to_name",
         "name_to_structure"
       ],
-      "expectedName": "tricyclo[5.1.1.1?,?]decane",
+      "expectedName": "butanoic acid",
       "nameKind": "Preferred",
-      "sectionCitation": "P-23.2.6.1",
+      "sectionCitation": "P-65.1.2.1",
       "sourcePdfPages": [],
       "testRefs": [
-        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_1_secondary_bridge_scope_is_public_roundtrip"
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_2_1_carboxylic_acid_groups_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
     },
     {
-      "id": "P-23.2.6.2",
-      "title": "Selection of the main bridge and secondary bridges",
+      "id": "P-65.1.2.3",
+      "title": "Seniority order for numbering",
       "maturityLevels": [
         "L5-structure-to-name",
         "L6-name-to-structure",
@@ -93,22 +93,22 @@
         "structure_to_name",
         "name_to_structure"
       ],
-      "expectedName": "tricyclo[5.1.1.1?,?]decane",
+      "expectedName": "propanedioic acid",
       "nameKind": "Preferred",
-      "sectionCitation": "P-23.2.6.2",
+      "sectionCitation": "P-65.1.2.3",
       "sourcePdfPages": [],
       "testRefs": [
-        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_2_secondary_bridge_attachment_locants_are_public_roundtrip"
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_2_3_carboxylic_acid_numbering_is_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
     },
     {
-      "id": "P-23.2.6.3",
-      "title": "Numbering of secondary bridges",
+      "id": "P-65.1.2.4",
+      "title": "Polyfunctional carboxylic acids",
       "maturityLevels": [
         "L5-structure-to-name",
         "L6-name-to-structure",
@@ -119,22 +119,22 @@
         "structure_to_name",
         "name_to_structure"
       ],
-      "expectedName": "tricyclo[5.1.1.1?,?]decane",
+      "expectedName": "propanedioic acid",
       "nameKind": "Preferred",
-      "sectionCitation": "P-23.2.6.3",
+      "sectionCitation": "P-65.1.2.4",
       "sourcePdfPages": [],
       "testRefs": [
-        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_3_secondary_bridge_ordering_is_public_roundtrip"
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_2_4_polyfunctional_carboxylic_acids_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
     },
     {
-      "id": "P-23.2.6.4",
-      "title": "If there is a further choice for numbering the secondary bridges",
+      "id": "P-65.1.7.2",
+      "title": "Carboxylic acids having retained names that are preferred IUPAC names",
       "maturityLevels": [
         "L5-structure-to-name",
         "L6-name-to-structure",
@@ -145,14 +145,378 @@
         "structure_to_name",
         "name_to_structure"
       ],
-      "expectedName": "tricyclo[5.1.1.1?,?]decane",
-      "nameKind": "Preferred",
-      "sectionCitation": "P-23.2.6.4",
+      "expectedName": "formic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-65.1.7.2",
       "sourcePdfPages": [],
       "testRefs": [
-        "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_4_secondary_bridge_positions_are_public_roundtrip"
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_2_retained_acid_pins_are_public_roundtrip"
       ],
-      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant. For this foundational writing batch, structure-to-name decisions are also validated against the registered rule catalog; legacy parser-internal trace ids remain a separate normalization task.",
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.8",
+      "title": "Formic acid",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "formic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-65.1.8",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_8_formic_acid_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanal",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.0",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_0_aldehyde_family_entry_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.6.1",
+      "title": "Systematic names of aldehydes",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanal",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.6.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_6_1_systematic_aldehydes_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.6.4",
+      "title": "Polyfunctional aldehydes",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanedial",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.6.4",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_6_4_polyfunctional_aldehydes_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.7.1",
+      "title": "Definitions and name formation",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanoic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-65.1.7.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_1_carboxylic_acid_name_formation_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.7.4",
+      "title": "Systematically named carboxylic acids",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanoic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-65.1.7.4",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_4_systematic_carboxylic_acids_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.6.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanal",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.6.0",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_6_0_aldehyde_name_formation_entry_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.1.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexanamide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.1.0",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_0_carboxamide_family_entry_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.1.1.1",
+      "title": "Carboxamides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexanamide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.1.1.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_1_1_primary_carboxamide_suffix_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.5.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexanenitrile",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.5.0",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_0_nitrile_family_entry_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.5.1",
+      "title": "Preferred names for nitriles",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "hexanenitrile",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.5.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_1_preferred_nitrile_names_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-70.1",
+      "title": "General Methodology",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-70.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_1_radical_general_methodology_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-70.2",
+      "title": "Seniority of Radicals and Ions",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-70.2",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_2_radical_ion_seniority_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-70.3.1",
+      "title": "Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-70.3.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_3_1_radical_suffix_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,

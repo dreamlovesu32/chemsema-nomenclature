@@ -1,0 +1,162 @@
+{
+  "schema": "chemsema-nomenclature/l5-l7-public-roundtrip-batch/1",
+  "id": "en-l5l7-07",
+  "records": [
+    {
+      "id": "P-70.3.3",
+      "title": "Order of citing suffixes and endings",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-70.3.3",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_3_3_radical_suffix_citation_order_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-70.4",
+      "title": "General Rules for the Selection of Preferred Names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-70.4",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_4_radical_preferred_parent_selection_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-71.1",
+      "title": "General Methodology",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-71.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_1_radical_methodology_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-71.2.1",
+      "title": "Monovalent radicals",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-71.2.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_2_1_monovalent_radicals_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-71.2.4",
+      "title": "Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-71.2.4",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_2_4_nonterminal_acyclic_radicals_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-71.5",
+      "title": "Prefixes Denoting Radicals",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-71.5",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_5_radical_denoting_suffix_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    }
+  ]
+}
