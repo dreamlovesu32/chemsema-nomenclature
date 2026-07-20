@@ -64,3 +64,26 @@ L7 roundtrip-verified
 进入 L5-L7 以后，必须使用公共 API 验证真实命名行为。内部 helper、章节分类器、rule registry、重复 smoke test 都不能冒充完整章节实现。
 
 英文和中文规则分开审计。英文 Phase 1 完成不说明 CCS 2017 中文规则已经完成，也不说明两者规则一致。
+
+## 当前 L0-L7 实际进度
+
+当前进度由 `coverage/blue-book-2013-v3-maturity.json` 记录，并由以下命令验证：
+
+```powershell
+cargo run -p chemsema-casegen -- validate-maturity-report
+```
+
+截至 2026-07-20，实际进度为：
+
+| Level | 当前计数 | 性质 | 说明 |
+|---|---:|---|---|
+| L0 cataloged | 1098/1098 | strict | 冻结目录 leaf 已完整。 |
+| L1 source-located | 1098/1098 | strict | 全部 leaf 已有 PDF 页码、标题和 topic bucket。 |
+| L2 rule-digested | 772/1098 | signal only | 目前只是 rule-card 摘要信号；尚未达到完整 digest schema。 |
+| L3 case-designed | 772/1098 | signal only | evidence-v2 有 case id 和测试入口；很多不是金标准结构/名称样例。 |
+| L4 rule-modeled | 334/1098 | signal only | 排除纯章节分类器后，仍有非 classifier helper 信号；尚不能保证 whole-leaf 实现。 |
+| L5 structure-to-name | 41/1098 | signal only | evidence 中出现结构到名称方向实现信号。 |
+| L6 name-to-structure | 85/1098 | signal only | evidence 中出现名称解析或名称到结构方向实现信号。 |
+| L7 roundtrip-verified | 41/1098 | signal only | 同一 leaf 同时出现两个方向信号；下一步仍要升级为严格 public API graph roundtrip 审计。 |
+
+因此，当前可以严格报告的只有 L0 和 L1。L2-L7 暂时只能报告为“仓库可观测信号”，不能称为严格完成。

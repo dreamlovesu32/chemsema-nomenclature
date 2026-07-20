@@ -1,0 +1,218 @@
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def dump_json(path: Path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def evidence_records():
+    ledger = load_json(ROOT / "coverage/blue-book-2013-v3-evidence-v2.json")
+    records = list(ledger["records"])
+    for record_file in ledger["recordFiles"]:
+        records.extend(load_json(ROOT / "coverage" / record_file)["records"])
+    return records
+
+
+def implementations(record):
+    out = []
+    for proposition in record["propositions"]:
+        out.extend(proposition.get("implementation", []))
+    return out
+
+
+def is_classifier_only(record) -> bool:
+    classifier_markers = {
+        "ModifiedSubstituentGroupClass",
+    }
+    impls = implementations(record)
+    return bool(impls) and all(
+        item.startswith("classify_") or item in classifier_markers for item in impls
+    )
+
+
+def has_structure_to_name(record) -> bool:
+    impls = implementations(record)
+    exact = {
+        "structure_to_name",
+        "name_graph",
+        "name_smiles",
+        "name_organic",
+        "name_hydrocarbon",
+        "name_oxygen_compound",
+        "name_halogen_compound",
+    }
+    return any(item in exact or item.startswith("name_") for item in impls)
+
+
+def has_name_to_structure(record) -> bool:
+    impls = implementations(record)
+    exact = {
+        "name_to_structure",
+        "parse_name",
+        "parse_hydrocarbon_name",
+        "parse_oxygen_name",
+        "parse_halogen_name",
+    }
+    return any(item in exact or item.startswith("parse_") for item in impls)
+
+
+def chapter_counts(ids: set[str], catalog_by_id: dict[str, dict]):
+    counts = Counter(catalog_by_id[item]["chapter"] for item in ids)
+    return {
+        ("appendices" if chapter == 0 else f"P-{chapter}"): counts.get(chapter, 0)
+        for chapter in range(0, 11)
+    }
+
+
+def main():
+    catalog = load_json(ROOT / "coverage/blue-book-2013-v3-sections.json")
+    leaves = [section for section in catalog["sections"] if section["leaf"]]
+    leaf_ids = {section["id"] for section in leaves}
+    catalog_by_id = {section["id"]: section for section in leaves}
+
+    phase1 = load_json(ROOT / "coverage/blue-book-2013-v3-phase1-audit.json")["records"]
+    phase1_ids = {record["id"] for record in phase1}
+
+    cards = load_json(ROOT / "coverage/rule-cards/en-iupac-blue-book-2013-v3.json")["cards"]
+    card_ids = {
+        card["section"]
+        for card in cards
+        if card.get("summaryEn") and card.get("priorityNotes") and card.get("conflictNotes")
+    }
+
+    records = evidence_records()
+    evidence_ids = {record["id"] for record in records}
+    non_classifier_ids = {record["id"] for record in records if not is_classifier_only(record)}
+    structure_to_name_ids = {record["id"] for record in records if has_structure_to_name(record)}
+    name_to_structure_ids = {record["id"] for record in records if has_name_to_structure(record)}
+    roundtrip_ids = structure_to_name_ids & name_to_structure_ids
+
+    levels = [
+        {
+            "level": "L0-cataloged",
+            "meaning": "Leaf exists in the frozen Blue Book section catalog.",
+            "count": len(leaf_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(leaf_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": True,
+            "ids": sorted(leaf_ids),
+        },
+        {
+            "level": "L1-source-located",
+            "meaning": "Leaf has title, topic bucket, and source PDF page locator in the Phase 1 audit ledger.",
+            "count": len(phase1_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(phase1_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": phase1_ids == leaf_ids,
+            "ids": sorted(phase1_ids),
+        },
+        {
+            "level": "L2-rule-digested",
+            "meaning": "Current repository signal: a rule card with concise independent summary/priority/conflict notes exists. Full digest schema with preconditions, decisions, exceptions, and dependencies is not implemented yet.",
+            "count": len(card_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(card_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": False,
+            "strictCount": 0,
+            "ids": sorted(card_ids),
+        },
+        {
+            "level": "L3-case-designed",
+            "meaning": "Current repository signal: evidence-v2 has section-specific positive/negative/boundary case ids and tests. Many are audit tests, not gold structure/name cases.",
+            "count": len(evidence_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(evidence_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": False,
+            "strictCount": 0,
+            "ids": sorted(evidence_ids),
+        },
+        {
+            "level": "L4-rule-modeled",
+            "meaning": "Current repository signal: evidence points to a non-classifier executable helper. This excludes pure section-topic classifiers but still does not guarantee full whole-leaf implementation.",
+            "count": len(non_classifier_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(non_classifier_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": False,
+            "strictCount": 0,
+            "ids": sorted(non_classifier_ids),
+        },
+        {
+            "level": "L5-structure-to-name",
+            "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function.",
+            "count": len(structure_to_name_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(structure_to_name_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": False,
+            "strictCount": 0,
+            "ids": sorted(structure_to_name_ids),
+        },
+        {
+            "level": "L6-name-to-structure",
+            "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function.",
+            "count": len(name_to_structure_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(name_to_structure_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": False,
+            "strictCount": 0,
+            "ids": sorted(name_to_structure_ids),
+        },
+        {
+            "level": "L7-roundtrip-verified",
+            "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. This is a lower-bound signal and must be tightened to public API graph roundtrip in the next audit.",
+            "count": len(roundtrip_ids),
+            "denominator": len(leaf_ids),
+            "percent": round(len(roundtrip_ids) * 100 / len(leaf_ids), 3),
+            "strictlyCertified": False,
+            "strictCount": 0,
+            "ids": sorted(roundtrip_ids),
+        },
+    ]
+
+    report = {
+        "schema": "chemsema-nomenclature/blue-book-maturity-report/1",
+        "catalog": "blue-book-2013-v3-sections.json",
+        "ruleSet": "en-iupac-blue-book-2013-v3",
+        "denominator": len(leaf_ids),
+        "generatedFrom": [
+            "coverage/blue-book-2013-v3-sections.json",
+            "coverage/blue-book-2013-v3-phase1-audit.json",
+            "coverage/rule-cards/en-iupac-blue-book-2013-v3.json",
+            "coverage/blue-book-2013-v3-evidence-v2.json",
+        ],
+        "policy": (
+            "Counts are lower-bound repository signals unless strictlyCertified is true. "
+            "L2-L7 require further audit before they may be reported as strict whole-leaf maturity."
+        ),
+        "levels": [
+            {
+                key: value
+                for key, value in level.items()
+                if key != "ids"
+            }
+            | {"chapterCounts": chapter_counts(set(level["ids"]), catalog_by_id)}
+            for level in levels
+        ],
+        "levelIds": {level["level"]: level["ids"] for level in levels},
+    }
+    dump_json(ROOT / "coverage/blue-book-2013-v3-maturity.json", report)
+    for level in report["levels"]:
+        strict_note = " strict" if level["strictlyCertified"] else " signal"
+        print(
+            f"{level['level']}: {level['count']}/{level['denominator']} "
+            f"({level['percent']:.3f}%){strict_note}"
+        )
+
+
+if __name__ == "__main__":
+    main()

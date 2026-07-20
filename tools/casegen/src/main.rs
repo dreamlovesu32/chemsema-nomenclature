@@ -20,11 +20,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate-datasets" => validate_datasets(),
         [command] if command == "validate-coverage" => validate_blue_book_coverage(),
         [command] if command == "validate-phase1-audit" => validate_blue_book_phase1_audit(),
+        [command] if command == "validate-maturity-report" => validate_blue_book_maturity_report(),
         [command, max_carbons, output] if command == "alkanes" => {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -438,6 +439,96 @@ fn strict_evidence_ids(root: &Path) -> Result<BTreeSet<String>, Box<dyn std::err
         }
     }
     Ok(ids)
+}
+
+fn validate_blue_book_maturity_report() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    let leaf_ids: BTreeSet<String> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| record.id.clone())
+        .collect();
+    if leaf_ids.len() != 1098 {
+        return Err("invalid maturity denominator catalog".into());
+    }
+
+    let report_path = root.join("coverage/blue-book-2013-v3-maturity.json");
+    let report: Value = serde_json::from_reader(BufReader::new(File::open(report_path)?))?;
+    if report["schema"] != "chemsema-nomenclature/blue-book-maturity-report/1"
+        || report["catalog"] != "blue-book-2013-v3-sections.json"
+        || report["ruleSet"] != "en-iupac-blue-book-2013-v3"
+        || report["denominator"].as_u64() != Some(1098)
+    {
+        return Err("invalid maturity report metadata".into());
+    }
+    let levels = report["levels"]
+        .as_array()
+        .ok_or("maturity report levels must be an array")?;
+    let level_ids = report["levelIds"]
+        .as_object()
+        .ok_or("maturity report levelIds must be an object")?;
+    let expected_levels = [
+        "L0-cataloged",
+        "L1-source-located",
+        "L2-rule-digested",
+        "L3-case-designed",
+        "L4-rule-modeled",
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified",
+    ];
+    if levels.len() != expected_levels.len() {
+        return Err("maturity report must contain exactly L0-L7".into());
+    }
+    let mut printed_counts = BTreeMap::new();
+    for (index, expected) in expected_levels.iter().enumerate() {
+        let level = &levels[index];
+        if level["level"].as_str() != Some(expected)
+            || level["denominator"].as_u64() != Some(1098)
+            || level["meaning"].as_str().unwrap_or("").is_empty()
+        {
+            return Err(format!("invalid maturity level row: {expected}").into());
+        }
+        let ids = level_ids
+            .get(*expected)
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("missing maturity ids for {expected}"))?;
+        if level["count"].as_u64() != Some(ids.len() as u64) {
+            return Err(format!("maturity count mismatch for {expected}").into());
+        }
+        for id in ids {
+            let id = id
+                .as_str()
+                .ok_or_else(|| format!("invalid maturity id for {expected}"))?;
+            if !leaf_ids.contains(id) {
+                return Err(format!("maturity report references non-leaf id: {id}").into());
+            }
+        }
+        printed_counts.insert(*expected, ids.len());
+    }
+    if printed_counts["L0-cataloged"] != 1098
+        || printed_counts["L1-source-located"] != 1098
+        || levels[0]["strictlyCertified"].as_bool() != Some(true)
+        || levels[1]["strictlyCertified"].as_bool() != Some(true)
+    {
+        return Err("maturity L0/L1 must be strictly complete".into());
+    }
+    println!(
+        "validated Blue Book maturity report: L0 {}/1098, L1 {}/1098, L2 {} signal, L3 {} signal, L4 {} signal, L5 {} signal, L6 {} signal, L7 {} signal",
+        printed_counts["L0-cataloged"],
+        printed_counts["L1-source-located"],
+        printed_counts["L2-rule-digested"],
+        printed_counts["L3-case-designed"],
+        printed_counts["L4-rule-modeled"],
+        printed_counts["L5-structure-to-name"],
+        printed_counts["L6-name-to-structure"],
+        printed_counts["L7-roundtrip-verified"],
+    );
+    Ok(())
 }
 
 fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
