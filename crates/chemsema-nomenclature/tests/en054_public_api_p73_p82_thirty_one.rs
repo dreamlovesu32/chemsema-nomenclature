@@ -148,7 +148,10 @@ fn en054_p_73_3_2_retained_ylium_fixture_is_public_roundtrip() {
 
 #[test]
 fn en054_p_73_4_skeletal_replacement_cation_fixture_is_public_roundtrip() {
-    assert_public_roundtrip_cites("P-73.4", "1-methyl-1-azabicyclo[2.2.1]heptan-1-ium chloride");
+    assert_public_roundtrip_cites(
+        "P-73.4",
+        "1-methyl-1-azabicyclo[2.2.1]heptan-1-ium chloride",
+    );
 }
 
 #[test]
@@ -223,7 +226,10 @@ fn en054_p_74_2_2_3_carbene_dipole_fixture_is_public_roundtrip() {
 
 #[test]
 fn en054_p_74_2_3_dipolar_substituent_fixture_is_public_roundtrip() {
-    assert_public_roundtrip_cites("P-74.2.3", "2-{4-[oxidodi(phenyl)phosphaniumyl]phenyl}propane-1,3-diyl");
+    assert_public_roundtrip_cites(
+        "P-74.2.3",
+        "2-{4-[oxidodi(phenyl)phosphaniumyl]phenyl}propane-1,3-diyl",
+    );
 }
 
 #[test]

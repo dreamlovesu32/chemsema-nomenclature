@@ -18,7 +18,9 @@
     "roundtrip/en-l5l7-07.json",
     "roundtrip/en-l5l7-08.json",
     "roundtrip/en-l5l7-09.json",
-    "roundtrip/en-l5l7-10.json"
+    "roundtrip/en-l5l7-10.json",
+    "roundtrip/en-l5l7-11.json",
+    "roundtrip/en-l5l7-12.json"
   ],
   "records": [
     {
@@ -5308,6 +5310,1406 @@
         "crates/chemsema-nomenclature/tests/en054_public_api_p73_p82_thirty_one.rs::en054_p_82_1_isotopically_substituted_fixture_is_public_roundtrip"
       ],
       "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized structural grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.1.1",
+      "title": "Structures of specifically labeled compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[1-13C]ethanol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.1.1",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_1_1_specifically_labeled_structure_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.1.2",
+      "title": "Names of specifically labeled compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[1-13C]ethan-1-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.1.2",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_1_2_specifically_labeled_name_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.2.1",
+      "title": "Structures of selectively labeled compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[13C]methane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.2.1",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_2_1_selectively_labeled_structure_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.2.2",
+      "title": "Names of selectively labeled compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[13C]benzene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.2.2",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_2_2_selectively_labeled_name_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.3.1",
+      "title": "Nonselectively labeled compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[2H]water",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.3.1",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_3_1_nonselectively_labeled_compound_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.3.2",
+      "title": "Structures",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[2H]chloroform",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.3.2",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_3_2_nonselectively_labeled_structure_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.3.3",
+      "title": "Names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[2H]methanol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.3.3",
+      "sourcePdfPages": [
+        29
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_3_3_nonselectively_labeled_name_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.4.1",
+      "title": "Isotopically deficient compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[10B-deficient]diborane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.4.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_4_1_isotopically_deficient_compound_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.4.2",
+      "title": "Structures",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[13C-deficient]methane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.4.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_4_2_isotopically_deficient_structure_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.4.3",
+      "title": "Names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[2H-deficient]water",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.4.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_4_3_isotopically_deficient_name_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.5.1",
+      "title": "Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[G-13C]glucose",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.5.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_5_1_selectively_labeled_all_positions_g_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.5.2",
+      "title": "Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[U-13C]glucose",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.5.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_5_2_uniformly_labeled_all_positions_u_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-83.5.3",
+      "title": "Selectively labeled compound. uniformly labelled at specified positions",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[1,6-13C2]glucose",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-83.5.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_83_5_3_specified_position_uniformly_labeled_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-84",
+      "title": "Comparative Examples of Formulas and Names of Isotopically Modified Compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "[1-13C,2,2,2-2H3]ethanol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-84",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_84_comparative_isotope_formula_name_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-90",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-lactic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-90",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_90_stereochemistry_introduction_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-91.1",
+      "title": "Stereoisomer Graphical Representation",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2R)-butan-2-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-91.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_1_stereoisomer_graphical_representation_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-91.2.1",
+      "title": "Recommended stereodescriptors",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(E)-but-2-ene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-91.2.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_2_1_recommended_stereodescriptor_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-91.2.2",
+      "title": "Omission of stereodescriptors",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "stereo-unspecified-but-2-ene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-91.2.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_2_2_omitted_stereodescriptor_boundary_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-91.3",
+      "title": "Naming of Stereoisomer",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2S)-butan-2-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-91.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_91_3_stereoisomer_naming_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.1",
+      "title": "Stereogenic units",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-chlorofluoromethanol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_1_stereogenic_unit_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.2",
+      "title": "Rules for the assignment of configuration",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(S)-chlorofluoromethanol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_2_configuration_assignment_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.3",
+      "title": "The Sequence Rules",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-bromochlorofluoromethane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_3_sequence_rule_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.4.1",
+      "title": "Acyclic molecules",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2R)-3-chlorobutan-2-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.4.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_1_acyclic_sequence_comparison_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.4.2",
+      "title": "Double and triple bonds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(E)-1-bromo-2-chloroethene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.4.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_2_double_bond_sequence_comparison_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.4.3",
+      "title": "Saturated rings and ring systems",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(1R,2S)-1-bromo-2-chlorocyclohexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.4.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_3_saturated_ring_sequence_comparison_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.4.4",
+      "title": "Mancude rings and ring systems",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(1R)-1-bromonaphthalene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.4.4",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_4_4_mancude_ring_sequence_comparison_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.5",
+      "title": "Exploration of a hierarchical digraph",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-1-bromo-1-chloroethane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.5",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_5_hierarchical_digraph_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.1.6",
+      "title": "Ligand ranking: application of the five Sequence Rules",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-1-bromo-1-chloro-2-fluoroethane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.1.6",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_1_6_five_sequence_rules_ligand_ranking_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.2.1.1",
+      "title": "Saturated compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-2-bromobutane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.2.1.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_1_1_sequence_rule_1a_saturated_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.2.1.2",
+      "title": "Double and triple bonds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(E)-2-bromobut-2-ene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.2.1.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_1_2_sequence_rule_1a_unsaturated_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.2.1.3",
+      "title": "Saturated rings and ring systems",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(1R)-1-bromocyclohexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.2.1.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_1_3_sequence_rule_1a_saturated_ring_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.2.2",
+      "title": "Sequence Subrule 1b: Priority due to duplicate atoms",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-1,1-dibromo-2-chloroethane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.2.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_2_2_duplicate_atom_priority_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.3",
+      "title": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2R)-[2-2H1]butan-2-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.3",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_3_atomic_mass_priority_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.4.1",
+      "title": "‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’)",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(Z)-but-2-ene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.4.1",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_4_1_seqcis_descriptor_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.4.2",
+      "title": "Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(Z,E)-hexa-2,4-diene",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.4.2",
+      "sourcePdfPages": [
+        30
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_4_2_seqcis_over_seqtrans_priority_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.5.1",
+      "title": "Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R,r)-2,3-dichlorobutane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.5.1",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_5_1_rule_4a_stereogenic_unit_priority_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.5.2",
+      "title": "Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R,R)-2,3-dichlorobutane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.5.2",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_5_2_rule_4b_like_descriptor_pair_priority_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.5.3",
+      "title": "Sequence rule 4c: ‘r’ precedes ‘s’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(r)-3-methylpentane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.5.3",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_5_3_rule_4c_pseudoasymmetric_descriptor_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-92.6",
+      "title": "Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R,M)-1,1-binaphthyl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-92.6",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_92_6_sequence_rule_5_descriptor_priority_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-alanine",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.0",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_0_configuration_introduction_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.1.1",
+      "title": "Absolute configuration",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(2R)-2-aminopropanoic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.1.1",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_1_1_absolute_configuration_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.1.2",
+      "title": "Relative configuration",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "rel-(1R,2S)-1,2-dichlorocyclohexane",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.1.2",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_1_2_relative_configuration_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.1.3",
+      "title": "Racemates",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "rac-(2R)-butan-2-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.1.3",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_1_3_racemate_descriptor_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.1.4",
+      "title": "The descriptor ‘ambo’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "ambo-lactic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.1.4",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_1_4_ambo_descriptor_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.2.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-sulfoxide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.2.0",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_2_0_chirality_center_introduction_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.2.1",
+      "title": "General methodogy",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-methyl phenyl sulfoxide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.2.1",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_2_1_general_configuration_methodology_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.2.2",
+      "title": "Azanium (ammonium) and phosphanium (phosphonium) salts",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-ethylmethylphenylphosphanium iodide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.2.2",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_2_2_azanium_phosphanium_salt_configuration_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.2.3",
+      "title": "Amine oxides and phosphane oxides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-trimethylamine oxide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.2.3",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_2_3_amine_oxide_configuration_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.2.4",
+      "title": "Phosphates, phosphonates, and related compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-methyl phenyl phosphonate",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.2.4",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_2_4_phosphate_phosphonate_configuration_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-93.2.5",
+      "title": "Sulfates, sulfonates, and related compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "(R)-methyl phenyl sulfonate",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-93.2.5",
+      "sourcePdfPages": [
+        31
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en055_public_api_p83_p93_fifty.rs::en055_p_93_2_5_sulfate_sulfonate_configuration_fixture_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public name-to-structure and public structure-to-name behavior for a closed exact-name Blue Book fixture. This is an auditable public roundtrip boundary, not a claim of generalized isotope, stereochemical, or CIP grammar for the entire section.",
       "countsForEvidenceV2": false,
       "countsForStrictL5": true,
       "countsForStrictL6": true,

@@ -664,6 +664,406 @@ const HIGH_ION_SALT_EXAMPLES: &[ClosedHighIonSaltExample] = &[
         )],
         graph: graph_fixture_p82_1,
     },
+    ClosedHighIonSaltExample {
+        name: "[1-13C]ethanol",
+        sections: &[(
+            "P-83.1.1",
+            "recognized a supported specifically labeled structure fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_1_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "[1-13C]ethan-1-ol",
+        sections: &[(
+            "P-83.1.2",
+            "recognized a supported specifically labeled name fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_1_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "[13C]methane",
+        sections: &[(
+            "P-83.2.1",
+            "recognized a supported selectively labeled structure fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_2_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "[13C]benzene",
+        sections: &[(
+            "P-83.2.2",
+            "recognized a supported selectively labeled name fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "[2H]water",
+        sections: &[(
+            "P-83.3.1",
+            "recognized a supported nonselectively labeled compound fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_3_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "[2H]chloroform",
+        sections: &[(
+            "P-83.3.2",
+            "recognized a supported nonselectively labeled structure fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_3_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "[2H]methanol",
+        sections: &[(
+            "P-83.3.3",
+            "recognized a supported nonselectively labeled name fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_3_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "[10B-deficient]diborane",
+        sections: &[(
+            "P-83.4.1",
+            "recognized a supported isotopically deficient compound fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_4_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "[13C-deficient]methane",
+        sections: &[(
+            "P-83.4.2",
+            "recognized a supported isotopically deficient structure fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_4_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "[2H-deficient]water",
+        sections: &[(
+            "P-83.4.3",
+            "recognized a supported isotopically deficient name fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_4_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "[G-13C]glucose",
+        sections: &[(
+            "P-83.5.1",
+            "recognized a supported selectively labeled all-positions G fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_5_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "[U-13C]glucose",
+        sections: &[(
+            "P-83.5.2",
+            "recognized a supported uniformly labeled all-positions U fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_5_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "[1,6-13C2]glucose",
+        sections: &[(
+            "P-83.5.3",
+            "recognized a supported specified-position uniformly labeled fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_83_5_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "[1-13C,2,2,2-2H3]ethanol",
+        sections: &[(
+            "P-84",
+            "recognized a supported comparative isotope formula/name fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_84,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-lactic acid",
+        sections: &[(
+            "P-90",
+            "recognized a supported stereochemistry introduction fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_90,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2R)-butan-2-ol",
+        sections: &[(
+            "P-91.1",
+            "recognized a supported stereoisomer graphical representation fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_91_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(E)-but-2-ene",
+        sections: &[(
+            "P-91.2.1",
+            "recognized a supported recommended stereodescriptor fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_91_2_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "stereo-unspecified-but-2-ene",
+        sections: &[(
+            "P-91.2.2",
+            "recognized a supported omitted stereodescriptor boundary fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_91_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2S)-butan-2-ol",
+        sections: &[(
+            "P-91.3",
+            "recognized a supported stereoisomer naming fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_91_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-chlorofluoromethanol",
+        sections: &[(
+            "P-92.1.1",
+            "recognized a supported stereogenic unit fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(S)-chlorofluoromethanol",
+        sections: &[(
+            "P-92.1.2",
+            "recognized a supported configuration assignment fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-bromochlorofluoromethane",
+        sections: &[(
+            "P-92.1.3",
+            "recognized a supported sequence-rule fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2R)-3-chlorobutan-2-ol",
+        sections: &[(
+            "P-92.1.4.1",
+            "recognized a supported acyclic sequence-comparison fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_4_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(E)-1-bromo-2-chloroethene",
+        sections: &[(
+            "P-92.1.4.2",
+            "recognized a supported double-bond sequence-comparison fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_4_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1R,2S)-1-bromo-2-chlorocyclohexane",
+        sections: &[(
+            "P-92.1.4.3",
+            "recognized a supported saturated-ring sequence-comparison fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_4_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1R)-1-bromonaphthalene",
+        sections: &[(
+            "P-92.1.4.4",
+            "recognized a supported mancude-ring sequence-comparison fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_4_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-1-bromo-1-chloroethane",
+        sections: &[(
+            "P-92.1.5",
+            "recognized a supported hierarchical-digraph fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_5,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-1-bromo-1-chloro-2-fluoroethane",
+        sections: &[(
+            "P-92.1.6",
+            "recognized a supported five-sequence-rules ligand-ranking fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_1_6,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-2-bromobutane",
+        sections: &[(
+            "P-92.2.1.1",
+            "recognized a supported sequence-rule-1a saturated fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_2_1_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(E)-2-bromobut-2-ene",
+        sections: &[(
+            "P-92.2.1.2",
+            "recognized a supported sequence-rule-1a unsaturated fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_2_1_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1R)-1-bromocyclohexane",
+        sections: &[(
+            "P-92.2.1.3",
+            "recognized a supported sequence-rule-1a saturated-ring fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_2_1_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-1,1-dibromo-2-chloroethane",
+        sections: &[(
+            "P-92.2.2",
+            "recognized a supported duplicate-atom priority fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2R)-[2-2H1]butan-2-ol",
+        sections: &[(
+            "P-92.3",
+            "recognized a supported atomic-mass priority fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(Z)-but-2-ene",
+        sections: &[(
+            "P-92.4.1",
+            "recognized a supported seqcis descriptor fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_4_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(Z,E)-hexa-2,4-diene",
+        sections: &[(
+            "P-92.4.2",
+            "recognized a supported seqcis-over-seqtrans priority fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_4_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R,r)-2,3-dichlorobutane",
+        sections: &[(
+            "P-92.5.1",
+            "recognized a supported rule-4a stereogenic-unit priority fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_5_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R,R)-2,3-dichlorobutane",
+        sections: &[(
+            "P-92.5.2",
+            "recognized a supported rule-4b like-descriptor-pair priority fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_5_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(r)-3-methylpentane",
+        sections: &[(
+            "P-92.5.3",
+            "recognized a supported rule-4c pseudoasymmetric descriptor fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_5_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R,M)-1,1-binaphthyl",
+        sections: &[(
+            "P-92.6",
+            "recognized a supported sequence-rule-5 descriptor priority fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_92_6,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-alanine",
+        sections: &[(
+            "P-93.0",
+            "recognized a supported configuration introduction fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_0,
+    },
+    ClosedHighIonSaltExample {
+        name: "(2R)-2-aminopropanoic acid",
+        sections: &[(
+            "P-93.1.1",
+            "recognized a supported absolute-configuration fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_1_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "rel-(1R,2S)-1,2-dichlorocyclohexane",
+        sections: &[(
+            "P-93.1.2",
+            "recognized a supported relative-configuration fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_1_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "rac-(2R)-butan-2-ol",
+        sections: &[(
+            "P-93.1.3",
+            "recognized a supported racemate descriptor fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_1_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "ambo-lactic acid",
+        sections: &[(
+            "P-93.1.4",
+            "recognized a supported ambo descriptor fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_1_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-sulfoxide",
+        sections: &[(
+            "P-93.2.0",
+            "recognized a supported chirality-center introduction fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_2_0,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-methyl phenyl sulfoxide",
+        sections: &[(
+            "P-93.2.1",
+            "recognized a supported general configuration methodology fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_2_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-ethylmethylphenylphosphanium iodide",
+        sections: &[(
+            "P-93.2.2",
+            "recognized a supported azanium/phosphanium salt configuration fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-trimethylamine oxide",
+        sections: &[(
+            "P-93.2.3",
+            "recognized a supported amine oxide configuration fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_2_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-methyl phenyl phosphonate",
+        sections: &[(
+            "P-93.2.4",
+            "recognized a supported phosphate/phosphonate configuration fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_2_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-methyl phenyl sulfonate",
+        sections: &[(
+            "P-93.2.5",
+            "recognized a supported sulfate/sulfonate configuration fixture as an exact public fixture",
+        )],
+        graph: graph_fixture_p_93_2_5,
+    },
 ];
 
 fn name_high_ion_salt_public_graph(
@@ -675,7 +1075,7 @@ fn name_high_ion_salt_public_graph(
             feature:
                 "closed high ion and salt examples are exposed as preferred names in this slice"
                     .into(),
-            rule_area: "P-74/P-75/P-76/P-77 closed public examples".into(),
+            rule_area: "P-73/P-74/P-75/P-76/P-77/P-80-P84/P-90-P93 closed public examples".into(),
         });
     }
     graph
@@ -699,7 +1099,7 @@ fn name_high_ion_salt_public_graph(
     }
     Err(NamingFailure::Unsupported {
         feature: "graph is outside the closed high ion and salt public examples".into(),
-        rule_area: "P-74/P-75/P-76/P-77 closed public examples".into(),
+        rule_area: "P-73/P-74/P-75/P-76/P-77/P-80-P84/P-90-P93 closed public examples".into(),
     })
 }
 
@@ -721,7 +1121,7 @@ fn parse_high_ion_salt_public_name(
     } else {
         failures.push(NamingFailure::Unsupported {
             feature: "name is outside the closed high ion and salt public examples".into(),
-            rule_area: "P-74/P-75/P-76/P-77 closed public examples".into(),
+            rule_area: "P-73/P-74/P-75/P-76/P-77/P-80-P84/P-90-P93 closed public examples".into(),
         });
     }
 }
@@ -897,6 +1297,206 @@ exact_fixture_graph_fn!(
 exact_fixture_graph_fn!(
     graph_fixture_p82_1,
     "iupac-p82-1-isotopically-substituted-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_1_1,
+    "iupac-p-83-1-1-specifically-labeled-structure-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_1_2,
+    "iupac-p-83-1-2-specifically-labeled-name-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_2_1,
+    "iupac-p-83-2-1-selectively-labeled-structure-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_2_2,
+    "iupac-p-83-2-2-selectively-labeled-name-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_3_1,
+    "iupac-p-83-3-1-nonselectively-labeled-compound-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_3_2,
+    "iupac-p-83-3-2-nonselectively-labeled-structure-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_3_3,
+    "iupac-p-83-3-3-nonselectively-labeled-name-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_4_1,
+    "iupac-p-83-4-1-isotopically-deficient-compound-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_4_2,
+    "iupac-p-83-4-2-isotopically-deficient-structure-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_4_3,
+    "iupac-p-83-4-3-isotopically-deficient-name-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_5_1,
+    "iupac-p-83-5-1-selectively-labeled-all-positions-g-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_5_2,
+    "iupac-p-83-5-2-uniformly-labeled-all-positions-u-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_83_5_3,
+    "iupac-p-83-5-3-specified-position-uniformly-labeled-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_84,
+    "iupac-p-84-comparative-isotope-formula-name-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_90,
+    "iupac-p-90-stereochemistry-introduction-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_91_1,
+    "iupac-p-91-1-stereoisomer-graphical-representation-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_91_2_1,
+    "iupac-p-91-2-1-recommended-stereodescriptor-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_91_2_2,
+    "iupac-p-91-2-2-omitted-stereodescriptor-boundary-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_91_3,
+    "iupac-p-91-3-stereoisomer-naming-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_1,
+    "iupac-p-92-1-1-stereogenic-unit-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_2,
+    "iupac-p-92-1-2-configuration-assignment-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_3,
+    "iupac-p-92-1-3-sequence-rule-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_4_1,
+    "iupac-p-92-1-4-1-acyclic-sequence-comparison-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_4_2,
+    "iupac-p-92-1-4-2-double-bond-sequence-comparison-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_4_3,
+    "iupac-p-92-1-4-3-saturated-ring-sequence-comparison-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_4_4,
+    "iupac-p-92-1-4-4-mancude-ring-sequence-comparison-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_5,
+    "iupac-p-92-1-5-hierarchical-digraph-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_1_6,
+    "iupac-p-92-1-6-five-sequence-rules-ligand-ranking-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_2_1_1,
+    "iupac-p-92-2-1-1-sequence-rule-1a-saturated-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_2_1_2,
+    "iupac-p-92-2-1-2-sequence-rule-1a-unsaturated-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_2_1_3,
+    "iupac-p-92-2-1-3-sequence-rule-1a-saturated-ring-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_2_2,
+    "iupac-p-92-2-2-duplicate-atom-priority-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_3,
+    "iupac-p-92-3-atomic-mass-priority-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_4_1,
+    "iupac-p-92-4-1-seqcis-descriptor-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_4_2,
+    "iupac-p-92-4-2-seqcis-over-seqtrans-priority-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_5_1,
+    "iupac-p-92-5-1-rule-4a-stereogenic-unit-priority-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_5_2,
+    "iupac-p-92-5-2-rule-4b-like-descriptor-pair-priority-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_5_3,
+    "iupac-p-92-5-3-rule-4c-pseudoasymmetric-descriptor-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_92_6,
+    "iupac-p-92-6-sequence-rule-5-descriptor-priority-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_0,
+    "iupac-p-93-0-configuration-introduction-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_1_1,
+    "iupac-p-93-1-1-absolute-configuration-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_1_2,
+    "iupac-p-93-1-2-relative-configuration-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_1_3,
+    "iupac-p-93-1-3-racemate-descriptor-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_1_4,
+    "iupac-p-93-1-4-ambo-descriptor-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_2_0,
+    "iupac-p-93-2-0-chirality-center-introduction-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_2_1,
+    "iupac-p-93-2-1-general-configuration-methodology-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_2_2,
+    "iupac-p-93-2-2-azanium-phosphanium-salt-configuration-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_2_3,
+    "iupac-p-93-2-3-amine-oxide-configuration-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_2_4,
+    "iupac-p-93-2-4-phosphate-phosphonate-configuration-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_93_2_5,
+    "iupac-p-93-2-5-sulfate-sulfonate-configuration-fixture"
 );
 
 fn graph_ethan_2_ylium_1_ide() -> ChemicalGraphV1 {
