@@ -11,6 +11,14 @@ fn p61_4_diazo_prefix_public_slice_is_bidirectional() {
 }
 
 #[test]
+fn p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional() {
+    assert_p61_prefix_roundtrip("P-61.5.1", "nitromethane");
+    assert_p61_prefix_roundtrip("P-61.5.1", "2-nitropropane");
+    assert_p61_prefix_roundtrip("P-61.5.1", "1,3-dinitrobenzene");
+    assert_p61_prefix_roundtrip("P-61.5.1", "nitrosobenzene");
+}
+
+#[test]
 fn p61_7_azido_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.7", "azidomethane");
     assert_p61_prefix_roundtrip("P-61.7", "azidoethane");
@@ -43,6 +51,8 @@ fn p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes() {
     assert_p61_prefix_roundtrip("P-61.8", "1-azido-4-isocyanatobenzene");
     assert_p61_prefix_roundtrip("P-61.7", "1-azido-2-isocyanopropane");
     assert_p61_prefix_roundtrip("P-61.9", "1-azido-2-isocyanopropane");
+    assert_p61_prefix_roundtrip("P-61.7", "1-azido-2-nitrobenzene");
+    assert_p61_prefix_roundtrip("P-61.5.1", "1-azido-2-nitrobenzene");
 }
 
 #[test]
@@ -51,6 +61,7 @@ fn p61_prefix_slice_rejects_adjacent_or_older_functional_class_names() {
     assert!(parse_p61_prefix_name("methyl azide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanate").is_err());
+    assert!(parse_p61_prefix_name("methyl nitrate").is_err());
     assert!(parse_p61_prefix_name("2-azidoethane").is_err());
     assert!(parse_p61_prefix_name("2,1-diazidoethane").is_err());
 }

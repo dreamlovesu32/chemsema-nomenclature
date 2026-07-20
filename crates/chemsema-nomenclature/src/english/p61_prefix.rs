@@ -13,6 +13,8 @@ pub enum P61PrefixGroup {
     Azido,
     Isocyanato,
     Isocyano,
+    Nitro,
+    Nitroso,
 }
 
 impl P61PrefixGroup {
@@ -22,6 +24,8 @@ impl P61PrefixGroup {
             Self::Azido => "azido",
             Self::Isocyanato => "isocyanato",
             Self::Isocyano => "isocyano",
+            Self::Nitro => "nitro",
+            Self::Nitroso => "nitroso",
         }
     }
 
@@ -31,6 +35,7 @@ impl P61PrefixGroup {
             Self::Azido => "P-61.7",
             Self::Isocyanato => "P-61.8",
             Self::Isocyano => "P-61.9",
+            Self::Nitro | Self::Nitroso => "P-61.5.1",
         }
     }
 
@@ -40,6 +45,8 @@ impl P61PrefixGroup {
             Self::Azido => "en.iupac2013.p61.7.azido-prefix",
             Self::Isocyanato => "en.iupac2013.p61.8.isocyanato-prefix",
             Self::Isocyano => "en.iupac2013.p61.9.isocyano-prefix",
+            Self::Nitro => "en.iupac2013.p61.5.1.nitro-prefix",
+            Self::Nitroso => "en.iupac2013.p61.5.1.nitroso-prefix",
         }
     }
 }
@@ -186,11 +193,17 @@ fn match_group_from_attached_nitrogen(
         .copied()
         .filter(|node| *node != parent_carbon)
         .collect();
+    if non_parent.len() == 2 {
+        return match_nitro(indexed, attached_n, &non_parent);
+    }
     if non_parent.len() != 1 {
         return None;
     }
     let middle = non_parent[0];
     match indexed.bond_kind(attached_n, middle)? {
+        BondKind::Double if indexed.atoms[middle].atomic_number == 8 => {
+            match_nitroso(indexed, attached_n, middle)
+        }
         BondKind::Double if indexed.atoms[middle].atomic_number == 7 => {
             match_azido(graph, indexed, attached_n, middle)
         }
@@ -201,6 +214,49 @@ fn match_group_from_attached_nitrogen(
             match_isocyano(indexed, attached_n, middle)
         }
         _ => None,
+    }
+}
+
+fn match_nitro(
+    indexed: &IndexedGraph,
+    attached_n: usize,
+    oxygens: &[usize],
+) -> Option<(P61PrefixGroup, Vec<usize>)> {
+    if indexed.atoms[attached_n].formal_charge != 1
+        || indexed.atoms[attached_n].implicit_hydrogens != 0
+        || oxygens.len() != 2
+        || oxygens.iter().any(|oxygen| {
+            indexed.atoms[*oxygen].atomic_number != 8
+                || indexed.atoms[*oxygen].implicit_hydrogens != 0
+        })
+    {
+        return None;
+    }
+    let double_o = oxygens.iter().copied().find(|oxygen| {
+        indexed.bond_kind(attached_n, *oxygen) == Some(BondKind::Double)
+            && indexed.atoms[*oxygen].formal_charge == 0
+    })?;
+    let single_o = oxygens.iter().copied().find(|oxygen| {
+        indexed.bond_kind(attached_n, *oxygen) == Some(BondKind::Single)
+            && indexed.atoms[*oxygen].formal_charge == -1
+    })?;
+    Some((P61PrefixGroup::Nitro, vec![attached_n, double_o, single_o]))
+}
+
+fn match_nitroso(
+    indexed: &IndexedGraph,
+    attached_n: usize,
+    oxygen: usize,
+) -> Option<(P61PrefixGroup, Vec<usize>)> {
+    if indexed.atoms[attached_n].formal_charge == 0
+        && indexed.atoms[attached_n].implicit_hydrogens == 0
+        && indexed.atoms[oxygen].atomic_number == 8
+        && indexed.atoms[oxygen].formal_charge == 0
+        && indexed.atoms[oxygen].implicit_hydrogens == 0
+    {
+        Some((P61PrefixGroup::Nitroso, vec![attached_n, oxygen]))
+    } else {
+        None
     }
 }
 
@@ -402,6 +458,20 @@ fn attach_group_to_parent(
             push_bond(graph, &attach_id, next, BondKind::Double);
             push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
         }
+        P61PrefixGroup::Nitro => {
+            push_atom(graph, next, 7, 1, 0);
+            push_atom(graph, next + 1, 8, 0, 0);
+            push_atom(graph, next + 2, 8, -1, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+            push_bond(graph, &format!("a{next}"), next + 2, BondKind::Single);
+        }
+        P61PrefixGroup::Nitroso => {
+            push_atom(graph, next, 7, 0, 0);
+            push_atom(graph, next + 1, 8, 0, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+        }
         P61PrefixGroup::Azido => {
             push_atom(graph, next, 7, 0, 0);
             push_atom(graph, next + 1, 7, 1, 0);
@@ -563,6 +633,8 @@ fn parse_group_token(
         P61PrefixGroup::Isocyano,
         P61PrefixGroup::Diazo,
         P61PrefixGroup::Azido,
+        P61PrefixGroup::Nitroso,
+        P61PrefixGroup::Nitro,
     ] {
         let token = if locant_count == 1 {
             group.prefix().to_owned()

@@ -157,6 +157,16 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::Both,
     ),
     rule(
+        "en.iupac2013.p61.5.1.nitro-prefix",
+        "P-61.5.1",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p61.5.1.nitroso-prefix",
+        "P-61.5.1",
+        RuleDirection::Both,
+    ),
+    rule(
         "en.iupac2013.p61.7.azido-prefix",
         "P-61.7",
         RuleDirection::Both,
