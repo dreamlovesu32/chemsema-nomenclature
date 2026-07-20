@@ -57,6 +57,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   in `coverage/chapter-plans/en-p9-ninth-chapter-gap-audit.json`. Its 36 public fixture anchors are
   non-completion samples only; they do not constitute a graph-semantic CIP, configuration, or
   conformation engine.
+- Chapter P-10 is 0/127 strict evidence-v2 complete and L5/L6/L7 = 0/127. All 127 natural-product
+  and biochemical nomenclature leaves, P-100 through P-107, are represented in
+  `coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json`, with the aggregated progress
+  map in `coverage/chapter-plans/en-p10-tenth-chapter-gap-audit.json`. No Chapter P-10 leaf
+  currently has a public fixture anchor. Do not confuse the first-chapter section `P-10` organic
+  scope fixture with Chapter P-10; it must not be counted as a natural-product chapter anchor.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its

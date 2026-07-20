@@ -1,0 +1,2211 @@
+{
+  "schema": "chemsema-nomenclature/chapter-gap-audit/1",
+  "id": "en-p10-tenth-chapter-gap-audit-2026-07-21",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "chapter": "P-10",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "generatedAt": "2026-07-21",
+  "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
+  "denominator": 127,
+  "strictEvidenceV2Complete": 0,
+  "strictEvidenceV2Missing": 127,
+  "missingAttemptRecords": 127,
+  "missingWithoutAttemptRecords": 0,
+  "maturitySnapshot": {
+    "L0": 127,
+    "L1": 127,
+    "L2": 127,
+    "L3": 127,
+    "L4": 127,
+    "L5": 0,
+    "L6": 0,
+    "L7": 0
+  },
+  "nonCompletionPublicFixtureAnchors": 0,
+  "fixtureAnchorPolicy": "No Chapter P-10 leaf currently has a public fixture anchor. The existing section P-10 organic-scope fixture belongs to the first chapter and must not be counted here.",
+  "missingByFamily": {
+    "P-100": 1,
+    "P-101": 42,
+    "P-102": 30,
+    "P-103": 23,
+    "P-104": 7,
+    "P-105": 4,
+    "P-106": 8,
+    "P-107": 12
+  },
+  "records": [
+    {
+      "id": "P-100",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        954
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-products and related biochemical nomenclature introduction engine.",
+        "Whole-leaf completion requires natural-product scope routing and integration with the specialized families below."
+      ]
+    },
+    {
+      "id": "P-101.1.1",
+      "title": "Trivial name of a compound isolated from a natural source",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product trivial and semisystematic name eligibility engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.1.2",
+      "title": "The ending ‘une’ or ‘iune’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product trivial and semisystematic name eligibility engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.1",
+      "title": "General guidelines for choosing a parent structure",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.2",
+      "title": "Structural features allowed for parent structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.3",
+      "title": "Numbering of parent structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.4",
+      "title": "Identification of individual rings",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.5",
+      "title": "Atomic connector, terminal segment and bond connector",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.6",
+      "title": "Stereochemical configuration of parent structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955,
+        956,
+        957,
+        958,
+        959,
+        961,
+        965,
+        973
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.2.7",
+      "title": "Semisystematic names of recommended fundamental parent structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        955,
+        959
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product parent-structure selection, numbering, ring identification, connectors, and parent stereochemistry engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        960,
+        961
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.1",
+      "title": "Removal of skeletal atoms without affecting the number of rings",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        957,
+        960,
+        961,
+        962,
+        970
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.2",
+      "title": "Addition of skeletal atoms without affecting the number of rings",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        960,
+        963,
+        964
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.3",
+      "title": "Bond formation",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        960,
+        965
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.4",
+      "title": "Bond cleavage",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        961,
+        966,
+        967,
+        970
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.5",
+      "title": "Bond migration",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        961,
+        965,
+        968
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.6",
+      "title": "Removal of a terminal ring",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        956,
+        961,
+        969,
+        1047
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.3.7",
+      "title": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        961,
+        970,
+        986,
+        988
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product skeletal modification prefixes such as nor, homo, cyclo, seco, apo, and bond changes engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.4.1",
+      "title": "General methodology",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        973
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product replacement nomenclature and indicated hydrogen engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.4.2",
+      "title": "Skeletal replacement of carbon atoms by heteroatoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        973
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product replacement nomenclature and indicated hydrogen engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.4.3",
+      "title": "Skeletal replacement of heteroatoms by carbon atoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        973,
+        1060
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product replacement nomenclature and indicated hydrogen engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.4.4",
+      "title": "Skeketal replacement of heteroatoms by other heteroatoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product replacement nomenclature and indicated hydrogen engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.4.5",
+      "title": "Indicated hydrogen",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product replacement nomenclature and indicated hydrogen engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.5.1",
+      "title": "Mancude rings and ring systems incorporated by fusion nomenclature",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        975,
+        976,
+        978,
+        984
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product ring incorporation by fused, bridged fused, and spiro nomenclature engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.5.2",
+      "title": "Rings and ring systems incorporated by bridged fused ring nomenclature",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        975,
+        978
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product ring incorporation by fused, bridged fused, and spiro nomenclature engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.5.3",
+      "title": "Rings and ring systems incorporated by spiro nomenclature",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        975,
+        980
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product ring incorporation by fused, bridged fused, and spiro nomenclature engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.1",
+      "title": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        980
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.2",
+      "title": "The descriptors ‘E’ and ‘Z’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        981
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.3",
+      "title": "The prefix ‘all’ is used in front of stereodescriptors",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        982
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.4",
+      "title": "Double bonds in a parent structure modified by the prefix ‘hydro’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        982
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.5",
+      "title": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        983
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.6",
+      "title": "Additional unsaturation in a parent structure by the prefix ‘dehydro’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        984
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.6.7",
+      "title": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        985
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product unsaturation, E/Z, all, hydro, dehydro, and double-bond rearrangement engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.7.1",
+      "title": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        986,
+        987,
+        988
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product suffix/prefix functional modification and de-removal operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.7.2",
+      "title": "Modifications of principal characteristic groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        989
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product suffix/prefix functional modification and de-removal operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.7.3",
+      "title": "Substituent groups derived from parent structures by the suffixes ‘yl’,",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        989
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product suffix/prefix functional modification and de-removal operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.7.4",
+      "title": "Addition of rings denoting functional groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        989,
+        990,
+        1056
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product suffix/prefix functional modification and de-removal operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.7.5",
+      "title": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        990
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product suffix/prefix functional modification and de-removal operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.8.1",
+      "title": "Inversion of configuration",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        992,
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product stereochemical inversion, racemate, relative, and absolute configuration operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.8.2",
+      "title": "Racemates",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        992
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product stereochemical inversion, racemate, relative, and absolute configuration operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.8.3",
+      "title": "Relative configuration",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        992
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product stereochemical inversion, racemate, relative, and absolute configuration operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-101.8.4",
+      "title": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        959,
+        993
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product stereochemical inversion, racemate, relative, and absolute configuration operations engine.",
+        "Whole-leaf completion requires natural-product parent-structure dictionaries, skeletal modification operations, ring incorporation, unsaturation/rearrangement, functional modification, and stereochemical operations."
+      ]
+    },
+    {
+      "id": "P-102.1.1",
+      "title": "Carbohydrates",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        994
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.1.2",
+      "title": "Monosaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.1.3",
+      "title": "Oligosaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.1.4",
+      "title": "Polysaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.2.1",
+      "title": "Parent aldoses and ketoses with up to six carbon atoms",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        995
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.2.2",
+      "title": "Numbering parent structures",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        996,
+        997
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.1",
+      "title": "The Fischer projection of the acyclic form",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        997,
+        1035
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.2",
+      "title": "The stereodescriptors ‘D’ and ‘L’",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        997,
+        1002,
+        1004
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.3",
+      "title": "The configurational atom",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.4",
+      "title": "Cyclic forms of monosaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.5",
+      "title": "Conformation of monosaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1000
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.6",
+      "title": "The Mills depiction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1000
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.3.7",
+      "title": "Stereodescriptors for denoting racemates and uncertain configurations",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1001
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.4",
+      "title": "Choice of a Parent Structure",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        994,
+        1001,
+        1004,
+        1005,
+        1016,
+        1017,
+        1022,
+        1025,
+        1029,
+        1030
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate parent structures, projections, D/L descriptors, configurational atoms, cyclic forms, and parent choice engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.1",
+      "title": "Aldoses",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1002,
+        1003,
+        1008
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.2",
+      "title": "Ketoses",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        994,
+        1002,
+        1004
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.3",
+      "title": "Deoxy sugars",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        990,
+        1002,
+        1003,
+        1006,
+        1007
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.4",
+      "title": "Amino sugars",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1002,
+        1008,
+        1010,
+        1051
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.5",
+      "title": "Thio sugars",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1002,
+        1010
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.1",
+      "title": "O-Substitution",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1011,
+        1012,
+        1013,
+        1028,
+        1051
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.2",
+      "title": "Glycosides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1011,
+        1013
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.3",
+      "title": "C-Substitution",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1011,
+        1013,
+        1014,
+        1015
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.4",
+      "title": "N-Substitution",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1011,
+        1015
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.5",
+      "title": "Alditols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1016,
+        1017,
+        1022
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.6",
+      "title": "Monosaccharide carboxylic acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1011,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.5.6.7",
+      "title": "Anhydrides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1025
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.6.1",
+      "title": "Glycosyl groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1010,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.6.2",
+      "title": "Substituent groups other than glycosyl groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1025,
+        1028
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.7.1",
+      "title": "Disaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1029
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-102.7.2",
+      "title": "Oligosaccharides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1029,
+        1030
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic carbohydrate derivatives, glycosyl groups, substitution, acids, anhydrides, disaccharides, and oligosaccharides engine.",
+        "Whole-leaf completion requires carbohydrate-specific parent selection, D/L and anomeric/cyclic-form descriptors, Fischer/Mills/conformation semantics, glycosidic linkage handling, and derivative naming."
+      ]
+    },
+    {
+      "id": "P-103.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1031
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product and biochemical nomenclature engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.1.1.1",
+      "title": "Retained names of the ‘common’ amino acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1031
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid retained names, systematic names, numbering, and configuration engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.1.1.2",
+      "title": "Retained names of ‘less common’ amino acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1031,
+        1033,
+        1035,
+        1041
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid retained names, systematic names, numbering, and configuration engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.1.1.3",
+      "title": "Systematic substitutive names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1031,
+        1034
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid retained names, systematic names, numbering, and configuration engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.1.2",
+      "title": "Numbering of α-amino carboxylic acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1031,
+        1034,
+        1037
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid retained names, systematic names, numbering, and configuration engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.1.3",
+      "title": "Configuration of α-amino carboxylic acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1031,
+        1032,
+        1033,
+        1035,
+        1036,
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid retained names, systematic names, numbering, and configuration engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.1",
+      "title": "System for denoting locants",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1034,
+        1037
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.2",
+      "title": "Names of substituent groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1038,
+        1039
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.3",
+      "title": "Derivatives formed by substitution",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1039
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.4",
+      "title": "Ionization of characteristic groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1040,
+        1041
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.5",
+      "title": "Acyl groups",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1041,
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.6",
+      "title": "Esters",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.7",
+      "title": "Amides and other nitrogenous derivatives",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.2.8",
+      "title": "Alcohol, aldehydes, ketones and nitriles",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1037,
+        1043
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic amino-acid derivatives, locants, substituent groups, ionization, acyl groups, esters, amides, and related functions engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.1",
+      "title": "Definitions",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.2",
+      "title": "Names of peptides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.3",
+      "title": "Symbols of peptides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.4",
+      "title": "Indication of configuration in peptides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1036,
+        1044
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.5.1",
+      "title": "Replacement of residues",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.5.2",
+      "title": "Extension of the peptide chain",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.5.3",
+      "title": "Insertion of residues",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1045,
+        1047
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.5.4",
+      "title": "Removal of residues",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        969,
+        1045,
+        1047
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-103.3.6",
+      "title": "Cyclic peptides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1044,
+        1048
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic peptide definitions, names, symbols, configuration, residue replacement/extension/insertion/removal, and cyclic peptides engine.",
+        "Whole-leaf completion requires amino-acid and peptide residue dictionaries, symbols, ionization/derivative semantics, residue edits, configuration handling, and peptide-chain graph representation."
+      ]
+    },
+    {
+      "id": "P-104.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1048
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-104.1",
+      "title": "Definitions",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1048
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-104.2.1",
+      "title": "Stereoisomeric inositols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1048,
+        1050
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-104.2.2",
+      "title": "Cyclitols other than inositols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1050
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-104.2.3",
+      "title": "Numbering on cyclitols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1050
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-104.3.1",
+      "title": "Derivatives of inositols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1051
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-104.3.2",
+      "title": "Derivatives of cyclitols other than inositols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1052
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic cyclitol and inositol definitions, stereoisomeric names, numbering, and derivatives engine.",
+        "Whole-leaf completion requires cyclitol/inositol stereoisomer dictionaries, numbering, derivative construction, and stereochemical roundtrip support."
+      ]
+    },
+    {
+      "id": "P-105.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1052
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleoside retained names, substitution, and higher-priority characteristic-group nomenclature engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-105.1",
+      "title": "Retained Names of Nucleosides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1052
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleoside retained names, substitution, and higher-priority characteristic-group nomenclature engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-105.2.1",
+      "title": "Substitution of nucleosides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1054
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleoside retained names, substitution, and higher-priority characteristic-group nomenclature engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-105.2.2",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1055
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleoside retained names, substitution, and higher-priority characteristic-group nomenclature engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1056
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.1",
+      "title": "Retained Names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1056
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.2",
+      "title": "Nucleoside Diphosphates and Triphosphates",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1056,
+        1058
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.3.1",
+      "title": "Nucleotides having retained names",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1058
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.3.2",
+      "title": "Analogues of nucleoside di- and polyphosphates",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1059
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.3.3",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1060
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.3.4",
+      "title": "Oligonucleotides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1060
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-106.3.5",
+      "title": "Nucleotides with phosphorothioic acid",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1061
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic nucleotide retained names, phosphate/polyphosphate analogues, oligonucleotides, and phosphorothioic-acid forms engine.",
+        "Whole-leaf completion requires nucleoside/nucleotide retained-name dictionaries, phosphate/polyphosphate connectivity, analogues, oligonucleotide sequence semantics, and higher-priority characteristic-group routing."
+      ]
+    },
+    {
+      "id": "P-107.0",
+      "title": "Introduction",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1061
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic natural-product and biochemical nomenclature engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.1",
+      "title": "Definitions",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic lipid/glyceride definitions and glyceride nomenclature engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.2",
+      "title": "Glycerides",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic lipid/glyceride definitions and glyceride nomenclature engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.3.1",
+      "title": "Phosphatidic acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1062
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic phospholipid phosphatidic acid, phosphatidylserine/choline/ethanolamine/inositol, and configuration rules engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.3.2",
+      "title": "Configuration of phosphatidic acids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1062,
+        1063,
+        1065
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic phospholipid phosphatidic acid, phosphatidylserine/choline/ethanolamine/inositol, and configuration rules engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.3.3",
+      "title": "Phosphatidylserines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1063
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic phospholipid phosphatidic acid, phosphatidylserine/choline/ethanolamine/inositol, and configuration rules engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.3.4",
+      "title": "Phosphatidylcholines",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1063
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic phospholipid phosphatidic acid, phosphatidylserine/choline/ethanolamine/inositol, and configuration rules engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.3.5",
+      "title": "Phosphatidylethanolamine",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1064
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic phospholipid phosphatidic acid, phosphatidylserine/choline/ethanolamine/inositol, and configuration rules engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.3.6",
+      "title": "Phosphatidylinositols",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1064
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic phospholipid phosphatidic acid, phosphatidylserine/choline/ethanolamine/inositol, and configuration rules engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.4.1",
+      "title": "Definitions",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1064
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic glycoglycerolipid and glycosphingolipid definitions and names engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.4.2",
+      "title": "Glycoglycerolipids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1065
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic glycoglycerolipid and glycosphingolipid definitions and names engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    },
+    {
+      "id": "P-107.4.3",
+      "title": "Glycosphingolipids",
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
+      "attemptFile": "coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
+      "sourcePdfPages": [
+        1065,
+        1066
+      ],
+      "blockers": [
+        "No Chapter P-10 public fixture anchor exists for this leaf; current runtime has no graph-semantic glycoglycerolipid and glycosphingolipid definitions and names engine.",
+        "Whole-leaf completion requires lipid/glyceride/phospholipid/glycolipid component semantics, stereochemical configuration, acyl/glycosyl linkages, and controlled retained-name usage."
+      ]
+    }
+  ],
+  "fixtureAnchors": []
+}
