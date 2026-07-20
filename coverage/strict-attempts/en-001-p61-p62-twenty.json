@@ -13,7 +13,7 @@
       "sourcePdfPages": [498, 499],
       "ruleTranslationStatus": "partial",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -297,8 +297,8 @@
       "id": "P-62.2.1",
       "sourcePdfPages": [509, 510],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -306,7 +306,7 @@
         "negative": ["Deprecated toluidine/anisidine/phenetidine/xylidine-style retained names must not be emitted as preferred names."],
         "boundary": ["Aniline should remain a retained preferred parent with allowed ring and nitrogen substitution, while benzenamine remains general nomenclature."]
       },
-      "blockers": ["Primary amine suffix naming, aniline retention rules, deprecated retained-name rejection, and inverse parsing are not implemented as a whole leaf."]
+      "blockers": ["A neutral primary alkane amine suffix public API slice is implemented and tested for methanamine, ethanamine, propan-1-amine, and propan-2-amine, including public name/structure roundtrip and noncanonical/common-name rejection. Retained aniline, anilino prefix, deprecated retained-name rejection, broader parents, N-substitution, and the whole P-62.2.1 leaf remain incomplete."]
     }
   ]
 }

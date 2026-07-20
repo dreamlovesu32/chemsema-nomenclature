@@ -65,8 +65,8 @@
         511
       ],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -81,7 +81,7 @@
         ]
       },
       "blockers": [
-        "Requires multiple amino-group detection, suffix locant set selection, and public graph inverse parsing."
+        "A neutral primary alkane diamine suffix public API slice is implemented and tested for ethane-1,2-diamine and propane-1,3-diamine, including graph-order invariance. Broader polyamines, complex parent selection, multiplicative nomenclature, and the whole P-62.2.4 leaf remain incomplete."
       ]
     },
     {

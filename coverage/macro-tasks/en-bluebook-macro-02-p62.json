@@ -39,14 +39,17 @@
     "denominator": 13,
     "percent": 0.0
   },
-  "partialPublicApiSubdomains": [],
+  "partialPublicApiSubdomains": [
+    "P-62.2.1",
+    "P-62.2.4"
+  ],
   "records": [
     {"id": "P-62.0", "status": "revalidation-required", "reason": "Introduction depends on the downstream amine/imine family closure."},
     {"id": "P-62.1", "status": "revalidation-required", "reason": "General methodology requires class recognition, seniority, suffix/prefix choice, and retained-name boundaries."},
-    {"id": "P-62.2.1", "status": "implementation-required", "reason": "Primary amine naming needs public structure-to-name/name-to-structure coverage for suffix amine names and retained-name boundaries such as aniline."},
+    {"id": "P-62.2.1", "status": "partial-public-api", "reason": "Neutral primary alkane amine suffix public API slice exists for methanamine, ethanamine, and propan-1/2-amine; retained aniline, deprecated retained-name boundaries, broader parents, and N-substitution remain."},
     {"id": "P-62.2.2", "status": "implementation-required", "reason": "Secondary and tertiary amine naming requires N-substitution parsing, canonical N-prefix ordering, and inverse graph semantics."},
     {"id": "P-62.2.3", "status": "implementation-required", "reason": "The amino prefix requires senior characteristic-group integration and prefix/suffix priority."},
-    {"id": "P-62.2.4", "status": "implementation-required", "reason": "Polyamines require multiple suffix locants, multiplicative suffixes, and graph-order invariance."},
+    {"id": "P-62.2.4", "status": "partial-public-api", "reason": "Neutral primary alkane diamine suffix public API slice exists for ethane-1,2-diamine and propane-1,3-diamine; broader polyamines, complex parent selection, multiplicative nomenclature, and whole-leaf coverage remain."},
     {"id": "P-62.2.5", "status": "implementation-required", "reason": "Multiplicative nomenclature requires multi-parent assembly beyond the current simple nitrogen helper."},
     {"id": "P-62.2.6", "status": "implementation-required", "reason": "Saturation/unsaturation modification of amines requires unsaturation and parent modification integration."},
     {"id": "P-62.3.1", "status": "implementation-required", "reason": "Substitutive imine names require C=N recognition, locants, E/Z or stereochemical boundaries where relevant, and inverse graph semantics."},
@@ -57,7 +60,7 @@
   ],
   "currentMacroProgress": {
     "strictEvidenceV2": "0/13",
-    "partialPublicApi": "0/13",
+    "partialPublicApi": "2/13",
     "wholeBookStrict": "759/1098"
   },
   "handoffPolicy": "Do not close Macro 02 until every P-62 leaf is either promoted with real whole-leaf evidence-v2 or has a precise blocker tied to a later macro dependency. Do not restore any downgraded P-62 strict claim using classifier-only, rule-card-only, or non-amine helper evidence."

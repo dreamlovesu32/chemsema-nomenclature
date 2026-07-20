@@ -12,6 +12,7 @@ pub mod orthography;
 mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;
 mod p61_prefix;
+mod p62_amine;
 pub mod parent_graph;
 pub mod parent_hydrides;
 mod parser;
@@ -39,6 +40,7 @@ pub use p61_hetero_isocyanato::{
 pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,
 };
+pub use p62_amine::{P62AmineParseResult, name_p62_amine, parse_p62_amine};
 pub use parent_hydrides::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     name_acyclic_parent_hydride, parse_acyclic_parent_hydride, retained_acyclic_parent_name,
