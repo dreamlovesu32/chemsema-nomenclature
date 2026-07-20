@@ -19,7 +19,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-70.3.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        785
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_3_3_radical_suffix_citation_order_is_public_roundtrip"
       ],
@@ -45,7 +47,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-70.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        784
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_4_radical_preferred_parent_selection_is_public_roundtrip"
       ],
@@ -71,7 +75,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-71.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        786
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_1_radical_methodology_is_public_roundtrip"
       ],
@@ -97,7 +103,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-71.2.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        786
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_2_1_monovalent_radicals_are_public_roundtrip"
       ],
@@ -123,7 +131,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-71.2.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        790
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_2_4_nonterminal_acyclic_radicals_are_public_roundtrip"
       ],
@@ -149,7 +159,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-71.5",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        786
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_71_5_radical_denoting_suffix_is_public_roundtrip"
       ],
@@ -175,7 +187,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-71.6",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        786
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_71_6_yl_suffix_seniority_is_public_roundtrip"
       ],
@@ -201,7 +215,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-71.7",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        786
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_71_7_parent_radical_choice_is_public_roundtrip"
       ],
@@ -227,7 +243,9 @@
       "expectedName": "methanide",
       "nameKind": "Preferred",
       "sectionCitation": "P-72.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        797
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_1_anion_methodology_is_public_roundtrip"
       ],
@@ -253,7 +271,9 @@
       "expectedName": "methanide",
       "nameKind": "Preferred",
       "sectionCitation": "P-72.2.2.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        776
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_2_2_1_parent_hydride_anions_are_public_roundtrip"
       ],
@@ -279,7 +299,9 @@
       "expectedName": "methanide",
       "nameKind": "Preferred",
       "sectionCitation": "P-72.7",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        807
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_7_anionic_parent_choice_is_public_roundtrip"
       ],
@@ -305,7 +327,9 @@
       "expectedName": "propan-2-ylium",
       "nameKind": "Preferred",
       "sectionCitation": "P-73.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        809
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_0_cation_family_entry_is_public_roundtrip"
       ],
@@ -331,7 +355,9 @@
       "expectedName": "propan-2-ylium",
       "nameKind": "Preferred",
       "sectionCitation": "P-73.1.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        809
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_1_1_parent_hydride_cation_center_is_public_roundtrip"
       ],
@@ -357,7 +383,9 @@
       "expectedName": "propan-2-ylium",
       "nameKind": "Preferred",
       "sectionCitation": "P-73.2.2.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        814
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_2_2_1_substitutive_parent_hydride_cation_is_public_roundtrip"
       ],
@@ -383,7 +411,9 @@
       "expectedName": "propan-2-ylium",
       "nameKind": "Preferred",
       "sectionCitation": "P-73.3.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        819
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_3_1_ylium_suffix_is_public_roundtrip"
       ],
@@ -409,7 +439,9 @@
       "expectedName": "propan-2-ylium",
       "nameKind": "Preferred",
       "sectionCitation": "P-73.7",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        826
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_7_cationic_parent_choice_is_public_roundtrip"
       ],
@@ -492,7 +524,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-74.1.2",
       "sourcePdfPages": [
-        828
+        829
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_2_zwitterion_anionic_seniority_is_public_roundtrip"
@@ -520,7 +552,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-74.1.3",
       "sourcePdfPages": [
-        828
+        829
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_3_zwitterion_parent_boundary_is_public_roundtrip"

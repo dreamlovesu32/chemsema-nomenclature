@@ -1,0 +1,352 @@
+{
+  "schema": "chemsema-nomenclature/normative-priority-ledger/1",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "authority": {
+    "name": "IUPAC Blue Book",
+    "edition": "Nomenclature of Organic Chemistry: IUPAC Recommendations and Preferred Names 2013",
+    "localPdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+    "onlineRelease": "https://iupac.org/what-we-do/books/bluebook/",
+    "onlineHtml": "https://iupac.qmul.ac.uk/BlueBook/P7.html",
+    "snapshotPolicy": "Rules are implemented against the frozen local V3 PDF and recorded correction snapshot; live pages are verification aids and must not silently change runtime behavior."
+  },
+  "completionPolicy": "A runtime decision that chooses between two otherwise valid names must cite a priorityProfile when the ordering is rule-specific, cross-family, exception-driven, or known to diverge from another authority such as CAS or CCS.",
+  "defaultPriorityPolicy": [
+    "same-authority correction snapshot over base PDF wording",
+    "explicit exception over broader statement",
+    "more specific section-scoped rule over family/introduction rule",
+    "stated preferred IUPAC name over general systematic alternative",
+    "strict parse rejection over lenient acceptance outside the frozen rule set"
+  ],
+  "records": [
+    {
+      "id": "priority.en.iupac2013.p74.zwitterion.anion-before-cation",
+      "sections": [
+        "P-74.0",
+        "P-74.1.1",
+        "P-74.1.2",
+        "P-74.1.3"
+      ],
+      "title": "IUPAC zwitterion priority gives anionic centers seniority over cationic centers",
+      "status": "officially-sourced-runtime-slice",
+      "priorityChain": [
+        {
+          "rank": 1,
+          "criterion": "anionic-center-seniority",
+          "appliesTo": "lower locants and parent-structure selection in zwitterionic compounds"
+        },
+        {
+          "rank": 2,
+          "criterion": "cationic-center-citation",
+          "appliesTo": "cationic suffixes or cationic parts are cited according to the section-specific zwitterion construction after anionic parent selection"
+        }
+      ],
+      "applicability": [
+        "English IUPAC Blue Book 2013 zwitterions only",
+        "positive and negative ionic centers are both represented explicitly in ChemicalGraphV1",
+        "current runtime coverage is a closed fixture slice, not the full P-74 family"
+      ],
+      "knownDivergences": [
+        {
+          "authority": "CAS",
+          "summary": "The Blue Book states that CAS gives cationic centers priority over anionic centers.",
+          "runtimePolicy": "CAS ordering must not be used for English IUPAC names unless an explicit CAS mode is introduced."
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "type": "local-pdf",
+          "path": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+          "pages": [
+            828
+          ],
+          "sections": [
+            "P-74.0",
+            "P-74.1.1"
+          ]
+        },
+        {
+          "type": "official-html",
+          "url": "https://iupac.qmul.ac.uk/BlueBook/P7.html",
+          "lineHint": "P-74.0 through P-74.1.1"
+        }
+      ],
+      "implementationRefs": [
+        "crates/chemsema-nomenclature/src/engine.rs::HIGH_ION_SALT_EXAMPLES"
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_0_zwitterion_entry_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_1_same_parent_zwitterion_suffixes_are_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_2_zwitterion_anionic_seniority_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_74_1_3_zwitterion_parent_boundary_is_public_roundtrip"
+      ],
+      "runtimeBoundary": "closed-fixture-public-roundtrip",
+      "mustNotInfer": [
+        "Do not promote all P-74.2 dipolar-ion subclasses from this record.",
+        "Do not translate this priority to CCS 2017 without a Chinese source citation."
+      ]
+    },
+    {
+      "id": "priority.en.iupac2013.p75.radical-before-anion-before-cation",
+      "sections": [
+        "P-75.1",
+        "P-75.2.1",
+        "P-75.2.2",
+        "P-75.2.3",
+        "P-75.2.4",
+        "P-75.3.1",
+        "P-75.3.2",
+        "P-75.4"
+      ],
+      "title": "Radical-ion parent-hydride names prioritize radical centers before anions before cations",
+      "status": "officially-sourced-runtime-slice",
+      "priorityChain": [
+        {
+          "rank": 1,
+          "criterion": "radical-center-seniority",
+          "appliesTo": "low locants and parent-radical selection in supported radical-ion names"
+        },
+        {
+          "rank": 2,
+          "criterion": "anionic-center-seniority",
+          "appliesTo": "ionic suffix placement and low locants after radical-center criteria"
+        },
+        {
+          "rank": 3,
+          "criterion": "cationic-center-seniority",
+          "appliesTo": "cationic suffix placement after radical and anionic criteria"
+        }
+      ],
+      "applicability": [
+        "English IUPAC Blue Book 2013 radical ions",
+        "a radical ion must have at least one radical center and at least one ionic center",
+        "current runtime coverage is a closed fixture slice including radical anion, radical cation, zwitterionic radical ion, added-indicated-hydrogen, and characteristic-group examples"
+      ],
+      "knownDivergences": [],
+      "sourceEvidence": [
+        {
+          "type": "local-pdf",
+          "path": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+          "pages": [
+            837,
+            838,
+            839,
+            841
+          ],
+          "sections": [
+            "P-75.1",
+            "P-75.2",
+            "P-75.3",
+            "P-75.4"
+          ]
+        },
+        {
+          "type": "official-html",
+          "url": "https://iupac.qmul.ac.uk/BlueBook/P7.html",
+          "lineHint": "P-75 radical ions"
+        }
+      ],
+      "implementationRefs": [
+        "crates/chemsema-nomenclature/src/engine.rs::HIGH_ION_SALT_EXAMPLES"
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_1_radical_ion_entry_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_1_radical_anion_example_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_2_radical_cation_example_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_3_zwitterionic_radical_ion_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_4_added_indicated_h_radical_ion_fixture_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_1_characteristic_group_radical_ion_fixture_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_2_non_suffix_group_radical_ion_fixture_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_4_separate_parent_radical_ion_boundary_is_public_roundtrip"
+      ],
+      "runtimeBoundary": "closed-fixture-public-roundtrip",
+      "mustNotInfer": [
+        "Do not count a plain radical, plain anion, or plain cation as a P-75 radical ion unless both radical and ionic centers are present.",
+        "Do not treat the fixture examples as a full radical-ion grammar."
+      ]
+    },
+    {
+      "id": "priority.en.iupac2013.p77.organic-base-salts.p7712-before-p7713",
+      "sections": [
+        "P-77.1.1",
+        "P-77.1.2",
+        "P-77.1.3"
+      ],
+      "title": "For salts of organic bases, the substitutive monosalt method applies before traditional fallback methods",
+      "status": "officially-sourced-runtime-slice",
+      "priorityChain": [
+        {
+          "rank": 1,
+          "criterion": "binary-cation-anion-name",
+          "appliesTo": "preferred names for salts of organic bases when no more specific monosalt rule controls"
+        },
+        {
+          "rank": 2,
+          "criterion": "substitutive-monosalt-of-di-or-polyamine",
+          "appliesTo": "monosalts of di- or polyamines"
+        },
+        {
+          "rank": 3,
+          "criterion": "traditional-method-fallback",
+          "appliesTo": "only when the P-77.1.2 substitutive method cannot be applied"
+        }
+      ],
+      "applicability": [
+        "English IUPAC Blue Book 2013 salts of organic bases",
+        "current runtime coverage is a closed fixture slice",
+        "traditional hydrohalide fixtures that are structurally equivalent to a preferred substitutive monosalt must carry an explicit audit assumption"
+      ],
+      "knownDivergences": [
+        {
+          "authority": "general/traditional nomenclature",
+          "summary": "Traditional hydrohalide names may be accepted or recorded as fixtures, but they must not displace the P-77.1.2 preferred substitutive name when that rule applies.",
+          "runtimePolicy": "Represent traditional-name fixtures with a graph assumption or a non-preferred name-kind path; never silently return them as the default preferred name for the same graph."
+        }
+      ],
+      "sourceEvidence": [
+        {
+          "type": "local-pdf",
+          "path": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+          "pages": [
+            841,
+            842
+          ],
+          "sections": [
+            "P-77.1.1",
+            "P-77.1.2",
+            "P-77.1.3"
+          ]
+        },
+        {
+          "type": "official-contents",
+          "url": "https://iupac.qmul.ac.uk/BlueBook/PDF/contents.pdf",
+          "lineHint": "P-77.1.1 through P-77.1.3"
+        }
+      ],
+      "implementationRefs": [
+        "crates/chemsema-nomenclature/src/engine.rs::HIGH_ION_SALT_EXAMPLES",
+        "crates/chemsema-nomenclature/src/engine.rs::graph_ethane_1_2_diamine_monohydrochloride"
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_1_binary_salt_of_organic_base_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_2_monosalt_of_diamine_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_1_3_traditional_hydrohalide_salt_fixture_is_public_roundtrip"
+      ],
+      "runtimeBoundary": "closed-fixture-public-roundtrip",
+      "mustNotInfer": [
+        "Do not return a traditional salt name as the default preferred output when a P-77.1.2 preferred name is applicable.",
+        "Do not apply English salt fallback rules to CCS 2017 without Chinese-source validation."
+      ]
+    },
+    {
+      "id": "priority.en.iupac2013.p77.alcohol-salts.binary-before-polyhydroxy-monosalt",
+      "sections": [
+        "P-77.2.1",
+        "P-77.2.2"
+      ],
+      "title": "Alcohol-derived salts use binary cation-anion names, with a specific substitutive method for monosalts of polyhydroxy compounds",
+      "status": "officially-sourced-runtime-slice",
+      "priorityChain": [
+        {
+          "rank": 1,
+          "criterion": "binary-cation-anion-name",
+          "appliesTo": "ordinary salts derived from alcohols, phenols, peroxols, and chalcogen analogues"
+        },
+        {
+          "rank": 2,
+          "criterion": "substitutive-polyhydroxy-monosalt-name",
+          "appliesTo": "monosalts of polyhydroxy compounds"
+        }
+      ],
+      "applicability": [
+        "English IUPAC Blue Book 2013 alcohol-derived salts",
+        "current runtime coverage is sodium methoxide and potassium 2-hydroxyethan-1-olate fixtures"
+      ],
+      "knownDivergences": [],
+      "sourceEvidence": [
+        {
+          "type": "local-pdf",
+          "path": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+          "pages": [
+            842
+          ],
+          "sections": [
+            "P-77.2.1",
+            "P-77.2.2"
+          ]
+        },
+        {
+          "type": "official-contents",
+          "url": "https://iupac.qmul.ac.uk/BlueBook/PDF/contents.pdf",
+          "lineHint": "P-77.2.1 through P-77.2.2"
+        }
+      ],
+      "implementationRefs": [
+        "crates/chemsema-nomenclature/src/engine.rs::HIGH_ION_SALT_EXAMPLES"
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_2_1_alcohol_derived_binary_salt_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_2_2_polyhydroxy_monosalt_is_public_roundtrip"
+      ],
+      "runtimeBoundary": "closed-fixture-public-roundtrip",
+      "mustNotInfer": [
+        "Do not generalize to phenols, peroxols, or chalcogen analogues until those subdomains have their own fixtures or full implementation."
+      ]
+    },
+    {
+      "id": "priority.en.iupac2013.p77.acid-salts.binary-before-polybasic-acid-salt",
+      "sections": [
+        "P-77.3.1",
+        "P-77.3.2"
+      ],
+      "title": "Organic-acid salts use binary names, with a specific substitutive method for acid salts of polybasic organic acids",
+      "status": "officially-sourced-runtime-slice",
+      "priorityChain": [
+        {
+          "rank": 1,
+          "criterion": "binary-cation-anion-name",
+          "appliesTo": "ordinary salts derived from organic acids"
+        },
+        {
+          "rank": 2,
+          "criterion": "substitutive-polybasic-acid-salt-name",
+          "appliesTo": "acid salts of polybasic organic acids"
+        }
+      ],
+      "applicability": [
+        "English IUPAC Blue Book 2013 organic-acid salts",
+        "current runtime coverage is sodium acetate and potassium 3-carboxypropanoate fixtures"
+      ],
+      "knownDivergences": [],
+      "sourceEvidence": [
+        {
+          "type": "local-pdf",
+          "path": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+          "pages": [
+            842,
+            843
+          ],
+          "sections": [
+            "P-77.3.1",
+            "P-77.3.2"
+          ]
+        },
+        {
+          "type": "official-contents",
+          "url": "https://iupac.qmul.ac.uk/BlueBook/PDF/contents.pdf",
+          "lineHint": "P-77.3.1 through P-77.3.2"
+        }
+      ],
+      "implementationRefs": [
+        "crates/chemsema-nomenclature/src/engine.rs::HIGH_ION_SALT_EXAMPLES"
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_3_1_organic_acid_binary_salt_is_public_roundtrip",
+        "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_77_3_2_polybasic_acid_salt_is_public_roundtrip"
+      ],
+      "runtimeBoundary": "closed-fixture-public-roundtrip",
+      "mustNotInfer": [
+        "Do not generalize to all organic acid salts or all retained acid names from these two fixtures."
+      ]
+    }
+  ]
+}

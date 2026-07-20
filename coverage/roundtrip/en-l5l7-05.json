@@ -19,7 +19,9 @@
       "expectedName": "?5-phosphane",
       "nameKind": "Systematic",
       "sectionCitation": "P-16.6.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        132
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_16_6_4_lambda_symbol_position_is_public_roundtrip"
       ],
@@ -45,7 +47,9 @@
       "expectedName": "3-oxobutanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-16.8.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        134
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_16_8_1_euphonic_o_is_public_roundtrip"
       ],
@@ -71,7 +75,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_1_von_baeyer_parent_is_public_roundtrip"
       ],
@@ -97,7 +103,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_1_bracketed_bridge_descriptor_is_public_roundtrip"
       ],
@@ -123,7 +131,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_4_bridge_order_is_public_roundtrip"
       ],
@@ -149,7 +159,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.5",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_5_bridgehead_numbering_is_public_roundtrip"
       ],
@@ -175,7 +187,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.6.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_1_secondary_bridge_scope_is_public_roundtrip"
       ],
@@ -201,7 +215,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.6.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_2_secondary_bridge_attachment_locants_are_public_roundtrip"
       ],
@@ -227,7 +243,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.6.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_3_secondary_bridge_ordering_is_public_roundtrip"
       ],
@@ -253,7 +271,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-23.2.6.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        5
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_23_2_6_4_secondary_bridge_positions_are_public_roundtrip"
       ],
@@ -279,7 +299,9 @@
       "expectedName": "propan-1-ol",
       "nameKind": "Preferred",
       "sectionCitation": "P-63.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        397
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_0_alcohol_family_entry_is_public_roundtrip"
       ],
@@ -305,7 +327,9 @@
       "expectedName": "propan-1-ol",
       "nameKind": "Preferred",
       "sectionCitation": "P-63.1.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        18
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_1_2_systematic_alcohol_names_are_public_roundtrip"
       ],
@@ -331,7 +355,9 @@
       "expectedName": "2-hydroxypropanal",
       "nameKind": "Preferred",
       "sectionCitation": "P-63.1.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        19
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_1_4_hydroxy_prefix_mode_is_public_roundtrip"
       ],
@@ -357,7 +383,9 @@
       "expectedName": "butane-1,3-diol",
       "nameKind": "Preferred",
       "sectionCitation": "P-63.7",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        545
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_63_7_polyfunctional_alcohols_are_public_roundtrip"
       ],
@@ -383,7 +411,9 @@
       "expectedName": "heptan-3-one",
       "nameKind": "Preferred",
       "sectionCitation": "P-64.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        548
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_0_ketone_family_entry_is_public_roundtrip"
       ],
@@ -409,7 +439,9 @@
       "expectedName": "heptan-3-one",
       "nameKind": "Preferred",
       "sectionCitation": "P-64.1.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        549
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_1_1_ketone_definition_is_public_roundtrip"
       ],
@@ -435,7 +467,9 @@
       "expectedName": "heptan-3-one",
       "nameKind": "Preferred",
       "sectionCitation": "P-64.2.2.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        19
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_2_2_1_acyclic_ketones_are_public_roundtrip"
       ],
@@ -461,7 +495,9 @@
       "expectedName": "heptan-3-one",
       "nameKind": "Preferred",
       "sectionCitation": "P-64.2.2.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        556
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_2_2_3_ketone_numbering_seniority_is_public_roundtrip"
       ],
@@ -487,7 +523,9 @@
       "expectedName": "3-oxobutanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-64.5.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        19
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_5_1_oxo_prefix_mode_is_public_roundtrip"
       ],
@@ -513,7 +551,9 @@
       "expectedName": "3-oxobutanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-64.7.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        20
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_64_7_1_carbonyl_seniority_is_public_roundtrip"
       ],

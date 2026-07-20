@@ -19,7 +19,9 @@
       "expectedName": "butanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-65.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        568
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_0_carboxylic_acid_family_entry_is_public_roundtrip"
       ],
@@ -45,7 +47,9 @@
       "expectedName": "formic acid",
       "nameKind": "Retained",
       "sectionCitation": "P-65.1.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        20
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_1_retained_carboxylic_acid_names_are_public_roundtrip"
       ],
@@ -71,7 +75,9 @@
       "expectedName": "butanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-65.1.2.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        20
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_2_1_carboxylic_acid_groups_are_public_roundtrip"
       ],
@@ -97,7 +103,9 @@
       "expectedName": "propanedioic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-65.1.2.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        574
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_2_3_carboxylic_acid_numbering_is_public_roundtrip"
       ],
@@ -123,7 +131,9 @@
       "expectedName": "propanedioic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-65.1.2.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        20
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_2_4_polyfunctional_carboxylic_acids_are_public_roundtrip"
       ],
@@ -149,7 +159,9 @@
       "expectedName": "formic acid",
       "nameKind": "Retained",
       "sectionCitation": "P-65.1.7.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        587
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_2_retained_acid_pins_are_public_roundtrip"
       ],
@@ -175,7 +187,9 @@
       "expectedName": "formic acid",
       "nameKind": "Retained",
       "sectionCitation": "P-65.1.8",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        568
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_8_formic_acid_is_public_roundtrip"
       ],
@@ -201,7 +215,9 @@
       "expectedName": "butanal",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        637
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_0_aldehyde_family_entry_is_public_roundtrip"
       ],
@@ -227,7 +243,9 @@
       "expectedName": "butanal",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.6.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        23
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_6_1_systematic_aldehydes_are_public_roundtrip"
       ],
@@ -253,7 +271,9 @@
       "expectedName": "butanedial",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.6.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        23
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_6_4_polyfunctional_aldehydes_are_public_roundtrip"
       ],
@@ -279,7 +299,9 @@
       "expectedName": "butanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-65.1.7.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        587
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_1_carboxylic_acid_name_formation_is_public_roundtrip"
       ],
@@ -305,7 +327,9 @@
       "expectedName": "butanoic acid",
       "nameKind": "Preferred",
       "sectionCitation": "P-65.1.7.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        587
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_4_systematic_carboxylic_acids_are_public_roundtrip"
       ],
@@ -331,7 +355,9 @@
       "expectedName": "butanal",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.6.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        684
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_6_0_aldehyde_name_formation_entry_is_public_roundtrip"
       ],
@@ -357,7 +383,9 @@
       "expectedName": "hexanamide",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.1.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        637
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_0_carboxamide_family_entry_is_public_roundtrip"
       ],
@@ -383,7 +411,9 @@
       "expectedName": "hexanamide",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.1.1.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        637
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_1_1_primary_carboxamide_suffix_is_public_roundtrip"
       ],
@@ -409,7 +439,9 @@
       "expectedName": "hexanenitrile",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.5.0",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        679
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_0_nitrile_family_entry_is_public_roundtrip"
       ],
@@ -435,7 +467,9 @@
       "expectedName": "hexanenitrile",
       "nameKind": "Preferred",
       "sectionCitation": "P-66.5.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        679
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_1_preferred_nitrile_names_are_public_roundtrip"
       ],
@@ -461,7 +495,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-70.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        784
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_1_radical_general_methodology_is_public_roundtrip"
       ],
@@ -487,7 +523,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-70.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        784
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_2_radical_ion_seniority_is_public_roundtrip"
       ],
@@ -513,7 +551,9 @@
       "expectedName": "propan-2-yl",
       "nameKind": "Preferred",
       "sectionCitation": "P-70.3.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        784
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_70_3_1_radical_suffix_is_public_roundtrip"
       ],

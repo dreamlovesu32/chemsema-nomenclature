@@ -130,6 +130,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - `coverage/blue-book-2013-v3-section-audit.json` is the English section audit database. It must
   connect strict leaves to evidence records, rule cards, source pages, conflict status, and the
   policy used to choose between overlapping rules.
+- `coverage/priority/blue-book-2013-v3-priority.json` is the English priority and conflict
+  ledger. It records official source citations, applicability conditions, priority chains,
+  divergences, runtime boundaries, implementation references, and tests for rule-specific
+  name-selection decisions. Any runtime decision that chooses between two valid-looking names must
+  cite either this ledger or a directly adjacent rule-card/audit entry that has equivalent fields.
 - `coverage/rule-cards/en-iupac-blue-book-2013-v3.json` stores independent executable summaries in
   English plus developer-facing Chinese explanations. These cards are implementation notes, not a
   copied or translated replacement for the copyrighted book text.
@@ -141,16 +146,40 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Known rule overlaps, exceptions, divergences, and suspected contradictions must be recorded in
   the section audit database before implementation relies on them. Do not bury conflict handling in
   Rust control flow without a cited audit record.
+- Known priority choices must also be recorded in the priority ledger before they are used as a
+  default public result. If the project can generate multiple names for the same fully specified
+  graph and no priority profile applies, return `unsupported`, `ambiguous`, or a non-default
+  name-kind result; do not guess a preferred name.
 - Rule priority is a lexicographic normative chain, not a weighted score. Default precedence is:
   same-authority correction snapshot over the base PDF wording; explicit exception over a general
   statement; a more specific section-scoped rule over a broader introductory or family rule; stated
   preferred-name rules over general systematic alternatives where the authority says so; parse
   validation over lenient acceptance when the name form is outside the frozen rule set.
+- The default priority chain is only a fallback for ordinary rule layering. When the Blue Book gives
+  a section-specific ordering, that ordering wins and must be represented as an ordered
+  `priorityChain` with rank numbers. Do not encode priority as a weighted score, hash order, atom id
+  order, input order, or candidate-list insertion order.
+- A `PIN` or explicitly preferred name outranks a general systematic, traditional, retained-only, or
+  fallback name only inside the authority and name-kind where the source says it does. Traditional
+  salt names, functional-class alternatives, retained alternatives, and general nomenclature forms
+  must not replace a preferred IUPAC name unless the priority ledger or rule card explicitly permits
+  that outcome.
+- P-74/P-75/P-77 currently have official priority profiles in
+  `coverage/priority/blue-book-2013-v3-priority.json`: IUPAC zwitterions use anionic-center
+  seniority over cationic-center seniority; CAS is explicitly divergent for that point; radical-ion
+  names require both radical and ionic centers and use radical > anion > cation; P-77.1.3
+  traditional salt methods are fallback-only when P-77.1.2 cannot be applied. These are English
+  IUPAC rules, not Chinese CCS defaults.
 - If two rules appear to conflict and the book gives a real ordering, store that ordering as a
   priority profile with source sections and tests. If the book appears genuinely contradictory,
   mark it as `suspected-conflict`, add both citations, keep the runtime result `unsupported` or
   `ambiguous`, and do not promote the affected leaf to evidence-v2 until the contradiction is
   resolved by an official correction or a documented project policy.
+- Official validation order for unclear priority is: frozen local normative PDF plus recorded
+  correction snapshot first; official IUPAC online HTML/PDF and IUPAC update pages second; IUPAC Gold
+  Book terminology when the issue is definitional; then non-normative comparison engines or data
+  sources only as test oracles. PubChem, OPSIN, ChemAxon, ACD/Labs, CAS examples, and commercial
+  tools cannot define the project default IUPAC priority without an IUPAC/CCS source citation.
 - English and Chinese conflicts are never merged by translation. If IUPAC and CCS choose different
   eligibility, ordering, punctuation, retained names, or realization, record a cross-language
   divergence with two source citations. Until both sides are researched, the unresearched side is

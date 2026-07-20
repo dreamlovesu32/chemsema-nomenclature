@@ -20,8 +20,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-75.1",
       "sourcePdfPages": [
-        837,
-        838
+        837
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_1_radical_ion_entry_is_public_roundtrip"
@@ -77,8 +76,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-75.2.2",
       "sourcePdfPages": [
-        838,
-        839
+        838
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_2_2_radical_cation_example_is_public_roundtrip"
@@ -162,7 +160,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-75.3.1",
       "sourcePdfPages": [
-        841
+        840
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_1_characteristic_group_radical_ion_fixture_is_public_roundtrip"
@@ -190,7 +188,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-75.3.2",
       "sourcePdfPages": [
-        841
+        840
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_3_2_non_suffix_group_radical_ion_fixture_is_public_roundtrip"
@@ -218,7 +216,7 @@
       "nameKind": "Preferred",
       "sectionCitation": "P-75.4",
       "sourcePdfPages": [
-        841
+        837
       ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en053_public_api_high_ion_salt_twenty.rs::en053_p_75_4_separate_parent_radical_ion_boundary_is_public_roundtrip"

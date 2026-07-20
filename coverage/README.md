@@ -31,6 +31,15 @@ records the conflict policy used when official corrections, explicit exceptions,
 preferred/general name modes, or strict parsing boundaries overlap. A suspected real contradiction
 must be recorded there and must block strict promotion until resolved.
 
+`priority/blue-book-2013-v3-priority.json` is the machine-readable priority and conflict ledger for
+English IUPAC Blue Book 2013. It records rule-specific priority chains, applicability boundaries,
+known divergences from other authorities, official source locators, implementation references, and
+tests. Runtime code must not choose between competing valid names by candidate order, atom id order,
+or undocumented convention; if the ordering is rule-specific, it belongs in this ledger or in an
+equivalent cited audit/rule-card entry. The initial profiles cover P-74 zwitterions, P-75 radical
+ions, and P-77 salts, including the P-77.1.2 preferred substitutive method vs. P-77.1.3 traditional
+fallback boundary.
+
 `rule-cards/en-iupac-blue-book-2013-v3.json` stores concise executable summaries in English plus
 developer-facing Chinese notes. These cards are not copied book text or a substitute Chinese
 authority; they are the searchable research layer used to avoid reopening the PDF for every audit

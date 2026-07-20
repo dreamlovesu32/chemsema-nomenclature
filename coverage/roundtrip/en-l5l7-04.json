@@ -19,7 +19,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-10",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        48
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_10_organic_scope_boundary_is_public_roundtrip"
       ],
@@ -45,7 +47,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-11",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        48
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_11_supported_organic_scope_is_public_roundtrip"
       ],
@@ -71,7 +75,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-12.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        49
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_12_1_preferred_name_classification_is_public_roundtrip"
       ],
@@ -97,7 +103,10 @@
       "expectedName": "formic acid",
       "nameKind": "Retained",
       "sectionCitation": "P-12.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        49,
+        50
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_12_3_retained_name_classification_is_public_roundtrip"
       ],
@@ -123,7 +132,10 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-12.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        49,
+        53
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_12_4_single_canonical_methodology_is_public_roundtrip"
       ],
@@ -149,7 +161,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-13.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        54
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_13_1_substitutive_pathway_is_public_roundtrip"
       ],
@@ -175,7 +189,9 @@
       "expectedName": "butane-1,3-diol",
       "nameKind": "Preferred",
       "sectionCitation": "P-13.4.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        58
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_13_4_1_suffix_operation_is_public_roundtrip"
       ],
@@ -201,7 +217,9 @@
       "expectedName": "butane-1,3-diol",
       "nameKind": "Preferred",
       "sectionCitation": "P-13.4.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        59
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_13_4_2_parent_ending_change_is_public_roundtrip"
       ],
@@ -227,7 +245,10 @@
       "expectedName": "2,3-dimethylpentane",
       "nameKind": "Preferred",
       "sectionCitation": "P-13.6",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        61,
+        62
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_13_6_multiplicative_name_component_is_public_roundtrip"
       ],
@@ -253,7 +274,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-14.1.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        64
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_14_1_1_parent_hydride_bonding_equivalent_is_public_roundtrip"
       ],
@@ -279,7 +302,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-14.1.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        64
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_14_1_2_standard_bonding_number_is_public_roundtrip"
       ],
@@ -305,7 +330,9 @@
       "expectedName": "?5-phosphane",
       "nameKind": "Systematic",
       "sectionCitation": "P-14.1.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        65
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_14_1_3_lambda_descriptor_is_public_roundtrip"
       ],
@@ -331,7 +358,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-15.1.1",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        85
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_15_1_1_parent_hydride_component_is_public_roundtrip"
       ],
@@ -357,7 +386,9 @@
       "expectedName": "butane-1,3-diol",
       "nameKind": "Preferred",
       "sectionCitation": "P-15.1.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        86
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_15_1_2_functional_parent_component_is_public_roundtrip"
       ],
@@ -383,7 +414,9 @@
       "expectedName": "butane-1,3-diol",
       "nameKind": "Preferred",
       "sectionCitation": "P-15.1.3",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        86
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_15_1_3_suffix_component_is_public_roundtrip"
       ],
@@ -409,7 +442,9 @@
       "expectedName": "butane-1,3-diol",
       "nameKind": "Preferred",
       "sectionCitation": "P-15.1.4",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        86
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_15_1_4_ane_ene_yne_component_is_public_roundtrip"
       ],
@@ -435,7 +470,9 @@
       "expectedName": "2-chlorohexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-15.1.5",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        87
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_15_1_5_prefix_component_order_is_public_roundtrip"
       ],
@@ -461,7 +498,9 @@
       "expectedName": "hexane",
       "nameKind": "Preferred",
       "sectionCitation": "P-15.1.7",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        3
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_15_1_7_public_component_assembly_is_public_roundtrip"
       ],
@@ -487,7 +526,9 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-16.2.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        118
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_16_2_2_full_stops_in_bridge_descriptor_are_public_roundtrip"
       ],
@@ -513,7 +554,10 @@
       "expectedName": "tricyclo[5.1.1.1?,?]decane",
       "nameKind": "Preferred",
       "sectionCitation": "P-16.5.2",
-      "sourcePdfPages": [],
+      "sourcePdfPages": [
+        129,
+        130
+      ],
       "testRefs": [
         "crates/chemsema-nomenclature/tests/en050_public_api_foundational_thirty.rs::en050_p_16_5_2_square_brackets_in_bridge_descriptor_are_public_roundtrip"
       ],
