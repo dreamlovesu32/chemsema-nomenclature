@@ -12,6 +12,9 @@ pub enum P61PrefixGroup {
     Diazo,
     Azido,
     Isocyanato,
+    Isoselenocyanato,
+    Isotellurocyanato,
+    Isothiocyanato,
     Isocyano,
     Nitro,
     Nitroso,
@@ -23,6 +26,9 @@ impl P61PrefixGroup {
             Self::Diazo => "diazo",
             Self::Azido => "azido",
             Self::Isocyanato => "isocyanato",
+            Self::Isoselenocyanato => "isoselenocyanato",
+            Self::Isotellurocyanato => "isotellurocyanato",
+            Self::Isothiocyanato => "isothiocyanato",
             Self::Isocyano => "isocyano",
             Self::Nitro => "nitro",
             Self::Nitroso => "nitroso",
@@ -33,7 +39,10 @@ impl P61PrefixGroup {
         match self {
             Self::Diazo => "P-61.4",
             Self::Azido => "P-61.7",
-            Self::Isocyanato => "P-61.8",
+            Self::Isocyanato
+            | Self::Isoselenocyanato
+            | Self::Isotellurocyanato
+            | Self::Isothiocyanato => "P-61.8",
             Self::Isocyano => "P-61.9",
             Self::Nitro | Self::Nitroso => "P-61.5.1",
         }
@@ -44,6 +53,9 @@ impl P61PrefixGroup {
             Self::Diazo => "en.iupac2013.p61.4.diazo-prefix",
             Self::Azido => "en.iupac2013.p61.7.azido-prefix",
             Self::Isocyanato => "en.iupac2013.p61.8.isocyanato-prefix",
+            Self::Isoselenocyanato => "en.iupac2013.p61.8.isoselenocyanato-prefix",
+            Self::Isotellurocyanato => "en.iupac2013.p61.8.isotellurocyanato-prefix",
+            Self::Isothiocyanato => "en.iupac2013.p61.8.isothiocyanato-prefix",
             Self::Isocyano => "en.iupac2013.p61.9.isocyano-prefix",
             Self::Nitro => "en.iupac2013.p61.5.1.nitro-prefix",
             Self::Nitroso => "en.iupac2013.p61.5.1.nitroso-prefix",
@@ -82,12 +94,12 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
         return Err(unsupported("multiple components or stereochemistry"));
     }
     if graph.atoms.iter().any(|atom| {
-        !matches!(atom.atomic_number, 6 | 7 | 8)
+        !matches!(atom.atomic_number, 6 | 7 | 8 | 16 | 34 | 52)
             || atom.isotope.is_some()
             || atom.radical != RadicalState::None
     }) {
         return Err(unsupported(
-            "atom outside the neutral C/N/O P-61 prefix slice",
+            "atom outside the neutral C/N/O/S/Se/Te P-61 prefix slice",
         ));
     }
 
@@ -326,22 +338,24 @@ fn match_isocyanato(
         .copied()
         .filter(|node| *node != attached_n)
         .collect();
-    if terminal.len() == 1
-        && indexed.atoms[attached_n].formal_charge == 0
-        && indexed.atoms[carbon].formal_charge == 0
-        && indexed.atoms[terminal[0]].atomic_number == 8
-        && indexed.atoms[terminal[0]].formal_charge == 0
-        && indexed.atoms[carbon].implicit_hydrogens == 0
-        && indexed.atoms[terminal[0]].implicit_hydrogens == 0
-        && indexed.bond_kind(carbon, terminal[0]) == Some(BondKind::Double)
+    if terminal.len() != 1
+        || indexed.atoms[attached_n].formal_charge != 0
+        || indexed.atoms[carbon].formal_charge != 0
+        || indexed.atoms[carbon].implicit_hydrogens != 0
+        || indexed.atoms[terminal[0]].formal_charge != 0
+        || indexed.atoms[terminal[0]].implicit_hydrogens != 0
+        || indexed.bond_kind(carbon, terminal[0]) != Some(BondKind::Double)
     {
-        Some((
-            P61PrefixGroup::Isocyanato,
-            vec![attached_n, carbon, terminal[0]],
-        ))
-    } else {
-        None
+        return None;
     }
+    let group = match indexed.atoms[terminal[0]].atomic_number {
+        8 => P61PrefixGroup::Isocyanato,
+        16 => P61PrefixGroup::Isothiocyanato,
+        34 => P61PrefixGroup::Isoselenocyanato,
+        52 => P61PrefixGroup::Isotellurocyanato,
+        _ => return None,
+    };
+    Some((group, vec![attached_n, carbon, terminal[0]]))
 }
 
 fn match_isocyano(
@@ -490,6 +504,22 @@ fn attach_group_to_parent(
             push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
             push_bond(graph, &format!("a{}", next + 1), next + 2, BondKind::Double);
         }
+        P61PrefixGroup::Isoselenocyanato
+        | P61PrefixGroup::Isotellurocyanato
+        | P61PrefixGroup::Isothiocyanato => {
+            let terminal_atomic_number = match placement.group {
+                P61PrefixGroup::Isothiocyanato => 16,
+                P61PrefixGroup::Isoselenocyanato => 34,
+                P61PrefixGroup::Isotellurocyanato => 52,
+                _ => unreachable!(),
+            };
+            push_atom(graph, next, 7, 0, 0);
+            push_atom(graph, next + 1, 6, 0, 0);
+            push_atom(graph, next + 2, terminal_atomic_number, 0, 0);
+            push_bond(graph, &attach_id, next, BondKind::Single);
+            push_bond(graph, &format!("a{next}"), next + 1, BondKind::Double);
+            push_bond(graph, &format!("a{}", next + 1), next + 2, BondKind::Double);
+        }
         P61PrefixGroup::Isocyano => {
             push_atom(graph, next, 7, 1, 0);
             push_atom(graph, next + 1, 6, -1, 0);
@@ -631,6 +661,9 @@ fn parse_group_token(
     locant_count: usize,
 ) -> Result<(P61PrefixGroup, usize), NamingFailure> {
     for group in [
+        P61PrefixGroup::Isoselenocyanato,
+        P61PrefixGroup::Isotellurocyanato,
+        P61PrefixGroup::Isothiocyanato,
         P61PrefixGroup::Isocyanato,
         P61PrefixGroup::Isocyano,
         P61PrefixGroup::Diazo,

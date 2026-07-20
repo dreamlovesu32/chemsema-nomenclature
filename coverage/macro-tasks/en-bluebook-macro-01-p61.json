@@ -47,7 +47,7 @@
     {"id": "P-61.5.3", "status": "blocked-by-aci-nitro-tautomer-model", "reason": "Requires azinic acid and aci-nitro preferred/general-name distinction."},
     {"id": "P-61.6", "status": "blocked-by-p-as-oxo-valence-model", "reason": "Heterone P/As oxo and dioxo valence semantics remain."},
     {"id": "P-61.7", "status": "partial-public-api", "reason": "Simple-parent azido public API slice exists; senior suffix contexts remain."},
-    {"id": "P-61.8", "status": "partial-public-api", "reason": "Simple-parent isocyanato public API slice exists; chalcogen analogues and acid-pseudohalide exceptions remain."},
+    {"id": "P-61.8", "status": "partial-public-api", "reason": "Simple-parent isocyanato and chalcogen analogue public API slices exist; broader parent selection and acid-pseudohalide exceptions remain."},
     {"id": "P-61.9", "status": "partial-public-api", "reason": "Simple-parent isocyano public API slice exists; senior suffix contexts remain."},
     {"id": "P-61.10", "status": "blocked-by-nitrile-oxide-isomer-model", "reason": "Requires formonitrile oxide, hydroxylamine isomer, and deprecated fulminate rejection semantics."},
     {"id": "P-61.11.1", "status": "evidence-v2-complete", "reason": "Low locants assigned as a prefix set is whole-leaf accepted in current strict ledger."},

@@ -36,6 +36,9 @@ fn p61_8_isocyanato_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.8", "2-isocyanatopropane");
     assert_p61_prefix_roundtrip("P-61.8", "1,3-diisocyanatopropane");
     assert_p61_prefix_roundtrip("P-61.8", "isocyanatobenzene");
+    assert_p61_prefix_roundtrip("P-61.8", "isothiocyanatobenzene");
+    assert_p61_prefix_roundtrip("P-61.8", "isoselenocyanatomethane");
+    assert_p61_prefix_roundtrip("P-61.8", "isotellurocyanatoethane");
 }
 
 #[test]
@@ -62,6 +65,7 @@ fn p61_prefix_slice_rejects_adjacent_or_older_functional_class_names() {
     assert!(parse_p61_prefix_name("methyl azide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanide").is_err());
     assert!(parse_p61_prefix_name("phenyl isocyanate").is_err());
+    assert!(parse_p61_prefix_name("phenyl isothiocyanate").is_err());
     assert!(parse_p61_prefix_name("methyl nitrate").is_err());
     assert!(parse_p61_prefix_name("2-azidoethane").is_err());
     assert!(parse_p61_prefix_name("2,1-diazidoethane").is_err());

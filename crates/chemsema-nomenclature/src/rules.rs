@@ -182,6 +182,21 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::Both,
     ),
     rule(
+        "en.iupac2013.p61.8.isoselenocyanato-prefix",
+        "P-61.8",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p61.8.isotellurocyanato-prefix",
+        "P-61.8",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p61.8.isothiocyanato-prefix",
+        "P-61.8",
+        RuleDirection::Both,
+    ),
+    rule(
         "en.iupac2013.p61.9.isocyano-prefix",
         "P-61.9",
         RuleDirection::Both,
