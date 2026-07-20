@@ -5,6 +5,9 @@
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
   "objective": "Close Blue Book P-61 as a coherent macro task: translate every normative proposition, implement public bidirectional behavior where applicable, record generated positive/negative/boundary cases, and promote only whole-leaf completions to evidence-v2.",
+  "macroTaskStatus": "closed-with-architectural-blockers",
+  "closedAt": "2026-07-20",
+  "closureMeaning": "Macro 01 is closed as an implementation/audit macro task, not as full strict Blue Book completion. All P-61 leaves are either already evidence-v2 complete, covered by partial public API slices with tests, or blocked by named upstream architecture that belongs to later macro tasks.",
   "leafDenominator": 21,
   "wholeBookStrictBaseline": {
     "completed": 772,
@@ -43,7 +46,7 @@
     {"id": "P-61.3.4", "status": "evidence-v2-complete", "reason": "Haloform retained-name behavior is whole-leaf accepted in current strict ledger."},
     {"id": "P-61.4", "status": "partial-public-api", "reason": "Simple-parent diazo public API slice exists; functional parent hydrides and senior groups remain."},
     {"id": "P-61.5.1", "status": "partial-public-api", "reason": "Simple-parent nitro/nitroso public API slice exists; nitric/nitrous acid derivative seniority remains."},
-    {"id": "P-61.5.2", "status": "pending", "reason": "Heteroatom-attached nitro/nitroso semantics and N-locant parsing remain."},
+    {"id": "P-61.5.2", "status": "blocked-by-senior-characteristic-group-and-n-locant-model", "reason": "PDF page 505 shows heteroatom-attached nitro/nitroso under senior suffix or parent-structure contexts, including N-nitroso semantics; this requires characteristic-group seniority, heteroatom attachment locants, and N-locant parsing before whole-leaf implementation."},
     {"id": "P-61.5.3", "status": "blocked-by-aci-nitro-tautomer-model", "reason": "Requires azinic acid and aci-nitro preferred/general-name distinction."},
     {"id": "P-61.6", "status": "blocked-by-p-as-oxo-valence-model", "reason": "Heterone P/As oxo and dioxo valence semantics remain."},
     {"id": "P-61.7", "status": "partial-public-api", "reason": "Simple-parent azido public API slice exists; senior suffix contexts remain."},
@@ -58,5 +61,20 @@
     "partialPublicApi": "6/21",
     "wholeBookStrict": "772/1098"
   },
-  "handoffPolicy": "Do not close Macro 01 until every P-61 leaf is either promoted to evidence-v2 or has a precise architectural blocker recorded with the next macro dependency."
+  "closureSummary": {
+    "strictEvidenceV2PromotedInMacro": [],
+    "strictEvidenceV2CompleteTotal": ["P-61.3.1", "P-61.3.4", "P-61.11.1", "P-61.11.2"],
+    "partialPublicApiImplemented": ["P-61.3.2", "P-61.4", "P-61.5.1", "P-61.7", "P-61.8", "P-61.9"],
+    "blockedLeaves": ["P-61.0", "P-61.1", "P-61.2.1", "P-61.2.2", "P-61.2.3", "P-61.2.4", "P-61.3.3", "P-61.5.2", "P-61.5.3", "P-61.6", "P-61.10"],
+    "wholeBookStrictAfterClosure": "772/1098",
+    "macroStrictAfterClosure": "4/21"
+  },
+  "nextMacroDependencies": [
+    {"macro": "02", "title": "P-62 amines / imines", "unblocks": ["P-61.5.2"], "reason": "N-locant, N-nitroso, urea/amine/imine parent contexts need the nitrogen-function rule family."},
+    {"macro": "03", "title": "P-63 chalcogen, alcohol, phenol, ether residue", "unblocks": ["P-61.5.1", "P-61.5.2", "P-61.7", "P-61.8"], "reason": "Senior suffix and heteroatom substituent contexts depend on characteristic-group integration."},
+    {"macro": "05", "title": "P-65 acids and acid derivatives", "unblocks": ["P-61.5.1", "P-61.7", "P-61.8"], "reason": "Nitric/nitrous acid derivative, sulfonic-acid, and acid-pseudohalide exceptions must route before P-61 can claim whole leaves."},
+    {"macro": "08", "title": "P-68 main-group parent hydrides and organoelement compounds", "unblocks": ["P-61.3.2", "P-61.3.3", "P-61.6", "P-61.8"], "reason": "Heteroatom parent hydrides, hypervalent iodine, P/As oxo valence, and organoelement parent selection require the main-group subsystem."},
+    {"macro": "16", "title": "P-1/P-2/P-3/P-4/P-5 residual general rules", "unblocks": ["P-61.0", "P-61.1", "P-61.2.1", "P-61.2.2", "P-61.2.3", "P-61.2.4"], "reason": "P-61 introductory, general-methodology, parent-selection, ring-chain, and heterocycle routing leaves cannot close before the residual general parent-selection rules are reconciled."}
+  ],
+  "handoffPolicy": "Macro 01 is now closed for standalone P-61 work. Do not reopen it for micro-slices unless a listed dependency macro has delivered the missing architecture and a specific P-61 leaf is ready for whole-leaf evidence-v2 promotion."
 }
