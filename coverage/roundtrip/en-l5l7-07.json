@@ -157,6 +157,266 @@
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
+    },
+    {
+      "id": "P-71.6",
+      "title": "Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-71.6",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_71_6_yl_suffix_seniority_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-71.7",
+      "title": "Choice of Parent Radical",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-yl",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-71.7",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_71_7_parent_radical_choice_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-72.1",
+      "title": "General Methodology",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methanide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-72.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_1_anion_methodology_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-72.2.2.1",
+      "title": "Anions derived from parent hydrides and their derivatives",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methanide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-72.2.2.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_2_2_1_parent_hydride_anions_are_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-72.7",
+      "title": "Choice of an Anionic Parent Structure",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "methanide",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-72.7",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_72_7_anionic_parent_choice_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.0",
+      "title": "Introduction",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-ylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.0",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_0_cation_family_entry_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.1.1",
+      "title": "Cationic centers in parent hydrides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-ylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.1.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_1_1_parent_hydride_cation_center_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.2.2.1",
+      "title": "Cationic centers in parent hydrides",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-ylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.2.2.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_2_2_1_substitutive_parent_hydride_cation_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.3.1",
+      "title": "Application of the λ-convention with the suffix ‘ylium’",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-ylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.3.1",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_3_1_ylium_suffix_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-73.7",
+      "title": "Choice of a Parent Structure",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-2-ylium",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-73.7",
+      "sourcePdfPages": [],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/en052_public_api_radical_ion_ten.rs::en052_p_73_7_cationic_parent_choice_is_public_roundtrip"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, validates registered public rule traces on both directions, rejects internal parse trace ids, and verifies graph isomorphism plus representation-order stability.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
     }
   ]
 }

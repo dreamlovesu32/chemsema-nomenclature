@@ -123,11 +123,11 @@
     {
       "level": "L5-structure-to-name",
       "meaning": "Current repository signal: evidence implementation names a structure-to-name public or public-adjacent function. strictCount records the audited public bidirectional roundtrip ledger and advances with L6/L7 together.",
-      "count": 126,
+      "count": 136,
       "denominator": 1098,
-      "percent": 11.475,
+      "percent": 12.386,
       "strictlyCertified": false,
-      "strictCount": 126,
+      "strictCount": 136,
       "chapterCounts": {
         "appendices": 0,
         "P-1": 41,
@@ -136,7 +136,7 @@
         "P-4": 6,
         "P-5": 0,
         "P-6": 31,
-        "P-7": 9,
+        "P-7": 19,
         "P-8": 0,
         "P-9": 0,
         "P-10": 0
@@ -145,11 +145,11 @@
     {
       "level": "L6-name-to-structure",
       "meaning": "Current repository signal: evidence implementation names a parser or name-to-structure function. strictCount records the audited public bidirectional roundtrip ledger and advances with L5/L7 together.",
-      "count": 153,
+      "count": 163,
       "denominator": 1098,
-      "percent": 13.934,
+      "percent": 14.845,
       "strictlyCertified": false,
-      "strictCount": 126,
+      "strictCount": 136,
       "chapterCounts": {
         "appendices": 0,
         "P-1": 60,
@@ -158,7 +158,7 @@
         "P-4": 6,
         "P-5": 0,
         "P-6": 31,
-        "P-7": 9,
+        "P-7": 19,
         "P-8": 0,
         "P-9": 0,
         "P-10": 0
@@ -167,11 +167,11 @@
     {
       "level": "L7-roundtrip-verified",
       "meaning": "Current repository signal: both structure-to-name and name-to-structure implementations are named for the same leaf. strictCount records the audited public bidirectional roundtrip ledger.",
-      "count": 126,
+      "count": 136,
       "denominator": 1098,
-      "percent": 11.475,
+      "percent": 12.386,
       "strictlyCertified": false,
-      "strictCount": 126,
+      "strictCount": 136,
       "chapterCounts": {
         "appendices": 0,
         "P-1": 41,
@@ -180,7 +180,7 @@
         "P-4": 6,
         "P-5": 0,
         "P-6": 31,
-        "P-7": 9,
+        "P-7": 19,
         "P-8": 0,
         "P-9": 0,
         "P-10": 0
@@ -5814,7 +5814,17 @@
       "P-71.1",
       "P-71.2.1",
       "P-71.2.4",
-      "P-71.5"
+      "P-71.5",
+      "P-71.6",
+      "P-71.7",
+      "P-72.1",
+      "P-72.2.2.1",
+      "P-72.7",
+      "P-73.0",
+      "P-73.1.1",
+      "P-73.2.2.1",
+      "P-73.3.1",
+      "P-73.7"
     ],
     "L6-name-to-structure": [
       "P-10",
@@ -5969,7 +5979,17 @@
       "P-71.1",
       "P-71.2.1",
       "P-71.2.4",
-      "P-71.5"
+      "P-71.5",
+      "P-71.6",
+      "P-71.7",
+      "P-72.1",
+      "P-72.2.2.1",
+      "P-72.7",
+      "P-73.0",
+      "P-73.1.1",
+      "P-73.2.2.1",
+      "P-73.3.1",
+      "P-73.7"
     ],
     "L7-roundtrip-verified": [
       "P-10",
@@ -6097,7 +6117,17 @@
       "P-71.1",
       "P-71.2.1",
       "P-71.2.4",
-      "P-71.5"
+      "P-71.5",
+      "P-71.6",
+      "P-71.7",
+      "P-72.1",
+      "P-72.2.2.1",
+      "P-72.7",
+      "P-73.0",
+      "P-73.1.1",
+      "P-73.2.2.1",
+      "P-73.3.1",
+      "P-73.7"
     ]
   }
 }

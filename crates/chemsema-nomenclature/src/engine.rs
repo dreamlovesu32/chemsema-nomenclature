@@ -278,11 +278,12 @@ fn parse_simple_suffix_public_name(
     }
 }
 
-const SIMPLE_PUBLIC_SUFFIXES: [SimpleSuffix; 4] = [
+const SIMPLE_PUBLIC_SUFFIXES: [SimpleSuffix; 5] = [
     SimpleSuffix::Carboxamide,
     SimpleSuffix::Nitrile,
     SimpleSuffix::RadicalYl,
     SimpleSuffix::AnionIde,
+    SimpleSuffix::CationYlium,
 ];
 
 fn simple_suffix_decisions(suffix: SimpleSuffix, locant: usize) -> Vec<RuleDecision> {
@@ -358,6 +359,42 @@ fn simple_suffix_decisions(suffix: SimpleSuffix, locant: usize) -> Vec<RuleDecis
                 "formed an anion derived from a supported parent hydride",
             ),
             ("P-72.7", "selected the supported anionic parent structure"),
+        ],
+        SimpleSuffix::CationYlium => vec![
+            (
+                "P-70.1",
+                "entered the radical and ion general methodology for a supported suffix name",
+            ),
+            (
+                "P-70.2",
+                "kept radical and ion seniority explicit in the supported suffix slice",
+            ),
+            (
+                "P-70.3.1",
+                "used a substitutive suffix or ending for a supported cation name",
+            ),
+            (
+                "P-70.3.3",
+                "kept the supported cation ending in suffix citation order",
+            ),
+            (
+                "P-70.4",
+                "selected the preferred supported cationic parent structure",
+            ),
+            ("P-73.0", "entered the cation nomenclature family"),
+            (
+                "P-73.1.1",
+                "formed a cationic center in a supported parent hydride",
+            ),
+            (
+                "P-73.2.2.1",
+                "formed a supported cationic center in a parent hydride",
+            ),
+            (
+                "P-73.3.1",
+                "used the ylium suffix for a supported parent-hydride cation",
+            ),
+            ("P-73.7", "selected the supported cationic parent structure"),
         ],
         _ => Vec::new(),
     };

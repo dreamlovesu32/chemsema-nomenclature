@@ -345,6 +345,7 @@ pub enum SimpleSuffix {
     Aldehyde,
     RadicalYl,
     AnionIde,
+    CationYlium,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -426,6 +427,8 @@ impl SimpleSuffixNameAst {
             SimpleSuffix::RadicalYl => format!("{alkane}an-{}-yl", self.locant),
             SimpleSuffix::AnionIde if self.locant == 1 => format!("{alkane}anide"),
             SimpleSuffix::AnionIde => format!("{alkane}an-{}-ide", self.locant),
+            SimpleSuffix::CationYlium if self.locant == 1 => format!("{alkane}ylium"),
+            SimpleSuffix::CationYlium => format!("{alkane}an-{}-ylium", self.locant),
         })
     }
 
@@ -501,6 +504,7 @@ fn parse_parts(name: &str, suffix: SimpleSuffix) -> Result<(String, usize), Nami
         }
         SimpleSuffix::RadicalYl => parse_locanted_ending(name, "yl", "an", "", "ane"),
         SimpleSuffix::AnionIde => parse_locanted_ending(name, "ide", "an", "an", "ane"),
+        SimpleSuffix::CationYlium => parse_locanted_ending(name, "ylium", "an", "yl", "ane"),
     }
 }
 
@@ -555,7 +559,7 @@ pub fn apply_simple_suffix(
         SimpleSuffix::Ketone => 2,
         SimpleSuffix::CarboxylicAcid | SimpleSuffix::Carboxamide | SimpleSuffix::Nitrile => 3,
         SimpleSuffix::Aldehyde => 2,
-        SimpleSuffix::RadicalYl | SimpleSuffix::AnionIde => 1,
+        SimpleSuffix::RadicalYl | SimpleSuffix::AnionIde | SimpleSuffix::CationYlium => 1,
     };
     if graph.atoms[target].implicit_hydrogens < needed_hydrogens {
         return Err("suffix target does not have enough removable hydrogens".into());
@@ -578,6 +582,7 @@ pub fn apply_simple_suffix(
         }
         SimpleSuffix::RadicalYl => graph.atoms[target].radical = RadicalState::Doublet,
         SimpleSuffix::AnionIde => graph.atoms[target].formal_charge = -1,
+        SimpleSuffix::CationYlium => graph.atoms[target].formal_charge = 1,
     }
     graph.validate()?;
     Ok(graph)
@@ -680,6 +685,7 @@ fn reverse_candidate(
             restored_h = 1
         }
         SimpleSuffix::AnionIde if graph.atoms[target].formal_charge == -1 => restored_h = 1,
+        SimpleSuffix::CationYlium if graph.atoms[target].formal_charge == 1 => restored_h = 1,
         SimpleSuffix::Ketone | SimpleSuffix::Aldehyde => {
             remove = attached(graph, &target_id, &[(8, BondKind::Double, 0)])?;
             restored_h = 2;
@@ -711,6 +717,9 @@ fn reverse_candidate(
         parent.atoms[target].radical = RadicalState::None;
     }
     if suffix == SimpleSuffix::AnionIde {
+        parent.atoms[target].formal_charge = 0;
+    }
+    if suffix == SimpleSuffix::CationYlium {
         parent.atoms[target].formal_charge = 0;
     }
     parent.atoms[target].implicit_hydrogens += restored_h;
