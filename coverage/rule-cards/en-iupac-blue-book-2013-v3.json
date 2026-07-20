@@ -5879,6 +5879,266 @@
       "summaryZh": "P-60.1 ??????????????????????????",
       "priorityNotes": "Nitrogen and prefix routing before final preferred-name assembly.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p60.2",
+      "section": "P-60.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-60.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-60.2 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.0",
+      "section": "P-62.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.0 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.0 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.1",
+      "section": "P-62.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.1 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.2.1",
+      "section": "P-62.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.2.1 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.2.2",
+      "section": "P-62.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.2.2 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.2.3",
+      "section": "P-62.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.2.3 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.2.4",
+      "section": "P-62.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.2.4 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.2.4 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.2.5",
+      "section": "P-62.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.2.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.2.5 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.2.6",
+      "section": "P-62.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.2.6 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.2.6 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.3.1",
+      "section": "P-62.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.3.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.3.1 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.4",
+      "section": "P-62.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.4 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.4 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.5",
+      "section": "P-62.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.5 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.6.1",
+      "section": "P-62.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.6.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.6.1 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p62.6.2",
+      "section": "P-62.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-62.6.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-62.6.2 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p63.0",
+      "section": "P-63.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-63.0 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-63.0 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p63.1.3",
+      "section": "P-63.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-63.1.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-63.1.3 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p63.1.5",
+      "section": "P-63.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-63.1.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-63.1.5 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p63.2.1",
+      "section": "P-63.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-63.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-63.2.1 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p63.2.2",
+      "section": "P-63.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-63.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-63.2.2 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p63.2.3",
+      "section": "P-63.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-63.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-63.2.3 ???????????????????????",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }

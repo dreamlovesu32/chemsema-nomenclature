@@ -156,6 +156,7 @@ pub enum PreferredRuleTopic {
     FunctionalClassName,
     ReplacementOrModification,
     NitrogenFunctionalName,
+    ChalcogenFunctionalName,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -198,7 +199,12 @@ pub fn classify_preferred_rule_topic(section: &str) -> Result<PreferredRuleTopic
         "P-59.0" | "P-59.1.1" | "P-59.1.2" | "P-59.1.3" | "P-59.1.4" | "P-59.1.5" | "P-59.1.6"
         | "P-59.1.7" | "P-59.1.8" | "P-59.1.9" | "P-59.1.10" | "P-59.2.1" | "P-59.2.2"
         | "P-59.2.3" | "P-59.2.4" | "P-59.2.5" => Ok(PreferredRuleTopic::NitrogenFunctionalName),
-        "P-60.1" => Ok(PreferredRuleTopic::ReplacementOrModification),
+        "P-60.1" | "P-60.2" => Ok(PreferredRuleTopic::ReplacementOrModification),
+        "P-62.0" | "P-62.1" | "P-62.2.1" | "P-62.2.2" | "P-62.2.3" | "P-62.2.4" | "P-62.2.5"
+        | "P-62.2.6" | "P-62.3.1" | "P-62.4" | "P-62.5" | "P-62.6.1" | "P-62.6.2" | "P-63.0"
+        | "P-63.1.3" | "P-63.1.5" | "P-63.2.1" | "P-63.2.2" | "P-63.2.3" => {
+            Ok(PreferredRuleTopic::ChalcogenFunctionalName)
+        }
         "" => Err("preferred rule section is empty".into()),
         _ => Err(format!(
             "preferred rule topic is not registered for {section}"
