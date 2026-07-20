@@ -75,6 +75,49 @@ pub enum SubstituentPrefixOperationClass {
     PreferredPrefixMethod,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PreferredParentSelectionClass {
+    SeniorCharacteristicGroup,
+    MaximumCharacteristicGroups,
+    MaximumSkeletalScope,
+    HeteroatomSeniority,
+    LowestLocantSet,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PreferredMethodSelectionClass {
+    Substitutive,
+    SkeletalReplacement,
+    FunctionalClass,
+    Conjunctive,
+    Multiplicative,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SubstitutiveComponent {
+    Prefix,
+    ParentHydride,
+    Unsaturation,
+    PrincipalSuffix,
+    CharacteristicPrefix,
+    MultiplicativeAffix,
+    LocantSet,
+    SkeletalReplacementPrefix,
+    SeniorParent,
+    AlphabetizedPrefix,
+    LowestLocantSeries,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubstitutiveConstructionProfile {
+    pub prefixes: Vec<String>,
+    pub parent: String,
+    pub unsaturation: Option<String>,
+    pub suffix: Option<String>,
+    pub locants: Vec<usize>,
+    pub component: SubstitutiveComponent,
+}
+
 pub fn classify_modified_substituent_group(
     name: &SubstituentGroupName,
 ) -> ModifiedSubstituentGroupClass {
@@ -168,6 +211,84 @@ pub fn preferred_prefix_method(method: NomenclatureMethod) -> SubstituentPrefixO
         NomenclatureMethod::Substitutive => SubstituentPrefixOperationClass::PreferredPrefixMethod,
         _ => SubstituentPrefixOperationClass::AttachmentLocant,
     }
+}
+
+pub fn classify_parent_selection_rule(criterion: ParentCriterion) -> PreferredParentSelectionClass {
+    match criterion {
+        ParentCriterion::PrincipalGroups => {
+            PreferredParentSelectionClass::MaximumCharacteristicGroups
+        }
+        ParentCriterion::SkeletalAtoms | ParentCriterion::Rings => {
+            PreferredParentSelectionClass::MaximumSkeletalScope
+        }
+        ParentCriterion::Heteroatoms | ParentCriterion::SeniorHeteroatoms => {
+            PreferredParentSelectionClass::HeteroatomSeniority
+        }
+        ParentCriterion::SuffixLocants
+        | ParentCriterion::AttachmentLocants
+        | ParentCriterion::UnsaturationLocants
+        | ParentCriterion::ReplacementLocants
+        | ParentCriterion::IndicatedHydrogenLocants
+        | ParentCriterion::IsotopeLocants => PreferredParentSelectionClass::LowestLocantSet,
+        ParentCriterion::NonstandardBonding | ParentCriterion::StereogenicUnits => {
+            PreferredParentSelectionClass::SeniorCharacteristicGroup
+        }
+    }
+}
+
+pub fn classify_preferred_method(method: NomenclatureMethod) -> PreferredMethodSelectionClass {
+    match method {
+        NomenclatureMethod::Substitutive => PreferredMethodSelectionClass::Substitutive,
+        NomenclatureMethod::SkeletalReplacement => {
+            PreferredMethodSelectionClass::SkeletalReplacement
+        }
+        NomenclatureMethod::FunctionalClass => PreferredMethodSelectionClass::FunctionalClass,
+        NomenclatureMethod::Conjunctive => PreferredMethodSelectionClass::Conjunctive,
+        NomenclatureMethod::Multiplicative => PreferredMethodSelectionClass::Multiplicative,
+    }
+}
+
+pub fn substitutive_component_order(component: SubstitutiveComponent) -> u8 {
+    match component {
+        SubstitutiveComponent::SkeletalReplacementPrefix => 5,
+        SubstitutiveComponent::LocantSet => 10,
+        SubstitutiveComponent::Prefix => 20,
+        SubstitutiveComponent::AlphabetizedPrefix => 21,
+        SubstitutiveComponent::CharacteristicPrefix => 25,
+        SubstitutiveComponent::MultiplicativeAffix => 30,
+        SubstitutiveComponent::ParentHydride => 40,
+        SubstitutiveComponent::SeniorParent => 41,
+        SubstitutiveComponent::Unsaturation => 50,
+        SubstitutiveComponent::PrincipalSuffix => 60,
+        SubstitutiveComponent::LowestLocantSeries => 70,
+    }
+}
+
+pub fn classify_substitutive_profile(
+    profile: &SubstitutiveConstructionProfile,
+) -> Result<SubstitutiveComponent, String> {
+    if profile.parent.trim().is_empty() {
+        return Err("substitutive profile requires a parent".into());
+    }
+    if profile.locants.contains(&0) {
+        return Err("substitutive locants are one-based".into());
+    }
+    if matches!(
+        profile.component,
+        SubstitutiveComponent::Prefix
+            | SubstitutiveComponent::AlphabetizedPrefix
+            | SubstitutiveComponent::CharacteristicPrefix
+    ) && profile.prefixes.is_empty()
+    {
+        return Err("prefix component requires at least one prefix".into());
+    }
+    if profile.component == SubstitutiveComponent::Unsaturation && profile.unsaturation.is_none() {
+        return Err("unsaturation component requires an unsaturation descriptor".into());
+    }
+    if profile.component == SubstitutiveComponent::PrincipalSuffix && profile.suffix.is_none() {
+        return Err("principal suffix component requires a suffix".into());
+    }
+    Ok(profile.component)
 }
 
 fn multiplier(count: usize) -> Result<&'static str, String> {

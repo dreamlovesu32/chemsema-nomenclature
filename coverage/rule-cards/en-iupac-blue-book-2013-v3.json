@@ -1464,7 +1464,10 @@
       "id": "en.p24.2.2",
       "section": "P-24.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Name and parse supported linear free polyspiro saturated hydrocarbon descriptors with graph reconstruction and graph-to-descriptor inference.",
       "summaryZh": "英文线性 free polyspiro 描述符已按 typed API 独立实现；中文螺环描述符不得从英文拼写继承。",
       "priorityNotes": "Linear assembly is selected through SpiroAssembly::Linear and canonical descriptor comparison; monospiro forms remain outside this polyspiro parser.",
@@ -1474,7 +1477,10 @@
       "id": "en.p24.2.3",
       "section": "P-24.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Name and parse supported branched free polyspiro saturated hydrocarbon descriptors, preserving branched assembly mode.",
       "summaryZh": "英文支化 free polyspiro 描述符已按 typed API 独立实现；中文支化螺环排序另行建规则。",
       "priorityNotes": "Branched assembly is explicit and not inferred from a linear parser by analogy.",
@@ -1484,7 +1490,10 @@
       "id": "en.p24.2.4",
       "section": "P-24.2.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent spiro topology terminology, connected component scope, linearity, and canonical component counts as executable typed contracts.",
       "summaryZh": "英文 spiro topology 术语和连通性边界已类型化；中文术语和排序以后独立审计。",
       "priorityNotes": "Disconnected component topology is rejected before descriptor rendering.",
@@ -1494,7 +1503,10 @@
       "id": "en.p24.3.1",
       "section": "P-24.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse spirobi names for two identical components with primed spiro junction locants.",
       "summaryZh": "英文 spirobi 双相同组分规则独立实现；中文连接位次表示不继承英文 prime 写法。",
       "priorityNotes": "Identical two-component systems use `spirobi[...]` rather than the different-component `spiro[...]` operation.",
@@ -1504,7 +1516,10 @@
       "id": "en.p24.3.2",
       "section": "P-24.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve the bracketed identical component parent name in spirobi rendering and inverse parsing.",
       "summaryZh": "英文 spirobi 组分母体名保留在 bracketed parent 中；中文母体选择另行处理。",
       "priorityNotes": "Primed locant pairs and component parent name are parsed as typed fields.",
@@ -1514,7 +1529,10 @@
       "id": "en.p24.3.3",
       "section": "P-24.3.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply deterministic component-name ordering for spirobi evidence while preserving render/parse closure.",
       "summaryZh": "英文 spirobi 组分排序已显式测试；中文排序规则不得复用英文 alphanumeric key。",
       "priorityNotes": "Component ordering is a separate comparison step and must remain deterministic under input ordering changes.",
@@ -1524,7 +1542,10 @@
       "id": "en.p24.3.4",
       "section": "P-24.3.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Validate spirobi locant boundaries, keeping unprimed and primed component locants distinct.",
       "summaryZh": "英文 prime locant 边界已类型化；中文位次符号独立。",
       "priorityNotes": "The junction pair is not stringly typed; it is parsed into PrimeLocant values.",
@@ -1534,7 +1555,10 @@
       "id": "en.p24.4.1",
       "section": "P-24.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse dispiroter names for three identical components with two spiro junction pairs.",
       "summaryZh": "英文 dispiroter 三相同组分规则独立实现；中文 tri-component 螺环规则另审。",
       "priorityNotes": "Three identical components collapse to one bracketed parent name and two cited junction pairs.",
@@ -1544,7 +1568,10 @@
       "id": "en.p24.4.2",
       "section": "P-24.4.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve dispiroter component parent naming and deterministic component ordering.",
       "summaryZh": "英文 dispiroter 组分母体和排序已入库；中文不继承。",
       "priorityNotes": "Identical-component validation rejects nonidentical component lists in this path.",
@@ -1554,7 +1581,10 @@
       "id": "en.p24.4.3",
       "section": "P-24.4.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Validate dispiroter locant order and parse the two junction pairs back to typed prime locants.",
       "summaryZh": "英文 dispiroter 位次顺序已类型化；中文位次顺序单独实现。",
       "priorityNotes": "Junction citation order is validated by prime depth.",
@@ -1564,7 +1594,10 @@
       "id": "en.p24.5.1",
       "section": "P-24.5.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse different-component spiro names with one junction and graph spiro-fusion evidence.",
       "summaryZh": "英文不同组分 spiro 操作已实现；中文不同组分排序不复用英文规则。",
       "priorityNotes": "Different components use `spiro[...]`, not `spirobi[...]`.",
@@ -1574,7 +1607,10 @@
       "id": "en.p24.5.2",
       "section": "P-24.5.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep different-component parent names bracketed and parse them back as ordered component fields.",
       "summaryZh": "英文不同组分母体名作为 bracket body 保留；中文母体名选择独立。",
       "priorityNotes": "Component parent names are not flattened into a single retained parent.",
@@ -1584,7 +1620,10 @@
       "id": "en.p24.5.3",
       "section": "P-24.5.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Validate different-component spiro junction locants as typed primed locant pairs.",
       "summaryZh": "英文不同组分 spiro 连接位次已类型化；中文位次标注独立。",
       "priorityNotes": "The parser rejects a spiro component body lacking the required locant pair.",
@@ -1594,7 +1633,10 @@
       "id": "en.p24.5.4",
       "section": "P-24.5.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse different-component dispiro names with two typed junction pairs.",
       "summaryZh": "英文不同组分 dispiro 规则已入库；中文 dispiro 命名以后单独审计。",
       "priorityNotes": "Two junctions select `dispiro[...]`; one junction remains `spiro[...]`.",
@@ -1604,7 +1646,10 @@
       "id": "en.p24.6.1",
       "section": "P-24.6.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse indicated-hydrogen prefixes before advanced spiro operations.",
       "summaryZh": "英文 spiro indicated hydrogen 前缀已实现；中文氢标注规则独立。",
       "priorityNotes": "Indicated hydrogen precedes the spiro operation and is parsed back into typed locants.",
@@ -1614,7 +1659,10 @@
       "id": "en.p24.7.1",
       "section": "P-24.7.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply component selection for simple different-component spiro systems.",
       "summaryZh": "英文 P-24.7.1 组分选择规则已按 typed API 入库；中文另行实现。",
       "priorityNotes": "Different-component selection does not collapse into identical-component syntax.",
@@ -1624,7 +1672,10 @@
       "id": "en.p24.7.2",
       "section": "P-24.7.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply component selection for different-component dispiro chains.",
       "summaryZh": "英文 dispiro 组分链选择已入库；中文排序独立。",
       "priorityNotes": "Two junctions select dispiro operation and retain ordered components.",
@@ -1634,7 +1685,10 @@
       "id": "en.p24.7.3",
       "section": "P-24.7.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply deterministic tie-break ordering for advanced spiro component names.",
       "summaryZh": "英文组分 tie-break 已记录；中文不复用英文 alphanumeric comparator。",
       "priorityNotes": "Ordering uses the English nomenclatural alphanumeric key exposed through order_spiro_components.",
@@ -1644,7 +1698,10 @@
       "id": "en.p24.7.4",
       "section": "P-24.7.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse four-component trispiro systems with three junction pairs.",
       "summaryZh": "英文 trispiro 四组分规则已入库；中文多组分螺环另审。",
       "priorityNotes": "Three junctions select trispiro operation and validate prime-depth citation order.",
@@ -1654,7 +1711,10 @@
       "id": "en.p24.8.1",
       "section": "P-24.8.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Validate nonstandard spiro atom records with explicit element symbol, bonding number, and attached component count.",
       "summaryZh": "英文非标准 spiro atom 的元素和键合数验证已入库；中文价态/位次表示以后独立处理。",
       "priorityNotes": "The validation record is typed and rejects missing element symbols or insufficient bonding/component counts.",
@@ -1664,7 +1724,10 @@
       "id": "en.p25.0",
       "section": "P-25.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Expose the fused-ring typed route with fusion-prefix rendering, inverse parsing, ortho graph fusion, and fused-parent comparison.",
       "summaryZh": "英文 P-25 稠环入口已按 typed API 实现；中文稠环入口和排序规则独立。",
       "priorityNotes": "This is a P-25 route leaf, not a claim that all later bridged-fused rules are complete.",
@@ -1674,7 +1737,10 @@
       "id": "en.p25.1.1",
       "section": "P-25.1.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize retained fused hydrocarbon parents such as naphthalene and reject non-fused parents.",
       "summaryZh": "英文 retained fused hydrocarbon parent 目录独立实现；中文保留稠环名另建目录。",
       "priorityNotes": "Retained fused parent recognition is a closed catalog check, not open analogy.",
@@ -1684,7 +1750,10 @@
       "id": "en.p25.1.2.1",
       "section": "P-25.1.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the acene systematic hydrocarbon fusion series with multiplicative component count validation.",
       "summaryZh": "英文 acene 系列规则已类型化；中文系列名不从英文词尾继承。",
       "priorityNotes": "Series names require at least two components and use the whitelisted P-25.1.2 family.",
@@ -1694,7 +1763,10 @@
       "id": "en.p25.1.2.2",
       "section": "P-25.1.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the aphene hydrocarbon fusion series and keep parent comparison available for the same fused context.",
       "summaryZh": "英文 aphene 系列规则已入库；中文系列规则独立。",
       "priorityNotes": "Unsupported component counts are rejected rather than coerced to a retained parent.",
@@ -1704,7 +1776,10 @@
       "id": "en.p25.1.2.3",
       "section": "P-25.1.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the alene hydrocarbon fusion series through the typed series-name API.",
       "summaryZh": "英文 alene 系列规则已入库；中文系列名规则独立。",
       "priorityNotes": "Only named series families are accepted.",
@@ -1714,7 +1789,10 @@
       "id": "en.p25.1.2.4",
       "section": "P-25.1.2.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the phenylene hydrocarbon fusion series with component-count validation.",
       "summaryZh": "英文 phenylene 系列规则已入库；中文 phenylene 对应体系以后单独审计。",
       "priorityNotes": "The series renderer uses the English basic numerical term and fixed family stem.",
@@ -1724,7 +1802,10 @@
       "id": "en.p25.1.2.5",
       "section": "P-25.1.2.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the naphthylene hydrocarbon fusion series and retain fused-name AST closure.",
       "summaryZh": "英文 naphthylene 系列规则已入库；中文另行建规则。",
       "priorityNotes": "Series rendering and general fused-name parsing remain separate executable contracts.",
@@ -1734,7 +1815,10 @@
       "id": "en.p25.1.2.6",
       "section": "P-25.1.2.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the helicene hydrocarbon fusion series as a whitelisted P-25.1.2 family.",
       "summaryZh": "英文 helicene 系列规则已入库；中文 helicene 命名另审。",
       "priorityNotes": "Unknown family strings are outside this leaf.",
@@ -1744,7 +1828,10 @@
       "id": "en.p25.1.2.7",
       "section": "P-25.1.2.7",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render the aceylene hydrocarbon fusion series with the same closed-family boundary.",
       "summaryZh": "英文 aceylene 系列规则已入库；中文系列名独立。",
       "priorityNotes": "The family list is closed and count-validated.",
@@ -1754,7 +1841,10 @@
       "id": "en.p25.2.1",
       "section": "P-25.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize retained nitrogen fused parents such as quinoline and use fused-parent seniority comparison.",
       "summaryZh": "英文含氮 retained fused parent 目录独立实现；中文保留名目录以后按 CCS 建库。",
       "priorityNotes": "RetainedSenior parent class outranks less senior fused candidates in the comparator.",
@@ -1764,7 +1854,10 @@
       "id": "en.p25.2.2.1",
       "section": "P-25.2.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize isoquinoline as a retained fused parent and keep fused-name render/parse closure.",
       "summaryZh": "英文 isoquinoline retained 稠环母体已入库；中文另行处理。",
       "priorityNotes": "Non-fused ordinary cyclic names are rejected by retained_fused_parent.",
@@ -1774,7 +1867,10 @@
       "id": "en.p25.2.2.2",
       "section": "P-25.2.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize acridine as a retained fused parent and keep comparator behavior deterministic.",
       "summaryZh": "英文 acridine retained 稠环母体已入库；中文另行处理。",
       "priorityNotes": "The retained catalog remains closed.",
@@ -1784,7 +1880,10 @@
       "id": "en.p25.2.2.3",
       "section": "P-25.2.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize xanthene as a retained fused parent in the English fused-ring catalog.",
       "summaryZh": "英文 xanthene retained 稠环母体已入库；中文另行处理。",
       "priorityNotes": "The retained parent can still be embedded in the fused-name AST.",
@@ -1794,7 +1893,10 @@
       "id": "en.p25.2.2.4",
       "section": "P-25.2.2.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize carbazole as a retained fused parent and reject ordinary non-fused parent names.",
       "summaryZh": "英文 carbazole retained 稠环母体已入库；中文另行处理。",
       "priorityNotes": "Catalog recognition is independent from general parent-hydride parsing.",
@@ -1804,7 +1906,10 @@
       "id": "en.p25.3.1",
       "section": "P-25.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply fused-parent selection through typed fused-name rendering, parsing, graph fusion, and parent comparison.",
       "summaryZh": "英文 P-25.3.1 稠环母体选择已入库；中文母体选择独立。",
       "priorityNotes": "Parent comparison includes class, ring count, skeletal atoms, heteroatom seniority, and alphanumeric tie-breaks.",
@@ -1814,7 +1919,10 @@
       "id": "en.p25.3.2",
       "section": "P-25.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply heterocycle fused-parent selection with the same typed comparison boundary.",
       "summaryZh": "英文杂稠环母体选择已入库；中文杂环优先级独立。",
       "priorityNotes": "Heteroatom seniority is an explicit comparison vector.",
@@ -1824,7 +1932,10 @@
       "id": "en.p25.3.3",
       "section": "P-25.3.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse fused prefixes with bracketed fusion descriptors before the selected parent.",
       "summaryZh": "英文 fusion prefix 和 bracket descriptor 已类型化；中文稠合描述符另行规范。",
       "priorityNotes": "Malformed bracket syntax is rejected.",
@@ -1834,7 +1945,10 @@
       "id": "en.p25.3.4.1",
       "section": "P-25.3.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Parse fused-name leaders containing indicated hydrogen and skeletal-replacement prefixes before fusion prefixes.",
       "summaryZh": "英文稠环名前导 indicated hydrogen 和 replacement prefix 已入库；中文前导规则独立。",
       "priorityNotes": "Leader fields are parsed before the first fusion component.",
@@ -1844,7 +1958,10 @@
       "id": "en.p25.3.4.2.1",
       "section": "P-25.3.4.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep selenium-containing fused parent names parseable through the P-25 fused-name AST.",
       "summaryZh": "英文含硒稠环母体名作为英文 token 入库；中文元素前缀规则独立。",
       "priorityNotes": "This leaf is limited to the P-25 fused-name typed boundary.",
@@ -1854,7 +1971,10 @@
       "id": "en.p25.3.4.2.2",
       "section": "P-25.3.4.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep tellurium-containing fused parent names parseable through the P-25 fused-name AST.",
       "summaryZh": "英文含碲稠环母体名作为英文 token 入库；中文元素前缀规则独立。",
       "priorityNotes": "This leaf does not promote later P-25.3.4.2.3 or P-25.3.4.2.4.",
@@ -1864,7 +1984,10 @@
       "id": "en.p25.3.4.2.3",
       "section": "P-25.3.4.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep pnictogen-containing fused parent names parseable through the P-25 fused-name AST and parent-comparison boundary.",
       "summaryZh": "English pnictogen fused-parent tokens are English-only; Chinese heteroatom/fused-parent wording is a separate CCS rule family.",
       "priorityNotes": "Extends the P-25.3.4.2 parent-token catalog without changing bridge or replacement-prefix priority.",
@@ -1874,7 +1997,10 @@
       "id": "en.p25.3.4.2.4",
       "section": "P-25.3.4.2.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep bismuth-containing fused parent names parseable through the P-25 fused-name AST and ortho-fusion validation boundary.",
       "summaryZh": "English bismuth fused-parent tokens remain independent from Chinese element-prefix naming.",
       "priorityNotes": "Completes the P-25.3.4.2 hetero fused-parent token span for the current typed boundary.",
@@ -1884,7 +2010,10 @@
       "id": "en.p25.3.5",
       "section": "P-25.3.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize benzofuran as a retained fused parent and keep it comparable with constructed fused names.",
       "summaryZh": "benzofuran retained-parent handling is English-specific; Chinese retained-name choices require independent CCS registration.",
       "priorityNotes": "Retained fused parents are compared at the P-25 parent-candidate layer before generated alternatives.",
@@ -1894,7 +2023,10 @@
       "id": "en.p25.3.6",
       "section": "P-25.3.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize benzothiophene as a retained fused parent while preserving fused-name AST round trips.",
       "summaryZh": "benzothiophene retained-parent behavior is not reused as a Chinese rule without CCS evidence.",
       "priorityNotes": "Closed retained-parent catalog entries do not silently admit unrelated carbocycles.",
@@ -1904,7 +2036,10 @@
       "id": "en.p25.3.7",
       "section": "P-25.3.7",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize indole as a retained fused parent and keep senior-parent comparison deterministic.",
       "summaryZh": "indole retained-parent coverage is English Blue Book coverage; Chinese retained-name priority remains independent.",
       "priorityNotes": "Retained-name seniority is exercised through compare_fused_parent_candidates.",
@@ -1914,7 +2049,10 @@
       "id": "en.p25.3.8",
       "section": "P-25.3.8",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse multiple fusion descriptors while preserving bracket and colon descriptor bodies.",
       "summaryZh": "English fusion-descriptor syntax is tracked separately from Chinese fused-ring typography and word order.",
       "priorityNotes": "Descriptor rendering is local to the fused-name AST and does not override retained-parent selection.",
@@ -1924,7 +2062,10 @@
       "id": "en.p25.4.1",
       "section": "P-25.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render bridge prefixes for bridged fused systems at the P-25 typed boundary.",
       "summaryZh": "English bridge-prefix wording and punctuation are not assumed to match Chinese bridge descriptors.",
       "priorityNotes": "Bridge prefix construction is tested before bridged-fused parent assembly.",
@@ -1934,7 +2075,10 @@
       "id": "en.p25.4.2.1",
       "section": "P-25.4.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse bridged fused names with bridge prefixes plus fused parent components.",
       "summaryZh": "English bridged-fused composition is independent from Chinese ordering conventions.",
       "priorityNotes": "Bridge prefixes compose with fused-name parents without changing the parent token catalog.",
@@ -1944,7 +2088,10 @@
       "id": "en.p25.4.2.2",
       "section": "P-25.4.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Compare bridged-fused parent candidates deterministically against nonbridged fused alternatives.",
       "summaryZh": "English bridged-fused priority is not reused as Chinese priority without CCS rule cards.",
       "priorityNotes": "Candidate comparison is explicit and section-scoped.",
@@ -1954,7 +2101,10 @@
       "id": "en.p25.4.2.3",
       "section": "P-25.4.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Number bridge atoms for bridged fused systems through the public advanced API.",
       "summaryZh": "English bridge-atom numbering is documented separately from Chinese locant presentation.",
       "priorityNotes": "Bridge atom numbering remains a typed helper with explicit positive and boundary cases.",
@@ -1964,7 +2114,10 @@
       "id": "en.p25.4.3",
       "section": "P-25.4.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Reject invalid bridged-fused graph states before naming.",
       "summaryZh": "English graph-validation failures do not prescribe Chinese wording; they only constrain the shared structure boundary.",
       "priorityNotes": "Validation precedes rendering and parsing at the P-25 bridged-fused boundary.",
@@ -1974,7 +2127,10 @@
       "id": "en.p25.4.4",
       "section": "P-25.4.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep bridge numbering continuous and reproducible for bridged fused systems.",
       "summaryZh": "English numbering continuity is a structural invariant; Chinese printed locants remain separately specified.",
       "priorityNotes": "Numbering continuity is checked as a boundary condition on bridge-atom numbering.",
@@ -1984,7 +2140,10 @@
       "id": "en.p25.4.5",
       "section": "P-25.4.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve bridged-fused comparison boundaries when bridge data differ.",
       "summaryZh": "English comparison boundaries are not a shortcut for Chinese fused-system priority.",
       "priorityNotes": "Bridge-specific comparison is isolated from retained-parent recognition.",
@@ -1994,7 +2153,10 @@
       "id": "en.p25.5.1",
       "section": "P-25.5.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse fused-prefix locants at the P-25 typed boundary.",
       "summaryZh": "English fused-prefix locants are not assumed to share Chinese punctuation or ordering.",
       "priorityNotes": "Locanted fusion prefixes are exercised independently from bridge prefixes.",
@@ -2004,7 +2166,10 @@
       "id": "en.p25.5.2",
       "section": "P-25.5.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render heterocycle fused-prefix locants without conflating them with retained parent tokens.",
       "summaryZh": "English heterocycle fused-prefix locants remain separate from Chinese heterocycle prefix conventions.",
       "priorityNotes": "Prefix locants are tested as syntax, not as an automatic retained-parent promotion.",
@@ -2014,7 +2179,10 @@
       "id": "en.p25.5.3",
       "section": "P-25.5.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Order fused prefixes deterministically when multiple prefix components are present.",
       "summaryZh": "English prefix ordering is explicit; Chinese component order needs CCS evidence before reuse.",
       "priorityNotes": "Ordering is validated at the prefix-list boundary before final rendering.",
@@ -2024,7 +2192,10 @@
       "id": "en.p25.6",
       "section": "P-25.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize phenazine as a retained fused parent and keep it inside the P-25 retained-parent catalog.",
       "summaryZh": "phenazine retained-parent recognition is English Blue Book coverage; Chinese retained-name adoption is separate.",
       "priorityNotes": "Retained parent lookup is closed and explicitly tested.",
@@ -2034,7 +2205,10 @@
       "id": "en.p25.7.1",
       "section": "P-25.7.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Parse skeletal-replacement leaders before fused-name body rendering.",
       "summaryZh": "English skeletal-replacement leader syntax is not reused for Chinese replacement-prefix wording.",
       "priorityNotes": "Leader fields are parsed before the first fused parent component.",
@@ -2044,7 +2218,10 @@
       "id": "en.p25.7.2",
       "section": "P-25.7.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render delta descriptors with Greek delta and valence superscript digits at the fused-name leader boundary.",
       "summaryZh": "English delta notation uses Greek delta here; Chinese valence notation and typography are independent.",
       "priorityNotes": "This card explicitly guards against the historical mojibake form by testing real Greek delta output.",
@@ -2054,7 +2231,10 @@
       "id": "en.p25.8.1",
       "section": "P-25.8.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep the final bridged-fused boundary parseable after bridge and prefix components have been assembled.",
       "summaryZh": "English final-name assembly is independent from Chinese final fused-name surface order.",
       "priorityNotes": "Final assembly does not bypass earlier validation, numbering, or prefix ordering gates.",
@@ -2064,7 +2244,10 @@
       "id": "en.p25.8.2",
       "section": "P-25.8.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Combine delta descriptors and bridged-fused boundaries while preserving Greek delta rendering.",
       "summaryZh": "English delta/bridge combination is documented separately from Chinese bridge and valence notation.",
       "priorityNotes": "Delta and bridge components are tested together so neither renderer corrupts the other.",
@@ -2074,7 +2257,10 @@
       "id": "en.p26.0",
       "section": "P-26.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent a phane parent name as a simplified phane skeleton plus explicit amplificant components.",
       "summaryZh": "English phane parent construction is not a Chinese-name translation template; CCS must define its own realization.",
       "priorityNotes": "Skeleton and amplificant state are stored separately before rendering the complete parent name.",
@@ -2084,7 +2270,10 @@
       "id": "en.p26.1.1",
       "section": "P-26.1.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Model simplification and amplification as a graph operation that replaces a named superatom by an amplificant graph.",
       "summaryZh": "The graph replacement operation is language-neutral, but the English phane name is language-specific.",
       "priorityNotes": "Reject unknown superatoms instead of inventing a textual expansion.",
@@ -2094,7 +2283,10 @@
       "id": "en.p26.1.2",
       "section": "P-26.1.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep acyclic, monocyclic, von Baeyer, and spiro simplified phane skeletons as typed states with parseable skeletal names.",
       "summaryZh": "English simplified skeletal names are independent from future Chinese phane skeleton terminology.",
       "priorityNotes": "Descriptor arity is validated for bicyclo and spiro skeletons.",
@@ -2104,7 +2296,10 @@
       "id": "en.p26.1.3",
       "section": "P-26.1.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse superatom locants explicitly; changing the superatom locant changes the name.",
       "summaryZh": "Do not infer English or Chinese superatom order from atom ids or input serialization.",
       "priorityNotes": "Superatom locants are semantic numbering data, not traversal order.",
@@ -2114,7 +2309,10 @@
       "id": "en.p26.1.4",
       "section": "P-26.1.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Derive single-token English amplification prefixes and keep amplificant locants inside the amplificant component.",
       "summaryZh": "English amplification morphology must not be reused as Chinese morphology.",
       "priorityNotes": "Reject multi-word parent strings for the bounded prefix constructor.",
@@ -2124,7 +2322,10 @@
       "id": "en.p26.1.5",
       "section": "P-26.1.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Store attachment atoms as explicit attachment-locant groups and distinguish shared from per-superatom groups.",
       "summaryZh": "Attachment-locant punctuation and ordering remain English-rule data, not Chinese display localization.",
       "priorityNotes": "Attachment group count must be one shared group or one group per superatom.",
@@ -2134,7 +2335,10 @@
       "id": "en.p26.1.6",
       "section": "P-26.1.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Assemble complete phane parent names from ordered amplificants followed by the simplified skeleton name.",
       "summaryZh": "The complete English parent-name order is not presumed to be the CCS Chinese order.",
       "priorityNotes": "Amplificant seniority orders rendering before skeleton realization.",
@@ -2144,7 +2348,10 @@
       "id": "en.p26.2.1",
       "section": "P-26.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Validate simplified skeletal-name forms and reject missing phane suffixes or malformed bicyclo/spiro descriptors.",
       "summaryZh": "English phane suffix validation is not a Chinese suffix rule.",
       "priorityNotes": "Skeleton parsing is a gate before amplificant parsing.",
@@ -2154,7 +2361,10 @@
       "id": "en.p26.2.2",
       "section": "P-26.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Form English amplification prefixes by converting an allowed parent-hydride name to its amplification prefix form.",
       "summaryZh": "Chinese amplification terms must be sourced from CCS rather than derived from English final-e replacement.",
       "priorityNotes": "The bounded constructor rejects blank or space-containing source names.",
@@ -2164,7 +2374,10 @@
       "id": "en.p26.2.3",
       "section": "P-26.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Use a multiplying prefix for multiple identical amplificants and expand one shared attachment group across all superatoms.",
       "summaryZh": "English multiplicative morphology is separate from Chinese multiplicative wording.",
       "priorityNotes": "The multiplier must match the number of superatom locants.",
@@ -2174,7 +2387,10 @@
       "id": "en.p26.3.1",
       "section": "P-26.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Compare phane composite locants by superatom locant before amplificant locant.",
       "summaryZh": "Composite locant order is a cited English priority rule, not Unicode or pinyin order.",
       "priorityNotes": "Locant comparison is lexicographic and deterministic.",
@@ -2184,7 +2400,10 @@
       "id": "en.p26.3.2",
       "section": "P-26.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Parse attachment-locant grouping so one group is shared and multiple groups map one-to-one to superatoms.",
       "summaryZh": "English grouping punctuation is not reused automatically for Chinese rendering.",
       "priorityNotes": "Reject too many or mismatched attachment groups.",
@@ -2194,7 +2413,10 @@
       "id": "en.p26.4.1",
       "section": "P-26.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Number the phane skeleton and amplificants through a composite locant ordering chain.",
       "summaryZh": "The English numbering chain must be audited separately from any CCS phane numbering rule.",
       "priorityNotes": "Tie-breaking is explicit rather than score-based.",
@@ -2204,7 +2426,10 @@
       "id": "en.p26.4.2",
       "section": "P-26.4.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep simplified-skeleton numbering responsive to amplificant numbering while preserving the skeleton state.",
       "summaryZh": "English skeleton-numbering consequences are not default Chinese consequences.",
       "priorityNotes": "The amplificant locant prefix is validated before skeleton parseback.",
@@ -2214,7 +2439,10 @@
       "id": "en.p26.4.3",
       "section": "P-26.4.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Round-trip numbered phane parent hydride names without losing skeleton or attachment-locant state.",
       "summaryZh": "Chinese numbered parent-hydride realization remains a separate rule-card family.",
       "priorityNotes": "Name parseback must preserve the simplified skeleton name.",
@@ -2224,7 +2452,10 @@
       "id": "en.p26.5.1",
       "section": "P-26.5.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply skeletal replacement prefixes directly to simplified phane names and parse replacement-only names.",
       "summaryZh": "English skeletal-replacement prefixes are independent from CCS heteroatom replacement wording.",
       "priorityNotes": "Replacement prefixes precede amplificants and the skeleton.",
@@ -2234,7 +2465,10 @@
       "id": "en.p26.5.2",
       "section": "P-26.5.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply skeletal-replacement parent hydride identity inside amplificants, such as azane producing an azana amplificant.",
       "summaryZh": "Do not infer Chinese amplificant replacement from English azana spelling.",
       "priorityNotes": "Amplificant replacement remains distinct from skeleton replacement.",
@@ -2244,7 +2478,10 @@
       "id": "en.p26.5.3",
       "section": "P-26.5.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Allow simultaneous skeletal replacement in the simplified skeleton and in the amplificant while preserving both fields.",
       "summaryZh": "Simultaneous English replacement does not imply a shared Chinese surface order.",
       "priorityNotes": "Parser records replacement prefixes before amplificant parsing.",
@@ -2254,7 +2491,10 @@
       "id": "en.p26.5.4",
       "section": "P-26.5.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve heterophane replacement locants as ordered locants in phane parent hydride numbering.",
       "summaryZh": "Heterophane numbering for Chinese must be cited independently before implementation.",
       "priorityNotes": "Multiple replacement prefixes retain their locants during parseback.",
@@ -2264,7 +2504,10 @@
       "id": "en.p26.6",
       "section": "P-26.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Compose replacement prefixes, amplificants, and non-monocyclic simplified skeletons at the phane parent-name boundary.",
       "summaryZh": "This English composition boundary is a test fixture for future Chinese divergence, not a translation recipe.",
       "priorityNotes": "Component composition must not erase replacement, amplificant, or skeleton state.",
@@ -2274,7 +2517,10 @@
       "id": "en.p27.0",
       "section": "P-27.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent fullerene parent names with explicit cage size, point group, ring-size list, and fullerene/fullerane suffix.",
       "summaryZh": "Fullerene English parent-name syntax is not a Chinese translation template.",
       "priorityNotes": "Parent validation gates render and parse.",
@@ -2284,7 +2530,10 @@
       "id": "en.p27.1.1",
       "section": "P-27.1.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify unsaturated cage parents with the fullerene suffix and explicit parent metadata.",
       "summaryZh": "Chinese fullerene terminology must be sourced separately.",
       "priorityNotes": "Unsaturated fullerene state remains distinct from fullerane state.",
@@ -2294,7 +2543,10 @@
       "id": "en.p27.1.2",
       "section": "P-27.1.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify saturated fullerane parents with the fullerane suffix and parseable saturated state.",
       "summaryZh": "English fullerane suffix handling does not define the CCS Chinese suffix.",
       "priorityNotes": "The suffix is parsed back into a saturated parent flag.",
@@ -2304,7 +2556,10 @@
       "id": "en.p27.1.3",
       "section": "P-27.1.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep fulleroid-style modified cage operations as explicit modifiers before the fullerene parent.",
       "summaryZh": "Modified cage terminology and surface order must not be translated mechanically.",
       "priorityNotes": "Operation identity is stored separately from the parent name.",
@@ -2314,7 +2569,10 @@
       "id": "en.p27.2.1",
       "section": "P-27.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Treat systematic fullerene names as the parseable Cn-point-group-ring-size parent forms.",
       "summaryZh": "Systematic English fullerene headers are independent from Chinese header realization.",
       "priorityNotes": "Informal labels are rejected by the systematic parser.",
@@ -2324,7 +2582,10 @@
       "id": "en.p27.2.2",
       "section": "P-27.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Store registered trivial fullerene names in a separate class from systematic parent names.",
       "summaryZh": "English trivial names are test oracles only after source review; they are not CCS retained names.",
       "priorityNotes": "Name class selection is explicit.",
@@ -2334,7 +2595,10 @@
       "id": "en.p27.2.3",
       "section": "P-27.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Select the preferred fullerene parent name separately from registered trivial names.",
       "summaryZh": "Preferred English status does not imply Chinese preferred status.",
       "priorityNotes": "Preferred and trivial classes are distinguishable at runtime.",
@@ -2344,7 +2608,10 @@
       "id": "en.p27.3",
       "section": "P-27.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Validate fullerene numbering as one unique nonzero locant for each cage atom.",
       "summaryZh": "Fullerene numbering is semantic locant data, not atom-storage order or SMILES order.",
       "priorityNotes": "Duplicate or missing locants are rejected.",
@@ -2354,7 +2621,10 @@
       "id": "en.p27.4.0",
       "section": "P-27.4.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent homo, nor, seco, and cyclo structure-modifying operations as ordered typed modifiers.",
       "summaryZh": "English modifier order is not reused for Chinese without CCS evidence.",
       "priorityNotes": "Each operation carries locants and multiplicity.",
@@ -2364,7 +2634,10 @@
       "id": "en.p27.4.1",
       "section": "P-27.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply homofullerene operations by inserting a skeletal carbon atom across a selected cage bond.",
       "summaryZh": "The graph edit is language-neutral; the homo prefix realization is English-specific.",
       "priorityNotes": "Absent homo bonds are rejected.",
@@ -2374,7 +2647,10 @@
       "id": "en.p27.4.2",
       "section": "P-27.4.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply norfullerene operations by deleting a selected skeletal atom and adjusting neighboring hydrogens.",
       "summaryZh": "Nor operation semantics must remain separate from Chinese naming realization.",
       "priorityNotes": "Absent nor atoms are rejected.",
@@ -2384,7 +2660,10 @@
       "id": "en.p27.4.3",
       "section": "P-27.4.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply secofullerene operations by cleaving a selected cage bond without deleting endpoint atoms.",
       "summaryZh": "Seco graph semantics are shared chemistry; English naming tokens are separate.",
       "priorityNotes": "Absent seco bonds are rejected.",
@@ -2394,7 +2673,10 @@
       "id": "en.p27.4.4",
       "section": "P-27.4.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply cyclofullerene operations by adding a bond between nonadjacent cage atoms.",
       "summaryZh": "Cyclo operation semantics do not determine Chinese word order.",
       "priorityNotes": "Adjacent or identical endpoints are rejected.",
@@ -2404,7 +2686,10 @@
       "id": "en.p27.4.5",
       "section": "P-27.4.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Compose multiple fullerene structure-modifying operations while preserving each operation identity.",
       "summaryZh": "Combined English modifiers require their own cited order and must not be translated by token substitution.",
       "priorityNotes": "Combined operations are sorted by the recorded operation-order key.",
@@ -2414,7 +2699,10 @@
       "id": "en.p27.5.1",
       "section": "P-27.5.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent fullerene skeletal replacement with replacement prefixes and corresponding cage-atom type edits.",
       "summaryZh": "English aza/oxa replacement prefixes do not define CCS Chinese heteroatom wording.",
       "priorityNotes": "Replacement atom numbers are validated.",
@@ -2424,7 +2712,10 @@
       "id": "en.p27.5.2",
       "section": "P-27.5.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Order skeletal replacement prefixes with homo, nor, seco, or cyclo modifiers without merging the fields.",
       "summaryZh": "Replacement/modifier co-occurrence in English is independent from Chinese co-occurrence rules.",
       "priorityNotes": "Replacement prefixes precede fullerene structure modifiers in the recorded renderer.",
@@ -2434,7 +2725,10 @@
       "id": "en.p27.6.1",
       "section": "P-27.6.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent ortho-fused fullerene ring additions with fullerene locants and an attached ring-system name.",
       "summaryZh": "Fused fullerene addition syntax is English-specific and not a CCS template.",
       "priorityNotes": "Fused, bridged, and spiro addition kinds remain distinct.",
@@ -2444,7 +2738,10 @@
       "id": "en.p27.6.2",
       "section": "P-27.6.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent bridged fullerene additions as a distinct ring-addition class with fullerene locants.",
       "summaryZh": "English bridged fullerene additions must not be conflated with Chinese bridge wording.",
       "priorityNotes": "The attached bridge name must be nonempty.",
@@ -2454,7 +2751,10 @@
       "id": "en.p27.6.3",
       "section": "P-27.6.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent spiro fullerene additions as a distinct ring-addition class with fullerene locants.",
       "summaryZh": "Spiro fullerene English realization remains separate from future CCS spiro rules.",
       "priorityNotes": "A spiro addition requires at least one fullerene locant and an attached name.",
@@ -2464,7 +2764,10 @@
       "id": "en.p27.7",
       "section": "P-27.7",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Compose fullerene parent identity, modifiers, skeletal replacement, and name-class checking at the boundary.",
       "summaryZh": "This boundary records English fullerene composition only; Chinese remains independently sourced.",
       "priorityNotes": "Unknown fullerene names are rejected rather than accepted by analogy.",
@@ -2474,7 +2777,10 @@
       "id": "en.p28.0",
       "section": "P-28.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Recognize ring assemblies as cyclic components joined directly by single or double assembly bonds.",
       "summaryZh": "Ring assembly is an English P-28 parent construction; future Chinese wording must be independently sourced.",
       "priorityNotes": "Reject assemblies whose component count and direct junction count are inconsistent.",
@@ -2484,7 +2790,10 @@
       "id": "en.p28.1",
       "section": "P-28.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse identical two-component ring assemblies with the bi multiplier before the component name.",
       "summaryZh": "The English bi/ter/quater assembly multiplier is not a Chinese naming template.",
       "priorityNotes": "Two identical cyclic components outrank branched or nonidentical assembly classifications.",
@@ -2494,7 +2803,10 @@
       "id": "en.p28.2.1",
       "section": "P-28.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Use the ter multiplier for three identical cyclic systems in an unbranched ring assembly.",
       "summaryZh": "English ter assembly syntax remains separate from Chinese multiplicative expression.",
       "priorityNotes": "A three-component validated path is classified as unbranched when every component degree is at most two.",
@@ -2504,7 +2816,10 @@
       "id": "en.p28.2.2",
       "section": "P-28.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Use quater for four identical cyclic systems in the ring-assembly name.",
       "summaryZh": "The quater prefix is English-specific and not reused for CCS without a Chinese source.",
       "priorityNotes": "Four-component identical assemblies stay in the unbranched class unless a component degree exceeds two.",
@@ -2514,7 +2829,10 @@
       "id": "en.p28.2.3",
       "section": "P-28.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Use quinque and sexi for five- and six-component identical cyclic ring assemblies.",
       "summaryZh": "English quinque/sexi multipliers are recorded independently from Chinese system naming.",
       "priorityNotes": "Five and six components use fixed Latin assembly multipliers before generic numerical terms are considered.",
@@ -2524,7 +2842,10 @@
       "id": "en.p28.3.1",
       "section": "P-28.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Track free-valence positions on ring-assembly components with component and atom locants.",
       "summaryZh": "Free-valence locants here are English P-28 evidence, not a Chinese locant-order rule.",
       "priorityNotes": "A free valence must reference a component and a nonempty atom locant.",
@@ -2534,7 +2855,10 @@
       "id": "en.p28.3.2",
       "section": "P-28.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve primed locants for repeated ring-assembly components.",
       "summaryZh": "Prime locant notation is tracked as English syntax; Chinese locant rendering stays separate.",
       "priorityNotes": "Prime depth is retained as structured data rather than flattened text.",
@@ -2544,7 +2868,10 @@
       "id": "en.p28.4.1",
       "section": "P-28.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent replacement prefixes inside a ring-assembly component before rendering the assembly name.",
       "summaryZh": "Replacement-prefix placement follows English P-28; Chinese replacement naming requires its own rule card.",
       "priorityNotes": "Replacement locant and prefix must both be present before composition.",
@@ -2554,7 +2881,10 @@
       "id": "en.p28.4.2",
       "section": "P-28.4.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep skeletal-replacement component text inside the multiplied ring-assembly parent.",
       "summaryZh": "This records English component composition only; CCS ordering can differ.",
       "priorityNotes": "The multiplied parent receives the replacement-bearing component name as its component payload.",
@@ -2564,7 +2894,10 @@
       "id": "en.p28.5",
       "section": "P-28.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Use generic numerical terms for identical ring assemblies of more than six cyclic components.",
       "summaryZh": "Generic English numerical terms after six components are not assumed to match Chinese enumeration wording.",
       "priorityNotes": "Counts two through six use fixed Latin assembly multipliers first; counts seven and above use numerical terms.",
@@ -2574,7 +2907,10 @@
       "id": "en.p28.6",
       "section": "P-28.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify validated ring assemblies as branched when any component has more than two assembly junctions.",
       "summaryZh": "Branched ring-assembly classification is English structural evidence and not a Chinese word-order rule.",
       "priorityNotes": "Nonidentical components are classified before branched topology.",
@@ -2584,7 +2920,10 @@
       "id": "en.p28.7",
       "section": "P-28.7",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify assemblies with differing component names as nonidentical ring assemblies.",
       "summaryZh": "Nonidentical English ring assemblies remain separate from Chinese component-order conventions.",
       "priorityNotes": "Any differing component name takes precedence over two-component, unbranched, or branched topology labels.",
@@ -2594,7 +2933,10 @@
       "id": "en.p29.0",
       "section": "P-29.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Treat substituent prefixes as structured detachable name units with an attachment locant and base name.",
       "summaryZh": "Substituent-prefix structure is recorded for English P-29; Chinese prefix grammar is independent.",
       "priorityNotes": "Attachment locant and base name are required before classifying or rendering a prefix.",
@@ -2604,7 +2946,10 @@
       "id": "en.p29.1.1",
       "section": "P-29.1.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify an unsubstituted detachable prefix as a simple substituent prefix.",
       "summaryZh": "English simple-prefix classification is not reused as a Chinese prefix-ordering rule.",
       "priorityNotes": "Zero nested substituents maps to the simple class.",
@@ -2614,7 +2959,10 @@
       "id": "en.p29.1.2",
       "section": "P-29.1.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify a prefix bearing one nested substituent as a compound substituent prefix.",
       "summaryZh": "Compound prefix status is English evidence and must not collapse into Chinese naming conventions.",
       "priorityNotes": "Exactly one nested substituent maps to the compound class.",
@@ -2624,7 +2972,10 @@
       "id": "en.p29.1.3",
       "section": "P-29.1.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify prefixes with multiple nested substituents as complex substituent prefixes.",
       "summaryZh": "Complex-prefix classification follows English P-29; Chinese nesting and punctuation remain separate.",
       "priorityNotes": "Two or more nested substituents map to the complex class.",
@@ -2634,7 +2985,10 @@
       "id": "en.p29.2",
       "section": "P-29.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render detachable substituent prefixes with locant, base name, and nested substituent text.",
       "summaryZh": "English detachable prefix rendering must remain separate from future Chinese punctuation and word-order rules.",
       "priorityNotes": "Nested substituents are retained in deterministic order for round-trip auditing.",
@@ -2644,7 +2998,10 @@
       "id": "en.p29.3.1",
       "section": "P-29.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent free-valence suffix variants needed by substituent-prefix naming.",
       "summaryZh": "English free-valence suffix evidence does not determine Chinese suffix wording.",
       "priorityNotes": "The free valence is captured as typed structured data before text rendering.",
@@ -2654,7 +3011,10 @@
       "id": "en.p29.3.2",
       "section": "P-29.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve substituent-prefix attachment locants for name-to-structure and structure-to-name use.",
       "summaryZh": "Attachment locant evidence is English P-29 specific; Chinese locant placement can differ.",
       "priorityNotes": "Attachment locants must be nonempty and remain structured, not only textual.",
@@ -2664,7 +3024,10 @@
       "id": "en.p29.3.3",
       "section": "P-29.3.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Keep nested prefix composition reversible for parenthesized or otherwise compound substituent prefixes.",
       "summaryZh": "Nested English prefix composition is explicitly separated from Chinese nesting rules.",
       "priorityNotes": "Nested prefix payloads are preserved so audit can trace each substituent rule separately.",
@@ -2674,7 +3037,10 @@
       "id": "en.p29.3.4",
       "section": "P-29.3.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify mancude parent hydrides as valid source parents for detachable substituent prefixes.",
       "summaryZh": "English mancude-derived prefixes are not Chinese prefix templates.",
       "priorityNotes": "Mancude parent classification is retained separately from saturated, ring-assembly, and phane sources.",
@@ -2684,7 +3050,10 @@
       "id": "en.p29.3.5",
       "section": "P-29.3.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify ring assemblies as valid source parents for substituent prefixes.",
       "summaryZh": "Ring-assembly prefix derivation follows English P-29 and must not be merged with CCS wording.",
       "priorityNotes": "Ring-assembly classification is detected before the generic other class.",
@@ -2694,7 +3063,10 @@
       "id": "en.p29.3.6",
       "section": "P-29.3.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify phane systems as a distinct source class for substituent prefixes.",
       "summaryZh": "English phane-derived prefixes remain separate from future Chinese phane conventions.",
       "priorityNotes": "Phane source detection has its own class instead of falling through to other parents.",
@@ -2704,7 +3076,10 @@
       "id": "en.p29.4.1",
       "section": "P-29.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify and render substituted substituent groups as compound prefixes when one nested substituent is present.",
       "summaryZh": "English compound-prefix classification is independent of Chinese substituent nesting rules.",
       "priorityNotes": "Exactly one nested substituent maps to the compound class.",
@@ -2714,7 +3089,10 @@
       "id": "en.p29.4.2",
       "section": "P-29.4.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve catenated compound-prefix text and locants in the detachable prefix payload.",
       "summaryZh": "Catenated English prefix text is not a CCS ordering rule.",
       "priorityNotes": "Nested prefix order is deterministic and auditable.",
@@ -2724,7 +3102,10 @@
       "id": "en.p29.5.1",
       "section": "P-29.5.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify multiply substituted substituent groups as complex prefixes.",
       "summaryZh": "Complex English prefix classification is language-specific.",
       "priorityNotes": "Two or more nested substituents map to the complex class.",
@@ -2734,7 +3115,10 @@
       "id": "en.p29.5.2",
       "section": "P-29.5.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve concatenated complex-prefix components so every nested prefix can be audited.",
       "summaryZh": "Concatenated English complex prefixes stay separate from Chinese punctuation and order.",
       "priorityNotes": "Multiple nested prefix payloads are retained rather than flattened away.",
@@ -2744,7 +3128,10 @@
       "id": "en.p29.6.1",
       "section": "P-29.6.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Record preferred retained substituent prefixes as a distinct retained-prefix status.",
       "summaryZh": "Preferred retained English prefixes are not automatically preferred Chinese prefixes.",
       "priorityNotes": "Preferred retained prefixes are separated from general-only and not-recommended retained prefixes.",
@@ -2754,7 +3141,10 @@
       "id": "en.p29.6.2",
       "section": "P-29.6.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Record retained prefixes available for general nomenclature but not as preferred prefixes.",
       "summaryZh": "English general-only retained prefix status has no implied CCS equivalent.",
       "priorityNotes": "General-only retained prefixes do not upgrade to preferred status by analogy.",
@@ -2764,7 +3154,10 @@
       "id": "en.p29.6.3",
       "section": "P-29.6.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Record no-longer-recommended retained prefixes separately from approved retained prefixes.",
       "summaryZh": "Deprecated English retained prefixes are not Chinese recommendations.",
       "priorityNotes": "Unknown retained-prefix strings are rejected rather than silently categorized.",
@@ -2774,7 +3167,10 @@
       "id": "en.p-30",
       "section": "P-30",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Introduce parent-hydride modification as a separate operation family from parent selection.",
       "summaryZh": "English parent-hydride modification is tracked separately from Chinese construction order.",
       "priorityNotes": "Unsaturation endings and hydro/dehydro prefixes are explicit modification kinds.",
@@ -2784,7 +3180,10 @@
       "id": "en.p-31.0",
       "section": "P-31.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent changes in degree of hydrogenation through typed unsaturation and hydro/dehydro operations.",
       "summaryZh": "English hydrogenation-degree operations remain separate from Chinese naming rules.",
       "priorityNotes": "Hydro and dehydro are distinct operations with distinct graph effects.",
@@ -2794,7 +3193,10 @@
       "id": "en.p-31.1.5",
       "section": "P-31.1.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply ene/yne endings to unsaturated spiro parent hydrides while preserving the spiro parent class.",
       "summaryZh": "Unsaturated spiro English syntax is not a CCS spiro rule.",
       "priorityNotes": "Spiro parents are classified before phane or ring-assembly classes.",
@@ -2804,7 +3206,10 @@
       "id": "en.p-31.1.6",
       "section": "P-31.1.6",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply ene/yne endings to phane parent hydrides while preserving the phane class.",
       "summaryZh": "Unsaturated phane English syntax is not imported into Chinese rules without a CCS source.",
       "priorityNotes": "Phane parent classification is distinct from spiro and ring assemblies.",
@@ -2814,7 +3219,10 @@
       "id": "en.p-31.1.7",
       "section": "P-31.1.7",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply ene/yne endings to ring assemblies of unsaturated components while retaining the assembly class.",
       "summaryZh": "English unsaturated ring assemblies stay separate from Chinese component-order conventions.",
       "priorityNotes": "Ring assemblies are classified separately from spiro and phane parents.",
@@ -2824,7 +3232,10 @@
       "id": "en.p-31.2.1",
       "section": "P-31.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Render and parse hydro/dehydro prefixes with locants, multipliers, operation, and parent name.",
       "summaryZh": "Hydro/dehydro English prefix syntax does not define Chinese hydrogenation wording.",
       "priorityNotes": "Locants, multiplier, and operation must agree before accepting a name.",
@@ -2834,7 +3245,10 @@
       "id": "en.p-31.2.2",
       "section": "P-31.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Require hydro/dehydro multipliers to match the number of cited hydrogenation locants.",
       "summaryZh": "English multiplier agreement is not assumed to match Chinese expression.",
       "priorityNotes": "Mismatched multiplier and locant count is rejected.",
@@ -2844,7 +3258,10 @@
       "id": "en.p-31.2.3.1",
       "section": "P-31.2.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Model hydro saturation of monocyclic mancude compounds as double-bond-to-single-bond graph edits.",
       "summaryZh": "English hydro graph edits are language-neutral chemistry facts, but naming syntax remains English-specific.",
       "priorityNotes": "The target double bond must exist and be compatible with hydro operation.",
@@ -2854,7 +3271,10 @@
       "id": "en.p-31.2.3.2",
       "section": "P-31.2.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent saturated heteromonocyclic names as total hydro variants when locants are omitted by rule.",
       "summaryZh": "English total-hydro omission is not a Chinese omission rule.",
       "priorityNotes": "Total hydrogenation can omit locants only when requested by the typed operation.",
@@ -2864,7 +3284,10 @@
       "id": "en.p-31.2.3.3.1",
       "section": "P-31.2.3.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve hydro locants for retained partially saturated polycyclic mancude parent names.",
       "summaryZh": "Retained English polycyclic hydro names do not imply Chinese retained-name status.",
       "priorityNotes": "Retained parent payload and hydro locants round-trip together.",
@@ -2874,7 +3297,10 @@
       "id": "en.p-31.2.3.3.2",
       "section": "P-31.2.3.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve hydro locants for systematic polycyclic mancude parent hydrides.",
       "summaryZh": "English hydro locant syntax remains separate from Chinese hydrogenation wording.",
       "priorityNotes": "Polycyclic parent text and hydro locants must round-trip together.",
@@ -2884,7 +3310,10 @@
       "id": "en.p-31.2.3.3.3",
       "section": "P-31.2.3.3.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply hydro prefixes to spiro parent hydrides without losing spiro classification.",
       "summaryZh": "English hydro-spiro syntax is not a Chinese spiro convention.",
       "priorityNotes": "Spiro class is checked before applying hydro text.",
@@ -2894,7 +3323,10 @@
       "id": "en.p-31.2.3.3.4",
       "section": "P-31.2.3.3.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply hydro prefixes to phane parent hydrides while preserving the phane parent payload.",
       "summaryZh": "English phane hydro names do not define Chinese phane ordering.",
       "priorityNotes": "Hydro locants remain explicit unless total-hydrogenation omission is requested.",
@@ -2904,7 +3336,10 @@
       "id": "en.p-31.2.3.3.5",
       "section": "P-31.2.3.3.5",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Apply hydro prefixes to ring assemblies and preserve the assembly parent name.",
       "summaryZh": "English hydro ring-assembly wording remains separate from Chinese component rules.",
       "priorityNotes": "The assembly parent text is parsed back with the hydro locants.",
@@ -2914,7 +3349,10 @@
       "id": "en.p-31.2.4",
       "section": "P-31.2.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Model dehydro prefixes as single-bond-to-double-bond graph operations.",
       "summaryZh": "Dehydro graph edits are chemistry facts; English prefix syntax remains language-specific.",
       "priorityNotes": "Dehydro requires a compatible single bond and removable hydrogens.",
@@ -2924,7 +3362,10 @@
       "id": "en.p-32.0",
       "section": "P-32.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent substituent groups derived from modified parent hydrides with structured free valences.",
       "summaryZh": "English modified-substituent prefixes are not Chinese prefix templates.",
       "priorityNotes": "Parent payload, free-valence locants, and free-valence order all round-trip.",
@@ -2934,7 +3375,10 @@
       "id": "en.p-32.1.2",
       "section": "P-32.1.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify unsaturated monocyclic substituent groups separately from fixed-numbering parents.",
       "summaryZh": "English monocyclic unsaturated substituent classification is language-specific.",
       "priorityNotes": "Cyclohexene-derived parent text maps to the unsaturated monocyclic class.",
@@ -2944,7 +3388,10 @@
       "id": "en.p-32.1.3",
       "section": "P-32.1.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify substituent groups derived from fixed-numbering parent hydrides.",
       "summaryZh": "Fixed numbering in English prefixes is not a CCS locant-order rule.",
       "priorityNotes": "Fixed-numbering parent payloads remain distinguishable from monocyclic unsaturated parents.",
@@ -2954,7 +3401,10 @@
       "id": "en.p-32.2.1",
       "section": "P-32.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify hydro-modified heteromonocyclic substituent groups.",
       "summaryZh": "English hydro heteromonocycle prefixes do not imply Chinese prefix syntax.",
       "priorityNotes": "Hydro heteromonocycle class is separate from hydro polycyclic mancude class.",
@@ -2964,7 +3414,10 @@
       "id": "en.p-32.2.2",
       "section": "P-32.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify hydro-modified polycyclic mancude substituent groups.",
       "summaryZh": "English hydro polycyclic substituent status is recorded separately from Chinese rules.",
       "priorityNotes": "Hydro polycyclic parents do not fall through to heteromonocyclic handling.",
@@ -2974,7 +3427,10 @@
       "id": "en.p-32.2.3",
       "section": "P-32.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Preserve added indicated hydrogen in modified substituent group names.",
       "summaryZh": "English indicated-hydrogen prefix handling remains independent of Chinese locant style.",
       "priorityNotes": "Nondetachable hydro locants classify before other modified substituent classes.",
@@ -2984,7 +3440,10 @@
       "id": "en.p-32.3",
       "section": "P-32.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Record retained unsaturated acyclic substituent group names as a distinct class.",
       "summaryZh": "Retained English acyclic prefixes are not assumed to be retained Chinese names.",
       "priorityNotes": "Retained names such as vinyl are separated from systematic parent payloads.",
@@ -2994,7 +3453,10 @@
       "id": "en.p-32.4",
       "section": "P-32.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Record retained partially saturated polycyclic substituent group names as a distinct class.",
       "summaryZh": "English retained partially saturated prefixes do not define Chinese retained status.",
       "priorityNotes": "Partially saturated polycyclic retained prefixes are separated from acyclic retained prefixes.",
@@ -3004,7 +3466,10 @@
       "id": "en.p-33.0",
       "section": "P-33.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Expose functional suffix data through the characteristic-group table.",
       "summaryZh": "English suffix vocabulary is not reused as Chinese suffix vocabulary.",
       "priorityNotes": "Each characteristic group has suffix, prefix, seniority, and central atom metadata.",
@@ -3014,7 +3479,10 @@
       "id": "en.p-33.1",
       "section": "P-33.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Select principal characteristic groups by seniority for suffix use.",
       "summaryZh": "English suffix seniority does not settle Chinese seniority without CCS source text.",
       "priorityNotes": "Empty principal-group lists are rejected.",
@@ -3024,7 +3492,10 @@
       "id": "en.p-33.2.1",
       "section": "P-33.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify ordinary characteristic-group suffixes as basic functional suffixes.",
       "summaryZh": "Basic English functional suffixes are tracked independently from Chinese suffixes.",
       "priorityNotes": "Single ordinary groups classify as basic unless a derived-preferred rule applies.",
@@ -3034,7 +3505,10 @@
       "id": "en.p-33.2.2",
       "section": "P-33.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify derived preferred and preselected suffixes separately from basic suffixes.",
       "summaryZh": "Derived preferred English suffix status is not imported into Chinese naming.",
       "priorityNotes": "Derived-preferred classes outrank the generic basic class for the covered groups.",
@@ -3044,7 +3518,10 @@
       "id": "en.p-33.3",
       "section": "P-33.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify multi-locant characteristic-group suffix use as cumulative suffix construction.",
       "summaryZh": "English cumulative suffix construction remains separate from Chinese multiplicative wording.",
       "priorityNotes": "Cumulative classification is triggered by a count greater than one.",
@@ -3054,7 +3531,10 @@
       "id": "en.p-34.0",
       "section": "P-34.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Represent functional parent compounds with parent, suffix group, locants, and chalcogen replacement.",
       "summaryZh": "English functional parent syntax and Chinese functional parent syntax remain independent.",
       "priorityNotes": "Functional parent names require nonempty parent text and increasing positive locants.",
@@ -3064,7 +3544,10 @@
       "id": "en.p-34.1.1",
       "section": "P-34.1.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Classify retained organic functional parent compounds arranged by characteristic-group class.",
       "summaryZh": "English retained functional parents are not assumed to be retained Chinese names.",
       "priorityNotes": "Known retained parent names are separated from systematic functional parents.",
@@ -3074,183 +3557,263 @@
       "id": "en.p-34.1.2",
       "section": "P-34.1.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover retained-functional-parents-alphabetical through typed public nomenclature APIs.",
       "summaryZh": "English retained-functional-parents-alphabetical rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-34.1.3",
       "section": "P-34.1.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover retained-acyclic-functional-parents through typed public nomenclature APIs.",
       "summaryZh": "English retained-acyclic-functional-parents rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-34.1.4",
       "section": "P-34.1.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover retained-cyclic-functional-parents through typed public nomenclature APIs.",
       "summaryZh": "English retained-cyclic-functional-parents rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-34.2.1",
       "section": "P-34.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover suffix-functional-replacement through typed public nomenclature APIs.",
       "summaryZh": "English suffix-functional-replacement rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-34.2.2",
       "section": "P-34.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover prefix-functional-replacement through typed public nomenclature APIs.",
       "summaryZh": "English prefix-functional-replacement rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-34.2.3",
       "section": "P-34.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover cumulative-functional-replacement through typed public nomenclature APIs.",
       "summaryZh": "English cumulative-functional-replacement rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-34.2.4",
       "section": "P-34.2.4",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover parent-functional-replacement through typed public nomenclature APIs.",
       "summaryZh": "English parent-functional-replacement rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.0",
       "section": "P-35.0",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover substituent-prefix-introduction through typed public nomenclature APIs.",
       "summaryZh": "English substituent-prefix-introduction rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.1",
       "section": "P-35.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover free-valence-definition through typed public nomenclature APIs.",
       "summaryZh": "English free-valence-definition rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.2.1",
       "section": "P-35.2.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover monovalent-prefix through typed public nomenclature APIs.",
       "summaryZh": "English monovalent-prefix rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.2.2",
       "section": "P-35.2.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover divalent-prefix through typed public nomenclature APIs.",
       "summaryZh": "English divalent-prefix rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.2.3",
       "section": "P-35.2.3",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover trivalent-prefix through typed public nomenclature APIs.",
       "summaryZh": "English trivalent-prefix rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.3.1",
       "section": "P-35.3.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover multiple-free-valence through typed public nomenclature APIs.",
       "summaryZh": "English multiple-free-valence rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.3.2",
       "section": "P-35.3.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover nondetachable-hydro-prefix through typed public nomenclature APIs.",
       "summaryZh": "English nondetachable-hydro-prefix rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.4.1",
       "section": "P-35.4.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover preferred-prefix-method through typed public nomenclature APIs.",
       "summaryZh": "English preferred-prefix-method rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.4.2",
       "section": "P-35.4.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover attachment-locant-prefix-method through typed public nomenclature APIs.",
       "summaryZh": "English attachment-locant-prefix-method rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-35.5.1",
       "section": "P-35.5.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover prefix-attachment-locants through typed public nomenclature APIs.",
       "summaryZh": "English prefix-attachment-locants rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-40",
       "section": "P-40",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover preferred-name-methods through typed public nomenclature APIs.",
       "summaryZh": "English preferred-name-methods rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-42.1",
       "section": "P-42.1",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover parent-selection-skeletal-atoms through typed public nomenclature APIs.",
       "summaryZh": "English parent-selection-skeletal-atoms rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-42.2",
       "section": "P-42.2",
       "status": "strict-verified",
-      "directions": ["structure-to-name", "name-to-structure"],
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
       "summaryEn": "Cover parent-selection-principal-groups through typed public nomenclature APIs.",
       "summaryZh": "English parent-selection-principal-groups rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },    {
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",
@@ -3496,6 +4059,266 @@
       "summaryZh": "含非标准键合数杂原子的无环母体氢化物使用 lambda 描述符；覆盖同核杂原子链与骨架替换链两种情况。",
       "priorityNotes": "Lambda locants participate in the same canonical chain-ordering pass as heteroatom locants. Multiplicative prefixes do not precede a mononuclear lambda parent name.",
       "conflictNotes": "No internal English conflict recorded. English `λ` rendering is not a Chinese nomenclature rule."
+    },
+    {
+      "id": "en.p42.3",
+      "section": "P-42.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-42.3 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-42.3 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p42.4",
+      "section": "P-42.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-42.4 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-42.4 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p42.5",
+      "section": "P-42.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-42.5 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-42.5 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p43.0",
+      "section": "P-43.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-43.0 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-43.0 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p43.1",
+      "section": "P-43.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-43.1 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-43.1 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.0",
+      "section": "P-44.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.0 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.0 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.1.1",
+      "section": "P-44.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.1.1 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.1.1 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.1.3",
+      "section": "P-44.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.1.3 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.1.3 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.1.4",
+      "section": "P-44.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.1.4 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.1.4 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.1.5",
+      "section": "P-44.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.1.5 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.1.5 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.1",
+      "section": "P-44.2.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.1 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.1 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.2",
+      "section": "P-44.2.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.2 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.2 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.3",
+      "section": "P-44.2.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.3 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.3 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.4",
+      "section": "P-44.2.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.4 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.4 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.5",
+      "section": "P-44.2.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.5 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.5 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.6",
+      "section": "P-44.2.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.6 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.6 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.7",
+      "section": "P-44.2.1.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.7 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.7 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.1.8",
+      "section": "P-44.2.1.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.1.8 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.1.8 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.2.1",
+      "section": "P-44.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.2.1 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.2.1 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.2.2.2.1",
+      "section": "P-44.2.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.2.2.2.1 as a typed preferred-name rule for parent, method, or substitutive component selection; reject malformed boundary data instead of accepting it by analogy.",
+      "summaryZh": "P-44.2.2.2.1 ????????????????????????????????????",
+      "priorityNotes": "Preferred-name method and component precedence before final rendering.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }
