@@ -4839,6 +4839,266 @@
       "summaryZh": "P-46.2.2 ??????????????????????????????",
       "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.3.1",
+      "section": "P-46.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.3.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-46.3.1 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.3.2",
+      "section": "P-46.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.3.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-46.3.2 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p50",
+      "section": "P-50",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-50 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-50 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.0",
+      "section": "P-51.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.0 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.0 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.1.1",
+      "section": "P-51.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.1.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.1.1 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.1.2",
+      "section": "P-51.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.1.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.1.2 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.1.3",
+      "section": "P-51.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.1.3 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.1.3 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.1.4",
+      "section": "P-51.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.1.4 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.1.4 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.1.5",
+      "section": "P-51.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.1.5 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.1.5 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.2.1",
+      "section": "P-51.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.2.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.2.1 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.2.2",
+      "section": "P-51.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.2.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.2.2 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.3.1",
+      "section": "P-51.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.3.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.3.1 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.3.2",
+      "section": "P-51.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.3.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.3.2 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.3.3",
+      "section": "P-51.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.3.3 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.3.3 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.4.1",
+      "section": "P-51.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.4.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.4.1 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.4.2",
+      "section": "P-51.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.4.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.4.2 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p51.5",
+      "section": "P-51.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-51.5 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-51.5 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p52.1.1",
+      "section": "P-52.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-52.1.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-52.1.1 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p52.1.2",
+      "section": "P-52.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-52.1.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-52.1.2 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p52.1.3",
+      "section": "P-52.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-52.1.3 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection.",
+      "summaryZh": "P-52.1.3 ?????????????????????????????????",
+      "priorityNotes": "Characteristic-group and parent selection before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }

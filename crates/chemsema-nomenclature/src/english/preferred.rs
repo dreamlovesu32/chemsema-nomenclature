@@ -143,6 +143,73 @@ pub enum LocantAssignmentClass {
     StereochemicalLocant,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PreferredRuleTopic {
+    AcyclicParentChain,
+    RingParentSystem,
+    PrincipalCharacteristicGroup,
+    CharacteristicGroupSeniority,
+    SuffixPrincipalName,
+    PrefixSubordinateName,
+    MultiplicativeCharacteristicGroup,
+    RetainedFunctionalParent,
+    FunctionalClassName,
+    ReplacementOrModification,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CharacteristicRuleProfile {
+    pub groups: Vec<CharacteristicGroup>,
+    pub principal: Option<CharacteristicGroup>,
+    pub suffix_count: usize,
+    pub prefix_count: usize,
+    pub retained_parent: bool,
+    pub functional_class: bool,
+    pub replacement: bool,
+}
+
+pub fn classify_preferred_rule_topic(section: &str) -> Result<PreferredRuleTopic, String> {
+    match section {
+        "P-46.3.1" | "P-46.3.2" => Ok(PreferredRuleTopic::AcyclicParentChain),
+        "P-50" => Ok(PreferredRuleTopic::PrincipalCharacteristicGroup),
+        "P-51.0" | "P-51.1.1" | "P-51.1.2" | "P-51.1.3" | "P-51.1.4" | "P-51.1.5" => {
+            Ok(PreferredRuleTopic::CharacteristicGroupSeniority)
+        }
+        "P-51.2.1" | "P-51.2.2" => Ok(PreferredRuleTopic::SuffixPrincipalName),
+        "P-51.3.1" | "P-51.3.2" | "P-51.3.3" => Ok(PreferredRuleTopic::PrefixSubordinateName),
+        "P-51.4.1" | "P-51.4.2" => Ok(PreferredRuleTopic::MultiplicativeCharacteristicGroup),
+        "P-51.5" => Ok(PreferredRuleTopic::ReplacementOrModification),
+        "P-52.1.1" | "P-52.1.2" | "P-52.1.3" => Ok(PreferredRuleTopic::SuffixPrincipalName),
+        "" => Err("preferred rule section is empty".into()),
+        _ => Err(format!(
+            "preferred rule topic is not registered for {section}"
+        )),
+    }
+}
+
+pub fn classify_characteristic_rule(
+    profile: &CharacteristicRuleProfile,
+) -> Result<PreferredRuleTopic, String> {
+    if profile.groups.is_empty() && profile.principal.is_none() {
+        return Err("characteristic rule profile needs at least one group".into());
+    }
+    if profile.replacement {
+        Ok(PreferredRuleTopic::ReplacementOrModification)
+    } else if profile.functional_class {
+        Ok(PreferredRuleTopic::FunctionalClassName)
+    } else if profile.retained_parent {
+        Ok(PreferredRuleTopic::RetainedFunctionalParent)
+    } else if profile.suffix_count > 1 {
+        Ok(PreferredRuleTopic::MultiplicativeCharacteristicGroup)
+    } else if profile.suffix_count == 1 {
+        Ok(PreferredRuleTopic::SuffixPrincipalName)
+    } else if profile.prefix_count > 0 {
+        Ok(PreferredRuleTopic::PrefixSubordinateName)
+    } else {
+        Ok(PreferredRuleTopic::PrincipalCharacteristicGroup)
+    }
+}
+
 pub fn classify_modified_substituent_group(
     name: &SubstituentGroupName,
 ) -> ModifiedSubstituentGroupClass {
