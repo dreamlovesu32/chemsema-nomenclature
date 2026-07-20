@@ -5359,6 +5359,266 @@
       "summaryZh": "P-54.4.1 ???????????????????????????????",
       "priorityNotes": "Suffix and retained-parent routing before final preferred-name assembly.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p54.4.2",
+      "section": "P-54.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-54.4.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-54.4.2 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p54.4.3",
+      "section": "P-54.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-54.4.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-54.4.3 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p54.4.4",
+      "section": "P-54.4.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-54.4.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-54.4.4 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p55",
+      "section": "P-55",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-55 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-55 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p56.1",
+      "section": "P-56.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-56.1 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-56.1 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p56.2",
+      "section": "P-56.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-56.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-56.2 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p56.3",
+      "section": "P-56.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-56.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-56.3 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p56.4",
+      "section": "P-56.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-56.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-56.4 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.1.3",
+      "section": "P-57.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.1.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.1.3 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.1.4",
+      "section": "P-57.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.1.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.1.4 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.1.5",
+      "section": "P-57.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.1.5 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.1.5 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.1.6",
+      "section": "P-57.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.1.6 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.1.6 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.2",
+      "section": "P-57.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.2 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.3",
+      "section": "P-57.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.3 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p57.4",
+      "section": "P-57.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-57.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-57.4 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p58.1",
+      "section": "P-58.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-58.1 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-58.1 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p58.2.1",
+      "section": "P-58.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-58.2.1 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-58.2.1 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p58.2.2",
+      "section": "P-58.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-58.2.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-58.2.2 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p58.2.3",
+      "section": "P-58.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-58.2.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-58.2.3 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p58.2.4",
+      "section": "P-58.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-58.2.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection.",
+      "summaryZh": "P-58.2.4 ?????????????/????????????????????",
+      "priorityNotes": "Prefix and modification routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }
