@@ -239,23 +239,24 @@
         19
       ],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
-          "A simple acyclic ether should render a systematic ether name and parse back to the same graph."
+          "A supported neutral simple acyclic ether should render as an alkoxyalkane and parse back to the same graph."
         ],
         "negative": [
-          "Peroxides and alcohols must not be accepted as simple ethers."
+          "Deprecated functional-class names such as dimethyl ether and diethyl ether, and unsupported larger/branched ether names, must be rejected by the public parser."
         ],
         "boundary": [
-          "Equivalent parent choices must use the documented P-63 priority chain."
+          "Equivalent methyl/ethyl ether graph storage orders must choose the same canonical systematic ether name."
         ]
       },
       "blockers": [
-        "Requires ether graph recognition, parent/substituent selection, and inverse parser."
+        "A neutral simple acyclic ether public API slice is implemented and tested for methoxymethane, methoxyethane, and ethoxyethane through name_oxygen_compound, parse_oxygen_name, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
+        "Whole-leaf completion still requires broader ether parent/substituent selection, branches, longer alkyl groups, cyclic ethers, polyethers, unsaturation, retained ether boundaries, and chalcogen analogues."
       ]
     },
     {

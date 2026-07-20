@@ -194,6 +194,17 @@ fn en051_p_63_1_4_hydroxy_prefix_mode_is_public_roundtrip() {
 }
 
 #[test]
+fn en051_p_63_2_4_simple_systematic_ethers_are_public_roundtrip() {
+    for (smiles, expected) in [
+        ("COC", "methoxymethane"),
+        ("COCC", "methoxyethane"),
+        ("CCOCC", "ethoxyethane"),
+    ] {
+        assert_public_roundtrip_cites("P-63.2.4", smiles, expected, NameKind::Preferred);
+    }
+}
+
+#[test]
 fn en051_p_63_7_polyfunctional_alcohols_are_public_roundtrip() {
     assert_public_roundtrip_cites("P-63.7", "OCCC(O)C", "butane-1,3-diol", NameKind::Preferred);
 }

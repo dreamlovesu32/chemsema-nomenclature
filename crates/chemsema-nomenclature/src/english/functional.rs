@@ -8,6 +8,7 @@ use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OxygenFunctionClass {
     Alcohol,
+    Ether,
     Ketone,
     Aldehyde,
     CarboxylicAcid,
@@ -82,6 +83,10 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
         adjacency[right].push((left, bond.kind));
     }
     validate_valence(graph, &adjacency)?;
+
+    if let Ok(result) = name_simple_ether(graph, &adjacency) {
+        return Ok(result);
+    }
 
     let carbons: Vec<usize> = graph
         .atoms
@@ -205,6 +210,9 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         return Ok(parsed);
     }
     if let Some(parsed) = parse_linear_unsaturated_name(name)? {
+        return Ok(parsed);
+    }
+    if let Some(parsed) = parse_simple_ether_name(name)? {
         return Ok(parsed);
     }
     for carbons in 1..ALKANE_ROOTS.len() {
@@ -395,6 +403,268 @@ fn parse_one_unsaturation(text: &str) -> Option<(usize, BondKind, bool)> {
 
 fn parse_usize_list(text: &str) -> Option<Vec<usize>> {
     text.split(',').map(|part| part.parse().ok()).collect()
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct SimpleEtherGroup {
+    carbon_count: usize,
+    prefix: &'static str,
+}
+
+fn name_simple_ether(
+    graph: &ChemicalGraphV1,
+    adjacency: &[Vec<(usize, BondKind)>],
+) -> Result<NamingResult, NamingFailure> {
+    let oxygen = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 8).then_some(index))
+        .collect::<Vec<_>>();
+    if oxygen.len() != 1 {
+        return Err(unsupported(
+            "P-63.2.4 simple ether slice requires exactly one oxygen atom",
+            "P-63.2.4",
+        ));
+    }
+    let oxygen = oxygen[0];
+    if graph.atoms[oxygen].implicit_hydrogens != 0 || adjacency[oxygen].len() != 2 {
+        return Err(unsupported(
+            "P-63.2.4 simple ether slice requires an oxygen bonded to two carbon groups",
+            "P-63.2.4",
+        ));
+    }
+    let mut groups = adjacency[oxygen]
+        .iter()
+        .map(|(neighbor, kind)| {
+            if *kind != BondKind::Single || graph.atoms[*neighbor].atomic_number != 6 {
+                return Err(unsupported(
+                    "P-63.2.4 simple ether slice requires single C-O bonds",
+                    "P-63.2.4",
+                ));
+            }
+            simple_ether_group(graph, adjacency, oxygen, *neighbor)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    groups.sort_by_key(|group| (std::cmp::Reverse(group.carbon_count), group.prefix));
+    let parent = groups.remove(0);
+    let substituent = groups.remove(0);
+    let name = format!(
+        "{}{}",
+        substituent.prefix,
+        simple_ether_parent_name(parent.carbon_count)?
+    );
+    Ok(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p-63.2.1".into(),
+                source_section: "P-63.2.1".into(),
+                summary: "recognized a neutral simple ether with one oxygen bonded to two carbon groups".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p-63.2.4".into(),
+                source_section: "P-63.2.4".into(),
+                summary: "formed a systematic alkoxyalkane name in the supported simple ether public API slice".into(),
+            },
+        ],
+        warnings: vec![
+            "This is a narrow public API subdomain for P-63.2.4 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+fn simple_ether_group(
+    graph: &ChemicalGraphV1,
+    adjacency: &[Vec<(usize, BondKind)>],
+    oxygen: usize,
+    first: usize,
+) -> Result<SimpleEtherGroup, NamingFailure> {
+    let mut stack = vec![first];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(node) = stack.pop() {
+        if !seen.insert(node) {
+            continue;
+        }
+        if graph.atoms[node].atomic_number != 6 {
+            return Err(unsupported(
+                "P-63.2.4 simple ether slice supports only carbon groups",
+                "P-63.2.4",
+            ));
+        }
+        for &(next, kind) in &adjacency[node] {
+            if next == oxygen {
+                continue;
+            }
+            if kind != BondKind::Single {
+                return Err(unsupported(
+                    "P-63.2.4 simple ether slice supports saturated alkyl groups only",
+                    "P-63.2.4",
+                ));
+            }
+            if graph.atoms[next].atomic_number != 6 {
+                return Err(unsupported(
+                    "P-63.2.4 simple ether slice does not include additional heteroatoms",
+                    "P-63.2.4",
+                ));
+            }
+            if !seen.contains(&next) {
+                stack.push(next);
+            }
+        }
+    }
+    if seen.len() > 2 {
+        return Err(unsupported(
+            "P-63.2.4 simple ether slice currently supports methyl and ethyl groups",
+            "P-63.2.4",
+        ));
+    }
+    let carbon_neighbors = |node: usize| {
+        adjacency[node]
+            .iter()
+            .filter(|(next, _)| seen.contains(next))
+            .count()
+    };
+    if seen.iter().any(|node| carbon_neighbors(*node) > 2) {
+        return Err(unsupported(
+            "P-63.2.4 simple ether slice does not support branched ether groups",
+            "P-63.2.4",
+        ));
+    }
+    if seen.len() > 1 && carbon_neighbors(first) != 1 {
+        return Err(unsupported(
+            "P-63.2.4 simple ether slice requires terminal alkyl attachment",
+            "P-63.2.4",
+        ));
+    }
+    let prefix = match seen.len() {
+        1 => "methoxy",
+        2 => "ethoxy",
+        _ => {
+            return Err(unsupported(
+                "unsupported simple ether alkyl group size",
+                "P-63.2.4",
+            ));
+        }
+    };
+    Ok(SimpleEtherGroup {
+        carbon_count: seen.len(),
+        prefix,
+    })
+}
+
+fn simple_ether_parent_name(carbon_count: usize) -> Result<&'static str, NamingFailure> {
+    match carbon_count {
+        1 => Ok("methane"),
+        2 => Ok("ethane"),
+        _ => Err(unsupported(
+            "unsupported simple ether parent size",
+            "P-63.2.4",
+        )),
+    }
+}
+
+fn parse_simple_ether_name(
+    name: &str,
+) -> Result<Option<EnglishOxygenNameParseResult>, NamingFailure> {
+    for (prefix, prefix_carbons) in [("methoxy", 1usize), ("ethoxy", 2)] {
+        let Some(parent_name) = name.strip_prefix(prefix) else {
+            continue;
+        };
+        let parent_carbons = match parent_name {
+            "methane" => 1,
+            "ethane" => 2,
+            _ => continue,
+        };
+        let graph = graph_for_simple_ether(prefix_carbons, parent_carbons);
+        let named = name_oxygen_compound(&graph)?;
+        if named.name != name {
+            return Err(NamingFailure::InvalidInput {
+                message: format!(
+                    "simple ether name is not canonical in the supported slice; canonical form is {}",
+                    named.name
+                ),
+            });
+        }
+        return Ok(Some(EnglishOxygenNameParseResult {
+            class: OxygenFunctionClass::Ether,
+            carbon_count: prefix_carbons + parent_carbons,
+            locants: Vec::new(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        }));
+    }
+    Ok(None)
+}
+
+fn graph_for_simple_ether(left_carbons: usize, right_carbons: usize) -> ChemicalGraphV1 {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let oxygen_id = "a1".to_owned();
+    atoms.push(AtomV1 {
+        id: oxygen_id.clone(),
+        atomic_number: 8,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: 0,
+    });
+    let mut next_id = 2usize;
+    for side in [left_carbons, right_carbons] {
+        let first = next_id;
+        for offset in 0..side {
+            atoms.push(AtomV1 {
+                id: format!("a{}", next_id + offset),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: if side == 1 {
+                    3
+                } else if offset == 0 {
+                    2
+                } else {
+                    3
+                },
+            });
+        }
+        bonds.push(BondV1 {
+            id: format!("b{}", bonds.len() + 1),
+            atoms: [oxygen_id.clone(), format!("a{first}")],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+        for offset in 0..side.saturating_sub(1) {
+            bonds.push(BondV1 {
+                id: format!("b{}", bonds.len() + 1),
+                atoms: [
+                    format!("a{}", first + offset),
+                    format!("a{}", first + offset + 1),
+                ],
+                kind: BondKind::Single,
+                dative_direction: None,
+            });
+        }
+        next_id += side;
+    }
+    let component_atoms = atoms.iter().map(|atom| atom.id.clone()).collect();
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: component_atoms,
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    }
 }
 
 fn attach_linear_alkyl(
@@ -984,10 +1254,17 @@ fn render_result(
             (OxygenFunctionClass::CarboxylicAcid, count) => {
                 format!("{root}ane{}oic acid", MULTIPLIERS[count])
             }
+            (OxygenFunctionClass::Ether, _) => {
+                return Err(unsupported(
+                    "ether names use the dedicated P-63.2.4 renderer",
+                    "P-63.2.4",
+                ));
+            }
         }
     };
     let section = match class {
         OxygenFunctionClass::Alcohol => "P-63.1.2",
+        OxygenFunctionClass::Ether => "P-63.2.4",
         OxygenFunctionClass::Ketone => "P-64.2.2.1",
         OxygenFunctionClass::CarboxylicAcid => "P-65.1.2.1",
         OxygenFunctionClass::Aldehyde => "P-66.6.1",
@@ -1004,6 +1281,11 @@ fn render_result(
             rule_id: "en.iupac2013.p-63.0".into(),
             source_section: "P-63.0".into(),
             summary: "entered the alcohol and related hydroxy-compound nomenclature family".into(),
+        }),
+        OxygenFunctionClass::Ether => decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.2.4".into(),
+            source_section: "P-63.2.4".into(),
+            summary: "entered the systematic ether nomenclature family".into(),
         }),
         OxygenFunctionClass::Ketone => decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p-64.0".into(),
@@ -1188,6 +1470,12 @@ fn render_functional_result(
         (OxygenFunctionClass::CarboxylicAcid, count) => {
             format!("{root}-{bond_locant}-{long}{}oic acid", MULTIPLIERS[count])
         }
+        (OxygenFunctionClass::Ether, _) => {
+            return Err(unsupported(
+                "ether names use the dedicated P-63.2.4 renderer",
+                "P-63.2.4",
+            ));
+        }
     };
     result.decisions.push(RuleDecision {
         rule_id: "en.iupac2013.functional.unsaturated-parent".into(),
@@ -1271,6 +1559,7 @@ fn seniority(class: OxygenFunctionClass) -> usize {
         OxygenFunctionClass::Aldehyde => 1,
         OxygenFunctionClass::Ketone => 2,
         OxygenFunctionClass::Alcohol => 3,
+        OxygenFunctionClass::Ether => 4,
     }
 }
 
@@ -1327,6 +1616,7 @@ fn graph_for(class: OxygenFunctionClass, n: usize, locants: &[usize]) -> Chemica
                 edges.push((carbon, oxo, BondKind::Double));
                 edges.push((carbon, hydroxy, BondKind::Single));
             }
+            OxygenFunctionClass::Ether => {}
         }
     }
     let mut valence = vec![0usize; atomic_numbers.len()];

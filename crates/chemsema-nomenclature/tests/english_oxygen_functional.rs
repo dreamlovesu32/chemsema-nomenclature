@@ -150,6 +150,17 @@ fn public_roundtrip_cites_p_63_1_4_hydroxy_prefix_mode() {
 }
 
 #[test]
+fn public_roundtrip_cites_p_63_2_4_simple_systematic_ethers() {
+    for (smiles, expected) in [
+        ("COC", "methoxymethane"),
+        ("COCC", "methoxyethane"),
+        ("CCOCC", "ethoxyethane"),
+    ] {
+        assert_public_oxygen_roundtrip_cites("P-63.2.4", smiles, expected);
+    }
+}
+
+#[test]
 fn public_roundtrip_cites_p_63_7_polyfunctional_alcohols() {
     assert_public_oxygen_roundtrip_cites("P-63.7", "OCCC(O)C", "butane-1,3-diol");
 }
@@ -221,11 +232,23 @@ fn oxygen_names_roundtrip_to_isomorphic_graphs() {
         "butanedial",
         "acetic acid",
         "hexanedioic acid",
+        "methoxymethane",
+        "methoxyethane",
+        "ethoxyethane",
     ] {
         let parsed = parse_oxygen_name(name).unwrap();
         assert_eq!(parsed.canonical_name, name);
         assert_eq!(name_oxygen_compound(&parsed.graph).unwrap().name, name);
     }
+}
+
+#[test]
+fn simple_ether_slice_rejects_noncanonical_or_out_of_scope_names() {
+    assert!(parse_oxygen_name("ethoxymethane").is_err());
+    assert!(parse_oxygen_name("dimethyl ether").is_err());
+    assert!(parse_oxygen_name("diethyl ether").is_err());
+    assert!(parse_oxygen_name("1-methoxypropane").is_err());
+    assert!(name_oxygen_compound(&parse_smiles("CCCOC").unwrap()).is_err());
 }
 
 #[test]
