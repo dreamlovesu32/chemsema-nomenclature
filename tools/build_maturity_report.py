@@ -152,6 +152,10 @@ def main():
             and record.get("countsForStrictL7") is True
         }
 
+    structure_to_name_ids |= l5_l7_roundtrip_ids
+    name_to_structure_ids |= l5_l7_roundtrip_ids
+    roundtrip_ids |= l5_l7_roundtrip_ids
+
     levels = [
         {
             "level": "L0-cataloged",

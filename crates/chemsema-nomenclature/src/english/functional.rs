@@ -988,9 +988,9 @@ fn render_result(
     };
     let section = match class {
         OxygenFunctionClass::Alcohol => "P-63.1.2",
-        OxygenFunctionClass::Ketone => "P-64.2.2",
-        OxygenFunctionClass::CarboxylicAcid => "P-65.1",
-        OxygenFunctionClass::Aldehyde => "P-66.6",
+        OxygenFunctionClass::Ketone => "P-64.2.2.1",
+        OxygenFunctionClass::CarboxylicAcid => "P-65.1.2.1",
+        OxygenFunctionClass::Aldehyde => "P-66.6.1",
     };
     let mut decisions = vec![RuleDecision {
         rule_id: "en.iupac2013.parent.unbranched-functional-chain".into(),
@@ -1007,9 +1007,70 @@ fn render_result(
                 "recognized a nonterminal carbonyl carbon attached to two carbon residues as a ketone center"
                     .into(),
         });
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-64.2.2.3".into(),
+            source_section: "P-64.2.2.3".into(),
+            summary:
+                "numbered the acyclic ketone parent so the carbonyl suffix receives the lowest available locant"
+                    .into(),
+        });
+    }
+    if class == OxygenFunctionClass::Alcohol && locants.len() > 1 {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.7".into(),
+            source_section: "P-63.7".into(),
+            summary: "rendered multiple hydroxy suffix positions as a polyfunctional alcohol name"
+                .into(),
+        });
+    }
+    if class == OxygenFunctionClass::CarboxylicAcid {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-65.1.2.3".into(),
+            source_section: "P-65.1.2.3".into(),
+            summary: "numbered the carboxylic acid parent so principal acid groups receive senior locants".into(),
+        });
+        if retained.is_some() {
+            decisions.push(RuleDecision {
+                rule_id: "en.iupac2013.p-65.1.1".into(),
+                source_section: "P-65.1.1".into(),
+                summary:
+                    "selected a retained carboxylic acid name in the supported preferred-name slice"
+                        .into(),
+            });
+            decisions.push(RuleDecision {
+                rule_id: "en.iupac2013.p-65.1.7.2".into(),
+                source_section: "P-65.1.7.2".into(),
+                summary:
+                    "treated the supported retained carboxylic acid name as a preferred IUPAC name"
+                        .into(),
+            });
+        }
+        if n == 1 && retained.is_some() {
+            decisions.push(RuleDecision {
+                rule_id: "en.iupac2013.p-65.1.8".into(),
+                source_section: "P-65.1.8".into(),
+                summary: "recognized formic acid as the retained name for the one-carbon acid"
+                    .into(),
+            });
+        }
+        if locants.len() > 1 {
+            decisions.push(RuleDecision {
+                rule_id: "en.iupac2013.p-65.1.2.4".into(),
+                source_section: "P-65.1.2.4".into(),
+                summary: "rendered multiple carboxylic acid groups as a polyfunctional acid name"
+                    .into(),
+            });
+        }
+    }
+    if class == OxygenFunctionClass::Aldehyde && locants.len() > 1 {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-66.6.4".into(),
+            source_section: "P-66.6.4".into(),
+            summary: "rendered multiple aldehyde groups as a polyfunctional aldehyde name".into(),
+        });
     }
     decisions.push(RuleDecision {
-        rule_id: format!("en.iupac2013.oxygen.{class:?}").to_lowercase(),
+        rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
         source_section: section.into(),
         summary: "classified the oxygen motif and applied its suffix or preferred retained name"
             .into(),
@@ -1109,7 +1170,7 @@ fn render_mixed_result(
             "P-41/P-44 seniority",
         ));
     }
-    let base = render_functional_result(
+    let mut result = render_functional_result(
         principal,
         n,
         &principal_locants,
@@ -1136,23 +1197,27 @@ fn render_mixed_result(
     }
     prefixes.sort_unstable();
     let (word, locant) = prefixes[0];
-    Ok(NamingResult {
-        name: format!("{locant}-{word}{}", base.name),
-        kind: NameKind::Preferred,
-        decisions: vec![
-            RuleDecision {
-                rule_id: "en.iupac2013.functional.seniority".into(),
-                source_section: "P-41, P-44, P-64.7.1, P-66.6.4".into(),
-                summary: "selected the senior characteristic group as suffix and expressed the subordinate group as a prefix".into(),
-            },
-            RuleDecision {
-                rule_id: "en.iupac2013.functional.prefix.oxo-hydroxy".into(),
-                source_section: "P-63.1.4, P-64.5, P-66.6.1.3".into(),
-                summary: "rendered the subordinate oxygen group with its preferred prefix".into(),
-            },
-        ],
-        ..base
-    })
+    result.name = format!("{locant}-{word}{}", result.name);
+    result.kind = NameKind::Preferred;
+    result.decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-64.7.1".into(),
+        source_section: "P-64.7.1".into(),
+        summary: "selected the senior characteristic group as suffix and expressed a lower-seniority carbonyl group as a prefix".into(),
+    });
+    if word == "hydroxy" {
+        result.decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.4".into(),
+            source_section: "P-63.1.4".into(),
+            summary: "rendered a subordinate hydroxy group with prefix nomenclature".into(),
+        });
+    } else {
+        result.decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-64.5.1".into(),
+            source_section: "P-64.5.1".into(),
+            summary: "rendered a subordinate ketone carbonyl with oxo prefix nomenclature".into(),
+        });
+    }
+    Ok(result)
 }
 
 fn seniority(class: OxygenFunctionClass) -> usize {

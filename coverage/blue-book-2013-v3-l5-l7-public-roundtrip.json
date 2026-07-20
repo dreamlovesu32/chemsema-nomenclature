@@ -1208,6 +1208,426 @@
       "countsForStrictL5": true,
       "countsForStrictL6": true,
       "countsForStrictL7": true
+    },
+    {
+      "id": "P-63.1.2",
+      "title": "Systematic names of alcohols, phenols, enols, and ynols",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propan-1-ol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-63.1.2",
+      "sourcePdfPages": [
+        18
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-64.2.2.1",
+      "title": "Acyclic ketones",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "heptan-3-one",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-64.2.2.1",
+      "sourcePdfPages": [
+        19
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_2_2_1_acyclic_ketones"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.2.1",
+      "title": "Carboxylic acid groups",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanoic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-65.1.2.1",
+      "sourcePdfPages": [
+        20
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.2.3",
+      "title": "Seniority order for numbering",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propanedioic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-65.1.2.3",
+      "sourcePdfPages": [
+        574
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_3_carboxylic_acid_numbering_seniority"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.6.1",
+      "title": "Systematic names of aldehydes",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanal",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.6.1",
+      "sourcePdfPages": [
+        23
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-63.1.4",
+      "title": "Substitutive nomenclature, prefix mode",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "2-hydroxypropanal",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-63.1.4",
+      "sourcePdfPages": [
+        19
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_4_hydroxy_prefix_mode"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-63.7",
+      "title": "Polyfunctional Compounds",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butane-1,3-diol",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-63.7",
+      "sourcePdfPages": [
+        545
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_7_polyfunctional_alcohols"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-64.2.2.3",
+      "title": "Seniority order for numbering",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "heptan-3-one",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-64.2.2.3",
+      "sourcePdfPages": [
+        556
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_2_2_3_ketone_numbering_seniority"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-64.5.1",
+      "title": "Ketones",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "3-oxobutanoic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-64.5.1",
+      "sourcePdfPages": [
+        19
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_5_1_ketone_prefix_mode"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-64.7.1",
+      "title": "Ketones, pseudoketones and heterones, and their chalcogen analogues",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "3-oxobutanoic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-64.7.1",
+      "sourcePdfPages": [
+        20
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_7_1_carbonyl_seniority"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.1",
+      "title": "Retained names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "acetic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-65.1.1",
+      "sourcePdfPages": [
+        20
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_1_retained_carboxylic_acid_names"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.2.4",
+      "title": "Polyfunctional carboxylic acids",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "propanedioic acid",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-65.1.2.4",
+      "sourcePdfPages": [
+        20
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_4_polyfunctional_carboxylic_acids"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.7.2",
+      "title": "Carboxylic acids having retained names that are preferred IUPAC names",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "acetic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-65.1.7.2",
+      "sourcePdfPages": [
+        587
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_7_2_retained_acid_pins"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-65.1.8",
+      "title": "Formic acid",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "formic acid",
+      "nameKind": "Retained",
+      "sectionCitation": "P-65.1.8",
+      "sourcePdfPages": [
+        568
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_8_formic_acid"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
+    },
+    {
+      "id": "P-66.6.4",
+      "title": "Polyfunctional aldehydes",
+      "maturityLevels": [
+        "L5-structure-to-name",
+        "L6-name-to-structure",
+        "L7-roundtrip-verified"
+      ],
+      "runtimeStatus": "public-bidirectional-roundtrip-tested",
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "expectedName": "butanedial",
+      "nameKind": "Preferred",
+      "sectionCitation": "P-66.6.4",
+      "sourcePdfPages": [
+        23
+      ],
+      "testRefs": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_4_polyfunctional_aldehydes"
+      ],
+      "scopeNote": "Strict runtime record: the referenced test exercises public structure-to-name and public name-to-structure behavior for the same leaf, including graph isomorphism or a documented public roundtrip invariant.",
+      "countsForEvidenceV2": false,
+      "countsForStrictL5": true,
+      "countsForStrictL6": true,
+      "countsForStrictL7": true
     }
   ]
 }

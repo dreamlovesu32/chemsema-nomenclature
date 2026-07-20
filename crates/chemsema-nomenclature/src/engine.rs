@@ -12,8 +12,8 @@ use crate::english::polycycles::{
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained, name_organic,
-    parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_oxygen_name,
-    retained_acyclic_parent_name, retained_hydrocarbon_name,
+    name_oxygen_compound, parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name,
+    parse_oxygen_name, retained_acyclic_parent_name, retained_hydrocarbon_name,
 };
 use crate::{
     ChemicalGraphV1, NameInput, NameKind, NameParseResult, NamingFailure, NamingLanguage,
@@ -142,12 +142,17 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             Err(error) => failures.push(error),
         }
         match parse_oxygen_name(&input.name) {
-            Ok(result) => parsed.push((
-                result.graph,
-                result.canonical_name,
-                result.decisions,
-                NameKind::Preferred,
-            )),
+            Ok(result) => {
+                let parsed_kind = name_oxygen_compound(&result.graph)
+                    .map(|named| named.kind)
+                    .unwrap_or(NameKind::Preferred);
+                parsed.push((
+                    result.graph,
+                    result.canonical_name,
+                    result.decisions,
+                    parsed_kind,
+                ));
+            }
             Err(error) => failures.push(error),
         }
         match parse_halogen_name(&input.name) {

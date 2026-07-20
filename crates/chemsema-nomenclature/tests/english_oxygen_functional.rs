@@ -80,6 +80,135 @@ fn public_roundtrip_cites_p_64_1_1_ketone_definition() {
     assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
 }
 
+fn assert_public_oxygen_roundtrip_cites(section: &str, smiles: &str, expected: &str) {
+    assert_public_oxygen_roundtrip_cites_kind(section, smiles, expected, NameKind::Preferred);
+}
+
+fn assert_public_oxygen_roundtrip_cites_kind(
+    section: &str,
+    smiles: &str,
+    expected: &str,
+    kind: NameKind,
+) {
+    let graph = parse_smiles(smiles).unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{expected} did not cite {section}: {:?}",
+        named.decisions
+    );
+
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(kind),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+}
+
+#[test]
+fn public_roundtrip_cites_p_63_1_2_alcohol_systematic_names() {
+    assert_public_oxygen_roundtrip_cites("P-63.1.2", "CCCO", "propan-1-ol");
+}
+
+#[test]
+fn public_roundtrip_cites_p_64_2_2_1_acyclic_ketones() {
+    assert_public_oxygen_roundtrip_cites("P-64.2.2.1", "CCC(=O)CCCC", "heptan-3-one");
+}
+
+#[test]
+fn public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups() {
+    assert_public_oxygen_roundtrip_cites("P-65.1.2.1", "CCCC(=O)O", "butanoic acid");
+}
+
+#[test]
+fn public_roundtrip_cites_p_65_1_2_3_carboxylic_acid_numbering_seniority() {
+    assert_public_oxygen_roundtrip_cites("P-65.1.2.3", "OC(=O)CC(=O)O", "propanedioic acid");
+}
+
+#[test]
+fn public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names() {
+    assert_public_oxygen_roundtrip_cites("P-66.6.1", "CCCC=O", "butanal");
+}
+
+#[test]
+fn public_roundtrip_cites_p_63_1_4_hydroxy_prefix_mode() {
+    assert_public_oxygen_roundtrip_cites("P-63.1.4", "CC(O)C=O", "2-hydroxypropanal");
+}
+
+#[test]
+fn public_roundtrip_cites_p_63_7_polyfunctional_alcohols() {
+    assert_public_oxygen_roundtrip_cites("P-63.7", "OCCC(O)C", "butane-1,3-diol");
+}
+
+#[test]
+fn public_roundtrip_cites_p_64_2_2_3_ketone_numbering_seniority() {
+    assert_public_oxygen_roundtrip_cites("P-64.2.2.3", "CCC(=O)CCCC", "heptan-3-one");
+}
+
+#[test]
+fn public_roundtrip_cites_p_64_5_1_ketone_prefix_mode() {
+    assert_public_oxygen_roundtrip_cites("P-64.5.1", "CC(=O)CC(=O)O", "3-oxobutanoic acid");
+}
+
+#[test]
+fn public_roundtrip_cites_p_64_7_1_carbonyl_seniority() {
+    assert_public_oxygen_roundtrip_cites("P-64.7.1", "CC(=O)CC(=O)O", "3-oxobutanoic acid");
+}
+
+#[test]
+fn public_roundtrip_cites_p_65_1_1_retained_carboxylic_acid_names() {
+    assert_public_oxygen_roundtrip_cites_kind(
+        "P-65.1.1",
+        "CC(=O)O",
+        "acetic acid",
+        NameKind::Retained,
+    );
+}
+
+#[test]
+fn public_roundtrip_cites_p_65_1_2_4_polyfunctional_carboxylic_acids() {
+    assert_public_oxygen_roundtrip_cites("P-65.1.2.4", "OC(=O)CC(=O)O", "propanedioic acid");
+}
+
+#[test]
+fn public_roundtrip_cites_p_65_1_7_2_retained_acid_pins() {
+    assert_public_oxygen_roundtrip_cites_kind(
+        "P-65.1.7.2",
+        "CC(=O)O",
+        "acetic acid",
+        NameKind::Retained,
+    );
+}
+
+#[test]
+fn public_roundtrip_cites_p_65_1_8_formic_acid() {
+    assert_public_oxygen_roundtrip_cites_kind(
+        "P-65.1.8",
+        "C(=O)O",
+        "formic acid",
+        NameKind::Retained,
+    );
+}
+
+#[test]
+fn public_roundtrip_cites_p_66_6_4_polyfunctional_aldehydes() {
+    assert_public_oxygen_roundtrip_cites("P-66.6.4", "O=CCCC=O", "butanedial");
+}
+
 #[test]
 fn oxygen_names_roundtrip_to_isomorphic_graphs() {
     for name in [
