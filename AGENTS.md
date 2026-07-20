@@ -246,6 +246,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `cargo run -p chemsema-casegen -- validate-maturity-report` before reporting L2/L3 progress.
   L2/L3 completion is still a planning/digest signal and must not be reported as rule-modeled,
   executable, strict evidence-v2, or roundtrip coverage.
+- L4 maturity is tracked by `coverage/blue-book-2013-v3-l4-models.json`,
+  `coverage/models/en-l4-*.json`, and the maturity report. Run
+  `cargo run -p chemsema-casegen -- validate-l4-models` before reporting L4 progress.
+  L4 means structured predicates/actions/priority/output boundaries exist; it is not public API
+  execution and must not be counted as L5/L6/L7.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,

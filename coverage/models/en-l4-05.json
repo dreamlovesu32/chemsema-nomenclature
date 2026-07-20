@@ -1,0 +1,1326 @@
+{
+  "schema": "chemsema-nomenclature/l4-rule-model-batch/1",
+  "id": "en-l4-05",
+  "records": [
+    {
+      "id": "P-45.4.3",
+      "order": 81,
+      "title": "Senior parent structure that has the lowest locant(s) for nuclides of higher mass number",
+      "chapter": 4,
+      "sourcePdfPages": [
+        359
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_4_3.domain",
+            "kind": "locant-assignment",
+            "summary": "Model P-45.4.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.4.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.4.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-45.5.1",
+      "order": 82,
+      "title": "Earlier in alphanumerical order",
+      "chapter": 4,
+      "sourcePdfPages": [
+        14
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_5_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-45.5.1 as a parent-selection-and-seniority leaf concerning Earlier in alphanumerical order. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.5.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.5.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-45.5.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-45.5.2",
+      "order": 83,
+      "title": "When names based on alphanumerical order are the same",
+      "chapter": 4,
+      "sourcePdfPages": [
+        360
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-45.5.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.5.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-45.6.1",
+      "order": 84,
+      "title": "Introduction",
+      "chapter": 4,
+      "sourcePdfPages": [
+        360
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_6_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-45.6.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.6.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.6.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-45.6.2",
+      "order": 85,
+      "title": "General principles",
+      "chapter": 4,
+      "sourcePdfPages": [
+        360
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_6_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-45.6.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.6.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.6.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-45.6.3",
+      "order": 86,
+      "title": "Alphabetic order of the stereochemical descriptors ‘R’ and ‘S’",
+      "chapter": 4,
+      "sourcePdfPages": [
+        361
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_6_3.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Model P-45.6.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.6.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.6.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-45.6.4",
+      "order": 87,
+      "title": "Application of CIP sequence rules 4 and 5",
+      "chapter": 4,
+      "sourcePdfPages": [
+        361
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_45_6_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-45.6.4 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-45.6.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-45.6.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-45"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.2",
+      "order": 88,
+      "title": "Greater number of skeletal atoms",
+      "chapter": 4,
+      "sourcePdfPages": [
+        14
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-46.1.2 as a parent-selection-and-seniority leaf concerning Greater number of skeletal atoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-46.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.4",
+      "order": 89,
+      "title": "Greater number of multiple bonds, then double bonds",
+      "chapter": 4,
+      "sourcePdfPages": [
+        14
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-46.1.4 as a parent-selection-and-seniority leaf concerning Greater number of multiple bonds, then double bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-46.1.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.8",
+      "order": 90,
+      "title": "Lowest locants for free valences of any kind in the order ‘yl’ > ‘ylidene’ > ‘ylidyne’",
+      "chapter": 4,
+      "sourcePdfPages": [
+        14
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_8.domain",
+            "kind": "locant-assignment",
+            "summary": "Treat P-46.1.8 as a parent-selection-and-seniority leaf concerning Lowest locants for free valences of any kind in the order ‘yl’ > ‘ylidene’ > ‘ylidyne’. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "assign-or-compare-locants",
+            "sourceSection": "P-46.1.8",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.8",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.8",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.9",
+      "order": 91,
+      "title": "Lowest locant(s) for multiple bonds, then double bonds",
+      "chapter": 4,
+      "sourcePdfPages": [
+        15
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_9.domain",
+            "kind": "locant-assignment",
+            "summary": "Treat P-46.1.9 as a parent-selection-and-seniority leaf concerning Lowest locant(s) for multiple bonds, then double bonds. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "assign-or-compare-locants",
+            "sourceSection": "P-46.1.9",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.9",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.9",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.11",
+      "order": 92,
+      "title": "Greatest number of substituents of any kind",
+      "chapter": 4,
+      "sourcePdfPages": [
+        15
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_11.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-46.1.11 as a parent-selection-and-seniority leaf concerning Greatest number of substituents of any kind. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-46.1.11",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.11",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.11",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.12",
+      "order": 93,
+      "title": "Lowest locants for substituents",
+      "chapter": 4,
+      "sourcePdfPages": [
+        15
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_12.domain",
+            "kind": "locant-assignment",
+            "summary": "Treat P-46.1.12 as a parent-selection-and-seniority leaf concerning Lowest locants for substituents. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "assign-or-compare-locants",
+            "sourceSection": "P-46.1.12",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.12",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.12",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.1.13",
+      "order": 94,
+      "title": "Lowest locants for the substituent(s) cited earlier in alphanumerical order",
+      "chapter": 4,
+      "sourcePdfPages": [
+        15
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-selection-and-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-selection-and-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_1_13.domain",
+            "kind": "locant-assignment",
+            "summary": "Treat P-46.1.13 as a parent-selection-and-seniority leaf concerning Lowest locants for the substituent(s) cited earlier in alphanumerical order. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "assign-or-compare-locants",
+            "sourceSection": "P-46.1.13",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.1.13",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-46.1.13",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-46.3.1",
+      "order": 95,
+      "title": "Greater number of (Z)-double bonds",
+      "chapter": 4,
+      "sourcePdfPages": [
+        365
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "parent-structure-seniority",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "parent-structure-seniority",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_46_3_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-46.3.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-46.3.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-46.3.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-46"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-51.0",
+      "order": 96,
+      "title": "Introduction",
+      "chapter": 5,
+      "sourcePdfPages": [
+        366
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_51_0.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-51.0 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-51.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-51.0",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-51"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-51.2.1",
+      "order": 97,
+      "title": "Characteristic groups with preferred IUPAC names using functional class nomenclature",
+      "chapter": 5,
+      "sourcePdfPages": [
+        368
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_51_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-51.2.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-51.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-51.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-51"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-51.2.2",
+      "order": 98,
+      "title": "Functional class nomenclature for general nomenclature",
+      "chapter": 5,
+      "sourcePdfPages": [
+        368
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_51_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-51.2.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-51.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-51.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-51"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-51.3.1",
+      "order": 99,
+      "title": "Preferred IUPAC multiplicative names",
+      "chapter": 5,
+      "sourcePdfPages": [
+        368
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_51_3_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-51.3.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-51.3.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-51.3.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-51"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-51.3.2",
+      "order": 100,
+      "title": "When more than two identical parent structures occur in the structure",
+      "chapter": 5,
+      "sourcePdfPages": [
+        369
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_51_3_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-51.3.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-51.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-51.3.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-51"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    }
+  ]
+}

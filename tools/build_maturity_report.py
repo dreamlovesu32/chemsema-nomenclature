@@ -110,6 +110,21 @@ def main():
     records = evidence_records()
     evidence_ids = {record["id"] for record in records}
     non_classifier_ids = {record["id"] for record in records if not is_classifier_only(record)}
+    l4_model_path = ROOT / "coverage/blue-book-2013-v3-l4-models.json"
+    l4_model_ids: set[str] = set()
+    if l4_model_path.exists():
+        l4_models = load_json(l4_model_path)
+        l4_model_ids = {
+            record["id"]
+            for record in l4_models["records"]
+            if record.get("maturityLevel") == "L4-rule-modeled"
+            and record.get("modelStatus") == "structured-model"
+            and record.get("runtimeStatus") == "not-executable"
+            and record.get("countsForEvidenceV2") is False
+            and record.get("model", {}).get("predicates")
+            and record.get("model", {}).get("actions")
+        }
+    l4_ids = non_classifier_ids | l4_model_ids
     structure_to_name_ids = {record["id"] for record in records if has_structure_to_name(record)}
     name_to_structure_ids = {record["id"] for record in records if has_name_to_structure(record)}
     roundtrip_ids = structure_to_name_ids & name_to_structure_ids
@@ -155,13 +170,13 @@ def main():
         },
         {
             "level": "L4-rule-modeled",
-            "meaning": "Current repository signal: evidence points to a non-classifier executable helper. This excludes pure section-topic classifiers but still does not guarantee full whole-leaf implementation.",
-            "count": len(non_classifier_ids),
+            "meaning": "Current repository signal: evidence points to a non-classifier helper or the L4 model ledger records structured predicates/actions/priority/output boundaries. This does not imply public API execution.",
+            "count": len(l4_ids),
             "denominator": len(leaf_ids),
-            "percent": round(len(non_classifier_ids) * 100 / len(leaf_ids), 3),
+            "percent": round(len(l4_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
             "strictCount": 0,
-            "ids": sorted(non_classifier_ids),
+            "ids": sorted(l4_ids),
         },
         {
             "level": "L5-structure-to-name",

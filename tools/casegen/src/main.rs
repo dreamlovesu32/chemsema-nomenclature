@@ -22,11 +22,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate-phase1-audit" => validate_blue_book_phase1_audit(),
         [command] if command == "validate-maturity-report" => validate_blue_book_maturity_report(),
         [command] if command == "validate-l2-l3-digest" => validate_blue_book_l2_l3_digest(),
+        [command] if command == "validate-l4-models" => validate_blue_book_l4_models(),
         [command, max_carbons, output] if command == "alkanes" => {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -704,6 +705,117 @@ fn validate_blue_book_l2_l3_digest() -> Result<(), Box<dyn std::error::Error>> {
     println!(
         "validated Blue Book L2/L3 digest: {} new records in 17 groups; L2/L3 signal closes to 1098/1098 without evidence-v2 promotion",
         digest.records.len()
+    );
+    Ok(())
+}
+
+fn validate_blue_book_l4_models() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    let leaf_ids: BTreeSet<String> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| record.id.clone())
+        .collect();
+    if leaf_ids.len() != 1098 {
+        return Err("invalid L4 model denominator".into());
+    }
+
+    let path = root.join("coverage/blue-book-2013-v3-l4-models.json");
+    let db: Value = serde_json::from_reader(BufReader::new(File::open(path)?))?;
+    if db["schema"] != "chemsema-nomenclature/l4-rule-model-db/1"
+        || db["catalog"] != "blue-book-2013-v3-sections.json"
+        || db["ruleSet"] != "en-iupac-blue-book-2013-v3"
+        || !db["completionPolicy"]
+            .as_str()
+            .unwrap_or("")
+            .contains("do not count for evidence-v2")
+    {
+        return Err("invalid L4 model metadata".into());
+    }
+    let records = db["records"]
+        .as_array()
+        .ok_or("L4 model records must be an array")?;
+    let mut seen = BTreeSet::new();
+    for record in records {
+        let id = record["id"].as_str().ok_or("L4 record lacks id")?;
+        if !leaf_ids.contains(id) || !seen.insert(id.to_string()) {
+            return Err(format!("invalid or duplicate L4 model id: {id}").into());
+        }
+        let model = &record["model"];
+        if record["maturityLevel"] != "L4-rule-modeled"
+            || record["modelStatus"] != "structured-model"
+            || record["runtimeStatus"] != "not-executable"
+            || record["countsForEvidenceV2"] != false
+            || record["sourcePdfPages"]
+                .as_array()
+                .map(Vec::is_empty)
+                .unwrap_or(true)
+            || record["family"].as_str().unwrap_or("").is_empty()
+            || model["inputDomain"]["ruleSet"] != "en-iupac-blue-book-2013-v3"
+            || model["inputDomain"]["language"] != "en"
+            || model["predicates"]
+                .as_array()
+                .map(Vec::is_empty)
+                .unwrap_or(true)
+            || model["actions"]
+                .as_array()
+                .map(Vec::is_empty)
+                .unwrap_or(true)
+            || model["priorityChain"]
+                .as_array()
+                .map(|items| items.len() < 5)
+                .unwrap_or(true)
+            || model["outputs"]
+                .as_array()
+                .map(Vec::is_empty)
+                .unwrap_or(true)
+            || record["implementationHandoff"]["nextLevel"] != "L5-structure-to-name"
+        {
+            return Err(format!("incomplete L4 model record: {id}").into());
+        }
+    }
+    if records.len() != 100 {
+        return Err(format!(
+            "expected exactly 100 L4 model records, got {}",
+            records.len()
+        )
+        .into());
+    }
+
+    let mut batch_seen = BTreeSet::new();
+    let model_dir = root.join("coverage/models");
+    for index in 1..=5 {
+        let path = model_dir.join(format!("en-l4-{index:02}.json"));
+        let batch: Value = serde_json::from_reader(BufReader::new(File::open(path)?))?;
+        if batch["schema"] != "chemsema-nomenclature/l4-rule-model-batch/1"
+            || batch["id"] != format!("en-l4-{index:02}")
+        {
+            return Err(format!("invalid L4 batch metadata: {index:02}").into());
+        }
+        let batch_records = batch["records"]
+            .as_array()
+            .ok_or_else(|| format!("invalid L4 batch records: {index:02}"))?;
+        if batch_records.len() != 20 {
+            return Err(format!("invalid L4 batch size: {index:02}").into());
+        }
+        for record in batch_records {
+            let id = record["id"]
+                .as_str()
+                .ok_or_else(|| format!("L4 batch record lacks id: {index:02}"))?;
+            batch_seen.insert(id.to_string());
+        }
+    }
+    if batch_seen != seen {
+        return Err("L4 batches do not match main model database".into());
+    }
+
+    println!(
+        "validated Blue Book L4 models: {} structured model records in 5 groups; no evidence-v2 or public API execution claim",
+        records.len()
     );
     Ok(())
 }

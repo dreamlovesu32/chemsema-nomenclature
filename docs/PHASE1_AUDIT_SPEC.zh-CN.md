@@ -72,6 +72,7 @@ L7 roundtrip-verified
 ```powershell
 cargo run -p chemsema-casegen -- validate-maturity-report
 cargo run -p chemsema-casegen -- validate-l2-l3-digest
+cargo run -p chemsema-casegen -- validate-l4-models
 ```
 
 截至 2026-07-20，实际进度为：
@@ -82,7 +83,7 @@ cargo run -p chemsema-casegen -- validate-l2-l3-digest
 | L1 source-located | 1098/1098 | strict | 全部 leaf 已有 PDF 页码、标题和 topic bucket。 |
 | L2 rule-digested | 1098/1098 | signal only | 既有 rule-card 与新增 L2/L3 digest ledger 合并后，全 leaf 均有规则摘要、前置条件、决策动作、依赖和优先级/冲突槽位。 |
 | L3 case-designed | 1098/1098 | signal only | 既有 evidence-v2 case 信号与新增 L2/L3 digest ledger 合并后，全 leaf 均有正例、反例、边界例和生成案例设计意图。 |
-| L4 rule-modeled | 334/1098 | signal only | 排除纯章节分类器后，仍有非 classifier helper 信号；尚不能保证 whole-leaf 实现。 |
+| L4 rule-modeled | 434/1098 | signal only | 既有非 classifier helper 信号与新增 100 条 L4 structured rule model 合并后得到；仍不表示 public API 可执行。 |
 | L5 structure-to-name | 41/1098 | signal only | evidence 中出现结构到名称方向实现信号。 |
 | L6 name-to-structure | 85/1098 | signal only | evidence 中出现名称解析或名称到结构方向实现信号。 |
 | L7 roundtrip-verified | 41/1098 | signal only | 同一 leaf 同时出现两个方向信号；下一步仍要升级为严格 public API graph roundtrip 审计。 |
