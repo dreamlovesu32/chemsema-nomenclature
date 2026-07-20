@@ -231,7 +231,7 @@
         "negative": ["Functional-class output such as alkyl isocyanate must not be emitted as the preferred IUPAC name."],
         "boundary": ["Thio/seleno/telluro analogues should insert the replacement infix after iso and keep senior acid-pseudohalide exceptions separate."]
       },
-      "blockers": ["A simple-parent isocyanato/isothiocyanato/isoselenocyanato/isotellurocyanato public API slice is implemented and tested for methane/ethane/propane/benzene, locants, repeated isocyanato, mixed P-61 prefix ordering, and functional-class rejection, but broader parent selection, acid-pseudohalide exceptions, and the whole P-61.8 leaf remain incomplete."]
+      "blockers": ["Simple hydrocarbon-parent and mononuclear heteroatom-parent isocyanato/isothiocyanato/isoselenocyanato/isotellurocyanato public API slices are implemented and tested for methane/ethane/propane/benzene, borane/silane/germane/stannane examples, locants where applicable, repeated isocyanato, mixed P-61 prefix ordering, functional-class rejection, valence boundaries, and storage-order invariance, but broader parent selection, functional parent hydrides, senior suffix contexts, acid-pseudohalide exceptions, and the whole P-61.8 leaf remain incomplete."]
     },
     {
       "id": "P-61.9",

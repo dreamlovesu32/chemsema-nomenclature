@@ -10,6 +10,7 @@ pub mod heteromonocycles;
 pub mod large_heterocycles;
 pub mod orthography;
 mod p61_hetero_halogen;
+mod p61_hetero_isocyanato;
 mod p61_prefix;
 pub mod parent_graph;
 pub mod parent_hydrides;
@@ -31,6 +32,9 @@ pub use halogen::{
 };
 pub use p61_hetero_halogen::{
     P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
+};
+pub use p61_hetero_isocyanato::{
+    P618HeteroIsocyanatoParseResult, name_p61_8_hetero_isocyanato, parse_p61_8_hetero_isocyanato,
 };
 pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,
