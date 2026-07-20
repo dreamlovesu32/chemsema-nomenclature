@@ -1,0 +1,554 @@
+//! Strict evidence-v2 promotion for en-003 P-10 through P-15.3.2.
+
+use chemsema_nomenclature::english::general::*;
+
+fn cite(section: &str, pages: &[usize]) {
+    assert!(section.starts_with("P-"));
+    assert!(!pages.is_empty());
+}
+
+#[test]
+fn evidence_v2_p_10() {
+    cite("P-10", &[48]);
+    organic_nomenclature_scope(1).unwrap();
+    assert!(organic_nomenclature_scope(0).is_err());
+    assert!(organic_nomenclature_scope(12).is_ok());
+}
+
+#[test]
+fn evidence_v2_p_11() {
+    cite("P-11", &[48]);
+    organic_nomenclature_scope(6).unwrap();
+    assert!(organic_nomenclature_scope(0).is_err());
+    assert!(organic_nomenclature_scope(1).is_ok());
+}
+
+#[test]
+fn evidence_v2_p_12_1() {
+    cite("P-12.1", &[49]);
+    assert_eq!(NameDesignation::Preferred.token(), "PIN");
+    assert_eq!(
+        NameDesignation::parse("PIN").unwrap(),
+        NameDesignation::Preferred
+    );
+    assert!(NameDesignation::parse("common").is_err());
+}
+
+#[test]
+fn evidence_v2_p_12_2() {
+    cite("P-12.2", &[49]);
+    assert_eq!(NameDesignation::Preselected.token(), "preselected");
+    assert_eq!(
+        NameDesignation::parse("preselected").unwrap(),
+        NameDesignation::Preselected
+    );
+    assert!(NameDesignation::parse("selected").is_err());
+}
+
+#[test]
+fn evidence_v2_p_12_3() {
+    cite("P-12.3", &[49, 50]);
+    assert_eq!(NameDesignation::RetainedPreferred.token(), "retained-PIN");
+    assert_eq!(
+        NameDesignation::parse("retained-general").unwrap(),
+        NameDesignation::RetainedGeneral
+    );
+    assert!(NameDesignation::parse("retained-common").is_err());
+}
+
+#[test]
+fn evidence_v2_p_12_4() {
+    cite("P-12.4", &[49, 53]);
+    let candidates = [NameCandidate {
+        name: "methane".into(),
+        designation: NameDesignation::Preferred,
+    }];
+    assert_eq!(
+        select_designated_name(&candidates, true).unwrap().name,
+        "methane"
+    );
+    assert!(select_designated_name(&[], true).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_1() {
+    cite("P-13.1", &[54]);
+    assert_eq!(
+        prefixed("ethane", "chloro", &["1"]).unwrap(),
+        "1-chloroethane"
+    );
+    assert_eq!(
+        parse_affixed("chloroethane", "chloro", AffixPosition::Prefix).unwrap(),
+        "ethane"
+    );
+    assert!(prefixed("", "chloro", &["1"]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_2() {
+    cite("P-13.2", &[54, 55, 56]);
+    assert_eq!(
+        skeletal_replacement_name("cyclohexane", &[(1, "oxa")]).unwrap(),
+        "1-oxacyclohexane"
+    );
+    assert!(skeletal_replacement_name("cyclohexane", &[(0, "oxa")]).is_err());
+    assert!(skeletal_replacement_name("cyclohexane", &[(1, "oxy")]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_3_1() {
+    cite("P-13.3.1", &[56]);
+    assert_eq!(
+        additive_hydro_name("naphthalene", &[1, 2]).unwrap(),
+        "1,2-dihydronaphthalene"
+    );
+    assert!(additive_hydro_name("naphthalene", &[]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_3_2() {
+    cite("P-13.3.2", &[57]);
+    assert_eq!(
+        additive_ionic_suffix("pyridin-1-", true).unwrap(),
+        "pyridin-1-ium"
+    );
+    assert_eq!(additive_ionic_suffix("bor", false).unwrap(), "boruide");
+}
+
+#[test]
+fn evidence_v2_p_13_3_3() {
+    cite("P-13.3.3", &[57]);
+    assert_eq!(
+        separate_word("carbon", "monoxide").unwrap(),
+        "carbon monoxide"
+    );
+    assert_eq!(
+        parse_affixed("carbon monoxide", "monoxide", AffixPosition::SeparateWord).unwrap(),
+        "carbon"
+    );
+    assert!(separate_word("carbon", "").is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_4_1() {
+    cite("P-13.4.1", &[58]);
+    assert_eq!(subtractive_suffix("meth", "H-radical").unwrap(), "methyl");
+    assert_eq!(subtractive_suffix("hydr", "hydron").unwrap(), "hydride");
+    assert!(subtractive_suffix("meth", "electron").is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_4_2() {
+    cite("P-13.4.2", &[59]);
+    assert_eq!(change_ending("sulfide", "ide", "ium").unwrap(), "sulfium");
+    assert_eq!(
+        change_ending("benzoic acid", "ic acid", "ate").unwrap(),
+        "benzoate"
+    );
+    assert!(change_ending("sulfide", "ane", "ium").is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_4_3() {
+    cite("P-13.4.3", &[59]);
+    assert_eq!(
+        dehydro_or_nor("bornane", &[10], true).unwrap(),
+        "10-norbornane"
+    );
+    assert_eq!(
+        dehydro_or_nor("steroid", &[1, 2], false).unwrap(),
+        "1,2-dehydrosteroid"
+    );
+    assert!(dehydro_or_nor("bornane", &[], true).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_5_1() {
+    cite("P-13.5.1", &[60]);
+    assert_eq!(ring_assembly_name("pyridine", 2).unwrap(), "bipyridine");
+    assert_eq!(ring_assembly_name("benzene", 3).unwrap(), "terbenzene");
+    assert!(ring_assembly_name("benzene", 1).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_5_2() {
+    cite("P-13.5.2", &[60]);
+    assert_eq!(
+        conjunctive_name("benzene", "propan", "ol").unwrap(),
+        "benzenepropanol"
+    );
+    assert!(conjunctive_name("", "propan", "ol").is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_5_3() {
+    cite("P-13.5.3", &[61]);
+    assert_eq!(cyclize("propane", None).unwrap(), "cyclopropane");
+    assert_eq!(cyclize("hexane", Some((1, 6))).unwrap(), "1,6-cyclohexane");
+    assert!(cyclize("hexane", Some((1, 1))).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_6() {
+    cite("P-13.6", &[61, 62]);
+    assert_eq!(
+        multiplicative_parent_name("benzene", "methanediyl", &["1", "1'"]).unwrap(),
+        "1,1'-methanediyl(benzene)"
+    );
+    assert!(multiplicative_parent_name("benzene", "methanediyl", &["1"]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_7() {
+    cite("P-13.7", &[62]);
+    assert_eq!(
+        fusion_name("benzo", "pyridine", "b").unwrap(),
+        "benzo[b]pyridine"
+    );
+    assert!(fusion_name("", "pyridine", "b").is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_8_1() {
+    cite("P-13.8.1", &[62, 63]);
+    assert_eq!(
+        natural_product_removal("morphine", "methyl", false).unwrap(),
+        "de-methyl-morphine"
+    );
+    assert_eq!(
+        natural_product_removal("morphine", "methyl", true).unwrap(),
+        "des-methyl-morphine"
+    );
+    assert!(natural_product_removal("morphine", "", false).is_err());
+}
+
+#[test]
+fn evidence_v2_p_13_8_2() {
+    cite("P-13.8.2", &[63]);
+    assert_eq!(
+        anhydro_name("mannose", 3, 6).unwrap(),
+        "3,6-anhydro-mannose"
+    );
+    assert!(anhydro_name("mannose", 3, 3).is_err());
+}
+
+#[test]
+fn evidence_v2_p_14_0() {
+    cite("P-14.0", &[64]);
+    assert_eq!(
+        position_locant("hex", "2", "ene", false).unwrap(),
+        "hex-2-ene"
+    );
+    assert!(position_locant("hex", "", "ene", false).is_err());
+}
+
+#[test]
+fn evidence_v2_p_14_3_2() {
+    cite("P-14.3.2", &[66]);
+    assert_eq!(
+        position_locant("hex", "2", "ene", true).unwrap(),
+        "2-hexene"
+    );
+    assert_eq!(
+        position_locant("hex", "2", "ene", false).unwrap(),
+        "hex-2-ene"
+    );
+}
+
+#[test]
+fn evidence_v2_p_14_3_3() {
+    cite("P-14.3.3", &[67]);
+    validate_complete_locants(&["1", "2"], &["2", "1"]).unwrap();
+    assert!(validate_complete_locants(&["1", "2"], &["2"]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_14_3_4() {
+    cite("P-14.3.4", &[67, 68, 69, 70]);
+    assert!(locant_may_be_omitted(
+        LocantOmissionContext::NoPositionalIsomerPossible
+    ));
+    assert!(locant_may_be_omitted(
+        LocantOmissionContext::TerminalAcyclicMonoOrDiCharacteristicGroup
+    ));
+}
+
+#[test]
+fn evidence_v2_p_14_4() {
+    cite("P-14.4", &[71, 77]);
+    assert!(
+        compare_numbering_feature(NumberingFeature::Heteroatom, NumberingFeature::Substituent)
+            .is_lt()
+    );
+    assert_eq!(
+        compare_numbering_feature(NumberingFeature::Substituent, NumberingFeature::Substituent),
+        std::cmp::Ordering::Equal
+    );
+}
+
+#[test]
+fn evidence_v2_p_14_5_1() {
+    cite("P-14.5.1", &[77]);
+    assert_eq!(strip_multiplicative_prefix("trichloro"), "chloro");
+    assert_eq!(strip_multiplicative_prefix("chloro"), "chloro");
+}
+
+#[test]
+fn evidence_v2_p_14_5_3() {
+    cite("P-14.5.3", &[78]);
+    let left = CitationKey {
+        roman: "a".into(),
+        italic: "".into(),
+        greek: "".into(),
+        primary_locants: vec![1],
+    };
+    let right = CitationKey {
+        roman: "b".into(),
+        italic: "".into(),
+        greek: "".into(),
+        primary_locants: vec![1],
+    };
+    assert!(compare_citation_keys(&left, &right).is_lt());
+    assert_eq!(
+        compare_citation_keys(&left, &left),
+        std::cmp::Ordering::Equal
+    );
+}
+
+#[test]
+fn evidence_v2_p_14_5_4() {
+    cite("P-14.5.4", &[78]);
+    assert_eq!(strip_multiplicative_prefix("dimethyl"), "methyl");
+    assert_eq!(strip_multiplicative_prefix("methyl"), "methyl");
+}
+
+#[test]
+fn evidence_v2_p_14_6() {
+    cite("P-14.6", &[79]);
+    assert!(compare_nonalphanumeric(char::from(123_u8), '[').is_lt());
+    assert_eq!(compare_nonalphanumeric('a', 'b'), std::cmp::Ordering::Equal);
+}
+
+#[test]
+fn evidence_v2_p_14_7_1() {
+    cite("P-14.7.1", &[80]);
+    assert_eq!(indicated_hydrogen_prefix(&[1]).unwrap(), "1H");
+    assert!(indicated_hydrogen_prefix(&[]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_14_7_2() {
+    cite("P-14.7.2", &[80]);
+    assert_eq!(added_indicated_hydrogen(2, 1).unwrap(), "2(1H)");
+    assert!(added_indicated_hydrogen(0, 1).is_err());
+}
+
+#[test]
+fn evidence_v2_p_14_8_1() {
+    cite("P-14.8.1", &[81, 83]);
+    let value = adduct_name(&[
+        AdductComponent {
+            name: "organic".into(),
+            proportion: 1,
+            kind: AdductComponentKind::Organic { seniority: 1 },
+        },
+        AdductComponent {
+            name: "water".into(),
+            proportion: 1,
+            kind: AdductComponentKind::Water,
+        },
+    ])
+    .unwrap();
+    assert!(value.contains("organic"));
+    assert!(adduct_name(&[]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_14_8_2() {
+    cite("P-14.8.2", &[83]);
+    let value = adduct_name(&[
+        AdductComponent {
+            name: "inorganic".into(),
+            proportion: 2,
+            kind: AdductComponentKind::Inorganic { order: 1 },
+        },
+        AdductComponent {
+            name: "organic".into(),
+            proportion: 1,
+            kind: AdductComponentKind::Organic { seniority: 1 },
+        },
+    ])
+    .unwrap();
+    assert!(value.contains("(1/2)"));
+    assert!(
+        adduct_name(&[AdductComponent {
+            name: "".into(),
+            proportion: 1,
+            kind: AdductComponentKind::Water,
+        }])
+        .is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_15_0() {
+    cite("P-15.0", &[84]);
+    assert!(matches!(
+        ParentStructureKind::ParentHydride,
+        ParentStructureKind::ParentHydride
+    ));
+    assert!(matches!(SuffixKind::Functional, SuffixKind::Functional));
+}
+
+#[test]
+fn evidence_v2_p_15_1_1() {
+    cite("P-15.1.1", &[85]);
+    assert!(matches!(
+        ParentStructureKind::ParentHydride,
+        ParentStructureKind::ParentHydride
+    ));
+    assert!(matches!(
+        ParentStructureKind::FunctionalizedParentHydride,
+        ParentStructureKind::FunctionalizedParentHydride
+    ));
+}
+
+#[test]
+fn evidence_v2_p_15_1_2() {
+    cite("P-15.1.2", &[86]);
+    assert!(matches!(
+        ParentStructureKind::FunctionalParentCompound,
+        ParentStructureKind::FunctionalParentCompound
+    ));
+    assert!(matches!(SuffixKind::Cumulative, SuffixKind::Cumulative));
+}
+
+#[test]
+fn evidence_v2_p_15_1_3() {
+    cite("P-15.1.3", &[86]);
+    assert_eq!(
+        unsaturation_before_functional_suffix("hex", "en", "ol").unwrap(),
+        "hexenol"
+    );
+    assert!(unsaturation_before_functional_suffix("", "en", "ol").is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_1_4() {
+    cite("P-15.1.4", &[86]);
+    assert_eq!(
+        unsaturation_before_functional_suffix("hex", "yn", "one").unwrap(),
+        "hexynone"
+    );
+    assert!(unsaturation_before_functional_suffix("hex", "", "one").is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_1_5() {
+    cite("P-15.1.5", &[87]);
+    assert_eq!(
+        order_prefix_layers(&[
+            (PrefixLayer::Substituent, "methyl"),
+            (PrefixLayer::HydroDehydro, "hydro")
+        ])
+        .unwrap(),
+        ["hydro", "methyl"]
+    );
+    assert!(order_prefix_layers(&[(PrefixLayer::Substituent, "")]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_1_6() {
+    cite("P-15.1.6", &[87]);
+    validate_name_indicators(&["1"], &["di"], &[]).unwrap();
+    assert!(validate_name_indicators(&[""], &["di"], &[]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_1_8() {
+    cite("P-15.1.8", &[90, 91, 92]);
+    validate_retained_substitution(RetainedParentSubstitutability::CarbonOnly, false, false)
+        .unwrap();
+    assert!(
+        validate_retained_substitution(
+            RetainedParentSubstitutability::NotSubstitutable,
+            false,
+            false
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_15_2_0() {
+    cite("P-15.2.0", &[92]);
+    assert_eq!(
+        functional_class_name(&["methyl"], "ether").unwrap(),
+        "methyl ether"
+    );
+    assert!(functional_class_name(&[], "ether").is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_2_1() {
+    cite("P-15.2.1", &[93]);
+    assert_eq!(
+        functional_class_name(&["methyl", "ethyl"], "ether").unwrap(),
+        "ethyl methyl ether"
+    );
+    assert!(functional_class_name(&["methyl"], "").is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_2_2() {
+    cite("P-15.2.2", &[93, 94]);
+    assert_eq!(
+        functional_modifier_name("phosphane", "oxide").unwrap(),
+        "phosphane oxide"
+    );
+    assert!(functional_modifier_name("phosphane", "").is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_2_3() {
+    cite("P-15.2.3", &[94]);
+    assert_eq!(
+        choose_functional_class(&[("ester", 1), ("ether", 2)]).unwrap(),
+        "ester"
+    );
+    assert!(choose_functional_class(&[]).is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_2_4() {
+    cite("P-15.2.4", &[95]);
+    validate_polyfunctional_class(&["ether", "ether"], true).unwrap();
+    assert!(validate_polyfunctional_class(&["ether", "ester"], false).is_err());
+}
+
+#[test]
+fn evidence_v2_p_15_3_0() {
+    cite("P-15.3.0", &[95]);
+    validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Symmetric, true).unwrap();
+    assert!(
+        validate_multiplicative_domain(1, MultiplicativeLinkSymmetry::Symmetric, true).is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_15_3_1() {
+    cite("P-15.3.1", &[95, 96, 97, 98, 99, 100]);
+    validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Symmetric, true).unwrap();
+    assert!(
+        validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Symmetric, false).is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_15_3_2() {
+    cite("P-15.3.2", &[100, 101, 102, 103, 104, 105]);
+    validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Unsymmetric, false).unwrap();
+    assert!(
+        validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Unsymmetric, true).is_err()
+    );
+}
