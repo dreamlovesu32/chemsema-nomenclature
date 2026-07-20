@@ -73,6 +73,7 @@ Macro strict progress: 19.05%
 Whole-book strict progress: 772/1098 = 70.310%
 ```
 
-The current partial public API work covers simple-parent slices for P-61.4, P-61.5.1,
-P-61.7, P-61.8, and P-61.9, plus the strict-attempt audit record for the full P-61 family.
+The current partial public API work covers a heteroatom-halogen slice for P-61.3.2 and
+simple-parent slices for P-61.4, P-61.5.1, P-61.7, P-61.8, and P-61.9, plus the
+strict-attempt audit record for the full P-61 family.
 It does not yet complete Macro 01.

@@ -102,8 +102,8 @@
       "id": "P-61.3.2",
       "sourcePdfPages": [503],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -111,7 +111,7 @@
         "negative": ["A halogen attached to nitrogen, phosphorus, or chalcogen that creates a senior inorganic-acid derivative must not be named by the simple halo rule."],
         "boundary": ["Halogen-oxo groups such as chlorosyl/chloryl/perchloryl should use the compulsory prefix family rather than simple chloro."]
       },
-      "blockers": ["Current halogen implementation covers neutral carbon-attached halogens, not heteroatom-attached halogens and seniority exceptions."]
+      "blockers": ["A mononuclear heteroatom-parent hydride public API slice is implemented and tested for supported B/Si/Ge/Sn-like halogen prefixes, but seniority exceptions for N/P/chalcogen acid derivatives, polynuclear heteroatom parents, and the whole P-61.3.2 leaf remain incomplete."]
     },
     {
       "id": "P-61.3.3",

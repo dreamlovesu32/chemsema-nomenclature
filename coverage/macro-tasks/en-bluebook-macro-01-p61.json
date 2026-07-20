@@ -23,6 +23,7 @@
     "P-61.11.2"
   ],
   "partialPublicApiSubdomains": [
+    "P-61.3.2",
     "P-61.4",
     "P-61.5.1",
     "P-61.7",
@@ -37,7 +38,7 @@
     {"id": "P-61.2.3", "status": "blocked-by-parent-selection", "reason": "Ring-chain parent seniority and preferred substituent-prefix rules are not yet whole-leaf complete."},
     {"id": "P-61.2.4", "status": "blocked-by-heterocycle-parent-selection", "reason": "Requires heterocycle parent seniority and substituent prefix integration."},
     {"id": "P-61.3.1", "status": "evidence-v2-complete", "reason": "Standard-valence carbon-attached halogen prefix slice is whole-leaf accepted in current strict ledger."},
-    {"id": "P-61.3.2", "status": "macro-01-active-target", "reason": "Heteroatom-attached halogen prefixes and seniority exceptions are next implementation target."},
+    {"id": "P-61.3.2", "status": "partial-public-api", "reason": "Mononuclear heteroatom-parent hydride halogen-prefix public API slice exists; seniority exceptions and broader heteroatom parents remain."},
     {"id": "P-61.3.3", "status": "blocked-by-hypervalent-iodine-model", "reason": "Iodane-based I(OH)2-like groups require hypervalent iodine semantics."},
     {"id": "P-61.3.4", "status": "evidence-v2-complete", "reason": "Haloform retained-name behavior is whole-leaf accepted in current strict ledger."},
     {"id": "P-61.4", "status": "partial-public-api", "reason": "Simple-parent diazo public API slice exists; functional parent hydrides and senior groups remain."},
@@ -54,7 +55,7 @@
   ],
   "currentMacroProgress": {
     "strictEvidenceV2": "4/21",
-    "partialPublicApi": "5/21",
+    "partialPublicApi": "6/21",
     "wholeBookStrict": "772/1098"
   },
   "handoffPolicy": "Do not close Macro 01 until every P-61 leaf is either promoted to evidence-v2 or has a precise architectural blocker recorded with the next macro dependency."

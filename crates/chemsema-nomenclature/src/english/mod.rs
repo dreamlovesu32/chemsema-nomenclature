@@ -9,6 +9,7 @@ pub mod hantzsch_widman;
 pub mod heteromonocycles;
 pub mod large_heterocycles;
 pub mod orthography;
+mod p61_hetero_halogen;
 mod p61_prefix;
 pub mod parent_graph;
 pub mod parent_hydrides;
@@ -27,6 +28,9 @@ pub use functional::{
 pub use halogen::{
     EnglishHalogenNameParseResult, name_haloform_retained, name_halogen_compound,
     parse_halogen_name,
+};
+pub use p61_hetero_halogen::{
+    P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
 };
 pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,

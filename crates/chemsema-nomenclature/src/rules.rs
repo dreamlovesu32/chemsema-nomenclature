@@ -149,6 +149,11 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-14.3.5",
         RuleDirection::Both,
     ),
+    rule(
+        "en.iupac2013.p61.3.2.heteroatom-halogen-prefix",
+        "P-61.3.2",
+        RuleDirection::Both,
+    ),
     verified_rule("en.iupac2013.p61.11.1", "P-61.11.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p61.11.2", "P-61.11.2", RuleDirection::Both),
     rule(

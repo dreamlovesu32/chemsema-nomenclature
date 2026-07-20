@@ -15,9 +15,10 @@ use crate::english::specialized::{
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained, name_organic,
-    name_oxygen_compound, name_p61_prefix_compound, parse_acyclic_parent_hydride,
-    parse_halogen_name, parse_hydrocarbon_name, parse_oxygen_name, parse_p61_prefix_name,
-    retained_acyclic_parent_name, retained_hydrocarbon_name,
+    name_oxygen_compound, name_p61_3_2_hetero_halogen, name_p61_prefix_compound,
+    parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_oxygen_name,
+    parse_p61_3_2_hetero_halogen, parse_p61_prefix_name, retained_acyclic_parent_name,
+    retained_hydrocarbon_name,
 };
 use crate::graph::{AtomV1, BondKind, BondV1, ComponentV1, GraphAssumptionV1, RadicalState};
 use crate::{
@@ -97,26 +98,29 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 Ok(result) => result,
                 Err(error) => match name_p61_prefix_compound(graph) {
                     Ok(result) => result,
-                    Err(_) => match name_parent_hydride_graph(graph, options.kind) {
+                    Err(_) => match name_p61_3_2_hetero_halogen(graph) {
                         Ok(result) => result,
-                        Err(_) => match name_p22_ring_graph(graph, options.kind) {
+                        Err(_) => match name_parent_hydride_graph(graph, options.kind) {
                             Ok(result) => result,
-                            Err(_) => match name_p23_von_baeyer_graph(graph, options.kind) {
+                            Err(_) => match name_p22_ring_graph(graph, options.kind) {
                                 Ok(result) => result,
-                                Err(_) => {
-                                    match name_simple_suffix_public_graph(graph, options.kind) {
-                                        Ok(result) => result,
-                                        Err(_) => {
-                                            match name_high_ion_salt_public_graph(
-                                                graph,
-                                                options.kind,
-                                            ) {
-                                                Ok(result) => result,
-                                                Err(_) => return Err(error),
+                                Err(_) => match name_p23_von_baeyer_graph(graph, options.kind) {
+                                    Ok(result) => result,
+                                    Err(_) => {
+                                        match name_simple_suffix_public_graph(graph, options.kind) {
+                                            Ok(result) => result,
+                                            Err(_) => {
+                                                match name_high_ion_salt_public_graph(
+                                                    graph,
+                                                    options.kind,
+                                                ) {
+                                                    Ok(result) => result,
+                                                    Err(_) => return Err(error),
+                                                }
                                             }
                                         }
                                     }
-                                }
+                                },
                             },
                         },
                     },
@@ -183,6 +187,15 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         }
         parse_simple_suffix_public_name(&input.name, &mut parsed, &mut failures);
         match parse_p61_prefix_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
+        match parse_p61_3_2_hetero_halogen(&input.name) {
             Ok(result) => parsed.push((
                 result.graph,
                 result.canonical_name,
