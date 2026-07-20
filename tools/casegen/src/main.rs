@@ -21,11 +21,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate-coverage" => validate_blue_book_coverage(),
         [command] if command == "validate-phase1-audit" => validate_blue_book_phase1_audit(),
         [command] if command == "validate-maturity-report" => validate_blue_book_maturity_report(),
+        [command] if command == "validate-l2-l3-digest" => validate_blue_book_l2_l3_digest(),
         [command, max_carbons, output] if command == "alkanes" => {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -291,6 +292,65 @@ struct BlueBookPhase1AuditRecord {
     notes: String,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct L2L3DigestDb {
+    schema: String,
+    catalog: String,
+    rule_set: String,
+    source_policy: String,
+    completion_policy: String,
+    baseline: L2L3DigestBaseline,
+    records: Vec<L2L3DigestRecord>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct L2L3DigestBaseline {
+    leaf_denominator: usize,
+    existing_rule_card_signal: usize,
+    existing_evidence_v2_signal: usize,
+    new_digest_records: usize,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct L2L3DigestRecord {
+    id: String,
+    title: String,
+    chapter: usize,
+    source_pdf_pages: Vec<usize>,
+    maturity_level: String,
+    family: String,
+    summary_en: String,
+    preconditions: Vec<String>,
+    decision_actions: Vec<String>,
+    exceptions: Vec<String>,
+    dependencies: Vec<String>,
+    priority_notes: String,
+    conflict_notes: String,
+    case_design: L2L3CaseDesign,
+    implementation_status: String,
+    counts_for_evidence_v2: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct L2L3DigestBatch {
+    schema: String,
+    id: String,
+    records: Vec<L2L3DigestRecord>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct L2L3CaseDesign {
+    positive_intent: String,
+    negative_intent: String,
+    boundary_intent: String,
+    generated_case_policy: String,
+}
+
 fn validate_blue_book_phase1_audit() -> Result<(), Box<dyn std::error::Error>> {
     let root = workspace_root();
     let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
@@ -527,6 +587,123 @@ fn validate_blue_book_maturity_report() -> Result<(), Box<dyn std::error::Error>
         printed_counts["L5-structure-to-name"],
         printed_counts["L6-name-to-structure"],
         printed_counts["L7-roundtrip-verified"],
+    );
+    Ok(())
+}
+
+fn validate_blue_book_l2_l3_digest() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    let leaf_by_id: BTreeMap<&str, &NormativeSectionRecord> = catalog
+        .sections
+        .iter()
+        .filter(|record| record.leaf)
+        .map(|record| (record.id.as_str(), record))
+        .collect();
+    if leaf_by_id.len() != 1098 {
+        return Err("invalid L2/L3 digest denominator".into());
+    }
+
+    let cards_path = root.join("coverage/rule-cards/en-iupac-blue-book-2013-v3.json");
+    let cards: RuleCardDb = serde_json::from_reader(BufReader::new(File::open(cards_path)?))?;
+    let card_ids: BTreeSet<&str> = cards
+        .cards
+        .iter()
+        .filter(|card| {
+            !card.summary_en.is_empty()
+                && !card.priority_notes.is_empty()
+                && !card.conflict_notes.is_empty()
+        })
+        .map(|card| card.section.as_str())
+        .collect();
+    let strict_ids = strict_evidence_ids(&root)?;
+
+    let digest_path = root.join("coverage/blue-book-2013-v3-l2-l3-digest.json");
+    let digest: L2L3DigestDb = serde_json::from_reader(BufReader::new(File::open(digest_path)?))?;
+    if digest.schema != "chemsema-nomenclature/l2-l3-rule-digest/1"
+        || digest.catalog != "blue-book-2013-v3-sections.json"
+        || digest.rule_set != "en-iupac-blue-book-2013-v3"
+        || digest.source_policy.is_empty()
+        || !digest
+            .completion_policy
+            .contains("does not count for evidence-v2")
+        || digest.baseline.leaf_denominator != 1098
+        || digest.baseline.existing_rule_card_signal != card_ids.len()
+        || digest.baseline.existing_evidence_v2_signal != strict_ids.len()
+        || digest.baseline.new_digest_records != digest.records.len()
+    {
+        return Err("invalid L2/L3 digest metadata".into());
+    }
+
+    let expected_missing: BTreeSet<&str> = leaf_by_id
+        .keys()
+        .copied()
+        .filter(|id| !card_ids.contains(id))
+        .collect();
+    let mut seen = BTreeSet::new();
+    for record in &digest.records {
+        let section = leaf_by_id
+            .get(record.id.as_str())
+            .ok_or_else(|| format!("L2/L3 digest references non-leaf section: {}", record.id))?;
+        if !seen.insert(record.id.as_str()) {
+            return Err(format!("duplicate L2/L3 digest record: {}", record.id).into());
+        }
+        if record.title != section.title
+            || record.chapter != section.chapter
+            || record.source_pdf_pages.is_empty()
+            || record.maturity_level != "L3-case-designed"
+            || record.family.is_empty()
+            || record.summary_en.is_empty()
+            || record.preconditions.len() < 3
+            || record.decision_actions.len() < 3
+            || record.dependencies.is_empty()
+            || record.priority_notes.is_empty()
+            || record.conflict_notes.is_empty()
+            || record.case_design.positive_intent.is_empty()
+            || record.case_design.negative_intent.is_empty()
+            || record.case_design.boundary_intent.is_empty()
+            || record.case_design.generated_case_policy.is_empty()
+            || record.implementation_status != "not-modeled"
+            || record.counts_for_evidence_v2
+        {
+            return Err(format!("incomplete L2/L3 digest record: {}", record.id).into());
+        }
+        if !record.exceptions.is_empty() && record.conflict_notes.is_empty() {
+            return Err(format!("L2/L3 exception lacks conflict note: {}", record.id).into());
+        }
+    }
+    if seen != expected_missing {
+        return Err("L2/L3 digest does not exactly cover rule-card complement".into());
+    }
+
+    let mut batch_seen = BTreeSet::new();
+    let digest_dir = root.join("coverage/digests");
+    for index in 1..=17 {
+        let path = digest_dir.join(format!("en-l2l3-{index:02}.json"));
+        let batch: L2L3DigestBatch = serde_json::from_reader(BufReader::new(File::open(path)?))?;
+        if batch.schema != "chemsema-nomenclature/l2-l3-rule-digest-batch/1"
+            || batch.id != format!("en-l2l3-{index:02}")
+        {
+            return Err(format!("invalid L2/L3 digest batch metadata: {index:02}").into());
+        }
+        let expected_len = if index == 17 { 6 } else { 20 };
+        if batch.records.len() != expected_len {
+            return Err(format!("invalid L2/L3 digest batch size: {index:02}").into());
+        }
+        for record in batch.records {
+            batch_seen.insert(record.id);
+        }
+    }
+    let seen_owned: BTreeSet<String> = seen.into_iter().map(ToOwned::to_owned).collect();
+    if batch_seen != seen_owned {
+        return Err("L2/L3 digest batches do not match main digest".into());
+    }
+
+    println!(
+        "validated Blue Book L2/L3 digest: {} new records in 17 groups; L2/L3 signal closes to 1098/1098 without evidence-v2 promotion",
+        digest.records.len()
     );
     Ok(())
 }

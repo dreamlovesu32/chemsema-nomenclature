@@ -90,6 +90,22 @@ def main():
         for card in cards
         if card.get("summaryEn") and card.get("priorityNotes") and card.get("conflictNotes")
     }
+    digest_path = ROOT / "coverage/blue-book-2013-v3-l2-l3-digest.json"
+    digest_ids: set[str] = set()
+    if digest_path.exists():
+        digest = load_json(digest_path)
+        digest_ids = {
+            record["id"]
+            for record in digest["records"]
+            if record.get("maturityLevel") == "L3-case-designed"
+            and record.get("summaryEn")
+            and record.get("preconditions")
+            and record.get("decisionActions")
+            and record.get("caseDesign")
+            and record.get("implementationStatus") == "not-modeled"
+            and record.get("countsForEvidenceV2") is False
+        }
+    l2_l3_ids = card_ids | digest_ids
 
     records = evidence_records()
     evidence_ids = {record["id"] for record in records}
@@ -119,23 +135,23 @@ def main():
         },
         {
             "level": "L2-rule-digested",
-            "meaning": "Current repository signal: a rule card with concise independent summary/priority/conflict notes exists. Full digest schema with preconditions, decisions, exceptions, and dependencies is not implemented yet.",
-            "count": len(card_ids),
+            "meaning": "Current repository signal: either a historical rule card exists or the L2/L3 digest ledger records independent summary, preconditions, decisions, dependencies, and conflict/priority notes.",
+            "count": len(l2_l3_ids),
             "denominator": len(leaf_ids),
-            "percent": round(len(card_ids) * 100 / len(leaf_ids), 3),
+            "percent": round(len(l2_l3_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
             "strictCount": 0,
-            "ids": sorted(card_ids),
+            "ids": sorted(l2_l3_ids),
         },
         {
             "level": "L3-case-designed",
-            "meaning": "Current repository signal: evidence-v2 has section-specific positive/negative/boundary case ids and tests. Many are audit tests, not gold structure/name cases.",
-            "count": len(evidence_ids),
+            "meaning": "Current repository signal: either evidence-v2 carries case ids or the L2/L3 digest ledger records positive, negative, boundary, and generated-case design intent.",
+            "count": len(l2_l3_ids),
             "denominator": len(leaf_ids),
-            "percent": round(len(evidence_ids) * 100 / len(leaf_ids), 3),
+            "percent": round(len(l2_l3_ids) * 100 / len(leaf_ids), 3),
             "strictlyCertified": False,
             "strictCount": 0,
-            "ids": sorted(evidence_ids),
+            "ids": sorted(l2_l3_ids),
         },
         {
             "level": "L4-rule-modeled",

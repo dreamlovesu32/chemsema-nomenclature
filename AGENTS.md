@@ -240,6 +240,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   1098/1098 while executable `evidence-v2` remains lower. Never call Phase 1 completion "implemented",
   "strict verified", or "algorithmic coverage".
 - Run `cargo run -p chemsema-casegen -- validate-phase1-audit` before reporting Phase 1 audit completion.
+- L2/L3 maturity is tracked by `coverage/blue-book-2013-v3-l2-l3-digest.json`,
+  `coverage/digests/en-l2l3-*.json`, and `coverage/blue-book-2013-v3-maturity.json`.
+  Run `cargo run -p chemsema-casegen -- validate-l2-l3-digest` and
+  `cargo run -p chemsema-casegen -- validate-maturity-report` before reporting L2/L3 progress.
+  L2/L3 completion is still a planning/digest signal and must not be reported as rule-modeled,
+  executable, strict evidence-v2, or roundtrip coverage.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
