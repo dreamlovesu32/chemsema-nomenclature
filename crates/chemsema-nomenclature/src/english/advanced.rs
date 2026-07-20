@@ -924,23 +924,21 @@ impl PhaneParentName {
             })
             .ok_or("P-26 phane name lacks a simplified skeletal name")?;
         let prefix = &name[..skeleton_start];
-        if prefix.is_empty() {
+        let (replacements, amplificant_prefix) = parse_phane_replacement_prefixes(prefix)?;
+        if amplificant_prefix.is_empty() {
             return Ok(Self {
                 skeleton,
                 amplificants: Vec::new(),
-                replacements: Vec::new(),
+                replacements,
             });
         }
-        let (locant_part, amplified_prefix) = prefix
+        let (locant_part, amplified_prefix) = amplificant_prefix
             .trim_end_matches('-')
             .split_once('-')
             .ok_or("P-26 amplificant lacks a locant/prefix boundary")?;
         let open = locant_part
             .find('(')
             .ok_or("P-26 amplificant lacks attachment locants")?;
-        let close = locant_part
-            .rfind(')')
-            .ok_or("P-26 amplificant lacks an attachment close")?;
         let superatoms = locant_part[..open]
             .split(',')
             .map(|value| {
@@ -949,14 +947,7 @@ impl PhaneParentName {
                     .map_err(|_| "P-26 invalid superatom locant".to_owned())
             })
             .collect::<Result<Vec<_>, _>>()?;
-        let attachment = locant_part[open + 1..close]
-            .split(',')
-            .map(|value| {
-                value
-                    .parse()
-                    .map_err(|_| "P-26 invalid attachment locant".to_owned())
-            })
-            .collect::<Result<Vec<_>, _>>()?;
+        let attachments = parse_phane_attachment_groups(&locant_part[open..], superatoms.len())?;
         let mut prefix_name = amplified_prefix.to_owned();
         if superatoms.len() > 1 {
             let multiplier = basic_numerical_term(superatoms.len())?;
@@ -969,12 +960,83 @@ impl PhaneParentName {
             skeleton,
             amplificants: vec![Amplificant {
                 prefix: prefix_name,
-                attachments: vec![attachment; superatoms.len()],
+                attachments,
                 superatoms,
                 seniority: 0,
             }],
-            replacements: Vec::new(),
+            replacements,
         })
+    }
+}
+
+fn parse_phane_replacement_prefixes(
+    mut prefix: &str,
+) -> Result<(Vec<ReplacementPrefix>, &str), String> {
+    let mut replacements = Vec::new();
+    while let Some((locant_text, after_locant)) = prefix.split_once('-') {
+        if locant_text.contains('(') {
+            break;
+        }
+        let Some((replacement_prefix, rest)) = after_locant.split_once('-') else {
+            break;
+        };
+        if replacement_prefix.is_empty()
+            || replacement_prefix.contains('(')
+            || replacement_prefix
+                .chars()
+                .any(|character| character.is_ascii_digit())
+        {
+            break;
+        }
+        let locant = PrimeLocant::parse(locant_text)?;
+        replacements.push(ReplacementPrefix {
+            locant,
+            prefix: replacement_prefix.to_owned(),
+        });
+        prefix = rest;
+    }
+    Ok((replacements, prefix))
+}
+
+fn parse_phane_attachment_groups(
+    text: &str,
+    superatom_count: usize,
+) -> Result<Vec<Vec<usize>>, String> {
+    if superatom_count == 0 {
+        return Err("P-26 amplificant requires superatom locants".into());
+    }
+    let mut rest = text;
+    let mut groups = Vec::new();
+    while !rest.is_empty() {
+        let Some(after_open) = rest.strip_prefix('(') else {
+            return Err("P-26 amplificant attachment groups must be parenthesized".into());
+        };
+        let close = after_open
+            .find(')')
+            .ok_or("P-26 amplificant lacks an attachment close")?;
+        let group = after_open[..close]
+            .split(',')
+            .map(|value| {
+                value
+                    .parse()
+                    .map_err(|_| "P-26 invalid attachment locant".to_owned())
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        if group.is_empty() {
+            return Err("P-26 amplificant attachment group cannot be empty".into());
+        }
+        groups.push(group);
+        rest = &after_open[close + 1..];
+        if let Some(after_comma) = rest.strip_prefix(',') {
+            rest = after_comma;
+        } else if !rest.is_empty() {
+            return Err("P-26 amplificant attachment groups need comma separation".into());
+        }
+    }
+    match groups.len() {
+        1 => Ok(vec![groups.remove(0); superatom_count]),
+        count if count == superatom_count => Ok(groups),
+        _ => Err("P-26 attachment-group count must be one or match superatom count".into()),
     }
 }
 

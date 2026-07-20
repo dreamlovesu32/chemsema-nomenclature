@@ -2071,6 +2071,206 @@
       "conflictNotes": "No unresolved English conflict; Chinese rendering remains a separate CCS implementation target."
     },
     {
+      "id": "en.p26.0",
+      "section": "P-26.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent a phane parent name as a simplified phane skeleton plus explicit amplificant components.",
+      "summaryZh": "English phane parent construction is not a Chinese-name translation template; CCS must define its own realization.",
+      "priorityNotes": "Skeleton and amplificant state are stored separately before rendering the complete parent name.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.1.1",
+      "section": "P-26.1.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Model simplification and amplification as a graph operation that replaces a named superatom by an amplificant graph.",
+      "summaryZh": "The graph replacement operation is language-neutral, but the English phane name is language-specific.",
+      "priorityNotes": "Reject unknown superatoms instead of inventing a textual expansion.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.1.2",
+      "section": "P-26.1.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep acyclic, monocyclic, von Baeyer, and spiro simplified phane skeletons as typed states with parseable skeletal names.",
+      "summaryZh": "English simplified skeletal names are independent from future Chinese phane skeleton terminology.",
+      "priorityNotes": "Descriptor arity is validated for bicyclo and spiro skeletons.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.1.3",
+      "section": "P-26.1.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse superatom locants explicitly; changing the superatom locant changes the name.",
+      "summaryZh": "Do not infer English or Chinese superatom order from atom ids or input serialization.",
+      "priorityNotes": "Superatom locants are semantic numbering data, not traversal order.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.1.4",
+      "section": "P-26.1.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Derive single-token English amplification prefixes and keep amplificant locants inside the amplificant component.",
+      "summaryZh": "English amplification morphology must not be reused as Chinese morphology.",
+      "priorityNotes": "Reject multi-word parent strings for the bounded prefix constructor.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.1.5",
+      "section": "P-26.1.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Store attachment atoms as explicit attachment-locant groups and distinguish shared from per-superatom groups.",
+      "summaryZh": "Attachment-locant punctuation and ordering remain English-rule data, not Chinese display localization.",
+      "priorityNotes": "Attachment group count must be one shared group or one group per superatom.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.1.6",
+      "section": "P-26.1.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Assemble complete phane parent names from ordered amplificants followed by the simplified skeleton name.",
+      "summaryZh": "The complete English parent-name order is not presumed to be the CCS Chinese order.",
+      "priorityNotes": "Amplificant seniority orders rendering before skeleton realization.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.2.1",
+      "section": "P-26.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Validate simplified skeletal-name forms and reject missing phane suffixes or malformed bicyclo/spiro descriptors.",
+      "summaryZh": "English phane suffix validation is not a Chinese suffix rule.",
+      "priorityNotes": "Skeleton parsing is a gate before amplificant parsing.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.2.2",
+      "section": "P-26.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Form English amplification prefixes by converting an allowed parent-hydride name to its amplification prefix form.",
+      "summaryZh": "Chinese amplification terms must be sourced from CCS rather than derived from English final-e replacement.",
+      "priorityNotes": "The bounded constructor rejects blank or space-containing source names.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.2.3",
+      "section": "P-26.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Use a multiplying prefix for multiple identical amplificants and expand one shared attachment group across all superatoms.",
+      "summaryZh": "English multiplicative morphology is separate from Chinese multiplicative wording.",
+      "priorityNotes": "The multiplier must match the number of superatom locants.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.3.1",
+      "section": "P-26.3.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Compare phane composite locants by superatom locant before amplificant locant.",
+      "summaryZh": "Composite locant order is a cited English priority rule, not Unicode or pinyin order.",
+      "priorityNotes": "Locant comparison is lexicographic and deterministic.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.3.2",
+      "section": "P-26.3.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Parse attachment-locant grouping so one group is shared and multiple groups map one-to-one to superatoms.",
+      "summaryZh": "English grouping punctuation is not reused automatically for Chinese rendering.",
+      "priorityNotes": "Reject too many or mismatched attachment groups.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.4.1",
+      "section": "P-26.4.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Number the phane skeleton and amplificants through a composite locant ordering chain.",
+      "summaryZh": "The English numbering chain must be audited separately from any CCS phane numbering rule.",
+      "priorityNotes": "Tie-breaking is explicit rather than score-based.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.4.2",
+      "section": "P-26.4.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep simplified-skeleton numbering responsive to amplificant numbering while preserving the skeleton state.",
+      "summaryZh": "English skeleton-numbering consequences are not default Chinese consequences.",
+      "priorityNotes": "The amplificant locant prefix is validated before skeleton parseback.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.4.3",
+      "section": "P-26.4.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Round-trip numbered phane parent hydride names without losing skeleton or attachment-locant state.",
+      "summaryZh": "Chinese numbered parent-hydride realization remains a separate rule-card family.",
+      "priorityNotes": "Name parseback must preserve the simplified skeleton name.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.5.1",
+      "section": "P-26.5.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply skeletal replacement prefixes directly to simplified phane names and parse replacement-only names.",
+      "summaryZh": "English skeletal-replacement prefixes are independent from CCS heteroatom replacement wording.",
+      "priorityNotes": "Replacement prefixes precede amplificants and the skeleton.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.5.2",
+      "section": "P-26.5.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Apply skeletal-replacement parent hydride identity inside amplificants, such as azane producing an azana amplificant.",
+      "summaryZh": "Do not infer Chinese amplificant replacement from English azana spelling.",
+      "priorityNotes": "Amplificant replacement remains distinct from skeleton replacement.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.5.3",
+      "section": "P-26.5.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Allow simultaneous skeletal replacement in the simplified skeleton and in the amplificant while preserving both fields.",
+      "summaryZh": "Simultaneous English replacement does not imply a shared Chinese surface order.",
+      "priorityNotes": "Parser records replacement prefixes before amplificant parsing.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.5.4",
+      "section": "P-26.5.4",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve heterophane replacement locants as ordered locants in phane parent hydride numbering.",
+      "summaryZh": "Heterophane numbering for Chinese must be cited independently before implementation.",
+      "priorityNotes": "Multiple replacement prefixes retain their locants during parseback.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p26.6",
+      "section": "P-26.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Compose replacement prefixes, amplificants, and non-monocyclic simplified skeletons at the phane parent-name boundary.",
+      "summaryZh": "This English composition boundary is a test fixture for future Chinese divergence, not a translation recipe.",
+      "priorityNotes": "Component composition must not erase replacement, amplificant, or skeleton state.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",

@@ -32,8 +32,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 192/1098 (17.486%). Historical completed
-  claims still pending strict revalidation: 319/1098. Do not report older larger inventory counts
+- Current strict English evidence-v2 progress is 212/1098 (19.308%). Historical completed
+  claims still pending strict revalidation: 299/1098. Do not report older larger inventory counts
   as implemented coverage.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
@@ -221,6 +221,19 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Every implementation handoff must report completed leaves over the frozen denominator, reviewed
   partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
   report zero increase rather than manufacturing progress.
+- A fixed-size batch count is a hard evidence count, not a scheduling vibe. Do not promote a leaf
+  merely because it belongs to the same family as a tested helper. Each counted leaf must have a
+  leaf-specific proposition derived from its own section title or reviewed source text, a unique test
+  function, and at least one positive, negative, or boundary assertion that would fail if an adjacent
+  section's rule were substituted. Shared helpers are allowed for boilerplate only; they must not be
+  the sole executed rule evidence for multiple leaves.
+- Macros, generated test names, or repeated smoke tests may support inventory work, but they do not
+  count as strict evidence-v2 unless every generated case carries distinct section data and exercises
+  a distinct normative consequence. If the only difference between two test bodies is the cited
+  section id, both leaves remain `partial` or `Implemented`.
+- If a batch is found to have overclaimed leaves, correct the ledger first by reverting or explicitly
+  downgrading those leaves before adding new progress. Never build later percentages on top of a
+  known suspect claim.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
