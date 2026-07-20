@@ -131,6 +131,18 @@ pub struct SubstitutiveConstructionProfile {
     pub component: SubstitutiveComponent,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LocantAssignmentClass {
+    ExplicitRequired,
+    OmissibleWhenUnambiguous,
+    LowestLocantSet,
+    PrefixLocant,
+    SuffixLocant,
+    UnsaturationLocant,
+    MultiplicativeLocant,
+    StereochemicalLocant,
+}
+
 pub fn classify_modified_substituent_group(
     name: &SubstituentGroupName,
 ) -> ModifiedSubstituentGroupClass {
@@ -781,6 +793,49 @@ fn lower_set(left: &[usize], right: &[usize]) -> Ordering {
     l.sort_unstable();
     r.sort_unstable();
     l.cmp(&r)
+}
+
+pub fn compare_locant_sets(left: &[usize], right: &[usize]) -> Ordering {
+    lower_set(left, right)
+}
+
+pub fn classify_locant_assignment(
+    locants: &[usize],
+    component: SubstitutiveComponent,
+    omissible_when_unambiguous: bool,
+) -> Result<LocantAssignmentClass, String> {
+    if locants.contains(&0) {
+        return Err("locants are one-based".into());
+    }
+    if omissible_when_unambiguous && locants.is_empty() {
+        return Ok(LocantAssignmentClass::OmissibleWhenUnambiguous);
+    }
+    if locants.is_empty() {
+        return Err("explicit locants are required in this context".into());
+    }
+    Ok(match component {
+        SubstitutiveComponent::PrefixLocantSet
+        | SubstitutiveComponent::DetachablePrefix
+        | SubstitutiveComponent::NondetachablePrefix => LocantAssignmentClass::PrefixLocant,
+        SubstitutiveComponent::SuffixLocant
+        | SubstitutiveComponent::PrincipalSuffix
+        | SubstitutiveComponent::SuffixMultiplicativeAffix
+        | SubstitutiveComponent::SuffixReplacementPrefix
+        | SubstitutiveComponent::SuffixCumulativeOperation
+        | SubstitutiveComponent::SuffixFunctionalClassTerm => LocantAssignmentClass::SuffixLocant,
+        SubstitutiveComponent::Unsaturation => LocantAssignmentClass::UnsaturationLocant,
+        SubstitutiveComponent::MultiplicativeAffix
+        | SubstitutiveComponent::PrefixMultiplicativeAffix => {
+            LocantAssignmentClass::MultiplicativeLocant
+        }
+        SubstitutiveComponent::PrefixStereochemicalUnit => {
+            LocantAssignmentClass::StereochemicalLocant
+        }
+        SubstitutiveComponent::LowestLocantSeries | SubstitutiveComponent::LocantSet => {
+            LocantAssignmentClass::LowestLocantSet
+        }
+        _ => LocantAssignmentClass::ExplicitRequired,
+    })
 }
 
 pub fn compare_parent_candidates(

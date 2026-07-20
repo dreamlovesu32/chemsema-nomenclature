@@ -4579,6 +4579,266 @@
       "summaryZh": "P-45.1.1 ?????????????????????????????",
       "priorityNotes": "Substitutive component ordering before final name assembly.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.1.2",
+      "section": "P-45.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.1.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.1.2 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.3.1",
+      "section": "P-45.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.3.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.3.1 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.3.2",
+      "section": "P-45.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.3.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.3.2 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.4.1",
+      "section": "P-45.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.4.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.4.1 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.4.2",
+      "section": "P-45.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.4.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.4.2 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.4.3",
+      "section": "P-45.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.4.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.4.3 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.5.2",
+      "section": "P-45.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.5.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.5.2 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.6.1",
+      "section": "P-45.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.6.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.6.1 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.6.2",
+      "section": "P-45.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.6.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.6.2 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.6.3",
+      "section": "P-45.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.6.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.6.3 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p45.6.4",
+      "section": "P-45.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-45.6.4 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-45.6.4 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.0",
+      "section": "P-46.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.0 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.0 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.1.1",
+      "section": "P-46.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.1 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.1.3",
+      "section": "P-46.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.3 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.1.5",
+      "section": "P-46.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.5 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.5 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.1.6",
+      "section": "P-46.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.6 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.6 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.1.7",
+      "section": "P-46.1.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.7 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.7 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.1.10",
+      "section": "P-46.1.10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.10 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.10 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.2.1",
+      "section": "P-46.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.2.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.2.1 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p46.2.2",
+      "section": "P-46.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.2.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.2.2 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }
