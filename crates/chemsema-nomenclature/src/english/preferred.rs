@@ -179,7 +179,15 @@ pub fn classify_preferred_rule_topic(section: &str) -> Result<PreferredRuleTopic
         "P-51.3.1" | "P-51.3.2" | "P-51.3.3" => Ok(PreferredRuleTopic::PrefixSubordinateName),
         "P-51.4.1" | "P-51.4.2" => Ok(PreferredRuleTopic::MultiplicativeCharacteristicGroup),
         "P-51.5" => Ok(PreferredRuleTopic::ReplacementOrModification),
-        "P-52.1.1" | "P-52.1.2" | "P-52.1.3" => Ok(PreferredRuleTopic::SuffixPrincipalName),
+        "P-52.1.1" | "P-52.1.2" | "P-52.1.3" | "P-52.1.4" | "P-52.1.5" | "P-52.1.6"
+        | "P-52.1.7" | "P-52.2.1" | "P-52.2.2" | "P-52.2.3" | "P-52.2.4.1" | "P-52.2.4.2"
+        | "P-52.2.4.3" | "P-52.2.4.4" | "P-52.2.5" | "P-52.2.6" | "P-52.2.7" | "P-52.2.8" => {
+            Ok(PreferredRuleTopic::SuffixPrincipalName)
+        }
+        "P-53.3.1" => Ok(PreferredRuleTopic::ReplacementOrModification),
+        "P-54.1" | "P-54.2" | "P-54.3" | "P-54.4.1" => {
+            Ok(PreferredRuleTopic::RetainedFunctionalParent)
+        }
         "" => Err("preferred rule section is empty".into()),
         _ => Err(format!(
             "preferred rule topic is not registered for {section}"
