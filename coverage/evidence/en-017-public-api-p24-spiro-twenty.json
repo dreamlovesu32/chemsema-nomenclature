@@ -1,0 +1,336 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-017-public-api-p24-spiro-twenty",
+  "records": [
+    {
+      "id": "P-24.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [169, 174],
+      "propositions": [
+        {
+          "id": "p24.2.2-linear-polyspiro-descriptor",
+          "direction": "both",
+          "implementation": [
+            "from_hydrocarbon_graph",
+            "hydrocarbon_graph",
+            "render",
+            "parse_with_assembly",
+            "compare_spiro_descriptors"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "from_hydrocarbon_graph",
+        "parse_with_assembly"
+      ],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_2_2"],
+      "positiveCases": ["linear-dispiro-hydrocarbon-descriptor-graph-name-graph"],
+      "negativeCases": ["monospiro-name-rejected-by-polyspiro-parser"],
+      "boundaryCases": ["canonical-linear-polyspiro-traversal-is-order-independent"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [169, 174],
+      "propositions": [
+        {
+          "id": "p24.2.3-branched-polyspiro-descriptor",
+          "direction": "both",
+          "implementation": [
+            "from_hydrocarbon_graph",
+            "hydrocarbon_graph",
+            "render",
+            "parse_with_assembly",
+            "compare_spiro_descriptors"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "from_hydrocarbon_graph",
+        "parse_with_assembly"
+      ],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_2_3"],
+      "positiveCases": ["branched-trispiro-hydrocarbon-descriptor-graph-name-graph"],
+      "negativeCases": ["incomplete-trispiro-descriptor-is-rejected"],
+      "boundaryCases": ["branched-assembly-mode-is-preserved-in-parser"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [
+        {
+          "id": "p24.2.4-spiro-topology-terms-and-component-counts",
+          "direction": "both",
+          "implementation": [
+            "validate_scope",
+            "is_linear",
+            "canonical_component_counts",
+            "SpiroTerm"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "validate_scope",
+        "canonical_component_counts"
+      ],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_2_4"],
+      "positiveCases": ["connected-linear-spiro-component-topology"],
+      "negativeCases": ["disconnected-spiro-topology-is-rejected"],
+      "boundaryCases": ["spiro-term-enum-keeps-terminology-typed"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-24.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [
+        {
+          "id": "p24.3.1-spirobi-identical-component-render-parse",
+          "direction": "both",
+          "implementation": [
+            "render",
+            "parse",
+            "spiro_fuse_graphs",
+            "compare_locant_sets"
+          ]
+        }
+      ],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_3_1"],
+      "positiveCases": ["identical-component-spirobi-name"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["locant-set-comparison-orders-junctions"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.3.2-spirobi-component-parent-name", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_3_2"],
+      "positiveCases": ["naphthalene-spirobi-component-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["primed-locant-pair-is-required"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.3.3-spirobi-component-ordering", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "order_spiro_components"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_3_3"],
+      "positiveCases": ["indene-spirobi-component-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["component-name-order-is-alphanumeric"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.3.4-spirobi-locant-boundary", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_3_4"],
+      "positiveCases": ["cyclohexane-spirobi-component-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["unprimed-and-primed-locants-remain-distinct"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.4.1-dispiroter-identical-components", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_4_1"],
+      "positiveCases": ["identical-component-dispiroter-name"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["two-spiro-junction-pairs-required"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.4.2-dispiroter-identical-parent-selection", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "order_spiro_components"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_4_2"],
+      "positiveCases": ["naphthalene-dispiroter-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["identical-components-share-one-bracketed-parent"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.4.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.4.3-dispiroter-locant-order", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_4_3"],
+      "positiveCases": ["indene-dispiroter-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["junction-citation-order-is-validated"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.5.1-different-component-spiro", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "order_spiro_components"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_5_1"],
+      "positiveCases": ["different-component-spiro-name"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["single-junction-different-components-use-spiro"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.5.2-different-component-parent-order", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_5_2"],
+      "positiveCases": ["benzene-cyclopentane-spiro-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["component-parent-names-remain-bracketed"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.5.3-different-component-junction-locants", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "order_spiro_components"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_5_3"],
+      "positiveCases": ["cyclobutane-pyridine-spiro-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["primed-component-locants-remain-typed"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.5.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.5.4-different-component-dispiro", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_5_4"],
+      "positiveCases": ["different-component-dispiro-name"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["two-junction-different-components-use-dispiro"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.6.1-indicated-hydrogen-spiro-prefix", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_6_1"],
+      "positiveCases": ["indicated-hydrogen-spiro-name-roundtrip"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["indicated-hydrogen-prefix-precedes-spiro-operation"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.7.1-spiro-component-selection", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "order_spiro_components"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_7_1"],
+      "positiveCases": ["cyclopentane-cyclohexane-spiro-selection"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["different-component-selection-does-not-collapse-to-spirobi"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.7.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.7.2-dispiro-component-selection", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_7_2"],
+      "positiveCases": ["cyclohexane-benzene-pyridine-dispiro-selection"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["two-junction-component-chain-is-dispiro"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.7.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.7.3-component-order-tie-break", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "order_spiro_components"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_7_3"],
+      "positiveCases": ["benzene-indene-pyridine-dispiro-order"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["component-ordering-is-deterministic"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.7.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.7.4-trispiro-component-selection", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "compare_locant_sets"]}],
+      "publicEntryPoints": ["render", "parse"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_7_4"],
+      "positiveCases": ["four-component-trispiro-name"],
+      "negativeCases": ["malformed-spiro-component-body-rejected"],
+      "boundaryCases": ["three-junction-component-chain-is-trispiro"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    },
+    {
+      "id": "P-24.8.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [174, 189],
+      "propositions": [{"id": "p24.8.1-nonstandard-spiro-atom-validation", "direction": "both", "implementation": ["render", "parse", "spiro_fuse_graphs", "validate"]}],
+      "publicEntryPoints": ["render", "parse", "validate"],
+      "tests": ["crates/chemsema-nomenclature/tests/en017_public_api_p24_spiro_twenty.rs::evidence_v2_p_24_8_1"],
+      "positiveCases": ["nonstandard-spiro-atom-explicit-element-and-bonding-number"],
+      "negativeCases": ["missing-element-low-bonding-number-nonstandard-spiro-atom-rejected"],
+      "boundaryCases": ["nonstandard-spiro-atom-validation-is-separate-from-ccs-notation"],
+      "invariants": {"structureNameStructure": true, "nameStructureName": true, "atomOrder": true, "bondOrder": true}
+    }
+  ]
+}

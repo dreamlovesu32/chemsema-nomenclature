@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 380,
+    "pendingRevalidationClaims": 360,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -1681,6 +1681,206 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "monospiro-hydrocarbons"
+    },
+    {
+      "id": "P-24.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [169, 174],
+      "evidenceRecord": "P-24.2.2",
+      "ruleCardIds": ["en.p24.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "linear-polyspiro-hydrocarbon-descriptors"
+    },
+    {
+      "id": "P-24.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [169, 174],
+      "evidenceRecord": "P-24.2.3",
+      "ruleCardIds": ["en.p24.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "branched-polyspiro-hydrocarbon-descriptors"
+    },
+    {
+      "id": "P-24.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.2.4",
+      "ruleCardIds": ["en.p24.2.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-topology-terminology"
+    },
+    {
+      "id": "P-24.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.3.1",
+      "ruleCardIds": ["en.p24.3.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spirobi-identical-components"
+    },
+    {
+      "id": "P-24.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.3.2",
+      "ruleCardIds": ["en.p24.3.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spirobi-component-parent-name"
+    },
+    {
+      "id": "P-24.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.3.3",
+      "ruleCardIds": ["en.p24.3.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spirobi-component-ordering"
+    },
+    {
+      "id": "P-24.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.3.4",
+      "ruleCardIds": ["en.p24.3.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spirobi-locant-boundary"
+    },
+    {
+      "id": "P-24.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.4.1",
+      "ruleCardIds": ["en.p24.4.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "dispiroter-identical-components"
+    },
+    {
+      "id": "P-24.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.4.2",
+      "ruleCardIds": ["en.p24.4.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "dispiroter-component-parent-name"
+    },
+    {
+      "id": "P-24.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.4.3",
+      "ruleCardIds": ["en.p24.4.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "dispiroter-locant-order"
+    },
+    {
+      "id": "P-24.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.5.1",
+      "ruleCardIds": ["en.p24.5.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "different-component-spiro"
+    },
+    {
+      "id": "P-24.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.5.2",
+      "ruleCardIds": ["en.p24.5.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "different-component-parent-order"
+    },
+    {
+      "id": "P-24.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.5.3",
+      "ruleCardIds": ["en.p24.5.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "different-component-junction-locants"
+    },
+    {
+      "id": "P-24.5.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.5.4",
+      "ruleCardIds": ["en.p24.5.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "different-component-dispiro"
+    },
+    {
+      "id": "P-24.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.6.1",
+      "ruleCardIds": ["en.p24.6.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "indicated-hydrogen-spiro-prefix"
+    },
+    {
+      "id": "P-24.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.7.1",
+      "ruleCardIds": ["en.p24.7.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-component-selection"
+    },
+    {
+      "id": "P-24.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.7.2",
+      "ruleCardIds": ["en.p24.7.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "dispiro-component-selection"
+    },
+    {
+      "id": "P-24.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.7.3",
+      "ruleCardIds": ["en.p24.7.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-component-order-tie-break"
+    },
+    {
+      "id": "P-24.7.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.7.4",
+      "ruleCardIds": ["en.p24.7.4"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "trispiro-component-selection"
+    },
+    {
+      "id": "P-24.8.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [174, 189],
+      "evidenceRecord": "P-24.8.1",
+      "ruleCardIds": ["en.p24.8.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonstandard-spiro-atom-validation"
     },
     {
       "id": "P-31.1.1",
