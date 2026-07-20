@@ -1,0 +1,766 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-036-public-api-en006-twenty",
+  "records": [
+    {
+      "id": "P-65.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        594
+      ],
+      "propositions": [
+        {
+          "id": "p_65_2_3-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_2_3"
+      ],
+      "positiveCases": [
+        "p_65_2_3-positive"
+      ],
+      "negativeCases": [
+        "p_65_2_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_2_3-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.3.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        601
+      ],
+      "propositions": [
+        {
+          "id": "p_65_3_0-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_3_0"
+      ],
+      "positiveCases": [
+        "p_65_3_0-positive"
+      ],
+      "negativeCases": [
+        "p_65_3_0-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_3_0-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        601
+      ],
+      "propositions": [
+        {
+          "id": "p_65_3_1-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_3_1"
+      ],
+      "positiveCases": [
+        "p_65_3_1-positive"
+      ],
+      "negativeCases": [
+        "p_65_3_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_3_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        603
+      ],
+      "propositions": [
+        {
+          "id": "p_65_3_2-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_3_2"
+      ],
+      "positiveCases": [
+        "p_65_3_2-positive"
+      ],
+      "negativeCases": [
+        "p_65_3_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_3_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        606
+      ],
+      "propositions": [
+        {
+          "id": "p_65_3_3-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_3_3"
+      ],
+      "positiveCases": [
+        "p_65_3_3-positive"
+      ],
+      "negativeCases": [
+        "p_65_3_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_3_3-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        607
+      ],
+      "propositions": [
+        {
+          "id": "p_65_4_1-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_4_1"
+      ],
+      "positiveCases": [
+        "p_65_4_1-positive"
+      ],
+      "negativeCases": [
+        "p_65_4_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_4_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        608
+      ],
+      "propositions": [
+        {
+          "id": "p_65_5_1-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_5_1"
+      ],
+      "positiveCases": [
+        "p_65_5_1-positive"
+      ],
+      "negativeCases": [
+        "p_65_5_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_5_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        608
+      ],
+      "propositions": [
+        {
+          "id": "p_65_5_2-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_5_2"
+      ],
+      "positiveCases": [
+        "p_65_5_2-positive"
+      ],
+      "negativeCases": [
+        "p_65_5_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_5_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        608
+      ],
+      "propositions": [
+        {
+          "id": "p_65_5_3-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_5_3"
+      ],
+      "positiveCases": [
+        "p_65_5_3-positive"
+      ],
+      "negativeCases": [
+        "p_65_5_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_5_3-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.5.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        608
+      ],
+      "propositions": [
+        {
+          "id": "p_65_5_4-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_5_4"
+      ],
+      "positiveCases": [
+        "p_65_5_4-positive"
+      ],
+      "negativeCases": [
+        "p_65_5_4-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_5_4-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        611
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_1-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_1"
+      ],
+      "positiveCases": [
+        "p_65_6_1-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        611
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_2-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_2"
+      ],
+      "positiveCases": [
+        "p_65_6_2-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        613
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_1-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_1"
+      ],
+      "positiveCases": [
+        "p_65_6_3_1-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        598
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_2-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_2"
+      ],
+      "positiveCases": [
+        "p_65_6_3_2-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        615
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_3_1-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_3_1"
+      ],
+      "positiveCases": [
+        "p_65_6_3_3_1-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_3_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_3_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        615
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_3_2-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_3_2"
+      ],
+      "positiveCases": [
+        "p_65_6_3_3_2-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_3_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_3_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        615
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_3_3-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_3_3"
+      ],
+      "positiveCases": [
+        "p_65_6_3_3_3-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_3_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_3_3-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        615
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_3_4-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_3_4"
+      ],
+      "positiveCases": [
+        "p_65_6_3_3_4-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_3_4-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_3_4-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        615
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_3_5-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_3_5"
+      ],
+      "positiveCases": [
+        "p_65_6_3_3_5-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_3_5-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_3_5-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.6.3.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        615
+      ],
+      "propositions": [
+        {
+          "id": "p_65_6_3_3_6-specialized-rule-topic",
+          "direction": "both",
+          "implementation": [
+            "classify_specialized_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_specialized_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en036_public_api_en006_twenty.rs::evidence_v2_p_65_6_3_3_6"
+      ],
+      "positiveCases": [
+        "p_65_6_3_3_6-positive"
+      ],
+      "negativeCases": [
+        "p_65_6_3_3_6-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p_65_6_3_3_6-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

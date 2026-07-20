@@ -30,7 +30,12 @@
     "evidence/en-030-public-api-p52-p54-twenty.json",
     "evidence/en-031-public-api-p54-p58-twenty.json",
     "evidence/en-032-public-api-p58-p60-twenty.json",
-    "evidence/en-033-public-api-p60-p63-twenty.json"
+    "evidence/en-033-public-api-p60-p63-twenty.json",
+    "evidence/en-034-public-api-en006-twenty.json",
+    "evidence/en-035-public-api-en006-twenty.json",
+    "evidence/en-036-public-api-en006-twenty.json",
+    "evidence/en-037-public-api-en006-twenty.json",
+    "evidence/en-038-public-api-en006-twenty.json"
   ],
   "records": [
     {

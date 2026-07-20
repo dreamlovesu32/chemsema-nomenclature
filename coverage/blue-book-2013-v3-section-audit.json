@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 511,
+    "legacyCompletedClaims": 611,
     "pendingRevalidationClaims": 39,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -6866,6 +6866,1406 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "chalcogen-functional-rules"
+    },
+    {
+      "id": "P-63.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        543
+      ],
+      "evidenceRecord": "P-63.5",
+      "ruleCardIds": [
+        "en.pp63_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-63.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        544
+      ],
+      "evidenceRecord": "P-63.6",
+      "ruleCardIds": [
+        "en.pp63_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-63.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        545
+      ],
+      "evidenceRecord": "P-63.7",
+      "ruleCardIds": [
+        "en.pp63_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-63.8.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        547
+      ],
+      "evidenceRecord": "P-63.8.1",
+      "ruleCardIds": [
+        "en.pp63_8_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-63.8.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        548
+      ],
+      "evidenceRecord": "P-63.8.2",
+      "ruleCardIds": [
+        "en.pp63_8_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-63.8.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        548
+      ],
+      "evidenceRecord": "P-63.8.3",
+      "ruleCardIds": [
+        "en.pp63_8_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        548
+      ],
+      "evidenceRecord": "P-64.0",
+      "ruleCardIds": [
+        "en.pp64_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        549
+      ],
+      "evidenceRecord": "P-64.1.2",
+      "ruleCardIds": [
+        "en.pp64_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.2.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        553
+      ],
+      "evidenceRecord": "P-64.2.2.2",
+      "ruleCardIds": [
+        "en.pp64_2_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.2.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        556
+      ],
+      "evidenceRecord": "P-64.2.2.3",
+      "ruleCardIds": [
+        "en.pp64_2_2_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.2.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        558
+      ],
+      "evidenceRecord": "P-64.2.2.4",
+      "ruleCardIds": [
+        "en.pp64_2_2_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        558
+      ],
+      "evidenceRecord": "P-64.3.1",
+      "ruleCardIds": [
+        "en.pp64_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        560
+      ],
+      "evidenceRecord": "P-64.3.2",
+      "ruleCardIds": [
+        "en.pp64_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        561
+      ],
+      "evidenceRecord": "P-64.4.1",
+      "ruleCardIds": [
+        "en.pp64_4_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        561
+      ],
+      "evidenceRecord": "P-64.4.2",
+      "ruleCardIds": [
+        "en.pp64_4_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        563
+      ],
+      "evidenceRecord": "P-64.5.2",
+      "ruleCardIds": [
+        "en.pp64_5_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        564
+      ],
+      "evidenceRecord": "P-64.6.1",
+      "ruleCardIds": [
+        "en.pp64_6_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        565
+      ],
+      "evidenceRecord": "P-64.6.2",
+      "ruleCardIds": [
+        "en.pp64_6_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        567
+      ],
+      "evidenceRecord": "P-64.7.2",
+      "ruleCardIds": [
+        "en.pp64_7_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        567
+      ],
+      "evidenceRecord": "P-64.7.3",
+      "ruleCardIds": [
+        "en.pp64_7_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        548
+      ],
+      "evidenceRecord": "P-64.8",
+      "ruleCardIds": [
+        "en.pp64_8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        568
+      ],
+      "evidenceRecord": "P-65.0",
+      "ruleCardIds": [
+        "en.pp65_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        572
+      ],
+      "evidenceRecord": "P-65.1.2.2",
+      "ruleCardIds": [
+        "en.pp65_1_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        574
+      ],
+      "evidenceRecord": "P-65.1.2.3",
+      "ruleCardIds": [
+        "en.pp65_1_2_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        576
+      ],
+      "evidenceRecord": "P-65.1.3.1",
+      "ruleCardIds": [
+        "en.pp65_1_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        578
+      ],
+      "evidenceRecord": "P-65.1.3.2",
+      "ruleCardIds": [
+        "en.pp65_1_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        579
+      ],
+      "evidenceRecord": "P-65.1.3.3",
+      "ruleCardIds": [
+        "en.pp65_1_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        568
+      ],
+      "evidenceRecord": "P-65.1.4",
+      "ruleCardIds": [
+        "en.pp65_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        582
+      ],
+      "evidenceRecord": "P-65.1.5.1",
+      "ruleCardIds": [
+        "en.pp65_1_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        578
+      ],
+      "evidenceRecord": "P-65.1.5.2",
+      "ruleCardIds": [
+        "en.pp65_1_5_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        584
+      ],
+      "evidenceRecord": "P-65.1.5.3",
+      "ruleCardIds": [
+        "en.pp65_1_5_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        568
+      ],
+      "evidenceRecord": "P-65.1.6",
+      "ruleCardIds": [
+        "en.pp65_1_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        587
+      ],
+      "evidenceRecord": "P-65.1.7.1",
+      "ruleCardIds": [
+        "en.pp65_1_7_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        587
+      ],
+      "evidenceRecord": "P-65.1.7.2",
+      "ruleCardIds": [
+        "en.pp65_1_7_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        587
+      ],
+      "evidenceRecord": "P-65.1.7.3",
+      "ruleCardIds": [
+        "en.pp65_1_7_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.7.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        587
+      ],
+      "evidenceRecord": "P-65.1.7.4",
+      "ruleCardIds": [
+        "en.pp65_1_7_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.7.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        587
+      ],
+      "evidenceRecord": "P-65.1.7.5",
+      "ruleCardIds": [
+        "en.pp65_1_7_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        568
+      ],
+      "evidenceRecord": "P-65.1.8",
+      "ruleCardIds": [
+        "en.pp65_1_8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        594
+      ],
+      "evidenceRecord": "P-65.2.1",
+      "ruleCardIds": [
+        "en.pp65_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        594
+      ],
+      "evidenceRecord": "P-65.2.2",
+      "ruleCardIds": [
+        "en.pp65_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        594
+      ],
+      "evidenceRecord": "P-65.2.3",
+      "ruleCardIds": [
+        "en.pp65_2_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.3.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        601
+      ],
+      "evidenceRecord": "P-65.3.0",
+      "ruleCardIds": [
+        "en.pp65_3_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        601
+      ],
+      "evidenceRecord": "P-65.3.1",
+      "ruleCardIds": [
+        "en.pp65_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        603
+      ],
+      "evidenceRecord": "P-65.3.2",
+      "ruleCardIds": [
+        "en.pp65_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        606
+      ],
+      "evidenceRecord": "P-65.3.3",
+      "ruleCardIds": [
+        "en.pp65_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        607
+      ],
+      "evidenceRecord": "P-65.4.1",
+      "ruleCardIds": [
+        "en.pp65_4_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        608
+      ],
+      "evidenceRecord": "P-65.5.1",
+      "ruleCardIds": [
+        "en.pp65_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        608
+      ],
+      "evidenceRecord": "P-65.5.2",
+      "ruleCardIds": [
+        "en.pp65_5_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        608
+      ],
+      "evidenceRecord": "P-65.5.3",
+      "ruleCardIds": [
+        "en.pp65_5_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.5.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        608
+      ],
+      "evidenceRecord": "P-65.5.4",
+      "ruleCardIds": [
+        "en.pp65_5_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        611
+      ],
+      "evidenceRecord": "P-65.6.1",
+      "ruleCardIds": [
+        "en.pp65_6_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        611
+      ],
+      "evidenceRecord": "P-65.6.2",
+      "ruleCardIds": [
+        "en.pp65_6_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        613
+      ],
+      "evidenceRecord": "P-65.6.3.1",
+      "ruleCardIds": [
+        "en.pp65_6_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        598
+      ],
+      "evidenceRecord": "P-65.6.3.2",
+      "ruleCardIds": [
+        "en.pp65_6_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.1",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.2",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.3",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.4",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.5",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.6",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        615
+      ],
+      "evidenceRecord": "P-65.6.3.3.7",
+      "ruleCardIds": [
+        "en.pp65_6_3_3_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        613
+      ],
+      "evidenceRecord": "P-65.6.3.4",
+      "ruleCardIds": [
+        "en.pp65_6_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        613
+      ],
+      "evidenceRecord": "P-65.6.3.5",
+      "ruleCardIds": [
+        "en.pp65_6_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.6.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        613
+      ],
+      "evidenceRecord": "P-65.6.3.6",
+      "ruleCardIds": [
+        "en.pp65_6_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        627
+      ],
+      "evidenceRecord": "P-65.7.0",
+      "ruleCardIds": [
+        "en.pp65_7_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        627
+      ],
+      "evidenceRecord": "P-65.7.1",
+      "ruleCardIds": [
+        "en.pp65_7_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        598
+      ],
+      "evidenceRecord": "P-65.7.2",
+      "ruleCardIds": [
+        "en.pp65_7_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        627
+      ],
+      "evidenceRecord": "P-65.7.3",
+      "ruleCardIds": [
+        "en.pp65_7_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        627
+      ],
+      "evidenceRecord": "P-65.7.4",
+      "ruleCardIds": [
+        "en.pp65_7_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        627
+      ],
+      "evidenceRecord": "P-65.7.5",
+      "ruleCardIds": [
+        "en.pp65_7_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        627
+      ],
+      "evidenceRecord": "P-65.7.6",
+      "ruleCardIds": [
+        "en.pp65_7_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.7.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        559
+      ],
+      "evidenceRecord": "P-65.7.7",
+      "ruleCardIds": [
+        "en.pp65_7_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.0",
+      "ruleCardIds": [
+        "en.pp66_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.0",
+      "ruleCardIds": [
+        "en.pp66_1_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.1.1",
+      "ruleCardIds": [
+        "en.pp66_1_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.1.2",
+      "ruleCardIds": [
+        "en.pp66_1_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.1.3",
+      "ruleCardIds": [
+        "en.pp66_1_1_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.1.4",
+      "ruleCardIds": [
+        "en.pp66_1_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.2",
+      "ruleCardIds": [
+        "en.pp66_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.3",
+      "ruleCardIds": [
+        "en.pp66_1_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.4",
+      "ruleCardIds": [
+        "en.pp66_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.5",
+      "ruleCardIds": [
+        "en.pp66_1_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        652
+      ],
+      "evidenceRecord": "P-66.1.6.1",
+      "ruleCardIds": [
+        "en.pp66_1_6_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        638
+      ],
+      "evidenceRecord": "P-66.1.6.2",
+      "ruleCardIds": [
+        "en.pp66_1_6_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        657
+      ],
+      "evidenceRecord": "P-66.1.6.3",
+      "ruleCardIds": [
+        "en.pp66_1_6_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.1.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        637
+      ],
+      "evidenceRecord": "P-66.1.7",
+      "ruleCardIds": [
+        "en.pp66_1_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        658
+      ],
+      "evidenceRecord": "P-66.2.1",
+      "ruleCardIds": [
+        "en.pp66_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.2.2",
+      "ruleCardIds": [
+        "en.pp66_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.0",
+      "ruleCardIds": [
+        "en.pp66_3_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.1",
+      "ruleCardIds": [
+        "en.pp66_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.2",
+      "ruleCardIds": [
+        "en.pp66_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.3",
+      "ruleCardIds": [
+        "en.pp66_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.4",
+      "ruleCardIds": [
+        "en.pp66_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.5",
+      "ruleCardIds": [
+        "en.pp66_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        659
+      ],
+      "evidenceRecord": "P-66.3.6",
+      "ruleCardIds": [
+        "en.pp66_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.4.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        666
+      ],
+      "evidenceRecord": "P-66.4.1.1",
+      "ruleCardIds": [
+        "en.pp66_4_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.4.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        666
+      ],
+      "evidenceRecord": "P-66.4.1.2",
+      "ruleCardIds": [
+        "en.pp66_4_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.4.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        666
+      ],
+      "evidenceRecord": "P-66.4.1.3",
+      "ruleCardIds": [
+        "en.pp66_4_1_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.4.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        666
+      ],
+      "evidenceRecord": "P-66.4.1.4",
+      "ruleCardIds": [
+        "en.pp66_4_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.4.1.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        666
+      ],
+      "evidenceRecord": "P-66.4.1.5",
+      "ruleCardIds": [
+        "en.pp66_4_1_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "specific-section-scope"
     }
   ]
 }
