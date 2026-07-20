@@ -2471,6 +2471,206 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.p28.0",
+      "section": "P-28.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Recognize ring assemblies as cyclic components joined directly by single or double assembly bonds.",
+      "summaryZh": "Ring assembly is an English P-28 parent construction; future Chinese wording must be independently sourced.",
+      "priorityNotes": "Reject assemblies whose component count and direct junction count are inconsistent.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.1",
+      "section": "P-28.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render and parse identical two-component ring assemblies with the bi multiplier before the component name.",
+      "summaryZh": "The English bi/ter/quater assembly multiplier is not a Chinese naming template.",
+      "priorityNotes": "Two identical cyclic components outrank branched or nonidentical assembly classifications.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.2.1",
+      "section": "P-28.2.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Use the ter multiplier for three identical cyclic systems in an unbranched ring assembly.",
+      "summaryZh": "English ter assembly syntax remains separate from Chinese multiplicative expression.",
+      "priorityNotes": "A three-component validated path is classified as unbranched when every component degree is at most two.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.2.2",
+      "section": "P-28.2.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Use quater for four identical cyclic systems in the ring-assembly name.",
+      "summaryZh": "The quater prefix is English-specific and not reused for CCS without a Chinese source.",
+      "priorityNotes": "Four-component identical assemblies stay in the unbranched class unless a component degree exceeds two.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.2.3",
+      "section": "P-28.2.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Use quinque and sexi for five- and six-component identical cyclic ring assemblies.",
+      "summaryZh": "English quinque/sexi multipliers are recorded independently from Chinese system naming.",
+      "priorityNotes": "Five and six components use fixed Latin assembly multipliers before generic numerical terms are considered.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.3.1",
+      "section": "P-28.3.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Track free-valence positions on ring-assembly components with component and atom locants.",
+      "summaryZh": "Free-valence locants here are English P-28 evidence, not a Chinese locant-order rule.",
+      "priorityNotes": "A free valence must reference a component and a nonempty atom locant.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.3.2",
+      "section": "P-28.3.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve primed locants for repeated ring-assembly components.",
+      "summaryZh": "Prime locant notation is tracked as English syntax; Chinese locant rendering stays separate.",
+      "priorityNotes": "Prime depth is retained as structured data rather than flattened text.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.4.1",
+      "section": "P-28.4.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent replacement prefixes inside a ring-assembly component before rendering the assembly name.",
+      "summaryZh": "Replacement-prefix placement follows English P-28; Chinese replacement naming requires its own rule card.",
+      "priorityNotes": "Replacement locant and prefix must both be present before composition.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.4.2",
+      "section": "P-28.4.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep skeletal-replacement component text inside the multiplied ring-assembly parent.",
+      "summaryZh": "This records English component composition only; CCS ordering can differ.",
+      "priorityNotes": "The multiplied parent receives the replacement-bearing component name as its component payload.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.5",
+      "section": "P-28.5",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Use generic numerical terms for identical ring assemblies of more than six cyclic components.",
+      "summaryZh": "Generic English numerical terms after six components are not assumed to match Chinese enumeration wording.",
+      "priorityNotes": "Counts two through six use fixed Latin assembly multipliers first; counts seven and above use numerical terms.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.6",
+      "section": "P-28.6",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify validated ring assemblies as branched when any component has more than two assembly junctions.",
+      "summaryZh": "Branched ring-assembly classification is English structural evidence and not a Chinese word-order rule.",
+      "priorityNotes": "Nonidentical components are classified before branched topology.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p28.7",
+      "section": "P-28.7",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify assemblies with differing component names as nonidentical ring assemblies.",
+      "summaryZh": "Nonidentical English ring assemblies remain separate from Chinese component-order conventions.",
+      "priorityNotes": "Any differing component name takes precedence over two-component, unbranched, or branched topology labels.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.0",
+      "section": "P-29.0",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Treat substituent prefixes as structured detachable name units with an attachment locant and base name.",
+      "summaryZh": "Substituent-prefix structure is recorded for English P-29; Chinese prefix grammar is independent.",
+      "priorityNotes": "Attachment locant and base name are required before classifying or rendering a prefix.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.1.1",
+      "section": "P-29.1.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify an unsubstituted detachable prefix as a simple substituent prefix.",
+      "summaryZh": "English simple-prefix classification is not reused as a Chinese prefix-ordering rule.",
+      "priorityNotes": "Zero nested substituents maps to the simple class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.1.2",
+      "section": "P-29.1.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify a prefix bearing one nested substituent as a compound substituent prefix.",
+      "summaryZh": "Compound prefix status is English evidence and must not collapse into Chinese naming conventions.",
+      "priorityNotes": "Exactly one nested substituent maps to the compound class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.1.3",
+      "section": "P-29.1.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Classify prefixes with multiple nested substituents as complex substituent prefixes.",
+      "summaryZh": "Complex-prefix classification follows English P-29; Chinese nesting and punctuation remain separate.",
+      "priorityNotes": "Two or more nested substituents map to the complex class.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.2",
+      "section": "P-29.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Render detachable substituent prefixes with locant, base name, and nested substituent text.",
+      "summaryZh": "English detachable prefix rendering must remain separate from future Chinese punctuation and word-order rules.",
+      "priorityNotes": "Nested substituents are retained in deterministic order for round-trip auditing.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.3.1",
+      "section": "P-29.3.1",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Represent free-valence suffix variants needed by substituent-prefix naming.",
+      "summaryZh": "English free-valence suffix evidence does not determine Chinese suffix wording.",
+      "priorityNotes": "The free valence is captured as typed structured data before text rendering.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.3.2",
+      "section": "P-29.3.2",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Preserve substituent-prefix attachment locants for name-to-structure and structure-to-name use.",
+      "summaryZh": "Attachment locant evidence is English P-29 specific; Chinese locant placement can differ.",
+      "priorityNotes": "Attachment locants must be nonempty and remain structured, not only textual.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.p29.3.3",
+      "section": "P-29.3.3",
+      "status": "strict-verified",
+      "directions": ["structure-to-name", "name-to-structure"],
+      "summaryEn": "Keep nested prefix composition reversible for parenthesized or otherwise compound substituent prefixes.",
+      "summaryZh": "Nested English prefix composition is explicitly separated from Chinese nesting rules.",
+      "priorityNotes": "Nested prefix payloads are preserved so audit can trace each substituent rule separately.",
+      "conflictNotes": "No unresolved English conflict."
+    },
+    {
       "id": "en.p-31.1.1",
       "section": "P-31.1.1",
       "status": "strict-verified",

@@ -1663,6 +1663,20 @@ impl RingAssemblyName {
                 });
             }
         }
+        for boundary in name.char_indices().skip(1).map(|(idx, _)| idx) {
+            let (prefix, component_name) = name.split_at(boundary);
+            if component_name.is_empty() {
+                continue;
+            }
+            if let Ok(component_count) = parse_basic_numerical_term(prefix)
+                && component_count >= 7
+            {
+                return Ok(Self {
+                    component_count,
+                    component_name: component_name.to_owned(),
+                });
+            }
+        }
         Err("P-28 unrecognized Latin ring-assembly multiplier".into())
     }
 }
@@ -1775,6 +1789,38 @@ impl RingAssembly {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RingAssemblyTopology {
+    TwoComponent,
+    Unbranched,
+    Branched,
+    Nonidentical,
+}
+
+pub fn classify_ring_assembly(assembly: &RingAssembly) -> Result<RingAssemblyTopology, String> {
+    assembly.validate()?;
+    let identical = assembly
+        .component_names
+        .windows(2)
+        .all(|pair| pair[0] == pair[1]);
+    if !identical {
+        return Ok(RingAssemblyTopology::Nonidentical);
+    }
+    if assembly.component_names.len() == 2 {
+        return Ok(RingAssemblyTopology::TwoComponent);
+    }
+    let mut degree = vec![0usize; assembly.component_names.len()];
+    for junction in &assembly.junctions {
+        degree[junction.left_component] += 1;
+        degree[junction.right_component] += 1;
+    }
+    if degree.iter().any(|value| *value > 2) {
+        Ok(RingAssemblyTopology::Branched)
+    } else {
+        Ok(RingAssemblyTopology::Unbranched)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FreeValence {
     Yl,
     Ylidene,
@@ -1787,6 +1833,23 @@ pub struct SubstituentPrefix {
     pub free_valence_locants: Vec<PrimeLocant>,
     pub free_valence: FreeValence,
     pub substituents: Vec<(PrimeLocant, String)>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SubstituentPrefixClass {
+    Simple,
+    Compound,
+    Complex,
+}
+
+pub fn classify_substituent_prefix(prefix: &SubstituentPrefix) -> SubstituentPrefixClass {
+    if prefix.substituents.is_empty() {
+        SubstituentPrefixClass::Simple
+    } else if prefix.substituents.len() == 1 {
+        SubstituentPrefixClass::Compound
+    } else {
+        SubstituentPrefixClass::Complex
+    }
 }
 
 impl SubstituentPrefix {

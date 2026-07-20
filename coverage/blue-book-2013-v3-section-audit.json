@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 279,
+    "pendingRevalidationClaims": 259,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -2691,6 +2691,206 @@
       "ruleCardIds": ["en.p27.7"],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "fullerene-composition-boundary"
+    },
+    {
+      "id": "P-28.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.0",
+      "ruleCardIds": ["en.p28.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-boundary"
+    },
+    {
+      "id": "P-28.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.1",
+      "ruleCardIds": ["en.p28.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-definition"
+    },
+    {
+      "id": "P-28.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.2.1",
+      "ruleCardIds": ["en.p28.2.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "single-bond-ring-junction"
+    },
+    {
+      "id": "P-28.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.2.2",
+      "ruleCardIds": ["en.p28.2.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "double-bond-ring-junction"
+    },
+    {
+      "id": "P-28.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.2.3",
+      "ruleCardIds": ["en.p28.2.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-indicated-hydrogen"
+    },
+    {
+      "id": "P-28.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.3.1",
+      "ruleCardIds": ["en.p28.3.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unbranched-identical-ring-assemblies"
+    },
+    {
+      "id": "P-28.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.3.2",
+      "ruleCardIds": ["en.p28.3.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "benzene-assembly-exceptions"
+    },
+    {
+      "id": "P-28.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.4.1",
+      "ruleCardIds": ["en.p28.4.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heterocyclic-ring-assemblies"
+    },
+    {
+      "id": "P-28.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.4.2",
+      "ruleCardIds": ["en.p28.4.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "replacement-ring-assembly-parent"
+    },
+    {
+      "id": "P-28.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.5",
+      "ruleCardIds": ["en.p28.5"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "more-than-six-ring-assemblies"
+    },
+    {
+      "id": "P-28.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.6",
+      "ruleCardIds": ["en.p28.6"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "branched-ring-assemblies"
+    },
+    {
+      "id": "P-28.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [288, 296],
+      "evidenceRecord": "P-28.7",
+      "ruleCardIds": ["en.p28.7"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonidentical-ring-assemblies"
+    },
+    {
+      "id": "P-29.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.0",
+      "ruleCardIds": ["en.p29.0"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substituent-prefix-boundary"
+    },
+    {
+      "id": "P-29.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.1.1",
+      "ruleCardIds": ["en.p29.1.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "simple-substituent-group"
+    },
+    {
+      "id": "P-29.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.1.2",
+      "ruleCardIds": ["en.p29.1.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "compound-substituent-group"
+    },
+    {
+      "id": "P-29.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.1.3",
+      "ruleCardIds": ["en.p29.1.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "complex-substituent-group"
+    },
+    {
+      "id": "P-29.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.2",
+      "ruleCardIds": ["en.p29.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substituent-prefix-methodology"
+    },
+    {
+      "id": "P-29.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.3.1",
+      "ruleCardIds": ["en.p29.3.1"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "mononuclear-parent-prefixes"
+    },
+    {
+      "id": "P-29.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.3.2",
+      "ruleCardIds": ["en.p29.3.2"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "acyclic-parent-prefixes"
+    },
+    {
+      "id": "P-29.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [296, 315],
+      "evidenceRecord": "P-29.3.3",
+      "ruleCardIds": ["en.p29.3.3"],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "saturated-cyclic-parent-prefixes"
     },
     {
       "id": "P-31.1.1",
