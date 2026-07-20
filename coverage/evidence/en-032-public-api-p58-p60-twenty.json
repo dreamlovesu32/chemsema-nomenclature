@@ -1,0 +1,766 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-032-public-api-p58-p60-twenty",
+  "records": [
+    {
+      "id": "P-58.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        386
+      ],
+      "propositions": [
+        {
+          "id": "p58_2_5-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_58_2_5"
+      ],
+      "positiveCases": [
+        "p58_2_5-positive"
+      ],
+      "negativeCases": [
+        "p58_2_5-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p58_2_5-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-58.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        386
+      ],
+      "propositions": [
+        {
+          "id": "p58_3_1-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_58_3_1"
+      ],
+      "positiveCases": [
+        "p58_3_1-positive"
+      ],
+      "negativeCases": [
+        "p58_3_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p58_3_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-58.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        386
+      ],
+      "propositions": [
+        {
+          "id": "p58_3_2-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_58_3_2"
+      ],
+      "positiveCases": [
+        "p58_3_2-positive"
+      ],
+      "negativeCases": [
+        "p58_3_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p58_3_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        387
+      ],
+      "propositions": [
+        {
+          "id": "p59_0-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_0"
+      ],
+      "positiveCases": [
+        "p59_0-positive"
+      ],
+      "negativeCases": [
+        "p59_0-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_0-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        387
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_1-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_1"
+      ],
+      "positiveCases": [
+        "p59_1_1-positive"
+      ],
+      "negativeCases": [
+        "p59_1_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        387
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_2-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_2"
+      ],
+      "positiveCases": [
+        "p59_1_2-positive"
+      ],
+      "negativeCases": [
+        "p59_1_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        388
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_3-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_3"
+      ],
+      "positiveCases": [
+        "p59_1_3-positive"
+      ],
+      "negativeCases": [
+        "p59_1_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_3-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        388
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_4-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_4"
+      ],
+      "positiveCases": [
+        "p59_1_4-positive"
+      ],
+      "negativeCases": [
+        "p59_1_4-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_4-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        388
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_5-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_5"
+      ],
+      "positiveCases": [
+        "p59_1_5-positive"
+      ],
+      "negativeCases": [
+        "p59_1_5-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_5-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        389
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_6-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_6"
+      ],
+      "positiveCases": [
+        "p59_1_6-positive"
+      ],
+      "negativeCases": [
+        "p59_1_6-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_6-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        389
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_7-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_7"
+      ],
+      "positiveCases": [
+        "p59_1_7-positive"
+      ],
+      "negativeCases": [
+        "p59_1_7-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_7-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.8",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        389
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_8-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_8"
+      ],
+      "positiveCases": [
+        "p59_1_8-positive"
+      ],
+      "negativeCases": [
+        "p59_1_8-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_8-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.9",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        390
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_9-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_9"
+      ],
+      "positiveCases": [
+        "p59_1_9-positive"
+      ],
+      "negativeCases": [
+        "p59_1_9-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_9-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.1.10",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        390
+      ],
+      "propositions": [
+        {
+          "id": "p59_1_10-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_1_10"
+      ],
+      "positiveCases": [
+        "p59_1_10-positive"
+      ],
+      "negativeCases": [
+        "p59_1_10-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_1_10-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        390
+      ],
+      "propositions": [
+        {
+          "id": "p59_2_1-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_2_1"
+      ],
+      "positiveCases": [
+        "p59_2_1-positive"
+      ],
+      "negativeCases": [
+        "p59_2_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_2_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        391
+      ],
+      "propositions": [
+        {
+          "id": "p59_2_2-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_2_2"
+      ],
+      "positiveCases": [
+        "p59_2_2-positive"
+      ],
+      "negativeCases": [
+        "p59_2_2-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_2_2-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        391
+      ],
+      "propositions": [
+        {
+          "id": "p59_2_3-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_2_3"
+      ],
+      "positiveCases": [
+        "p59_2_3-positive"
+      ],
+      "negativeCases": [
+        "p59_2_3-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_2_3-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        391
+      ],
+      "propositions": [
+        {
+          "id": "p59_2_4-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_2_4"
+      ],
+      "positiveCases": [
+        "p59_2_4-positive"
+      ],
+      "negativeCases": [
+        "p59_2_4-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_2_4-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-59.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        392
+      ],
+      "propositions": [
+        {
+          "id": "p59_2_5-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_59_2_5"
+      ],
+      "positiveCases": [
+        "p59_2_5-positive"
+      ],
+      "negativeCases": [
+        "p59_2_5-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p59_2_5-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-60.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        392
+      ],
+      "propositions": [
+        {
+          "id": "p60_1-prefix-nitrogen-modification-rule",
+          "direction": "both",
+          "implementation": [
+            "classify_preferred_rule_topic"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "classify_preferred_rule_topic"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en032_public_api_p58_p59_twenty.rs::evidence_v2_p_60_1"
+      ],
+      "positiveCases": [
+        "p60_1-positive"
+      ],
+      "negativeCases": [
+        "p60_1-rejected-boundary"
+      ],
+      "boundaryCases": [
+        "p60_1-typed-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

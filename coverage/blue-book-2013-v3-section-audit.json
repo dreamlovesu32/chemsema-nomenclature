@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 511,
-    "pendingRevalidationClaims": 79,
+    "pendingRevalidationClaims": 59,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -6306,6 +6306,286 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "retained-modification-prefix-rules"
+    },
+    {
+      "id": "P-58.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        386
+      ],
+      "evidenceRecord": "P-58.2.5",
+      "ruleCardIds": [
+        "en.p58.2.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-58.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        386
+      ],
+      "evidenceRecord": "P-58.3.1",
+      "ruleCardIds": [
+        "en.p58.3.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-58.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        386
+      ],
+      "evidenceRecord": "P-58.3.2",
+      "ruleCardIds": [
+        "en.p58.3.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        387
+      ],
+      "evidenceRecord": "P-59.0",
+      "ruleCardIds": [
+        "en.p59.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        387
+      ],
+      "evidenceRecord": "P-59.1.1",
+      "ruleCardIds": [
+        "en.p59.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        387
+      ],
+      "evidenceRecord": "P-59.1.2",
+      "ruleCardIds": [
+        "en.p59.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        388
+      ],
+      "evidenceRecord": "P-59.1.3",
+      "ruleCardIds": [
+        "en.p59.1.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        388
+      ],
+      "evidenceRecord": "P-59.1.4",
+      "ruleCardIds": [
+        "en.p59.1.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        388
+      ],
+      "evidenceRecord": "P-59.1.5",
+      "ruleCardIds": [
+        "en.p59.1.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        389
+      ],
+      "evidenceRecord": "P-59.1.6",
+      "ruleCardIds": [
+        "en.p59.1.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        389
+      ],
+      "evidenceRecord": "P-59.1.7",
+      "ruleCardIds": [
+        "en.p59.1.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        389
+      ],
+      "evidenceRecord": "P-59.1.8",
+      "ruleCardIds": [
+        "en.p59.1.8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.9",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        390
+      ],
+      "evidenceRecord": "P-59.1.9",
+      "ruleCardIds": [
+        "en.p59.1.9"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        390
+      ],
+      "evidenceRecord": "P-59.1.10",
+      "ruleCardIds": [
+        "en.p59.1.10"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        390
+      ],
+      "evidenceRecord": "P-59.2.1",
+      "ruleCardIds": [
+        "en.p59.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        391
+      ],
+      "evidenceRecord": "P-59.2.2",
+      "ruleCardIds": [
+        "en.p59.2.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        391
+      ],
+      "evidenceRecord": "P-59.2.3",
+      "ruleCardIds": [
+        "en.p59.2.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        391
+      ],
+      "evidenceRecord": "P-59.2.4",
+      "ruleCardIds": [
+        "en.p59.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        392
+      ],
+      "evidenceRecord": "P-59.2.5",
+      "ruleCardIds": [
+        "en.p59.2.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-60.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        392
+      ],
+      "evidenceRecord": "P-60.1",
+      "ruleCardIds": [
+        "en.p60.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
     }
   ]
 }

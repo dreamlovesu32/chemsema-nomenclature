@@ -155,6 +155,7 @@ pub enum PreferredRuleTopic {
     RetainedFunctionalParent,
     FunctionalClassName,
     ReplacementOrModification,
+    NitrogenFunctionalName,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -192,9 +193,12 @@ pub fn classify_preferred_rule_topic(section: &str) -> Result<PreferredRuleTopic
             Ok(PreferredRuleTopic::ReplacementOrModification)
         }
         "P-57.1.3" | "P-57.1.4" | "P-57.1.5" | "P-57.1.6" | "P-57.2" | "P-57.3" | "P-57.4"
-        | "P-58.1" | "P-58.2.1" | "P-58.2.2" | "P-58.2.3" | "P-58.2.4" => {
-            Ok(PreferredRuleTopic::PrefixSubordinateName)
-        }
+        | "P-58.1" | "P-58.2.1" | "P-58.2.2" | "P-58.2.3" | "P-58.2.4" | "P-58.2.5"
+        | "P-58.3.1" | "P-58.3.2" => Ok(PreferredRuleTopic::PrefixSubordinateName),
+        "P-59.0" | "P-59.1.1" | "P-59.1.2" | "P-59.1.3" | "P-59.1.4" | "P-59.1.5" | "P-59.1.6"
+        | "P-59.1.7" | "P-59.1.8" | "P-59.1.9" | "P-59.1.10" | "P-59.2.1" | "P-59.2.2"
+        | "P-59.2.3" | "P-59.2.4" | "P-59.2.5" => Ok(PreferredRuleTopic::NitrogenFunctionalName),
+        "P-60.1" => Ok(PreferredRuleTopic::ReplacementOrModification),
         "" => Err("preferred rule section is empty".into()),
         _ => Err(format!(
             "preferred rule topic is not registered for {section}"
