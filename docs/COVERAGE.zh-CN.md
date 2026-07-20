@@ -22,6 +22,14 @@ evidence-v2 完整    110 / 1098 = 10.018%
 结构→名称和名称→结构均为 `verified` 或经论证为 `not-applicable` 时才加一。局部测试通过、
 可生成某些名称或工程阶段完成都不能代替这一门槛。
 
+
+Strict evidence-v2 whole-leaf gate added on 2026-07-20:
+
+- A counted evidence-v2 record must declare `coverageScope: "whole-leaf"`.
+- It must declare `excludedSubdomains: []`.
+- If the leaf title or reviewed source text contains any unimplemented subdomain, the work is slice/partial evidence only and must not increase the 1098 denominator score. Examples include phenol/enol/ynol under an alcohol leaf, full seniority classes when only a C/O subset is implemented, rings, isotopes, stereochemistry, ions, or functional-class alternatives.
+- `chemsema-casegen validate-coverage` rejects any evidence-v2 record that tries to count a slice as a completed leaf.
+
 | 章节 | 叶子节分母 | evidence-v2 完整 | 历史映射 | 尚未映射 |
 |---|---:|---:|---:|---:|
 | P-1 | 106 | 91 | 106 | 0 |

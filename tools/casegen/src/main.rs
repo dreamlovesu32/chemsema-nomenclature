@@ -157,6 +157,8 @@ struct CorrectionSourceV1 {
 #[serde(rename_all = "camelCase")]
 struct NormativeEvidenceRecordV2 {
     id: String,
+    coverage_scope: String,
+    excluded_subdomains: Vec<String>,
     source_pdf_pages: Vec<usize>,
     propositions: Vec<NormativePropositionV2>,
     public_entry_points: Vec<String>,
@@ -552,6 +554,13 @@ fn validate_normative_evidence_v2(
     for record in &all_records {
         if !leaf_ids.contains(record.id.as_str()) || !accepted.insert(record.id.clone()) {
             return Err(format!("invalid or duplicate evidence-v2 leaf: {}", record.id).into());
+        }
+        if record.coverage_scope != "whole-leaf" || !record.excluded_subdomains.is_empty() {
+            return Err(format!(
+                "evidence-v2 leaf is not whole-leaf completion: {}",
+                record.id
+            )
+            .into());
         }
         if record.source_pdf_pages.is_empty()
             || record

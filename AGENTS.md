@@ -181,6 +181,18 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   real structure (`NomenclatureEngine::name_graph`, `structure_to_name`, or `name_smiles`). The test
   must assert the expected systematic/preferred name, not merely that an internal helper renders
   something nonempty.
+- A strict `Verified` leaf means the whole frozen leaf is cleared, not that one useful vertical
+  implementation slice exists. If the leaf title or reviewed source text names subdomains that the
+  current runtime does not cover (for example alcohols plus phenols/enols/ynols, all seniority
+  classes rather than a C/O subset, or a functional family that also includes rings, heteroatoms,
+  stereochemistry, isotope modification, ions, or functional-class alternatives), the leaf must
+  remain `partial` or `Implemented`. Do not promote it to evidence-v2 until every document-defined
+  subdomain in that leaf is either implemented bidirectionally or explicitly justified as
+  not-applicable for the leaf.
+- Every evidence-v2 record must declare `coverageScope: "whole-leaf"` and
+  `excludedSubdomains: []`. A record with any excluded subdomain is valuable slice evidence but is
+  not strict completion and must live outside the evidence-v2 completion ledger. The validator
+  rejects evidence-v2 records that try to count a slice as a completed leaf.
 - For bidirectional leaves, the same evidence must parse the generated or expected name through the
   public name API (`NomenclatureEngine::parse_name` or `name_to_structure`) and verify graph
   isomorphism against the original `ChemicalGraphV1`. A forward-only helper, descriptor parser, AST

@@ -14,6 +14,8 @@
   "records": [
     {
       "id": "P-61.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         504
       ],
@@ -61,6 +63,8 @@
     },
     {
       "id": "P-64.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         549
       ],

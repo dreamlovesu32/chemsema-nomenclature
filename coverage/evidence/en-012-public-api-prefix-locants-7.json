@@ -5,6 +5,8 @@
   "records": [
     {
       "id": "P-45.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         367,
         427
@@ -45,6 +47,8 @@
     },
     {
       "id": "P-45.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         367,
         427
@@ -85,6 +89,8 @@
     },
     {
       "id": "P-45.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         367,
         427
@@ -125,6 +131,8 @@
     },
     {
       "id": "P-14.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         102,
         103
@@ -165,6 +173,8 @@
     },
     {
       "id": "P-61.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         500,
         501
@@ -205,6 +215,8 @@
     },
     {
       "id": "P-61.11.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         512,
         513
@@ -245,6 +257,8 @@
     },
     {
       "id": "P-61.11.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [
         512,
         513

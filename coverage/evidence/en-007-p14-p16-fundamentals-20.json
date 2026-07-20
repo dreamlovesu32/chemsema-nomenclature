@@ -4,6 +4,8 @@
   "records": [
     {
       "id": "P-14.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [64],
       "propositions": [{"id":"p14.1.1.bonding-equivalent-sum","direction":"both","implementation":["bonding_number"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "bonding_number"],
@@ -15,6 +17,8 @@
     },
     {
       "id": "P-14.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [64],
       "propositions": [{"id":"p14.1.2.closed-standard-bonding-table","direction":"both","implementation":["parse_standard_bonding_element","standard_bonding_number"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "standard_bonding_number"],
@@ -26,6 +30,8 @@
     },
     {
       "id": "P-14.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [65],
       "propositions": [{"id":"p14.1.3.lambda-descriptor-syntax-and-style","direction":"both","implementation":["render_lambda_descriptor","parse_lambda_descriptor"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "LambdaDescriptor"],
@@ -37,6 +43,8 @@
     },
     {
       "id": "P-14.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [65,66],
       "propositions": [
         {"id":"p14.2.1.basic-numerical-terms-1-through-9999","direction":"both","implementation":["basic_numerical_term","parse_basic_numerical_term"]},
@@ -51,6 +59,8 @@
     },
     {
       "id": "P-14.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [66],
       "propositions": [{"id":"p14.2.2.complex-multiplicative-series","direction":"both","implementation":["complex_numerical_term","parse_complex_numerical_term"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "complex_numerical_term"],
@@ -62,6 +72,8 @@
     },
     {
       "id": "P-14.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [66],
       "propositions": [{"id":"p14.2.3.identical-ring-assembly-series","direction":"both","implementation":["assembly_numerical_term","parse_assembly_numerical_term"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "assembly_numerical_term"],
@@ -73,6 +85,8 @@
     },
     {
       "id": "P-14.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [66],
       "propositions": [
         {"id":"p14.3.1.typed-traditional-and-composite-locants","direction":"both","implementation":["render_locant","parse_locant"]},
@@ -87,6 +101,8 @@
     },
     {
       "id": "P-16.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [132],
       "propositions": [{"id":"p16.6.2.italic-element-attachment-locants","direction":"both","implementation":["element_attachment_locant","parse_element_attachment_locant"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "element_attachment_locant"],
@@ -98,6 +114,8 @@
     },
     {
       "id": "P-16.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [132],
       "propositions": [{"id":"p16.6.3.italic-indicated-and-added-hydrogen","direction":"both","implementation":["indicated_hydrogen","parse_indicated_hydrogen"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "indicated_hydrogen"],
@@ -109,6 +127,8 @@
     },
     {
       "id": "P-16.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [132],
       "propositions": [{"id":"p16.6.4.explicit-italic-and-Roman-descriptor-classes","direction":"both","implementation":["descriptor_style","styled_descriptor","parse_styled_descriptor"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "styled_descriptor"],
@@ -120,6 +140,8 @@
     },
     {
       "id": "P-16.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [133,134],
       "propositions": [{"id":"p16.7.1.six-systematic-elision-families-with-2024-correction","direction":"both","implementation":["join_vowel_junction","split_vowel_junction"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "join_vowel_junction"],
@@ -131,6 +153,8 @@
     },
     {
       "id": "P-16.7.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [133,134],
       "propositions": [{"id":"p16.7.2.seven-protected-no-elision-families","direction":"both","implementation":["join_vowel_junction","split_vowel_junction"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "join_vowel_junction"],
@@ -142,6 +166,8 @@
     },
     {
       "id": "P-16.8.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [134],
       "propositions": [{"id":"p16.8.1.euphonic-o-between-consonants","direction":"both","implementation":["functional_replacement_junction","split_functional_replacement_junction"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "functional_replacement_junction"],
@@ -153,6 +179,8 @@
     },
     {
       "id": "P-16.8.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [134],
       "propositions": [{"id":"p16.8.2.euphonic-a-before-multiplied-ene-yne","direction":"both","implementation":["polyunsaturated_junction","split_polyunsaturated_junction"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "polyunsaturated_junction"],
@@ -164,6 +192,8 @@
     },
     {
       "id": "P-16.9.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [134,135],
       "propositions": [{"id":"p16.9.1.prime-series-for-hydrazide-imidamide-families","direction":"both","implementation":["render_nitrogen_locant","parse_nitrogen_locant"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "NitrogenLocant"],
@@ -175,6 +205,8 @@
     },
     {
       "id": "P-16.9.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [135,136],
       "propositions": [
         {"id":"p16.9.2.symmetric-polyfunctional-N-superscripts","direction":"both","implementation":["render_nitrogen_locant","parse_nitrogen_locant"]},
@@ -189,6 +221,8 @@
     },
     {
       "id": "P-16.9.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [136],
       "propositions": [{"id":"p16.9.3.primes-with-parent-position-for-other-N","direction":"both","implementation":["render_nitrogen_locant","parse_nitrogen_locant"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "NitrogenLocant"],
@@ -200,6 +234,8 @@
     },
     {
       "id": "P-16.9.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [137],
       "propositions": [{"id":"p16.9.4.primes-for-multiplicative-spiro-and-ring-assembly-locants","direction":"both","implementation":["differentiated_locant","parse_differentiated_locant"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "differentiated_locant"],
@@ -211,6 +247,8 @@
     },
     {
       "id": "P-16.9.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [138],
       "propositions": [{"id":"p16.9.5.fusion-fullerene-natural-product-domains","direction":"both","implementation":["other_prime_context_is_normative","render_other_prime_context","parse_other_prime_context"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "OtherPrimeContext"],
@@ -222,6 +260,8 @@
     },
     {
       "id": "P-16.9.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "sourcePdfPages": [138],
       "propositions": [{"id":"p16.9.6.long-prime-series-grouped-in-threes","direction":"both","implementation":["render_primes","parse_primes"]}],
       "publicEntryPoints": ["structure_to_name", "name_to_structure", "render_primes", "parse_primes"],

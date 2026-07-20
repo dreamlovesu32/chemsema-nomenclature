@@ -4,6 +4,8 @@
   "records": [
     {
       "id": "P-16.0", "sourcePdfPages": [118],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.0.lexical-name-initial-case","direction":"both","implementation":["render_name_initial","parse_name_initial"]}],
       "publicEntryPoints": ["structure_to_name","name_to_structure","render_name_initial","parse_name_initial"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_0"],
@@ -12,6 +14,8 @@
     },
     {
       "id": "P-16.1", "sourcePdfPages": [118],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.1.closed-iupac-element-spellings","direction":"both","implementation":["iupac_element_names","parse_iupac_element_name","normalize_element_spelling"]}],
       "publicEntryPoints": ["structure_to_name","name_to_structure","iupac_element_names","parse_iupac_element_name","normalize_element_spelling"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_1"],
@@ -20,6 +24,8 @@
     },
     {
       "id": "P-16.2.1", "sourcePdfPages": [118],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [
         {"id":"p16.2.1.comma-separated-locants-numerals-letters","direction":"both","implementation":["comma_separated","parse_comma_separated"]},
         {"id":"p16.2.1.fusion-letter-comma-policy","direction":"both","implementation":["fusion_letter_sequence","parse_fusion_letter_sequence"]}
@@ -31,6 +37,8 @@
     },
     {
       "id": "P-16.2.2", "sourcePdfPages": [118],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.2.2.full-stop-bridge-and-spiro-lengths","direction":"both","implementation":["full_stop_separated","parse_full_stop_separated"]}],
       "publicEntryPoints": ["full_stop_separated","parse_full_stop_separated"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_2_2"],
@@ -39,6 +47,8 @@
     },
     {
       "id": "P-16.2.3", "sourcePdfPages": [118,119],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.2.3.colon-and-semicolon-locant-hierarchy","direction":"both","implementation":["related_locant_sets","parse_related_locant_sets"]}],
       "publicEntryPoints": ["related_locant_sets","parse_related_locant_sets"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_2_3"],
@@ -47,6 +57,8 @@
     },
     {
       "id": "P-16.2.4", "sourcePdfPages": [119],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [
         {"id":"p16.2.4.all-hyphen-locant-style-fusion-stereo-boundaries","direction":"both","implementation":["locanted_fragment","parse_locanted_fragment","italic_roman_hyphen","parse_italic_roman_hyphen","fusion_descriptor","parse_fusion_descriptor","stereodescriptor","parse_stereodescriptor","multiply_component","parse_multiplied_component"]},
         {"id":"p16.2.4.em-dash-adduct-boundary-and-2024-corrected-n2","direction":"both","implementation":["adduct_name","parse_adduct_name"]}
@@ -58,6 +70,8 @@
     },
     {
       "id": "P-16.2.5", "sourcePdfPages": [119,120],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.2.5.required-and-prohibited-space-contexts","direction":"both","implementation":["spaced_components","parse_spaced_components"]}],
       "publicEntryPoints": ["spaced_components","parse_spaced_components"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_2_5"],
@@ -66,6 +80,8 @@
     },
     {
       "id": "P-16.3.1", "sourcePdfPages": [120],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.3.1.multiplicative-prefix-operation","direction":"both","implementation":["multiply_component","parse_multiplied_component"]}],
       "publicEntryPoints": ["multiply_component","parse_multiplied_component"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_3_1"],
@@ -74,6 +90,8 @@
     },
     {
       "id": "P-16.3.2", "sourcePdfPages": [120],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.3.2.basic-versus-complex-methodology","direction":"both","implementation":["multiplicative_style","multiply_component","parse_multiplied_component"]}],
       "publicEntryPoints": ["multiplicative_style","multiply_component","parse_multiplied_component"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_3_2"],
@@ -82,6 +100,8 @@
     },
     {
       "id": "P-16.3.3", "sourcePdfPages": [120,121],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.3.3.all-basic-prefix-categories","direction":"both","implementation":["multiplicative_style","multiply_component","parse_multiplied_component"]}],
       "publicEntryPoints": ["multiplicative_style","multiply_component","parse_multiplied_component"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_3_3"],
@@ -90,6 +110,8 @@
     },
     {
       "id": "P-16.3.4", "sourcePdfPages": [121,122],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.3.4.parenthesized-basic-prefix-categories","direction":"both","implementation":["requires_parentheses","multiply_component","parse_multiplied_component"]}],
       "publicEntryPoints": ["requires_parentheses","multiply_component","parse_multiplied_component"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_3_4"],
@@ -98,6 +120,8 @@
     },
     {
       "id": "P-16.3.5", "sourcePdfPages": [122,123],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.3.5.bis-tris-tetrakis-categories","direction":"both","implementation":["multiplicative_style","multiply_component","parse_multiplied_component"]}],
       "publicEntryPoints": ["multiplicative_style","multiply_component","parse_multiplied_component"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_3_5"],
@@ -106,6 +130,8 @@
     },
     {
       "id": "P-16.3.6", "sourcePdfPages": [123,124],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.3.6.ambiguity-driven-complex-prefixes","direction":"both","implementation":["multiplicative_style","multiply_component","parse_multiplied_component"]}],
       "publicEntryPoints": ["multiplicative_style","multiply_component","parse_multiplied_component"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_3_6"],
@@ -114,6 +140,8 @@
     },
     {
       "id": "P-16.4.1", "sourcePdfPages": [124],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.4.1.ring-assembly-bi-ter-quater-series","direction":"both","implementation":["render_ring_assembly_prefix","parse_ring_assembly_prefix"]}],
       "publicEntryPoints": ["render_ring_assembly_prefix","parse_ring_assembly_prefix"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_4_1"],
@@ -122,6 +150,8 @@
     },
     {
       "id": "P-16.4.2", "sourcePdfPages": [125],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.4.2.mono-omission-modified-group-exception-and-no-kis","direction":"both","implementation":["mono_prefix","parse_mono_prefix","validate_numerical_term"]}],
       "publicEntryPoints": ["mono_prefix","parse_mono_prefix","validate_numerical_term"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_4_2"],
@@ -130,6 +160,8 @@
     },
     {
       "id": "P-16.4.3", "sourcePdfPages": [125],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.4.3.sesqui-description-only","direction":"both","implementation":["validate_numerical_term"]}],
       "publicEntryPoints": ["validate_numerical_term"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_4_3"],
@@ -138,6 +170,8 @@
     },
     {
       "id": "P-16.5.2", "sourcePdfPages": [129,130],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.5.2.all-six-square-bracket-domains","direction":"both","implementation":["enclosure_for","enclose","parse_enclosed"]}],
       "publicEntryPoints": ["enclosure_for","enclose","parse_enclosed"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_5_2"],
@@ -146,6 +180,8 @@
     },
     {
       "id": "P-16.5.3", "sourcePdfPages": [130],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [{"id":"p16.5.3.curly-mark-after-square-and-round","direction":"both","implementation":["enclosure_for","enclose","parse_enclosed"]}],
       "publicEntryPoints": ["enclosure_for","enclose","parse_enclosed"],
       "tests": ["crates/chemsema-nomenclature/tests/en008_strict_section_evidence.rs::evidence_v2_p_16_5_3"],
@@ -154,6 +190,8 @@
     },
     {
       "id": "P-16.5.4", "sourcePdfPages": [130,131,132],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [
         {"id":"p16.5.4.cyclic-nesting-and-excluded-integral-marks","direction":"both","implementation":["nested_enclose_with_roles","parse_nested_enclose_with_roles"]},
         {"id":"p16.5.4.corrected-2025-independent-stage-one-parentheses","direction":"both","implementation":["enclose","parse_enclosed","validate_balanced_enclosures"]}
@@ -165,6 +203,8 @@
     },
     {
       "id": "P-16.6.1", "sourcePdfPages": [132],
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
       "propositions": [
         {"id":"p16.6.1.lowercase-italic-fusion-site-letters","direction":"both","implementation":["fusion_site_letter","parse_fusion_site_letter"]},
         {"id":"p16.6.1.opm-nonpreferred-only","direction":"both","implementation":["benzene_relative_descriptor","parse_benzene_relative_descriptor"]}
