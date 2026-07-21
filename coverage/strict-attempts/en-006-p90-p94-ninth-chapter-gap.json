@@ -149,9 +149,10 @@
         ]
       },
       "blockers": [
-        "One non-completion public fixture anchor already exists ((2S)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
+        "A graph-semantic public API slice now exists for simple tetrahedral R/S and carbon double-bond E/Z descriptor prefixes, including non-fixture positive, negative, and atom/bond-relabeling tests in english_p9_stereo.rs.",
+        "The older non-completion public fixture anchor ((2S)-butan-2-ol) remains a fixture example only and does not complete the leaf by itself.",
         "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+        "Promoting this leaf still needs full source-page review, CIP ranking rather than caller-supplied descriptor parity, multi-stereocenter ordering, descriptor italic/case variants, isotope or duplicate-atom priority interactions, ring stereochemistry, and P-92/P-93/P-94 boundary routing."
       ]
     },
     {

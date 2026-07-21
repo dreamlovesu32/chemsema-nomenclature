@@ -1,0 +1,221 @@
+use std::collections::BTreeMap;
+
+use chemsema_nomenclature::graph::{
+    ChemicalGraphV1, DoubleBondRelationV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
+};
+use chemsema_nomenclature::rules::validate_decision_trace;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
+
+fn options() -> NamingOptions {
+    NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    }
+}
+
+fn remap_reference(reference: &mut StereoReferenceV1, atom_mapping: &BTreeMap<String, String>) {
+    if let StereoReferenceV1::Atom(atom) = reference {
+        *atom = atom_mapping[atom].clone();
+    }
+}
+
+fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
+    let mut changed = graph.clone();
+    let atom_mapping: BTreeMap<String, String> = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| {
+            (
+                atom.id.clone(),
+                format!("x{}", graph.atoms.len().saturating_sub(index)),
+            )
+        })
+        .collect();
+    let bond_mapping: BTreeMap<String, String> = graph
+        .bonds
+        .iter()
+        .rev()
+        .enumerate()
+        .map(|(index, bond)| (bond.id.clone(), format!("y{}", index + 1)))
+        .collect();
+
+    changed.atoms.reverse();
+    for atom in &mut changed.atoms {
+        atom.id = atom_mapping[&atom.id].clone();
+    }
+    changed.bonds.reverse();
+    for bond in &mut changed.bonds {
+        bond.id = bond_mapping[&bond.id].clone();
+        bond.atoms = [
+            atom_mapping[&bond.atoms[1]].clone(),
+            atom_mapping[&bond.atoms[0]].clone(),
+        ];
+    }
+    changed.components.reverse();
+    for component in &mut changed.components {
+        component.atoms.reverse();
+        for atom in &mut component.atoms {
+            *atom = atom_mapping[atom].clone();
+        }
+    }
+    for stereo in &mut changed.stereo {
+        match stereo {
+            StereoElementV1::Tetrahedral {
+                center, references, ..
+            } => {
+                *center = atom_mapping[center].clone();
+                for reference in references {
+                    remap_reference(reference, &atom_mapping);
+                }
+            }
+            StereoElementV1::DoubleBond {
+                bond,
+                left_reference,
+                right_reference,
+                ..
+            } => {
+                *bond = bond_mapping[bond].clone();
+                *left_reference = atom_mapping[left_reference].clone();
+                *right_reference = atom_mapping[right_reference].clone();
+            }
+            StereoElementV1::EnhancedGroup { .. } => {}
+        }
+    }
+    changed
+}
+
+fn assert_stereo_roundtrip(expected: &str) -> ChemicalGraphV1 {
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert_eq!(parsed.kind, NameKind::Preferred);
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-91.3"),
+        "P-91.3 missing from parse trace for {expected}: {:?}",
+        parsed.decisions
+    );
+    validate_decision_trace(&parsed.decisions).unwrap();
+
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert_eq!(named.kind, NameKind::Preferred);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-91.3"),
+        "P-91.3 missing from naming trace for {expected}: {:?}",
+        named.decisions
+    );
+    validate_decision_trace(&named.decisions).unwrap();
+
+    let relabeled = relabel_and_reverse(&parsed.graph);
+    assert_eq!(
+        structure_to_name(&relabeled, &options()).unwrap().name,
+        expected
+    );
+    parsed.graph
+}
+
+#[test]
+fn p91_3_tetrahedral_descriptor_is_graph_semantic_not_a_fixture() {
+    let graph = assert_stereo_roundtrip("(2R)-pentan-2-ol");
+    assert!(graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Tetrahedral {
+            parity: TetrahedralParityV1::Clockwise,
+            ..
+        }
+    )));
+    assert!(
+        graph
+            .assumptions
+            .iter()
+            .all(|assumption| !assumption.code.contains("fixture"))
+    );
+}
+
+#[test]
+fn p91_3_double_bond_descriptor_is_graph_semantic_not_a_fixture() {
+    let graph = assert_stereo_roundtrip("(E)-pent-2-ene");
+    assert!(graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::DoubleBond {
+            relation: DoubleBondRelationV1::Opposite,
+            ..
+        }
+    )));
+    assert!(
+        graph
+            .assumptions
+            .iter()
+            .all(|assumption| !assumption.code.contains("fixture"))
+    );
+}
+
+#[test]
+fn p91_3_unambiguous_double_bond_descriptor_is_canonicalized_without_extra_locant() {
+    let parsed = name_to_structure(&NameInput {
+        name: "(2E)-pent-2-ene".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, "(E)-pent-2-ene");
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        "(E)-pent-2-ene"
+    );
+}
+
+#[test]
+fn p91_3_multiple_double_bond_descriptors_keep_disambiguating_locants() {
+    let graph = assert_stereo_roundtrip("(2Z,4E)-hexa-2,4-diene");
+    let double_bond_stereo_count = graph
+        .stereo
+        .iter()
+        .filter(|stereo| matches!(stereo, StereoElementV1::DoubleBond { .. }))
+        .count();
+    assert_eq!(double_bond_stereo_count, 2);
+
+    let nonpreferred_direction = name_to_structure(&NameInput {
+        name: "(2E,4Z)-hexa-2,4-diene".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        nonpreferred_direction.canonical_name,
+        "(2Z,4E)-hexa-2,4-diene"
+    );
+}
+
+#[test]
+fn p91_3_rejects_descriptor_that_does_not_match_the_host_graph() {
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(2R)-pent-2-ene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(2E)-pentan-2-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}

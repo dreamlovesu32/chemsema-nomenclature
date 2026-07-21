@@ -21,6 +21,7 @@ pub mod polycycles;
 pub mod preferred;
 pub mod retained_hydrocarbons;
 pub mod specialized;
+mod stereo;
 
 pub use alkane::name_alkane;
 pub use cyclic::name_hydrocarbon;
@@ -53,3 +54,6 @@ pub use parser::{
     parse_hydrocarbon_name,
 };
 pub use retained_hydrocarbons::{RetainedHydrocarbonParent, retained_hydrocarbon_name};
+pub use stereo::{
+    StereochemicalNameParseResult, name_stereochemical_compound, parse_stereochemical_name,
+};
