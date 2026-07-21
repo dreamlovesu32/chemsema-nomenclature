@@ -597,6 +597,59 @@
       ]
     },
     {
+      "id": "P-64.0",
+      "ruleId": "en.iupac2013.p-64.0",
+      "chapter": "P-6",
+      "section": "P-64.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 548,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:c666c7302b0154d4942e7000ff192c7b39103c82851f43e9bd1ba4ca3104b926"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_1_1_ketone_definition"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.1.1",
+      "ruleId": "en.iupac2013.p-64.1.1",
+      "chapter": "P-6",
+      "section": "P-64.1.1",
+      "title": "Ketones",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 549,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:15973af40f1a0b917bc051ddbb11bfe40278f1891739283abf1260e2640a07fd"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/specialized.rs::classify_ketone_center",
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_1_1_ketone_definition"
+      ],
+      "dependencies": [
+        "P-64.0"
+      ]
+    },
+    {
       "id": "P-64.2.1",
       "ruleId": "en.iupac2013.p-64.2.1",
       "chapter": "P-6",
@@ -648,6 +701,33 @@
       ],
       "dependencies": [
         "P-64.2.1"
+      ]
+    },
+    {
+      "id": "P-64.2.2.3",
+      "ruleId": "en.iupac2013.p-64.2.2.3",
+      "chapter": "P-6",
+      "section": "P-64.2.2.3",
+      "title": "Seniority order for numbering",
+      "ruleKind": "priority",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 556,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:d05587ea15210d7bdbd9d9954b4c55cd8421c9a16c869857bd4bca6709d5df9d"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_2_2_3_ketone_numbering_seniority"
+      ],
+      "dependencies": [
+        "P-64.2.2.1"
       ]
     },
     {
@@ -758,6 +838,33 @@
       ]
     },
     {
+      "id": "P-65.1.2.3",
+      "ruleId": "en.iupac2013.p-65.1.2.3",
+      "chapter": "P-6",
+      "section": "P-65.1.2.3",
+      "title": "Seniority order for numbering",
+      "ruleKind": "priority",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 574,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:bf8952f0e317d692719cd3b52a86d986d3c05ef7c899952b6adf3ecb172998b7"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_3_carboxylic_acid_numbering_seniority"
+      ],
+      "dependencies": [
+        "P-65.1.2.1"
+      ]
+    },
+    {
       "id": "P-65.1.2.4",
       "ruleId": "en.iupac2013.p-65.1.2.4",
       "chapter": "P-6",
@@ -782,6 +889,61 @@
       ],
       "dependencies": [
         "P-65.1.2.1"
+      ]
+    },
+    {
+      "id": "P-65.1.7.2",
+      "ruleId": "en.iupac2013.p-65.1.7.2",
+      "chapter": "P-6",
+      "section": "P-65.1.7.2",
+      "title": "Carboxylic acids having retained names that are preferred IUPAC names",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 587,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:28da39487093aa9edef01fe884278fb70bbe29ab3239f84103d70fb7c40bfede"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_7_2_retained_acid_pins"
+      ],
+      "dependencies": [
+        "P-65.1.7.1",
+        "P-65.1.1"
+      ]
+    },
+    {
+      "id": "P-65.1.8",
+      "ruleId": "en.iupac2013.p-65.1.8",
+      "chapter": "P-6",
+      "section": "P-65.1.8",
+      "title": "Formic acid",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 568,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:7cf5f2c62356192624e6374b64c364f73d17578ad9d9839327ec2b49e26b1a75"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_8_formic_acid"
+      ],
+      "dependencies": [
+        "P-65.1.1"
       ]
     },
     {
@@ -1247,11 +1409,14 @@
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_1_1_ketone_definition",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
+        "P-64.0",
+        "P-64.1.1",
         "P-64.2.1"
       ],
       "assertionKinds": [
         "public-name-to-structure",
         "public-structure-to-name",
+        "ketone-definition",
         "retained-name-representative"
       ]
     },
@@ -1265,6 +1430,19 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "acyclic-carbonyl-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_2_2_3_ketone_numbering_seniority",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-64.2.2.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "lowest-carbonyl-locant",
+        "seniority-numbering"
       ]
     },
     {
@@ -1316,6 +1494,19 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_3_carboxylic_acid_numbering_seniority",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-65.1.2.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "acid-group-seniority",
+        "numbering-priority"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_4_polyfunctional_carboxylic_acids",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
@@ -1325,6 +1516,32 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "polyfunctional-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_7_2_retained_acid_pins",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-65.1.7.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "retained-pin",
+        "preferred-name-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_8_formic_acid",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-65.1.8"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "retained-formic-acid",
+        "preferred-name-boundary"
       ]
     },
     {
