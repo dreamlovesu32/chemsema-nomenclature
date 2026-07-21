@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 828,
+    "legacyCompletedClaims": 830,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -1476,6 +1476,36 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "polyfunctional-carboxylic-acid-prefix-order"
+    },
+    {
+      "id": "P-66.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        684,
+        685,
+        686
+      ],
+      "evidenceRecord": "P-66.6.1",
+      "ruleCardIds": [
+        "en.p66.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "aldehyde-systematic-retained-prefix-methods"
+    },
+    {
+      "id": "P-66.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        687
+      ],
+      "evidenceRecord": "P-66.6.4",
+      "ruleCardIds": [
+        "en.p66.6.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polyfunctional-aldehyde-prefix-routing"
     },
     {
       "id": "P-22.1.1",

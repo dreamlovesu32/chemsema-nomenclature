@@ -1223,15 +1223,15 @@
     },
     {
       "id": "P-66.6.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic neutral mono/di aldehydes in the current C1-C20 slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-66.6.1 aldehyde systematic naming is implemented across al/carbaldehyde suffix classification, retained PIN/general-only aldehyde boundaries, and oxo/formyl prefix methods, with public butanal roundtrip evidence."
     },
     {
       "id": "P-66.6.4",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only current aldehyde seniority and bounded lower-function cases are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-66.6.4 polyfunctional aldehydes route lower-priority ketone, hydroxy, amine, imine, and formyl groups to prefixes and reject excluded retained-name substitutes, with public dialdehyde roundtrip evidence."
     },
     {
       "id": "P-24.2.4",

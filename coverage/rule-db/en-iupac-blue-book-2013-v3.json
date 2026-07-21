@@ -1220,21 +1220,25 @@
       "section": "P-66.6.1",
       "title": "Systematic names of aldehydes",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 684,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:b998d0f4-p66.6.1-public-rule-locator"
+          "textHash": "sha256:91483129a18e80a609147aba6a80525c5ae02bd7b488858b3505085bfea97215"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p66_6_1_aldehyde_name_method",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_66_6_1_aldehyde_systematic_and_retained_methods_are_bounded"
       ],
       "dependencies": []
     },
@@ -1245,21 +1249,25 @@
       "section": "P-66.6.4",
       "title": "Polyfunctional aldehydes",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 687,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:9dde06b3-p66.6.4-public-rule-locator"
+          "textHash": "sha256:4f6da93ee9027e8783546afe143a7cbdf1ca1b62df544bb7e264f7821c1490fa"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p66_6_4_polyfunctional_aldehyde_prefix_class",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_4_polyfunctional_aldehydes"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_4_polyfunctional_aldehydes",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_66_6_4_polyfunctional_aldehydes_route_lower_groups_to_prefixes"
       ],
       "dependencies": [
         "P-66.6.1"
@@ -6343,6 +6351,22 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_66_6_1_aldehyde_systematic_and_retained_methods_are_bounded",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-66.6.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "al-suffix",
+        "carbaldehyde-suffix",
+        "retained-pin",
+        "general-only-retained-name",
+        "preferred-name-boundary"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_4_polyfunctional_aldehydes",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
@@ -6352,6 +6376,20 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "polyfunctional-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_66_6_4_polyfunctional_aldehydes_route_lower_groups_to_prefixes",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-66.6.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "polyfunctional-aldehyde",
+        "prefix-routing",
+        "retained-name-rejection"
       ]
     },
     {

@@ -1292,6 +1292,32 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p66.6.1",
+      "section": "P-66.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify aldehyde names by al and carbaldehyde suffix methods, retained PIN/general-only aldehyde boundaries derived from retained acid names, and oxo/formyl prefix methods under senior suffix contexts.",
+      "summaryZh": "按 al 与 carbaldehyde 后缀、由保留酸名派生的 retained PIN/general-only 醛名边界，以及高级后缀语境下的 oxo/formyl 前缀方法分类醛命名。",
+      "priorityNotes": "Systematic suffix names are preferred unless a listed retained aldehyde PIN applies; general-only aldehyde names cannot replace the preferred systematic form.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p66.6.4",
+      "section": "P-66.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For polyfunctional aldehydes, express ketone, hydroxy, amine and imine functions as prefixes and keep excluded retained substitutes such as salicylaldehyde or furfural out of the preferred route.",
+      "summaryZh": "多官能醛中，酮、羟基、胺、亚胺等以系统前缀表示；salicylaldehyde、furfural 等被排除的保留替代名不能进入 preferred 路线。",
+      "priorityNotes": "Aldehyde suffix selection precedes lower-function prefix routing; numbering follows the acid-related priority rules cited by the section.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p22.1.1",
       "section": "P-22.1.1",
       "status": "strict-verified",

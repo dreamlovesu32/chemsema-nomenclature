@@ -329,6 +329,99 @@
         "atomOrder": true,
         "bondOrder": true
       }
+    },
+    {
+      "id": "P-66.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        684,
+        685,
+        686
+      ],
+      "propositions": [
+        {
+          "id": "p66.6.1.aldehyde-systematic-retained-and-prefix-methods",
+          "direction": "both",
+          "implementation": [
+            "p66_6_1_aldehyde_name_method",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p66_6_1_aldehyde_name_method",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_66_6_1_aldehyde_systematic_and_retained_methods_are_bounded"
+      ],
+      "positiveCases": [
+        "butanal-al-suffix-public-roundtrip",
+        "cyclohexanecarbaldehyde-carbaldehyde-suffix-classified",
+        "acetaldehyde-retained-pin-classified"
+      ],
+      "negativeCases": [
+        "propionaldehyde-general-only-not-preferred"
+      ],
+      "boundaryCases": [
+        "oxo-and-formyl-prefix-methods-classified-below-senior-suffix-contexts"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-66.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        687
+      ],
+      "propositions": [
+        {
+          "id": "p66.6.4.polyfunctional-aldehyde-prefix-routing",
+          "direction": "both",
+          "implementation": [
+            "p66_6_4_polyfunctional_aldehyde_prefix_class",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p66_6_4_polyfunctional_aldehyde_prefix_class",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_66_6_4_polyfunctional_aldehydes_route_lower_groups_to_prefixes"
+      ],
+      "positiveCases": [
+        "butanedial-public-polyfunctional-aldehyde-roundtrip",
+        "oxo-hydroxy-amino-imino-formyl-prefix-classes"
+      ],
+      "negativeCases": [
+        "salicylaldehyde-furfural-succinaldehyde-not-preferred-polyfunctional-route"
+      ],
+      "boundaryCases": [
+        "aldehyde-seniority-forces-lower-groups-to-prefixes"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
     }
   ]
 }

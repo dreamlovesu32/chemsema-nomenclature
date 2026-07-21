@@ -3,7 +3,8 @@ use chemsema_nomenclature::english::{
     p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method,
     p64_5_1_carbonyl_prefix_kind, p64_7_1_carbonyl_seniority_key,
     p65_1_1_retained_carboxylic_acid_status, p65_1_2_1_carboxylic_acid_suffix_kind,
-    p65_1_2_4_substituted_acid_prefix_class, parse_oxygen_name,
+    p65_1_2_4_substituted_acid_prefix_class, p66_6_1_aldehyde_name_method,
+    p66_6_4_polyfunctional_aldehyde_prefix_class, parse_oxygen_name,
 };
 use chemsema_nomenclature::rules::rule_record;
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -476,6 +477,135 @@ fn evidence_v2_p_65_1_2_4_polyfunctional_acids_use_systematic_prefixes() {
         rule_record("en.iupac2013.p-65.1.2.4")
             .unwrap()
             .source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_66_6_1_aldehyde_systematic_and_retained_methods_are_bounded() {
+    let section = "P-66.6.1";
+    let _p66_6_1_aldehyde_name_method = p66_6_1_aldehyde_name_method;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    assert_eq!(
+        format!("{:?}", p66_6_1_aldehyde_name_method("butanal").unwrap()),
+        "AlSuffix"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p66_6_1_aldehyde_name_method("cyclohexanecarbaldehyde").unwrap()
+        ),
+        "CarbaldehydeSuffix"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p66_6_1_aldehyde_name_method("acetaldehyde").unwrap()
+        ),
+        "RetainedPin"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p66_6_1_aldehyde_name_method("propionaldehyde").unwrap()
+        ),
+        "RetainedGeneralOnly"
+    );
+
+    let graph = parse_smiles("CCCC=O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "butanal");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "propionaldehyde".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-66.6.1").unwrap().source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_66_6_4_polyfunctional_aldehydes_route_lower_groups_to_prefixes() {
+    let section = "P-66.6.4";
+    let _p66_6_4_polyfunctional_aldehyde_prefix_class =
+        p66_6_4_polyfunctional_aldehyde_prefix_class;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    for prefix in ["oxo", "hydroxy", "amino", "imino", "formyl"] {
+        assert!(p66_6_4_polyfunctional_aldehyde_prefix_class(prefix).is_ok());
+    }
+    assert!(p66_6_4_polyfunctional_aldehyde_prefix_class("salicylaldehyde").is_err());
+    assert!(p66_6_4_polyfunctional_aldehyde_prefix_class("furfural").is_err());
+
+    let graph = parse_smiles("O=CCCC=O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "butanedial");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "succinaldehyde".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-66.6.4").unwrap().source_section,
         section
     );
 }

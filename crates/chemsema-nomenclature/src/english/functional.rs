@@ -213,6 +213,62 @@ pub fn p65_1_2_4_substituted_acid_prefix_class(
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6661AldehydeNameMethod {
+    AlSuffix,
+    CarbaldehydeSuffix,
+    RetainedPin,
+    RetainedGeneralOnly,
+    OxoPrefix,
+    FormylPrefix,
+}
+
+pub fn p66_6_1_aldehyde_name_method(name: &str) -> Result<P6661AldehydeNameMethod, String> {
+    match name {
+        "formaldehyde" | "acetaldehyde" | "benzaldehyde" => {
+            Ok(P6661AldehydeNameMethod::RetainedPin)
+        }
+        "furaldehyde" | "phthalaldehyde" | "isophthalaldehyde" | "terephthalaldehyde"
+        | "propionaldehyde" | "succinaldehyde" => Ok(P6661AldehydeNameMethod::RetainedGeneralOnly),
+        _ if name.ends_with("carbaldehyde") => Ok(P6661AldehydeNameMethod::CarbaldehydeSuffix),
+        _ if name.ends_with("al") || name.ends_with("dial") => {
+            Ok(P6661AldehydeNameMethod::AlSuffix)
+        }
+        _ if name.contains("oxo") => Ok(P6661AldehydeNameMethod::OxoPrefix),
+        _ if name.contains("formyl") => Ok(P6661AldehydeNameMethod::FormylPrefix),
+        _ => Err(format!(
+            "P-66.6.1 does not classify aldehyde name `{name}` in the supported method table"
+        )),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6664PolyfunctionalAldehydePrefixClass {
+    Oxo,
+    Hydroxy,
+    Amino,
+    Imino,
+    Formyl,
+}
+
+pub fn p66_6_4_polyfunctional_aldehyde_prefix_class(
+    prefix: &str,
+) -> Result<P6664PolyfunctionalAldehydePrefixClass, String> {
+    match prefix {
+        "oxo" => Ok(P6664PolyfunctionalAldehydePrefixClass::Oxo),
+        "hydroxy" => Ok(P6664PolyfunctionalAldehydePrefixClass::Hydroxy),
+        "amino" => Ok(P6664PolyfunctionalAldehydePrefixClass::Amino),
+        "imino" => Ok(P6664PolyfunctionalAldehydePrefixClass::Imino),
+        "formyl" => Ok(P6664PolyfunctionalAldehydePrefixClass::Formyl),
+        "salicylaldehyde" | "furfural" | "butyraldehyde" => Err(format!(
+            "P-66.6.4 requires systematic aldehyde prefixes, not `{prefix}`"
+        )),
+        _ => Err(format!(
+            "P-66.6.4 does not classify aldehyde-prefix token `{prefix}`"
+        )),
+    }
+}
+
 pub fn p64_2_1_retained_ketone_name_status(
     retained_name: &str,
 ) -> Result<P6421RetainedKetoneName, String> {
