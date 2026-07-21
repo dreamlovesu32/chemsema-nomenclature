@@ -972,6 +972,34 @@
       ]
     },
     {
+      "id": "P-65.1.7.4",
+      "ruleId": "en.iupac2013.p-65.1.7.4",
+      "chapter": "P-6",
+      "section": "P-65.1.7.4",
+      "title": "Systematically named carboxylic acids",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 591,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:7be93dbac25e25835780d9db0628acc5549b25322930125feae0954c638dd208"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_4_systematic_carboxylic_acids_are_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-65.1.2.1",
+        "P-65.1.7.1"
+      ]
+    },
+    {
       "id": "P-65.1.8",
       "ruleId": "en.iupac2013.p-65.1.8",
       "chapter": "P-6",
@@ -1743,6 +1771,19 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "retained-pin",
+        "preferred-name-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_65_1_7_4_systematic_carboxylic_acids_are_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs",
+      "activates": [
+        "P-65.1.7.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "systematic-carboxylic-acid",
         "preferred-name-boundary"
       ]
     },
