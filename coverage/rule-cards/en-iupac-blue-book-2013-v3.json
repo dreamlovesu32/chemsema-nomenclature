@@ -1227,6 +1227,32 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p64.5.1",
+      "section": "P-64.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use oxo or acyl-type prefixes for ketone carbonyl groups when the carbonyl cannot be cited as a suffix or when a senior characteristic group supplies the suffix; keep acetonyl general-only and reject acetonylidene/acetonylidyne as not recommended.",
+      "summaryZh": "当酮羰基不能作后缀或存在更高级特性基团作后缀时，使用 oxo 或酰基类前缀；acetonyl 仅为 general-only，acetonylidene/acetonylidyne 不推荐。",
+      "priorityNotes": "Suffix groups are assigned first; subordinate ketone carbonyls are then expressed as prefixes with the supported priority boundary.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p64.7.1",
+      "section": "P-64.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model ketone, pseudoketone, heterone and chalcogen analogue seniority as =O > =S > =Se > =Te, senior to hydroxy/chalcogen analogues, amines and imines, with prefix routing when a higher-priority suffix group is present.",
+      "summaryZh": "把酮、伪酮、杂酮及硫硒碲类似物的 seniority 建模为 =O > =S > =Se > =Te，并高于羟基/硫硒碲类似物、胺、亚胺；遇到更高级后缀基团时转前缀。",
+      "priorityNotes": "Carbonyl analogue seniority is an ordered chain; a more senior suffix family can still force carbonyl expression as a prefix.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p22.1.1",
       "section": "P-22.1.1",
       "status": "strict-verified",

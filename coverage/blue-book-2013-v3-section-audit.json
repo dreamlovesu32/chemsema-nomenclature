@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 823,
+    "legacyCompletedClaims": 825,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -1401,6 +1401,34 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "substitutive-pin-before-functional-class-ketone"
+    },
+    {
+      "id": "P-64.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        562
+      ],
+      "evidenceRecord": "P-64.5.1",
+      "ruleCardIds": [
+        "en.p64.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ketone-carbonyl-prefix-under-senior-suffix"
+    },
+    {
+      "id": "P-64.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        566
+      ],
+      "evidenceRecord": "P-64.7.1",
+      "ruleCardIds": [
+        "en.p64.7.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "carbonyl-analogue-seniority"
     },
     {
       "id": "P-22.1.1",

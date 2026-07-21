@@ -1193,15 +1193,15 @@
     },
     {
       "id": "P-64.5.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "oxo- prefix mode is implemented only for current mixed-functional cases."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.5.1 ketone carbonyl prefix mode is implemented with oxo/acyl/carbonyl/formyl prefix classification, general-only acetonyl handling, not-recommended acetonylidene/acetonylidyne boundaries, and public acid-plus-ketone roundtrip evidence."
     },
     {
       "id": "P-64.7.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Seniority behavior is implemented only for current oxygen functions."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.7.1 carbonyl seniority is implemented as an ordered =O > =S > =Se > =Te key above hydroxy/chalcogen analogues, amines, and imines, with public prefix/suffix route evidence under a senior acid suffix."
     },
     {
       "id": "P-65.1.1",

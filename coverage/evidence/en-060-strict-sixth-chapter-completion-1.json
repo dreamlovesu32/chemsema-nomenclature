@@ -96,6 +96,97 @@
         "atomOrder": true,
         "bondOrder": true
       }
+    },
+    {
+      "id": "P-64.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        562
+      ],
+      "propositions": [
+        {
+          "id": "p64.5.1.ketone-carbonyl-prefixes-below-suffix-groups",
+          "direction": "both",
+          "implementation": [
+            "p64_5_1_carbonyl_prefix_kind",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p64_5_1_carbonyl_prefix_kind",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_5_1_ketone_carbonyl_prefixes_are_selected_below_suffix_groups"
+      ],
+      "positiveCases": [
+        "3-oxobutanoic-acid-uses-oxo-prefix-below-acid-suffix",
+        "oxo-acyl-carbonyl-formyl-prefix-kinds-classified"
+      ],
+      "negativeCases": [
+        "acetonylidene-and-acetonylidyne-not-recommended",
+        "acetylacetic-acid-not-accepted-as-preferred-name"
+      ],
+      "boundaryCases": [
+        "acetonyl-retained-general-only-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-64.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        566
+      ],
+      "propositions": [
+        {
+          "id": "p64.7.1.carbonyl-analogue-seniority-and-prefix-route",
+          "direction": "both",
+          "implementation": [
+            "p64_7_1_carbonyl_seniority_key",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p64_7_1_carbonyl_seniority_key",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_7_1_carbonyl_seniority_controls_prefix_or_suffix_route"
+      ],
+      "positiveCases": [
+        "oxo-thioxo-selenoxo-telluroxo-seniority-chain",
+        "3-oxobutanoic-acid-prefix-route-under-senior-acid-suffix"
+      ],
+      "negativeCases": [
+        "unknown-carbonyl-seniority-key-rejected"
+      ],
+      "boundaryCases": [
+        "carbonyl-groups-senior-to-hydroxy-amino-imino-but-prefix-under-higher-suffix"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
     }
   ]
 }

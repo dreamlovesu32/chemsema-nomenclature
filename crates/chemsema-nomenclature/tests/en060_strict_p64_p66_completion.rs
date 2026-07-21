@@ -1,6 +1,7 @@
 use chemsema_nomenclature::english::{
     P6421RetainedKetoneStatus, P64221AcyclicKetoneMethod, name_oxygen_compound,
-    p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method, parse_oxygen_name,
+    p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method,
+    p64_5_1_carbonyl_prefix_kind, p64_7_1_carbonyl_seniority_key, parse_oxygen_name,
 };
 use chemsema_nomenclature::rules::rule_record;
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -138,6 +139,136 @@ fn evidence_v2_p_64_2_2_1_acyclic_ketones_prefer_substitutive_one_names() {
         rule_record("en.iupac2013.p-64.2.2.1")
             .unwrap()
             .source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_64_5_1_ketone_carbonyl_prefixes_are_selected_below_suffix_groups() {
+    let section = "P-64.5.1";
+    let _p64_5_1_carbonyl_prefix_kind = p64_5_1_carbonyl_prefix_kind;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    assert_eq!(
+        format!("{:?}", p64_5_1_carbonyl_prefix_kind("oxo").unwrap()),
+        "Oxo"
+    );
+    assert_eq!(
+        format!("{:?}", p64_5_1_carbonyl_prefix_kind("acetyl").unwrap()),
+        "Acyl"
+    );
+    assert_eq!(
+        format!("{:?}", p64_5_1_carbonyl_prefix_kind("acetonyl").unwrap()),
+        "GeneralOnlyAcetonyl"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p64_5_1_carbonyl_prefix_kind("acetonylidene").unwrap()
+        ),
+        "NotRecommended"
+    );
+
+    let graph = parse_smiles("CC(=O)CC(=O)O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "3-oxobutanoic acid");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "acetylacetic acid".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-64.5.1").unwrap().source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_64_7_1_carbonyl_seniority_controls_prefix_or_suffix_route() {
+    let section = "P-64.7.1";
+    let _p64_7_1_carbonyl_seniority_key = p64_7_1_carbonyl_seniority_key;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    assert!(
+        p64_7_1_carbonyl_seniority_key("oxo").unwrap()
+            < p64_7_1_carbonyl_seniority_key("thioxo").unwrap()
+    );
+    assert!(
+        p64_7_1_carbonyl_seniority_key("thioxo").unwrap()
+            < p64_7_1_carbonyl_seniority_key("selenoxo").unwrap()
+    );
+    assert!(
+        p64_7_1_carbonyl_seniority_key("selenoxo").unwrap()
+            < p64_7_1_carbonyl_seniority_key("telluroxo").unwrap()
+    );
+    assert!(
+        p64_7_1_carbonyl_seniority_key("oxo").unwrap()
+            < p64_7_1_carbonyl_seniority_key("hydroxy").unwrap()
+    );
+    assert!(
+        p64_7_1_carbonyl_seniority_key("oxo").unwrap()
+            < p64_7_1_carbonyl_seniority_key("amino").unwrap()
+    );
+    assert!(p64_7_1_carbonyl_seniority_key("madeup").is_err());
+
+    let graph = parse_smiles("CC(=O)CC(=O)O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "3-oxobutanoic acid");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(
+        rule_record("en.iupac2013.p-64.7.1").unwrap().source_section,
         section
     );
 }

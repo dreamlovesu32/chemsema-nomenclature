@@ -744,21 +744,25 @@
       "section": "P-64.5.1",
       "title": "Ketones",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 562,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:9c9762e9-p64.5.1-public-rule-locator"
+          "textHash": "sha256:e66896789bb0b5b9f36d07f22fbadfdf58d3199aefef583b234a80c90ccdd8e1"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p64_5_1_carbonyl_prefix_kind",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_5_1_ketone_prefix_mode"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_5_1_ketone_prefix_mode",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_5_1_ketone_carbonyl_prefixes_are_selected_below_suffix_groups"
       ],
       "dependencies": [
         "P-64.2.2.1"
@@ -771,21 +775,25 @@
       "section": "P-64.7.1",
       "title": "Ketones, pseudoketones and heterones, and their chalcogen analogues",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 566,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:41711129-p64.7.1-public-rule-locator"
+          "textHash": "sha256:19db917719201a96e18353ca728bc6601a04276310a9388a815fd18ed6013ebe"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p64_7_1_carbonyl_seniority_key",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_7_1_carbonyl_seniority"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_7_1_carbonyl_seniority",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_7_1_carbonyl_seniority_controls_prefix_or_suffix_route"
       ],
       "dependencies": [
         "P-64.2.2.1",
@@ -6133,6 +6141,21 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_5_1_ketone_carbonyl_prefixes_are_selected_below_suffix_groups",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-64.5.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "oxo-prefix",
+        "acyl-prefix",
+        "general-only-acetonyl",
+        "not-recommended-boundary"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_7_1_carbonyl_seniority",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
@@ -6142,6 +6165,20 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "priority-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_7_1_carbonyl_seniority_controls_prefix_or_suffix_route",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-64.7.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "carbonyl-analogue-seniority",
+        "prefix-under-senior-suffix",
+        "unknown-key-rejection"
       ]
     },
     {

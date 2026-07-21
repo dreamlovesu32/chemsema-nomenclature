@@ -29,8 +29,10 @@ pub use alkane::name_alkane;
 pub use cyclic::name_hydrocarbon;
 pub use functional::{
     EnglishOxygenNameParseResult, OxygenFunctionClass, P6421RetainedKetoneStatus,
-    P64221AcyclicKetoneMethod, name_organic, name_oxygen_compound,
-    p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method, parse_oxygen_name,
+    P6451CarbonylPrefixKind, P6471CarbonylAnalogueSeniority, P64221AcyclicKetoneMethod,
+    name_organic, name_oxygen_compound, p64_2_1_retained_ketone_name_status,
+    p64_2_2_1_acyclic_ketone_name_method, p64_5_1_carbonyl_prefix_kind,
+    p64_7_1_carbonyl_seniority_key, parse_oxygen_name,
 };
 pub use halogen::{
     EnglishHalogenNameParseResult, name_haloform_retained, name_halogen_compound,

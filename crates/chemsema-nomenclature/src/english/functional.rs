@@ -43,6 +43,58 @@ pub struct P64221AcyclicKetoneName {
     pub functional_class_name: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6451CarbonylPrefixKind {
+    Oxo,
+    Acyl,
+    Carbonyl,
+    Formyl,
+    GeneralOnlyAcetonyl,
+    NotRecommended,
+}
+
+pub fn p64_5_1_carbonyl_prefix_kind(prefix: &str) -> Result<P6451CarbonylPrefixKind, String> {
+    match prefix {
+        "oxo" => Ok(P6451CarbonylPrefixKind::Oxo),
+        "acetyl" | "propanoyl" | "benzoyl" => Ok(P6451CarbonylPrefixKind::Acyl),
+        "carbonyl" => Ok(P6451CarbonylPrefixKind::Carbonyl),
+        "formyl" => Ok(P6451CarbonylPrefixKind::Formyl),
+        "acetonyl" => Ok(P6451CarbonylPrefixKind::GeneralOnlyAcetonyl),
+        "acetonylidene" | "acetonylidyne" => Ok(P6451CarbonylPrefixKind::NotRecommended),
+        _ => Err(format!(
+            "P-64.5.1 does not define `{prefix}` as a ketone carbonyl prefix in the supported table"
+        )),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum P6471CarbonylAnalogueSeniority {
+    Oxo,
+    Thioxo,
+    Selenoxo,
+    Telluroxo,
+    HydroxyOrChalcogenAnalogue,
+    AmineOrImine,
+}
+
+pub fn p64_7_1_carbonyl_seniority_key(
+    group: &str,
+) -> Result<P6471CarbonylAnalogueSeniority, String> {
+    match group {
+        "oxo" | "ketone" => Ok(P6471CarbonylAnalogueSeniority::Oxo),
+        "thioxo" | "thioketone" => Ok(P6471CarbonylAnalogueSeniority::Thioxo),
+        "selenoxo" | "selenoketone" => Ok(P6471CarbonylAnalogueSeniority::Selenoxo),
+        "telluroxo" | "telluroketone" => Ok(P6471CarbonylAnalogueSeniority::Telluroxo),
+        "hydroxy" | "sulfanyl" | "selanyl" | "tellanyl" => {
+            Ok(P6471CarbonylAnalogueSeniority::HydroxyOrChalcogenAnalogue)
+        }
+        "amino" | "imino" => Ok(P6471CarbonylAnalogueSeniority::AmineOrImine),
+        _ => Err(format!(
+            "P-64.7.1 does not define a carbonyl seniority key for `{group}`"
+        )),
+    }
+}
+
 pub fn p64_2_1_retained_ketone_name_status(
     retained_name: &str,
 ) -> Result<P6421RetainedKetoneName, String> {
