@@ -2,6 +2,7 @@ use chemsema_nomenclature::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
     ConformationDescriptorV1, DoubleBondRelationV1, EnhancedStereoKindV1, ExtendedStereoClassV1,
     RadicalState, StereoCarrierV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
+    UnspecifiedStereoDescriptorV1,
 };
 
 fn tetrahedral_graph(prefix: &str, parity: TetrahedralParityV1) -> ChemicalGraphV1 {
@@ -186,6 +187,38 @@ fn typed_stereo_json_wire_shape_is_stable() {
     assert_eq!(encoded["stereo"][0]["relation"], "opposite");
     let decoded: ChemicalGraphV1 = serde_json::from_value(encoded).unwrap();
     assert_eq!(decoded, graph);
+}
+
+#[test]
+fn unspecified_stereo_json_and_identity_are_stable() {
+    let mut left = but_2_ene("left-", DoubleBondRelationV1::Opposite);
+    left.stereo.clear();
+    left.stereo.push(StereoElementV1::Unspecified {
+        id: "left-unknown".into(),
+        descriptor: UnspecifiedStereoDescriptorV1::CapitalXi,
+        carriers: vec![StereoCarrierV1::Bond("left-b2".into())],
+    });
+
+    let encoded = serde_json::to_value(&left).unwrap();
+    assert_eq!(encoded["stereo"][0]["kind"], "unspecified");
+    assert_eq!(encoded["stereo"][0]["descriptor"], "capital-xi");
+    let decoded: ChemicalGraphV1 = serde_json::from_value(encoded).unwrap();
+    assert_eq!(decoded, left);
+
+    let mut right = but_2_ene("right-", DoubleBondRelationV1::Opposite);
+    right.stereo.clear();
+    right.stereo.push(StereoElementV1::Unspecified {
+        id: "right-any-id".into(),
+        descriptor: UnspecifiedStereoDescriptorV1::CapitalXi,
+        carriers: vec![StereoCarrierV1::Bond("right-b2".into())],
+    });
+    assert!(left.is_isomorphic_to(&right).unwrap());
+
+    let mut changed = right.clone();
+    if let StereoElementV1::Unspecified { descriptor, .. } = &mut changed.stereo[0] {
+        *descriptor = UnspecifiedStereoDescriptorV1::LowerXi;
+    }
+    assert!(!left.is_isomorphic_to(&changed).unwrap());
 }
 
 #[test]

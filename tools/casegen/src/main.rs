@@ -1384,6 +1384,7 @@ fn validate_blue_book_coverage() -> Result<(), Box<dyn std::error::Error>> {
     if sha256_file(&pdf)? != catalog.source_sha256.to_ascii_uppercase() {
         return Err("coverage catalog source PDF hash mismatch".into());
     }
+    validate_p9_rule_doc_source_pages(&root)?;
     let overlay_path = root.join("coverage/blue-book-2013-v3-implementation.json");
     let overlay: NormativeImplementationOverlay =
         serde_json::from_reader(BufReader::new(File::open(overlay_path)?))?;
@@ -2502,6 +2503,88 @@ fn validate_rule_activation_db() -> Result<(), Box<dyn std::error::Error>> {
         db.test_activations.len(),
         db.table_inventories.len()
     );
+    Ok(())
+}
+
+fn validate_p9_rule_doc_source_pages(root: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    const P9_START_PAGE: usize = 863;
+    const P9_END_PAGE: usize = 954;
+    let mut checked = 0usize;
+
+    let jsonl_path = root.join("rules/en/iupac-blue-book-2013-v3/rule-docs.jsonl");
+    let jsonl = BufReader::new(File::open(jsonl_path)?);
+    for line in jsonl.lines() {
+        let line = line?;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let value: Value = serde_json::from_str(&line)?;
+        if value["chapter"].as_u64() != Some(9) {
+            continue;
+        }
+        let section = value["section"].as_str().unwrap_or("<missing-section>");
+        let pages = value["source"]["pdfPages"]
+            .as_array()
+            .ok_or_else(|| format!("P-9 rule-doc JSONL lacks pdfPages: {section}"))?;
+        if pages.is_empty() {
+            return Err(format!("P-9 rule-doc JSONL has no pdfPages: {section}").into());
+        }
+        for page in pages {
+            let page = page
+                .as_u64()
+                .ok_or_else(|| format!("P-9 rule-doc JSONL has nonnumeric page: {section}"))?
+                as usize;
+            if !(P9_START_PAGE..=P9_END_PAGE).contains(&page) {
+                return Err(format!(
+                    "P-9 rule-doc JSONL page points outside Chapter P-9 body: {section} -> {page}"
+                )
+                .into());
+            }
+        }
+        checked += 1;
+    }
+
+    let section_dir = root.join("rules/en/iupac-blue-book-2013-v3/sections/P-09");
+    for entry in fs::read_dir(section_dir)? {
+        let path = entry?.path();
+        if path.extension().and_then(|value| value.to_str()) != Some("md") {
+            continue;
+        }
+        let Some(file_name) = path.file_name().and_then(|value| value.to_str()) else {
+            continue;
+        };
+        if file_name == "README.md" {
+            continue;
+        }
+        let source = fs::read_to_string(&path)?;
+        let pages_line = source
+            .lines()
+            .find(|line| line.starts_with("- Source PDF pages:"))
+            .ok_or_else(|| format!("P-9 section rule doc lacks source pages: {file_name}"))?;
+        let page_text = pages_line
+            .strip_prefix("- Source PDF pages:")
+            .expect("checked prefix");
+        let pages = page_text
+            .split(',')
+            .map(str::trim)
+            .map(|part| part.parse::<usize>())
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| format!("P-9 section rule doc has malformed pages: {file_name}"))?;
+        if pages.is_empty() {
+            return Err(format!("P-9 section rule doc has no source pages: {file_name}").into());
+        }
+        for page in pages {
+            if !(P9_START_PAGE..=P9_END_PAGE).contains(&page) {
+                return Err(format!(
+                    "P-9 section rule doc page points outside Chapter P-9 body: {file_name} -> {page}"
+                )
+                .into());
+            }
+        }
+    }
+    if checked != 83 {
+        return Err(format!("P-9 rule-doc JSONL expected 83 leaves, found {checked}").into());
+    }
     Ok(())
 }
 

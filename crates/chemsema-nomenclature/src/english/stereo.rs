@@ -8,7 +8,7 @@ use crate::english::{
 use crate::graph::{
     BondKind, ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1,
     ExtendedStereoClassV1, GraphAssumptionV1, StereoCarrierV1, StereoElementV1, StereoReferenceV1,
-    TetrahedralParityV1,
+    TetrahedralParityV1, UnspecifiedStereoDescriptorV1,
 };
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -55,6 +55,10 @@ enum StereoDescriptor {
     },
     Conformation {
         descriptor: ConformationDescriptorV1,
+    },
+    Unspecified {
+        locant: Option<usize>,
+        descriptor: UnspecifiedStereoDescriptorV1,
     },
 }
 
@@ -372,6 +376,27 @@ fn parse_descriptor_item(item: &str) -> Result<StereoDescriptor, NamingFailure> 
                 },
             })
         }
+        'Ξ' | 'ξ' => {
+            let locant = if head.is_empty() {
+                None
+            } else {
+                let locant = head
+                    .parse::<usize>()
+                    .map_err(|_| invalid("ξ/Ξ descriptor locant must be numeric"))?;
+                if locant == 0 {
+                    return Err(invalid("stereochemical locants are one-based"));
+                }
+                Some(locant)
+            };
+            Ok(StereoDescriptor::Unspecified {
+                locant,
+                descriptor: if last == 'Ξ' {
+                    UnspecifiedStereoDescriptorV1::CapitalXi
+                } else {
+                    UnspecifiedStereoDescriptorV1::LowerXi
+                },
+            })
+        }
         _ => Err(invalid("unsupported stereochemical descriptor")),
     }
     .or_else(|_| {
@@ -433,6 +458,17 @@ fn apply_descriptor(
                 id: format!("stereo-conformation-{:?}", descriptor),
                 descriptor: *descriptor,
                 carriers: conformation_carriers(graph, *descriptor)?,
+            });
+        }
+        StereoDescriptor::Unspecified { locant, descriptor } => {
+            graph.stereo.push(StereoElementV1::Unspecified {
+                id: format!(
+                    "stereo-unspecified-{}-{:?}",
+                    locant.unwrap_or(0),
+                    descriptor
+                ),
+                descriptor: *descriptor,
+                carriers: unspecified_carriers(graph, *locant, *descriptor)?,
             });
         }
     }
@@ -528,6 +564,16 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
                     descriptor: *descriptor,
                 });
             }
+            StereoElementV1::Unspecified {
+                descriptor,
+                carriers,
+                ..
+            } => {
+                descriptors.push(StereoDescriptor::Unspecified {
+                    locant: unspecified_locant(graph, carriers)?,
+                    descriptor: *descriptor,
+                });
+            }
         }
     }
     descriptors.sort_by_key(|descriptor| match descriptor {
@@ -541,6 +587,9 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
             (2, *class as u8 as usize, descriptor.as_bytes()[0])
         }
         StereoDescriptor::Conformation { descriptor } => (3, *descriptor as u8 as usize, 0),
+        StereoDescriptor::Unspecified { locant, descriptor } => {
+            (4, locant.unwrap_or(usize::MAX), *descriptor as u8)
+        }
     });
     Ok(descriptors)
 }
@@ -572,6 +621,19 @@ impl StereoDescriptor {
             } => descriptor.render().into(),
             StereoDescriptor::Extended { descriptor, .. } => descriptor.clone(),
             StereoDescriptor::Conformation { descriptor } => descriptor.render().into(),
+            StereoDescriptor::Unspecified { locant, descriptor } => locant
+                .map(|locant| format!("{locant}{}", descriptor.render()))
+                .unwrap_or_else(|| descriptor.render().into()),
+        }
+    }
+}
+
+impl UnspecifiedStereoDescriptorV1 {
+    fn render(self) -> &'static str {
+        match self {
+            UnspecifiedStereoDescriptorV1::LowerXi => "ξ",
+            UnspecifiedStereoDescriptorV1::CapitalXi => "Ξ",
+            UnspecifiedStereoDescriptorV1::Wavy => "Ξ",
         }
     }
 }
@@ -811,6 +873,57 @@ fn conformation_carriers(
         }
     }
     Ok(carriers)
+}
+
+fn unspecified_carriers(
+    graph: &ChemicalGraphV1,
+    locant: Option<usize>,
+    descriptor: UnspecifiedStereoDescriptorV1,
+) -> Result<Vec<StereoCarrierV1>, NamingFailure> {
+    if matches!(
+        descriptor,
+        UnspecifiedStereoDescriptorV1::CapitalXi | UnspecifiedStereoDescriptorV1::Wavy
+    ) {
+        if let Ok((bond, _, _)) = double_bond_for_locant(graph, locant) {
+            return Ok(vec![StereoCarrierV1::Bond(bond)]);
+        }
+    }
+    let center = atom_id_for_optional_carbon_locant(graph, locant)
+        .ok_or_else(|| invalid("ξ/Ξ descriptor locant is outside the carbon skeleton"))?;
+    Ok(vec![StereoCarrierV1::Atom(center)])
+}
+
+fn unspecified_locant(
+    graph: &ChemicalGraphV1,
+    carriers: &[StereoCarrierV1],
+) -> Result<Option<usize>, NamingFailure> {
+    let carbon_locants = carbon_locant_map(graph);
+    let bond_by_id = graph
+        .bonds
+        .iter()
+        .map(|bond| (bond.id.as_str(), bond))
+        .collect::<HashMap<_, _>>();
+    for carrier in carriers {
+        match carrier {
+            StereoCarrierV1::Atom(atom) => {
+                return Ok(carbon_locants.get(atom.as_str()).copied());
+            }
+            StereoCarrierV1::Bond(bond) => {
+                let bond = bond_by_id
+                    .get(bond.as_str())
+                    .ok_or_else(|| invalid("unspecified stereo references a missing bond"))?;
+                let Some(left) = carbon_locants.get(bond.atoms[0].as_str()).copied() else {
+                    return Ok(None);
+                };
+                let Some(right) = carbon_locants.get(bond.atoms[1].as_str()).copied() else {
+                    return Ok(None);
+                };
+                return Ok(Some(left.min(right)));
+            }
+            _ => {}
+        }
+    }
+    Ok(None)
 }
 
 fn insert_p94_decisions(decisions: &mut Vec<RuleDecision>, graph: &ChemicalGraphV1) {
@@ -1449,7 +1562,8 @@ fn path_score(
             }
             StereoElementV1::EnhancedGroup { .. }
             | StereoElementV1::Extended { .. }
-            | StereoElementV1::Conformation { .. } => {}
+            | StereoElementV1::Conformation { .. }
+            | StereoElementV1::Unspecified { .. } => {}
         }
     }
     stereo_locants.sort_unstable();

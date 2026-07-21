@@ -6,6 +6,7 @@ use chemsema_nomenclature::english::{
 use chemsema_nomenclature::graph::{
     ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
     StereoCarrierV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
+    UnspecifiedStereoDescriptorV1,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
@@ -119,7 +120,8 @@ fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
             }
             StereoElementV1::EnhancedGroup { .. } => {}
             StereoElementV1::Extended { carriers, .. }
-            | StereoElementV1::Conformation { carriers, .. } => {
+            | StereoElementV1::Conformation { carriers, .. }
+            | StereoElementV1::Unspecified { carriers, .. } => {
                 for carrier in carriers {
                     remap_carrier(carrier, &atom_mapping, &bond_mapping);
                 }
@@ -451,6 +453,75 @@ fn p91_3_rejects_descriptor_that_does_not_match_the_host_graph() {
             kind: Some(NameKind::Preferred),
         })
         .is_err()
+    );
+}
+
+#[test]
+fn p91_unknown_capital_xi_descriptor_roundtrips_as_unspecified_graph_stereo() {
+    let expected = "(2Ξ)-but-2-ene";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Unspecified {
+            descriptor: UnspecifiedStereoDescriptorV1::CapitalXi,
+            carriers,
+            ..
+        } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::Bond(_)))
+    )));
+    assert!(
+        parsed
+            .graph
+            .assumptions
+            .iter()
+            .all(|assumption| !assumption.code.contains("fixture"))
+    );
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&parsed.graph), &options())
+            .unwrap()
+            .name,
+        expected
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(0Ξ)-but-2-ene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn p91_unknown_lower_xi_descriptor_uses_atom_carrier() {
+    let expected = "(2ξ)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Unspecified {
+            descriptor: UnspecifiedStereoDescriptorV1::LowerXi,
+            carriers,
+            ..
+        } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::Atom(_)))
+    )));
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
     );
 }
 

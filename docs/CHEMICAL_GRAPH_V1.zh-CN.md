@@ -135,6 +135,11 @@ pub enum StereoElementV1 {
         descriptor: ConformationDescriptorV1,
         carriers: Vec<StereoCarrierV1>,
     },
+    Unspecified {
+        id: StereoElementId,
+        descriptor: UnspecifiedStereoDescriptorV1,
+        carriers: Vec<StereoCarrierV1>,
+    },
 }
 ```
 
@@ -156,6 +161,11 @@ double-bond duplicate-atom carrier，或共轭双键对 carrier，并参与
 `validate`、JSON 往返和图同构。不得把 P-9 构型或构象只写入 `assumptions`，也不得把书写好的
 stereodescriptor 字符串当作唯一结构身份。当前未由这些正式变体覆盖的立体单元仍返回
 `unsupported`，不得复用现有变体猜测表达。
+
+P-91 图形表示和未知构型使用 `Unspecified`，不是绘图坐标。`CapitalXi` 对应 `Ξ`，
+用于未知或未指定的 capitalized CIP 类描述符（例如 E/Z/R/S 类）；`LowerXi` 对应 `ξ`，
+用于 lower-case CIP 类；`Wavy` 表示由波浪线输入得到的未知构型状态。其 carrier 必须指向
+对应的原子、键或其他正式 carrier，不能只保留“画了一条波浪线”的样式标记。
 
 ### 3.4 组分
 

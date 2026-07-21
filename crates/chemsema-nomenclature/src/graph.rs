@@ -90,6 +90,11 @@ pub enum StereoElementV1 {
         descriptor: ConformationDescriptorV1,
         carriers: Vec<StereoCarrierV1>,
     },
+    Unspecified {
+        id: String,
+        descriptor: UnspecifiedStereoDescriptorV1,
+        carriers: Vec<StereoCarrierV1>,
+    },
 }
 
 impl StereoElementV1 {
@@ -99,7 +104,8 @@ impl StereoElementV1 {
             | Self::DoubleBond { id, .. }
             | Self::EnhancedGroup { id, .. }
             | Self::Extended { id, .. }
-            | Self::Conformation { id, .. } => id,
+            | Self::Conformation { id, .. }
+            | Self::Unspecified { id, .. } => id,
         }
     }
 }
@@ -172,6 +178,14 @@ pub enum ConformationDescriptorV1 {
     Tub,
     In,
     Out,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum UnspecifiedStereoDescriptorV1 {
+    LowerXi,
+    CapitalXi,
+    Wavy,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -405,6 +419,9 @@ impl IndexedGraph {
                     validate_stereo_carriers(id, carriers, &by_id, &bonds_by_id)?;
                 }
                 StereoElementV1::Conformation { id, carriers, .. } => {
+                    validate_stereo_carriers(id, carriers, &by_id, &bonds_by_id)?;
+                }
+                StereoElementV1::Unspecified { id, carriers, .. } => {
                     validate_stereo_carriers(id, carriers, &by_id, &bonds_by_id)?;
                 }
             }
@@ -813,6 +830,18 @@ where
                     .collect::<Vec<_>>();
                 carriers.sort();
                 Some(format!("C:{descriptor:?}:{carriers:?}"))
+            }
+            StereoElementV1::Unspecified {
+                descriptor,
+                carriers,
+                ..
+            } => {
+                let mut carriers = carriers
+                    .iter()
+                    .map(|carrier| carrier_signature(carrier, graph, atom))
+                    .collect::<Vec<_>>();
+                carriers.sort();
+                Some(format!("U:{descriptor:?}:{carriers:?}"))
             }
         };
         if let Some(signature) = signature {
