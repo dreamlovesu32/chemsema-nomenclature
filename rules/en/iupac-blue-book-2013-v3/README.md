@@ -18,9 +18,8 @@ Generated at: `2026-07-21`
 
 ## Status counts
 
-- `draft-from-raw`: 31
-- `draft-heading-only`: 249
-- `draft-needs-boundary-review`: 22
+- `draft-from-raw`: 261
+- `draft-needs-boundary-review`: 41
 - `strict-verified-existing-card`: 796
 
 ## Family counts
@@ -44,7 +43,7 @@ surface for implementation. A card becomes strict only after section-specific
 predicates, priority, conflicts, generated tests, and bidirectional
 `ChemicalGraphV1` behavior are reviewed and promoted to the evidence ledger.
 
-Fallback-boundary cards: 402. These should be audited
+Fallback-boundary cards: 188. These should be audited
 before rule promotion because the PDF text boundary was not a clean heading match.
 
 ## Structure lookup summary

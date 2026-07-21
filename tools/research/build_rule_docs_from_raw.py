@@ -173,7 +173,8 @@ def status_from_meta(card: dict[str, Any] | None, source_meta: dict[str, Any], e
         return "strict-verified-existing-card"
     if source_meta["rawSourceStatus"] == "missing":
         return "missing-raw-source"
-    if source_meta.get("boundaryConfidence") != "heading-match":
+    boundary = str(source_meta.get("boundaryConfidence") or "")
+    if not boundary.startswith("heading-match"):
         return "draft-needs-boundary-review"
     if source_meta.get("sourceTextChars", 0) < 120 and examples["exampleCandidates"] == 0:
         return "draft-heading-only"
@@ -214,9 +215,17 @@ def build() -> dict[str, Any]:
     existing_cards = {c.get("section"): c for c in rule_cards_db.get("cards", [])}
     leaves = [s for s in sections_db["sections"] if s.get("leaf")]
 
+    preserved_section_readmes: dict[Path, str] = {}
+    sections_root = OUT_ROOT / "sections"
+    if sections_root.exists():
+        for readme in sections_root.rglob("README.md"):
+            preserved_section_readmes[readme.relative_to(OUT_ROOT)] = readme.read_text(encoding="utf-8")
+
     if OUT_ROOT.exists():
         shutil.rmtree(OUT_ROOT)
     (OUT_ROOT / "sections").mkdir(parents=True, exist_ok=True)
+    for rel_path, text in preserved_section_readmes.items():
+        write_text(OUT_ROOT / rel_path, text)
 
     built: list[BuiltCard] = []
     today = date.today().isoformat()
@@ -334,7 +343,7 @@ def build() -> dict[str, Any]:
         r = item.record
         status_counts[r["status"]] = status_counts.get(r["status"], 0) + 1
         family_counts[r["family"]] = family_counts.get(r["family"], 0) + 1
-        if r["source"]["boundaryConfidence"] != "heading-match":
+        if not str(r["source"]["boundaryConfidence"]).startswith("heading-match"):
             fallback_count += 1
 
     db = {

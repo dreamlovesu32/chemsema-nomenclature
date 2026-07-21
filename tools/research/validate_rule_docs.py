@@ -48,6 +48,9 @@ def main() -> None:
         errors.append(f"extra records: {extra[:10]}")
 
     md_missing = []
+    short_sources = []
+    bad_source_status = []
+    bad_extract_manifest = []
     for card in index.get("cards", []):
         md = OUT_ROOT / card["markdown"]
         if not md.exists():
@@ -60,6 +63,38 @@ def main() -> None:
             errors.append(f"raw-cache status leaked into {md}")
     if md_missing:
         errors.append(f"missing markdown cards: {md_missing[:10]}")
+
+    for record in records:
+        source = record.get("source", {})
+        source_chars = int(source.get("rawSourceTextChars") or 0)
+        heading_only_limit = len(f"{record.get('section', '')} {record.get('title', '')}") + 40
+        if source_chars <= heading_only_limit:
+            short_sources.append(
+                f"{record.get('section')} chars={source_chars} limit={heading_only_limit}"
+            )
+        if record.get("status") in {"missing-raw-source", "draft-heading-only"}:
+            bad_source_status.append(f"{record.get('section')} status={record.get('status')}")
+    if short_sources:
+        errors.append(f"heading-only or empty source extracts: {short_sources[:20]}")
+    if bad_source_status:
+        errors.append(f"bad source statuses: {bad_source_status[:20]}")
+
+    raw_manifest = ROOT / "research" / "raw" / "en-bluebook-2013-v3" / "source-extraction-manifest.json"
+    if raw_manifest.exists():
+        manifest = load_json(raw_manifest)
+        counts = manifest.get("statusCounts", {})
+        if counts.get("missing", 0):
+            bad_extract_manifest.append(f"missing={counts.get('missing')}")
+        if counts.get("suspicious-heading-only", 0):
+            bad_extract_manifest.append(
+                f"suspicious-heading-only={counts.get('suspicious-heading-only')}"
+            )
+        if manifest.get("sectionCount") != len(leaves):
+            bad_extract_manifest.append(
+                f"manifest sectionCount {manifest.get('sectionCount')} != leaf count {len(leaves)}"
+            )
+    if bad_extract_manifest:
+        errors.append(f"raw extraction manifest is incomplete: {bad_extract_manifest}")
 
     if errors:
         print(json.dumps({"ok": False, "errors": errors}, ensure_ascii=False, indent=2))
