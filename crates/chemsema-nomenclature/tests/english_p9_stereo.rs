@@ -1,7 +1,8 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    P9StereoSectionRule, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
+    P9StereoSectionRule, P9121DescriptorSystem, P9121XiReplacementClass,
+    p_91_2_1_recommended_stereodescriptors, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
 };
 use chemsema_nomenclature::graph::{
     ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
@@ -589,6 +590,117 @@ fn evidence_v2_p_91_1_graphical_representation_maps_to_graph_stereo() {
             kind: Some(NameKind::Preferred),
         })
         .is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_91_2_1_recommended_stereodescriptor_inventory_and_public_use() {
+    let section = "P-91.2.1";
+    assert_eq!(section, "P-91.2.1");
+    let inventory = p_91_2_1_recommended_stereodescriptors();
+    assert_eq!(inventory.len(), 42);
+    for required in [
+        "R",
+        "S",
+        "r",
+        "s",
+        "M",
+        "P",
+        "m",
+        "p",
+        "seqCis",
+        "seqTrans",
+        "rel",
+        "rac",
+        "Ra",
+        "Sa",
+        "Rp",
+        "Sp",
+        "ra",
+        "sa",
+        "rp",
+        "sp",
+        "E",
+        "Z",
+        "A",
+        "C",
+        "cis",
+        "trans",
+        "endo",
+        "exo",
+        "syn",
+        "anti",
+        "D",
+        "L",
+        "erythro",
+        "threo",
+        "α",
+        "β",
+        "all-E",
+        "all-trans",
+        "meso",
+        "ambo",
+        "ξ",
+        "Ξ",
+    ] {
+        assert!(
+            inventory.iter().any(|entry| entry.symbol == required),
+            "missing P-91.2.1 descriptor {required}"
+        );
+    }
+
+    let capital_xi = inventory.iter().find(|entry| entry.symbol == "Ξ").unwrap();
+    assert_eq!(
+        capital_xi.xi_replacement,
+        P9121XiReplacementClass::ReplacesCapitalizedCip
+    );
+    assert!(capital_xi.preferred_pin);
+
+    let lower_xi = inventory.iter().find(|entry| entry.symbol == "ξ").unwrap();
+    assert_eq!(
+        lower_xi.xi_replacement,
+        P9121XiReplacementClass::ReplacesNoncapitalizedCip
+    );
+    assert!(matches!(
+        lower_xi.system,
+        P9121DescriptorSystem::UnknownOrUnspecified
+    ));
+
+    for expected in ["(2R)-pentan-2-ol", "(2Ξ)-but-2-ene"] {
+        let parsed = name_to_structure(&NameInput {
+            name: expected.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "P-91.2.1 missing from parse trace for {expected}: {:?}",
+            parsed.decisions
+        );
+        let named = structure_to_name(&parsed.graph, &options()).unwrap();
+        assert_eq!(named.name, expected);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "P-91.2.1 missing from naming trace for {expected}: {:?}",
+            named.decisions
+        );
+    }
+
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(RS)-pentan-2-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err(),
+        "P-91.2.1 prefers rac over RS/SR spellings"
     );
 }
 

@@ -1,0 +1,53 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-064-strict-ninth-chapter-p91-recommended-descriptors-1",
+  "records": [
+    {
+      "id": "P-91.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        864,
+        865
+      ],
+      "propositions": [
+        {
+          "id": "p91_2_1.recommended-stereodescriptor-inventory-and-xi-routing",
+          "direction": "both",
+          "implementation": [
+            "p_91_2_1_recommended_stereodescriptors",
+            "P9121XiReplacementClass",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure",
+        "p_91_2_1_recommended_stereodescriptors"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_1_recommended_stereodescriptor_inventory_and_public_use"
+      ],
+      "positiveCases": [
+        "p-91.2.1-all-42-recommended-stereodescriptor-inventory-entries-present",
+        "p-91.2.1-(2r)-pentan-2-ol-recommended-r-descriptor-public-roundtrip",
+        "p-91.2.1-(2xi)-but-2-ene-capital-xi-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-91.2.1-rs-racemate-spelling-rejected-in-favor-of-rac"
+      ],
+      "boundaryCases": [
+        "p-91.2.1-natural-product-descriptors-inventory-only-until-p10-structure-apis",
+        "p-91.2.1-lower-xi-and-capital-xi-have-distinct-replacement-classes"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

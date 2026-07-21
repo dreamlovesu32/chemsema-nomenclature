@@ -3,78 +3,8 @@
   "id": "en-l4-26",
   "records": [
     {
-      "id": "P-93.3.1",
-      "order": 501,
-      "title": "General methodology",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_93_3_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-93.3.1 as a stereochemical-specification leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-93.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-93.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-93.3.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-93.3.2",
-      "order": 502,
+      "order": 501,
       "title": "Polyhedral symbols",
       "chapter": 9,
       "sourcePdfPages": [
@@ -144,7 +74,7 @@
     },
     {
       "id": "P-93.3.3.1",
-      "order": 503,
+      "order": 502,
       "title": "General methodology",
       "chapter": 9,
       "sourcePdfPages": [
@@ -214,7 +144,7 @@
     },
     {
       "id": "P-93.3.3.2",
-      "order": 504,
+      "order": 503,
       "title": "Trigonal pyramid",
       "chapter": 9,
       "sourcePdfPages": [
@@ -284,7 +214,7 @@
     },
     {
       "id": "P-93.3.3.3",
-      "order": 505,
+      "order": 504,
       "title": "T-shape systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -354,7 +284,7 @@
     },
     {
       "id": "P-93.3.3.4",
-      "order": 506,
+      "order": 505,
       "title": "See-saw systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -424,7 +354,7 @@
     },
     {
       "id": "P-93.3.3.5",
-      "order": 507,
+      "order": 506,
       "title": "Trigonal bipyramid",
       "chapter": 9,
       "sourcePdfPages": [
@@ -494,7 +424,7 @@
     },
     {
       "id": "P-93.3.3.6",
-      "order": 508,
+      "order": 507,
       "title": "Square pyramid",
       "chapter": 9,
       "sourcePdfPages": [
@@ -564,7 +494,7 @@
     },
     {
       "id": "P-93.3.3.7",
-      "order": 509,
+      "order": 508,
       "title": "Octahedron",
       "chapter": 9,
       "sourcePdfPages": [
@@ -634,7 +564,7 @@
     },
     {
       "id": "P-93.3.4.1",
-      "order": 510,
+      "order": 509,
       "title": "The chirality symbols ‘R/S’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -704,7 +634,7 @@
     },
     {
       "id": "P-93.3.4.2",
-      "order": 511,
+      "order": 510,
       "title": "The chirality symbols ‘A’ and ‘C’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -774,7 +704,7 @@
     },
     {
       "id": "P-93.4.1",
-      "order": 512,
+      "order": 511,
       "title": "Specification of stereogenic centers",
       "chapter": 9,
       "sourcePdfPages": [
@@ -844,7 +774,7 @@
     },
     {
       "id": "P-93.4.2",
-      "order": 513,
+      "order": 512,
       "title": "Specification of configuration for double bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -914,7 +844,7 @@
     },
     {
       "id": "P-93.5.0",
-      "order": 514,
+      "order": 513,
       "title": "Introduction",
       "chapter": 9,
       "sourcePdfPages": [
@@ -984,7 +914,7 @@
     },
     {
       "id": "P-93.5.1.1",
-      "order": 515,
+      "order": 514,
       "title": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -1054,7 +984,7 @@
     },
     {
       "id": "P-93.5.1.2",
-      "order": 516,
+      "order": 515,
       "title": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -1124,7 +1054,7 @@
     },
     {
       "id": "P-93.5.1.3",
-      "order": 517,
+      "order": 516,
       "title": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -1194,7 +1124,7 @@
     },
     {
       "id": "P-93.5.1.4",
-      "order": 518,
+      "order": 517,
       "title": "Unsaturated alicyclic compounds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -1264,7 +1194,7 @@
     },
     {
       "id": "P-93.5.2.1",
-      "order": 519,
+      "order": 518,
       "title": "Specification of stereogenic centers by CIP stereodescriptors",
       "chapter": 9,
       "sourcePdfPages": [
@@ -1334,7 +1264,7 @@
     },
     {
       "id": "P-93.5.2.2",
-      "order": 520,
+      "order": 519,
       "title": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’)",
       "chapter": 9,
       "sourcePdfPages": [
@@ -1373,6 +1303,76 @@
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
             "sourceSection": "P-93.5.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-93.5.2.3",
+      "order": 520,
+      "title": "Specification of double bonds",
+      "chapter": 9,
+      "sourcePdfPages": [
+        32
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_93_5_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-93.5.2.3 as a stereochemical-specification leaf concerning Specification of double bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-93.5.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-93.5.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-93.5.2.3",
             "traceRequired": true
           }
         ],

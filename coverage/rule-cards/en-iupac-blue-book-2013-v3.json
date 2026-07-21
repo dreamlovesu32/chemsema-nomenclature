@@ -11185,6 +11185,19 @@
       "conflictNotes": "No source conflict recorded; graphical wavy input is represented in graph state and canonicalized to the supported unspecified name descriptor, while literal unsupported name descriptors are rejected."
     },
     {
+      "id": "en.iupac2013.p-91.2.1",
+      "section": "P-91.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Maintain the P-91.2.1 recommended stereodescriptor inventory as typed data: CIP preferred descriptors, other substitutive descriptors, natural-product boundary descriptors, rac/rel preferences, reflection behavior, and lower/capital xi replacement classes.",
+      "summaryZh": "把 P-91.2.1 的推荐立体描述符做成类型化清单：区分 CIP 推荐、取代命名描述符、天然产物边界、rac/rel 优先、镜像反变属性和 ξ/Ξ 替代类别。",
+      "priorityNotes": "rac is preferred to RS/SR, rel with R/S is preferred to R*/S*, lower xi replaces noncapitalized CIP descriptor families, and capital Xi replaces capitalized CIP descriptor families.",
+      "conflictNotes": "No source conflict recorded; natural-product descriptors are inventoried here but structure support remains owned by Chapter P-10 leaves."
+    },
+    {
       "id": "en.iupac2013.p-94.1",
       "section": "P-94.1",
       "status": "strict-verified",

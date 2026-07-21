@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 865,
+    "legacyCompletedClaims": 866,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12388,6 +12388,21 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p91-graphical-stereo-input-semantics"
+    },
+    {
+      "id": "P-91.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        864,
+        865
+      ],
+      "evidenceRecord": "P-91.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-91.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p91-recommended-stereodescriptor-inventory-and-xi-routing"
     },
     {
       "id": "P-94.1",

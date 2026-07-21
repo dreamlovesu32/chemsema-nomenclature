@@ -5284,6 +5284,12 @@
       "note": "Graphical stereochemical representation is stored as first-class ChemicalGraphV1 stereo semantics, including specified tetrahedral configuration and unspecified/wavy graphical carriers, then roundtrips through public naming APIs. Evidence-v2: en-063-strict-ninth-chapter-p91-graphical-1."
     },
     {
+      "id": "P-91.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Recommended stereodescriptors are represented by a typed P-91.2.1 inventory with descriptor system, PIN recommendation, reflection behavior, and xi-replacement class, plus representative public ChemicalGraphV1 roundtrips for supported R and capital-Xi descriptor paths. Evidence-v2: en-064-strict-ninth-chapter-p91-recommended-descriptors-1."
+    },
+    {
       "id": "P-94.1",
       "structureToName": "verified",
       "nameToStructure": "verified",

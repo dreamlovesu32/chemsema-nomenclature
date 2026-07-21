@@ -76,6 +76,376 @@ enum EzDescriptor {
 
 const RACEMATE_ASSUMPTION: &str = "iupac-p9-racemate";
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum P9121DescriptorSystem {
+    CipPreferred,
+    GeneralNomenclature,
+    SubstitutivePreferred,
+    SubstitutiveGeneral,
+    NaturalProduct,
+    UnknownOrUnspecified,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum P9121XiReplacementClass {
+    NotXi,
+    ReplacesNoncapitalizedCip,
+    ReplacesCapitalizedCip,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9121RecommendedStereodescriptor {
+    pub symbol: &'static str,
+    pub system: P9121DescriptorSystem,
+    pub preferred_pin: bool,
+    pub reflection_variant: Option<bool>,
+    pub xi_replacement: P9121XiReplacementClass,
+    pub scope_note: &'static str,
+}
+
+pub const P9121_RECOMMENDED_STEREODESCRIPTORS: &[P9121RecommendedStereodescriptor] = &[
+    P9121RecommendedStereodescriptor {
+        symbol: "R",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "absolute tetracoordinate chirality center",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "S",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "absolute tetracoordinate chirality center",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "r",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesNoncapitalizedCip,
+        scope_note: "absolute pseudoasymmetric center",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "s",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesNoncapitalizedCip,
+        scope_note: "absolute pseudoasymmetric center",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "M",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "absolute axial or planar helicity",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "P",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "absolute axial or planar helicity",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "m",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesNoncapitalizedCip,
+        scope_note: "pseudoasymmetric axial or planar helicity",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "p",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesNoncapitalizedCip,
+        scope_note: "pseudoasymmetric axial or planar helicity",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "seqCis",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "enantiomorphic double bond",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "seqTrans",
+        system: P9121DescriptorSystem::CipPreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "enantiomorphic double bond",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "rel",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: true,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "relative configuration with R or S",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "rac",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: true,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "racemate descriptor preferred to RS/SR spelling",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "Ra",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general axial chirality descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "Sa",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general axial chirality descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "Rp",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general planar chirality descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "Sp",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general planar chirality descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "ra",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general pseudoasymmetric axis descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "sa",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general pseudoasymmetric axis descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "rp",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general pseudoasymmetric plane descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "sp",
+        system: P9121DescriptorSystem::GeneralNomenclature,
+        preferred_pin: false,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general pseudoasymmetric plane descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "E",
+        system: P9121DescriptorSystem::SubstitutivePreferred,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "diastereomorphic alkene, cumulene, oxime, or related double bond",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "Z",
+        system: P9121DescriptorSystem::SubstitutivePreferred,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "diastereomorphic alkene, cumulene, oxime, or related double bond",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "A",
+        system: P9121DescriptorSystem::SubstitutivePreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "pentacoordinate or hexacoordinate stereogenic center",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "C",
+        system: P9121DescriptorSystem::SubstitutivePreferred,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "pentacoordinate or hexacoordinate stereogenic center",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "cis",
+        system: P9121DescriptorSystem::SubstitutiveGeneral,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general double-bond or alicyclic relative configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "trans",
+        system: P9121DescriptorSystem::SubstitutiveGeneral,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "general double-bond or alicyclic relative configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "endo",
+        system: P9121DescriptorSystem::SubstitutiveGeneral,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "selected von Baeyer relative configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "exo",
+        system: P9121DescriptorSystem::SubstitutiveGeneral,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "selected von Baeyer relative configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "syn",
+        system: P9121DescriptorSystem::SubstitutiveGeneral,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "selected von Baeyer relative configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "anti",
+        system: P9121DescriptorSystem::SubstitutiveGeneral,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "selected von Baeyer relative configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "D",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "carbohydrates, amino acids, peptides, and cyclitols",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "L",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "carbohydrates, amino acids, peptides, and cyclitols",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "erythro",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "carbohydrate systematic nomenclature",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "threo",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "carbohydrate systematic nomenclature",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "α",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "natural product absolute configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "β",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "natural product absolute configuration",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "all-E",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "carotenoids and related natural products",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "all-trans",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "carotenoids and related natural products",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "meso",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "symmetrical optically inactive carbohydrate cases",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "ambo",
+        system: P9121DescriptorSystem::NaturalProduct,
+        preferred_pin: false,
+        reflection_variant: None,
+        xi_replacement: P9121XiReplacementClass::NotXi,
+        scope_note: "diastereoisomer formation in natural-product related contexts",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "ξ",
+        system: P9121DescriptorSystem::UnknownOrUnspecified,
+        preferred_pin: true,
+        reflection_variant: Some(false),
+        xi_replacement: P9121XiReplacementClass::ReplacesNoncapitalizedCip,
+        scope_note: "unknown or deliberately unspecified noncapitalized CIP descriptor",
+    },
+    P9121RecommendedStereodescriptor {
+        symbol: "Ξ",
+        system: P9121DescriptorSystem::UnknownOrUnspecified,
+        preferred_pin: true,
+        reflection_variant: Some(true),
+        xi_replacement: P9121XiReplacementClass::ReplacesCapitalizedCip,
+        scope_note: "unknown or deliberately unspecified capitalized CIP descriptor",
+    },
+];
+
+pub fn p_91_2_1_recommended_stereodescriptors() -> &'static [P9121RecommendedStereodescriptor] {
+    P9121_RECOMMENDED_STEREODESCRIPTORS
+}
+
 pub fn p9_stereo_rule_for_section(section: &str) -> Result<P9StereoSectionRule, NamingFailure> {
     Ok(p9_stereo_rule_analysis(section)?.rule)
 }
@@ -158,6 +528,16 @@ pub fn name_stereochemical_compound(
     decisions.insert(
         1,
         RuleDecision {
+            rule_id: "en.iupac2013.p-91.2.1".into(),
+            source_section: "P-91.2.1".into(),
+            summary:
+                "selected stereodescriptors from the P-91.2.1 recommended descriptor inventory"
+                    .into(),
+        },
+    );
+    decisions.insert(
+        2,
+        RuleDecision {
             rule_id: "en.iupac2013.p-92.1.6".into(),
             source_section: "P-92.1.6".into(),
             summary: "ranked stereochemical ligands with the implemented CIP sequence-rule subset"
@@ -166,7 +546,7 @@ pub fn name_stereochemical_compound(
     );
     if racemate {
         decisions.insert(
-            2,
+            3,
             RuleDecision {
                 rule_id: "en.iupac2013.p-93.1.3".into(),
                 source_section: "P-93.1.3".into(),
@@ -224,6 +604,16 @@ pub fn parse_stereochemical_name(
     parsed.decisions.insert(
         1,
         RuleDecision {
+            rule_id: "en.iupac2013.p-91.2.1".into(),
+            source_section: "P-91.2.1".into(),
+            summary:
+                "recognized stereodescriptors against the P-91.2.1 recommended descriptor inventory"
+                    .into(),
+        },
+    );
+    parsed.decisions.insert(
+        2,
+        RuleDecision {
             rule_id: "en.iupac2013.p-92.1.6".into(),
             source_section: "P-92.1.6".into(),
             summary: "ranked stereochemical ligands with the implemented CIP sequence-rule subset"
@@ -232,7 +622,7 @@ pub fn parse_stereochemical_name(
     );
     if racemate {
         parsed.decisions.insert(
-            2,
+            3,
             RuleDecision {
                 rule_id: "en.iupac2013.p-93.1.3".into(),
                 source_section: "P-93.1.3".into(),

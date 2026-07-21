@@ -16,8 +16,8 @@
     "emptyExampleJson": []
   },
   "phase1SourceLocation": 1098,
-  "strictEvidenceV2Complete": 840,
-  "strictEvidenceV2Missing": 258,
+  "strictEvidenceV2Complete": 841,
+  "strictEvidenceV2Missing": 257,
   "strictAttemptRecords": 302,
   "nonCompletionPublicFixtureAnchors": 237,
   "unaccountedAfterThisAudit": [],
@@ -242,9 +242,9 @@
       "phase1": 83,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 6,
-      "strictEvidenceV2Missing": 77,
-      "strictAttemptRecords": 77,
+      "strictEvidenceV2Complete": 7,
+      "strictEvidenceV2Missing": 76,
+      "strictAttemptRecords": 76,
       "nonCompletionPublicFixtureAnchors": 36,
       "unaccountedAfterThisAudit": 0,
       "maturity": {
@@ -253,9 +253,9 @@
         "L2": 83,
         "L3": 83,
         "L4": 83,
-        "L5": 6,
-        "L6": 6,
-        "L7": 6
+        "L5": 7,
+        "L6": 7,
+        "L7": 7
       },
       "nextAction": "promote true whole-leaf implementations to evidence-v2"
     },

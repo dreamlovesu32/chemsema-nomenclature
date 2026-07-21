@@ -6624,6 +6624,44 @@
       "notes": "graphical-stereo-representation"
     },
     {
+      "id": "P-91.2.1",
+      "ruleId": "en.iupac2013.p-91.2.1",
+      "chapter": "P-9",
+      "section": "P-91.2.1",
+      "title": "Recommended stereodescriptors",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 864,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p91_2_1-cip-recommended-descriptor-inventory"
+        },
+        {
+          "page": 865,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p91_2_1-other-and-natural-product-descriptor-boundary"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9121_RECOMMENDED_STEREODESCRIPTORS",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_2_1_recommended_stereodescriptors",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9121DescriptorSystem",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9121XiReplacementClass",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_1_recommended_stereodescriptor_inventory_and_public_use"
+      ],
+      "dependencies": [
+        "P-91.1"
+      ],
+      "notes": "recommended-stereodescriptor-inventory-and-xi-routing"
+    },
+    {
       "id": "P-94.1",
       "ruleId": "en.iupac2013.p-94.1",
       "chapter": "P-9",
@@ -7917,6 +7955,20 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "chemical-graph-v1-unspecified-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_1_recommended_stereodescriptor_inventory_and_public_use",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-91.2.1"
+      ],
+      "assertionKinds": [
+        "descriptor-inventory-table",
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "xi-replacement-boundary",
         "evidence-v2"
       ]
     },
