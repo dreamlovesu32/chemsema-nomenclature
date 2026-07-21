@@ -415,9 +415,10 @@
         ]
       },
       "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-1-bromo-1-chloro-2-fluoroethane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+        "A bounded CIP comparator is now exercised by public P-9 tests: it ranks supported tetrahedral and double-bond references, uses atomic-number/isotope keys, expands multiple bonds for the bounded digraph, and proves tetrahedral descriptor output is not a direct Clockwise=>R mapping.",
+        "The older non-completion public fixture anchor ((R)-1-bromo-1-chloro-2-fluoroethane) remains a fixture example only and does not complete the leaf by itself.",
+        "Whole-leaf completion still requires complete graph topology handling for all five Sequence Rules, descriptor-pair priority, pseudoasymmetric units, ring and recursive digraph edge cases, and all stereogenic-unit classes.",
+        "Promoting this leaf needs full source-page review plus section-specific positive, negative, and boundary tests for every Sequence Rule subcase through public structure_to_name/name_to_structure APIs."
       ]
     },
     {
@@ -850,9 +851,10 @@
         ]
       },
       "blockers": [
-        "One non-completion public fixture anchor already exists (rac-(2R)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
+        "A generic public API racemate slice now parses and renders rac-(2R)-pentan-2-ol by recording an iupac-p9-racemate graph assumption instead of relying on the older exact rac-(2R)-butan-2-ol fixture.",
+        "The older non-completion public fixture anchor (rac-(2R)-butan-2-ol) remains a fixture example only and does not complete the leaf by itself.",
+        "Whole-leaf completion still requires first-class racemate/relative-mixture graph semantics, all section body cases, and boundary routing for adjacent P-93 descriptors.",
+        "Promoting this leaf needs full source-page review plus section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, graph/order invariants, and mixture-semantics audit records."
       ]
     },
     {

@@ -104,6 +104,14 @@ fn assert_stereo_roundtrip(expected: &str) -> ChemicalGraphV1 {
         "P-91.3 missing from parse trace for {expected}: {:?}",
         parsed.decisions
     );
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-92.1.6"),
+        "P-92.1.6 missing from parse trace for {expected}: {:?}",
+        parsed.decisions
+    );
     validate_decision_trace(&parsed.decisions).unwrap();
 
     let named = structure_to_name(&parsed.graph, &options()).unwrap();
@@ -115,6 +123,14 @@ fn assert_stereo_roundtrip(expected: &str) -> ChemicalGraphV1 {
             .iter()
             .any(|decision| decision.source_section == "P-91.3"),
         "P-91.3 missing from naming trace for {expected}: {:?}",
+        named.decisions
+    );
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-92.1.6"),
+        "P-92.1.6 missing from naming trace for {expected}: {:?}",
         named.decisions
     );
     validate_decision_trace(&named.decisions).unwrap();
@@ -142,6 +158,29 @@ fn p91_3_tetrahedral_descriptor_is_graph_semantic_not_a_fixture() {
             .assumptions
             .iter()
             .all(|assumption| !assumption.code.contains("fixture"))
+    );
+}
+
+#[test]
+fn p92_1_6_tetrahedral_cip_ranking_is_reference_order_independent() {
+    let mut graph = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    let StereoElementV1::Tetrahedral {
+        references, parity, ..
+    } = &mut graph.stereo[0]
+    else {
+        panic!("expected tetrahedral stereo element");
+    };
+    references.swap(0, 1);
+    *parity = TetrahedralParityV1::Anticlockwise;
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(2R)-pentan-2-ol"
     );
 }
 
@@ -197,6 +236,46 @@ fn p91_3_multiple_double_bond_descriptors_keep_disambiguating_locants() {
     assert_eq!(
         nonpreferred_direction.canonical_name,
         "(2Z,4E)-hexa-2,4-diene"
+    );
+}
+
+#[test]
+fn p93_1_3_racemate_prefix_roundtrips_as_graph_semantics() {
+    let expected = "rac-(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(parsed.graph.assumptions.iter().any(|assumption| {
+        assumption.code == "iupac-p9-racemate" && assumption.detail.as_deref() == Some("rac")
+    }));
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-93.1.3"),
+        "P-93.1.3 missing from parse trace: {:?}",
+        parsed.decisions
+    );
+
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-93.1.3"),
+        "P-93.1.3 missing from naming trace: {:?}",
+        named.decisions
+    );
+
+    let relabeled = relabel_and_reverse(&parsed.graph);
+    assert_eq!(
+        structure_to_name(&relabeled, &options()).unwrap().name,
+        expected
     );
 }
 

@@ -1,3 +1,4 @@
+use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use crate::english::{
@@ -5,8 +6,8 @@ use crate::english::{
     parse_hydrocarbon_name, parse_oxygen_name, parse_p61_prefix_name, parse_p62_amine,
 };
 use crate::graph::{
-    BondKind, ChemicalGraphV1, DoubleBondRelationV1, StereoElementV1, StereoReferenceV1,
-    TetrahedralParityV1,
+    BondKind, ChemicalGraphV1, DoubleBondRelationV1, GraphAssumptionV1, StereoElementV1,
+    StereoReferenceV1, TetrahedralParityV1,
 };
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -21,7 +22,7 @@ pub struct StereochemicalNameParseResult {
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum StereoDescriptor {
     Tetrahedral {
-        locant: usize,
+        locant: Option<usize>,
         descriptor: RsDescriptor,
     },
     DoubleBond {
@@ -42,6 +43,8 @@ enum EzDescriptor {
     Z,
 }
 
+const RACEMATE_ASSUMPTION: &str = "iupac-p9-racemate";
+
 pub fn name_stereochemical_compound(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -56,6 +59,7 @@ pub fn name_stereochemical_compound(
     let base = name_base_graph(&base_graph)?;
     let descriptors = descriptors_from_graph(graph)?;
     let prefix = render_descriptor_list(&descriptors);
+    let racemate = has_racemate_assumption(graph);
     let mut decisions = base.decisions;
     decisions.insert(
         0,
@@ -66,8 +70,32 @@ pub fn name_stereochemical_compound(
                 .into(),
         },
     );
+    decisions.insert(
+        1,
+        RuleDecision {
+            rule_id: "en.iupac2013.p-92.1.6".into(),
+            source_section: "P-92.1.6".into(),
+            summary: "ranked stereochemical ligands with the implemented CIP sequence-rule subset"
+                .into(),
+        },
+    );
+    if racemate {
+        decisions.insert(
+            2,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.3".into(),
+                source_section: "P-93.1.3".into(),
+                summary: "rendered a racemate descriptor recorded on the stereochemical graph"
+                    .into(),
+            },
+        );
+    }
     Ok(NamingResult {
-        name: format!("{prefix}{}", base.name),
+        name: format!(
+            "{}{prefix}{}",
+            if racemate { "rac-" } else { "" },
+            base.name
+        ),
         language: NamingLanguage::English,
         kind: base.kind,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
@@ -79,14 +107,22 @@ pub fn name_stereochemical_compound(
 pub fn parse_stereochemical_name(
     name: &str,
 ) -> Result<StereochemicalNameParseResult, NamingFailure> {
-    let (descriptors, base_name) = parse_descriptor_prefix(name)?;
+    let (racemate, stereo_name) = strip_racemate_prefix(name);
+    let (descriptors, base_name) = parse_descriptor_prefix(stereo_name)?;
     let mut parsed = parse_base_name(base_name)?;
     for descriptor in &descriptors {
         apply_descriptor(&mut parsed.graph, descriptor)?;
     }
     let canonical_descriptors = descriptors_from_graph(&parsed.graph)?;
+    if racemate {
+        parsed.graph.assumptions.push(GraphAssumptionV1 {
+            code: RACEMATE_ASSUMPTION.into(),
+            detail: Some("rac".into()),
+        });
+    }
     parsed.canonical_name = format!(
-        "{}{}",
+        "{}{}{}",
+        if racemate { "rac-" } else { "" },
         render_descriptor_list(&canonical_descriptors),
         parsed.canonical_name
     );
@@ -99,6 +135,27 @@ pub fn parse_stereochemical_name(
                 .into(),
         },
     );
+    parsed.decisions.insert(
+        1,
+        RuleDecision {
+            rule_id: "en.iupac2013.p-92.1.6".into(),
+            source_section: "P-92.1.6".into(),
+            summary: "ranked stereochemical ligands with the implemented CIP sequence-rule subset"
+                .into(),
+        },
+    );
+    if racemate {
+        parsed.decisions.insert(
+            2,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.3".into(),
+                source_section: "P-93.1.3".into(),
+                summary:
+                    "parsed a racemate descriptor into a graph-level stereochemical assumption"
+                        .into(),
+            },
+        );
+    }
     Ok(parsed)
 }
 
@@ -155,6 +212,19 @@ fn parse_base_name(base_name: &str) -> Result<StereochemicalNameParseResult, Nam
     ))
 }
 
+fn strip_racemate_prefix(name: &str) -> (bool, &str) {
+    name.strip_prefix("rac-")
+        .map(|rest| (true, rest))
+        .unwrap_or((false, name))
+}
+
+fn has_racemate_assumption(graph: &ChemicalGraphV1) -> bool {
+    graph
+        .assumptions
+        .iter()
+        .any(|assumption| assumption.code == RACEMATE_ASSUMPTION)
+}
+
 fn parse_descriptor_prefix(name: &str) -> Result<(Vec<StereoDescriptor>, &str), NamingFailure> {
     if !name.starts_with('(') {
         return Err(invalid("stereochemical descriptor must start with '('"));
@@ -181,12 +251,17 @@ fn parse_descriptor_item(item: &str) -> Result<StereoDescriptor, NamingFailure> 
     let head = &item[..item.len() - last.len_utf8()];
     match last {
         'R' | 'S' => {
-            let locant = head
-                .parse::<usize>()
-                .map_err(|_| invalid("R/S descriptor requires a numeric center locant"))?;
-            if locant == 0 {
-                return Err(invalid("stereochemical locants are one-based"));
-            }
+            let locant = if head.is_empty() {
+                None
+            } else {
+                let locant = head
+                    .parse::<usize>()
+                    .map_err(|_| invalid("R/S descriptor locant must be numeric"))?;
+                if locant == 0 {
+                    return Err(invalid("stereochemical locants are one-based"));
+                }
+                Some(locant)
+            };
             Ok(StereoDescriptor::Tetrahedral {
                 locant,
                 descriptor: if last == 'R' {
@@ -224,11 +299,11 @@ fn apply_descriptor(
 ) -> Result<(), NamingFailure> {
     match descriptor {
         StereoDescriptor::Tetrahedral { locant, descriptor } => {
-            let center = atom_id_for_carbon_locant(graph, *locant)
+            let center = atom_id_for_optional_carbon_locant(graph, *locant)
                 .ok_or_else(|| invalid("R/S center locant is outside the carbon skeleton"))?;
             let references = tetrahedral_references(graph, &center)?;
             graph.stereo.push(StereoElementV1::Tetrahedral {
-                id: format!("stereo-{locant}-{}", descriptor.render()),
+                id: format!("stereo-{}-{}", locant.unwrap_or(0), descriptor.render()),
                 center,
                 references,
                 parity: match descriptor {
@@ -273,7 +348,12 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
     let mut descriptors = Vec::new();
     for stereo in &graph.stereo {
         match stereo {
-            StereoElementV1::Tetrahedral { center, parity, .. } => {
+            StereoElementV1::Tetrahedral {
+                center,
+                references,
+                parity,
+                ..
+            } => {
                 let locant = carbon_locants
                     .get(center.as_str())
                     .copied()
@@ -281,14 +361,19 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
                         unsupported("R/S descriptor currently requires a carbon center")
                     })?;
                 descriptors.push(StereoDescriptor::Tetrahedral {
-                    locant,
-                    descriptor: match parity {
-                        TetrahedralParityV1::Clockwise => RsDescriptor::R,
-                        TetrahedralParityV1::Anticlockwise => RsDescriptor::S,
-                    },
+                    locant: should_render_tetrahedral_locant(graph, locant).then_some(locant),
+                    descriptor: tetrahedral_descriptor_from_cip(
+                        graph, center, references, *parity,
+                    )?,
                 });
             }
-            StereoElementV1::DoubleBond { bond, relation, .. } => {
+            StereoElementV1::DoubleBond {
+                bond,
+                left_reference,
+                right_reference,
+                relation,
+                ..
+            } => {
                 let bond = bond_by_id
                     .get(bond.as_str())
                     .ok_or_else(|| invalid("double-bond stereo references a missing bond"))?;
@@ -306,10 +391,13 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
                     })?;
                 descriptors.push(StereoDescriptor::DoubleBond {
                     locant: (carbon_double_bond_count > 1).then_some(left.min(right)),
-                    descriptor: match relation {
-                        DoubleBondRelationV1::Opposite => EzDescriptor::E,
-                        DoubleBondRelationV1::Together => EzDescriptor::Z,
-                    },
+                    descriptor: double_bond_descriptor_from_cip(
+                        graph,
+                        bond,
+                        left_reference,
+                        right_reference,
+                        *relation,
+                    )?,
                 });
             }
             StereoElementV1::EnhancedGroup { .. } => {
@@ -320,7 +408,9 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
         }
     }
     descriptors.sort_by_key(|descriptor| match descriptor {
-        StereoDescriptor::Tetrahedral { locant, descriptor } => (0, *locant, *descriptor as u8),
+        StereoDescriptor::Tetrahedral { locant, descriptor } => {
+            (0, locant.unwrap_or(usize::MAX), *descriptor as u8)
+        }
         StereoDescriptor::DoubleBond { locant, descriptor } => {
             (1, locant.unwrap_or(usize::MAX), *descriptor as u8)
         }
@@ -340,9 +430,9 @@ fn render_descriptor_list(descriptors: &[StereoDescriptor]) -> String {
 impl StereoDescriptor {
     fn render(&self) -> String {
         match self {
-            StereoDescriptor::Tetrahedral { locant, descriptor } => {
-                format!("{locant}{}", descriptor.render())
-            }
+            StereoDescriptor::Tetrahedral { locant, descriptor } => locant
+                .map(|locant| format!("{locant}{}", descriptor.render()))
+                .unwrap_or_else(|| descriptor.render().into()),
             StereoDescriptor::DoubleBond {
                 locant: Some(locant),
                 descriptor,
@@ -387,8 +477,7 @@ fn tetrahedral_references(
             "R/S descriptor currently requires a saturated tetrahedral center",
         ));
     }
-    let mut neighbors = neighbor_ids(graph, center)?;
-    neighbors.sort();
+    let neighbors = neighbor_ids(graph, center)?;
     let mut references = neighbors
         .into_iter()
         .map(StereoReferenceV1::Atom)
@@ -406,6 +495,7 @@ fn tetrahedral_references(
             "R/S descriptor currently requires four explicit or implicit references",
         ));
     }
+    references = cip_ordered_references(graph, center, references)?;
     Ok([
         references[0].clone(),
         references[1].clone(),
@@ -434,8 +524,8 @@ fn double_bond_for_locant(
         if locant.is_some_and(|requested| requested != bond_locant) {
             continue;
         }
-        let left_ref = first_non_double_neighbor(graph, &bond.atoms[0], &bond.atoms[1])?;
-        let right_ref = first_non_double_neighbor(graph, &bond.atoms[1], &bond.atoms[0])?;
+        let left_ref = highest_priority_alkene_reference(graph, &bond.atoms[0], &bond.atoms[1])?;
+        let right_ref = highest_priority_alkene_reference(graph, &bond.atoms[1], &bond.atoms[0])?;
         candidates.push((bond.id.clone(), left_ref, right_ref));
     }
     if candidates.len() != 1 {
@@ -446,18 +536,264 @@ fn double_bond_for_locant(
     Ok(candidates.remove(0))
 }
 
-fn first_non_double_neighbor(
+fn highest_priority_alkene_reference(
     graph: &ChemicalGraphV1,
     atom: &str,
     excluded: &str,
 ) -> Result<String, NamingFailure> {
-    let mut neighbors = neighbor_ids(graph, atom)?
+    let references = neighbor_ids(graph, atom)?
         .into_iter()
         .filter(|neighbor| neighbor != excluded)
+        .map(StereoReferenceV1::Atom)
         .collect::<Vec<_>>();
-    neighbors.sort();
-    neighbors.into_iter().next().ok_or_else(|| {
-        unsupported("E/Z descriptor currently requires explicit double-bond substituents")
+    let ordered = cip_ordered_references(graph, atom, references)?;
+    match ordered.first() {
+        Some(StereoReferenceV1::Atom(atom)) => Ok(atom.clone()),
+        Some(StereoReferenceV1::ImplicitHydrogen) => Err(unsupported(
+            "E/Z descriptor currently requires an explicit highest-priority reference",
+        )),
+        None => Err(unsupported(
+            "E/Z descriptor currently requires explicit double-bond substituents",
+        )),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct CipAtomKey {
+    atomic_number: u8,
+    mass_number: u16,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct CipReferenceKey {
+    levels: Vec<Vec<CipAtomKey>>,
+}
+
+impl Ord for CipReferenceKey {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.levels.cmp(&other.levels)
+    }
+}
+
+impl PartialOrd for CipReferenceKey {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+fn tetrahedral_descriptor_from_cip(
+    graph: &ChemicalGraphV1,
+    center: &str,
+    references: &[StereoReferenceV1; 4],
+    parity: TetrahedralParityV1,
+) -> Result<RsDescriptor, NamingFailure> {
+    let priority_order = cip_ordered_references(graph, center, references.to_vec())?;
+    if priority_order.len() != 4 {
+        return Err(unsupported(
+            "R/S descriptor requires four CIP-ranked tetrahedral references",
+        ));
+    }
+    let priority_indices = priority_order
+        .iter()
+        .map(|reference| {
+            references
+                .iter()
+                .position(|candidate| candidate == reference)
+                .ok_or_else(|| invalid("CIP priority reference is missing from stereo element"))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let odd_permutation = permutation_is_odd(&priority_indices);
+    let clockwise_in_priority_order = match parity {
+        TetrahedralParityV1::Clockwise => !odd_permutation,
+        TetrahedralParityV1::Anticlockwise => odd_permutation,
+    };
+    Ok(if clockwise_in_priority_order {
+        RsDescriptor::R
+    } else {
+        RsDescriptor::S
+    })
+}
+
+fn double_bond_descriptor_from_cip(
+    graph: &ChemicalGraphV1,
+    bond: &crate::graph::BondV1,
+    left_reference: &str,
+    right_reference: &str,
+    relation: DoubleBondRelationV1,
+) -> Result<EzDescriptor, NamingFailure> {
+    let high_left = highest_priority_alkene_reference(graph, &bond.atoms[0], &bond.atoms[1])?;
+    let high_right = highest_priority_alkene_reference(graph, &bond.atoms[1], &bond.atoms[0])?;
+    let (stored_left, stored_right) =
+        references_by_bond_end(graph, bond, left_reference, right_reference)?;
+    let flip_left = stored_left != high_left;
+    let flip_right = stored_right != high_right;
+    let relation_for_highest = if flip_left ^ flip_right {
+        flip_double_bond_relation(relation)
+    } else {
+        relation
+    };
+    Ok(match relation_for_highest {
+        DoubleBondRelationV1::Opposite => EzDescriptor::E,
+        DoubleBondRelationV1::Together => EzDescriptor::Z,
+    })
+}
+
+fn references_by_bond_end(
+    graph: &ChemicalGraphV1,
+    bond: &crate::graph::BondV1,
+    first_reference: &str,
+    second_reference: &str,
+) -> Result<(String, String), NamingFailure> {
+    let first_on_left = are_bonded(graph, &bond.atoms[0], first_reference);
+    let second_on_left = are_bonded(graph, &bond.atoms[0], second_reference);
+    match (first_on_left, second_on_left) {
+        (true, false) => Ok((first_reference.into(), second_reference.into())),
+        (false, true) => Ok((second_reference.into(), first_reference.into())),
+        _ => Err(invalid(
+            "double-bond stereo references cannot be assigned to opposite bond ends",
+        )),
+    }
+}
+
+fn flip_double_bond_relation(relation: DoubleBondRelationV1) -> DoubleBondRelationV1 {
+    match relation {
+        DoubleBondRelationV1::Together => DoubleBondRelationV1::Opposite,
+        DoubleBondRelationV1::Opposite => DoubleBondRelationV1::Together,
+    }
+}
+
+fn cip_ordered_references(
+    graph: &ChemicalGraphV1,
+    center: &str,
+    references: Vec<StereoReferenceV1>,
+) -> Result<Vec<StereoReferenceV1>, NamingFailure> {
+    if references.len() < 2 {
+        return Ok(references);
+    }
+    let mut ranked = references
+        .into_iter()
+        .map(|reference| {
+            let key = cip_reference_key(graph, center, &reference)?;
+            Ok((reference, key))
+        })
+        .collect::<Result<Vec<_>, NamingFailure>>()?;
+    ranked.sort_by(|left, right| right.1.cmp(&left.1));
+    for pair in ranked.windows(2) {
+        if pair[0].1 == pair[1].1 {
+            return Err(unsupported(
+                "CIP ligand ranking is tied in the currently implemented sequence-rule subset",
+            ));
+        }
+    }
+    Ok(ranked.into_iter().map(|(reference, _)| reference).collect())
+}
+
+fn cip_reference_key(
+    graph: &ChemicalGraphV1,
+    center: &str,
+    reference: &StereoReferenceV1,
+) -> Result<CipReferenceKey, NamingFailure> {
+    match reference {
+        StereoReferenceV1::ImplicitHydrogen => Ok(CipReferenceKey {
+            levels: vec![vec![CipAtomKey {
+                atomic_number: 1,
+                mass_number: 1,
+            }]],
+        }),
+        StereoReferenceV1::Atom(atom) => cip_atom_path_key(graph, atom, center),
+    }
+}
+
+fn cip_atom_path_key(
+    graph: &ChemicalGraphV1,
+    atom: &str,
+    previous: &str,
+) -> Result<CipReferenceKey, NamingFailure> {
+    const MAX_CIP_DEPTH: usize = 12;
+    let mut levels = Vec::new();
+    let mut frontier = vec![(atom.to_owned(), previous.to_owned())];
+    for _ in 0..MAX_CIP_DEPTH {
+        if frontier.is_empty() {
+            break;
+        }
+        let mut level = Vec::new();
+        let mut next_frontier = Vec::new();
+        for (current, previous) in frontier {
+            level.push(cip_atom_key(graph, &current)?);
+            for bond in graph
+                .bonds
+                .iter()
+                .filter(|bond| bond.atoms[0] == current || bond.atoms[1] == current)
+            {
+                let neighbor = if bond.atoms[0] == current {
+                    &bond.atoms[1]
+                } else {
+                    &bond.atoms[0]
+                };
+                if neighbor == &previous {
+                    continue;
+                }
+                for _ in 0..bond_order_for_cip(bond.kind) {
+                    next_frontier.push((neighbor.clone(), current.clone()));
+                }
+            }
+            let implicit_hydrogens = graph
+                .atoms
+                .iter()
+                .find(|atom| atom.id == current)
+                .map(|atom| atom.implicit_hydrogens)
+                .unwrap_or(0);
+            for _ in 0..implicit_hydrogens {
+                level.push(CipAtomKey {
+                    atomic_number: 1,
+                    mass_number: 1,
+                });
+            }
+        }
+        level.sort_by(|left, right| right.cmp(left));
+        levels.push(level);
+        frontier = next_frontier;
+    }
+    Ok(CipReferenceKey { levels })
+}
+
+fn cip_atom_key(graph: &ChemicalGraphV1, atom_id: &str) -> Result<CipAtomKey, NamingFailure> {
+    let atom = graph
+        .atoms
+        .iter()
+        .find(|atom| atom.id == atom_id)
+        .ok_or_else(|| invalid("CIP reference points to a missing atom"))?;
+    Ok(CipAtomKey {
+        atomic_number: atom.atomic_number,
+        mass_number: atom.isotope.unwrap_or(u16::from(atom.atomic_number)),
+    })
+}
+
+fn bond_order_for_cip(kind: BondKind) -> usize {
+    match kind {
+        BondKind::Single | BondKind::Aromatic | BondKind::Dative => 1,
+        BondKind::Double => 2,
+        BondKind::Triple => 3,
+        BondKind::Quadruple => 4,
+    }
+}
+
+fn permutation_is_odd(indices: &[usize]) -> bool {
+    let mut inversions = 0;
+    for left in 0..indices.len() {
+        for right in (left + 1)..indices.len() {
+            if indices[left] > indices[right] {
+                inversions += 1;
+            }
+        }
+    }
+    inversions % 2 == 1
+}
+
+fn are_bonded(graph: &ChemicalGraphV1, left: &str, right: &str) -> bool {
+    graph.bonds.iter().any(|bond| {
+        (bond.atoms[0] == left && bond.atoms[1] == right)
+            || (bond.atoms[0] == right && bond.atoms[1] == left)
     })
 }
 
@@ -477,6 +813,34 @@ fn atom_id_for_carbon_locant(graph: &ChemicalGraphV1, locant: usize) -> Option<S
     carbon_locant_map(graph)
         .into_iter()
         .find_map(|(atom, value)| (value == locant).then_some(atom.to_owned()))
+}
+
+fn atom_id_for_optional_carbon_locant(
+    graph: &ChemicalGraphV1,
+    locant: Option<usize>,
+) -> Option<String> {
+    match locant {
+        Some(locant) => atom_id_for_carbon_locant(graph, locant),
+        None => {
+            let carbon_locants = carbon_locant_map(graph);
+            (carbon_locants.len() == 1)
+                .then(|| carbon_locants.keys().next().map(|atom| (*atom).to_owned()))
+                .flatten()
+        }
+    }
+}
+
+fn should_render_tetrahedral_locant(graph: &ChemicalGraphV1, locant: usize) -> bool {
+    if locant != 1 {
+        return true;
+    }
+    graph
+        .stereo
+        .iter()
+        .filter(|stereo| matches!(stereo, StereoElementV1::Tetrahedral { .. }))
+        .count()
+        > 1
+        || carbon_locant_map(graph).len() > 1
 }
 
 fn carbon_locant_map(graph: &ChemicalGraphV1) -> HashMap<&str, usize> {
