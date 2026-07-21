@@ -6,6 +6,218 @@
   "completionPolicy": "A public-tested rule must have source locators, implementation symbols, and at least one test activation. Enumeration inventories may use a shared Rust table plus representative public API tests and do not by themselves count as whole-leaf evidence-v2 completion.",
   "records": [
     {
+      "id": "P-61.3.2",
+      "ruleId": "en.iupac2013.p-61.3.2",
+      "chapter": "P-6",
+      "section": "P-61.3.2",
+      "title": "Halogen atoms attached to heteroatoms",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:e4d1ceb05b3372be581e656e1693461ed897b5b18378e13869a1faf14ccbdabf"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::parse_p61_3_2_hetero_halogen",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::name_p61_3_2_hetero_halogen"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.4",
+      "ruleId": "en.iupac2013.p-61.4",
+      "chapter": "P-6",
+      "section": "P-61.4",
+      "title": "Diazo Compounds",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:aba537ab8cda2ae993516bbf12976baacbb8fd619b80c20f416fb5e7fa5649a9"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.5.1",
+      "ruleId": "en.iupac2013.p-61.5.1",
+      "chapter": "P-6",
+      "section": "P-61.5.1",
+      "title": "Nitro and nitroso compounds",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:632e96f0f87133f96ba845fe36ac1d6751b75d46b4475e57ef848b7db062d7d4"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.7",
+      "ruleId": "en.iupac2013.p-61.7",
+      "chapter": "P-6",
+      "section": "P-61.7",
+      "title": "Azides",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:94c10061ca78819486856521523203ce33caefdb9bdb4344bb0752a00e48a288"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.8",
+      "ruleId": "en.iupac2013.p-61.8",
+      "chapter": "P-6",
+      "section": "P-61.8",
+      "title": "Isocyanates",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:8f62888261824c04bd8212d503d153abe672485307e75e32819785ed75ff9156"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::parse_p61_8_hetero_isocyanato",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::name_p61_8_hetero_isocyanato"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.9",
+      "ruleId": "en.iupac2013.p-61.9",
+      "chapter": "P-6",
+      "section": "P-61.9",
+      "title": "Isocyanides",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:6c3fd7c2a6188d301e206b609db2c103dd0ab5d40aeabc2caa1e84faf0276909"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_isocyano_prefix_public_slice_is_bidirectional"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.11.1",
+      "ruleId": "en.iupac2013.p-61.11.1",
+      "chapter": "P-6",
+      "section": "P-61.11.1",
+      "title": "Low locants assigned as a set",
+      "ruleKind": "priority",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 512,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:27a747a68a1886008742f7bb9e2c2d2d18c76d66813139056c74bc793e45c409"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes"
+      ],
+      "dependencies": [
+        "P-61.7",
+        "P-61.8",
+        "P-61.9"
+      ]
+    },
+    {
+      "id": "P-61.11.2",
+      "ruleId": "en.iupac2013.p-61.11.2",
+      "chapter": "P-6",
+      "section": "P-61.11.2",
+      "title": "Low locants assigned to the prefix cited first in the name",
+      "ruleKind": "priority",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 512,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:27a747a68a1886008742f7bb9e2c2d2d18c76d66813139056c74bc793e45c409"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes"
+      ],
+      "dependencies": [
+        "P-61.7",
+        "P-61.8",
+        "P-61.9",
+        "P-61.11.1"
+      ]
+    },
+    {
       "id": "P-62.2.1",
       "ruleId": "en.iupac2013.p-62.2.1",
       "chapter": "P-6",
@@ -628,6 +840,115 @@
     }
   ],
   "testActivations": [
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs",
+      "activates": [
+        "P-61.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "heteroatom-halogen-prefix",
+        "adjacent-rule-negative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "diazo-prefix",
+        "canonical-name-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.5.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "nitro-prefix",
+        "nitroso-prefix",
+        "benzene-prefix-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.7"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "azido-prefix",
+        "graph-order-invariant"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.8"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "isocyanato-prefix",
+        "chalcogen-analogue-prefix"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs",
+      "activates": [
+        "P-61.8"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "heteroatom-parent",
+        "graph-order-invariant",
+        "functional-class-negative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_isocyano_prefix_public_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.9"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "isocyano-prefix",
+        "functional-class-negative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.11.1",
+        "P-61.11.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "lowest-locant-set",
+        "prefix-citation-order-tiebreak",
+        "mixed-prefix-representative"
+      ]
+    },
     {
       "testId": "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional",
       "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine.rs",
