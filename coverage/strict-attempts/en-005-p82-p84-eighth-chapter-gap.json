@@ -14,8 +14,8 @@
         845
       ],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -30,6 +30,7 @@
         ]
       },
       "blockers": [
+        "A graph-semantic heavy-atom isotope descriptor slice is now implemented and public-tested for supported simple organic host names, including structure_to_name/name_to_structure, graph isotope storage, and atom-order invariance. Whole-leaf completion still requires the full P-82.2.1 scope across all host classes, descriptor placement variants, nuclide ordering, stereochemistry interactions, and complete negative/boundary matrix.",
         "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
         "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
       ]
@@ -70,8 +71,8 @@
         848
       ],
       "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "completionClaim": false,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
@@ -86,6 +87,7 @@
         ]
       },
       "blockers": [
+        "A graph-semantic implicit-hydrogen isotope descriptor slice is now implemented and public-tested for supported simple organic host names using structured P-8 isotope assumptions, including structure_to_name/name_to_structure and atom-order invariance. Whole-leaf completion still requires all hydro-prefix cases, all host classes, stereochemistry/locant interactions, and complete negative/boundary matrix.",
         "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
         "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
       ]

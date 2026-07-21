@@ -7,6 +7,7 @@ pub mod general;
 mod halogen;
 pub mod hantzsch_widman;
 pub mod heteromonocycles;
+mod isotope;
 pub mod large_heterocycles;
 pub mod orthography;
 mod p61_hetero_halogen;
@@ -31,6 +32,7 @@ pub use halogen::{
     EnglishHalogenNameParseResult, name_haloform_retained, name_halogen_compound,
     parse_halogen_name,
 };
+pub use isotope::{IsotopicNameParseResult, name_isotopic_compound, parse_isotopic_name};
 pub use p61_hetero_halogen::{
     P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
 };

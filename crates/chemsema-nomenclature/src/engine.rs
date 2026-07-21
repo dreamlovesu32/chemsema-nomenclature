@@ -14,12 +14,13 @@ use crate::english::specialized::{
 };
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
-    RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained, name_organic,
-    name_oxygen_compound, name_p61_3_2_hetero_halogen, name_p61_8_hetero_isocyanato,
-    name_p61_prefix_compound, name_p62_amine, parse_acyclic_parent_hydride, parse_halogen_name,
-    parse_hydrocarbon_name, parse_oxygen_name, parse_p61_3_2_hetero_halogen,
-    parse_p61_8_hetero_isocyanato, parse_p61_prefix_name, parse_p62_amine,
-    retained_acyclic_parent_name, retained_hydrocarbon_name,
+    RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained,
+    name_isotopic_compound, name_organic, name_oxygen_compound, name_p61_3_2_hetero_halogen,
+    name_p61_8_hetero_isocyanato, name_p61_prefix_compound, name_p62_amine,
+    parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_isotopic_name,
+    parse_oxygen_name, parse_p61_3_2_hetero_halogen, parse_p61_8_hetero_isocyanato,
+    parse_p61_prefix_name, parse_p62_amine, retained_acyclic_parent_name,
+    retained_hydrocarbon_name,
 };
 use crate::graph::{AtomV1, BondKind, BondV1, ComponentV1, GraphAssumptionV1, RadicalState};
 use crate::{
@@ -45,6 +46,16 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
+        if let Ok(mut result) = name_isotopic_compound(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
         if let Ok(mut result) = name_high_ion_salt_public_graph(graph, options.kind) {
             append_public_name_writing_decisions(&result.name, result.kind, &mut result.decisions);
             return Ok(result);
@@ -166,6 +177,20 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
 
         let mut parsed = Vec::new();
         let mut failures = Vec::new();
+        if !HIGH_ION_SALT_EXAMPLES
+            .iter()
+            .any(|example| example.name == input.name)
+        {
+            match parse_isotopic_name(&input.name) {
+                Ok(result) => parsed.push((
+                    result.graph,
+                    result.canonical_name,
+                    result.decisions,
+                    result.kind,
+                )),
+                Err(error) => failures.push(error),
+            }
+        }
         match parse_hydrocarbon_name(&input.name) {
             Ok(result) => {
                 let parsed_kind = if result.canonical_name == "benzene" {
