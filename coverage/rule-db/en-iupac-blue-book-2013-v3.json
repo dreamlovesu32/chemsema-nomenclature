@@ -301,6 +301,139 @@
       ]
     },
     {
+      "id": "P-63.0",
+      "ruleId": "en.iupac2013.p-63.0",
+      "chapter": "P-6",
+      "section": "P-63.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 397,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:c09e1ab1b6c72eca8ae9a82026c8354031e0763300d680edfe73c786bba418e6"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.1.2",
+      "ruleId": "en.iupac2013.p-63.1.2",
+      "chapter": "P-6",
+      "section": "P-63.1.2",
+      "title": "Systematic names of alcohols, phenols, enols, and ynols",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 18,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:6c0bf8b15b6cdd333acfd8e4c07d76f80016d88eb0cebf04c2ed6fd94426a253"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names"
+      ],
+      "dependencies": [
+        "P-63.0"
+      ]
+    },
+    {
+      "id": "P-63.1.4",
+      "ruleId": "en.iupac2013.p-63.1.4",
+      "chapter": "P-6",
+      "section": "P-63.1.4",
+      "title": "Substitutive nomenclature, prefix mode",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 19,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:eb91194a7b7893ad41494d31e7d57e739b1c1c07756b48465029737e26917f02"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_4_hydroxy_prefix_mode"
+      ],
+      "dependencies": [
+        "P-63.1.2"
+      ]
+    },
+    {
+      "id": "P-63.2.1",
+      "ruleId": "en.iupac2013.p-63.2.1",
+      "chapter": "P-6",
+      "section": "P-63.2.1",
+      "title": "Definitions and general methodology",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 398,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:960369ada73cd5269ae724a0223a8889b9796d500b7049d4ce55bfbacff647b9"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_2_4_simple_systematic_ethers"
+      ],
+      "dependencies": [
+        "P-63.0"
+      ]
+    },
+    {
+      "id": "P-63.2.4",
+      "ruleId": "en.iupac2013.p-63.2.4",
+      "chapter": "P-6",
+      "section": "P-63.2.4",
+      "title": "Systematic names of ethers",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 19,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:db593909d4758e3333bea10f4ae15573203d378a99489f022c66b76d9ec94746"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_2_4_simple_systematic_ethers"
+      ],
+      "dependencies": [
+        "P-63.2.1"
+      ]
+    },
+    {
       "id": "P-63.7",
       "ruleId": "en.iupac2013.p-63.7",
       "chapter": "P-6",
@@ -986,6 +1119,48 @@
         "public-structure-to-name",
         "graph-order-invariant",
         "non-completion-boundary-warning"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.0",
+        "P-63.1.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "alcohol-suffix",
+        "lowest-locant-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_4_hydroxy_prefix_mode",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.1.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "hydroxy-prefix-mode",
+        "higher-priority-suffix-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_2_4_simple_systematic_ethers",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.2.1",
+        "P-63.2.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "ether-definition",
+        "alkoxyalkane-systematic-name",
+        "simple-ether-representatives"
       ]
     },
     {
