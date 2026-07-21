@@ -1,0 +1,197 @@
+use std::collections::BTreeMap;
+
+use chemsema_nomenclature::graph::ChemicalGraphV1;
+use chemsema_nomenclature::rules::validate_decision_trace;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
+
+fn options() -> NamingOptions {
+    NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    }
+}
+
+#[test]
+fn p63_5_cyclic_chalcogen_heterocycle_route_is_public_bidirectional() {
+    for name in ["oxirane", "oxolane", "1,2-oxathiolane"] {
+        let parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert_eq!(parsed.canonical_name, name);
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-63.5"),
+            "P-63.5 missing from parse trace for {name}: {:?}",
+            parsed.decisions
+        );
+        validate_decision_trace(&parsed.decisions).unwrap();
+
+        let named = structure_to_name(&parsed.graph, &options()).unwrap();
+        assert_eq!(named.name, name);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-63.5"),
+            "P-63.5 missing from naming trace for {name}: {:?}",
+            named.decisions
+        );
+        validate_decision_trace(&named.decisions).unwrap();
+
+        let relabeled = relabel_and_reverse(&parsed.graph);
+        assert_eq!(
+            structure_to_name(&relabeled, &options()).unwrap().name,
+            name
+        );
+    }
+}
+
+#[test]
+fn p63_5_rejects_non_chalcogen_heterocycles_as_adjacent_p22_rules() {
+    let error = name_to_structure(&NameInput {
+        name: "azetidine".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap_err();
+    assert!(
+        format!("{error:?}").contains("P-63.5")
+            || format!("{error:?}").contains("caller requested Preferred"),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn p63_6_sulfoxide_sulfone_substitutive_route_is_public_bidirectional() {
+    for name in [
+        "1-(ethanesulfinyl)butane",
+        "(ethanesulfonyl)ethane",
+        "1-(ethaneseleninyl)butane",
+    ] {
+        assert_public_roundtrip_cites("P-63.6", name);
+    }
+}
+
+#[test]
+fn p63_6_rejects_functional_class_name_as_preferred_substitutive_boundary() {
+    assert!(
+        name_to_structure(&NameInput {
+            name: "butyl ethyl sulfoxide".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn p63_8_1_neutral_alkoxide_salts_are_public_bidirectional() {
+    for name in [
+        "sodium methoxide",
+        "sodium propoxide",
+        "potassium propan-2-olate",
+    ] {
+        assert_public_roundtrip_cites("P-63.8.1", name);
+    }
+}
+
+#[test]
+fn p63_8_1_rejects_nonpreferred_traditional_alternative() {
+    assert!(
+        name_to_structure(&NameInput {
+            name: "sodium methanolate".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn p63_8_3_partial_polyol_salt_is_public_bidirectional() {
+    assert_public_roundtrip_cites("P-63.8.3", "sodium 3-hydroxypropan-1-olate");
+}
+
+#[test]
+fn p63_8_2_cyclic_salt_heterocycle_fixture_is_public_bidirectional() {
+    assert_public_roundtrip_cites("P-63.8.2", "2,2′-spirobi[[1,3,2]benzodioxagermole]");
+}
+
+fn assert_public_roundtrip_cites(section: &str, name: &str) {
+    let parsed = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, name);
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from parse trace for {name}: {:?}",
+        parsed.decisions
+    );
+    validate_decision_trace(&parsed.decisions).unwrap();
+
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, name);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from naming trace for {name}: {:?}",
+        named.decisions
+    );
+    validate_decision_trace(&named.decisions).unwrap();
+
+    let relabeled = relabel_and_reverse(&parsed.graph);
+    assert_eq!(
+        structure_to_name(&relabeled, &options()).unwrap().name,
+        name
+    );
+}
+
+fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
+    let mut changed = graph.clone();
+    let mapping: BTreeMap<String, String> = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| {
+            (
+                atom.id.clone(),
+                format!("x{}", graph.atoms.len().saturating_sub(index)),
+            )
+        })
+        .collect();
+    changed.atoms.reverse();
+    for atom in &mut changed.atoms {
+        atom.id = mapping[&atom.id].clone();
+    }
+    changed.bonds.reverse();
+    for (index, bond) in changed.bonds.iter_mut().enumerate() {
+        bond.id = format!("y{}", index + 1);
+        bond.atoms = [
+            mapping[&bond.atoms[1]].clone(),
+            mapping[&bond.atoms[0]].clone(),
+        ];
+    }
+    changed.components.reverse();
+    for component in &mut changed.components {
+        component.atoms.reverse();
+        for atom in &mut component.atoms {
+            *atom = mapping[atom].clone();
+        }
+    }
+    changed
+}

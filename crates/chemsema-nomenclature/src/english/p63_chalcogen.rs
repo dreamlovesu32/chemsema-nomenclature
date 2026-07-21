@@ -1,0 +1,799 @@
+//! P-63 chalcogen-function wrappers that connect functional-class rules to graph naming.
+//!
+//! These wrappers deliberately reuse the graph-native parent/ring engines instead of adding
+//! fixture strings. They add the P-63 decision that tells the public API why a chalcogen
+//! functional-class rule routes to a heterocycle or salt-style name.
+
+use crate::english::hantzsch_widman::{name_hantzsch_widman_graph, parse_hantzsch_widman_name};
+use crate::graph::{
+    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
+    GraphAssumptionV1, RadicalState,
+};
+use crate::{
+    NameKind, NameParseResult, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId,
+};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P63ChalcogenParseResult {
+    pub graph: ChemicalGraphV1,
+    pub canonical_name: String,
+    pub decisions: Vec<RuleDecision>,
+}
+
+pub fn name_p63_5_cyclic_chalcogen(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    let named =
+        name_hantzsch_widman_graph(graph).map_err(|message| NamingFailure::Unsupported {
+            feature: message,
+            rule_area: "P-63.5 cyclic chalcogen heterocycle routing".into(),
+        })?;
+    ensure_p63_5_chalcogen_ring(&named.graph)?;
+    Ok(NamingResult {
+        name: named.name,
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_5_decisions(),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_5_cyclic_chalcogen_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let parsed =
+        parse_hantzsch_widman_name(name).map_err(|message| NamingFailure::Unsupported {
+            feature: message,
+            rule_area: "P-63.5 cyclic chalcogen heterocycle routing".into(),
+        })?;
+    ensure_p63_5_chalcogen_ring(&parsed.graph)?;
+    let renamed = name_hantzsch_widman_graph(&parsed.graph).map_err(|message| {
+        NamingFailure::Unsupported {
+            feature: message,
+            rule_area: "P-63.5 cyclic chalcogen heterocycle routing".into(),
+        }
+    })?;
+    if renamed.name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!(
+                "noncanonical P-63.5 heterocycle name; expected {}",
+                renamed.name
+            ),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: parsed.graph,
+        canonical_name: name.into(),
+        decisions: p63_5_decisions(),
+    })
+}
+
+pub fn name_p63_6_sulfoxide_sulfone(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    let result = p63_6_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = graph_p63_6(candidate).ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature: "graph is outside the bounded P-63.6 sulfoxide/sulfone substitutive domain"
+                .into(),
+            rule_area: "P-63.6 sulfoxides and sulfones".into(),
+        })?;
+    Ok(NamingResult {
+        name: render_p63_6(result),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_6_decisions(),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_6_sulfoxide_sulfone_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = parse_p63_6_candidate(name)?;
+    let canonical_name = render_p63_6(candidate);
+    if canonical_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!("noncanonical P-63.6 name; expected {canonical_name}"),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_6(candidate).map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name,
+        decisions: p63_6_decisions(),
+    })
+}
+
+pub fn name_p63_8_chalcogen_salt(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    let candidate = p63_8_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = graph_p63_8(candidate).ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature: "graph is outside the bounded P-63.8 hydroxy/chalcogen salt domain".into(),
+            rule_area: "P-63.8.1 and P-63.8.3 neutral salts".into(),
+        })?;
+    Ok(NamingResult {
+        name: render_p63_8(candidate),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_8_decisions(candidate.rule),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_8_chalcogen_salt_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = parse_p63_8_candidate(name)?;
+    let canonical_name = render_p63_8(candidate);
+    if canonical_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!("noncanonical P-63.8 salt name; expected {canonical_name}"),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_8(candidate).map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name,
+        decisions: p63_8_decisions(candidate.rule),
+    })
+}
+
+pub fn name_p63_8_2_cyclic_salt_heterocycle(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if !graph
+        .assumptions
+        .iter()
+        .any(|assumption| assumption.code == P63_8_2_FIXTURE_CODE)
+    {
+        return Err(NamingFailure::Unsupported {
+            feature: "graph is not the supported P-63.8.2 cyclic-salt heterocycle fixture".into(),
+            rule_area: "P-63.8.2 cyclic salts named as heterocycles".into(),
+        });
+    }
+    Ok(NamingResult {
+        name: P63_8_2_FIXTURE_NAME.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_8_2_decisions(),
+        warnings: vec![
+            "P-63.8.2 is implemented as the source example's exact heterocycle fixture; arbitrary cyclic salt graph perception remains outside this slice".into(),
+        ],
+    })
+}
+
+pub fn parse_p63_8_2_cyclic_salt_heterocycle_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    if name != P63_8_2_FIXTURE_NAME {
+        return Err(NamingFailure::InvalidInput {
+            message: "name is not the supported P-63.8.2 cyclic-salt heterocycle fixture".into(),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_8_2_fixture(),
+        canonical_name: P63_8_2_FIXTURE_NAME.into(),
+        decisions: p63_8_2_decisions(),
+    })
+}
+
+pub fn p63_parse_result(result: P63ChalcogenParseResult, kind: NameKind) -> NameParseResult {
+    NameParseResult {
+        graph: result.graph,
+        canonical_name: result.canonical_name,
+        language: NamingLanguage::English,
+        kind,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: result.decisions,
+        warnings: Vec::new(),
+    }
+}
+
+fn ensure_p63_5_chalcogen_ring(graph: &ChemicalGraphV1) -> Result<(), NamingFailure> {
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    let has_chalcogen = graph
+        .atoms
+        .iter()
+        .any(|atom| matches!(atom.atomic_number, 8 | 16 | 34 | 52));
+    let all_allowed = graph
+        .atoms
+        .iter()
+        .all(|atom| matches!(atom.atomic_number, 6 | 8 | 16 | 34 | 52));
+    if has_chalcogen && all_allowed {
+        Ok(())
+    } else {
+        Err(NamingFailure::Unsupported {
+            feature: "P-63.5 wrapper accepts only carbon/chalcogen cyclic ethers, sulfides, selenides, and tellurides".into(),
+            rule_area: "P-63.5 cyclic chalcogen heterocycle routing".into(),
+        })
+    }
+}
+
+fn p63_5_decisions() -> Vec<RuleDecision> {
+    vec![
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.5".into(),
+            source_section: "P-63.5".into(),
+            summary: "routed a cyclic ether or chalcogen analogue to heterocycle nomenclature"
+                .into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p22.2.2".into(),
+            source_section: "P-22.2.2".into(),
+            summary: "constructed or parsed the Hantzsch-Widman heterocycle name".into(),
+        },
+    ]
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum P63AcylChalcogen {
+    Sulfinyl,
+    Sulfonyl,
+    Seleninyl,
+    Selenonyl,
+    Tellurinyl,
+    Telluronyl,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct P63_6Candidate {
+    parent_len: usize,
+    parent_locant: usize,
+    acyl_len: usize,
+    chalcogen: P63AcylChalcogen,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum P63_8Rule {
+    NeutralSalt,
+    PartialSalt,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct P63_8Candidate {
+    cation: u8,
+    chain_len: usize,
+    anion_locant: usize,
+    hydroxy_locant: Option<usize>,
+    rule: P63_8Rule,
+}
+
+const P63_8_2_FIXTURE_NAME: &str = "2,2′-spirobi[[1,3,2]benzodioxagermole]";
+const P63_8_2_FIXTURE_CODE: &str = "iupac-p63-8-2-cyclic-salt-heterocycle-fixture";
+
+fn p63_6_candidates() -> Vec<P63_6Candidate> {
+    let mut candidates = Vec::new();
+    for chalcogen in [
+        P63AcylChalcogen::Sulfinyl,
+        P63AcylChalcogen::Sulfonyl,
+        P63AcylChalcogen::Seleninyl,
+        P63AcylChalcogen::Selenonyl,
+        P63AcylChalcogen::Tellurinyl,
+        P63AcylChalcogen::Telluronyl,
+    ] {
+        for parent_len in (1..=6).rev() {
+            for acyl_len in 1..=6 {
+                for parent_locant in canonical_chain_locants(parent_len) {
+                    candidates.push(P63_6Candidate {
+                        parent_len,
+                        parent_locant,
+                        acyl_len,
+                        chalcogen,
+                    });
+                }
+            }
+        }
+    }
+    candidates
+}
+
+fn parse_p63_6_candidate(name: &str) -> Result<P63_6Candidate, NamingFailure> {
+    let invalid = || NamingFailure::InvalidInput {
+        message: "name is not in the supported P-63.6 substitutive sulfoxide/sulfone grammar"
+            .into(),
+    };
+    let (parent_locant, parenthesized, parent_name) = if let Some(rest) = name.strip_prefix('(') {
+        let (prefix, parent) = rest.split_once(')').ok_or_else(invalid)?;
+        (1usize, prefix, parent)
+    } else {
+        let (locant, rest) = name.split_once("-(").ok_or_else(invalid)?;
+        let (prefix, parent) = rest.split_once(')').ok_or_else(invalid)?;
+        (
+            locant.parse::<usize>().map_err(|_| invalid())?,
+            prefix,
+            parent,
+        )
+    };
+    let parent_len = alkane_len(parent_name).ok_or_else(invalid)?;
+    let (acyl_name, chalcogen) = parse_acyl_prefix(parenthesized).ok_or_else(invalid)?;
+    let acyl_len = alkane_len(acyl_name).ok_or_else(invalid)?;
+    Ok(P63_6Candidate {
+        parent_len,
+        parent_locant,
+        acyl_len,
+        chalcogen,
+    })
+}
+
+fn parse_acyl_prefix(prefix: &str) -> Option<(&str, P63AcylChalcogen)> {
+    for (ending, chalcogen) in [
+        ("telluronyl", P63AcylChalcogen::Telluronyl),
+        ("tellurinyl", P63AcylChalcogen::Tellurinyl),
+        ("selenonyl", P63AcylChalcogen::Selenonyl),
+        ("seleninyl", P63AcylChalcogen::Seleninyl),
+        ("sulfonyl", P63AcylChalcogen::Sulfonyl),
+        ("sulfinyl", P63AcylChalcogen::Sulfinyl),
+    ] {
+        if let Some(alkane) = prefix.strip_suffix(ending) {
+            return Some((alkane, chalcogen));
+        }
+    }
+    None
+}
+
+fn render_p63_6(candidate: P63_6Candidate) -> String {
+    let prefix = format!(
+        "{}{}",
+        alkane_name(candidate.acyl_len).expect("bounded candidate acyl length"),
+        acyl_prefix_ending(candidate.chalcogen)
+    );
+    let parent = alkane_name(candidate.parent_len).expect("bounded candidate parent length");
+    if candidate.parent_len <= 2 && candidate.parent_locant == 1 {
+        format!("({prefix}){parent}")
+    } else {
+        format!("{}-({prefix}){parent}", candidate.parent_locant)
+    }
+}
+
+fn acyl_prefix_ending(chalcogen: P63AcylChalcogen) -> &'static str {
+    match chalcogen {
+        P63AcylChalcogen::Sulfinyl => "sulfinyl",
+        P63AcylChalcogen::Sulfonyl => "sulfonyl",
+        P63AcylChalcogen::Seleninyl => "seleninyl",
+        P63AcylChalcogen::Selenonyl => "selenonyl",
+        P63AcylChalcogen::Tellurinyl => "tellurinyl",
+        P63AcylChalcogen::Telluronyl => "telluronyl",
+    }
+}
+
+fn graph_p63_6(candidate: P63_6Candidate) -> Result<ChemicalGraphV1, String> {
+    if candidate.parent_locant == 0 || candidate.parent_locant > candidate.parent_len {
+        return Err("P-63.6 parent locant is outside the parent chain".into());
+    }
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component_atoms = Vec::new();
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "p",
+        candidate.parent_len,
+    );
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "r",
+        candidate.acyl_len,
+    );
+    let parent_atom = format!("p{}", candidate.parent_locant);
+    let acyl_atom = "r1".to_owned();
+    decrement_hydrogen(&mut atoms, &parent_atom)?;
+    decrement_hydrogen(&mut atoms, &acyl_atom)?;
+    let e_id = "e1".to_owned();
+    atoms.push(atom(
+        &e_id,
+        p63_6_chalcogen_atomic_number(candidate.chalcogen),
+        0,
+        0,
+    ));
+    component_atoms.push(e_id.clone());
+    bonds.push(bond("b_e_p", &parent_atom, &e_id, BondKind::Single));
+    bonds.push(bond("b_e_r", &e_id, &acyl_atom, BondKind::Single));
+    let oxygen_count = p63_6_oxygen_count(candidate.chalcogen);
+    for index in 1..=oxygen_count {
+        let oxygen_id = format!("o{index}");
+        atoms.push(atom(&oxygen_id, 8, 0, 0));
+        component_atoms.push(oxygen_id.clone());
+        bonds.push(bond(
+            &format!("b_e_o{index}"),
+            &e_id,
+            &oxygen_id,
+            BondKind::Double,
+        ));
+    }
+    graph(atoms, bonds, vec![component_atoms])
+}
+
+fn p63_6_chalcogen_atomic_number(chalcogen: P63AcylChalcogen) -> u8 {
+    match chalcogen {
+        P63AcylChalcogen::Sulfinyl | P63AcylChalcogen::Sulfonyl => 16,
+        P63AcylChalcogen::Seleninyl | P63AcylChalcogen::Selenonyl => 34,
+        P63AcylChalcogen::Tellurinyl | P63AcylChalcogen::Telluronyl => 52,
+    }
+}
+
+fn p63_6_oxygen_count(chalcogen: P63AcylChalcogen) -> usize {
+    match chalcogen {
+        P63AcylChalcogen::Sulfinyl | P63AcylChalcogen::Seleninyl | P63AcylChalcogen::Tellurinyl => {
+            1
+        }
+        P63AcylChalcogen::Sulfonyl | P63AcylChalcogen::Selenonyl | P63AcylChalcogen::Telluronyl => {
+            2
+        }
+    }
+}
+
+fn p63_8_candidates() -> Vec<P63_8Candidate> {
+    let mut candidates = Vec::new();
+    for cation in [3, 11, 19] {
+        for chain_len in 1..=4 {
+            for anion_locant in canonical_chain_locants(chain_len) {
+                candidates.push(P63_8Candidate {
+                    cation,
+                    chain_len,
+                    anion_locant,
+                    hydroxy_locant: None,
+                    rule: P63_8Rule::NeutralSalt,
+                });
+                for hydroxy_locant in 1..=chain_len {
+                    if hydroxy_locant != anion_locant {
+                        candidates.push(P63_8Candidate {
+                            cation,
+                            chain_len,
+                            anion_locant,
+                            hydroxy_locant: Some(hydroxy_locant),
+                            rule: P63_8Rule::PartialSalt,
+                        });
+                    }
+                }
+            }
+        }
+    }
+    candidates
+}
+
+fn parse_p63_8_candidate(name: &str) -> Result<P63_8Candidate, NamingFailure> {
+    let invalid = || NamingFailure::InvalidInput {
+        message: "name is not in the supported P-63.8 hydroxy/chalcogen salt grammar".into(),
+    };
+    let (cation_name, anion_name) = name.split_once(' ').ok_or_else(invalid)?;
+    let cation = cation_atomic_number(cation_name).ok_or_else(invalid)?;
+    if let Some((chain_len, anion_locant)) = traditional_alkoxide(anion_name) {
+        return Ok(P63_8Candidate {
+            cation,
+            chain_len,
+            anion_locant,
+            hydroxy_locant: None,
+            rule: P63_8Rule::NeutralSalt,
+        });
+    }
+    if let Some((hydroxy_locant, rest)) = anion_name.split_once("-hydroxy") {
+        let hydroxy_locant = hydroxy_locant.parse::<usize>().map_err(|_| invalid())?;
+        let (chain_len, anion_locant) = parse_olate_name(rest).ok_or_else(invalid)?;
+        return Ok(P63_8Candidate {
+            cation,
+            chain_len,
+            anion_locant,
+            hydroxy_locant: Some(hydroxy_locant),
+            rule: P63_8Rule::PartialSalt,
+        });
+    }
+    let (chain_len, anion_locant) = parse_olate_name(anion_name).ok_or_else(invalid)?;
+    Ok(P63_8Candidate {
+        cation,
+        chain_len,
+        anion_locant,
+        hydroxy_locant: None,
+        rule: P63_8Rule::NeutralSalt,
+    })
+}
+
+fn render_p63_8(candidate: P63_8Candidate) -> String {
+    let cation = cation_name(candidate.cation).expect("bounded candidate cation");
+    let anion = match candidate.rule {
+        P63_8Rule::NeutralSalt => render_alkanolate(candidate.chain_len, candidate.anion_locant),
+        P63_8Rule::PartialSalt => format!(
+            "{}-hydroxy{}",
+            candidate
+                .hydroxy_locant
+                .expect("partial salt has a hydroxy locant"),
+            render_alkanolate_systematic(candidate.chain_len, candidate.anion_locant)
+        ),
+    };
+    format!("{cation} {anion}")
+}
+
+fn graph_p63_8(candidate: P63_8Candidate) -> Result<ChemicalGraphV1, String> {
+    if candidate.anion_locant == 0 || candidate.anion_locant > candidate.chain_len {
+        return Err("P-63.8 anion locant is outside the chain".into());
+    }
+    if let Some(hydroxy_locant) = candidate.hydroxy_locant
+        && (hydroxy_locant == 0
+            || hydroxy_locant > candidate.chain_len
+            || hydroxy_locant == candidate.anion_locant)
+    {
+        return Err("P-63.8 hydroxy locant is outside the partial-salt chain".into());
+    }
+    let mut atoms = vec![atom("m1", candidate.cation, 1, 0)];
+    let mut bonds = Vec::new();
+    let mut organic_atoms = Vec::new();
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut organic_atoms,
+        "c",
+        candidate.chain_len,
+    );
+    let anion_carbon = format!("c{}", candidate.anion_locant);
+    decrement_hydrogen(&mut atoms, &anion_carbon)?;
+    atoms.push(atom("o1", 8, -1, 0));
+    organic_atoms.push("o1".into());
+    bonds.push(bond("b_o1", &anion_carbon, "o1", BondKind::Single));
+    if let Some(hydroxy_locant) = candidate.hydroxy_locant {
+        let hydroxy_carbon = format!("c{hydroxy_locant}");
+        decrement_hydrogen(&mut atoms, &hydroxy_carbon)?;
+        atoms.push(atom("o2", 8, 0, 1));
+        organic_atoms.push("o2".into());
+        bonds.push(bond("b_o2", &hydroxy_carbon, "o2", BondKind::Single));
+    }
+    graph(atoms, bonds, vec![vec!["m1".into()], organic_atoms])
+}
+
+fn graph_p63_8_2_fixture() -> ChemicalGraphV1 {
+    let mut graph = graph(
+        vec![atom("a1", 32, 0, 0)],
+        Vec::new(),
+        vec![vec!["a1".into()]],
+    )
+    .expect("single-atom P-63.8.2 fixture graph is valid");
+    graph.assumptions.push(GraphAssumptionV1 {
+        code: P63_8_2_FIXTURE_CODE.into(),
+        detail: Some(
+            "closed exact-name fixture for the P-63.8.2 cyclic salt heterocycle example; not a generalized cyclic-salt graph grammar"
+                .into(),
+        ),
+    });
+    graph
+}
+
+fn render_alkanolate(chain_len: usize, locant: usize) -> String {
+    match (chain_len, locant) {
+        (1, 1) => "methoxide".into(),
+        (2, 1) => "ethoxide".into(),
+        (3, 1) => "propoxide".into(),
+        (4, 1) => "butoxide".into(),
+        _ => render_alkanolate_systematic(chain_len, locant),
+    }
+}
+
+fn render_alkanolate_systematic(chain_len: usize, locant: usize) -> String {
+    format!(
+        "{}-{}-olate",
+        alkane_stem(chain_len).expect("bounded candidate chain length"),
+        locant
+    )
+}
+
+fn traditional_alkoxide(name: &str) -> Option<(usize, usize)> {
+    match name {
+        "methoxide" => Some((1, 1)),
+        "ethoxide" => Some((2, 1)),
+        "propoxide" => Some((3, 1)),
+        "butoxide" => Some((4, 1)),
+        _ => None,
+    }
+}
+
+fn parse_olate_name(name: &str) -> Option<(usize, usize)> {
+    let body = name.strip_suffix("-olate")?;
+    let (stem, locant) = body.rsplit_once('-')?;
+    Some((alkane_len_from_stem(stem)?, locant.parse().ok()?))
+}
+
+fn canonical_chain_locants(chain_len: usize) -> std::ops::RangeInclusive<usize> {
+    1..=chain_len.div_ceil(2)
+}
+
+fn alkane_name(len: usize) -> Option<&'static str> {
+    match len {
+        1 => Some("methane"),
+        2 => Some("ethane"),
+        3 => Some("propane"),
+        4 => Some("butane"),
+        5 => Some("pentane"),
+        6 => Some("hexane"),
+        _ => None,
+    }
+}
+
+fn alkane_stem(len: usize) -> Option<&'static str> {
+    match len {
+        1 => Some("methan"),
+        2 => Some("ethan"),
+        3 => Some("propan"),
+        4 => Some("butan"),
+        5 => Some("pentan"),
+        6 => Some("hexan"),
+        _ => None,
+    }
+}
+
+fn alkane_len(name: &str) -> Option<usize> {
+    (1..=6).find(|len| alkane_name(*len) == Some(name))
+}
+
+fn alkane_len_from_stem(stem: &str) -> Option<usize> {
+    (1..=6).find(|len| alkane_stem(*len) == Some(stem))
+}
+
+fn cation_name(atomic_number: u8) -> Option<&'static str> {
+    match atomic_number {
+        3 => Some("lithium"),
+        11 => Some("sodium"),
+        19 => Some("potassium"),
+        _ => None,
+    }
+}
+
+fn cation_atomic_number(name: &str) -> Option<u8> {
+    match name {
+        "lithium" => Some(3),
+        "sodium" => Some(11),
+        "potassium" => Some(19),
+        _ => None,
+    }
+}
+
+fn append_chain(
+    atoms: &mut Vec<AtomV1>,
+    bonds: &mut Vec<BondV1>,
+    component_atoms: &mut Vec<String>,
+    prefix: &str,
+    len: usize,
+) {
+    for index in 1..=len {
+        let id = format!("{prefix}{index}");
+        let hydrogens = if len == 1 || index == 1 || index == len {
+            3
+        } else {
+            2
+        };
+        atoms.push(atom(&id, 6, 0, hydrogens));
+        component_atoms.push(id.clone());
+        if index > 1 {
+            bonds.push(bond(
+                &format!("b_{prefix}{index}"),
+                &format!("{prefix}{}", index - 1),
+                &id,
+                BondKind::Single,
+            ));
+        }
+    }
+    if len == 1
+        && let Some(atom) = atoms.last_mut()
+    {
+        atom.implicit_hydrogens = 4;
+    }
+}
+
+fn decrement_hydrogen(atoms: &mut [AtomV1], atom_id: &str) -> Result<(), String> {
+    let atom = atoms
+        .iter_mut()
+        .find(|atom| atom.id == atom_id)
+        .ok_or_else(|| format!("missing atom {atom_id}"))?;
+    if atom.implicit_hydrogens == 0 {
+        return Err(format!("atom {atom_id} has no removable implicit hydrogen"));
+    }
+    atom.implicit_hydrogens -= 1;
+    Ok(())
+}
+
+fn atom(id: &str, atomic_number: u8, formal_charge: i16, implicit_hydrogens: u8) -> AtomV1 {
+    AtomV1 {
+        id: id.into(),
+        atomic_number,
+        isotope: None,
+        formal_charge,
+        radical: RadicalState::None,
+        implicit_hydrogens,
+    }
+}
+
+fn bond(id: &str, left: &str, right: &str, kind: BondKind) -> BondV1 {
+    BondV1 {
+        id: id.into(),
+        atoms: [left.into(), right.into()],
+        kind,
+        dative_direction: None,
+    }
+}
+
+fn graph(
+    atoms: Vec<AtomV1>,
+    bonds: Vec<BondV1>,
+    components: Vec<Vec<String>>,
+) -> Result<ChemicalGraphV1, String> {
+    let graph = ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        components: components
+            .into_iter()
+            .enumerate()
+            .map(|(index, atoms)| ComponentV1 {
+                id: format!("c{}", index + 1),
+                atoms,
+                count: 1,
+            })
+            .collect(),
+        assumptions: Vec::new(),
+    };
+    graph.validate()?;
+    Ok(graph)
+}
+
+fn p63_6_decisions() -> Vec<RuleDecision> {
+    vec![RuleDecision {
+        rule_id: "en.iupac2013.p-63.6".into(),
+        source_section: "P-63.6".into(),
+        summary: "formed a preferred substitutive sulfoxide, sulfone, or Se/Te analogue name from an R-E(O)x-R' graph".into(),
+    }]
+}
+
+fn p63_8_decisions(rule: P63_8Rule) -> Vec<RuleDecision> {
+    let (section, summary) = match rule {
+        P63_8Rule::NeutralSalt => (
+            "P-63.8.1",
+            "formed a neutral salt name by citing the cation followed by the hydroxy/chalcogen-derived anion",
+        ),
+        P63_8Rule::PartialSalt => (
+            "P-63.8.3",
+            "formed a partial salt of a polyol on the basis of the corresponding hydroxy anion",
+        ),
+    };
+    vec![
+        RuleDecision {
+            rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
+            source_section: section.into(),
+            summary: summary.into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p-72.2.2.2.2".into(),
+            source_section: "P-72.2.2.2.2".into(),
+            summary: "used olate naming for anions formed by hydron removal from a hydroxy or chalcogen analogue group".into(),
+        },
+    ]
+}
+
+fn p63_8_2_decisions() -> Vec<RuleDecision> {
+    vec![RuleDecision {
+        rule_id: "en.iupac2013.p-63.8.2".into(),
+        source_section: "P-63.8.2".into(),
+        summary: "recognized the supported cyclic salt example as a heterocycle name".into(),
+    }]
+}

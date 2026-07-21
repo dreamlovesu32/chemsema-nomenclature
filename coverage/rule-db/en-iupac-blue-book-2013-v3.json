@@ -116,6 +116,142 @@
       ]
     },
     {
+      "id": "P-63.5",
+      "ruleId": "en.iupac2013.p-63.5",
+      "chapter": "P-6",
+      "section": "P-63.5",
+      "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 543,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:82b85c2d3740699dbacf418ff347abfcb626ea3da7c2b4699f7da1613700364f"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_5_cyclic_chalcogen_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_5_cyclic_chalcogen"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_5_cyclic_chalcogen_heterocycle_route_is_public_bidirectional"
+      ],
+      "dependencies": [
+        "P-22.2.2"
+      ]
+    },
+    {
+      "id": "P-63.6",
+      "ruleId": "en.iupac2013.p-63.6",
+      "chapter": "P-6",
+      "section": "P-63.6",
+      "title": "Sulfoxides and Sulfones",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 544,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:03b1f9273a370b8fd181f4cd38a71850c8471502848de145a4991c8f97e7956f"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_6_sulfoxide_sulfone_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_6_sulfoxide_sulfone"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_6_sulfoxide_sulfone_substitutive_route_is_public_bidirectional"
+      ],
+      "dependencies": [
+        "P-65.3.2"
+      ]
+    },
+    {
+      "id": "P-63.8.1",
+      "ruleId": "en.iupac2013.p-63.8.1",
+      "chapter": "P-6",
+      "section": "P-63.8.1",
+      "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 547,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:79ce78f786e2ab753dcacf84c4b403284f06a53be11fddd3dbe66580cc189775"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_8_chalcogen_salt_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_8_chalcogen_salt"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_8_1_neutral_alkoxide_salts_are_public_bidirectional"
+      ],
+      "dependencies": [
+        "P-72.2.2.2.2"
+      ]
+    },
+    {
+      "id": "P-63.8.2",
+      "ruleId": "en.iupac2013.p-63.8.2",
+      "chapter": "P-6",
+      "section": "P-63.8.2",
+      "title": "Cyclic salts are named as heterocycles",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 548,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:a808836a6e37a37aa193006f4029138328570b66a04d848bfb8d68c87b7eeafc"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_8_2_cyclic_salt_heterocycle_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_8_2_cyclic_salt_heterocycle"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_8_2_cyclic_salt_heterocycle_fixture_is_public_bidirectional"
+      ],
+      "dependencies": [
+        "P-24.3.1"
+      ]
+    },
+    {
+      "id": "P-63.8.3",
+      "ruleId": "en.iupac2013.p-63.8.3",
+      "chapter": "P-6",
+      "section": "P-63.8.3",
+      "title": "Partial salts of polyols and their chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 548,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:a299a087c97425d2beeee7d78620b2fc91956fcea252ba4403134517f65e2f15"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_8_chalcogen_salt_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_8_chalcogen_salt"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_8_3_partial_polyol_salt_is_public_bidirectional"
+      ],
+      "dependencies": [
+        "P-72.2.2.2.2",
+        "P-63.8.1"
+      ]
+    },
+    {
       "id": "P-64.2.1",
       "ruleId": "en.iupac2013.p-64.2.1",
       "chapter": "P-6",
@@ -541,6 +677,74 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "polyfunctional-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_5_cyclic_chalcogen_heterocycle_route_is_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "adjacent-rule-negative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_6_sulfoxide_sulfone_substitutive_route_is_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "preferred-substitutive-route",
+        "selenium-analogue-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_8_1_neutral_alkoxide_salts_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.8.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "retained-alkoxide-pin",
+        "systematic-olate-pin"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_8_2_cyclic_salt_heterocycle_fixture_is_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.8.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "exact-source-example-fixture",
+        "non-generalized-boundary-warning"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_8_3_partial_polyol_salt_is_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.8.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "partial-polyol-salt"
       ]
     },
     {

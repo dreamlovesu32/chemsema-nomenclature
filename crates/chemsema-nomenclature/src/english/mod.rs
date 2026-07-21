@@ -14,6 +14,7 @@ mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;
 mod p61_prefix;
 mod p62_amine;
+mod p63_chalcogen;
 pub mod parent_graph;
 pub mod parent_hydrides;
 mod parser;
@@ -45,6 +46,12 @@ pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,
 };
 pub use p62_amine::{P62AmineParseResult, name_p62_amine, parse_p62_amine};
+pub use p63_chalcogen::{
+    P63ChalcogenParseResult, name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, p63_parse_result,
+    parse_p63_5_cyclic_chalcogen_name, parse_p63_6_sulfoxide_sulfone_name,
+    parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
+};
 pub use parent_hydrides::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     name_acyclic_parent_hydride, parse_acyclic_parent_hydride, retained_acyclic_parent_name,

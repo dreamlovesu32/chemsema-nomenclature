@@ -17,10 +17,14 @@ use crate::english::{
     RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained,
     name_isotopic_compound, name_organic, name_oxygen_compound, name_p61_3_2_hetero_halogen,
     name_p61_8_hetero_isocyanato, name_p61_prefix_compound, name_p62_amine,
-    name_stereochemical_compound, parse_acyclic_parent_hydride, parse_halogen_name,
-    parse_hydrocarbon_name, parse_isotopic_name, parse_oxygen_name, parse_p61_3_2_hetero_halogen,
-    parse_p61_8_hetero_isocyanato, parse_p61_prefix_name, parse_p62_amine,
-    parse_stereochemical_name, retained_acyclic_parent_name, retained_hydrocarbon_name,
+    name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, name_stereochemical_compound,
+    parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_isotopic_name,
+    parse_oxygen_name, parse_p61_3_2_hetero_halogen, parse_p61_8_hetero_isocyanato,
+    parse_p61_prefix_name, parse_p62_amine, parse_p63_5_cyclic_chalcogen_name,
+    parse_p63_6_sulfoxide_sulfone_name, parse_p63_8_2_cyclic_salt_heterocycle_name,
+    parse_p63_8_chalcogen_salt_name, parse_stereochemical_name, retained_acyclic_parent_name,
+    retained_hydrocarbon_name,
 };
 use crate::graph::{AtomV1, BondKind, BondV1, ComponentV1, GraphAssumptionV1, RadicalState};
 use crate::{
@@ -57,6 +61,46 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             }
         }
         if let Ok(mut result) = name_isotopic_compound(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
+        if let Ok(mut result) = name_p63_5_cyclic_chalcogen(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
+        if let Ok(mut result) = name_p63_6_sulfoxide_sulfone(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
+        if let Ok(mut result) = name_p63_8_chalcogen_salt(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
+        if let Ok(mut result) = name_p63_8_2_cyclic_salt_heterocycle(graph) {
             if result.kind == options.kind {
                 append_public_name_writing_decisions(
                     &result.name,
@@ -307,8 +351,44 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             }),
         }
         parse_p22_ring_name(&input.name, &mut parsed, &mut failures);
+        match parse_p63_5_cyclic_chalcogen_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
+        match parse_p63_6_sulfoxide_sulfone_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
         parse_p23_von_baeyer_name(&input.name, &mut parsed, &mut failures);
         parse_high_ion_salt_public_name(&input.name, &mut parsed, &mut failures);
+        match parse_p63_8_chalcogen_salt_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
+        match parse_p63_8_2_cyclic_salt_heterocycle_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
 
         let Some((graph, canonical_name, mut decisions, parsed_kind)) = parsed.pop() else {
             return Err(select_parse_failure(failures));
