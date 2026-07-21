@@ -1024,6 +1024,114 @@
       "dependencies": []
     },
     {
+      "id": "P-66.1.0",
+      "ruleId": "en.iupac2013.p-66.1.0",
+      "chapter": "P-6",
+      "section": "P-66.1.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 637,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:9f2ec1f0d1edd9dd1673810e14dad71bd4b4f52e007b044e2a8b2beb496143e3"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/specialized.rs::parse_simple_suffix_name",
+        "crates/chemsema-nomenclature/src/english/specialized.rs::name_simple_suffix_graph"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_0_carboxamide_family_entry_is_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-66.0"
+      ]
+    },
+    {
+      "id": "P-66.1.1.1",
+      "ruleId": "en.iupac2013.p-66.1.1.1",
+      "chapter": "P-6",
+      "section": "P-66.1.1.1",
+      "title": "Carboxamides",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 637,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:e5fb5b9ad5e2fc8afabf19c6cb76fea84fee688bfabb8e25e8620954c36edfd5"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/specialized.rs::parse_simple_suffix_name",
+        "crates/chemsema-nomenclature/src/english/specialized.rs::name_simple_suffix_graph"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_1_1_primary_carboxamide_suffix_is_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-66.1.0"
+      ]
+    },
+    {
+      "id": "P-66.5.0",
+      "ruleId": "en.iupac2013.p-66.5.0",
+      "chapter": "P-6",
+      "section": "P-66.5.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 679,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:7a6fa5ef70fe79327ad6958f4ddc718364e739a3538adb73e194ed2219b8ca52"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/specialized.rs::parse_simple_suffix_name",
+        "crates/chemsema-nomenclature/src/english/specialized.rs::name_simple_suffix_graph"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_0_nitrile_family_entry_is_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-66.0"
+      ]
+    },
+    {
+      "id": "P-66.5.1",
+      "ruleId": "en.iupac2013.p-66.5.1",
+      "chapter": "P-6",
+      "section": "P-66.5.1",
+      "title": "Preferred names for nitriles",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 679,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:a1c4f36f9ba5413e4bc910f3d85d6843afc4169f47c2ba101fc45207e23a0bb0"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/specialized.rs::parse_simple_suffix_name",
+        "crates/chemsema-nomenclature/src/english/specialized.rs::name_simple_suffix_graph"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_1_preferred_nitrile_names_are_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-66.5.0"
+      ]
+    },
+    {
       "id": "P-66.6.0",
       "ruleId": "en.iupac2013.p-66.6.0",
       "chapter": "P-6",
@@ -1676,6 +1784,54 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "polyfunctional-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_0_carboxamide_family_entry_is_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs",
+      "activates": [
+        "P-66.1.0"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "carboxamide-family-entry",
+        "simple-suffix-graph"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_1_1_1_primary_carboxamide_suffix_is_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs",
+      "activates": [
+        "P-66.1.1.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "primary-carboxamide-suffix",
+        "simple-suffix-graph"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_0_nitrile_family_entry_is_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs",
+      "activates": [
+        "P-66.5.0"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "nitrile-family-entry",
+        "simple-suffix-graph"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs::en051_p_66_5_1_preferred_nitrile_names_are_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/en051_public_api_p63_p66_twenty.rs",
+      "activates": [
+        "P-66.5.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "preferred-nitrile-name",
+        "simple-suffix-graph"
       ]
     },
     {
