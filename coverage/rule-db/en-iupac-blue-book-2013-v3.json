@@ -6587,6 +6587,180 @@
         "P-91.3",
         "P-92.1.6"
       ]
+    },
+    {
+      "id": "P-94.1",
+      "ruleId": "en.iupac2013.p-94.1",
+      "chapter": "P-9",
+      "section": "P-94.1",
+      "title": "Definition",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 949,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_1-p94-public-rule-locator"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound",
+        "crates/chemsema-nomenclature/src/graph.rs::ConformationDescriptorV1",
+        "crates/chemsema-nomenclature/src/graph.rs::StereoElementV1"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_1_conformation_definition_public_roundtrip"
+      ],
+      "dependencies": [],
+      "notes": "conformation-graph-state"
+    },
+    {
+      "id": "P-94.2.1",
+      "ruleId": "en.iupac2013.p-94.2.1",
+      "chapter": "P-9",
+      "section": "P-94.2.1",
+      "title": "Torsion angle ?X-A-B-Y?",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 949,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_2_1-p94-public-rule-locator"
+        },
+        {
+          "page": 950,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_2_1-p94-public-rule-locator"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::conformation_carriers",
+        "crates/chemsema-nomenclature/src/graph.rs::ConformationDescriptorV1",
+        "crates/chemsema-nomenclature/src/graph.rs::StereoCarrierV1"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_1_torsion_angle_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-94.1"
+      ],
+      "notes": "torsion-angle-carrier"
+    },
+    {
+      "id": "P-94.2.2",
+      "ruleId": "en.iupac2013.p-94.2.2",
+      "chapter": "P-9",
+      "section": "P-94.2.2",
+      "title": "If ?A? and ?B? in ?X-A-B-Y? are trigonal centers, a lone pair of electrons",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 950,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_2_2-p94-public-rule-locator"
+        },
+        {
+          "page": 951,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_2_2-p94-public-rule-locator"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::conformation_carriers",
+        "crates/chemsema-nomenclature/src/graph.rs::LonePair",
+        "crates/chemsema-nomenclature/src/graph.rs::DuplicateAtom"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_2_trigonal_phantom_carriers_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-94.1"
+      ],
+      "notes": "trigonal-phantom-carriers"
+    },
+    {
+      "id": "P-94.3.1",
+      "ruleId": "en.iupac2013.p-94.3.1",
+      "chapter": "P-9",
+      "section": "P-94.3.1",
+      "title": "Eclipsed, staggered and gauche (or skew) conformations",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 951,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_3_1-p94-public-rule-locator"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_conformation_descriptor",
+        "crates/chemsema-nomenclature/src/graph.rs::ConjugatedDoubleBondPair",
+        "crates/chemsema-nomenclature/src/graph.rs::Bisecting"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_1_special_conformation_descriptors_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-94.1"
+      ],
+      "notes": "acyclic-conformation-descriptor-family"
+    },
+    {
+      "id": "P-94.3.2",
+      "ruleId": "en.iupac2013.p-94.3.2",
+      "chapter": "P-9",
+      "section": "P-94.3.2",
+      "title": "Stereodescriptors for denoting the conformations of alicyclic rings",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 951,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_3_2-p94-public-rule-locator"
+        },
+        {
+          "page": 952,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_3_2-p94-public-rule-locator"
+        },
+        {
+          "page": 953,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_3_2-p94-public-rule-locator"
+        },
+        {
+          "page": 954,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p94_3_2-p94-public-rule-locator"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::conformation_carriers",
+        "crates/chemsema-nomenclature/src/graph.rs::AtomSet",
+        "crates/chemsema-nomenclature/src/graph.rs::Out"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_2_alicyclic_conformation_descriptors_public_roundtrip"
+      ],
+      "dependencies": [
+        "P-94.1"
+      ],
+      "notes": "alicyclic-ring-conformation-descriptor-family"
     }
   ],
   "testActivations": [
@@ -7696,6 +7870,71 @@
       ],
       "assertionKinds": [
         "enumeration-table-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_1_conformation_definition_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-94.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_1_torsion_angle_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-94.2.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_2_trigonal_phantom_carriers_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-94.2.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_1_special_conformation_descriptors_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-94.3.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_2_alicyclic_conformation_descriptors_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-94.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
+        "evidence-v2"
       ]
     }
   ],

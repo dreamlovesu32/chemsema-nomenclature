@@ -25,10 +25,21 @@ fn remap_reference(reference: &mut StereoReferenceV1, atom_mapping: &BTreeMap<St
     }
 }
 
-fn remap_carrier(carrier: &mut StereoCarrierV1, atom_mapping: &BTreeMap<String, String>) {
+fn remap_carrier(
+    carrier: &mut StereoCarrierV1,
+    atom_mapping: &BTreeMap<String, String>,
+    bond_mapping: &BTreeMap<String, String>,
+) {
     match carrier {
         StereoCarrierV1::Atom(atom) => *atom = atom_mapping[atom].clone(),
-        StereoCarrierV1::Bond(_) => {}
+        StereoCarrierV1::LonePair(atom) | StereoCarrierV1::DuplicateAtom(atom) => {
+            *atom = atom_mapping[atom].clone();
+        }
+        StereoCarrierV1::Bond(bond) => *bond = bond_mapping[bond].clone(),
+        StereoCarrierV1::ConjugatedDoubleBondPair(bonds) => {
+            bonds[0] = bond_mapping[&bonds[0]].clone();
+            bonds[1] = bond_mapping[&bonds[1]].clone();
+        }
         StereoCarrierV1::AtomSet(atoms) | StereoCarrierV1::Plane(atoms) => {
             for atom in atoms {
                 *atom = atom_mapping[atom].clone();
@@ -110,7 +121,7 @@ fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
             StereoElementV1::Extended { carriers, .. }
             | StereoElementV1::Conformation { carriers, .. } => {
                 for carrier in carriers {
-                    remap_carrier(carrier, &atom_mapping);
+                    remap_carrier(carrier, &atom_mapping, &bond_mapping);
                 }
             }
         }
@@ -491,6 +502,13 @@ fn p94_conformation_descriptor_roundtrips_as_graph_semantics() {
             ..
         }
     )));
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Conformation {
+            carriers,
+            ..
+        } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::Torsion(_)))
+    )));
     assert!(
         parsed
             .graph
@@ -501,6 +519,12 @@ fn p94_conformation_descriptor_roundtrips_as_graph_semantics() {
     assert_eq!(
         structure_to_name(&parsed.graph, &options()).unwrap().name,
         expected
+    );
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-94.2.1")
     );
 }
 
@@ -521,8 +545,434 @@ fn p94_ring_conformation_descriptor_uses_atom_set_carrier() {
             ..
         }
     )));
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Conformation {
+            carriers,
+            ..
+        } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::AtomSet(atoms) if atoms.len() == 6))
+    )));
     assert_eq!(
         structure_to_name(&parsed.graph, &options()).unwrap().name,
         expected
+    );
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-94.3.2")
+    );
+}
+
+#[test]
+fn p94_trigonal_sequence_rule_carriers_include_lone_pairs_and_duplicate_atoms() {
+    let parsed = name_to_structure(&NameInput {
+        name: "(sc)-but-1-en-1-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, "(sc)-but-1-en-1-ol");
+    let carriers = parsed
+        .graph
+        .stereo
+        .iter()
+        .find_map(|stereo| match stereo {
+            StereoElementV1::Conformation { carriers, .. } => Some(carriers),
+            _ => None,
+        })
+        .unwrap();
+    assert!(
+        carriers
+            .iter()
+            .any(|carrier| matches!(carrier, StereoCarrierV1::LonePair(_)))
+    );
+    assert!(
+        carriers
+            .iter()
+            .filter(|carrier| matches!(carrier, StereoCarrierV1::DuplicateAtom(_)))
+            .count()
+            >= 2
+    );
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-94.2.2")
+    );
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        "(sc)-but-1-en-1-ol"
+    );
+}
+
+#[test]
+fn p94_eclipsed_staggered_gauche_and_s_cis_trans_families_are_public_descriptors() {
+    let descriptor_cases = [
+        ("(eclipsed)-butane", ConformationDescriptorV1::Eclipsed),
+        ("(staggered)-butane", ConformationDescriptorV1::Staggered),
+        ("(gauche)-butane", ConformationDescriptorV1::Gauche),
+        ("(skew)-butane", ConformationDescriptorV1::Gauche),
+        ("(s-cis)-buta-1,3-diene", ConformationDescriptorV1::SCis),
+        ("(s-trans)-buta-1,3-diene", ConformationDescriptorV1::STrans),
+    ];
+    for (input, descriptor) in descriptor_cases {
+        let parsed = name_to_structure(&NameInput {
+            name: input.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        let canonical_descriptor = if input.starts_with("(skew)") {
+            "(gauche)-butane"
+        } else {
+            input
+        };
+        assert_eq!(parsed.canonical_name, canonical_descriptor);
+        assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+            stereo,
+            StereoElementV1::Conformation {
+                descriptor: observed,
+                ..
+            } if *observed == descriptor
+        )));
+        if matches!(
+            descriptor,
+            ConformationDescriptorV1::SCis | ConformationDescriptorV1::STrans
+        ) {
+            assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+                stereo,
+                StereoElementV1::Conformation {
+                    carriers,
+                    ..
+                } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::ConjugatedDoubleBondPair(_)))
+            )));
+        }
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-94.3.1")
+        );
+        assert_eq!(
+            structure_to_name(&parsed.graph, &options()).unwrap().name,
+            canonical_descriptor
+        );
+    }
+}
+
+#[test]
+fn p94_bisecting_eclipsing_crown_tub_and_in_out_have_distinct_carriers() {
+    let bond_carrier_cases = [
+        (
+            "(bisecting)-but-1-en-1-ol",
+            ConformationDescriptorV1::Bisecting,
+        ),
+        (
+            "(eclipsing)-but-1-en-1-ol",
+            ConformationDescriptorV1::Eclipsing,
+        ),
+    ];
+    for (expected, descriptor) in bond_carrier_cases {
+        let parsed = name_to_structure(&NameInput {
+            name: expected.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+            stereo,
+            StereoElementV1::Conformation {
+                descriptor: observed,
+                carriers,
+                ..
+            } if *observed == descriptor
+                && carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::Bond(_)))
+        )));
+        assert_eq!(
+            structure_to_name(&parsed.graph, &options()).unwrap().name,
+            expected
+        );
+    }
+
+    let ring_cases = [
+        ("(crown)-cyclooctane", ConformationDescriptorV1::Crown, 8),
+        ("(tub)-cyclooctane", ConformationDescriptorV1::Tub, 8),
+        (
+            "(in)-bicyclo[2.2.1]heptane",
+            ConformationDescriptorV1::In,
+            1,
+        ),
+        (
+            "(out)-bicyclo[2.2.1]heptane",
+            ConformationDescriptorV1::Out,
+            1,
+        ),
+    ];
+    for (expected, descriptor, carrier_len) in ring_cases {
+        let parsed = name_to_structure(&NameInput {
+            name: expected.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+            stereo,
+            StereoElementV1::Conformation {
+                descriptor: observed,
+                carriers,
+                ..
+            } if *observed == descriptor
+                && carriers.iter().any(|carrier| match carrier {
+                    StereoCarrierV1::AtomSet(atoms) => atoms.len() == carrier_len,
+                    StereoCarrierV1::Atom(_) => carrier_len == 1,
+                    _ => false,
+                })
+        )));
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-94.3.2")
+        );
+        assert_eq!(
+            structure_to_name(&parsed.graph, &options()).unwrap().name,
+            expected
+        );
+    }
+}
+
+#[test]
+fn evidence_v2_p_94_1_conformation_definition_public_roundtrip() {
+    let section = "P-94.1";
+    assert_eq!(section, "P-94.1");
+    let graph = name_to_structure(&NameInput {
+        name: "(ap)-pentane".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert!(graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Conformation {
+            descriptor: ConformationDescriptorV1::Antiperiplanar,
+            ..
+        }
+    )));
+    let named = structure_to_name(&graph, &options()).unwrap();
+    assert_eq!(named.name, "(ap)-pentane");
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(notaconf)-pentane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        "(ap)-pentane"
+    );
+}
+
+#[test]
+fn evidence_v2_p_94_2_1_torsion_angle_public_roundtrip() {
+    let section = "P-94.2.1";
+    assert_eq!(section, "P-94.2.1");
+    let graph = name_to_structure(&NameInput {
+        name: "(ap)-pentane".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert!(graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Conformation {
+            descriptor: ConformationDescriptorV1::Antiperiplanar,
+            carriers,
+            ..
+        } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::Torsion(_)))
+    )));
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(ap)-pentane"
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(ap)-propane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_94_2_2_trigonal_phantom_carriers_public_roundtrip() {
+    let section = "P-94.2.2";
+    assert_eq!(section, "P-94.2.2");
+    let parsed = name_to_structure(&NameInput {
+        name: "(sc)-but-1-en-1-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    let carriers = parsed
+        .graph
+        .stereo
+        .iter()
+        .find_map(|stereo| match stereo {
+            StereoElementV1::Conformation { carriers, .. } => Some(carriers),
+            _ => None,
+        })
+        .unwrap();
+    assert!(
+        carriers
+            .iter()
+            .any(|carrier| matches!(carrier, StereoCarrierV1::LonePair(_)))
+    );
+    assert!(
+        carriers
+            .iter()
+            .filter(|carrier| matches!(carrier, StereoCarrierV1::DuplicateAtom(_)))
+            .count()
+            >= 2
+    );
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        "(sc)-but-1-en-1-ol"
+    );
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-94.2.2")
+    );
+}
+
+#[test]
+fn evidence_v2_p_94_3_1_special_conformation_descriptors_public_roundtrip() {
+    let section = "P-94.3.1";
+    assert_eq!(section, "P-94.3.1");
+    for expected in [
+        "(eclipsed)-butane",
+        "(staggered)-butane",
+        "(gauche)-butane",
+        "(bisecting)-but-1-en-1-ol",
+        "(eclipsing)-but-1-en-1-ol",
+        "(s-cis)-buta-1,3-diene",
+        "(s-trans)-buta-1,3-diene",
+    ] {
+        let parsed = name_to_structure(&NameInput {
+            name: expected.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+            stereo,
+            StereoElementV1::Conformation {
+                descriptor: ConformationDescriptorV1::Eclipsed
+                    | ConformationDescriptorV1::Staggered
+                    | ConformationDescriptorV1::Gauche
+                    | ConformationDescriptorV1::Bisecting
+                    | ConformationDescriptorV1::Eclipsing
+                    | ConformationDescriptorV1::SCis
+                    | ConformationDescriptorV1::STrans,
+                ..
+            }
+        )));
+        if expected.starts_with("(s-") {
+            assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+                stereo,
+                StereoElementV1::Conformation {
+                    carriers,
+                    ..
+                } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::ConjugatedDoubleBondPair(_)))
+            )));
+        }
+        assert_eq!(
+            structure_to_name(&parsed.graph, &options()).unwrap().name,
+            expected
+        );
+    }
+    let skew = name_to_structure(&NameInput {
+        name: "(skew)-butane".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(skew.canonical_name, "(gauche)-butane");
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(s-cis)-butane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_94_3_2_alicyclic_conformation_descriptors_public_roundtrip() {
+    let section = "P-94.3.2";
+    assert_eq!(section, "P-94.3.2");
+    for expected in [
+        "(chair)-cyclohexane",
+        "(boat)-cyclohexane",
+        "(twist-boat)-cyclohexane",
+        "(envelope)-cyclopentane",
+        "(half-chair)-cyclohexane",
+        "(crown)-cyclooctane",
+        "(tub)-cyclooctane",
+        "(in)-bicyclo[2.2.1]heptane",
+        "(out)-bicyclo[2.2.1]heptane",
+    ] {
+        let parsed = name_to_structure(&NameInput {
+            name: expected.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+            stereo,
+            StereoElementV1::Conformation {
+                descriptor: ConformationDescriptorV1::Chair
+                    | ConformationDescriptorV1::Boat
+                    | ConformationDescriptorV1::TwistBoat
+                    | ConformationDescriptorV1::Envelope
+                    | ConformationDescriptorV1::HalfChair
+                    | ConformationDescriptorV1::Crown
+                    | ConformationDescriptorV1::Tub
+                    | ConformationDescriptorV1::In
+                    | ConformationDescriptorV1::Out,
+                ..
+            }
+        )));
+        if !expected.starts_with("(in)") && !expected.starts_with("(out)") {
+            assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+                stereo,
+                StereoElementV1::Conformation {
+                    carriers,
+                    ..
+                } if carriers.iter().any(|carrier| matches!(carrier, StereoCarrierV1::AtomSet(_)))
+            )));
+        }
+        assert_eq!(
+            structure_to_name(&parsed.graph, &options()).unwrap().name,
+            expected
+        );
+    }
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(chair)-ethane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
     );
 }

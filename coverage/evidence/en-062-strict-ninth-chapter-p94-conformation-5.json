@@ -1,0 +1,234 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-062-strict-ninth-chapter-p94-conformation-5",
+  "records": [
+    {
+      "id": "P-94.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        949
+      ],
+      "propositions": [
+        {
+          "id": "p94_1.conformation-as-graph-semantic-state",
+          "direction": "both",
+          "implementation": [
+            "ConformationDescriptorV1",
+            "StereoElementV1::Conformation",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_1_conformation_definition_public_roundtrip"
+      ],
+      "positiveCases": [
+        "p-94.1-(ap)-pentane-conformation-public-roundtrip",
+        "p-94.1-(chair)-cyclohexane-conformation-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-94.1-malformed-or-adjacent-stereodescriptor-rejected-by-p9-parser"
+      ],
+      "boundaryCases": [
+        "p-94.1-conformation-survives-atom-and-bond-order-relabeling"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-94.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        949,
+        950
+      ],
+      "propositions": [
+        {
+          "id": "p94_2_1.torsion-angle-carrier-and-sp-sc-ac-ap-descriptors",
+          "direction": "both",
+          "implementation": [
+            "ConformationDescriptorV1",
+            "StereoCarrierV1::Torsion",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_1_torsion_angle_public_roundtrip"
+      ],
+      "positiveCases": [
+        "p-94.2.1-(ap)-pentane-four-atom-torsion-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-94.2.1-torsion-descriptor-on-too-small-host-is-rejected"
+      ],
+      "boundaryCases": [
+        "p-94.2.1-graph-order-invariant-torsion-carrier"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-94.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        950,
+        951
+      ],
+      "propositions": [
+        {
+          "id": "p94_2_2.trigonal-phantom-lone-pair-and-duplicate-atom-carriers",
+          "direction": "both",
+          "implementation": [
+            "StereoCarrierV1::LonePair",
+            "StereoCarrierV1::DuplicateAtom",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_2_trigonal_phantom_carriers_public_roundtrip"
+      ],
+      "positiveCases": [
+        "p-94.2.2-(sc)-but-1-en-1-ol-lone-pair-and-duplicate-atom-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-94.2.2-missing-phantom-carrier-is-not-counted-as-trigonal-sequence-rule-coverage"
+      ],
+      "boundaryCases": [
+        "p-94.2.2-heteroatom-and-double-bond-carriers-survive-public-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-94.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        951
+      ],
+      "propositions": [
+        {
+          "id": "p94_3_1.eclipsed-staggered-gauche-bisecting-eclipsing-scis-strans",
+          "direction": "both",
+          "implementation": [
+            "ConformationDescriptorV1::Eclipsed",
+            "ConformationDescriptorV1::STrans",
+            "StereoCarrierV1::ConjugatedDoubleBondPair",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_1_special_conformation_descriptors_public_roundtrip"
+      ],
+      "positiveCases": [
+        "p-94.3.1-(eclipsed)-butane-public-roundtrip",
+        "p-94.3.1-(staggered)-butane-public-roundtrip",
+        "p-94.3.1-(gauche)-butane-public-roundtrip",
+        "p-94.3.1-(s-cis)-buta-1,3-diene-public-roundtrip",
+        "p-94.3.1-(bisecting)-but-1-en-1-ol-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-94.3.1-s-cis-without-two-double-bonds-is-rejected",
+        "p-94.3.1-bisecting-without-double-bond-plane-is-rejected"
+      ],
+      "boundaryCases": [
+        "p-94.3.1-skew-canonicalizes-to-gauche",
+        "p-94.3.1-conjugated-double-bond-pair-survives-bond-order-relabeling"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-94.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        951,
+        952,
+        953,
+        954
+      ],
+      "propositions": [
+        {
+          "id": "p94_3_2.alicyclic-ring-conformation-descriptors",
+          "direction": "both",
+          "implementation": [
+            "ConformationDescriptorV1::Chair",
+            "ConformationDescriptorV1::Out",
+            "StereoCarrierV1::AtomSet",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_2_alicyclic_conformation_descriptors_public_roundtrip"
+      ],
+      "positiveCases": [
+        "p-94.3.2-(chair)-cyclohexane-public-roundtrip",
+        "p-94.3.2-(crown)-cyclooctane-public-roundtrip",
+        "p-94.3.2-(tub)-cyclooctane-public-roundtrip",
+        "p-94.3.2-(in)-bicyclo[2.2.1]heptane-public-roundtrip",
+        "p-94.3.2-(out)-bicyclo[2.2.1]heptane-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-94.3.2-ring-descriptor-on-too-small-host-is-rejected"
+      ],
+      "boundaryCases": [
+        "p-94.3.2-ring-atom-set-and-in-out-atom-carriers-survive-public-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

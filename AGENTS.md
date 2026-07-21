@@ -32,8 +32,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 834/1098 (75.956%) after the Chapter P-8 isotope
-  completion pass. Historical completed claims still pending strict revalidation: 25/859 legacy
+- Current strict English evidence-v2 progress is 839/1098 (76.412%) after the Chapter P-9 P-94
+  conformation completion pass. Historical completed claims still pending strict revalidation: 25/859 legacy
   completion claims. Do not report older larger inventory counts as implemented coverage.
 - Chapter P-6 is 215/266 strict evidence-v2 complete. Its remaining 51 strict gaps are tracked in
   `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; the P-64/P-65/P-66 gap slice has
@@ -53,12 +53,18 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `coverage/evidence/en-061-strict-eighth-chapter-completion-29.json`. The separate maturity report
   still lists P-8 L5/L6/L7 fixture-anchor signal as 0/37 because fixture-anchor ledgers are not the
   strict evidence-v2 completion ledger.
-- Chapter P-9 is 0/83 strict evidence-v2 complete and L5/L6/L7 = 0/83. All 83 configuration and
+- Chapter P-9 is 5/83 strict evidence-v2 complete and L5/L6/L7 = 5/83. The completed strict leaves
+  are P-94.1, P-94.2.1, P-94.2.2, P-94.3.1, and P-94.3.2, recorded in
+  `coverage/evidence/en-062-strict-ninth-chapter-p94-conformation-5.json`. They cover
+  conformation as a graph semantic state, torsion carriers, trigonal phantom lone-pair and
+  duplicate-atom carriers, eclipsed/staggered/gauche/skew/bisecting/eclipsing/s-cis/s-trans
+  descriptors, and alicyclic chair/boat/twist/envelope/half-chair/crown/tub/in-out descriptors.
+  P-90 through P-93 remain strict gaps. All 83 configuration and
   conformation leaves are represented in
   `coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json`, with the aggregated progress map
   in `coverage/chapter-plans/en-p9-ninth-chapter-gap-audit.json`. Its 36 public fixture anchors are
   non-completion samples only; they do not constitute a graph-semantic CIP, configuration, or
-  conformation engine.
+  non-P-94 configuration engine.
 - Chapter P-9 implementation is allowed to upgrade `ChemicalGraphV1` by adding formal
   `StereoElementV1` variants when the new variants are part of graph identity, validation, JSON
   roundtrip, and graph isomorphism. Extended stereochemistry and conformation must be represented as

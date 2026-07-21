@@ -5276,6 +5276,36 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-94.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Conformation is represented as a first-class ChemicalGraphV1 stereo element so interconvertible conformers roundtrip through public naming APIs. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
+    },
+    {
+      "id": "P-94.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The sp/sc/ac/ap conformation descriptors use an explicit four-atom torsion carrier and public structure/name roundtrips. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
+    },
+    {
+      "id": "P-94.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Trigonal conformation ranking records phantom lone-pair and duplicate-atom carriers when heteroatoms or double bonds participate. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
+    },
+    {
+      "id": "P-94.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Eclipsed, staggered, gauche/skew, bisecting/eclipsing, and s-cis/s-trans descriptors parse, render, and carry section-specific graph semantics. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
+    },
+    {
+      "id": "P-94.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
     }
   ]
 }

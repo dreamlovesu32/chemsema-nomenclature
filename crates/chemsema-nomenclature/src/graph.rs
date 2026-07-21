@@ -159,11 +159,19 @@ pub enum ConformationDescriptorV1 {
     Eclipsed,
     Staggered,
     Gauche,
+    Bisecting,
+    Eclipsing,
+    SCis,
+    STrans,
     Chair,
     Boat,
     TwistBoat,
     Envelope,
     HalfChair,
+    Crown,
+    Tub,
+    In,
+    Out,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -175,6 +183,9 @@ pub enum StereoCarrierV1 {
     Axis([String; 2]),
     Plane(Vec<String>),
     Torsion([String; 4]),
+    LonePair(String),
+    DuplicateAtom(String),
+    ConjugatedDoubleBondPair([String; 2]),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -460,9 +471,26 @@ fn validate_stereo_carriers(
                     return Err(format!("stereo {stereo_id} references a missing atom"));
                 }
             }
+            StereoCarrierV1::LonePair(atom) | StereoCarrierV1::DuplicateAtom(atom) => {
+                if !atoms_by_id.contains_key(atom.as_str()) {
+                    return Err(format!(
+                        "stereo {stereo_id} references a missing phantom atom carrier"
+                    ));
+                }
+            }
             StereoCarrierV1::Bond(bond) => {
                 if !bonds_by_id.contains_key(bond.as_str()) {
                     return Err(format!("stereo {stereo_id} references a missing bond"));
+                }
+            }
+            StereoCarrierV1::ConjugatedDoubleBondPair(bonds) => {
+                if bonds[0] == bonds[1]
+                    || !bonds_by_id.contains_key(bonds[0].as_str())
+                    || !bonds_by_id.contains_key(bonds[1].as_str())
+                {
+                    return Err(format!(
+                        "stereo {stereo_id} has an invalid conjugated double-bond pair carrier"
+                    ));
                 }
             }
             StereoCarrierV1::AtomSet(atoms) | StereoCarrierV1::Plane(atoms) => {
@@ -852,6 +880,27 @@ where
                 atom(&ids[2]),
                 atom(&ids[3])
             )
+        }
+        StereoCarrierV1::LonePair(id) => format!("LP:{}", atom(id)),
+        StereoCarrierV1::DuplicateAtom(id) => format!("DU:{}", atom(id)),
+        StereoCarrierV1::ConjugatedDoubleBondPair(ids) => {
+            let mut mapped = ids
+                .iter()
+                .map(|id| {
+                    graph
+                        .bonds
+                        .iter()
+                        .find(|bond| bond.id == *id)
+                        .map(|bond| {
+                            let mut ends = [atom(&bond.atoms[0]), atom(&bond.atoms[1])];
+                            ends.sort();
+                            format!("{ends:?}:{:?}", bond.kind)
+                        })
+                        .unwrap_or_else(|| "missing".into())
+                })
+                .collect::<Vec<_>>();
+            mapped.sort();
+            format!("DBP:{mapped:?}")
         }
     }
 }

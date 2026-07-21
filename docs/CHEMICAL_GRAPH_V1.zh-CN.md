@@ -146,8 +146,13 @@ V1 支持四面体中心、双键相对构型以及 `absolute`、`and`、`or` �
 
 P-9 扩展后，`Extended` 和 `Conformation` 是正式 V1 图字段，不是审计假设。`Extended`
 用于轴手性、面手性、螺旋手性、非四面体中心、多面体中心、spiro/phane/fullerene/ring
-assembly 等构型对象；`Conformation` 用于扭转角和环构象对象。二者必须通过
-`StereoCarrierV1` 引用真实的原子、键、轴、平面、扭转或原子集合，并参与
+assembly 等构型对象；`Conformation` 用于扭转角、三角中心构象、共轭双键构象和环构象
+对象。P-94 完成后，`ConformationDescriptorV1` 覆盖 `sp/ap/sc/ac`、`eclipsed`、
+`staggered`、`gauche`（输入同义词 `skew` 规范化为 `gauche`）、`bisecting`、`eclipsing`、
+`s-cis/s-trans`、`chair/boat/twist-boat/envelope/half-chair/crown/tub/in/out`。
+二者必须通过
+`StereoCarrierV1` 引用真实的原子、键、轴、平面、扭转、原子集合、孤电子对 phantom carrier、
+double-bond duplicate-atom carrier，或共轭双键对 carrier，并参与
 `validate`、JSON 往返和图同构。不得把 P-9 构型或构象只写入 `assumptions`，也不得把书写好的
 stereodescriptor 字符串当作唯一结构身份。当前未由这些正式变体覆盖的立体单元仍返回
 `unsupported`，不得复用现有变体猜测表达。

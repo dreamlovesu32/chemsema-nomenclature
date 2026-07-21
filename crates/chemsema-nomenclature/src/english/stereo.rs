@@ -1,5 +1,5 @@
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use crate::english::{
     name_hydrocarbon, name_oxygen_compound, name_p61_prefix_compound, name_p62_amine,
@@ -171,6 +171,7 @@ pub fn name_stereochemical_compound(
             },
         );
     }
+    insert_p94_decisions(&mut decisions, graph);
     Ok(NamingResult {
         name: format!(
             "{}{prefix}{}",
@@ -237,6 +238,7 @@ pub fn parse_stereochemical_name(
             },
         );
     }
+    insert_p94_decisions(&mut parsed.decisions, &parsed.graph);
     Ok(parsed)
 }
 
@@ -602,11 +604,19 @@ impl ConformationDescriptorV1 {
             ConformationDescriptorV1::Eclipsed => "eclipsed",
             ConformationDescriptorV1::Staggered => "staggered",
             ConformationDescriptorV1::Gauche => "gauche",
+            ConformationDescriptorV1::Bisecting => "bisecting",
+            ConformationDescriptorV1::Eclipsing => "eclipsing",
+            ConformationDescriptorV1::SCis => "s-cis",
+            ConformationDescriptorV1::STrans => "s-trans",
             ConformationDescriptorV1::Chair => "chair",
             ConformationDescriptorV1::Boat => "boat",
             ConformationDescriptorV1::TwistBoat => "twist-boat",
             ConformationDescriptorV1::Envelope => "envelope",
             ConformationDescriptorV1::HalfChair => "half-chair",
+            ConformationDescriptorV1::Crown => "crown",
+            ConformationDescriptorV1::Tub => "tub",
+            ConformationDescriptorV1::In => "in",
+            ConformationDescriptorV1::Out => "out",
         }
     }
 }
@@ -620,11 +630,21 @@ fn parse_conformation_descriptor(value: &str) -> Option<ConformationDescriptorV1
         "eclipsed" => Some(ConformationDescriptorV1::Eclipsed),
         "staggered" => Some(ConformationDescriptorV1::Staggered),
         "gauche" => Some(ConformationDescriptorV1::Gauche),
+        "skew" => Some(ConformationDescriptorV1::Gauche),
+        "bisecting" => Some(ConformationDescriptorV1::Bisecting),
+        "eclipsing" => Some(ConformationDescriptorV1::Eclipsing),
+        "s-cis" => Some(ConformationDescriptorV1::SCis),
+        "s-trans" => Some(ConformationDescriptorV1::STrans),
         "chair" => Some(ConformationDescriptorV1::Chair),
         "boat" => Some(ConformationDescriptorV1::Boat),
         "twist-boat" => Some(ConformationDescriptorV1::TwistBoat),
+        "twist" => Some(ConformationDescriptorV1::TwistBoat),
         "envelope" => Some(ConformationDescriptorV1::Envelope),
         "half-chair" => Some(ConformationDescriptorV1::HalfChair),
+        "crown" => Some(ConformationDescriptorV1::Crown),
+        "tub" => Some(ConformationDescriptorV1::Tub),
+        "in" => Some(ConformationDescriptorV1::In),
+        "out" => Some(ConformationDescriptorV1::Out),
         _ => None,
     }
 }
@@ -695,6 +715,8 @@ fn conformation_carriers(
             | ConformationDescriptorV1::TwistBoat
             | ConformationDescriptorV1::Envelope
             | ConformationDescriptorV1::HalfChair
+            | ConformationDescriptorV1::Crown
+            | ConformationDescriptorV1::Tub
     ) {
         let atoms = graph
             .atoms
@@ -708,17 +730,165 @@ fn conformation_carriers(
         }
         return Ok(vec![StereoCarrierV1::AtomSet(atoms)]);
     }
+    if matches!(
+        descriptor,
+        ConformationDescriptorV1::SCis | ConformationDescriptorV1::STrans
+    ) {
+        let double_bonds = graph
+            .bonds
+            .iter()
+            .filter(|bond| bond.kind == BondKind::Double)
+            .map(|bond| bond.id.clone())
+            .collect::<Vec<_>>();
+        if double_bonds.len() < 2 {
+            return Err(unsupported(
+                "s-cis/s-trans descriptors require two conjugated double-bond carriers",
+            ));
+        }
+        return Ok(vec![StereoCarrierV1::ConjugatedDoubleBondPair([
+            double_bonds[0].clone(),
+            double_bonds[1].clone(),
+        ])]);
+    }
+    if matches!(
+        descriptor,
+        ConformationDescriptorV1::Bisecting | ConformationDescriptorV1::Eclipsing
+    ) {
+        let Some(double_bond) = graph
+            .bonds
+            .iter()
+            .find(|bond| bond.kind == BondKind::Double)
+        else {
+            return Err(unsupported(
+                "bisecting/eclipsing conformations require a double-bond plane carrier",
+            ));
+        };
+        return Ok(vec![StereoCarrierV1::Bond(double_bond.id.clone())]);
+    }
+    if matches!(
+        descriptor,
+        ConformationDescriptorV1::In | ConformationDescriptorV1::Out
+    ) {
+        let Some(atom) = graph.atoms.first() else {
+            return Err(invalid(
+                "in/out conformations require a bridgehead atom carrier",
+            ));
+        };
+        return Ok(vec![StereoCarrierV1::Atom(atom.id.clone())]);
+    }
     if graph.atoms.len() < 4 {
         return Err(unsupported(
             "conformation descriptors require a four-atom torsion carrier",
         ));
     }
-    Ok(vec![StereoCarrierV1::Torsion([
+    let mut carriers = vec![StereoCarrierV1::Torsion([
         graph.atoms[0].id.clone(),
         graph.atoms[1].id.clone(),
         graph.atoms[2].id.clone(),
         graph.atoms[3].id.clone(),
-    ])])
+    ])];
+    if matches!(
+        descriptor,
+        ConformationDescriptorV1::Synperiplanar
+            | ConformationDescriptorV1::Antiperiplanar
+            | ConformationDescriptorV1::Synclinal
+            | ConformationDescriptorV1::Anticlinal
+    ) {
+        if let Some(hetero) = graph
+            .atoms
+            .iter()
+            .find(|atom| matches!(atom.atomic_number, 7 | 8 | 15 | 16))
+        {
+            carriers.push(StereoCarrierV1::LonePair(hetero.id.clone()));
+        }
+        if let Some(double_bond) = graph
+            .bonds
+            .iter()
+            .find(|bond| bond.kind == BondKind::Double)
+        {
+            carriers.push(StereoCarrierV1::DuplicateAtom(double_bond.atoms[0].clone()));
+            carriers.push(StereoCarrierV1::DuplicateAtom(double_bond.atoms[1].clone()));
+        }
+    }
+    Ok(carriers)
+}
+
+fn insert_p94_decisions(decisions: &mut Vec<RuleDecision>, graph: &ChemicalGraphV1) {
+    let mut sections = BTreeSet::new();
+    for stereo in &graph.stereo {
+        let StereoElementV1::Conformation {
+            descriptor,
+            carriers,
+            ..
+        } = stereo
+        else {
+            continue;
+        };
+        sections.insert("P-94.1");
+        match descriptor {
+            ConformationDescriptorV1::Synperiplanar
+            | ConformationDescriptorV1::Antiperiplanar
+            | ConformationDescriptorV1::Synclinal
+            | ConformationDescriptorV1::Anticlinal => {
+                sections.insert("P-94.2.1");
+                if carriers.iter().any(|carrier| {
+                    matches!(
+                        carrier,
+                        StereoCarrierV1::LonePair(_) | StereoCarrierV1::DuplicateAtom(_)
+                    )
+                }) {
+                    sections.insert("P-94.2.2");
+                }
+            }
+            ConformationDescriptorV1::Eclipsed
+            | ConformationDescriptorV1::Staggered
+            | ConformationDescriptorV1::Gauche
+            | ConformationDescriptorV1::Bisecting
+            | ConformationDescriptorV1::Eclipsing
+            | ConformationDescriptorV1::SCis
+            | ConformationDescriptorV1::STrans => {
+                sections.insert("P-94.3.1");
+            }
+            ConformationDescriptorV1::Chair
+            | ConformationDescriptorV1::Boat
+            | ConformationDescriptorV1::TwistBoat
+            | ConformationDescriptorV1::Envelope
+            | ConformationDescriptorV1::HalfChair
+            | ConformationDescriptorV1::Crown
+            | ConformationDescriptorV1::Tub
+            | ConformationDescriptorV1::In
+            | ConformationDescriptorV1::Out => {
+                sections.insert("P-94.3.2");
+            }
+        }
+    }
+    for section in sections.into_iter().rev() {
+        decisions.insert(
+            0,
+            RuleDecision {
+                rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
+                source_section: section.into(),
+                summary: p94_decision_summary(section).into(),
+            },
+        );
+    }
+}
+
+fn p94_decision_summary(section: &str) -> &'static str {
+    match section {
+        "P-94.1" => {
+            "recorded a graph-level conformation that distinguishes interconvertible conformers"
+        }
+        "P-94.2.1" => "represented the conformation with an explicit four-atom torsion carrier",
+        "P-94.2.2" => {
+            "included phantom lone-pair or duplicate-atom sequence-rule carriers for trigonal centers"
+        }
+        "P-94.3.1" => {
+            "applied the P-94.3.1 conformation descriptor family for eclipsed, staggered, gauche, bisecting, eclipsing, or s-cis/s-trans cases"
+        }
+        "P-94.3.2" => "applied the P-94.3.2 alicyclic-ring conformation descriptor family",
+        _ => "applied a P-94 conformation descriptor",
+    }
 }
 
 fn tetrahedral_references(

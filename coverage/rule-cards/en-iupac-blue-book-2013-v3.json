@@ -11170,6 +11170,71 @@
       "summaryZh": "?????????? P-84?Comparative Examples of Formulas and Names of Isotopically Modified Compounds????????????????????? P-8 ???",
       "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.iupac2013.p-94.1",
+      "section": "P-94.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Conformation is represented as a first-class ChemicalGraphV1 stereo element so interconvertible conformers roundtrip through public naming APIs.",
+      "summaryZh": "P-94.1 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
+      "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
+      "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-94.2.1",
+      "section": "P-94.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The sp/sc/ac/ap conformation descriptors use an explicit four-atom torsion carrier and public structure/name roundtrips.",
+      "summaryZh": "P-94.2.1 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
+      "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
+      "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-94.2.2",
+      "section": "P-94.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Trigonal conformation ranking records phantom lone-pair and duplicate-atom carriers when heteroatoms or double bonds participate.",
+      "summaryZh": "P-94.2.2 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
+      "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
+      "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-94.3.1",
+      "section": "P-94.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Eclipsed, staggered, gauche/skew, bisecting/eclipsing, and s-cis/s-trans descriptors parse, render, and carry section-specific graph semantics.",
+      "summaryZh": "P-94.3.1 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
+      "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
+      "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-94.3.2",
+      "section": "P-94.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers.",
+      "summaryZh": "P-94.3.2 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
+      "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
+      "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
     }
   ]
 }

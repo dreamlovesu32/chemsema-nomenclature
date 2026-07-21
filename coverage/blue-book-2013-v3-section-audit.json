@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 859,
+    "legacyCompletedClaims": 864,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12373,6 +12373,81 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
+    },
+    {
+      "id": "P-94.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        949
+      ],
+      "evidenceRecord": "P-94.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-94.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p94-conformation-descriptor-family"
+    },
+    {
+      "id": "P-94.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        949,
+        950
+      ],
+      "evidenceRecord": "P-94.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-94.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p94-conformation-descriptor-family"
+    },
+    {
+      "id": "P-94.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        950,
+        951
+      ],
+      "evidenceRecord": "P-94.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-94.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p94-conformation-descriptor-family"
+    },
+    {
+      "id": "P-94.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        951
+      ],
+      "evidenceRecord": "P-94.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-94.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p94-conformation-descriptor-family"
+    },
+    {
+      "id": "P-94.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        951,
+        952,
+        953,
+        954
+      ],
+      "evidenceRecord": "P-94.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-94.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p94-conformation-descriptor-family"
     }
   ]
 }
