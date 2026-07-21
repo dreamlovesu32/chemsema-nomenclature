@@ -1,0 +1,101 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-060-strict-sixth-chapter-completion-1",
+  "records": [
+    {
+      "id": "P-64.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        550,
+        551,
+        552
+      ],
+      "propositions": [
+        {
+          "id": "p64.2.1.retained-ketone-name-boundaries",
+          "direction": "both",
+          "implementation": [
+            "p64_2_1_retained_ketone_name_status",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p64_2_1_retained_ketone_name_status",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_2_1_retained_ketone_names_are_bounded_by_pin_status"
+      ],
+      "positiveCases": [
+        "chalcone-retained-pin-classified",
+        "acetone-general-retained-name-maps-to-propan-2-one-pin"
+      ],
+      "negativeCases": [
+        "benzil-and-biacetyl-style-trivial-names-are-obsolete-rejected",
+        "methyl-ethyl-ketone-is-functional-class-not-retained-name"
+      ],
+      "boundaryCases": [
+        "preferred-public-api-emits-propan-2-one-not-acetone-for-acetone-graph"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-64.2.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        552,
+        553
+      ],
+      "propositions": [
+        {
+          "id": "p64.2.2.1.acyclic-ketone-substitutive-and-functional-class-methods",
+          "direction": "both",
+          "implementation": [
+            "p64_2_2_1_acyclic_ketone_name_method",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p64_2_2_1_acyclic_ketone_name_method",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_2_2_1_acyclic_ketones_prefer_substitutive_one_names"
+      ],
+      "positiveCases": [
+        "heptan-3-one-preferred-substitutive-pin",
+        "butyl-ethyl-ketone-general-functional-class-maps-to-heptan-3-one"
+      ],
+      "negativeCases": [
+        "ethyl-butyl-ketone-rejected-for-wrong-alphanumerical-order",
+        "functional-class-name-not-accepted-as-preferred-public-name"
+      ],
+      "boundaryCases": [
+        "public-api-roundtrips-heptan-3-one-and-cites-p64.2.2.1"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

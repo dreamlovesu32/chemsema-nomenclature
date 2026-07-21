@@ -1181,15 +1181,15 @@
     },
     {
       "id": "P-64.2.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only retained ketone names required by the current slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.2.1 retained ketone names are represented as an explicit status table: chalcone is retained as a PIN, listed acetone/ketene/quinone/phenone names are general-only with systematic PIN boundaries, and obsolete trivial ketone names are rejected."
     },
     {
       "id": "P-64.2.2.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic neutral mono/di ketones in the current C1-C20 slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.2.2.1 acyclic ketone names cover the preferred substitutive -one method through the public graph/name APIs and model the functional-class ketone method with alphanumerical group ordering and preferred-name boundaries."
     },
     {
       "id": "P-64.5.1",

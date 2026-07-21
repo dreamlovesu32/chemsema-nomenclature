@@ -1201,6 +1201,32 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p64.2.1",
+      "section": "P-64.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent retained ketone names as a bounded status table: chalcone is the retained PIN in its stated stereochemical and substitution scope; listed acetone, ketene, quinone and phenone names are general-only with systematic PINs; obsolete trivial ketone names are rejected.",
+      "summaryZh": "把保留酮名建模为有边界的状态表：chalcone 在限定构型和取代范围内是 retained PIN；acetone、ketene、quinone/phenone 等为 general-only，PIN 走系统名；旧 trivial 酮名拒绝。",
+      "priorityNotes": "Preferred substitutive names outrank general-only retained ketone names except for the explicitly retained chalcone PIN.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p64.2.2.1",
+      "section": "P-64.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For acyclic ketones, generate preferred names by the substitutive -one method and keep functional-class ketone names as non-preferred general forms with alphanumerically ordered groups.",
+      "summaryZh": "无环酮 preferred 名采用取代式 -one；functional-class ketone 名只作为非 preferred 一般形式，并要求取代基按字母数字顺序排列。",
+      "priorityNotes": "Substitutive -one method generates the preferred IUPAC name; functional-class ketone names remain general alternatives and must respect group ordering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p22.1.1",
       "section": "P-22.1.1",
       "status": "strict-verified",

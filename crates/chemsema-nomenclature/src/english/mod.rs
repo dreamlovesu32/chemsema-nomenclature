@@ -28,8 +28,9 @@ mod stereo;
 pub use alkane::name_alkane;
 pub use cyclic::name_hydrocarbon;
 pub use functional::{
-    EnglishOxygenNameParseResult, OxygenFunctionClass, name_organic, name_oxygen_compound,
-    parse_oxygen_name,
+    EnglishOxygenNameParseResult, OxygenFunctionClass, P6421RetainedKetoneStatus,
+    P64221AcyclicKetoneMethod, name_organic, name_oxygen_compound,
+    p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method, parse_oxygen_name,
 };
 pub use halogen::{
     EnglishHalogenNameParseResult, name_haloform_retained, name_halogen_compound,

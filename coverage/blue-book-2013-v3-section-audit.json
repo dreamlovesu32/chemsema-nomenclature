@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 821,
+    "legacyCompletedClaims": 823,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -1370,6 +1370,37 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "functional-class-definition"
+    },
+    {
+      "id": "P-64.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        550,
+        551,
+        552
+      ],
+      "evidenceRecord": "P-64.2.1",
+      "ruleCardIds": [
+        "en.p64.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-ketone-pin-vs-general-only"
+    },
+    {
+      "id": "P-64.2.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        552,
+        553
+      ],
+      "evidenceRecord": "P-64.2.2.1",
+      "ruleCardIds": [
+        "en.p64.2.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-pin-before-functional-class-ketone"
     },
     {
       "id": "P-22.1.1",

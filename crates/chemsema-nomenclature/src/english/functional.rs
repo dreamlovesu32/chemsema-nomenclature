@@ -14,6 +14,196 @@ pub enum OxygenFunctionClass {
     CarboxylicAcid,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6421RetainedKetoneStatus {
+    PreferredPin,
+    GeneralOnly,
+    ObsoleteRejected,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P6421RetainedKetoneName {
+    pub retained_name: &'static str,
+    pub status: P6421RetainedKetoneStatus,
+    pub preferred_name: &'static str,
+    pub substitution_boundary: &'static str,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P64221AcyclicKetoneMethod {
+    PreferredSubstitutive,
+    GeneralFunctionalClass,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P64221AcyclicKetoneName {
+    pub input_name: String,
+    pub method: P64221AcyclicKetoneMethod,
+    pub preferred_name: String,
+    pub functional_class_name: Option<String>,
+}
+
+pub fn p64_2_1_retained_ketone_name_status(
+    retained_name: &str,
+) -> Result<P6421RetainedKetoneName, String> {
+    match retained_name {
+        "chalcone" => Ok(P6421RetainedKetoneName {
+            retained_name: "chalcone",
+            status: P6421RetainedKetoneStatus::PreferredPin,
+            preferred_name: "chalcone",
+            substitution_boundary: "PIN only for the trans/(E) chalcone skeleton with substitution limited to ring characteristic groups lower than ketone",
+        }),
+        "acetone" => Ok(P6421RetainedKetoneName {
+            retained_name: "acetone",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "propan-2-one",
+            substitution_boundary: "general nomenclature retained name; substitutive name is the PIN",
+        }),
+        "ketene" => Ok(P6421RetainedKetoneName {
+            retained_name: "ketene",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "ethenone",
+            substitution_boundary: "general nomenclature retained name; substitution restricted to the P-15.1.8.2 prefix boundary",
+        }),
+        "acetophenone" => Ok(P6421RetainedKetoneName {
+            retained_name: "acetophenone",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "1-phenylethan-1-one",
+            substitution_boundary: "general nomenclature retained name with no substitution allowed",
+        }),
+        "benzophenone" => Ok(P6421RetainedKetoneName {
+            retained_name: "benzophenone",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "diphenylmethanone",
+            substitution_boundary: "general nomenclature retained name with no substitution allowed",
+        }),
+        "1,4-benzoquinone" => Ok(P6421RetainedKetoneName {
+            retained_name: "1,4-benzoquinone",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "cyclohexa-2,5-diene-1,4-dione",
+            substitution_boundary: "general nomenclature retained name on the corresponding quinone structure",
+        }),
+        "naphthoquinone" => Ok(P6421RetainedKetoneName {
+            retained_name: "naphthoquinone",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "locanted fused-ring dione name",
+            substitution_boundary: "general nomenclature retained class requires locants and the corresponding fused-ring quinone skeleton",
+        }),
+        "anthraquinone" => Ok(P6421RetainedKetoneName {
+            retained_name: "anthraquinone",
+            status: P6421RetainedKetoneStatus::GeneralOnly,
+            preferred_name: "locanted fused-ring dione name",
+            substitution_boundary: "general nomenclature retained class requires locants and the corresponding fused-ring quinone skeleton",
+        }),
+        "acenaphthoquinone" => Ok(P6421RetainedKetoneName {
+            retained_name: "acenaphthoquinone",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        "isoquinolone" => Ok(P6421RetainedKetoneName {
+            retained_name: "isoquinolone",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        "quinolone" => Ok(P6421RetainedKetoneName {
+            retained_name: "quinolone",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        "pyrrolidone" => Ok(P6421RetainedKetoneName {
+            retained_name: "pyrrolidone",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        "benzil" => Ok(P6421RetainedKetoneName {
+            retained_name: "benzil",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        "biacetyl" => Ok(P6421RetainedKetoneName {
+            retained_name: "biacetyl",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        "propiophenone" => Ok(P6421RetainedKetoneName {
+            retained_name: "propiophenone",
+            status: P6421RetainedKetoneStatus::ObsoleteRejected,
+            preferred_name: "systematic ketone name required",
+            substitution_boundary: "formerly used trivial ketone name is not accepted even in general nomenclature",
+        }),
+        _ => Err(format!(
+            "P-64.2.1 does not retain ketone name `{retained_name}`"
+        )),
+    }
+}
+
+pub fn p64_2_2_1_acyclic_ketone_name_method(name: &str) -> Result<P64221AcyclicKetoneName, String> {
+    if name.trim() != name || name.is_empty() {
+        return Err("P-64.2.2.1 acyclic ketone name is empty or has surrounding whitespace".into());
+    }
+    if let Ok(parsed) = parse_oxygen_name(name)
+        && parsed.class == OxygenFunctionClass::Ketone
+        && parsed
+            .locants
+            .iter()
+            .all(|locant| *locant > 1 && *locant < parsed.carbon_count)
+    {
+        return Ok(P64221AcyclicKetoneName {
+            input_name: name.into(),
+            method: P64221AcyclicKetoneMethod::PreferredSubstitutive,
+            preferred_name: parsed.canonical_name,
+            functional_class_name: None,
+        });
+    }
+
+    let Some(groups) = name.strip_suffix(" ketone") else {
+        return Err("P-64.2.2.1 functional-class ketone name must end in ` ketone`".into());
+    };
+    let parts = groups.split_whitespace().collect::<Vec<_>>();
+    if parts.len() != 2 {
+        return Err("P-64.2.2.1 current functional-class parser expects two group names".into());
+    }
+    let left = simple_alkyl_group_carbons(parts[0])
+        .ok_or_else(|| format!("unsupported P-64.2.2.1 ketone group `{}`", parts[0]))?;
+    let right = simple_alkyl_group_carbons(parts[1])
+        .ok_or_else(|| format!("unsupported P-64.2.2.1 ketone group `{}`", parts[1]))?;
+    let canonical_groups = {
+        let mut sorted = [parts[0], parts[1]];
+        sorted.sort();
+        format!("{} {} ketone", sorted[0], sorted[1])
+    };
+    if canonical_groups != name {
+        return Err(
+            "P-64.2.2.1 functional-class ketone groups must be cited alphanumerically".into(),
+        );
+    }
+    let total = left + right + 1;
+    if total >= ALKANE_ROOTS.len() {
+        return Err("P-64.2.2.1 current functional-class parser exceeds C20 root table".into());
+    }
+    let locant = left.min(right) + 1;
+    Ok(P64221AcyclicKetoneName {
+        input_name: name.into(),
+        method: P64221AcyclicKetoneMethod::GeneralFunctionalClass,
+        preferred_name: format!("{}an-{locant}-one", ALKANE_ROOTS[total]),
+        functional_class_name: Some(canonical_groups),
+    })
+}
+
+fn simple_alkyl_group_carbons(group: &str) -> Option<usize> {
+    ALKANE_ROOTS
+        .iter()
+        .enumerate()
+        .skip(1)
+        .find_map(|(carbons, root)| (group == format!("{root}yl")).then_some(carbons))
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EnglishOxygenNameParseResult {
     pub class: OxygenFunctionClass,

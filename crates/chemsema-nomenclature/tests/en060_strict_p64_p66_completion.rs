@@ -1,0 +1,143 @@
+use chemsema_nomenclature::english::{
+    P6421RetainedKetoneStatus, P64221AcyclicKetoneMethod, name_oxygen_compound,
+    p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method, parse_oxygen_name,
+};
+use chemsema_nomenclature::rules::rule_record;
+use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
+
+#[test]
+fn evidence_v2_p_64_2_1_retained_ketone_names_are_bounded_by_pin_status() {
+    let section = "P-64.2.1";
+    let _p64_2_1_retained_ketone_name_status = p64_2_1_retained_ketone_name_status;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    let chalcone = p64_2_1_retained_ketone_name_status("chalcone").unwrap();
+    assert_eq!(chalcone.status, P6421RetainedKetoneStatus::PreferredPin);
+    assert_eq!(chalcone.preferred_name, "chalcone");
+
+    let acetone = p64_2_1_retained_ketone_name_status("acetone").unwrap();
+    assert_eq!(acetone.status, P6421RetainedKetoneStatus::GeneralOnly);
+    assert_eq!(acetone.preferred_name, "propan-2-one");
+
+    let graph = parse_smiles("CC(=O)C").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "propan-2-one");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section
+                || decision.source_section == "P-64.2.2.1")
+    );
+
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+
+    assert_eq!(
+        p64_2_1_retained_ketone_name_status("benzil")
+            .unwrap()
+            .status,
+        P6421RetainedKetoneStatus::ObsoleteRejected
+    );
+    assert!(p64_2_1_retained_ketone_name_status("methyl ethyl ketone").is_err());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "acetone".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-64.2.1").unwrap().source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_64_2_2_1_acyclic_ketones_prefer_substitutive_one_names() {
+    let section = "P-64.2.2.1";
+    let _p64_2_2_1_acyclic_ketone_name_method = p64_2_2_1_acyclic_ketone_name_method;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    let preferred = p64_2_2_1_acyclic_ketone_name_method("heptan-3-one").unwrap();
+    assert_eq!(
+        preferred.method,
+        P64221AcyclicKetoneMethod::PreferredSubstitutive
+    );
+    assert_eq!(preferred.preferred_name, "heptan-3-one");
+
+    let functional = p64_2_2_1_acyclic_ketone_name_method("butyl ethyl ketone").unwrap();
+    assert_eq!(
+        functional.method,
+        P64221AcyclicKetoneMethod::GeneralFunctionalClass
+    );
+    assert_eq!(functional.preferred_name, "heptan-3-one");
+    assert_eq!(
+        functional.functional_class_name.as_deref(),
+        Some("butyl ethyl ketone")
+    );
+    assert!(p64_2_2_1_acyclic_ketone_name_method("ethyl butyl ketone").is_err());
+
+    let graph = parse_smiles("CCC(=O)CCCC").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "heptan-3-one");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "butyl ethyl ketone".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-64.2.2.1")
+            .unwrap()
+            .source_section,
+        section
+    );
+}

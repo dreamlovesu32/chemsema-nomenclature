@@ -656,21 +656,24 @@
       "section": "P-64.2.1",
       "title": "Retained names",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 550,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:9d348ddf-p64.2.1-public-rule-locator"
+          "textHash": "sha256:bb478f6652edadf4cd7cb3ebfe9939ab4ad5ebb0ee579f9e06905907a542d85a"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p64_2_1_retained_ketone_name_status",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_1_1_ketone_definition"
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_2_1_retained_ketone_names_are_bounded_by_pin_status"
       ],
       "dependencies": [
         "P-64.1.1"
@@ -683,21 +686,25 @@
       "section": "P-64.2.2.1",
       "title": "Acyclic ketones",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 552,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:150833bf-p64.2.2.1-public-rule-locator"
+          "textHash": "sha256:08d928e56d82087a696c1a9f8ea1d3eb390d123b709c4088495a185c74989249"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p64_2_2_1_acyclic_ketone_name_method",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_2_2_1_acyclic_ketones"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_64_2_2_1_acyclic_ketones",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_2_2_1_acyclic_ketones_prefer_substitutive_one_names"
       ],
       "dependencies": [
         "P-64.2.1"
@@ -1372,6 +1379,4406 @@
         "P-91.3",
         "P-92.1.6"
       ]
+    },
+    {
+      "id": "P-60.1",
+      "ruleId": "en.iupac2013.p-60.1",
+      "chapter": "P-6",
+      "section": "P-60.1",
+      "title": "Topical Outline",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 494,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:cd04a01427fc34f22234c93983a0d7957f10b5dba129b6ad97e5ffc69336db4e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-60.2",
+      "ruleId": "en.iupac2013.p-60.2",
+      "chapter": "P-6",
+      "section": "P-60.2",
+      "title": "Presentation of Names",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 494,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:923b7ee68bac05ad215ef21d772ab75ee2b9fe7bd74f3ea57945286e7e3503de"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.0",
+      "ruleId": "en.iupac2013.p-61.0",
+      "chapter": "P-6",
+      "section": "P-61.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 495,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:585d8562b861b0866a0e6aa01b051b2bdf03be92df157bb2e372992a7bc4f690"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.1",
+      "ruleId": "en.iupac2013.p-61.1",
+      "chapter": "P-6",
+      "section": "P-61.1",
+      "title": "General Methodology",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 495,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:569b19ef87b9f62b41fa3df0a8a20809b48eaf4129ea43e1f66f7f2962061e83"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.2.1",
+      "ruleId": "en.iupac2013.p-61.2.1",
+      "chapter": "P-6",
+      "section": "P-61.2.1",
+      "title": "Acyclic hydrocarbons",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 496,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ddb26990fc3115c5a52d5dc08c484e15ca16821f810e6173f12ebdcc45a7fc65"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.2.2",
+      "ruleId": "en.iupac2013.p-61.2.2",
+      "chapter": "P-6",
+      "section": "P-61.2.2",
+      "title": "Cyclic hydrocarbons",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 296,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:81ff0251235a182e5fccb7079d9b99402a9f529af637fa1872823deb6f6532df"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.2.3",
+      "ruleId": "en.iupac2013.p-61.2.3",
+      "chapter": "P-6",
+      "section": "P-61.2.3",
+      "title": "Hydrocarbons consisting of rings and chains",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 497,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:aa13dfb63b4886f982e4914982a73f6ba51d281faeecd735bb508eaa23783706"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.2.4",
+      "ruleId": "en.iupac2013.p-61.2.4",
+      "chapter": "P-6",
+      "section": "P-61.2.4",
+      "title": "Structures containing heterocycles",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 124,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0053e476e7e0c77f4b6fddfd3f9cb01bfc6713ed23fefaff70c7641e18e2572e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.3.1",
+      "ruleId": "en.iupac2013.p-61.3.1",
+      "chapter": "P-6",
+      "section": "P-61.3.1",
+      "title": "Halogen atoms in its standard bonding number",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 500,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f189e256c7df316347dcb705b62cadc150f39ccd349ceedd9e42b35113b04eef"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.3.3",
+      "ruleId": "en.iupac2013.p-61.3.3",
+      "chapter": "P-6",
+      "section": "P-61.3.3",
+      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:26f02bc2f63192ecc84e60f9cb9766041b2fa33d89bfdd527dd8d67927e300d5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.3.4",
+      "ruleId": "en.iupac2013.p-61.3.4",
+      "chapter": "P-6",
+      "section": "P-61.3.4",
+      "title": "Retained names",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3c68acdc9d36853fedb002353c775f9e6590bf714a4b76006a8001f00e08ebc4"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.5.2",
+      "ruleId": "en.iupac2013.p-61.5.2",
+      "chapter": "P-6",
+      "section": "P-61.5.2",
+      "title": "Nitro attached to heteroatoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0f6c83f0b61f5a84886ec7416b59b76ca232e5e603a413927386f9abdf79857e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.5.3",
+      "ruleId": "en.iupac2013.p-61.5.3",
+      "chapter": "P-6",
+      "section": "P-61.5.3",
+      "title": "aci-Nitro compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2492488dd0cfa1d8eaea5bdcc924756df8fc26bd0265d6e318b823df8af5a34d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.6",
+      "ruleId": "en.iupac2013.p-61.6",
+      "chapter": "P-6",
+      "section": "P-61.6",
+      "title": "Heterones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1104,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a864373f947689689a59e6611bc2499d381d235260f745ddcef43ee84b2177c2"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-61.10",
+      "ruleId": "en.iupac2013.p-61.10",
+      "chapter": "P-6",
+      "section": "P-61.10",
+      "title": "Fulminates and Isofulminates",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 507,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4962dcc46c602f3ae42fcc36f06748540cc0b49021684f6a51afa509cf3a5f45"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.0",
+      "ruleId": "en.iupac2013.p-62.0",
+      "chapter": "P-6",
+      "section": "P-62.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 508,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:17eee048e0fbc34fe05b71d9fa3d2923bcf965429751d55b4595b067a1a75124"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.1",
+      "ruleId": "en.iupac2013.p-62.1",
+      "chapter": "P-6",
+      "section": "P-62.1",
+      "title": "General Methodology",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 508,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8b4028adcb296253c6673ffc39187fd71b5f0d522df2c8462e46e9d28aaf8d81"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.2.3",
+      "ruleId": "en.iupac2013.p-62.2.3",
+      "chapter": "P-6",
+      "section": "P-62.2.3",
+      "title": "The prefix ‘amino’",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1074,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c280ceae097f08d6bd9f70b8300afc89704dd832f2985f876f9aa712cf054b8e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.2.5",
+      "ruleId": "en.iupac2013.p-62.2.5",
+      "chapter": "P-6",
+      "section": "P-62.2.5",
+      "title": "Multiplicative nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 516,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e45296844a4fdbe6fea04e6ffa0402cb122346412f48b93e69d30f9aa52d7e8c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.2.6",
+      "ruleId": "en.iupac2013.p-62.2.6",
+      "chapter": "P-6",
+      "section": "P-62.2.6",
+      "title": "Modification of the degree of saturation/unsaturation of amines",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 518,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1a74a447430c2c324bfb2290da6a9ffcdb288933be32d3a303bafcd0e07fa355"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.3.1",
+      "ruleId": "en.iupac2013.p-62.3.1",
+      "chapter": "P-6",
+      "section": "P-62.3.1",
+      "title": "Substitutive names for imines",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 519,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:802b515393e018888decb4866b531b1e571d1f67e46831a063518ae85f855da2"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.4",
+      "ruleId": "en.iupac2013.p-62.4",
+      "chapter": "P-6",
+      "section": "P-62.4",
+      "title": "N-Substitution of Amines and Imines by Heteroatoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 43,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:72a5155515b9a59d61eb611d888802af7d189446c8e7a03771bf047fa7578d23"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.5",
+      "ruleId": "en.iupac2013.p-62.5",
+      "chapter": "P-6",
+      "section": "P-62.5",
+      "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 522,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:778134a35c648dd8ae8abf3027ac59323c9769aa62b86e0e046053fb715a7fa0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.6.1",
+      "ruleId": "en.iupac2013.p-62.6.1",
+      "chapter": "P-6",
+      "section": "P-62.6.1",
+      "title": "Cation and anion names",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 523,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c336f485e6d804c709fcae2af1d9c025e867b9fdb1155c0b74cffb374b0166db"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-62.6.2",
+      "ruleId": "en.iupac2013.p-62.6.2",
+      "chapter": "P-6",
+      "section": "P-62.6.2",
+      "title": "Salts of indefinite structure (adducts)",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 524,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:77172e52ad8d21fc98e8b04f50b1ccc6d52670e9e91624ae46e682187a4a9020"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.1.1",
+      "ruleId": "en.iupac2013.p-63.1.1",
+      "chapter": "P-6",
+      "section": "P-63.1.1",
+      "title": "Retained names",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 525,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:00c6a80ee8ef3f9f3dabb844e991f1f19ac50bb72f9c1b0ab06bcedaa8fb53a5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.1.3",
+      "ruleId": "en.iupac2013.p-63.1.3",
+      "chapter": "P-6",
+      "section": "P-63.1.3",
+      "title": "Heterols",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 530,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:881bb44a8482633e32a34c9e43a69e318f2a188efdefeb877faa262b357b8037"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.1.5",
+      "ruleId": "en.iupac2013.p-63.1.5",
+      "chapter": "P-6",
+      "section": "P-63.1.5",
+      "title": "Sulfur, selenium and tellurium analogues of hydroxy compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 123,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:34f1dc652baf98da8e2894f2014af93d5ee8fd4ac1d4d97f089ac6f1c02a947a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.2.2",
+      "ruleId": "en.iupac2013.p-63.2.2",
+      "chapter": "P-6",
+      "section": "P-63.2.2",
+      "title": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te–",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 533,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ee8070b2732cf5c370d9b4657c646374ac7dae75364e8eb63e7a439e84cec964"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.2.3",
+      "ruleId": "en.iupac2013.p-63.2.3",
+      "chapter": "P-6",
+      "section": "P-63.2.3",
+      "title": "Retained names of ethers",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 534,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:54556c96e1e015acaf16cfb736281416707edf62ef493e05ff67c6e1c2ebc788"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.2.5",
+      "ruleId": "en.iupac2013.p-63.2.5",
+      "chapter": "P-6",
+      "section": "P-63.2.5",
+      "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 537,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:6ce550366bfff0a2bb81a4de3fbc42f5f188c7a25db0d42bd41244f160e3542d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.3.1",
+      "ruleId": "en.iupac2013.p-63.3.1",
+      "chapter": "P-6",
+      "section": "P-63.3.1",
+      "title": "Peroxides, disulfides, diselenides, and ditellurides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 539,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:82f21194db8d03e370bdf95575d43ddfb4a0d54b9f929b2013f9f5cbfa6e2bbc"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.3.2",
+      "ruleId": "en.iupac2013.p-63.3.2",
+      "chapter": "P-6",
+      "section": "P-63.3.2",
+      "title": "Mixed chalcogen analogues of peroxides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 540,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:78401812e501d0f5ff14eb16e0853de10d3743d7c69ff2746f5335a858a014ec"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.4.1",
+      "ruleId": "en.iupac2013.p-63.4.1",
+      "chapter": "P-6",
+      "section": "P-63.4.1",
+      "title": "Hydroperoxides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 541,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ead065c696c4700274ea93a16250e107bac9df75186312492707090747de5744"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-63.4.2",
+      "ruleId": "en.iupac2013.p-63.4.2",
+      "chapter": "P-6",
+      "section": "P-63.4.2",
+      "title": "Chalcogen analogues of hydroperoxides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 542,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0e825188942389140e6a1b88a834831e6b113df482bc21411de4fc943cb599d0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.1.2",
+      "ruleId": "en.iupac2013.p-64.1.2",
+      "chapter": "P-6",
+      "section": "P-64.1.2",
+      "title": "Pseudoketones and heterones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 356,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c1c657154f5fb1cd346b99551033f6d4b05f0e976f7994a3a0ae77c27cd321e0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.2.2.2",
+      "ruleId": "en.iupac2013.p-64.2.2.2",
+      "chapter": "P-6",
+      "section": "P-64.2.2.2",
+      "title": "Cyclic ketones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 553,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:114a15932c9813d6382fca3d970e07c4aedff945e97b8dcb13facbf4009ba221"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.2.2.4",
+      "ruleId": "en.iupac2013.p-64.2.2.4",
+      "chapter": "P-6",
+      "section": "P-64.2.2.4",
+      "title": "Ketenes",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 558,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7895d08a14ac6355c52fc9f94c14976cb4b52dc8886ab276940ec4d53d2c6a6d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.3.1",
+      "ruleId": "en.iupac2013.p-64.3.1",
+      "chapter": "P-6",
+      "section": "P-64.3.1",
+      "title": "Cyclic anhydrides, esters and amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 558,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8457caedb44ec23800175caa1aec93c3853b6561033324d8f78c417f9763265a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.3.2",
+      "ruleId": "en.iupac2013.p-64.3.2",
+      "chapter": "P-6",
+      "section": "P-64.3.2",
+      "title": "Acyclic pseudoketones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 119,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ee6a434e6e6b3418659b04a122558a1af08cc30ca432e5592a5b713c2a54850a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.4.1",
+      "ruleId": "en.iupac2013.p-64.4.1",
+      "chapter": "P-6",
+      "section": "P-64.4.1",
+      "title": "Acyclic heterones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 561,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:222be27fcb82bd62a014c7498bee56d0a15d7ae028d60bd64d6b76af926373aa"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.4.2",
+      "ruleId": "en.iupac2013.p-64.4.2",
+      "chapter": "P-6",
+      "section": "P-64.4.2",
+      "title": "Thioketone and thioaldehyde oxides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 561,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:113fbe7e47a09d4606c8af94c356127458bd2f627ff22c5e4a929c69405f9581"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.5.2",
+      "ruleId": "en.iupac2013.p-64.5.2",
+      "chapter": "P-6",
+      "section": "P-64.5.2",
+      "title": "Pseudoketones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 563,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a93bc0689d1d973c6d864bc53a15c263e8dbb8b7613b21dbe9d7312a409d99e0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.6.1",
+      "ruleId": "en.iupac2013.p-64.6.1",
+      "chapter": "P-6",
+      "section": "P-64.6.1",
+      "title": "Chalcogen analogues of ketones, pseudoketones and heterones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 564,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:725618dfb47c145615e6c10576b47c15ddb7697f66093343e895be297985f1ec"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.6.2",
+      "ruleId": "en.iupac2013.p-64.6.2",
+      "chapter": "P-6",
+      "section": "P-64.6.2",
+      "title": "Seniority order of suffixes",
+      "ruleKind": "priority",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 565,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:677dd11865c36cf30ed1d3b9b91089e23b6a13dc52b92293dbcd41de545420fa"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.7.2",
+      "ruleId": "en.iupac2013.p-64.7.2",
+      "chapter": "P-6",
+      "section": "P-64.7.2",
+      "title": "There is no seniority order difference between ketones and pseudoketones",
+      "ruleKind": "priority",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 567,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a3ef442fee36eef2a000bcfba72b8b618f398fb9807684448af40b096c6ceea7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.7.3",
+      "ruleId": "en.iupac2013.p-64.7.3",
+      "chapter": "P-6",
+      "section": "P-64.7.3",
+      "title": "When an oxygen atom of a ketone, pseudoketone, or heterone is replaced by a sulfur, selenium or tellurium atom",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 567,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:09244c6856b2707f9103a97dd3a921628b5f4384844359d6d97ff55d31c12992"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-64.8",
+      "ruleId": "en.iupac2013.p-64.8",
+      "chapter": "P-6",
+      "section": "P-64.8",
+      "title": "Acyloins",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 567,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:5a95bcd0c9e9040da9e6a3c44d21894ad6eabfba4efd081fe7dcf37417f05492"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.2.2",
+      "ruleId": "en.iupac2013.p-65.1.2.2",
+      "chapter": "P-6",
+      "section": "P-65.1.2.2",
+      "title": "The suffix ‘carboxylic acid’",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 572,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:312ced16c08376ab7e7be968c2e80412ce7130f02eef17150002f8740967f83c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.3.1",
+      "ruleId": "en.iupac2013.p-65.1.3.1",
+      "chapter": "P-6",
+      "section": "P-65.1.3.1",
+      "title": "Carboximidic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 576,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:765142b7653122950c689c5424d49fb0a4670779a6f605764f55ceaebdc1faa7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.3.2",
+      "ruleId": "en.iupac2013.p-65.1.3.2",
+      "chapter": "P-6",
+      "section": "P-65.1.3.2",
+      "title": "Carbohydrazonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 578,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3430feb4bd101b7692b0fb2c01ba34e8c1e624dc8344338d307c5c2efae5b9b6"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.3.3",
+      "ruleId": "en.iupac2013.p-65.1.3.3",
+      "chapter": "P-6",
+      "section": "P-65.1.3.3",
+      "title": "Carbohydroximic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 579,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:feca3ac39febfe3b30e599b94ae5fc07ac714fe1deb12ac7370f9195132b8fb3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.4",
+      "ruleId": "en.iupac2013.p-65.1.4",
+      "chapter": "P-6",
+      "section": "P-65.1.4",
+      "title": "Peroxycarboxylic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 580,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:cd5cfa4b7ac07b6b901b6e32a9f4de5e42942088b8c2be4aadaea62e4daea418"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.5.1",
+      "ruleId": "en.iupac2013.p-65.1.5.1",
+      "chapter": "P-6",
+      "section": "P-65.1.5.1",
+      "title": "Functional replacement in systematic names of carboxylic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 582,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c2eb89635057d016e700b5226f1407587c40c71d7eedfe0df30b5b0865e0c88b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.5.2",
+      "ruleId": "en.iupac2013.p-65.1.5.2",
+      "chapter": "P-6",
+      "section": "P-65.1.5.2",
+      "title": "Functional replacement in retained names of carboxylic acids",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 583,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7aef315a529d022b62098ae7f80aa469f22fa3381e516c4914e934fa67526cb3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.5.3",
+      "ruleId": "en.iupac2013.p-65.1.5.3",
+      "chapter": "P-6",
+      "section": "P-65.1.5.3",
+      "title": "Functional replacement in peroxycarboxylic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 584,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:5068f3ddc8cbb2feec46b335eede85acba81919cb1bc97b4a1815adad137f11e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.6",
+      "ruleId": "en.iupac2013.p-65.1.6",
+      "chapter": "P-6",
+      "section": "P-65.1.6",
+      "title": "Amic, anilic, and aldehydic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 586,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4aefcb2d10bde3196f003b08222244c7981362aa50c65dd720a0ef9c5f37ff11"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.7.3",
+      "ruleId": "en.iupac2013.p-65.1.7.3",
+      "chapter": "P-6",
+      "section": "P-65.1.7.3",
+      "title": "Carboxylic acids with names retained only for general nomenclature",
+      "ruleKind": "exception",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 590,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d1288f7880abbec91c4cb5b749e261508d2cf477d35f5332a0390040b8a203ce"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.1.7.5",
+      "ruleId": "en.iupac2013.p-65.1.7.5",
+      "chapter": "P-6",
+      "section": "P-65.1.7.5",
+      "title": "Mixed acyl groups",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 592,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:9643d082fa6dc1d43b804c4a2acdc8a0dc5a9961dfc4b905c7de6f72fc593aec"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.2.1",
+      "ruleId": "en.iupac2013.p-65.2.1",
+      "chapter": "P-6",
+      "section": "P-65.2.1",
+      "title": "Carbonic acid",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 594,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3ecb90ef99b11b42a1113cba7ca17a0a0ee5b2d8c8664840c3155b873d2dbf90"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.2.2",
+      "ruleId": "en.iupac2013.p-65.2.2",
+      "chapter": "P-6",
+      "section": "P-65.2.2",
+      "title": "Cyanic acid",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 598,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:61948cf55bccce239d0b60921b78d8c83703601a71d10b8d4a264df05a85c6c7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.2.3",
+      "ruleId": "en.iupac2013.p-65.2.3",
+      "chapter": "P-6",
+      "section": "P-65.2.3",
+      "title": "Di-, tri-, tetra-, and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 598,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:83bac695bb718ad4f799ce1ee0c05623af02332bbb5eabd48ed1ab2542d0e41c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.3.0",
+      "ruleId": "en.iupac2013.p-65.3.0",
+      "chapter": "P-6",
+      "section": "P-65.3.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 601,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:babbe2cde4180871ab1a439f851c3b1fc946c0bfa30d55be85aa356e7473bc40"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.3.1",
+      "ruleId": "en.iupac2013.p-65.3.1",
+      "chapter": "P-6",
+      "section": "P-65.3.1",
+      "title": "Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acid",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 601,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:66727b703e2c0dd9187512c7603aa53e317b5df91ab4b3b211f846f956dde131"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.3.2",
+      "ruleId": "en.iupac2013.p-65.3.2",
+      "chapter": "P-6",
+      "section": "P-65.3.2",
+      "title": "Substitutive nomenclature, prefix mode for sulfonic, sulfinic, etc. acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 603,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a64c10ae8546d2bc6d3df0300985e9698520f089cd447f84c5dc4d9d14d96508"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.3.3",
+      "ruleId": "en.iupac2013.p-65.3.3",
+      "chapter": "P-6",
+      "section": "P-65.3.3",
+      "title": "Polyfunctional compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 606,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:513d8e5fa4986b21e7adc3053fd40089f858dd9a404f7faa40941069ae17058e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.4.1",
+      "ruleId": "en.iupac2013.p-65.4.1",
+      "chapter": "P-6",
+      "section": "P-65.4.1",
+      "title": "General methodology",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 607,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:dc99485507e2ee4156bfce6174adf22568e0456e5b7c152d37df106cf568c882"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.5.1",
+      "ruleId": "en.iupac2013.p-65.5.1",
+      "chapter": "P-6",
+      "section": "P-65.5.1",
+      "title": "Acyl halides from suffix acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 608,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:260467521e751cfd614acb8a574caf996afc651b129751a8bfe9bb2bead5b5f7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.5.2",
+      "ruleId": "en.iupac2013.p-65.5.2",
+      "chapter": "P-6",
+      "section": "P-65.5.2",
+      "title": "Acyl pseudohalides from suffix acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 93,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:88ef85d8249458b96e32116d903a455b94ad1ab4ce2cf56dc8ba5984e9d8fdcb"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.5.3",
+      "ruleId": "en.iupac2013.p-65.5.3",
+      "chapter": "P-6",
+      "section": "P-65.5.3",
+      "title": "Acyl halides and pseudohalides from carbonic, cyanic, and the polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 609,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:20f4ff93a2024d522ee4582f53bded8f396be0545f670fcfeeb37cc72059a360"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.5.4",
+      "ruleId": "en.iupac2013.p-65.5.4",
+      "chapter": "P-6",
+      "section": "P-65.5.4",
+      "title": "Acyl halides and pseudohalides as substituent groups",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 610,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:76fcef3694bed3ff6147de590b9915c4986e1f120c678d85ce59b745a0f607c4"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.1",
+      "ruleId": "en.iupac2013.p-65.6.1",
+      "chapter": "P-6",
+      "section": "P-65.6.1",
+      "title": "General methodology",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 776,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:acdc1ee583ae6b25fe238f6f35ee4d1b988dbd73256bbaefa29a90bc46e6bcf8"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.2",
+      "ruleId": "en.iupac2013.p-65.6.2",
+      "chapter": "P-6",
+      "section": "P-65.6.2",
+      "title": "Salts",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 611,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e362840c4197d8c540503efd7b804d9cd89f94b03caad4b2edc43588d155c7e2"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.1",
+      "ruleId": "en.iupac2013.p-65.6.3.1",
+      "chapter": "P-6",
+      "section": "P-65.6.3.1",
+      "title": "Definitions",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 613,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:36d64559472e8bdd6db718a01081e96e8a1c97b1a047461ff5f9027c8df443c5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.2",
+      "ruleId": "en.iupac2013.p-65.6.3.2",
+      "chapter": "P-6",
+      "section": "P-65.6.3.2",
+      "title": "General methodology",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 702,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:cc17b83937fcd70d138e40a9d5cb664e1600363988c9397dde424f6a96209209"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.1",
+      "ruleId": "en.iupac2013.p-65.6.3.3.1",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.1",
+      "title": "Monoesters",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 615,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1406398ada8ab22a32dbc99f9dd73a68463f0df683cd5102fed82ce13da8f3bd"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.2",
+      "ruleId": "en.iupac2013.p-65.6.3.3.2",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.2",
+      "title": "Polyesters derived from a single acid component",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 616,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7c4818b9210c21565ea1a5c42efba3967538cac654c2cbd6dc80836d96d937c2"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.3",
+      "ruleId": "en.iupac2013.p-65.6.3.3.3",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.3",
+      "title": "Polyesters formed from a single ‘alcoholic’ component",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 617,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:073aa509dd856041f5ecaa0ba193f60bf32cadde348320a5bc197328d297b900"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.4",
+      "ruleId": "en.iupac2013.p-65.6.3.3.4",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.4",
+      "title": "Polyesters derived from multiple acid components and multiple ‘alcoholic’ components",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 618,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3ddfddbeba1db5a9a1563f582e4fbca39f4a82c4ac4aea297e53773b8fbc17db"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.5",
+      "ruleId": "en.iupac2013.p-65.6.3.3.5",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.5",
+      "title": "Partial esters from polybasic acids and salts",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 621,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3d3579af54bb4b19f78901451db3b031acb3fbde909cd56fbfd84d6f85d3bf10"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.6",
+      "ruleId": "en.iupac2013.p-65.6.3.3.6",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.6",
+      "title": "Substitutive nomenclature is senior to functional class nomenclature for preferred IUPAC names for esters",
+      "ruleKind": "priority",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 621,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:cdcfcfa20526abd01d8301a3e9d92b3b9d4f180a2eae6a23e83bb5e1ec6b405c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.3.7",
+      "ruleId": "en.iupac2013.p-65.6.3.3.7",
+      "chapter": "P-6",
+      "section": "P-65.6.3.3.7",
+      "title": "Esters of acids modified by functional replacement",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 622,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fbe5dc3041cddac7595946bbd2a2e7acbb14899673553583f9ea9d9d1c7800a3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.4",
+      "ruleId": "en.iupac2013.p-65.6.3.4",
+      "chapter": "P-6",
+      "section": "P-65.6.3.4",
+      "title": "Pseudoesters",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 623,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:14557dec19978c8e27af4bbfdc19476585a89a81977f999743f553c15920ed5c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.5",
+      "ruleId": "en.iupac2013.p-65.6.3.5",
+      "chapter": "P-6",
+      "section": "P-65.6.3.5",
+      "title": "Cyclic esters",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 624,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d19d35b27f4fe57125b1e2751d8820a27779949808835d1082bab38905905e32"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.6.3.6",
+      "ruleId": "en.iupac2013.p-65.6.3.6",
+      "chapter": "P-6",
+      "section": "P-65.6.3.6",
+      "title": "Acylals",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 627,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0fdf9608629ed66a2b2f439cbf2b25fafb59644857c5ec88a7a50e7e69c41ef3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.0",
+      "ruleId": "en.iupac2013.p-65.7.0",
+      "chapter": "P-6",
+      "section": "P-65.7.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 627,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b15a36b53a8a3b0995fc8309df1466e30a833d272dd52ba083e7fe4c278c5853"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.1",
+      "ruleId": "en.iupac2013.p-65.7.1",
+      "chapter": "P-6",
+      "section": "P-65.7.1",
+      "title": "Symmetric anhydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 632,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:65154c41807b9ea60c68019f985607ef9b0858c694e6df878dda0468d7f16b23"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.2",
+      "ruleId": "en.iupac2013.p-65.7.2",
+      "chapter": "P-6",
+      "section": "P-65.7.2",
+      "title": "Mixed anhydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 598,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a453f2bad57102dbb9874a056072f87456a7ac3f04b87b0741b16e978b0fcbfd"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.3",
+      "ruleId": "en.iupac2013.p-65.7.3",
+      "chapter": "P-6",
+      "section": "P-65.7.3",
+      "title": "Thioanhydrides and other chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 629,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:def9d59ca1489617eb3c17171ce42c02be242683c2ac011f0ce3d508487f342f"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.4",
+      "ruleId": "en.iupac2013.p-65.7.4",
+      "chapter": "P-6",
+      "section": "P-65.7.4",
+      "title": "Peroxyanhydrides and chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 629,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2e3b1aa2f74c0c4197a1349a1b3c4aa9742278c6f7db454cd8848f9969643b56"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.5",
+      "ruleId": "en.iupac2013.p-65.7.5",
+      "chapter": "P-6",
+      "section": "P-65.7.5",
+      "title": "Diacyl derivatives of trioxidane and chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 632,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b6ac651ae03c125994c2148c7e55bfd8d2ec5cef3eec1d6fd1f9735f3c52dd1e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.6",
+      "ruleId": "en.iupac2013.p-65.7.6",
+      "chapter": "P-6",
+      "section": "P-65.7.6",
+      "title": "Di- and polyanhydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 630,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:079423a5e9a2c2d1c119af7d6d10555e88b58e161ce4d0b848f8f173b95d0a52"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-65.7.7",
+      "ruleId": "en.iupac2013.p-65.7.7",
+      "chapter": "P-6",
+      "section": "P-65.7.7",
+      "title": "Cyclic anhydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 633,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a6d3ba4b7d719ae7086f771a0fc545c33c32c1a1413161ce73190355c1a5d86f"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.1.2",
+      "ruleId": "en.iupac2013.p-66.1.1.2",
+      "chapter": "P-6",
+      "section": "P-66.1.1.2",
+      "title": "Sulfonamides, sulfinamides, and related selenium and tellurium amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 640,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a2982bbc6c88a4576218d8f419582879a809d4abfe41a35927432b0fe36543e1"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.1.3",
+      "ruleId": "en.iupac2013.p-66.1.1.3",
+      "chapter": "P-6",
+      "section": "P-66.1.1.3",
+      "title": "Substitution of primary amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 640,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:65417341256ea55c47d5c956c770592c612a3ee85cfd681b16acf380cbc0e136"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.1.4",
+      "ruleId": "en.iupac2013.p-66.1.1.4",
+      "chapter": "P-6",
+      "section": "P-66.1.1.4",
+      "title": "Amides denoted as prefixes",
+      "ruleKind": "exception",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 643,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a1f201894595cc6fce636be132b72f5d9b0338d8a9862801f50935045e436f5b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.2",
+      "ruleId": "en.iupac2013.p-66.1.2",
+      "chapter": "P-6",
+      "section": "P-66.1.2",
+      "title": "Secondary and tertiary amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 647,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f8e1be95ec475ce296370cdec17b167ed3324b8fde10038a3c9c8e76d86d4625"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.3",
+      "ruleId": "en.iupac2013.p-66.1.3",
+      "chapter": "P-6",
+      "section": "P-66.1.3",
+      "title": "‘Hidden’ amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 44,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:48f58063cc712890ddf1d7e0b8adc8829b2696a74e65d1ad5469ca6925d374be"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.4",
+      "ruleId": "en.iupac2013.p-66.1.4",
+      "chapter": "P-6",
+      "section": "P-66.1.4",
+      "title": "Chalcogen analogues of amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 649,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e53d1b5a8d6c62f2e937c12b6f17e7c01ff4eee8543d7ef7c2a442050eb3da71"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.5",
+      "ruleId": "en.iupac2013.p-66.1.5",
+      "chapter": "P-6",
+      "section": "P-66.1.5",
+      "title": "Lactams, lactims, sultams, and sultims",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1020,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0100054e1dd2779e2a06b63c8620e5fe6190696afcc715edecf7192debd95aa1"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.6.1",
+      "ruleId": "en.iupac2013.p-66.1.6.1",
+      "chapter": "P-6",
+      "section": "P-66.1.6.1",
+      "title": "Carbonic acid and related compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 652,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c712bb05091ea6a1d55b56315a2aa7d369471501360b547ccb57c00b7031cbfc"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.6.2",
+      "ruleId": "en.iupac2013.p-66.1.6.2",
+      "chapter": "P-6",
+      "section": "P-66.1.6.2",
+      "title": "Cyanic acid",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 638,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:76b17b78005ef7c8ece35f1606f2c4ce5c8563a97bff14f76f3cb38c0305338d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.6.3",
+      "ruleId": "en.iupac2013.p-66.1.6.3",
+      "chapter": "P-6",
+      "section": "P-66.1.6.3",
+      "title": "Di- and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 657,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8ed588e3257872acb39a4c66db92282458278660e20ac136359dd49d547a686f"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.1.7",
+      "ruleId": "en.iupac2013.p-66.1.7",
+      "chapter": "P-6",
+      "section": "P-66.1.7",
+      "title": "Polyfunctional amides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 658,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:153d16ccb9c9d3a28c21fdb73fddeeee7b04d137746efe0b46bb48edb4f45eca"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.2.1",
+      "ruleId": "en.iupac2013.p-66.2.1",
+      "chapter": "P-6",
+      "section": "P-66.2.1",
+      "title": "Acyclic imides and cyclic imides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 658,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a5862c428a45b73cbac644ce82264fdbc80565874831673231c2c59717f51f45"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.2.2",
+      "ruleId": "en.iupac2013.p-66.2.2",
+      "chapter": "P-6",
+      "section": "P-66.2.2",
+      "title": "Imide prefixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1114,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a97aa89a1c31f56b270bf48d9962aa3715b054385b46bbd15188d73da8c633cc"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.0",
+      "ruleId": "en.iupac2013.p-66.3.0",
+      "chapter": "P-6",
+      "section": "P-66.3.0",
+      "title": "Definition",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 659,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fc30a41b19ca353f24fc355a1d17fe92abd7f2812e396417acd29f8f49ba33c6"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.1",
+      "ruleId": "en.iupac2013.p-66.3.1",
+      "chapter": "P-6",
+      "section": "P-66.3.1",
+      "title": "Systematic names",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 659,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0ba3151fe1ebb57165774eb0eab75607dc68054a71edf76ffd93a12b28f33601"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.2",
+      "ruleId": "en.iupac2013.p-66.3.2",
+      "chapter": "P-6",
+      "section": "P-66.3.2",
+      "title": "Substituent groups derived from hydrazides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 662,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:382fe2c375e306ab42fbfe0a06105cd5b0ee14db5a7939d61d8a081f82826f03"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.3",
+      "ruleId": "en.iupac2013.p-66.3.3",
+      "chapter": "P-6",
+      "section": "P-66.3.3",
+      "title": "Substituted hydrazides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 663,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8adb006f7169920c9cd65a84ab33cb6af2079d71a87c5b34cb54ea744d9b08de"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.4",
+      "ruleId": "en.iupac2013.p-66.3.4",
+      "chapter": "P-6",
+      "section": "P-66.3.4",
+      "title": "Chalogen analogues of hydrazides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 664,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3e87528a1835d1873e1bb2282499bef744c070cb54bb0b9743262753511ed5c9"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.5",
+      "ruleId": "en.iupac2013.p-66.3.5",
+      "chapter": "P-6",
+      "section": "P-66.3.5",
+      "title": "Hydrazides from carbonic, cyanic, and di- and the polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 665,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:16d34102e8bafc8224d39ecbd3869200324057999a9f1d65c905e2311d70cca0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.3.6",
+      "ruleId": "en.iupac2013.p-66.3.6",
+      "chapter": "P-6",
+      "section": "P-66.3.6",
+      "title": "Semioxamazones",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 666,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:df19b4e624e811f84248fd4c86b218dec3640e93fd86aec08dc7f709a285a320"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.1.1",
+      "ruleId": "en.iupac2013.p-66.4.1.1",
+      "chapter": "P-6",
+      "section": "P-66.4.1.1",
+      "title": "Suffixes for amidines",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 666,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2b8defa618d0349938040802b81f2512cb6d141edc7d9968682ee6913700c038"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.1.2",
+      "ruleId": "en.iupac2013.p-66.4.1.2",
+      "chapter": "P-6",
+      "section": "P-66.4.1.2",
+      "title": "Amidines of carbonic, and di- and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 668,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:15c2fecd7dc341ae9952ed2f389acd18f8e2bef84a79a19370cd6950438026fe"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.1.3",
+      "ruleId": "en.iupac2013.p-66.4.1.3",
+      "chapter": "P-6",
+      "section": "P-66.4.1.3",
+      "title": "Prefixes for the amidine characteristic group",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 670,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:63c3b18c2d5beeae4defbcf353acdbd917d5be2e1cc7c4f19b0bb5d8d72f6da5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.1.4",
+      "ruleId": "en.iupac2013.p-66.4.1.4",
+      "chapter": "P-6",
+      "section": "P-66.4.1.4",
+      "title": "Substituted amidines",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 103,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a7304e74846eaf8dac7cc3983af94705e92d7fb3f7edcb748bb7794c7b81e8db"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.1.5",
+      "ruleId": "en.iupac2013.p-66.4.1.5",
+      "chapter": "P-6",
+      "section": "P-66.4.1.5",
+      "title": "Formamidine disulfides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 672,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7f1e98c2405314b76750d38c7646241b948aeb2c23008301c124adc28f07d5de"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.1.6",
+      "ruleId": "en.iupac2013.p-66.4.1.6",
+      "chapter": "P-6",
+      "section": "P-66.4.1.6",
+      "title": "Diamidides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 672,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e1f23a07d1de2641da4c7883bc431524fbc76c016cd50de267ec7e673f4967b4"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.2.1",
+      "ruleId": "en.iupac2013.p-66.4.2.1",
+      "chapter": "P-6",
+      "section": "P-66.4.2.1",
+      "title": "Amidrazone suffixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 673,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4db4b86e9f411b01b4b812c3271b73fdcd23d1464cbc547ef6358a83d1a92b60"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.2.2",
+      "ruleId": "en.iupac2013.p-66.4.2.2",
+      "chapter": "P-6",
+      "section": "P-66.4.2.2",
+      "title": "Amidrazones of carbonic acid and di- and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 674,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8e7fade274d171473efd8dd68f3a70ef5b0cfc1161ac5ed7dc587279a756ba8d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.2.3",
+      "ruleId": "en.iupac2013.p-66.4.2.3",
+      "chapter": "P-6",
+      "section": "P-66.4.2.3",
+      "title": "Amidrazone prefixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 674,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1c97452e1d1161331f02da2b099843b6fa523a28ecd05a4376d0f04eebb914d6"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.3.1",
+      "ruleId": "en.iupac2013.p-66.4.3.1",
+      "chapter": "P-6",
+      "section": "P-66.4.3.1",
+      "title": "Hydrazidine suffixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 676,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b0f4d3902841c981cb56e2abdc6b5538e5e37f8f634a15d2ee41dd952bcdbc65"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.3.2",
+      "ruleId": "en.iupac2013.p-66.4.3.2",
+      "chapter": "P-6",
+      "section": "P-66.4.3.2",
+      "title": "Hydrazidines derived from sulfonic acid, and similar selenium and tellurium acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 677,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:29ba7c7564d5b48ff119a1a7f81b16b8645c43d6c8b7689834516ed9c8b07502"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.3.3",
+      "ruleId": "en.iupac2013.p-66.4.3.3",
+      "chapter": "P-6",
+      "section": "P-66.4.3.3",
+      "title": "Hydrazidines derived from carbonic acid and di- and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 677,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:41a9e19672dd359fb0139b342d2de8d19653bedd601bd64b7eb018e5d367adfe"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.3.4",
+      "ruleId": "en.iupac2013.p-66.4.3.4",
+      "chapter": "P-6",
+      "section": "P-66.4.3.4",
+      "title": "Hydrazidine prefixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 678,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa96bf8aef30a5de930bc52cc655c3f2e05534d1761ffdfb5edb81a65b527044"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.4.4",
+      "ruleId": "en.iupac2013.p-66.4.4",
+      "chapter": "P-6",
+      "section": "P-66.4.4",
+      "title": "Amidoximes (amide oximes)",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 678,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:cf3aa8244ba980110d0dc31d799b2d7a6e5c614994e4da063a47227077f30f4c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.5.2",
+      "ruleId": "en.iupac2013.p-66.5.2",
+      "chapter": "P-6",
+      "section": "P-66.5.2",
+      "title": "Substituted nitriles",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 682,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:06583e340db6b7228b9e8b02a4aa9f320ab782b4c6e6a5394897a20bccfd5fea"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.5.3",
+      "ruleId": "en.iupac2013.p-66.5.3",
+      "chapter": "P-6",
+      "section": "P-66.5.3",
+      "title": "Nitriles/cyanides corresponding to carbonic and di- and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 683,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:adcdc2a8f761cde919ec0171483f4a4ee8c04472736265310a693329c334b195"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.5.4",
+      "ruleId": "en.iupac2013.p-66.5.4",
+      "chapter": "P-6",
+      "section": "P-66.5.4",
+      "title": "Nitrile oxides and chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 683,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:df32244497f7c3305e7995056cb42a9a16341501eb7f571f390bc085804a30e2"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.6.2",
+      "ruleId": "en.iupac2013.p-66.6.2",
+      "chapter": "P-6",
+      "section": "P-66.6.2",
+      "title": "Aldehydes from di- and polycarbonic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 686,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0a0803a9531e6e8bbed34f16f85a8c59a8668751047cdd21219e048f5af7c572"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.6.3",
+      "ruleId": "en.iupac2013.p-66.6.3",
+      "chapter": "P-6",
+      "section": "P-66.6.3",
+      "title": "Chalcogen analogues of aldehydes",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 686,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0d91bcf6725f41ad3c7a0ef22e5b932a2be01f52eb455f70639ec41779a92530"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.6.5",
+      "ruleId": "en.iupac2013.p-66.6.5",
+      "chapter": "P-6",
+      "section": "P-66.6.5",
+      "title": "Acetals and ketals, hemiacetals and hemiketals, and their chalcogen analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 688,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2f1a7279cf10e661bed92d1509113f6f4acb297251f41554a28465e3537518ea"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.0",
+      "ruleId": "en.iupac2013.p-67.0",
+      "chapter": "P-6",
+      "section": "P-67.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 690,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:628bb1718fcc51781190ff58100fa41cb295501e4a9c0fd870766b25381b649a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.1",
+      "ruleId": "en.iupac2013.p-67.1.1",
+      "chapter": "P-6",
+      "section": "P-67.1.1",
+      "title": "Names of mononuclear noncarbon oxoacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 691,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f32e1737000f2ba9834f37f7c95100408a4034ef4e40d9287d56ba9f5c9667ff"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.2.1",
+      "ruleId": "en.iupac2013.p-67.1.2.1",
+      "chapter": "P-6",
+      "section": "P-67.1.2.1",
+      "title": "Mononuclear acids modified by infixes",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 694,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:939e0cd74d3028c2cc1014e916a6f2893c543bb5edb475c136665e9365f3c0c1"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.2.2",
+      "ruleId": "en.iupac2013.p-67.1.2.2",
+      "chapter": "P-6",
+      "section": "P-67.1.2.2",
+      "title": "Mononuclear acids modified by prefixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 694,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:497ded52e22f3ecb87e2951a025580343d1fa67cf067d362682bd3bfbc6c432d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.2.3",
+      "ruleId": "en.iupac2013.p-67.1.2.3",
+      "chapter": "P-6",
+      "section": "P-67.1.2.3",
+      "title": "General methodology for functional replacement nomenclature using infixes",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 696,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:70ad07c7fe7c6ed7a780900bae071810e3bc8fc001f45615740727756287be56"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.2.4",
+      "ruleId": "en.iupac2013.p-67.1.2.4",
+      "chapter": "P-6",
+      "section": "P-67.1.2.4",
+      "title": "Mononuclear noncarbon oxoacids modified by functional replacement nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 696,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f242bb20933ceb7779bb04cb3eb198e7ba2da8e4deb7e7248714c50fa71967a6"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.2.5",
+      "ruleId": "en.iupac2013.p-67.1.2.5",
+      "chapter": "P-6",
+      "section": "P-67.1.2.5",
+      "title": "Acid halides and pseudohalides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 698,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c7f5a77d8df7e99733837a9c53d4d5da43ecd1a037743bbf0807184a4f4c4e16"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.2.6",
+      "ruleId": "en.iupac2013.p-67.1.2.6",
+      "chapter": "P-6",
+      "section": "P-67.1.2.6",
+      "title": "Amides and hydrazides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 43,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:13a59090387039feecd6a2ac6f57d7565b56ef67636bf8060b024e80e4a58241"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.3",
+      "ruleId": "en.iupac2013.p-67.1.3",
+      "chapter": "P-6",
+      "section": "P-67.1.3",
+      "title": "Salts, esters and anhydrides of mononucleat noncarbon oxoacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 702,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d42dbb9e46f7b166dd9795f81d3ecf3c625cfc81947cb69b3a3263232520d69e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.1.1",
+      "ruleId": "en.iupac2013.p-67.1.4.1.1",
+      "chapter": "P-6",
+      "section": "P-67.1.4.1.1",
+      "title": "Preselected prefixes",
+      "ruleKind": "table",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 704,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fbe51e6015700e161c63217414739ca4d191a02495f2d3c30788ce9cb1eca652"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.1.2",
+      "ruleId": "en.iupac2013.p-67.1.4.1.2",
+      "chapter": "P-6",
+      "section": "P-67.1.4.1.2",
+      "title": "Substituent groups for general nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 705,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:975ef6f8b0037d68906c10bf817fc4e3cb18110cc7cd63c237a02410c3f48a85"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.1.3",
+      "ruleId": "en.iupac2013.p-67.1.4.1.3",
+      "chapter": "P-6",
+      "section": "P-67.1.4.1.3",
+      "title": "Compound and complex substituent groups",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 708,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:949d9278c367add6310785a1990b14598c62e1a48926f7acf50035509f387ace"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.2",
+      "ruleId": "en.iupac2013.p-67.1.4.2",
+      "chapter": "P-6",
+      "section": "P-67.1.4.2",
+      "title": "Substituent groups derived from boron acid and silicic acid",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1074,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:81f719a4d77146473e3ffc121875805c9bfa13ff2f18b836db7c40052018f7e7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.3",
+      "ruleId": "en.iupac2013.p-67.1.4.3",
+      "chapter": "P-6",
+      "section": "P-67.1.4.3",
+      "title": "Substituent groups derived from nitric and nitrous acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 709,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ae1fcb0b00c06b1a4ba007435058420e681e466545fe727f03fd383aa3ee553c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.4",
+      "ruleId": "en.iupac2013.p-67.1.4.4",
+      "chapter": "P-6",
+      "section": "P-67.1.4.4",
+      "title": "Substituent groups derived from chalcogen acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 710,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:67015b7f66ff07474cb52b3867165fb118a2f0a63ff0ac47b17ada93a3ffa378"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.4.5",
+      "ruleId": "en.iupac2013.p-67.1.4.5",
+      "chapter": "P-6",
+      "section": "P-67.1.4.5",
+      "title": "Substituent groups derived from halogen acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 712,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7b4aab1c5af86c53f09f240b80b0eccc6938f801458a6a145b3ed9a0a363be9b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.5",
+      "ruleId": "en.iupac2013.p-67.1.5",
+      "chapter": "P-6",
+      "section": "P-67.1.5",
+      "title": "Seniority order among noncarbon oxoacids and derivatives",
+      "ruleKind": "priority",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 712,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3767279caed7f5f4b5d521adf456e50d1f3938aa3e61dd6c0a6a93bcfbf95b48"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.1.6",
+      "ruleId": "en.iupac2013.p-67.1.6",
+      "chapter": "P-6",
+      "section": "P-67.1.6",
+      "title": "aci-Nitro compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 713,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7b51955cfd7c681349fed85c6dd18d1309a14afbc32e8f9627316b411dd375a5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.2.1",
+      "ruleId": "en.iupac2013.p-67.2.1",
+      "chapter": "P-6",
+      "section": "P-67.2.1",
+      "title": "Preselected names",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 599,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:bfd6d6403cbdefae5cc6eb35e98cc9a5f9ef7af4bc54d83aad1d2caf34565add"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.2.2",
+      "ruleId": "en.iupac2013.p-67.2.2",
+      "chapter": "P-6",
+      "section": "P-67.2.2",
+      "title": "Functional replacement derivatives of di- and polynuclear noncarbon oxoacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 716,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4ce54bd9a2e2e54c2d044368463fa523791283f43881b1b8bd8110b0a8a1a58a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.2.3",
+      "ruleId": "en.iupac2013.p-67.2.3",
+      "chapter": "P-6",
+      "section": "P-67.2.3",
+      "title": "Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 716,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0f20af9099d14c2953337f908cbea4db6c63a08bf696ddd723c7e8644ec17da3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.2.4",
+      "ruleId": "en.iupac2013.p-67.2.4",
+      "chapter": "P-6",
+      "section": "P-67.2.4",
+      "title": "Amides and hydrazides of di- and polynuclear noncarbon oxoacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 718,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:18661c1d1d4290a1c28e69aa7d2e1a68d87536173d47941a65e6039e2571367a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.2.5",
+      "ruleId": "en.iupac2013.p-67.2.5",
+      "chapter": "P-6",
+      "section": "P-67.2.5",
+      "title": "Esters and anhydrides of di- and polynuclear noncarbon oxoacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 720,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:af65f6ec6f8f16666f1ab15131b0fb28a0c72a7c4674edb913d652e62f24ac9f"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.2.6",
+      "ruleId": "en.iupac2013.p-67.2.6",
+      "chapter": "P-6",
+      "section": "P-67.2.6",
+      "title": "Substituent groups derived from polyacids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 721,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:80ec1013f70a3aea7f91ee24d9d3f60c668a62547b5bd7304a6b7791260742ba"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.3.1",
+      "ruleId": "en.iupac2013.p-67.3.1",
+      "chapter": "P-6",
+      "section": "P-67.3.1",
+      "title": "Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids",
+      "ruleKind": "exception",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 722,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:6a42287f069f3a0b53381df7b453c0877dd3191714071d21d9febedb9be746db"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-67.3.2",
+      "ruleId": "en.iupac2013.p-67.3.2",
+      "chapter": "P-6",
+      "section": "P-67.3.2",
+      "title": "The disulfurous acid name dilemma",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 723,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:86f2423b91c82ca7f83d495c465a18378ec0f72dfa3a658b6eaf285f9322a2b0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.0",
+      "ruleId": "en.iupac2013.p-68.0",
+      "chapter": "P-6",
+      "section": "P-68.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 723,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e5744d229eaf9a6929e1af290386cfc3008ad695e1f61df72c2a6b9752ed673a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.1",
+      "ruleId": "en.iupac2013.p-68.1.1",
+      "chapter": "P-6",
+      "section": "P-68.1.1",
+      "title": "Parent hydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 724,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f651a83f476b5c67338483133e466f38f614b806658fff98b7437961609be957"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.2",
+      "ruleId": "en.iupac2013.p-68.1.2",
+      "chapter": "P-6",
+      "section": "P-68.1.2",
+      "title": "Names for substituent groups derived from parent hydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1119,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0cd905e556f33aa3358020f938411d8b12bec404177b917b68d4e9aae6d0e71b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.3",
+      "ruleId": "en.iupac2013.p-68.1.3",
+      "chapter": "P-6",
+      "section": "P-68.1.3",
+      "title": "Modification of the degree of hydrogenation",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 729,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1adc384438fdd1958b9cc5246073d7330b8d0530a2a59203b2ee3a146e2fa5f6"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.4",
+      "ruleId": "en.iupac2013.p-68.1.4",
+      "chapter": "P-6",
+      "section": "P-68.1.4",
+      "title": "Functional parent compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 729,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:aa8790258113ee8fe5d2153048458fb15ccede967de09d3f74d768ea9d583cb8"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.5.1",
+      "ruleId": "en.iupac2013.p-68.1.5.1",
+      "chapter": "P-6",
+      "section": "P-68.1.5.1",
+      "title": "Suffix nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 731,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:bb7e3abb4fb1b033210f17f88c8761309b2ed8ca12997fdf85f95a5d9a920df3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.5.2",
+      "ruleId": "en.iupac2013.p-68.1.5.2",
+      "chapter": "P-6",
+      "section": "P-68.1.5.2",
+      "title": "Prefix nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 731,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:54feb8c5ffa3a1ef88467e50b09e165391c27814e10a1277bdff2122f4dc16c1"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.6.1",
+      "ruleId": "en.iupac2013.p-68.1.6.1",
+      "chapter": "P-6",
+      "section": "P-68.1.6.1",
+      "title": "Structures for Lewis ‘adducts’",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 735,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b8917143998040f64d86f66e9f4dcb85a28445c75c4392e5eee4c69e74b19718"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.6.2",
+      "ruleId": "en.iupac2013.p-68.1.6.2",
+      "chapter": "P-6",
+      "section": "P-68.1.6.2",
+      "title": "General organic method for naming Lewis adducts",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 735,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:02adfcc95e134a5c3942b07175067a0105a5d7f6b91662579c48c7c1fd68801f"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.1.6.3",
+      "ruleId": "en.iupac2013.p-68.1.6.3",
+      "chapter": "P-6",
+      "section": "P-68.1.6.3",
+      "title": "Intramolecular adducts",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 737,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1446f4a90fc6c9eff34b4c4ee90f0247bd8c11e488a906f94705c55f6f6a79bc"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.0",
+      "ruleId": "en.iupac2013.p-68.2.0",
+      "chapter": "P-6",
+      "section": "P-68.2.0",
+      "title": "Introducction",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 738,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3574c436120b3e0633a3502bebaf257baace24450b05c4b47e0c0b9c96a9fa06"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.1",
+      "ruleId": "en.iupac2013.p-68.2.1",
+      "chapter": "P-6",
+      "section": "P-68.2.1",
+      "title": "Silicon, germanium, tin, and lead parent hydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 739,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:633c1a1c7c42e54fde42bf69eec4e8addd82e568791b2db183a64a5e38e40ff0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.2",
+      "ruleId": "en.iupac2013.p-68.2.2",
+      "chapter": "P-6",
+      "section": "P-68.2.2",
+      "title": "Substituent groups derived from parent hydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1092,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c40cd67038a7ae501deb202164a98b9f95eb232dfc8d976858099714d185d7f9"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.3",
+      "ruleId": "en.iupac2013.p-68.2.3",
+      "chapter": "P-6",
+      "section": "P-68.2.3",
+      "title": "Modification of the degree of hydrogenation",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 741,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1f3cd35926c822669c6ff6b05490a198ac55d8632774f2767fd2dc81f8876ad0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.4",
+      "ruleId": "en.iupac2013.p-68.2.4",
+      "chapter": "P-6",
+      "section": "P-68.2.4",
+      "title": "Silicic acid as a functional parent compound",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 742,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e8700e087700f354c83022a8c0587c44becf7d735aa7e664ea11ad0636b6917d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.5",
+      "ruleId": "en.iupac2013.p-68.2.5",
+      "chapter": "P-6",
+      "section": "P-68.2.5",
+      "title": "Substitutive nomenclature: suffix mode",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 742,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ec5f226b6add782eca820c4d144cd45aeb56e2b7b1336ff9c98a8bc6836317ef"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.2.6",
+      "ruleId": "en.iupac2013.p-68.2.6",
+      "chapter": "P-6",
+      "section": "P-68.2.6",
+      "title": "Substitutive nomenclature: prefix mode",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 743,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8e378a8dd2ce2dcf2b135ed225cdc731c08157d714d73456df678e4fda786f1b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.0",
+      "ruleId": "en.iupac2013.p-68.3.1.0",
+      "chapter": "P-6",
+      "section": "P-68.3.1.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 745,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:638e2f4a4d6d0dc9bdd55fb62aa9807a0db0d9752bd31bcf0a6ae0327f482567"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.1",
+      "ruleId": "en.iupac2013.p-68.3.1.1",
+      "chapter": "P-6",
+      "section": "P-68.3.1.1",
+      "title": "Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 43,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d2fb5373d254ee51cfa0fed992373fec31f1047536a4c112656f763d48902fc5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.2",
+      "ruleId": "en.iupac2013.p-68.3.1.2",
+      "chapter": "P-6",
+      "section": "P-68.3.1.2",
+      "title": "Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 749,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:51829a098d3dacdbf56551cbee0ccbe3722004470177e768af6b8268c33a1fea"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.1",
+      "ruleId": "en.iupac2013.p-68.3.1.3.1",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.1",
+      "title": "Substitution of diazene",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 753,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:6c351d09648a3e1ff1e3cb9f0e0856aa0137c2f569fed8e954445378a3f5cbfc"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.2",
+      "ruleId": "en.iupac2013.p-68.3.1.3.2",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.2",
+      "title": "Azo compounds, R-N=N-R′",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 754,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c2df5b2eeef566e5a09e22bf81d425e1f988c6c1954e06331102b9b80fe46bc7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.3",
+      "ruleId": "en.iupac2013.p-68.3.1.3.3",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.3",
+      "title": "Azoxy compounds, R-N=N(O)-R′",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 756,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1e8a4f13f85124ff8bc20d12b80728ec38935452dafa7eb2cbfc41bae020b7a8"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.4",
+      "ruleId": "en.iupac2013.p-68.3.1.3.4",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.4",
+      "title": "Diazenecarbohydrazide, HN=N-CO-NH-NH2",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1093,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:5249cd4207ff26ea4360658206ed7116eb9530a84fe35d76f2d2b4bd9f907450"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.5",
+      "ruleId": "en.iupac2013.p-68.3.1.3.5",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.5",
+      "title": "Formazan, H2N-N=CH-N=NH",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 758,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:51c82c3fb49646600c56619d5dac86a347a0f83a480717480146a4db9eacc5d9"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.6",
+      "ruleId": "en.iupac2013.p-68.3.1.3.6",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.6",
+      "title": "Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 759,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:7a97a020f02d2b42210d1591da759c12fdccc6de26a89e9f2a4488cd9b228086"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.3.7",
+      "ruleId": "en.iupac2013.p-68.3.1.3.7",
+      "chapter": "P-6",
+      "section": "P-68.3.1.3.7",
+      "title": "Isodiazene, R2N+=N–",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 760,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4364a8d9691e328381acb07d705488d5ded6975c183aa3acbf85b20291caf1a5"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.1.4",
+      "ruleId": "en.iupac2013.p-68.3.1.4",
+      "chapter": "P-6",
+      "section": "P-68.3.1.4",
+      "title": "Polyazanes",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 760,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:cd35856d33cb38d6c98b93f8386b88bda4576dc4d44faec5bb3d858f28f5f6bf"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.2.1",
+      "ruleId": "en.iupac2013.p-68.3.2.1",
+      "chapter": "P-6",
+      "section": "P-68.3.2.1",
+      "title": "General methodology",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 761,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0526e81073785218316a996d6e7afb8e5d9078d42804b47368cdb3091f3a4662"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.2.2",
+      "ruleId": "en.iupac2013.p-68.3.2.2",
+      "chapter": "P-6",
+      "section": "P-68.3.2.2",
+      "title": "Parent hydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 762,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:9d5dc977e85f84d51a9381732a9864436438f0a6e4626ef649a330dc36613dad"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.2.3",
+      "ruleId": "en.iupac2013.p-68.3.2.3",
+      "chapter": "P-6",
+      "section": "P-68.3.2.3",
+      "title": "Substitutive nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 762,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f245a09cd8e3fd86b2a545880aab06d4238baa72b89a6e6657734a1a152c2f0b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.3.3",
+      "ruleId": "en.iupac2013.p-68.3.3",
+      "chapter": "P-6",
+      "section": "P-68.3.3",
+      "title": "Bismuth compounds",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 766,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:96582108b1d698560514fd82330ec7a17faca80218e6924719b8f0a6bc78f1fc"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.0",
+      "ruleId": "en.iupac2013.p-68.4.0",
+      "chapter": "P-6",
+      "section": "P-68.4.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 767,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3b4af086f38768fe364ef2c9e348754ddfedffb09f0cb8659aeac3de89a8f37f"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.1",
+      "ruleId": "en.iupac2013.p-68.4.1",
+      "chapter": "P-6",
+      "section": "P-68.4.1",
+      "title": "Three or more homogeneous contiguous chalcogen atoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 123,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:f9099a3c8808e380d3a406e2f315874a52ee8e9b234ffeed2178700c77d353a3"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.2",
+      "ruleId": "en.iupac2013.p-68.4.2",
+      "chapter": "P-6",
+      "section": "P-68.4.2",
+      "title": "Three or more heterogeneous contiguous chalcogen atoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 769,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:dee3eadf03eab2081483faec7dd4222719a3bb54a46830f5e9eb6ae92c4c9356"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.1",
+      "ruleId": "en.iupac2013.p-68.4.3.1",
+      "chapter": "P-6",
+      "section": "P-68.4.3.1",
+      "title": "Sulfanes, selanes, and tellanes",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 771,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b763d18d4328b9c3faef000cafc1ee69c68c03b01bac4f3a3e0f3f67d25e481a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.2",
+      "ruleId": "en.iupac2013.p-68.4.3.2",
+      "chapter": "P-6",
+      "section": "P-68.4.3.2",
+      "title": "Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 771,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:77ee340ba92c9fa0ce99e74bb074f9088d965bd9f855eba23dd4003ad6fbfbbb"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.3",
+      "ruleId": "en.iupac2013.p-68.4.3.3",
+      "chapter": "P-6",
+      "section": "P-68.4.3.3",
+      "title": "Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 772,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:02a60a9da7693b0622abd5a06f7355d87cc5f641ca06c66f0c1c2304a700def7"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.4",
+      "ruleId": "en.iupac2013.p-68.4.3.4",
+      "chapter": "P-6",
+      "section": "P-68.4.3.4",
+      "title": "Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 772,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d5b2ff766ddc23f7946bb6aec5216cb899a96eeea54de8e9d55d8a3cec5f243e"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.5",
+      "ruleId": "en.iupac2013.p-68.4.3.5",
+      "chapter": "P-6",
+      "section": "P-68.4.3.5",
+      "title": "Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 772,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:19578a6ee81db522ca892fced09f101e4845f841e0983f40842d753cdc496787"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.6",
+      "ruleId": "en.iupac2013.p-68.4.3.6",
+      "chapter": "P-6",
+      "section": "P-68.4.3.6",
+      "title": "Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 773,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ea474f598593470a3e99faaba6d6db361f894391df86acfc667cca6b6f5964e1"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.7",
+      "ruleId": "en.iupac2013.p-68.4.3.7",
+      "chapter": "P-6",
+      "section": "P-68.4.3.7",
+      "title": "Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te)",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 773,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e3559133f5d6ed53bf6ceeb9a58e34801a0c12bc8655f6653501df46a8fac5df"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.4.3.8",
+      "ruleId": "en.iupac2013.p-68.4.3.8",
+      "chapter": "P-6",
+      "section": "P-68.4.3.8",
+      "title": "Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te)",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 773,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0e0c5f6c308afb82b1a6811d2fd988446b5dd7980dbebe5bfc7aaa0812b17f95"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.5.0",
+      "ruleId": "en.iupac2013.p-68.5.0",
+      "chapter": "P-6",
+      "section": "P-68.5.0",
+      "title": "Substitutive nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 773,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:843b76e6b41a8d7244947406ff577e317362446de6a25664dcaa7d13d6b7d619"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.5.1",
+      "ruleId": "en.iupac2013.p-68.5.1",
+      "chapter": "P-6",
+      "section": "P-68.5.1",
+      "title": "Nomenclature based on halogen parent hydrides",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 1086,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0c2fa488d765a1e5dabbda75f45d421f3eba94c16e797093f2215607c485a3a0"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.5.2",
+      "ruleId": "en.iupac2013.p-68.5.2",
+      "chapter": "P-6",
+      "section": "P-68.5.2",
+      "title": "Nomenclature of halogen acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 774,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:70f368d0d5cea3862faecbcb92790d6d6610736bfccdd21861c936adbe70f1e9"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-68.5.3",
+      "ruleId": "en.iupac2013.p-68.5.3",
+      "chapter": "P-6",
+      "section": "P-68.5.3",
+      "title": "Amides of halogen acids",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 503,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c071e1768f2fb706ec7f36bada1213abb1d0282f5439c04ac32df535a239de97"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.0",
+      "ruleId": "en.iupac2013.p-69.0",
+      "chapter": "P-6",
+      "section": "P-69.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 775,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:c7afbdee210ca97ac9941e57735d835c705c3511ba8c8a659fc379e4429bc7ae"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.1",
+      "ruleId": "en.iupac2013.p-69.1",
+      "chapter": "P-6",
+      "section": "P-69.1",
+      "title": "Organometallic Compounds of Elements in Groups 13, 14, 15, and 16",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 775,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:50abfe6938381ad5bafc05c64b9a3804b3ca059b43462b2f9a520afeacdde30d"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.1",
+      "ruleId": "en.iupac2013.p-69.2.1",
+      "chapter": "P-6",
+      "section": "P-69.2.1",
+      "title": "Coordination nomenclature",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 776,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1efc6ebdf6f4caeb7aa3b732738d8aa2060474f4e0c841dc6acb81ed39a90d31"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.2",
+      "ruleId": "en.iupac2013.p-69.2.2",
+      "chapter": "P-6",
+      "section": "P-69.2.2",
+      "title": "Definitions of terms",
+      "ruleKind": "definition",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 776,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:6054421256ef94ea0b3e81b2e74e25ce21745a741a62fcac2e97da560827f275"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.3",
+      "ruleId": "en.iupac2013.p-69.2.3",
+      "chapter": "P-6",
+      "section": "P-69.2.3",
+      "title": "Compounds with at least one metal-carbon single bond",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 777,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d175e9d454719bfb3321bc688859dc45b001ec30a95eeab71f407f701c4be542"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.4",
+      "ruleId": "en.iupac2013.p-69.2.4",
+      "chapter": "P-6",
+      "section": "P-69.2.4",
+      "title": "Organometallic groups with multicenter bonding to carbon atoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 131,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fdbdfc92ce1075c44059bc435dce37deaf314f4c5105d381236c40fc4e17b398"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.5",
+      "ruleId": "en.iupac2013.p-69.2.5",
+      "chapter": "P-6",
+      "section": "P-69.2.5",
+      "title": "Bridging organometallic groups with multicenter bonding to carbon atoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 131,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0788ccc56df1a47822dd41291f8d3f74412c18ed2c47f17d9b322df3b3d0290a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.6",
+      "ruleId": "en.iupac2013.p-69.2.6",
+      "chapter": "P-6",
+      "section": "P-69.2.6",
+      "title": "Organometallic compounds with unsaturated molecules and substituent groups",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 778,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3fdf59838d6a463f07e3f31cf08a5e2cb7ee72bdb1c6e9d49326058918d5500a"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.2.7",
+      "ruleId": "en.iupac2013.p-69.2.7",
+      "chapter": "P-6",
+      "section": "P-69.2.7",
+      "title": "‘‘Ocenes’’",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 778,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa7113c9f4e43f694b05a770f05384c80035d3f3dfa13536d45f3ad56e22e761"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.3",
+      "ruleId": "en.iupac2013.p-69.3",
+      "chapter": "P-6",
+      "section": "P-69.3",
+      "title": "Organometallic Compounds of Elements in Groups 1 and 2",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 780,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1cc07fefce784155a86eb647563833327e365fddea6ab2afa7ba77f7d19da565"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.4",
+      "ruleId": "en.iupac2013.p-69.4",
+      "chapter": "P-6",
+      "section": "P-69.4",
+      "title": "Metallacycles",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 781,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2b85c01a687118afc85451a454b7b827b2c9a6d119598f7a9a5dfe7d2f550c04"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.5.1",
+      "ruleId": "en.iupac2013.p-69.5.1",
+      "chapter": "P-6",
+      "section": "P-69.5.1",
+      "title": "Compounds having two identical or different metal atoms",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 782,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:17e2afd24def61b7ac84781926b71330410812460e625639d15c766ded2d0b8c"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.5.2",
+      "ruleId": "en.iupac2013.p-69.5.2",
+      "chapter": "P-6",
+      "section": "P-69.5.2",
+      "title": "Compounds having one metal atom of class (1) and another atom of class (2)",
+      "ruleKind": "exception",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 782,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:35ca51f4829a1f7ad7feb81ab3210044f2c2824c50d5df54ff3e06fd46b76b37"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
+    },
+    {
+      "id": "P-69.5.3",
+      "ruleId": "en.iupac2013.p-69.5.3",
+      "chapter": "P-6",
+      "section": "P-69.5.3",
+      "title": "For organometallic compounds having two metal atoms belonging to class (2)",
+      "ruleKind": "executable",
+      "status": "researched",
+      "sourceSpans": [
+        {
+          "page": 783,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:a59ac98f3dbd6d06a69139667d9cc2ae8c9820e8b304ed11475177b75781372b"
+        }
+      ],
+      "implementationSymbols": [],
+      "testActivations": [],
+      "dependencies": []
     }
   ],
   "testActivations": [
@@ -1650,14 +6057,27 @@
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
         "P-64.0",
-        "P-64.1.1",
+        "P-64.1.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "ketone-definition"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_2_1_retained_ketone_names_are_bounded_by_pin_status",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
         "P-64.2.1"
       ],
       "assertionKinds": [
         "public-name-to-structure",
         "public-structure-to-name",
-        "ketone-definition",
-        "retained-name-representative"
+        "retained-pin",
+        "general-only-retained-name",
+        "obsolete-trivial-name-rejection",
+        "preferred-name-boundary"
       ]
     },
     {
@@ -1670,6 +6090,21 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "acyclic-carbonyl-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_64_2_2_1_acyclic_ketones_prefer_substitutive_one_names",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-64.2.2.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "substitutive-pin",
+        "functional-class-general-name",
+        "alphanumerical-group-order",
+        "preferred-name-boundary"
       ]
     },
     {
