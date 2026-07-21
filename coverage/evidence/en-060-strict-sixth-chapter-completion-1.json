@@ -187,6 +187,148 @@
         "atomOrder": true,
         "bondOrder": true
       }
+    },
+    {
+      "id": "P-65.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        568,
+        569,
+        570,
+        571,
+        572
+      ],
+      "propositions": [
+        {
+          "id": "p65.1.1.retained-carboxylic-acid-status-boundaries",
+          "direction": "both",
+          "implementation": [
+            "p65_1_1_retained_carboxylic_acid_status",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p65_1_1_retained_carboxylic_acid_status",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_1_retained_carboxylic_acids_are_status_bounded"
+      ],
+      "positiveCases": [
+        "acetic-acid-retained-pin",
+        "phthalic-acid-general-substitution-allowed",
+        "butyric-acid-general-functionalization-only"
+      ],
+      "negativeCases": [
+        "glycolic-acid-obsolete-trivial-name-rejected"
+      ],
+      "boundaryCases": [
+        "retained-public-api-roundtrips-acetic-acid-with-retained-kind"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.1.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        572
+      ],
+      "propositions": [
+        {
+          "id": "p65.1.2.1.systematic-carboxylic-acid-suffixes",
+          "direction": "both",
+          "implementation": [
+            "p65_1_2_1_carboxylic_acid_suffix_kind",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p65_1_2_1_carboxylic_acid_suffix_kind",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_2_1_systematic_carboxylic_acid_suffixes_are_preferred"
+      ],
+      "positiveCases": [
+        "butanoic-acid-preferred-oic-acid-suffix",
+        "cyclopentanecarboxylic-acid-carboxylic-acid-suffix-classified"
+      ],
+      "negativeCases": [
+        "butyric-acid-not-accepted-as-preferred-name"
+      ],
+      "boundaryCases": [
+        "acetic-acid-retained-pin-exception-to-systematic-preference"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-65.1.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        575,
+        576
+      ],
+      "propositions": [
+        {
+          "id": "p65.1.2.4.polyfunctional-carboxylic-acid-prefixes",
+          "direction": "both",
+          "implementation": [
+            "p65_1_2_4_substituted_acid_prefix_class",
+            "name_oxygen_compound",
+            "parse_oxygen_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p65_1_2_4_substituted_acid_prefix_class",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_2_4_polyfunctional_acids_use_systematic_prefixes"
+      ],
+      "positiveCases": [
+        "amino-bromo-hydroxy-nitro-oxo-prefixes-classified",
+        "propanedioic-acid-public-polyfunctional-acid-roundtrip"
+      ],
+      "negativeCases": [
+        "methylthio-anthranilic-acetoacetic-style-names-rejected-for-systematic-prefix-rule",
+        "malonic-acid-not-accepted-as-preferred-name"
+      ],
+      "boundaryCases": [
+        "prefixes-are-modeled-as-detachable-prefixes-not-functional-entities"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
     }
   ]
 }

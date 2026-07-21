@@ -1205,21 +1205,21 @@
     },
     {
       "id": "P-65.1.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only retained carboxylic-acid names required by the current slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-65.1.1 retained carboxylic acid names are implemented as an explicit status table separating retained PINs, general-only substitution/functionalization names, natural-product-related retained names, and obsolete trivial names, with retained public API roundtrip evidence."
     },
     {
       "id": "P-65.1.2.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic neutral carboxylic-acid suffix forms are bounded to the current slice."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-65.1.2.1 systematic carboxylic acid suffix forms classify oic acid, carboxylic acid, and carboxy prefix routes while preserving retained PIN exceptions and preferred public roundtrip behavior."
     },
     {
       "id": "P-65.1.2.4",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only current mono/di acid cases and bounded lower functions are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-65.1.2.4 polyfunctional carboxylic acid prefix handling is represented through systematic detachable prefix classes and public polyacid roundtrip evidence, with obsolete or non-systematic retained-name boundaries rejected."
     },
     {
       "id": "P-66.6.1",

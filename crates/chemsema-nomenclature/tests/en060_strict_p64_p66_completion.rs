@@ -1,7 +1,9 @@
 use chemsema_nomenclature::english::{
     P6421RetainedKetoneStatus, P64221AcyclicKetoneMethod, name_oxygen_compound,
     p64_2_1_retained_ketone_name_status, p64_2_2_1_acyclic_ketone_name_method,
-    p64_5_1_carbonyl_prefix_kind, p64_7_1_carbonyl_seniority_key, parse_oxygen_name,
+    p64_5_1_carbonyl_prefix_kind, p64_7_1_carbonyl_seniority_key,
+    p65_1_1_retained_carboxylic_acid_status, p65_1_2_1_carboxylic_acid_suffix_kind,
+    p65_1_2_4_substituted_acid_prefix_class, parse_oxygen_name,
 };
 use chemsema_nomenclature::rules::rule_record;
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -269,6 +271,211 @@ fn evidence_v2_p_64_7_1_carbonyl_seniority_controls_prefix_or_suffix_route() {
     assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
     assert_eq!(
         rule_record("en.iupac2013.p-64.7.1").unwrap().source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_65_1_1_retained_carboxylic_acids_are_status_bounded() {
+    let section = "P-65.1.1";
+    let _p65_1_1_retained_carboxylic_acid_status = p65_1_1_retained_carboxylic_acid_status;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_1_retained_carboxylic_acid_status("acetic acid").unwrap()
+        ),
+        "PreferredPin"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_1_retained_carboxylic_acid_status("phthalic acid").unwrap()
+        ),
+        "GeneralSubstitutionAllowed"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_1_retained_carboxylic_acid_status("butyric acid").unwrap()
+        ),
+        "GeneralFunctionalizationOnly"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_1_retained_carboxylic_acid_status("glycolic acid").unwrap()
+        ),
+        "ObsoleteRejected"
+    );
+
+    let graph = parse_smiles("CC(=O)O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Retained,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "acetic acid");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Retained),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "glycolic acid".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-65.1.1").unwrap().source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_65_1_2_1_systematic_carboxylic_acid_suffixes_are_preferred() {
+    let section = "P-65.1.2.1";
+    let _p65_1_2_1_carboxylic_acid_suffix_kind = p65_1_2_1_carboxylic_acid_suffix_kind;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_2_1_carboxylic_acid_suffix_kind("butanoic acid").unwrap()
+        ),
+        "OicAcid"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_2_1_carboxylic_acid_suffix_kind("cyclopentanecarboxylic acid").unwrap()
+        ),
+        "CarboxylicAcid"
+    );
+    assert_eq!(
+        format!(
+            "{:?}",
+            p65_1_2_1_carboxylic_acid_suffix_kind("acetic acid").unwrap()
+        ),
+        "RetainedPinException"
+    );
+
+    let graph = parse_smiles("CCCC(=O)O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "butanoic acid");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "butyric acid".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-65.1.2.1")
+            .unwrap()
+            .source_section,
+        section
+    );
+}
+
+#[test]
+fn evidence_v2_p_65_1_2_4_polyfunctional_acids_use_systematic_prefixes() {
+    let section = "P-65.1.2.4";
+    let _p65_1_2_4_substituted_acid_prefix_class = p65_1_2_4_substituted_acid_prefix_class;
+    let _name_oxygen_compound = name_oxygen_compound;
+    let _parse_oxygen_name = parse_oxygen_name;
+    let _structure_to_name = structure_to_name;
+    let _name_to_structure = name_to_structure;
+
+    for prefix in ["amino", "bromo", "hydroxy", "nitro", "oxo"] {
+        assert!(p65_1_2_4_substituted_acid_prefix_class(prefix).is_ok());
+    }
+    assert!(p65_1_2_4_substituted_acid_prefix_class("methylthio").is_err());
+    assert!(p65_1_2_4_substituted_acid_prefix_class("anthranilic").is_err());
+
+    let graph = parse_smiles("OC(=O)CC(=O)O").unwrap();
+    let named = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named.name, "propanedioic acid");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} not cited: {:?}",
+        named.decisions
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert!(
+        name_to_structure(&NameInput {
+            name: "malonic acid".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+    assert_eq!(
+        rule_record("en.iupac2013.p-65.1.2.4")
+            .unwrap()
+            .source_section,
         section
     );
 }

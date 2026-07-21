@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 825,
+    "legacyCompletedClaims": 828,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -1429,6 +1429,53 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "carbonyl-analogue-seniority"
+    },
+    {
+      "id": "P-65.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        568,
+        569,
+        570,
+        571,
+        572
+      ],
+      "evidenceRecord": "P-65.1.1",
+      "ruleCardIds": [
+        "en.p65.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-carboxylic-acid-pin-vs-general-only"
+    },
+    {
+      "id": "P-65.1.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        572
+      ],
+      "evidenceRecord": "P-65.1.2.1",
+      "ruleCardIds": [
+        "en.p65.1.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "systematic-carboxylic-acid-suffix-preference"
+    },
+    {
+      "id": "P-65.1.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        575,
+        576
+      ],
+      "evidenceRecord": "P-65.1.2.4",
+      "ruleCardIds": [
+        "en.p65.1.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polyfunctional-carboxylic-acid-prefix-order"
     },
     {
       "id": "P-22.1.1",

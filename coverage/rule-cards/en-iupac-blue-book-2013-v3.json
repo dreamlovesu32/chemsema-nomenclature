@@ -1253,6 +1253,45 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p65.1.1",
+      "section": "P-65.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Separate retained carboxylic acid names into retained PINs, general-only retained names with substitution or functionalization boundaries, natural-product-related general names, and obsolete trivial names that must be rejected.",
+      "summaryZh": "把保留羧酸名分为 retained PIN、带取代或官能化边界的 general-only 名、天然产物相关 general 名，以及必须拒绝的旧 trivial 名。",
+      "priorityNotes": "Retained PINs are preferred only for the listed acids; general-only and obsolete names cannot replace systematic PINs.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p65.1.2.1",
+      "section": "P-65.1.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify systematic carboxylic acid construction by oic acid, carboxylic acid, and carboxy prefix routes while preserving the listed retained PIN exceptions.",
+      "summaryZh": "按 oic acid、carboxylic acid、carboxy 前缀路线分类系统羧酸命名，同时保留列明 retained PIN 例外。",
+      "priorityNotes": "Systematically formed names are preferred except where the retained PIN exception applies.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p65.1.2.4",
+      "section": "P-65.1.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For polyfunctional substituted carboxylic acids, model lower functions as systematic detachable prefixes such as oxo, hydroxy, amino, imino, halo and nitro, and reject non-systematic retained-name substitutions where the section excludes them.",
+      "summaryZh": "多官能取代羧酸中，较低级官能团作为系统可拆前缀处理，如 oxo、hydroxy、amino、imino、halo、nitro；本节排除的非系统保留名替代要拒绝。",
+      "priorityNotes": "Detachable prefixes are cited alphabetically after senior suffix selection; retained general names cannot override the systematic acid name.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p22.1.1",
       "section": "P-22.1.1",
       "status": "strict-verified",

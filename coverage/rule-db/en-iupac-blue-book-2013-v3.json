@@ -832,21 +832,25 @@
       "section": "P-65.1.1",
       "title": "Retained names",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 568,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:f6351f3d-p65.1.1-public-rule-locator"
+          "textHash": "sha256:01e3747ed0e7c7ba6ab37e81416d46f044cac28bcbf69e5b00d8eb28fcf0f706"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p65_1_1_retained_carboxylic_acid_status",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_1_retained_carboxylic_acid_names"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_1_retained_carboxylic_acid_names",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_1_retained_carboxylic_acids_are_status_bounded"
       ],
       "dependencies": []
     },
@@ -857,21 +861,25 @@
       "section": "P-65.1.2.1",
       "title": "Carboxylic acid groups",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 572,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:14d7b55a-p65.1.2.1-public-rule-locator"
+          "textHash": "sha256:6926982a2f95ca1010ab8b014307716a1832687efefa5ec8932d24ec850c9fe2"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p65_1_2_1_carboxylic_acid_suffix_kind",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_2_1_systematic_carboxylic_acid_suffixes_are_preferred"
       ],
       "dependencies": [
         "P-65.1.1"
@@ -911,21 +919,25 @@
       "section": "P-65.1.2.4",
       "title": "Polyfunctional carboxylic acids",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 575,
           "paragraph": 1,
           "kind": "rule-body",
-          "textHash": "sha256:9bbf6f86-p65.1.2.4-public-rule-locator"
+          "textHash": "sha256:d5043789bd2e16024deaca9e9db78e8cc44e050c58fad6df6b5228db07b447bc"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::p65_1_2_4_substituted_acid_prefix_class",
         "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_4_polyfunctional_carboxylic_acids"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_4_polyfunctional_carboxylic_acids",
+        "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_2_4_polyfunctional_acids_use_systematic_prefixes"
       ],
       "dependencies": [
         "P-65.1.2.1"
@@ -6194,6 +6206,20 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_1_retained_carboxylic_acids_are_status_bounded",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-65.1.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "retained-pin",
+        "general-only-retained-name",
+        "obsolete-trivial-name-rejection"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
@@ -6205,6 +6231,21 @@
         "public-structure-to-name",
         "acid-family-entry",
         "carboxylic-acid-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_2_1_systematic_carboxylic_acid_suffixes_are_preferred",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-65.1.2.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "oic-acid-suffix",
+        "carboxylic-acid-suffix",
+        "retained-pin-exception",
+        "preferred-name-boundary"
       ]
     },
     {
@@ -6230,6 +6271,20 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "polyfunctional-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs::evidence_v2_p_65_1_2_4_polyfunctional_acids_use_systematic_prefixes",
+      "testFile": "crates/chemsema-nomenclature/tests/en060_strict_p64_p66_completion.rs",
+      "activates": [
+        "P-65.1.2.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "detachable-prefix-class",
+        "polyfunctional-acid",
+        "obsolete-retained-name-rejection"
       ]
     },
     {

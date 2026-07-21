@@ -95,6 +95,124 @@ pub fn p64_7_1_carbonyl_seniority_key(
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6511RetainedAcidStatus {
+    PreferredPin,
+    GeneralSubstitutionAllowed,
+    GeneralFunctionalizationOnly,
+    NaturalProductGeneralOnly,
+    ObsoleteRejected,
+}
+
+pub fn p65_1_1_retained_carboxylic_acid_status(
+    name: &str,
+) -> Result<P6511RetainedAcidStatus, String> {
+    match name {
+        "formic acid" | "oxalic acid" | "acetic acid" | "benzoic acid" | "oxamic acid" => {
+            Ok(P6511RetainedAcidStatus::PreferredPin)
+        }
+        "2-furoic acid" | "3-furoic acid" | "isophthalic acid" | "phthalic acid"
+        | "terephthalic acid" => Ok(P6511RetainedAcidStatus::GeneralSubstitutionAllowed),
+        "acrylic acid"
+        | "adipic acid"
+        | "butyric acid"
+        | "cinnamic acid"
+        | "fumaric acid"
+        | "glutaric acid"
+        | "malonic acid"
+        | "methacrylic acid"
+        | "isonicotinic acid"
+        | "maleic acid"
+        | "1-naphthoic acid"
+        | "2-naphthoic acid"
+        | "nicotinic acid"
+        | "oleic acid"
+        | "palmitic acid"
+        | "propionic acid"
+        | "stearic acid"
+        | "succinic acid"
+        | "peracetic acid"
+        | "perbenzoic acid"
+        | "performic acid"
+        | "ethylenediaminetetraacetic acid" => {
+            Ok(P6511RetainedAcidStatus::GeneralFunctionalizationOnly)
+        }
+        "citric acid" | "glyceric acid" | "lactic acid" | "pyruvic acid" | "tartaric acid" => {
+            Ok(P6511RetainedAcidStatus::NaturalProductGeneralOnly)
+        }
+        "propiolic acid" | "isobutyric acid" | "acetoacetic acid" | "anthranilic acid"
+        | "benzilic acid" | "glycolic acid" | "glyoxylic acid" => {
+            Ok(P6511RetainedAcidStatus::ObsoleteRejected)
+        }
+        _ => Err(format!(
+            "P-65.1.1 does not retain carboxylic acid name `{name}`"
+        )),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P65121CarboxylicAcidSuffixKind {
+    OicAcid,
+    CarboxylicAcid,
+    CarboxyPrefix,
+    RetainedPinException,
+}
+
+pub fn p65_1_2_1_carboxylic_acid_suffix_kind(
+    name: &str,
+) -> Result<P65121CarboxylicAcidSuffixKind, String> {
+    match p65_1_1_retained_carboxylic_acid_status(name) {
+        Ok(P6511RetainedAcidStatus::PreferredPin) => {
+            return Ok(P65121CarboxylicAcidSuffixKind::RetainedPinException);
+        }
+        Ok(_) | Err(_) => {}
+    }
+    if name.ends_with("oic acid") {
+        Ok(P65121CarboxylicAcidSuffixKind::OicAcid)
+    } else if name.ends_with("carboxylic acid") {
+        Ok(P65121CarboxylicAcidSuffixKind::CarboxylicAcid)
+    } else if name.contains("carboxy") {
+        Ok(P65121CarboxylicAcidSuffixKind::CarboxyPrefix)
+    } else {
+        Err(format!(
+            "P-65.1.2.1 does not classify `{name}` as a systematic carboxylic acid form"
+        ))
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum P65124SubstitutedAcidPrefixClass {
+    Amino,
+    Bromo,
+    Chloro,
+    Fluoro,
+    Hydroxy,
+    Imino,
+    Nitro,
+    Oxo,
+}
+
+pub fn p65_1_2_4_substituted_acid_prefix_class(
+    prefix: &str,
+) -> Result<P65124SubstitutedAcidPrefixClass, String> {
+    match prefix {
+        "amino" => Ok(P65124SubstitutedAcidPrefixClass::Amino),
+        "bromo" => Ok(P65124SubstitutedAcidPrefixClass::Bromo),
+        "chloro" => Ok(P65124SubstitutedAcidPrefixClass::Chloro),
+        "fluoro" => Ok(P65124SubstitutedAcidPrefixClass::Fluoro),
+        "hydroxy" => Ok(P65124SubstitutedAcidPrefixClass::Hydroxy),
+        "imino" => Ok(P65124SubstitutedAcidPrefixClass::Imino),
+        "nitro" => Ok(P65124SubstitutedAcidPrefixClass::Nitro),
+        "oxo" => Ok(P65124SubstitutedAcidPrefixClass::Oxo),
+        "methylthio" | "anthranilic" | "acetoacetic" | "butyric" => Err(format!(
+            "P-65.1.2.4 requires systematic detachable prefixes, not `{prefix}`"
+        )),
+        _ => Err(format!(
+            "P-65.1.2.4 does not classify substituted-acid prefix `{prefix}`"
+        )),
+    }
+}
+
 pub fn p64_2_1_retained_ketone_name_status(
     retained_name: &str,
 ) -> Result<P6421RetainedKetoneName, String> {
