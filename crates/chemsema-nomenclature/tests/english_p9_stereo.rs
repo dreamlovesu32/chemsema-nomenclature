@@ -1,7 +1,8 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::graph::{
-    ChemicalGraphV1, DoubleBondRelationV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
+    ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
+    StereoCarrierV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
@@ -18,6 +19,27 @@ fn options() -> NamingOptions {
 fn remap_reference(reference: &mut StereoReferenceV1, atom_mapping: &BTreeMap<String, String>) {
     if let StereoReferenceV1::Atom(atom) = reference {
         *atom = atom_mapping[atom].clone();
+    }
+}
+
+fn remap_carrier(carrier: &mut StereoCarrierV1, atom_mapping: &BTreeMap<String, String>) {
+    match carrier {
+        StereoCarrierV1::Atom(atom) => *atom = atom_mapping[atom].clone(),
+        StereoCarrierV1::Bond(_) => {}
+        StereoCarrierV1::AtomSet(atoms) | StereoCarrierV1::Plane(atoms) => {
+            for atom in atoms {
+                *atom = atom_mapping[atom].clone();
+            }
+        }
+        StereoCarrierV1::Axis(atoms) => {
+            atoms[0] = atom_mapping[&atoms[0]].clone();
+            atoms[1] = atom_mapping[&atoms[1]].clone();
+        }
+        StereoCarrierV1::Torsion(atoms) => {
+            for atom in atoms {
+                *atom = atom_mapping[atom].clone();
+            }
+        }
     }
 }
 
@@ -82,6 +104,12 @@ fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
                 *right_reference = atom_mapping[right_reference].clone();
             }
             StereoElementV1::EnhancedGroup { .. } => {}
+            StereoElementV1::Extended { carriers, .. }
+            | StereoElementV1::Conformation { carriers, .. } => {
+                for carrier in carriers {
+                    remap_carrier(carrier, &atom_mapping);
+                }
+            }
         }
     }
     changed
@@ -296,5 +324,89 @@ fn p91_3_rejects_descriptor_that_does_not_match_the_host_graph() {
             kind: Some(NameKind::Preferred),
         })
         .is_err()
+    );
+}
+
+#[test]
+fn p93_extended_axial_descriptor_roundtrips_as_graph_semantics() {
+    let expected = "(axM)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Axial,
+            descriptor,
+            ..
+        } if descriptor == "axM"
+    )));
+    assert!(
+        parsed
+            .graph
+            .assumptions
+            .iter()
+            .all(|assumption| !assumption.code.contains("fixture"))
+    );
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn p94_conformation_descriptor_roundtrips_as_graph_semantics() {
+    let expected = "(ap)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Conformation {
+            descriptor: ConformationDescriptorV1::Antiperiplanar,
+            ..
+        }
+    )));
+    assert!(
+        parsed
+            .graph
+            .assumptions
+            .iter()
+            .all(|assumption| !assumption.code.contains("fixture"))
+    );
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn p94_ring_conformation_descriptor_uses_atom_set_carrier() {
+    let expected = "(chair)-cyclohexane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Conformation {
+            descriptor: ConformationDescriptorV1::Chair,
+            ..
+        }
+    )));
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
     );
 }

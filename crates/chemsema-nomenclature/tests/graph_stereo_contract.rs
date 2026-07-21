@@ -1,7 +1,7 @@
 use chemsema_nomenclature::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
-    DoubleBondRelationV1, EnhancedStereoKindV1, RadicalState, StereoElementV1, StereoReferenceV1,
-    TetrahedralParityV1,
+    ConformationDescriptorV1, DoubleBondRelationV1, EnhancedStereoKindV1, ExtendedStereoClassV1,
+    RadicalState, StereoCarrierV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
 };
 
 fn tetrahedral_graph(prefix: &str, parity: TetrahedralParityV1) -> ChemicalGraphV1 {
@@ -186,4 +186,68 @@ fn typed_stereo_json_wire_shape_is_stable() {
     assert_eq!(encoded["stereo"][0]["relation"], "opposite");
     let decoded: ChemicalGraphV1 = serde_json::from_value(encoded).unwrap();
     assert_eq!(decoded, graph);
+}
+
+#[test]
+fn extended_stereo_and_conformation_are_graph_identity_not_assumptions() {
+    let mut left = but_2_ene("left-", DoubleBondRelationV1::Opposite);
+    left.stereo.push(StereoElementV1::Extended {
+        id: "left-axis".into(),
+        class: ExtendedStereoClassV1::Axial,
+        descriptor: "axR".into(),
+        carriers: vec![StereoCarrierV1::Axis(["left-c2".into(), "left-c3".into()])],
+    });
+    left.stereo.push(StereoElementV1::Conformation {
+        id: "left-torsion".into(),
+        descriptor: ConformationDescriptorV1::Antiperiplanar,
+        carriers: vec![StereoCarrierV1::Torsion([
+            "left-c1".into(),
+            "left-c2".into(),
+            "left-c3".into(),
+            "left-c4".into(),
+        ])],
+    });
+
+    let mut right = but_2_ene("right-", DoubleBondRelationV1::Opposite);
+    right.stereo.push(StereoElementV1::Conformation {
+        id: "right-any-id".into(),
+        descriptor: ConformationDescriptorV1::Antiperiplanar,
+        carriers: vec![StereoCarrierV1::Torsion([
+            "right-c1".into(),
+            "right-c2".into(),
+            "right-c3".into(),
+            "right-c4".into(),
+        ])],
+    });
+    right.stereo.push(StereoElementV1::Extended {
+        id: "right-axis".into(),
+        class: ExtendedStereoClassV1::Axial,
+        descriptor: "axR".into(),
+        carriers: vec![StereoCarrierV1::Axis([
+            "right-c3".into(),
+            "right-c2".into(),
+        ])],
+    });
+
+    assert!(left.validate().is_ok());
+    assert!(right.validate().is_ok());
+    assert!(left.is_isomorphic_to(&right).unwrap());
+
+    let mut changed = right.clone();
+    if let StereoElementV1::Extended { descriptor, .. } = &mut changed.stereo[2] {
+        *descriptor = "axS".into();
+    }
+    assert!(!left.is_isomorphic_to(&changed).unwrap());
+}
+
+#[test]
+fn extended_stereo_rejects_missing_carriers() {
+    let mut graph = but_2_ene("bad-", DoubleBondRelationV1::Opposite);
+    graph.stereo.push(StereoElementV1::Extended {
+        id: "bad-axis".into(),
+        class: ExtendedStereoClassV1::Axial,
+        descriptor: "axR".into(),
+        carriers: vec![StereoCarrierV1::Axis(["bad-c2".into(), "missing".into()])],
+    });
+    assert!(graph.validate().unwrap_err().contains("missing"));
 }

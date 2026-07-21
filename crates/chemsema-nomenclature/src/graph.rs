@@ -79,6 +79,17 @@ pub enum StereoElementV1 {
         group_kind: EnhancedStereoKindV1,
         members: Vec<String>,
     },
+    Extended {
+        id: String,
+        class: ExtendedStereoClassV1,
+        descriptor: String,
+        carriers: Vec<StereoCarrierV1>,
+    },
+    Conformation {
+        id: String,
+        descriptor: ConformationDescriptorV1,
+        carriers: Vec<StereoCarrierV1>,
+    },
 }
 
 impl StereoElementV1 {
@@ -86,7 +97,9 @@ impl StereoElementV1 {
         match self {
             Self::Tetrahedral { id, .. }
             | Self::DoubleBond { id, .. }
-            | Self::EnhancedGroup { id, .. } => id,
+            | Self::EnhancedGroup { id, .. }
+            | Self::Extended { id, .. }
+            | Self::Conformation { id, .. } => id,
         }
     }
 }
@@ -118,6 +131,50 @@ pub enum EnhancedStereoKindV1 {
     Absolute,
     And,
     Or,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ExtendedStereoClassV1 {
+    RelativeConfiguration,
+    PseudoasymmetricCenter,
+    NontetrahedralCenter,
+    PolyhedralCenter,
+    Axial,
+    Planar,
+    Helical,
+    Spiro,
+    Phane,
+    Fullerene,
+    RingAssembly,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ConformationDescriptorV1 {
+    Synperiplanar,
+    Antiperiplanar,
+    Synclinal,
+    Anticlinal,
+    Eclipsed,
+    Staggered,
+    Gauche,
+    Chair,
+    Boat,
+    TwistBoat,
+    Envelope,
+    HalfChair,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", content = "value", rename_all = "camelCase")]
+pub enum StereoCarrierV1 {
+    Atom(String),
+    Bond(String),
+    AtomSet(Vec<String>),
+    Axis([String; 2]),
+    Plane(Vec<String>),
+    Torsion([String; 4]),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -325,6 +382,20 @@ impl IndexedGraph {
                         ));
                     }
                 }
+                StereoElementV1::Extended {
+                    id,
+                    descriptor,
+                    carriers,
+                    ..
+                } => {
+                    if descriptor.trim().is_empty() {
+                        return Err(format!("extended stereo {id} has an empty descriptor"));
+                    }
+                    validate_stereo_carriers(id, carriers, &by_id, &bonds_by_id)?;
+                }
+                StereoElementV1::Conformation { id, carriers, .. } => {
+                    validate_stereo_carriers(id, carriers, &by_id, &bonds_by_id)?;
+                }
             }
         }
 
@@ -371,6 +442,60 @@ impl IndexedGraph {
         };
         self.dative_directions.get(&pair).copied()
     }
+}
+
+fn validate_stereo_carriers(
+    stereo_id: &str,
+    carriers: &[StereoCarrierV1],
+    atoms_by_id: &HashMap<&str, usize>,
+    bonds_by_id: &HashMap<&str, &BondV1>,
+) -> Result<(), String> {
+    if carriers.is_empty() {
+        return Err(format!("stereo {stereo_id} has no carriers"));
+    }
+    for carrier in carriers {
+        match carrier {
+            StereoCarrierV1::Atom(atom) => {
+                if !atoms_by_id.contains_key(atom.as_str()) {
+                    return Err(format!("stereo {stereo_id} references a missing atom"));
+                }
+            }
+            StereoCarrierV1::Bond(bond) => {
+                if !bonds_by_id.contains_key(bond.as_str()) {
+                    return Err(format!("stereo {stereo_id} references a missing bond"));
+                }
+            }
+            StereoCarrierV1::AtomSet(atoms) | StereoCarrierV1::Plane(atoms) => {
+                validate_atom_list(stereo_id, atoms, atoms_by_id)?;
+            }
+            StereoCarrierV1::Axis(atoms) => {
+                validate_atom_list(stereo_id, atoms, atoms_by_id)?;
+            }
+            StereoCarrierV1::Torsion(atoms) => {
+                validate_atom_list(stereo_id, atoms, atoms_by_id)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn validate_atom_list(
+    stereo_id: &str,
+    atoms: &[String],
+    atoms_by_id: &HashMap<&str, usize>,
+) -> Result<(), String> {
+    let mut unique = HashSet::new();
+    if atoms.is_empty() {
+        return Err(format!("stereo {stereo_id} contains an empty atom carrier"));
+    }
+    for atom in atoms {
+        if !atoms_by_id.contains_key(atom.as_str()) || !unique.insert(atom.as_str()) {
+            return Err(format!(
+                "stereo {stereo_id} contains a missing or repeated atom carrier"
+            ));
+        }
+    }
+    Ok(())
 }
 
 impl ChemicalGraphV1 {
@@ -636,6 +761,31 @@ where
                 Some(format!("D:{pairs:?}:{relation:?}"))
             }
             StereoElementV1::EnhancedGroup { .. } => None,
+            StereoElementV1::Extended {
+                class,
+                descriptor,
+                carriers,
+                ..
+            } => {
+                let mut carriers = carriers
+                    .iter()
+                    .map(|carrier| carrier_signature(carrier, graph, atom))
+                    .collect::<Vec<_>>();
+                carriers.sort();
+                Some(format!("X:{class:?}:{descriptor}:{carriers:?}"))
+            }
+            StereoElementV1::Conformation {
+                descriptor,
+                carriers,
+                ..
+            } => {
+                let mut carriers = carriers
+                    .iter()
+                    .map(|carrier| carrier_signature(carrier, graph, atom))
+                    .collect::<Vec<_>>();
+                carriers.sort();
+                Some(format!("C:{descriptor:?}:{carriers:?}"))
+            }
         };
         if let Some(signature) = signature {
             base_by_id.insert(stereo.id(), signature);
@@ -661,4 +811,47 @@ where
     }
     groups.sort();
     (base, groups)
+}
+
+fn carrier_signature<F>(carrier: &StereoCarrierV1, graph: &ChemicalGraphV1, atom: &F) -> String
+where
+    F: Fn(&str) -> usize,
+{
+    match carrier {
+        StereoCarrierV1::Atom(id) => format!("A:{}", atom(id)),
+        StereoCarrierV1::Bond(id) => graph
+            .bonds
+            .iter()
+            .find(|bond| bond.id == *id)
+            .map(|bond| {
+                let mut ends = [atom(&bond.atoms[0]), atom(&bond.atoms[1])];
+                ends.sort();
+                format!("B:{ends:?}:{:?}", bond.kind)
+            })
+            .unwrap_or_else(|| "B:missing".into()),
+        StereoCarrierV1::AtomSet(ids) => {
+            let mut mapped = ids.iter().map(|id| atom(id)).collect::<Vec<_>>();
+            mapped.sort_unstable();
+            format!("S:{mapped:?}")
+        }
+        StereoCarrierV1::Axis(ids) => {
+            let mut mapped = [atom(&ids[0]), atom(&ids[1])];
+            mapped.sort();
+            format!("AX:{mapped:?}")
+        }
+        StereoCarrierV1::Plane(ids) => {
+            let mut mapped = ids.iter().map(|id| atom(id)).collect::<Vec<_>>();
+            mapped.sort_unstable();
+            format!("PL:{mapped:?}")
+        }
+        StereoCarrierV1::Torsion(ids) => {
+            format!(
+                "TO:[{},{},{},{}]",
+                atom(&ids[0]),
+                atom(&ids[1]),
+                atom(&ids[2]),
+                atom(&ids[3])
+            )
+        }
+    }
 }

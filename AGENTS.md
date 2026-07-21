@@ -59,6 +59,15 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   in `coverage/chapter-plans/en-p9-ninth-chapter-gap-audit.json`. Its 36 public fixture anchors are
   non-completion samples only; they do not constitute a graph-semantic CIP, configuration, or
   conformation engine.
+- Chapter P-9 implementation is allowed to upgrade `ChemicalGraphV1` by adding formal
+  `StereoElementV1` variants when the new variants are part of graph identity, validation, JSON
+  roundtrip, and graph isomorphism. Extended stereochemistry and conformation must be represented as
+  validated graph fields, not as `assumptions`, exact fixture ids, drawing coordinates, or
+  pre-rendered name strings. A P-9 leaf may enter evidence-v2 only after its descriptor class can be
+  constructed through public `ChemicalGraphV1`, parsed back from the public name API, and survives
+  atom/bond/stereo id and storage-order perturbation. Adding the graph carrier alone is L4/L5
+  infrastructure; it does not complete a P-9 leaf until the section-specific positive, negative, and
+  boundary tests and audit/rule/evidence records are present.
 - Chapter P-10 is 0/127 strict evidence-v2 complete and L5/L6/L7 = 0/127. All 127 natural-product
   and biochemical nomenclature leaves, P-100 through P-107, are represented in
   `coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json`, with the aggregated progress
@@ -425,6 +434,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   multicenter bonds, and other non-pairwise interactions require `ChemicalGraphV2`; deleting its
   `interactions` field or expanding an eta interaction into arbitrary ordinary bonds is not a valid
   roundtrip. Dative direction and V2 interaction roles are part of graph identity.
+- P-9 stereochemical expansion remains on `ChemicalGraphV1` when the object is a stereochemical or
+  conformational attribute of an ordinary organic graph rather than a new multicenter bonding
+  interaction. New P-9 carriers must cite atoms, bonds, axes, planes, torsions, or atom sets
+  explicitly and must be validated by `ChemicalGraphV1::validate`; they must not be hidden in V2
+  interactions unless the chemistry is also a true multicenter interaction such as P-69.
 - Normative implementation advances in fixed, explicitly requested batches of previously unmapped
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
   catalog leaves. A normal batch handoff requires the entire requested batch to be strictly complete

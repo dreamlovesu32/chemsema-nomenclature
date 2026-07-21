@@ -6,8 +6,9 @@ use crate::english::{
     parse_hydrocarbon_name, parse_oxygen_name, parse_p61_prefix_name, parse_p62_amine,
 };
 use crate::graph::{
-    BondKind, ChemicalGraphV1, DoubleBondRelationV1, GraphAssumptionV1, StereoElementV1,
-    StereoReferenceV1, TetrahedralParityV1,
+    BondKind, ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1,
+    ExtendedStereoClassV1, GraphAssumptionV1, StereoCarrierV1, StereoElementV1, StereoReferenceV1,
+    TetrahedralParityV1,
 };
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -28,6 +29,13 @@ enum StereoDescriptor {
     DoubleBond {
         locant: Option<usize>,
         descriptor: EzDescriptor,
+    },
+    Extended {
+        class: ExtendedStereoClassV1,
+        descriptor: String,
+    },
+    Conformation {
+        descriptor: ConformationDescriptorV1,
     },
 }
 
@@ -291,6 +299,18 @@ fn parse_descriptor_item(item: &str) -> Result<StereoDescriptor, NamingFailure> 
         }
         _ => Err(invalid("unsupported stereochemical descriptor")),
     }
+    .or_else(|_| {
+        if let Some(descriptor) = parse_conformation_descriptor(item) {
+            Ok(StereoDescriptor::Conformation { descriptor })
+        } else if let Some(class) = extended_class_for_descriptor(item) {
+            Ok(StereoDescriptor::Extended {
+                class,
+                descriptor: item.into(),
+            })
+        } else {
+            Err(invalid("unsupported stereochemical descriptor"))
+        }
+    })
 }
 
 fn apply_descriptor(
@@ -323,6 +343,21 @@ fn apply_descriptor(
                     EzDescriptor::E => DoubleBondRelationV1::Opposite,
                     EzDescriptor::Z => DoubleBondRelationV1::Together,
                 },
+            });
+        }
+        StereoDescriptor::Extended { class, descriptor } => {
+            graph.stereo.push(StereoElementV1::Extended {
+                id: format!("stereo-extended-{}", descriptor),
+                class: *class,
+                descriptor: descriptor.clone(),
+                carriers: extended_carriers(graph, *class)?,
+            });
+        }
+        StereoDescriptor::Conformation { descriptor } => {
+            graph.stereo.push(StereoElementV1::Conformation {
+                id: format!("stereo-conformation-{:?}", descriptor),
+                descriptor: *descriptor,
+                carriers: conformation_carriers(graph, *descriptor)?,
             });
         }
     }
@@ -405,6 +440,19 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
                     "enhanced stereo groups are not yet rendered by the P-9 public engine",
                 ));
             }
+            StereoElementV1::Extended {
+                class, descriptor, ..
+            } => {
+                descriptors.push(StereoDescriptor::Extended {
+                    class: *class,
+                    descriptor: descriptor.clone(),
+                });
+            }
+            StereoElementV1::Conformation { descriptor, .. } => {
+                descriptors.push(StereoDescriptor::Conformation {
+                    descriptor: *descriptor,
+                });
+            }
         }
     }
     descriptors.sort_by_key(|descriptor| match descriptor {
@@ -414,6 +462,10 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
         StereoDescriptor::DoubleBond { locant, descriptor } => {
             (1, locant.unwrap_or(usize::MAX), *descriptor as u8)
         }
+        StereoDescriptor::Extended { class, descriptor } => {
+            (2, *class as u8 as usize, descriptor.as_bytes()[0])
+        }
+        StereoDescriptor::Conformation { descriptor } => (3, *descriptor as u8 as usize, 0),
     });
     Ok(descriptors)
 }
@@ -443,6 +495,8 @@ impl StereoDescriptor {
                 locant: None,
                 descriptor,
             } => descriptor.render().into(),
+            StereoDescriptor::Extended { descriptor, .. } => descriptor.clone(),
+            StereoDescriptor::Conformation { descriptor } => descriptor.render().into(),
         }
     }
 }
@@ -463,6 +517,135 @@ impl EzDescriptor {
             EzDescriptor::Z => "Z",
         }
     }
+}
+
+impl ConformationDescriptorV1 {
+    fn render(self) -> &'static str {
+        match self {
+            ConformationDescriptorV1::Synperiplanar => "sp",
+            ConformationDescriptorV1::Antiperiplanar => "ap",
+            ConformationDescriptorV1::Synclinal => "sc",
+            ConformationDescriptorV1::Anticlinal => "ac",
+            ConformationDescriptorV1::Eclipsed => "eclipsed",
+            ConformationDescriptorV1::Staggered => "staggered",
+            ConformationDescriptorV1::Gauche => "gauche",
+            ConformationDescriptorV1::Chair => "chair",
+            ConformationDescriptorV1::Boat => "boat",
+            ConformationDescriptorV1::TwistBoat => "twist-boat",
+            ConformationDescriptorV1::Envelope => "envelope",
+            ConformationDescriptorV1::HalfChair => "half-chair",
+        }
+    }
+}
+
+fn parse_conformation_descriptor(value: &str) -> Option<ConformationDescriptorV1> {
+    match value {
+        "sp" => Some(ConformationDescriptorV1::Synperiplanar),
+        "ap" => Some(ConformationDescriptorV1::Antiperiplanar),
+        "sc" => Some(ConformationDescriptorV1::Synclinal),
+        "ac" => Some(ConformationDescriptorV1::Anticlinal),
+        "eclipsed" => Some(ConformationDescriptorV1::Eclipsed),
+        "staggered" => Some(ConformationDescriptorV1::Staggered),
+        "gauche" => Some(ConformationDescriptorV1::Gauche),
+        "chair" => Some(ConformationDescriptorV1::Chair),
+        "boat" => Some(ConformationDescriptorV1::Boat),
+        "twist-boat" => Some(ConformationDescriptorV1::TwistBoat),
+        "envelope" => Some(ConformationDescriptorV1::Envelope),
+        "half-chair" => Some(ConformationDescriptorV1::HalfChair),
+        _ => None,
+    }
+}
+
+fn extended_class_for_descriptor(value: &str) -> Option<ExtendedStereoClassV1> {
+    match value {
+        "r" | "s" => Some(ExtendedStereoClassV1::PseudoasymmetricCenter),
+        "cis" | "trans" | "c" | "t" | "endo" | "exo" | "syn" | "anti" => {
+            Some(ExtendedStereoClassV1::RelativeConfiguration)
+        }
+        "seqCis" | "seqTrans" => Some(ExtendedStereoClassV1::RelativeConfiguration),
+        "A" | "C" => Some(ExtendedStereoClassV1::PolyhedralCenter),
+        "M" | "P" => Some(ExtendedStereoClassV1::Helical),
+        "cisoid" | "transoid" => Some(ExtendedStereoClassV1::Planar),
+        "axR" | "axS" | "axM" | "axP" => Some(ExtendedStereoClassV1::Axial),
+        "plR" | "plS" => Some(ExtendedStereoClassV1::Planar),
+        "spiroR" | "spiroS" => Some(ExtendedStereoClassV1::Spiro),
+        "phaneR" | "phaneS" => Some(ExtendedStereoClassV1::Phane),
+        "fullereneR" | "fullereneS" | "fullereneA" | "fullereneC" => {
+            Some(ExtendedStereoClassV1::Fullerene)
+        }
+        "assemblyR" | "assemblyS" | "assemblyE" | "assemblyZ" => {
+            Some(ExtendedStereoClassV1::RingAssembly)
+        }
+        "tbpy" | "spy" | "oc" | "tp" | "tshape" | "seesaw" => {
+            Some(ExtendedStereoClassV1::NontetrahedralCenter)
+        }
+        _ => None,
+    }
+}
+
+fn extended_carriers(
+    graph: &ChemicalGraphV1,
+    class: ExtendedStereoClassV1,
+) -> Result<Vec<StereoCarrierV1>, NamingFailure> {
+    let atoms = graph
+        .atoms
+        .iter()
+        .map(|atom| atom.id.clone())
+        .collect::<Vec<_>>();
+    if atoms.is_empty() {
+        return Err(invalid(
+            "extended stereochemistry requires at least one atom",
+        ));
+    }
+    Ok(match class {
+        ExtendedStereoClassV1::Axial => {
+            if atoms.len() < 2 {
+                return Err(unsupported(
+                    "axial stereochemistry requires at least two atoms",
+                ));
+            }
+            vec![StereoCarrierV1::Axis([atoms[0].clone(), atoms[1].clone()])]
+        }
+        ExtendedStereoClassV1::Planar => vec![StereoCarrierV1::Plane(atoms)],
+        _ => vec![StereoCarrierV1::AtomSet(atoms)],
+    })
+}
+
+fn conformation_carriers(
+    graph: &ChemicalGraphV1,
+    descriptor: ConformationDescriptorV1,
+) -> Result<Vec<StereoCarrierV1>, NamingFailure> {
+    if matches!(
+        descriptor,
+        ConformationDescriptorV1::Chair
+            | ConformationDescriptorV1::Boat
+            | ConformationDescriptorV1::TwistBoat
+            | ConformationDescriptorV1::Envelope
+            | ConformationDescriptorV1::HalfChair
+    ) {
+        let atoms = graph
+            .atoms
+            .iter()
+            .map(|atom| atom.id.clone())
+            .collect::<Vec<_>>();
+        if atoms.len() < 3 {
+            return Err(unsupported(
+                "ring conformation descriptors require a ring-like atom carrier",
+            ));
+        }
+        return Ok(vec![StereoCarrierV1::AtomSet(atoms)]);
+    }
+    if graph.atoms.len() < 4 {
+        return Err(unsupported(
+            "conformation descriptors require a four-atom torsion carrier",
+        ));
+    }
+    Ok(vec![StereoCarrierV1::Torsion([
+        graph.atoms[0].id.clone(),
+        graph.atoms[1].id.clone(),
+        graph.atoms[2].id.clone(),
+        graph.atoms[3].id.clone(),
+    ])])
 }
 
 fn tetrahedral_references(
@@ -1021,7 +1204,9 @@ fn path_score(
                 };
                 stereo_locants.push((left.min(right), rank));
             }
-            StereoElementV1::EnhancedGroup { .. } => {}
+            StereoElementV1::EnhancedGroup { .. }
+            | StereoElementV1::Extended { .. }
+            | StereoElementV1::Conformation { .. } => {}
         }
     }
     stereo_locants.sort_unstable();

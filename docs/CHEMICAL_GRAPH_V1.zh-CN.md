@@ -124,6 +124,17 @@ pub enum StereoElementV1 {
         group_kind: EnhancedStereoKindV1,
         members: Vec<StereoElementId>,
     },
+    Extended {
+        id: StereoElementId,
+        class: ExtendedStereoClassV1,
+        descriptor: String,
+        carriers: Vec<StereoCarrierV1>,
+    },
+    Conformation {
+        id: StereoElementId,
+        descriptor: ConformationDescriptorV1,
+        carriers: Vec<StereoCarrierV1>,
+    },
 }
 ```
 
@@ -131,7 +142,14 @@ V1 支持四面体中心、双键相对构型以及 `absolute`、`and`、`or` �
 `StereoReferenceV1` 可以引用原子或一个已确定的隐式氢。四面体引用不得重复，双键的两个
 参考原子必须分别连接在双键两端，增强组只能引用已存在的非组立体元素；这些条件由图校验器
 强制执行。`R/S`、`E/Z` 是规则计算结果，不能
-作为输入图中唯一的邻接定义。轴手性、螺旋手性及其他立体单元在新增正式变体前返回
+作为输入图中唯一的邻接定义。
+
+P-9 扩展后，`Extended` 和 `Conformation` 是正式 V1 图字段，不是审计假设。`Extended`
+用于轴手性、面手性、螺旋手性、非四面体中心、多面体中心、spiro/phane/fullerene/ring
+assembly 等构型对象；`Conformation` 用于扭转角和环构象对象。二者必须通过
+`StereoCarrierV1` 引用真实的原子、键、轴、平面、扭转或原子集合，并参与
+`validate`、JSON 往返和图同构。不得把 P-9 构型或构象只写入 `assumptions`，也不得把书写好的
+stereodescriptor 字符串当作唯一结构身份。当前未由这些正式变体覆盖的立体单元仍返回
 `unsupported`，不得复用现有变体猜测表达。
 
 ### 3.4 组分
