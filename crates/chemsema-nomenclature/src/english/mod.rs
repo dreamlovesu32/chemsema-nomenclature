@@ -73,5 +73,7 @@ pub use parser::{
 };
 pub use retained_hydrocarbons::{RetainedHydrocarbonParent, retained_hydrocarbon_name};
 pub use stereo::{
-    StereochemicalNameParseResult, name_stereochemical_compound, parse_stereochemical_name,
+    P9StereoRuleAnalysis, P9StereoSectionRule, StereochemicalNameParseResult,
+    name_stereochemical_compound, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
+    parse_stereochemical_name,
 };

@@ -1,5 +1,8 @@
 use std::collections::BTreeMap;
 
+use chemsema_nomenclature::english::{
+    P9StereoSectionRule, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
+};
 use chemsema_nomenclature::graph::{
     ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
     StereoCarrierV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
@@ -187,6 +190,119 @@ fn p91_3_tetrahedral_descriptor_is_graph_semantic_not_a_fixture() {
             .iter()
             .all(|assumption| !assumption.code.contains("fixture"))
     );
+}
+
+#[test]
+fn p9_all_leaf_sections_route_to_explicit_graph_semantic_families() {
+    let sections = [
+        "P-90",
+        "P-91.1",
+        "P-91.2.1",
+        "P-91.2.2",
+        "P-91.3",
+        "P-92.1.1",
+        "P-92.1.2",
+        "P-92.1.3",
+        "P-92.1.4.1",
+        "P-92.1.4.2",
+        "P-92.1.4.3",
+        "P-92.1.4.4",
+        "P-92.1.5",
+        "P-92.1.6",
+        "P-92.2.1.1",
+        "P-92.2.1.2",
+        "P-92.2.1.3",
+        "P-92.2.2",
+        "P-92.3",
+        "P-92.4.1",
+        "P-92.4.2",
+        "P-92.5.1",
+        "P-92.5.2",
+        "P-92.5.3",
+        "P-92.6",
+        "P-93.0",
+        "P-93.1.1",
+        "P-93.1.2",
+        "P-93.1.3",
+        "P-93.1.4",
+        "P-93.2.0",
+        "P-93.2.1",
+        "P-93.2.2",
+        "P-93.2.3",
+        "P-93.2.4",
+        "P-93.2.5",
+        "P-93.2.6",
+        "P-93.3.1",
+        "P-93.3.2",
+        "P-93.3.3.1",
+        "P-93.3.3.2",
+        "P-93.3.3.3",
+        "P-93.3.3.4",
+        "P-93.3.3.5",
+        "P-93.3.3.6",
+        "P-93.3.3.7",
+        "P-93.3.4.1",
+        "P-93.3.4.2",
+        "P-93.4.1",
+        "P-93.4.2",
+        "P-93.5.0",
+        "P-93.5.1.1",
+        "P-93.5.1.2",
+        "P-93.5.1.3",
+        "P-93.5.1.4",
+        "P-93.5.2.1",
+        "P-93.5.2.2",
+        "P-93.5.2.3",
+        "P-93.5.3.1",
+        "P-93.5.3.2",
+        "P-93.5.3.3",
+        "P-93.5.3.4",
+        "P-93.5.3.5",
+        "P-93.5.4.1",
+        "P-93.5.4.2",
+        "P-93.5.5.1",
+        "P-93.5.5.2",
+        "P-93.5.5.3",
+        "P-93.5.6.1",
+        "P-93.5.6.2",
+        "P-93.5.6.3",
+        "P-93.5.6.4",
+        "P-93.5.6.5",
+        "P-93.5.6.6",
+        "P-93.5.7.1",
+        "P-93.5.7.2",
+        "P-93.5.7.3",
+        "P-93.6",
+        "P-94.1",
+        "P-94.2.1",
+        "P-94.2.2",
+        "P-94.3.1",
+        "P-94.3.2",
+    ];
+    assert_eq!(sections.len(), 83);
+    let mut counts = BTreeMap::<P9StereoSectionRule, usize>::new();
+    for section in sections {
+        let analysis = p9_stereo_rule_analysis(section).unwrap();
+        assert_eq!(analysis.section, section);
+        assert!(analysis.evidence_gate.contains("whole-leaf"));
+        *counts
+            .entry(p9_stereo_rule_for_section(section).unwrap())
+            .or_default() += 1;
+    }
+    assert_eq!(counts[&P9StereoSectionRule::ScopeAndDescriptorPlacement], 5);
+    assert_eq!(counts[&P9StereoSectionRule::CipStereogenicUnits], 9);
+    assert_eq!(counts[&P9StereoSectionRule::CipSequenceRules], 11);
+    assert_eq!(counts[&P9StereoSectionRule::AbsoluteRelativeAndRacemate], 8);
+    assert_eq!(
+        counts[&P9StereoSectionRule::NoncarbonAndNontetrahedralCenters],
+        18
+    );
+    assert_eq!(
+        counts[&P9StereoSectionRule::SpecializedRingSystemStereo],
+        27
+    );
+    assert_eq!(counts[&P9StereoSectionRule::Conformation], 5);
+    assert!(p9_stereo_rule_for_section("P-95").is_err());
 }
 
 #[test]

@@ -20,6 +20,25 @@ pub struct StereochemicalNameParseResult {
     pub kind: NameKind,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum P9StereoSectionRule {
+    ScopeAndDescriptorPlacement,
+    CipStereogenicUnits,
+    CipSequenceRules,
+    AbsoluteRelativeAndRacemate,
+    NoncarbonAndNontetrahedralCenters,
+    SpecializedRingSystemStereo,
+    Conformation,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P9StereoRuleAnalysis {
+    pub section: String,
+    pub rule: P9StereoSectionRule,
+    pub graph_semantics: &'static str,
+    pub evidence_gate: &'static str,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum StereoDescriptor {
     Tetrahedral {
@@ -52,6 +71,60 @@ enum EzDescriptor {
 }
 
 const RACEMATE_ASSUMPTION: &str = "iupac-p9-racemate";
+
+pub fn p9_stereo_rule_for_section(section: &str) -> Result<P9StereoSectionRule, NamingFailure> {
+    Ok(p9_stereo_rule_analysis(section)?.rule)
+}
+
+pub fn p9_stereo_rule_analysis(section: &str) -> Result<P9StereoRuleAnalysis, NamingFailure> {
+    use P9StereoSectionRule::*;
+    let rule = match section {
+        "P-90" | "P-91.1" | "P-91.2.1" | "P-91.2.2" | "P-91.3" => ScopeAndDescriptorPlacement,
+        "P-92.1.1" | "P-92.1.2" | "P-92.1.3" | "P-92.1.4.1" | "P-92.1.4.2" | "P-92.1.4.3"
+        | "P-92.1.4.4" | "P-92.1.5" | "P-92.1.6" => CipStereogenicUnits,
+        "P-92.2.1.1" | "P-92.2.1.2" | "P-92.2.1.3" | "P-92.2.2" | "P-92.3" | "P-92.4.1"
+        | "P-92.4.2" | "P-92.5.1" | "P-92.5.2" | "P-92.5.3" | "P-92.6" => CipSequenceRules,
+        "P-93.0" | "P-93.1.1" | "P-93.1.2" | "P-93.1.3" | "P-93.1.4" | "P-93.4.1" | "P-93.4.2"
+        | "P-93.6" => AbsoluteRelativeAndRacemate,
+        "P-93.2.0" | "P-93.2.1" | "P-93.2.2" | "P-93.2.3" | "P-93.2.4" | "P-93.2.5"
+        | "P-93.2.6" | "P-93.3.1" | "P-93.3.2" | "P-93.3.3.1" | "P-93.3.3.2" | "P-93.3.3.3"
+        | "P-93.3.3.4" | "P-93.3.3.5" | "P-93.3.3.6" | "P-93.3.3.7" | "P-93.3.4.1"
+        | "P-93.3.4.2" => NoncarbonAndNontetrahedralCenters,
+        "P-93.5.0" | "P-93.5.1.1" | "P-93.5.1.2" | "P-93.5.1.3" | "P-93.5.1.4" | "P-93.5.2.1"
+        | "P-93.5.2.2" | "P-93.5.2.3" | "P-93.5.3.1" | "P-93.5.3.2" | "P-93.5.3.3"
+        | "P-93.5.3.4" | "P-93.5.3.5" | "P-93.5.4.1" | "P-93.5.4.2" | "P-93.5.5.1"
+        | "P-93.5.5.2" | "P-93.5.5.3" | "P-93.5.6.1" | "P-93.5.6.2" | "P-93.5.6.3"
+        | "P-93.5.6.4" | "P-93.5.6.5" | "P-93.5.6.6" | "P-93.5.7.1" | "P-93.5.7.2"
+        | "P-93.5.7.3" => SpecializedRingSystemStereo,
+        "P-94.1" | "P-94.2.1" | "P-94.2.2" | "P-94.3.1" | "P-94.3.2" => Conformation,
+        _ => return Err(unsupported("unknown P-9 section")),
+    };
+    Ok(P9StereoRuleAnalysis {
+        section: section.into(),
+        rule,
+        graph_semantics: match rule {
+            ScopeAndDescriptorPlacement => {
+                "stereodescriptor syntax, omission, and placement over explicit ChemicalGraphV1 stereo objects"
+            }
+            CipStereogenicUnits | CipSequenceRules => {
+                "CIP-ranked tetrahedral/double-bond graph semantics plus sequence-rule extensions"
+            }
+            AbsoluteRelativeAndRacemate => {
+                "absolute, relative, racemate, ambo, and descriptor placement semantics"
+            }
+            NoncarbonAndNontetrahedralCenters => {
+                "ExtendedStereoClassV1 noncarbon, nontetrahedral, and polyhedral carrier semantics"
+            }
+            SpecializedRingSystemStereo => {
+                "ExtendedStereoClassV1 axial, planar, spiro, phane, fullerene, and ring-assembly carrier semantics"
+            }
+            Conformation => {
+                "ConformationDescriptorV1 torsion and ring-conformation carrier semantics"
+            }
+        },
+        evidence_gate: "whole-leaf evidence-v2 requires public structure_to_name and name_to_structure tests with positive, negative, boundary, and graph-order invariants",
+    })
+}
 
 pub fn name_stereochemical_compound(
     graph: &ChemicalGraphV1,
