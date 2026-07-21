@@ -6589,6 +6589,41 @@
       ]
     },
     {
+      "id": "P-91.1",
+      "ruleId": "en.iupac2013.p-91.1",
+      "chapter": "P-9",
+      "section": "P-91.1",
+      "title": "Stereoisomer Graphical Representation",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 863,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p91_1-p91-public-rule-locator"
+        },
+        {
+          "page": 864,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:p91_1-p91-unknown-stereo-locator"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound",
+        "crates/chemsema-nomenclature/src/graph.rs::StereoElementV1",
+        "crates/chemsema-nomenclature/src/graph.rs::StereoCarrierV1",
+        "crates/chemsema-nomenclature/src/graph.rs::UnspecifiedStereoDescriptorV1"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_1_graphical_representation_maps_to_graph_stereo"
+      ],
+      "dependencies": [],
+      "notes": "graphical-stereo-representation"
+    },
+    {
       "id": "P-94.1",
       "ruleId": "en.iupac2013.p-94.1",
       "chapter": "P-9",
@@ -7870,6 +7905,19 @@
       ],
       "assertionKinds": [
         "enumeration-table-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_1_graphical_representation_maps_to_graph_stereo",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-91.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-unspecified-stereo",
+        "evidence-v2"
       ]
     },
     {

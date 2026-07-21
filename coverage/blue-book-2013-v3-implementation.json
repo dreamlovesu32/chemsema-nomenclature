@@ -5278,6 +5278,12 @@
       "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
     },
     {
+      "id": "P-91.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Graphical stereochemical representation is stored as first-class ChemicalGraphV1 stereo semantics, including specified tetrahedral configuration and unspecified/wavy graphical carriers, then roundtrips through public naming APIs. Evidence-v2: en-063-strict-ninth-chapter-p91-graphical-1."
+    },
+    {
       "id": "P-94.1",
       "structureToName": "verified",
       "nameToStructure": "verified",

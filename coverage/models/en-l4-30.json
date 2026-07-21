@@ -3,79 +3,8 @@
   "id": "en-l4-30",
   "records": [
     {
-      "id": "P-101.7.5",
-      "order": 581,
-      "title": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom",
-      "chapter": 10,
-      "sourcePdfPages": [
-        34
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_101_7_5.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.7.5 as a natural-product-or-biochemical-class leaf concerning The prefix ‘de’ (not ‘des’), followed by the name of a group or atom. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.7.5",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-101.7.5",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.7.5",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-101",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-101.8.1",
-      "order": 582,
+      "order": 581,
       "title": "Inversion of configuration",
       "chapter": 10,
       "sourcePdfPages": [
@@ -146,7 +75,7 @@
     },
     {
       "id": "P-101.8.2",
-      "order": 583,
+      "order": 582,
       "title": "Racemates",
       "chapter": 10,
       "sourcePdfPages": [
@@ -217,7 +146,7 @@
     },
     {
       "id": "P-101.8.3",
-      "order": 584,
+      "order": 583,
       "title": "Relative configuration",
       "chapter": 10,
       "sourcePdfPages": [
@@ -288,7 +217,7 @@
     },
     {
       "id": "P-101.8.4",
-      "order": 585,
+      "order": 584,
       "title": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening",
       "chapter": 10,
       "sourcePdfPages": [
@@ -359,7 +288,7 @@
     },
     {
       "id": "P-102.1.1",
-      "order": 586,
+      "order": 585,
       "title": "Carbohydrates",
       "chapter": 10,
       "sourcePdfPages": [
@@ -430,7 +359,7 @@
     },
     {
       "id": "P-102.1.2",
-      "order": 587,
+      "order": 586,
       "title": "Monosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -501,7 +430,7 @@
     },
     {
       "id": "P-102.1.3",
-      "order": 588,
+      "order": 587,
       "title": "Oligosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -572,7 +501,7 @@
     },
     {
       "id": "P-102.1.4",
-      "order": 589,
+      "order": 588,
       "title": "Polysaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -643,7 +572,7 @@
     },
     {
       "id": "P-102.2.1",
-      "order": 590,
+      "order": 589,
       "title": "Parent aldoses and ketoses with up to six carbon atoms",
       "chapter": 10,
       "sourcePdfPages": [
@@ -714,7 +643,7 @@
     },
     {
       "id": "P-102.2.2",
-      "order": 591,
+      "order": 590,
       "title": "Numbering parent structures",
       "chapter": 10,
       "sourcePdfPages": [
@@ -785,7 +714,7 @@
     },
     {
       "id": "P-102.3.1",
-      "order": 592,
+      "order": 591,
       "title": "The Fischer projection of the acyclic form",
       "chapter": 10,
       "sourcePdfPages": [
@@ -856,7 +785,7 @@
     },
     {
       "id": "P-102.3.2",
-      "order": 593,
+      "order": 592,
       "title": "The stereodescriptors ‘D’ and ‘L’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -927,7 +856,7 @@
     },
     {
       "id": "P-102.3.3",
-      "order": 594,
+      "order": 593,
       "title": "The configurational atom",
       "chapter": 10,
       "sourcePdfPages": [
@@ -998,7 +927,7 @@
     },
     {
       "id": "P-102.3.4",
-      "order": 595,
+      "order": 594,
       "title": "Cyclic forms of monosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1069,7 +998,7 @@
     },
     {
       "id": "P-102.3.5",
-      "order": 596,
+      "order": 595,
       "title": "Conformation of monosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1140,7 +1069,7 @@
     },
     {
       "id": "P-102.3.6",
-      "order": 597,
+      "order": 596,
       "title": "The Mills depiction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1211,7 +1140,7 @@
     },
     {
       "id": "P-102.3.7",
-      "order": 598,
+      "order": 597,
       "title": "Stereodescriptors for denoting racemates and uncertain configurations",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1282,7 +1211,7 @@
     },
     {
       "id": "P-102.4",
-      "order": 599,
+      "order": 598,
       "title": "Choice of a Parent Structure",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1353,7 +1282,7 @@
     },
     {
       "id": "P-102.5.1",
-      "order": 600,
+      "order": 599,
       "title": "Aldoses",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1392,6 +1321,77 @@
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
             "sourceSection": "P-102.5.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-102.5.2",
+      "order": 600,
+      "title": "Ketoses",
+      "chapter": 10,
+      "sourcePdfPages": [
+        34
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_102_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-102.5.2 as a natural-product-or-biochemical-class leaf concerning Ketoses. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-102.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-102.5.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-102.5.2",
             "traceRequired": true
           }
         ],

@@ -526,6 +526,73 @@ fn p91_unknown_lower_xi_descriptor_uses_atom_carrier() {
 }
 
 #[test]
+fn evidence_v2_p_91_1_graphical_representation_maps_to_graph_stereo() {
+    let section = "P-91.1";
+    assert_eq!(section, "P-91.1");
+
+    let specified = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(specified.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Tetrahedral {
+            parity: TetrahedralParityV1::Clockwise,
+            ..
+        }
+    )));
+    assert_eq!(
+        structure_to_name(&specified.graph, &options())
+            .unwrap()
+            .name,
+        "(2R)-pentan-2-ol"
+    );
+
+    let unknown = name_to_structure(&NameInput {
+        name: "(2Ξ)-but-2-ene".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    let mut wavy_graph = unknown.graph.clone();
+    let StereoElementV1::Unspecified {
+        descriptor,
+        carriers,
+        ..
+    } = &mut wavy_graph.stereo[0]
+    else {
+        panic!("expected P-91.1 unspecified stereo carrier");
+    };
+    assert!(
+        carriers
+            .iter()
+            .any(|carrier| matches!(carrier, StereoCarrierV1::Bond(_)))
+    );
+    *descriptor = UnspecifiedStereoDescriptorV1::Wavy;
+    wavy_graph.validate().unwrap();
+    assert_eq!(
+        structure_to_name(&wavy_graph, &options()).unwrap().name,
+        "(2Ξ)-but-2-ene"
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&wavy_graph), &options())
+            .unwrap()
+            .name,
+        "(2Ξ)-but-2-ene"
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(wavy)-but-2-ene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
 fn p93_extended_axial_descriptor_roundtrips_as_graph_semantics() {
     let expected = "(axM)-pentane";
     let parsed = name_to_structure(&NameInput {

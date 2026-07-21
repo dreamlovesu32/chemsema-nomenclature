@@ -3,79 +3,8 @@
   "id": "en-l4-34",
   "records": [
     {
-      "id": "P-107.3.1",
-      "order": 661,
-      "title": "Phosphatidic acids",
-      "chapter": 10,
-      "sourcePdfPages": [
-        36
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_107_3_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-107.3.1 as a natural-product-or-biochemical-class leaf concerning Phosphatidic acids. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-107.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-107.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-107.3.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-107",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-107.3.2",
-      "order": 662,
+      "order": 661,
       "title": "Configuration of phosphatidic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -146,7 +75,7 @@
     },
     {
       "id": "P-107.3.3",
-      "order": 663,
+      "order": 662,
       "title": "Phosphatidylserines",
       "chapter": 10,
       "sourcePdfPages": [
@@ -217,7 +146,7 @@
     },
     {
       "id": "P-107.3.4",
-      "order": 664,
+      "order": 663,
       "title": "Phosphatidylcholines",
       "chapter": 10,
       "sourcePdfPages": [
@@ -288,7 +217,7 @@
     },
     {
       "id": "P-107.3.5",
-      "order": 665,
+      "order": 664,
       "title": "Phosphatidylethanolamine",
       "chapter": 10,
       "sourcePdfPages": [
@@ -359,7 +288,7 @@
     },
     {
       "id": "P-107.3.6",
-      "order": 666,
+      "order": 665,
       "title": "Phosphatidylinositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -430,7 +359,7 @@
     },
     {
       "id": "P-107.4.1",
-      "order": 667,
+      "order": 666,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -501,7 +430,7 @@
     },
     {
       "id": "P-107.4.2",
-      "order": 668,
+      "order": 667,
       "title": "Glycoglycerolipids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -572,7 +501,7 @@
     },
     {
       "id": "P-107.4.3",
-      "order": 669,
+      "order": 668,
       "title": "Glycosphingolipids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -643,7 +572,7 @@
     },
     {
       "id": "A-1",
-      "order": 670,
+      "order": 669,
       "title": "Seniority list of elements and a terms used in skeletal replacement nomenclature",
       "chapter": 0,
       "sourcePdfPages": [
@@ -713,7 +642,7 @@
     },
     {
       "id": "A-2",
-      "order": 671,
+      "order": 670,
       "title": "Detachable prefixes",
       "chapter": 0,
       "sourcePdfPages": [
@@ -783,7 +712,7 @@
     },
     {
       "id": "A-3",
-      "order": 672,
+      "order": 671,
       "title": "Structures for alkaloids, steroids, terpenoids, and related parent structures",
       "chapter": 0,
       "sourcePdfPages": [

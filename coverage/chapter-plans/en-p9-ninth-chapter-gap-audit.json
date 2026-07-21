@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 5,
-  "strictEvidenceV2Missing": 78,
-  "missingAttemptRecords": 78,
+  "strictEvidenceV2Complete": 6,
+  "strictEvidenceV2Missing": 77,
+  "missingAttemptRecords": 77,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,15 +17,15 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 5,
-    "L6": 5,
-    "L7": 5
+    "L5": 6,
+    "L6": 6,
+    "L7": 6
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
   "missingByFamily": {
     "P-90": 1,
-    "P-91": 4,
+    "P-91": 3,
     "P-92": 20,
     "P-93": 53,
     "P-94": 0
@@ -50,18 +50,20 @@
     {
       "id": "P-91.1",
       "title": "Stereoisomer Graphical Representation",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "evidenceRecord": "evidence/en-063-strict-ninth-chapter-p91-graphical-1.json::P-91.1",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        863
+        863,
+        864
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((2R)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_1_graphical_representation_maps_to_graph_stereo"
+      ],
+      "blockers": [],
+      "completionNotes": "Graphical stereochemical input is represented as ChemicalGraphV1 stereo semantics, including specified tetrahedral configuration and unspecified/wavy carrier state, with public name/structure roundtrip and graph-order invariance."
     },
     {
       "id": "P-91.2.1",

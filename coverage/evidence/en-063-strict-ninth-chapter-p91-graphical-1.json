@@ -1,0 +1,52 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-063-strict-ninth-chapter-p91-graphical-1",
+  "records": [
+    {
+      "id": "P-91.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        863,
+        864
+      ],
+      "propositions": [
+        {
+          "id": "p91_1.graphical-stereo-representation-as-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "StereoElementV1::Tetrahedral",
+            "StereoElementV1::Unspecified",
+            "UnspecifiedStereoDescriptorV1::Wavy",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_1_graphical_representation_maps_to_graph_stereo"
+      ],
+      "positiveCases": [
+        "p-91.1-(2r)-pentan-2-ol-graphical-configuration-public-roundtrip",
+        "p-91.1-(2xi)-but-2-ene-unknown-graphical-stereo-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-91.1-graphical-wavy-carrier-is-not-accepted-as-a-literal-name-descriptor"
+      ],
+      "boundaryCases": [
+        "p-91.1-stereo-carriers-survive-atom-and-bond-order-relabeling",
+        "p-91.1-wavy-input-graph-canonicalizes-to-the-unspecified-name-descriptor"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

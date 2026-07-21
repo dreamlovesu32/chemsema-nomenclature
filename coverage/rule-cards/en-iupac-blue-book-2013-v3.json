@@ -11172,6 +11172,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.iupac2013.p-91.1",
+      "section": "P-91.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent stereochemical drawings as explicit ChemicalGraphV1 stereo elements before naming: specified graphical configuration maps to formal stereochemical elements, and an unspecified/wavy graphical carrier maps to an unspecified stereo descriptor rather than a fixture string.",
+      "summaryZh": "把立体化学图示先转成 ChemicalGraphV1 的显式立体元素再命名：确定构型进入正式立体元素，未知/波浪图示进入未指定立体描述符，不能靠样例字符串冒充实现。",
+      "priorityNotes": "P-91.1 is the graph-input semantic layer for P-9. Later descriptor rules may choose R/S, E/Z, seqCis/seqTrans, etc., but they must consume graph stereo semantics rather than raw drawing order.",
+      "conflictNotes": "No source conflict recorded; graphical wavy input is represented in graph state and canonicalized to the supported unspecified name descriptor, while literal unsupported name descriptors are rejected."
+    },
+    {
       "id": "en.iupac2013.p-94.1",
       "section": "P-94.1",
       "status": "strict-verified",

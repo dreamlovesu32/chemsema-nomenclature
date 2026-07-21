@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 864,
+    "legacyCompletedClaims": 865,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12373,6 +12373,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
+    },
+    {
+      "id": "P-91.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        863,
+        864
+      ],
+      "evidenceRecord": "P-91.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-91.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p91-graphical-stereo-input-semantics"
     },
     {
       "id": "P-94.1",
