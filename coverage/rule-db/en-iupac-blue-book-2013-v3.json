@@ -786,6 +786,31 @@
       ]
     },
     {
+      "id": "P-65.0",
+      "ruleId": "en.iupac2013.p-65.0",
+      "chapter": "P-6",
+      "section": "P-65.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 568,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:52ee8cefafa9093c3f06390e060d8d05f7bc2d9f900b555f8eed9736cb4d9270"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups"
+      ],
+      "dependencies": []
+    },
+    {
       "id": "P-65.1.1",
       "ruleId": "en.iupac2013.p-65.1.1",
       "chapter": "P-6",
@@ -892,6 +917,33 @@
       ]
     },
     {
+      "id": "P-65.1.7.1",
+      "ruleId": "en.iupac2013.p-65.1.7.1",
+      "chapter": "P-6",
+      "section": "P-65.1.7.1",
+      "title": "Definitions and name formation",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 587,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:099a4baf03995b84cd1ea6996bc8d7c194e7ffd4ac6647e28256a025bf8c00ff"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_7_2_retained_acid_pins"
+      ],
+      "dependencies": [
+        "P-65.1.1"
+      ]
+    },
+    {
       "id": "P-65.1.7.2",
       "ruleId": "en.iupac2013.p-65.1.7.2",
       "chapter": "P-6",
@@ -944,6 +996,58 @@
       ],
       "dependencies": [
         "P-65.1.1"
+      ]
+    },
+    {
+      "id": "P-66.0",
+      "ruleId": "en.iupac2013.p-66.0",
+      "chapter": "P-6",
+      "section": "P-66.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 637,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:d2ccfadf70a6ddd189148a69f12f2581c858e96176d6da0a94cdf377061f2f9f"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "P-66.6.0",
+      "ruleId": "en.iupac2013.p-66.6.0",
+      "chapter": "P-6",
+      "section": "P-66.6.0",
+      "title": "Introduction",
+      "ruleKind": "definition",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 684,
+          "paragraph": 1,
+          "kind": "rule-body",
+          "textHash": "sha256:f471a885fe2d53fc12d0dbd772fad4d7b141d41f8664c06b4b5d6d85541f1e5b"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names"
+      ],
+      "dependencies": [
+        "P-66.0"
       ]
     },
     {
@@ -1485,11 +1589,13 @@
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_2_1_carboxylic_acid_groups",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
+        "P-65.0",
         "P-65.1.2.1"
       ],
       "assertionKinds": [
         "public-name-to-structure",
         "public-structure-to-name",
+        "acid-family-entry",
         "carboxylic-acid-representative"
       ]
     },
@@ -1522,6 +1628,7 @@
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_65_1_7_2_retained_acid_pins",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
+        "P-65.1.7.1",
         "P-65.1.7.2"
       ],
       "assertionKinds": [
@@ -1548,11 +1655,14 @@
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_66_6_1_aldehyde_systematic_names",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
+        "P-66.0",
+        "P-66.6.0",
         "P-66.6.1"
       ],
       "assertionKinds": [
         "public-name-to-structure",
         "public-structure-to-name",
+        "aldehyde-family-entry",
         "aldehyde-representative"
       ]
     },
