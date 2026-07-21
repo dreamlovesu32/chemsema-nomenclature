@@ -3,18 +3,129 @@
   "id": "en-l2l3-08",
   "records": [
     {
-      "id": "P-93.1.2",
-      "title": "Relative configuration",
-      "chapter": 9,
+      "id": "P-101.6.5",
+      "title": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        33
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.1.2 as a stereochemical-specification leaf concerning Relative configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.6.5 as a natural-product-or-biochemical-class leaf concerning Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.6.5.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.6.6",
+      "title": "Additional unsaturation in a parent structure by the prefix ‘dehydro’",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.6.6 as a natural-product-or-biochemical-class leaf concerning Additional unsaturation in a parent structure by the prefix ‘dehydro’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.6.6.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.6.7",
+      "title": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.6.7 as a natural-product-or-biochemical-class leaf concerning Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.6.7.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.7.1",
+      "title": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.7.1 as a natural-product-or-biochemical-class leaf concerning The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -24,13 +135,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.1.2.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.7.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -39,18 +151,203 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.1.3",
+      "id": "P-101.7.2",
+      "title": "Modifications of principal characteristic groups",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.7.2 as a natural-product-or-biochemical-class leaf concerning Modifications of principal characteristic groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.7.2.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.7.3",
+      "title": "Substituent groups derived from parent structures by the suffixes ‘yl’,",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.7.3 as a natural-product-or-biochemical-class leaf concerning Substituent groups derived from parent structures by the suffixes ‘yl’,. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.7.3.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.7.4",
+      "title": "Addition of rings denoting functional groups",
+      "chapter": 10,
+      "sourcePdfPages": [
+        34
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.7.4 as a natural-product-or-biochemical-class leaf concerning Addition of rings denoting functional groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.7.4.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.7.5",
+      "title": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom",
+      "chapter": 10,
+      "sourcePdfPages": [
+        34
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.7.5 as a natural-product-or-biochemical-class leaf concerning The prefix ‘de’ (not ‘des’), followed by the name of a group or atom. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.7.5.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.8.1",
+      "title": "Inversion of configuration",
+      "chapter": 10,
+      "sourcePdfPages": [
+        34
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.8.1 as a natural-product-or-biochemical-class leaf concerning Inversion of configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "encode-stereochemical-descriptor",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.8.1.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-101.8.2",
       "title": "Racemates",
-      "chapter": 9,
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.1.3 as a stereochemical-specification leaf concerning Racemates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.8.2 as a natural-product-or-biochemical-class leaf concerning Racemates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -60,13 +357,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.1.3.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.8.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -75,34 +373,35 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.1.4",
-      "title": "The descriptor ‘ambo’",
-      "chapter": 9,
+      "id": "P-101.8.3",
+      "title": "Relative configuration",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.1.4 as a stereochemical-specification leaf concerning The descriptor ‘ambo’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.8.3 as a natural-product-or-biochemical-class leaf concerning Relative configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "classify-and-route-rule-family",
+        "encode-stereochemical-descriptor",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.1.4.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.8.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -111,34 +410,35 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.0",
-      "title": "Introduction",
-      "chapter": 9,
+      "id": "P-101.8.4",
+      "title": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.0 as a stereochemical-specification leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-101.8.4 as a natural-product-or-biochemical-class leaf concerning The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "classify-and-route-rule-family",
+        "encode-stereochemical-descriptor",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.0.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-101.8.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -147,18 +447,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.1",
-      "title": "General methodogy",
-      "chapter": 9,
+      "id": "P-102.1.1",
+      "title": "Carbohydrates",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.1 as a stereochemical-specification leaf concerning General methodogy. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "carbohydrate-or-cyclitol",
+      "summaryEn": "Treat P-102.1.1 as a carbohydrate-or-cyclitol leaf concerning Carbohydrates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the carbohydrate-or-cyclitol domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -168,13 +468,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.1.",
+        "positiveIntent": "Generate or transcribe one minimal carbohydrate-or-cyclitol case that should trigger P-102.1.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -183,18 +484,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.2",
-      "title": "Azanium (ammonium) and phosphanium (phosphonium) salts",
-      "chapter": 9,
+      "id": "P-102.1.2",
+      "title": "Monosaccharides",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.2 as a stereochemical-specification leaf concerning Azanium (ammonium) and phosphanium (phosphonium) salts. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.1.2 as a natural-product-or-biochemical-class leaf concerning Monosaccharides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -204,13 +505,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.2.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.1.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -219,18 +521,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.3",
-      "title": "Amine oxides and phosphane oxides",
-      "chapter": 9,
+      "id": "P-102.1.3",
+      "title": "Oligosaccharides",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.3 as a stereochemical-specification leaf concerning Amine oxides and phosphane oxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.1.3 as a natural-product-or-biochemical-class leaf concerning Oligosaccharides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -240,13 +542,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.3.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.1.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -255,18 +558,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.4",
-      "title": "Phosphates, phosphonates, and related compounds",
-      "chapter": 9,
+      "id": "P-102.1.4",
+      "title": "Polysaccharides",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.4 as a stereochemical-specification leaf concerning Phosphates, phosphonates, and related compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.1.4 as a natural-product-or-biochemical-class leaf concerning Polysaccharides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -276,13 +579,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.4.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.1.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -291,18 +595,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.5",
-      "title": "Sulfates, sulfonates, and related compounds",
-      "chapter": 9,
+      "id": "P-102.2.1",
+      "title": "Parent aldoses and ketoses with up to six carbon atoms",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.5 as a stereochemical-specification leaf concerning Sulfates, sulfonates, and related compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.2.1 as a natural-product-or-biochemical-class leaf concerning Parent aldoses and ketoses with up to six carbon atoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -312,13 +616,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.5.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.2.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -327,34 +632,35 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.2.6",
-      "title": "Compounds of Group 14 (other than carbon compounds)",
-      "chapter": 9,
+      "id": "P-102.2.2",
+      "title": "Numbering parent structures",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.2.6 as a stereochemical-specification leaf concerning Compounds of Group 14 (other than carbon compounds). The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.2.2 as a natural-product-or-biochemical-class leaf concerning Numbering parent structures. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "classify-and-route-rule-family",
+        "assign-or-compare-locants",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.6.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.2.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -363,18 +669,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.3.1",
-      "title": "General methodology",
-      "chapter": 9,
+      "id": "P-102.3.1",
+      "title": "The Fischer projection of the acyclic form",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.1 as a stereochemical-specification leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.3.1 as a natural-product-or-biochemical-class leaf concerning The Fischer projection of the acyclic form. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -384,13 +690,14 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.1.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.3.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -399,322 +706,35 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-93.3.2",
-      "title": "Polyhedral symbols",
-      "chapter": 9,
+      "id": "P-102.3.2",
+      "title": "The stereodescriptors ‘D’ and ‘L’",
+      "chapter": 10,
       "sourcePdfPages": [
-        31
+        34
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.2 as a stereochemical-specification leaf concerning Polyhedral symbols. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-102.3.2 as a natural-product-or-biochemical-class leaf concerning The stereodescriptors ‘D’ and ‘L’. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "classify-and-route-rule-family",
+        "encode-stereochemical-descriptor",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
+        "P-102",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.2.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.1",
-      "title": "General methodology",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.1 as a stereochemical-specification leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.1.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.2",
-      "title": "Trigonal pyramid",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.2 as a stereochemical-specification leaf concerning Trigonal pyramid. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.2.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.3",
-      "title": "T-shape systems",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.3 as a stereochemical-specification leaf concerning T-shape systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.3.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.4",
-      "title": "See-saw systems",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.4 as a stereochemical-specification leaf concerning See-saw systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.4.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.5",
-      "title": "Trigonal bipyramid",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.5 as a stereochemical-specification leaf concerning Trigonal bipyramid. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.5.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.6",
-      "title": "Square pyramid",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.6 as a stereochemical-specification leaf concerning Square pyramid. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.6.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.3.7",
-      "title": "Octahedron",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.3.7 as a stereochemical-specification leaf concerning Octahedron. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.7.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-93.3.4.1",
-      "title": "The chirality symbols ‘R/S’",
-      "chapter": 9,
-      "sourcePdfPages": [
-        31
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "stereochemical-specification",
-      "summaryEn": "Treat P-93.3.4.1 as a stereochemical-specification leaf concerning The chirality symbols ‘R/S’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the stereochemical-specification domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-93",
-        "base-organic-name-generated-before-modification"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.4.1.",
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-102.3.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."

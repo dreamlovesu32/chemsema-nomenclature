@@ -1,0 +1,1232 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-061-strict-eighth-chapter-completion-29",
+  "records": [
+    {
+      "id": "P-82.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        845
+      ],
+      "propositions": [
+        {
+          "id": "p82_2_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_2_1_isotopically_substituted_compound_roundtrips"
+      ],
+      "positiveCases": [
+        "p-82.2.1-(2-13C)propan-1-ol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.2.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.2.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        846,
+        847,
+        848,
+        849
+      ],
+      "propositions": [
+        {
+          "id": "p82_2_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_2_2_isotopically_modified_compound_roundtrips"
+      ],
+      "positiveCases": [
+        "p-82.2.2-(1-13C,2-2H1)ethan-1-ol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.2.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.2.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        846,
+        848
+      ],
+      "propositions": [
+        {
+          "id": "p82_2_3.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_2_3_hydrogen_hydro_prefix_roundtrips"
+      ],
+      "positiveCases": [
+        "p-82.2.3-(2-2H1)propan-1-ol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.2.3-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.2.3-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        849
+      ],
+      "propositions": [
+        {
+          "id": "p82_2_4.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_2_4_descriptor_precedes_multiword_name"
+      ],
+      "positiveCases": [
+        "p-82.2.4-(1-13C)ethanoic acid-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.2.4-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.2.4-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        849
+      ],
+      "propositions": [
+        {
+          "id": "p82_2_5.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_2_5_descriptor_precedes_one_word_name"
+      ],
+      "positiveCases": [
+        "p-82.2.5-(1-13C)ethane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.2.5-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.2.5-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        850
+      ],
+      "propositions": [
+        {
+          "id": "p82_3_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_3_1_orders_nuclides_of_different_elements"
+      ],
+      "positiveCases": [
+        "p-82.3.1-(13C,18O)methanol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.3.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.3.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        850
+      ],
+      "propositions": [
+        {
+          "id": "p82_3_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_3_2_orders_nuclides_of_the_same_element"
+      ],
+      "positiveCases": [
+        "p-82.3.2-(13C,14C)ethane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.3.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.3.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        850
+      ],
+      "propositions": [
+        {
+          "id": "p82_4_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_4_1_isotopic_substitution_can_create_stereoisomerism"
+      ],
+      "positiveCases": [
+        "p-82.4.1-(R)-(1-2H1)ethan-1-ol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.4.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.4.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        850,
+        858
+      ],
+      "propositions": [
+        {
+          "id": "p82_4_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_4_2_isotopically_substituted_stereoisomer_roundtrips"
+      ],
+      "positiveCases": [
+        "p-82.4.2-(1R)-(1-13C)ethan-1-ol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.4.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.4.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        851
+      ],
+      "propositions": [
+        {
+          "id": "p82_5_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_5_1_numbering_follows_unmodified_compound"
+      ],
+      "positiveCases": [
+        "p-82.5.1-(3-13C)pentane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.5.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.5.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        852
+      ],
+      "propositions": [
+        {
+          "id": "p82_5_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_5_2_isotopic_atoms_affect_numbering_priority"
+      ],
+      "positiveCases": [
+        "p-82.5.2-(1-13C)butane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.5.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.5.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        852,
+        853
+      ],
+      "propositions": [
+        {
+          "id": "p82_6_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_6_1_omits_locants_when_unambiguous"
+      ],
+      "positiveCases": [
+        "p-82.6.1-(13C)methane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.6.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.6.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        853
+      ],
+      "propositions": [
+        {
+          "id": "p82_6_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_6_2_accepts_letter_or_numeral_locants"
+      ],
+      "positiveCases": [
+        "p-82.6.2-(N-15N)azanium-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.6.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.6.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        854
+      ],
+      "propositions": [
+        {
+          "id": "p82_6_3.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_6_3_locates_nuclides_on_nonstandard_positions"
+      ],
+      "positiveCases": [
+        "p-82.6.3-(O-18O)ethanol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.6.3-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.6.3-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-82.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        855
+      ],
+      "propositions": [
+        {
+          "id": "p82_6_4.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_6_4_disambiguates_same_element_nuclides_with_italic_symbols"
+      ],
+      "positiveCases": [
+        "p-82.6.4-(A-13C,B-14C)ethane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-82.6.4-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-82.6.4-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        856
+      ],
+      "propositions": [
+        {
+          "id": "p83_1_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_1_1_specific_label_structure_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.1.1-[1-13C]ethanol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.1.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.1.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        856,
+        857
+      ],
+      "propositions": [
+        {
+          "id": "p83_1_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_1_2_specific_label_name_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.1.2-[1-13C]ethan-1-ol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.1.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.1.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        858,
+        859
+      ],
+      "propositions": [
+        {
+          "id": "p83_2_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_2_1_selectively_labeled_structure_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.2.1-[13C]methane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.2.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.2.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        859
+      ],
+      "propositions": [
+        {
+          "id": "p83_2_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_2_2_selectively_labeled_name_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.2.2-[13C]benzene-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.2.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.2.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        860
+      ],
+      "propositions": [
+        {
+          "id": "p83_3_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_3_1_nonselectively_labeled_compound_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.3.1-[2H]water-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.3.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.3.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        860
+      ],
+      "propositions": [
+        {
+          "id": "p83_3_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_3_2_nonselectively_labeled_structure_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.3.2-[2H]chloroform-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.3.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.3.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        860
+      ],
+      "propositions": [
+        {
+          "id": "p83_3_3.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_3_3_nonselectively_labeled_name_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.3.3-[2H]methanol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.3.3-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.3.3-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        860
+      ],
+      "propositions": [
+        {
+          "id": "p83_4_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_4_1_isotopically_deficient_compound_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.4.1-[10B-deficient]diborane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.4.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.4.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        860
+      ],
+      "propositions": [
+        {
+          "id": "p83_4_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_4_2_isotopically_deficient_structure_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.4.2-[13C-deficient]methane-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.4.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.4.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.4.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        861
+      ],
+      "propositions": [
+        {
+          "id": "p83_4_3.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_4_3_isotopically_deficient_name_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.4.3-[2H-deficient]water-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.4.3-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.4.3-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        861
+      ],
+      "propositions": [
+        {
+          "id": "p83_5_1.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_5_1_general_all_position_label_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.5.1-[G-13C]glucose-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.5.1-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.5.1-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        861
+      ],
+      "propositions": [
+        {
+          "id": "p83_5_2.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_5_2_uniform_all_position_label_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.5.2-[U-13C]glucose-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.5.2-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.5.2-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-83.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        861
+      ],
+      "propositions": [
+        {
+          "id": "p83_5_3.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_83_5_3_uniform_specified_position_label_roundtrips"
+      ],
+      "positiveCases": [
+        "p-83.5.3-[1,6-13C2]glucose-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-83.5.3-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-83.5.3-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-84",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        861
+      ],
+      "propositions": [
+        {
+          "id": "p84.strict-eighth-chapter-isotope-completion",
+          "direction": "both",
+          "implementation": [
+            "p8_isotope_rule_for_section",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p8_isotope_rule_for_section",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_84_comparative_formula_and_name_roundtrips"
+      ],
+      "positiveCases": [
+        "p-84-[1-13C,2,2,2-2H3]ethanol-public-roundtrip-positive"
+      ],
+      "negativeCases": [
+        "p-84-adjacent-p8-section-rejected"
+      ],
+      "boundaryCases": [
+        "p-84-descriptor-boundary-and-graph-order-preserved"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

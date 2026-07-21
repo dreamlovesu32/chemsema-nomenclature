@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 830,
+    "legacyCompletedClaims": 859,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -360,6 +360,105 @@
       "priorityProfile": "general-locants"
     },
     {
+      "id": "P-14.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        64
+      ],
+      "evidenceRecord": "P-14.1.1",
+      "ruleCardIds": [
+        "en.p14.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "local-definition"
+    },
+    {
+      "id": "P-14.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        64
+      ],
+      "evidenceRecord": "P-14.1.2",
+      "ruleCardIds": [
+        "en.p14.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "closed-table"
+    },
+    {
+      "id": "P-14.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        65
+      ],
+      "evidenceRecord": "P-14.1.3",
+      "ruleCardIds": [
+        "en.p14.1.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "descriptor-syntax"
+    },
+    {
+      "id": "P-14.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        65,
+        66
+      ],
+      "evidenceRecord": "P-14.2.1",
+      "ruleCardIds": [
+        "en.p14.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "closed-numerical-table"
+    },
+    {
+      "id": "P-14.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        66
+      ],
+      "evidenceRecord": "P-14.2.2",
+      "ruleCardIds": [
+        "en.p14.2.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "complex-multiplication"
+    },
+    {
+      "id": "P-14.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        66
+      ],
+      "evidenceRecord": "P-14.2.3",
+      "ruleCardIds": [
+        "en.p14.2.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-numerical-series"
+    },
+    {
+      "id": "P-14.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        66
+      ],
+      "evidenceRecord": "P-14.3.1",
+      "ruleCardIds": [
+        "en.p14.3.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "locant-style"
+    },
+    {
       "id": "P-14.3.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -405,6 +504,21 @@
       "priorityProfile": "locant-omission"
     },
     {
+      "id": "P-14.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        102,
+        103
+      ],
+      "evidenceRecord": "P-14.3.5",
+      "ruleCardIds": [
+        "en.p14.3.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "lowest-locant-set"
+    },
+    {
       "id": "P-14.4",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -432,6 +546,20 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "alphanumeric-order"
+    },
+    {
+      "id": "P-14.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        78
+      ],
+      "evidenceRecord": "P-14.5.2",
+      "ruleCardIds": [
+        "en.p14.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
       "id": "P-14.5.3",
@@ -631,6 +759,23 @@
       "priorityProfile": "nomenclatural-indicators"
     },
     {
+      "id": "P-15.1.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        87,
+        88,
+        89,
+        90
+      ],
+      "evidenceRecord": "P-15.1.7",
+      "ruleCardIds": [
+        "en.p15.1.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
       "id": "P-15.1.8",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -770,103 +915,186 @@
       "priorityProfile": "multiplicative-type"
     },
     {
-      "id": "P-14.1.1",
+      "id": "P-15.3.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        64
+        105,
+        106
       ],
-      "evidenceRecord": "P-14.1.1",
+      "evidenceRecord": "P-15.3.3",
       "ruleCardIds": [
-        "en.p14.1.1"
+        "en.p15.3.3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "local-definition"
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
-      "id": "P-14.1.2",
+      "id": "P-15.3.4",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        64
+        106,
+        107
       ],
-      "evidenceRecord": "P-14.1.2",
+      "evidenceRecord": "P-15.3.4",
       "ruleCardIds": [
-        "en.p14.1.2"
+        "en.p15.3.4"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "closed-table"
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
-      "id": "P-14.1.3",
+      "id": "P-15.4.0",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        65
+        108
       ],
-      "evidenceRecord": "P-14.1.3",
+      "evidenceRecord": "P-15.4.0",
       "ruleCardIds": [
-        "en.p14.1.3"
+        "en.p15.4.0"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "descriptor-syntax"
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
-      "id": "P-14.2.1",
+      "id": "P-15.4.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        65,
-        66
+        108,
+        109
       ],
-      "evidenceRecord": "P-14.2.1",
+      "evidenceRecord": "P-15.4.1",
       "ruleCardIds": [
-        "en.p14.2.1"
+        "en.p15.4.1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "closed-numerical-table"
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
-      "id": "P-14.2.2",
+      "id": "P-15.4.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        66
+        108,
+        109
       ],
-      "evidenceRecord": "P-14.2.2",
+      "evidenceRecord": "P-15.4.2",
       "ruleCardIds": [
-        "en.p14.2.2"
+        "en.p15.4.2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "complex-multiplication"
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
-      "id": "P-14.2.3",
+      "id": "P-15.4.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        66
+        109,
+        110,
+        111
       ],
-      "evidenceRecord": "P-14.2.3",
+      "evidenceRecord": "P-15.4.3",
       "ruleCardIds": [
-        "en.p14.2.3"
+        "en.p15.4.3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "ring-assembly-numerical-series"
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
-      "id": "P-14.3.1",
+      "id": "P-15.5.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        66
+        111
       ],
-      "evidenceRecord": "P-14.3.1",
+      "evidenceRecord": "P-15.5.1",
       "ruleCardIds": [
-        "en.p14.3.1"
+        "en.p15.5.1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "locant-style"
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        111,
+        112,
+        113
+      ],
+      "evidenceRecord": "P-15.5.2",
+      "ruleCardIds": [
+        "en.p15.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        111,
+        112,
+        113
+      ],
+      "evidenceRecord": "P-15.5.3",
+      "ruleCardIds": [
+        "en.p15.5.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "evidenceRecord": "P-15.6.1",
+      "ruleCardIds": [
+        "en.p15.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        116,
+        117
+      ],
+      "evidenceRecord": "P-15.6.2",
+      "ruleCardIds": [
+        "en.p15.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
+    },
+    {
+      "id": "P-15.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        117
+      ],
+      "evidenceRecord": "P-15.6.3",
+      "ruleCardIds": [
+        "en.p15.6.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
       "id": "P-16.0",
@@ -1097,6 +1325,24 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "term-exclusion"
+    },
+    {
+      "id": "P-16.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        125,
+        126,
+        127,
+        128,
+        129
+      ],
+      "evidenceRecord": "P-16.5.1",
+      "ruleCardIds": [
+        "en.p16.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "first-chapter-foundational-rule"
     },
     {
       "id": "P-16.5.2",
@@ -1344,168 +1590,106 @@
       "priorityProfile": "prime-series-format"
     },
     {
-      "id": "P-61.3.4",
+      "id": "P-20",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        504
+        139
       ],
-      "evidenceRecord": "P-61.3.4",
+      "evidenceRecord": "P-20",
       "ruleCardIds": [
-        "en.p61.3.4"
+        "en.p20"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "retained-vs-substitutive"
+      "priorityProfile": "parent-hydride-scope"
     },
     {
-      "id": "P-64.1.1",
+      "id": "P-21.1.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        549
+        139,
+        140,
+        141
       ],
-      "evidenceRecord": "P-64.1.1",
+      "evidenceRecord": "P-21.1.1",
       "ruleCardIds": [
-        "en.p64.1.1"
+        "en.p21.1.1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "functional-class-definition"
+      "priorityProfile": "standard-mononuclear-parent-hydrides"
     },
     {
-      "id": "P-64.2.1",
+      "id": "P-21.1.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        550,
-        551,
-        552
+        141
       ],
-      "evidenceRecord": "P-64.2.1",
+      "evidenceRecord": "P-21.1.2",
       "ruleCardIds": [
-        "en.p64.2.1"
+        "en.p21.1.2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "retained-ketone-pin-vs-general-only"
+      "priorityProfile": "nonstandard-mononuclear-parent-hydrides"
     },
     {
-      "id": "P-64.2.2.1",
+      "id": "P-21.2.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        552,
-        553
+        141,
+        142
       ],
-      "evidenceRecord": "P-64.2.2.1",
+      "evidenceRecord": "P-21.2.1",
       "ruleCardIds": [
-        "en.p64.2.2.1"
+        "en.p21.2.1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "substitutive-pin-before-functional-class-ketone"
+      "priorityProfile": "acyclic-hydrocarbon-parent"
     },
     {
-      "id": "P-64.5.1",
+      "id": "P-21.2.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        562
+        142
       ],
-      "evidenceRecord": "P-64.5.1",
+      "evidenceRecord": "P-21.2.2",
       "ruleCardIds": [
-        "en.p64.5.1"
+        "en.p21.2.2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "ketone-carbonyl-prefix-under-senior-suffix"
+      "priorityProfile": "homogeneous-noncarbon-acyclic-parent-hydrides"
     },
     {
-      "id": "P-64.7.1",
+      "id": "P-21.2.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        566
+        142,
+        143
       ],
-      "evidenceRecord": "P-64.7.1",
+      "evidenceRecord": "P-21.2.3",
       "ruleCardIds": [
-        "en.p64.7.1"
+        "en.p21.2.3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "carbonyl-analogue-seniority"
+      "priorityProfile": "heterogeneous-acyclic-parent-hydrides"
     },
     {
-      "id": "P-65.1.1",
+      "id": "P-21.2.4",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        568,
-        569,
-        570,
-        571,
-        572
+        143
       ],
-      "evidenceRecord": "P-65.1.1",
+      "evidenceRecord": "P-21.2.4",
       "ruleCardIds": [
-        "en.p65.1.1"
+        "en.p21.2.4"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "retained-carboxylic-acid-pin-vs-general-only"
-    },
-    {
-      "id": "P-65.1.2.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        572
-      ],
-      "evidenceRecord": "P-65.1.2.1",
-      "ruleCardIds": [
-        "en.p65.1.2.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "systematic-carboxylic-acid-suffix-preference"
-    },
-    {
-      "id": "P-65.1.2.4",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        575,
-        576
-      ],
-      "evidenceRecord": "P-65.1.2.4",
-      "ruleCardIds": [
-        "en.p65.1.2.4"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "polyfunctional-carboxylic-acid-prefix-order"
-    },
-    {
-      "id": "P-66.6.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        684,
-        685,
-        686
-      ],
-      "evidenceRecord": "P-66.6.1",
-      "ruleCardIds": [
-        "en.p66.6.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "aldehyde-systematic-retained-prefix-methods"
-    },
-    {
-      "id": "P-66.6.4",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        687
-      ],
-      "evidenceRecord": "P-66.6.4",
-      "ruleCardIds": [
-        "en.p66.6.4"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "polyfunctional-aldehyde-prefix-routing"
+      "priorityProfile": "lambda-acyclic-parent-hydrides"
     },
     {
       "id": "P-22.1.1",
@@ -1646,6 +1830,21 @@
       "priorityProfile": "large-alternating-ring-alternative"
     },
     {
+      "id": "P-22.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        157,
+        158
+      ],
+      "evidenceRecord": "P-22.2.7",
+      "ruleCardIds": [
+        "en.p22.2.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heteromonocycle-lambda"
+    },
+    {
       "id": "P-23.0",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -1658,6 +1857,35 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "fused-bridge-von-baeyer-public-parent-route"
+    },
+    {
+      "id": "P-23.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        158,
+        159
+      ],
+      "evidenceRecord": "P-23.1",
+      "ruleCardIds": [
+        "en.p23.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polycycle-terminology"
+    },
+    {
+      "id": "P-23.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        159
+      ],
+      "evidenceRecord": "P-23.2.1",
+      "ruleCardIds": [
+        "en.p23.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "main-ring-selection"
     },
     {
       "id": "P-23.2.2",
@@ -1679,6 +1907,116 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "cyclic-von-baeyer-hydrocarbons"
+    },
+    {
+      "id": "P-23.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "evidenceRecord": "P-23.2.3",
+      "ruleCardIds": [
+        "en.p23.2.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cyclic-von-baeyer-hydrocarbons"
+    },
+    {
+      "id": "P-23.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        160
+      ],
+      "evidenceRecord": "P-23.2.4",
+      "ruleCardIds": [
+        "en.p23.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "main-bridge-selection"
+    },
+    {
+      "id": "P-23.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        160,
+        161
+      ],
+      "evidenceRecord": "P-23.2.5",
+      "ruleCardIds": [
+        "en.p23.2.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "tricyclic-numbering"
+    },
+    {
+      "id": "P-23.2.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        161
+      ],
+      "evidenceRecord": "P-23.2.6.1",
+      "ruleCardIds": [
+        "en.p23.2.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "von-baeyer-descriptor"
+    },
+    {
+      "id": "P-23.2.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        161,
+        162,
+        163
+      ],
+      "evidenceRecord": "P-23.2.6.2",
+      "ruleCardIds": [
+        "en.p23.2.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "bridge-selection-priority"
+    },
+    {
+      "id": "P-23.2.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        163,
+        164
+      ],
+      "evidenceRecord": "P-23.2.6.3",
+      "ruleCardIds": [
+        "en.p23.2.6.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "secondary-bridge-numbering"
+    },
+    {
+      "id": "P-23.2.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        164,
+        165
+      ],
+      "evidenceRecord": "P-23.2.6.4",
+      "ruleCardIds": [
+        "en.p23.2.6.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "secondary-bridge-tie-break"
     },
     {
       "id": "P-23.3.1",
@@ -1753,6 +2091,21 @@
       "priorityProfile": "bridgehead-element-von-baeyer-descriptor"
     },
     {
+      "id": "P-23.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        167,
+        168
+      ],
+      "evidenceRecord": "P-23.5.3",
+      "ruleCardIds": [
+        "en.p23.5.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "silasesqui-family"
+    },
+    {
       "id": "P-23.6.1",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -1765,6 +2118,20 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "lambda-von-baeyer-hetero-parent"
+    },
+    {
+      "id": "P-23.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        168
+      ],
+      "evidenceRecord": "P-23.6.2",
+      "ruleCardIds": [
+        "en.p23.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heteropolycycle-lambda-priority"
     },
     {
       "id": "P-23.7",
@@ -1781,25 +2148,47 @@
       "priorityProfile": "retained-von-baeyer-parent-catalog"
     },
     {
-      "id": "P-23.2.3",
+      "id": "P-24.0",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        158,
-        159,
-        160,
-        161,
-        162,
-        163,
-        164,
-        165
+        169
       ],
-      "evidenceRecord": "P-23.2.3",
+      "evidenceRecord": "P-24.0",
       "ruleCardIds": [
-        "en.p23.2.3"
+        "en.p24.0"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "cyclic-von-baeyer-hydrocarbons"
+      "priorityProfile": "spiro-scope"
+    },
+    {
+      "id": "P-24.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        169,
+        170
+      ],
+      "evidenceRecord": "P-24.1",
+      "ruleCardIds": [
+        "en.p24.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-terminology"
+    },
+    {
+      "id": "P-24.2.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        170
+      ],
+      "evidenceRecord": "P-24.2.0",
+      "ruleCardIds": [
+        "en.p24.2.0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polyspiro-topology"
     },
     {
       "id": "P-24.2.1",
@@ -2117,6 +2506,79 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "nonstandard-spiro-atom-validation"
+    },
+    {
+      "id": "P-24.8.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        187
+      ],
+      "evidenceRecord": "P-24.8.2",
+      "ruleCardIds": [
+        "en.p24.8.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonstandard-spirobi"
+    },
+    {
+      "id": "P-24.8.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        187,
+        188
+      ],
+      "evidenceRecord": "P-24.8.3",
+      "ruleCardIds": [
+        "en.p24.8.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nonstandard-dispiroter"
+    },
+    {
+      "id": "P-24.8.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        188,
+        189
+      ],
+      "evidenceRecord": "P-24.8.4",
+      "ruleCardIds": [
+        "en.p24.8.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "different-component-nonstandard-monospiro"
+    },
+    {
+      "id": "P-24.8.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        189
+      ],
+      "evidenceRecord": "P-24.8.5",
+      "ruleCardIds": [
+        "en.p24.8.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unbranched-polyspiro-nonstandard"
+    },
+    {
+      "id": "P-24.8.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        189,
+        190
+      ],
+      "evidenceRecord": "P-24.8.6",
+      "ruleCardIds": [
+        "en.p24.8.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "branched-polyspiro-nonstandard"
     },
     {
       "id": "P-25.0",
@@ -3634,64 +4096,6 @@
       "priorityProfile": "saturated-cyclic-parent-prefixes"
     },
     {
-      "id": "P-31.1.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        315
-      ],
-      "evidenceRecord": "P-31.1.1",
-      "ruleCardIds": [
-        "en.p-31.1.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-parent-hydrides"
-    },
-    {
-      "id": "P-31.1.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        315,
-        316
-      ],
-      "evidenceRecord": "P-31.1.2",
-      "ruleCardIds": [
-        "en.p-31.1.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-parent-hydrides"
-    },
-    {
-      "id": "P-31.1.3",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        317
-      ],
-      "evidenceRecord": "P-31.1.3",
-      "ruleCardIds": [
-        "en.p-31.1.3"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-parent-hydrides"
-    },
-    {
-      "id": "P-31.1.4",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        319,
-        320
-      ],
-      "evidenceRecord": "P-31.1.4",
-      "ruleCardIds": [
-        "en.p-31.1.4"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-parent-hydrides"
-    },
-    {
       "id": "P-29.3.4",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -3862,6 +4266,64 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "hydrogenation-degree-modification"
+    },
+    {
+      "id": "P-31.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        315
+      ],
+      "evidenceRecord": "P-31.1.1",
+      "ruleCardIds": [
+        "en.p-31.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-parent-hydrides"
+    },
+    {
+      "id": "P-31.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        315,
+        316
+      ],
+      "evidenceRecord": "P-31.1.2",
+      "ruleCardIds": [
+        "en.p-31.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-parent-hydrides"
+    },
+    {
+      "id": "P-31.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        317
+      ],
+      "evidenceRecord": "P-31.1.3",
+      "ruleCardIds": [
+        "en.p-31.1.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-parent-hydrides"
+    },
+    {
+      "id": "P-31.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        319,
+        320
+      ],
+      "evidenceRecord": "P-31.1.4",
+      "ruleCardIds": [
+        "en.p-31.1.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-parent-hydrides"
     },
     {
       "id": "P-31.1.5",
@@ -4062,6 +4524,22 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "modified-substituent-introduction"
+    },
+    {
+      "id": "P-32.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        335,
+        336,
+        337
+      ],
+      "evidenceRecord": "P-32.1.1",
+      "ruleCardIds": [
+        "en.pp32_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-acyclic-substituent-free-valence-suffix"
     },
     {
       "id": "P-32.1.2",
@@ -4513,6 +4991,22 @@
       "priorityProfile": "preferred-name-methods"
     },
     {
+      "id": "P-41",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        355,
+        356,
+        357
+      ],
+      "evidenceRecord": "P-41",
+      "ruleCardIds": [
+        "en.pp41"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "compound-class-seniority-table-and-senior-atom-order"
+    },
+    {
       "id": "P-42.1",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -4539,229 +5033,6 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "parent-selection-principal-groups"
-    },
-    {
-      "id": "P-44.3.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        367,
-        427
-      ],
-      "evidenceRecord": "P-44.3.2",
-      "ruleCardIds": [
-        "en.p-44.3.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-parent-selection"
-    },
-    {
-      "id": "P-44.4.1.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        367,
-        427
-      ],
-      "evidenceRecord": "P-44.4.1.1",
-      "ruleCardIds": [
-        "en.p-44.4.1.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-parent-selection"
-    },
-    {
-      "id": "P-45.2.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        367,
-        427
-      ],
-      "evidenceRecord": "P-45.2.1",
-      "ruleCardIds": [
-        "en.p45.2.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "simple-prefix-parent-selection"
-    },
-    {
-      "id": "P-45.2.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        367,
-        427
-      ],
-      "evidenceRecord": "P-45.2.2",
-      "ruleCardIds": [
-        "en.p45.2.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "simple-prefix-locant-set"
-    },
-    {
-      "id": "P-45.2.3",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        367,
-        427
-      ],
-      "evidenceRecord": "P-45.2.3",
-      "ruleCardIds": [
-        "en.p45.2.3"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "simple-prefix-citation-order"
-    },
-    {
-      "id": "P-14.3.5",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        102,
-        103
-      ],
-      "evidenceRecord": "P-14.3.5",
-      "ruleCardIds": [
-        "en.p14.3.5"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "lowest-locant-set"
-    },
-    {
-      "id": "P-61.3.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        500,
-        501
-      ],
-      "evidenceRecord": "P-61.3.1",
-      "ruleCardIds": [
-        "en.p61.3.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "standard-halogen-prefixes"
-    },
-    {
-      "id": "P-61.11.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        512,
-        513
-      ],
-      "evidenceRecord": "P-61.11.1",
-      "ruleCardIds": [
-        "en.p61.11.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "halo-prefix-locant-set"
-    },
-    {
-      "id": "P-61.11.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        512,
-        513
-      ],
-      "evidenceRecord": "P-61.11.2",
-      "ruleCardIds": [
-        "en.p61.11.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "halo-prefix-citation-order"
-    },
-    {
-      "id": "P-21.1.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        139,
-        140,
-        141
-      ],
-      "evidenceRecord": "P-21.1.1",
-      "ruleCardIds": [
-        "en.p21.1.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "standard-mononuclear-parent-hydrides"
-    },
-    {
-      "id": "P-21.1.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        141
-      ],
-      "evidenceRecord": "P-21.1.2",
-      "ruleCardIds": [
-        "en.p21.1.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "nonstandard-mononuclear-parent-hydrides"
-    },
-    {
-      "id": "P-21.2.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        141,
-        142
-      ],
-      "evidenceRecord": "P-21.2.1",
-      "ruleCardIds": [
-        "en.p21.2.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "acyclic-hydrocarbon-parent"
-    },
-    {
-      "id": "P-21.2.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        142
-      ],
-      "evidenceRecord": "P-21.2.2",
-      "ruleCardIds": [
-        "en.p21.2.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "homogeneous-noncarbon-acyclic-parent-hydrides"
-    },
-    {
-      "id": "P-21.2.3",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        142,
-        143
-      ],
-      "evidenceRecord": "P-21.2.3",
-      "ruleCardIds": [
-        "en.p21.2.3"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "heterogeneous-acyclic-parent-hydrides"
-    },
-    {
-      "id": "P-21.2.4",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        143
-      ],
-      "evidenceRecord": "P-21.2.4",
-      "ruleCardIds": [
-        "en.p21.2.4"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "lambda-acyclic-parent-hydrides"
     },
     {
       "id": "P-42.3",
@@ -4860,6 +5131,22 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "preferred-substitutive-method"
+    },
+    {
+      "id": "P-44.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        369,
+        370,
+        371
+      ],
+      "evidenceRecord": "P-44.1.2",
+      "ruleCardIds": [
+        "en.pp44_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "senior-parent-by-p41-senior-atom"
     },
     {
       "id": "P-44.1.3",
@@ -5142,6 +5429,21 @@
       "priorityProfile": "substitutive-suffix-prefix-locants"
     },
     {
+      "id": "P-44.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "evidenceRecord": "P-44.3.2",
+      "ruleCardIds": [
+        "en.p-44.3.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-parent-selection"
+    },
+    {
       "id": "P-44.3.3",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -5154,6 +5456,36 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "evidenceRecord": "P-44.4.1.1",
+      "ruleCardIds": [
+        "en.p-44.4.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "unsaturated-parent-selection"
+    },
+    {
+      "id": "P-44.4.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        396,
+        397
+      ],
+      "evidenceRecord": "P-44.4.1.2",
+      "ruleCardIds": [
+        "en.pp44_4_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "parent-greater-double-bond-count"
     },
     {
       "id": "P-44.4.1.3",
@@ -5338,6 +5670,51 @@
       "priorityProfile": "locant-parent-chain-selection"
     },
     {
+      "id": "P-45.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "evidenceRecord": "P-45.2.1",
+      "ruleCardIds": [
+        "en.p45.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "simple-prefix-parent-selection"
+    },
+    {
+      "id": "P-45.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "evidenceRecord": "P-45.2.2",
+      "ruleCardIds": [
+        "en.p45.2.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "simple-prefix-locant-set"
+    },
+    {
+      "id": "P-45.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        367,
+        427
+      ],
+      "evidenceRecord": "P-45.2.3",
+      "ruleCardIds": [
+        "en.p45.2.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "simple-prefix-citation-order"
+    },
+    {
       "id": "P-45.3.1",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -5406,6 +5783,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "locant-parent-chain-selection"
+    },
+    {
+      "id": "P-45.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        417,
+        418
+      ],
+      "evidenceRecord": "P-45.5.1",
+      "ruleCardIds": [
+        "en.pp45_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "preferred-name-earlier-alphanumerical-order"
     },
     {
       "id": "P-45.5.2",
@@ -5506,6 +5898,20 @@
       "priorityProfile": "locant-parent-chain-selection"
     },
     {
+      "id": "P-46.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        421
+      ],
+      "evidenceRecord": "P-46.1.2",
+      "ruleCardIds": [
+        "en.pp46_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-greater-skeletal-atoms"
+    },
+    {
       "id": "P-46.1.3",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -5518,6 +5924,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "locant-parent-chain-selection"
+    },
+    {
+      "id": "P-46.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        421,
+        422
+      ],
+      "evidenceRecord": "P-46.1.4",
+      "ruleCardIds": [
+        "en.pp46_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-multiple-then-double-bonds"
     },
     {
       "id": "P-46.1.5",
@@ -5562,6 +5983,35 @@
       "priorityProfile": "locant-parent-chain-selection"
     },
     {
+      "id": "P-46.1.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        422,
+        423
+      ],
+      "evidenceRecord": "P-46.1.8",
+      "ruleCardIds": [
+        "en.pp46_1_8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-free-valence-locants-yl-ylidene-ylidyne"
+    },
+    {
+      "id": "P-46.1.9",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        423
+      ],
+      "evidenceRecord": "P-46.1.9",
+      "ruleCardIds": [
+        "en.pp46_1_9"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-multiple-bond-then-double-bond-locants"
+    },
+    {
       "id": "P-46.1.10",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -5574,6 +6024,50 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "locant-parent-chain-selection"
+    },
+    {
+      "id": "P-46.1.11",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        423,
+        424
+      ],
+      "evidenceRecord": "P-46.1.11",
+      "ruleCardIds": [
+        "en.pp46_1_11"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-greatest-substituent-count"
+    },
+    {
+      "id": "P-46.1.12",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        424,
+        425
+      ],
+      "evidenceRecord": "P-46.1.12",
+      "ruleCardIds": [
+        "en.pp46_1_12"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-lowest-substituent-locants"
+    },
+    {
+      "id": "P-46.1.13",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        425
+      ],
+      "evidenceRecord": "P-46.1.13",
+      "ruleCardIds": [
+        "en.pp46_1_13"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-alphabetically-earlier-substituent-locants"
     },
     {
       "id": "P-46.2.1",
@@ -6276,6 +6770,35 @@
       "priorityProfile": "retained-modification-prefix-rules"
     },
     {
+      "id": "P-57.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        462,
+        463
+      ],
+      "evidenceRecord": "P-57.1.1",
+      "ruleCardIds": [
+        "en.pp57_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "parent-hydride-prefix-alkyl-alkanyl-methylene"
+    },
+    {
+      "id": "P-57.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        463
+      ],
+      "evidenceRecord": "P-57.1.2",
+      "ruleCardIds": [
+        "en.pp57_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-preferred-prefix-no-substitution"
+    },
+    {
       "id": "P-57.1.3",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -6738,6 +7261,65 @@
       "priorityProfile": "chalcogen-functional-rules"
     },
     {
+      "id": "P-61.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        500,
+        501
+      ],
+      "evidenceRecord": "P-61.3.1",
+      "ruleCardIds": [
+        "en.p61.3.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "standard-halogen-prefixes"
+    },
+    {
+      "id": "P-61.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        504
+      ],
+      "evidenceRecord": "P-61.3.4",
+      "ruleCardIds": [
+        "en.p61.3.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-vs-substitutive"
+    },
+    {
+      "id": "P-61.11.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "evidenceRecord": "P-61.11.1",
+      "ruleCardIds": [
+        "en.p61.11.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "halo-prefix-locant-set"
+    },
+    {
+      "id": "P-61.11.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "evidenceRecord": "P-61.11.2",
+      "ruleCardIds": [
+        "en.p61.11.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "halo-prefix-citation-order"
+    },
+    {
       "id": "P-62.0",
       "auditStatus": "pending-revalidation",
       "language": "en",
@@ -7127,6 +7709,20 @@
       "priorityProfile": "specific-section-scope"
     },
     {
+      "id": "P-64.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        549
+      ],
+      "evidenceRecord": "P-64.1.1",
+      "ruleCardIds": [
+        "en.p64.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "functional-class-definition"
+    },
+    {
       "id": "P-64.1.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -7139,6 +7735,37 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        550,
+        551,
+        552
+      ],
+      "evidenceRecord": "P-64.2.1",
+      "ruleCardIds": [
+        "en.p64.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-ketone-pin-vs-general-only"
+    },
+    {
+      "id": "P-64.2.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        552,
+        553
+      ],
+      "evidenceRecord": "P-64.2.2.1",
+      "ruleCardIds": [
+        "en.p64.2.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-pin-before-functional-class-ketone"
     },
     {
       "id": "P-64.2.2.2",
@@ -7239,6 +7866,20 @@
       "priorityProfile": "specific-section-scope"
     },
     {
+      "id": "P-64.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        562
+      ],
+      "evidenceRecord": "P-64.5.1",
+      "ruleCardIds": [
+        "en.p64.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ketone-carbonyl-prefix-under-senior-suffix"
+    },
+    {
       "id": "P-64.5.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -7279,6 +7920,20 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-64.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        566
+      ],
+      "evidenceRecord": "P-64.7.1",
+      "ruleCardIds": [
+        "en.p64.7.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "carbonyl-analogue-seniority"
     },
     {
       "id": "P-64.7.2",
@@ -7337,6 +7992,38 @@
       "priorityProfile": "specific-section-scope"
     },
     {
+      "id": "P-65.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        568,
+        569,
+        570,
+        571,
+        572
+      ],
+      "evidenceRecord": "P-65.1.1",
+      "ruleCardIds": [
+        "en.p65.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "retained-carboxylic-acid-pin-vs-general-only"
+    },
+    {
+      "id": "P-65.1.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        572
+      ],
+      "evidenceRecord": "P-65.1.2.1",
+      "ruleCardIds": [
+        "en.p65.1.2.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "systematic-carboxylic-acid-suffix-preference"
+    },
+    {
       "id": "P-65.1.2.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -7363,6 +8050,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-65.1.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        575,
+        576
+      ],
+      "evidenceRecord": "P-65.1.2.4",
+      "ruleCardIds": [
+        "en.p65.1.2.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polyfunctional-carboxylic-acid-prefix-order"
     },
     {
       "id": "P-65.1.3.1",
@@ -8639,6 +9341,22 @@
       "priorityProfile": "specific-section-scope"
     },
     {
+      "id": "P-66.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        684,
+        685,
+        686
+      ],
+      "evidenceRecord": "P-66.6.1",
+      "ruleCardIds": [
+        "en.p66.6.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "aldehyde-systematic-retained-prefix-methods"
+    },
+    {
       "id": "P-66.6.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -8665,6 +9383,20 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "specific-section-scope"
+    },
+    {
+      "id": "P-66.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        687
+      ],
+      "evidenceRecord": "P-66.6.4",
+      "ruleCardIds": [
+        "en.p66.6.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "polyfunctional-aldehyde-prefix-routing"
     },
     {
       "id": "P-66.6.5",
@@ -11229,736 +11961,418 @@
       "priorityProfile": "specific-section-scope"
     },
     {
-      "id": "P-14.5.2",
+      "id": "P-82.2.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        78
+        845
       ],
-      "evidenceRecord": "P-14.5.2",
+      "evidenceRecord": "P-82.2.1",
       "ruleCardIds": [
-        "en.p14.5.2"
+        "en.p82_2_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.1.7",
+      "id": "P-82.2.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        87,
-        88,
-        89,
-        90
+        846,
+        847,
+        848,
+        849
       ],
-      "evidenceRecord": "P-15.1.7",
+      "evidenceRecord": "P-82.2.2",
       "ruleCardIds": [
-        "en.p15.1.7"
+        "en.p82_2_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.3.3",
+      "id": "P-82.2.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        105,
-        106
+        846,
+        848
       ],
-      "evidenceRecord": "P-15.3.3",
+      "evidenceRecord": "P-82.2.3",
       "ruleCardIds": [
-        "en.p15.3.3"
+        "en.p82_2_3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.3.4",
+      "id": "P-82.2.4",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        106,
-        107
+        849
       ],
-      "evidenceRecord": "P-15.3.4",
+      "evidenceRecord": "P-82.2.4",
       "ruleCardIds": [
-        "en.p15.3.4"
+        "en.p82_2_4"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.4.0",
+      "id": "P-82.2.5",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        108
+        849
       ],
-      "evidenceRecord": "P-15.4.0",
+      "evidenceRecord": "P-82.2.5",
       "ruleCardIds": [
-        "en.p15.4.0"
+        "en.p82_2_5"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.4.1",
+      "id": "P-82.3.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        108,
-        109
+        850
       ],
-      "evidenceRecord": "P-15.4.1",
+      "evidenceRecord": "P-82.3.1",
       "ruleCardIds": [
-        "en.p15.4.1"
+        "en.p82_3_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.4.2",
+      "id": "P-82.3.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        108,
-        109
+        850
       ],
-      "evidenceRecord": "P-15.4.2",
+      "evidenceRecord": "P-82.3.2",
       "ruleCardIds": [
-        "en.p15.4.2"
+        "en.p82_3_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.4.3",
+      "id": "P-82.4.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        109,
-        110,
-        111
+        850
       ],
-      "evidenceRecord": "P-15.4.3",
+      "evidenceRecord": "P-82.4.1",
       "ruleCardIds": [
-        "en.p15.4.3"
+        "en.p82_4_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.5.1",
+      "id": "P-82.4.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        111
+        850,
+        858
       ],
-      "evidenceRecord": "P-15.5.1",
+      "evidenceRecord": "P-82.4.2",
       "ruleCardIds": [
-        "en.p15.5.1"
+        "en.p82_4_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.5.2",
+      "id": "P-82.5.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        111,
-        112,
-        113
+        851
       ],
-      "evidenceRecord": "P-15.5.2",
+      "evidenceRecord": "P-82.5.1",
       "ruleCardIds": [
-        "en.p15.5.2"
+        "en.p82_5_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.5.3",
+      "id": "P-82.5.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        111,
-        112,
-        113
+        852
       ],
-      "evidenceRecord": "P-15.5.3",
+      "evidenceRecord": "P-82.5.2",
       "ruleCardIds": [
-        "en.p15.5.3"
+        "en.p82_5_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.6.1",
+      "id": "P-82.6.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        113,
-        114,
-        115,
-        116
+        852,
+        853
       ],
-      "evidenceRecord": "P-15.6.1",
+      "evidenceRecord": "P-82.6.1",
       "ruleCardIds": [
-        "en.p15.6.1"
+        "en.p82_6_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.6.2",
+      "id": "P-82.6.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        116,
-        117
+        853
       ],
-      "evidenceRecord": "P-15.6.2",
+      "evidenceRecord": "P-82.6.2",
       "ruleCardIds": [
-        "en.p15.6.2"
+        "en.p82_6_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-15.6.3",
+      "id": "P-82.6.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        117
+        854
       ],
-      "evidenceRecord": "P-15.6.3",
+      "evidenceRecord": "P-82.6.3",
       "ruleCardIds": [
-        "en.p15.6.3"
+        "en.p82_6_3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-16.5.1",
+      "id": "P-82.6.4",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        125,
-        126,
-        127,
-        128,
-        129
+        855
       ],
-      "evidenceRecord": "P-16.5.1",
+      "evidenceRecord": "P-82.6.4",
       "ruleCardIds": [
-        "en.p16.5.1"
+        "en.p82_6_4"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "first-chapter-foundational-rule"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-20",
+      "id": "P-83.1.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        139
+        856
       ],
-      "evidenceRecord": "P-20",
+      "evidenceRecord": "P-83.1.1",
       "ruleCardIds": [
-        "en.p20"
+        "en.p83_1_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "parent-hydride-scope"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-22.2.7",
+      "id": "P-83.1.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        157,
-        158
+        856,
+        857
       ],
-      "evidenceRecord": "P-22.2.7",
+      "evidenceRecord": "P-83.1.2",
       "ruleCardIds": [
-        "en.p22.2.7"
+        "en.p83_1_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "heteromonocycle-lambda"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.1",
+      "id": "P-83.2.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        158,
-        159
+        858,
+        859
       ],
-      "evidenceRecord": "P-23.1",
+      "evidenceRecord": "P-83.2.1",
       "ruleCardIds": [
-        "en.p23.1"
+        "en.p83_2_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "polycycle-terminology"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.1",
+      "id": "P-83.2.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        159
+        859
       ],
-      "evidenceRecord": "P-23.2.1",
+      "evidenceRecord": "P-83.2.2",
       "ruleCardIds": [
-        "en.p23.2.1"
+        "en.p83_2_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "main-ring-selection"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.4",
+      "id": "P-83.3.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        160
+        860
       ],
-      "evidenceRecord": "P-23.2.4",
+      "evidenceRecord": "P-83.3.1",
       "ruleCardIds": [
-        "en.p23.2.4"
+        "en.p83_3_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "main-bridge-selection"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.5",
+      "id": "P-83.3.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        160,
-        161
+        860
       ],
-      "evidenceRecord": "P-23.2.5",
+      "evidenceRecord": "P-83.3.2",
       "ruleCardIds": [
-        "en.p23.2.5"
+        "en.p83_3_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "tricyclic-numbering"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.6.1",
+      "id": "P-83.3.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        161
+        860
       ],
-      "evidenceRecord": "P-23.2.6.1",
+      "evidenceRecord": "P-83.3.3",
       "ruleCardIds": [
-        "en.p23.2.6.1"
+        "en.p83_3_3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "von-baeyer-descriptor"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.6.2",
+      "id": "P-83.4.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        161,
-        162,
-        163
+        860
       ],
-      "evidenceRecord": "P-23.2.6.2",
+      "evidenceRecord": "P-83.4.1",
       "ruleCardIds": [
-        "en.p23.2.6.2"
+        "en.p83_4_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "bridge-selection-priority"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.6.3",
+      "id": "P-83.4.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        163,
-        164
+        860
       ],
-      "evidenceRecord": "P-23.2.6.3",
+      "evidenceRecord": "P-83.4.2",
       "ruleCardIds": [
-        "en.p23.2.6.3"
+        "en.p83_4_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "secondary-bridge-numbering"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.2.6.4",
+      "id": "P-83.4.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        164,
-        165
+        861
       ],
-      "evidenceRecord": "P-23.2.6.4",
+      "evidenceRecord": "P-83.4.3",
       "ruleCardIds": [
-        "en.p23.2.6.4"
+        "en.p83_4_3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "secondary-bridge-tie-break"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.5.3",
+      "id": "P-83.5.1",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        167,
-        168
+        861
       ],
-      "evidenceRecord": "P-23.5.3",
+      "evidenceRecord": "P-83.5.1",
       "ruleCardIds": [
-        "en.p23.5.3"
+        "en.p83_5_1"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "silasesqui-family"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-23.6.2",
+      "id": "P-83.5.2",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        168
+        861
       ],
-      "evidenceRecord": "P-23.6.2",
+      "evidenceRecord": "P-83.5.2",
       "ruleCardIds": [
-        "en.p23.6.2"
+        "en.p83_5_2"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "heteropolycycle-lambda-priority"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-24.0",
+      "id": "P-83.5.3",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        169
+        861
       ],
-      "evidenceRecord": "P-24.0",
+      "evidenceRecord": "P-83.5.3",
       "ruleCardIds": [
-        "en.p24.0"
+        "en.p83_5_3"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "spiro-scope"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
-      "id": "P-24.1",
+      "id": "P-84",
       "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        169,
-        170
+        861
       ],
-      "evidenceRecord": "P-24.1",
+      "evidenceRecord": "P-84",
       "ruleCardIds": [
-        "en.p24.1"
+        "en.p84"
       ],
       "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "spiro-terminology"
-    },
-    {
-      "id": "P-24.2.0",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        170
-      ],
-      "evidenceRecord": "P-24.2.0",
-      "ruleCardIds": [
-        "en.p24.2.0"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "polyspiro-topology"
-    },
-    {
-      "id": "P-24.8.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        187
-      ],
-      "evidenceRecord": "P-24.8.2",
-      "ruleCardIds": [
-        "en.p24.8.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "nonstandard-spirobi"
-    },
-    {
-      "id": "P-24.8.3",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        187,
-        188
-      ],
-      "evidenceRecord": "P-24.8.3",
-      "ruleCardIds": [
-        "en.p24.8.3"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "nonstandard-dispiroter"
-    },
-    {
-      "id": "P-24.8.4",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        188,
-        189
-      ],
-      "evidenceRecord": "P-24.8.4",
-      "ruleCardIds": [
-        "en.p24.8.4"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "different-component-nonstandard-monospiro"
-    },
-    {
-      "id": "P-24.8.5",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        189
-      ],
-      "evidenceRecord": "P-24.8.5",
-      "ruleCardIds": [
-        "en.p24.8.5"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unbranched-polyspiro-nonstandard"
-    },
-    {
-      "id": "P-24.8.6",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        189,
-        190
-      ],
-      "evidenceRecord": "P-24.8.6",
-      "ruleCardIds": [
-        "en.p24.8.6"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "branched-polyspiro-nonstandard"
-    },
-    {
-      "id": "P-46.1.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        421
-      ],
-      "evidenceRecord": "P-46.1.2",
-      "ruleCardIds": [
-        "en.pp46_1_2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-greater-skeletal-atoms"
-    },
-    {
-      "id": "P-32.1.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        335,
-        336,
-        337
-      ],
-      "evidenceRecord": "P-32.1.1",
-      "ruleCardIds": [
-        "en.pp32_1_1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "unsaturated-acyclic-substituent-free-valence-suffix"
-    },
-    {
-      "id": "P-46.1.11",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        423,
-        424
-      ],
-      "evidenceRecord": "P-46.1.11",
-      "ruleCardIds": [
-        "en.pp46_1_11"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-greatest-substituent-count"
-    },
-    {
-      "id": "P-46.1.13",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        425
-      ],
-      "evidenceRecord": "P-46.1.13",
-      "ruleCardIds": [
-        "en.pp46_1_13"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-alphabetically-earlier-substituent-locants"
-    },
-    {
-      "id": "P-46.1.9",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        423
-      ],
-      "evidenceRecord": "P-46.1.9",
-      "ruleCardIds": [
-        "en.pp46_1_9"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-multiple-bond-then-double-bond-locants"
-    },
-    {
-      "id": "P-41",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        355,
-        356,
-        357
-      ],
-      "evidenceRecord": "P-41",
-      "ruleCardIds": [
-        "en.pp41"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "compound-class-seniority-table-and-senior-atom-order"
-    },
-    {
-      "id": "P-44.4.1.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        396,
-        397
-      ],
-      "evidenceRecord": "P-44.4.1.2",
-      "ruleCardIds": [
-        "en.pp44_4_1_2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "parent-greater-double-bond-count"
-    },
-    {
-      "id": "P-44.1.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        369,
-        370,
-        371
-      ],
-      "evidenceRecord": "P-44.1.2",
-      "ruleCardIds": [
-        "en.pp44_1_2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "senior-parent-by-p41-senior-atom"
-    },
-    {
-      "id": "P-46.1.4",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        421,
-        422
-      ],
-      "evidenceRecord": "P-46.1.4",
-      "ruleCardIds": [
-        "en.pp46_1_4"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-multiple-then-double-bonds"
-    },
-    {
-      "id": "P-45.5.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        417,
-        418
-      ],
-      "evidenceRecord": "P-45.5.1",
-      "ruleCardIds": [
-        "en.pp45_5_1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "preferred-name-earlier-alphanumerical-order"
-    },
-    {
-      "id": "P-46.1.8",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        422,
-        423
-      ],
-      "evidenceRecord": "P-46.1.8",
-      "ruleCardIds": [
-        "en.pp46_1_8"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-free-valence-locants-yl-ylidene-ylidyne"
-    },
-    {
-      "id": "P-46.1.12",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        424,
-        425
-      ],
-      "evidenceRecord": "P-46.1.12",
-      "ruleCardIds": [
-        "en.pp46_1_12"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-lowest-substituent-locants"
-    },
-    {
-      "id": "P-57.1.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        462,
-        463
-      ],
-      "evidenceRecord": "P-57.1.1",
-      "ruleCardIds": [
-        "en.pp57_1_1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "parent-hydride-prefix-alkyl-alkanyl-methylene"
-    },
-    {
-      "id": "P-57.1.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        463
-      ],
-      "evidenceRecord": "P-57.1.2",
-      "ruleCardIds": [
-        "en.pp57_1_2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "retained-preferred-prefix-no-substitution"
+      "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     }
   ]
 }

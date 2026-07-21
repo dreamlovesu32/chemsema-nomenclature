@@ -165,8 +165,6 @@ def main():
     card_ids = existing_card_ids()
     strict_ids = evidence_ids()
     missing = [record for record in phase1 if record["id"] not in card_ids]
-    if len(missing) != 326:
-        raise SystemExit(f"expected 326 missing L2/L3 records, got {len(missing)}")
 
     records = [digest_record(record) for record in missing]
     out = {
@@ -193,6 +191,8 @@ def main():
 
     group_dir = ROOT / "coverage/digests"
     group_dir.mkdir(exist_ok=True)
+    for old in group_dir.glob("en-l2l3-*.json"):
+        old.unlink()
     for index in range(0, len(records), 20):
         group_no = index // 20 + 1
         group = records[index : index + 20]

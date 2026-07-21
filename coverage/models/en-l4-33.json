@@ -3,12 +3,12 @@
   "id": "en-l4-33",
   "records": [
     {
-      "id": "P-101.2.3",
+      "id": "P-103.3.5.3",
       "order": 641,
-      "title": "Numbering of parent structures",
+      "title": "Insertion of residues",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,25 +24,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_2_3.domain",
-            "kind": "locant-assignment",
-            "summary": "Treat P-101.2.3 as a natural-product-or-biochemical-class leaf concerning Numbering of parent structures. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_103_3_5_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-103.3.5.3 as a natural-product-or-biochemical-class leaf concerning Insertion of residues. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "assign-or-compare-locants",
-            "sourceSection": "P-101.2.3",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-103.3.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.2.3",
+            "sourceSection": "P-103.3.5.3",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.2.3",
+            "sourceSection": "P-103.3.5.3",
             "traceRequired": true
           }
         ],
@@ -60,7 +60,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-103",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -74,12 +74,12 @@
       }
     },
     {
-      "id": "P-101.2.4",
+      "id": "P-103.3.5.4",
       "order": 642,
-      "title": "Identification of individual rings",
+      "title": "Removal of residues",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -95,25 +95,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_2_4.domain",
+            "id": "p_103_3_5_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.2.4 as a natural-product-or-biochemical-class leaf concerning Identification of individual rings. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-103.3.5.4 as a natural-product-or-biochemical-class leaf concerning Removal of residues. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.2.4",
+            "sourceSection": "P-103.3.5.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.2.4",
+            "sourceSection": "P-103.3.5.4",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.2.4",
+            "sourceSection": "P-103.3.5.4",
             "traceRequired": true
           }
         ],
@@ -131,7 +131,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-103",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -145,46 +145,46 @@
       }
     },
     {
-      "id": "P-101.2.5",
+      "id": "P-103.3.6",
       "order": 643,
-      "title": "Atomic connector, terminal segment and bond connector",
+      "title": "Cyclic peptides",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
+      "family": "amino-acid-or-peptide",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
+          "family": "amino-acid-or-peptide",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_101_2_5.domain",
+            "id": "p_103_3_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.2.5 as a natural-product-or-biochemical-class leaf concerning Atomic connector, terminal segment and bond connector. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-103.3.6 as a amino-acid-or-peptide leaf concerning Cyclic peptides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.2.5",
+            "sourceSection": "P-103.3.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.2.5",
+            "sourceSection": "P-103.3.6",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.2.5",
+            "sourceSection": "P-103.3.6",
             "traceRequired": true
           }
         ],
@@ -202,7 +202,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-103",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -216,12 +216,12 @@
       }
     },
     {
-      "id": "P-101.2.6",
+      "id": "P-104.0",
       "order": 644,
-      "title": "Stereochemical configuration of parent structures",
+      "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -237,25 +237,167 @@
         },
         "predicates": [
           {
-            "id": "p_101_2_6.domain",
+            "id": "p_104_0.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-104.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-104.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-104.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-104.0",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-104",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-104.1",
+      "order": 645,
+      "title": "Definitions",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_104_1.domain",
+            "kind": "domain-definition",
+            "summary": "Treat P-104.1 as a natural-product-or-biochemical-class leaf concerning Definitions. The executable rule must define domain terms within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "define-domain-terms",
+            "sourceSection": "P-104.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-104.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-104.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-104",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-104.2.1",
+      "order": 646,
+      "title": "Stereoisomeric inositols",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_104_2_1.domain",
             "kind": "descriptor-assignment",
-            "summary": "Treat P-101.2.6 as a natural-product-or-biochemical-class leaf concerning Stereochemical configuration of parent structures. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-104.2.1 as a natural-product-or-biochemical-class leaf concerning Stereoisomeric inositols. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "encode-stereochemical-descriptor",
-            "sourceSection": "P-101.2.6",
+            "sourceSection": "P-104.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.2.6",
+            "sourceSection": "P-104.2.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.2.6",
+            "sourceSection": "P-104.2.1",
             "traceRequired": true
           }
         ],
@@ -273,7 +415,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-104",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -287,12 +429,154 @@
       }
     },
     {
-      "id": "P-101.2.7",
-      "order": 645,
-      "title": "Semisystematic names of recommended fundamental parent structures",
+      "id": "P-104.2.2",
+      "order": 647,
+      "title": "Cyclitols other than inositols",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "carbohydrate-or-cyclitol",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "carbohydrate-or-cyclitol",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_104_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-104.2.2 as a carbohydrate-or-cyclitol leaf concerning Cyclitols other than inositols. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-104.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-104.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-104.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-104",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-104.2.3",
+      "order": 648,
+      "title": "Numbering on cyclitols",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "carbohydrate-or-cyclitol",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "carbohydrate-or-cyclitol",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_104_2_3.domain",
+            "kind": "locant-assignment",
+            "summary": "Treat P-104.2.3 as a carbohydrate-or-cyclitol leaf concerning Numbering on cyclitols. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "assign-or-compare-locants",
+            "sourceSection": "P-104.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-104.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-104.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-104",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-104.3.1",
+      "order": 649,
+      "title": "Derivatives of inositols",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -308,25 +592,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_2_7.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.2.7 as a natural-product-or-biochemical-class leaf concerning Semisystematic names of recommended fundamental parent structures. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_104_3_1.domain",
+            "kind": "derivative-construction",
+            "summary": "Treat P-104.3.1 as a natural-product-or-biochemical-class leaf concerning Derivatives of inositols. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.2.7",
+            "kind": "derive-substituted-name",
+            "sourceSection": "P-104.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.2.7",
+            "sourceSection": "P-104.3.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.2.7",
+            "sourceSection": "P-104.3.1",
             "traceRequired": true
           }
         ],
@@ -344,7 +628,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-104",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -358,12 +642,83 @@
       }
     },
     {
-      "id": "P-101.3.0",
-      "order": 646,
+      "id": "P-104.3.2",
+      "order": 650,
+      "title": "Derivatives of cyclitols other than inositols",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "carbohydrate-or-cyclitol",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "carbohydrate-or-cyclitol",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_104_3_2.domain",
+            "kind": "derivative-construction",
+            "summary": "Treat P-104.3.2 as a carbohydrate-or-cyclitol leaf concerning Derivatives of cyclitols other than inositols. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "derive-substituted-name",
+            "sourceSection": "P-104.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-104.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-104.3.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-104",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-105.0",
+      "order": 651,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -379,25 +734,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_3_0.domain",
+            "id": "p_105_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-105.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.0",
+            "sourceSection": "P-105.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.3.0",
+            "sourceSection": "P-105.0",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.0",
+            "sourceSection": "P-105.0",
             "traceRequired": true
           }
         ],
@@ -415,7 +770,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-105",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -429,401 +784,46 @@
       }
     },
     {
-      "id": "P-101.3.1",
-      "order": 647,
-      "title": "Removal of skeletal atoms without affecting the number of rings",
-      "chapter": 10,
-      "sourcePdfPages": [
-        33
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_101_3_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.1 as a natural-product-or-biochemical-class leaf concerning Removal of skeletal atoms without affecting the number of rings. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-101.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-101",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-101.3.2",
-      "order": 648,
-      "title": "Addition of skeletal atoms without affecting the number of rings",
-      "chapter": 10,
-      "sourcePdfPages": [
-        33
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_101_3_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.2 as a natural-product-or-biochemical-class leaf concerning Addition of skeletal atoms without affecting the number of rings. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-101.3.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-101",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-101.3.3",
-      "order": 649,
-      "title": "Bond formation",
-      "chapter": 10,
-      "sourcePdfPages": [
-        33
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_101_3_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.3 as a natural-product-or-biochemical-class leaf concerning Bond formation. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-101.3.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-101",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-101.3.4",
-      "order": 650,
-      "title": "Bond cleavage",
-      "chapter": 10,
-      "sourcePdfPages": [
-        33
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_101_3_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.4 as a natural-product-or-biochemical-class leaf concerning Bond cleavage. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-101.3.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.4",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-101",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-101.3.5",
-      "order": 651,
-      "title": "Bond migration",
-      "chapter": 10,
-      "sourcePdfPages": [
-        33
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_101_3_5.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.5 as a natural-product-or-biochemical-class leaf concerning Bond migration. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.5",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-101.3.5",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.5",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-101",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-101.3.6",
+      "id": "P-105.1",
       "order": 652,
-      "title": "Removal of a terminal ring",
+      "title": "Retained Names of Nucleosides",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
+      "family": "nucleoside-or-nucleotide",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
+          "family": "nucleoside-or-nucleotide",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_101_3_6.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.6 as a natural-product-or-biochemical-class leaf concerning Removal of a terminal ring. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_105_1.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Treat P-105.1 as a nucleoside-or-nucleotide leaf concerning Retained Names of Nucleosides. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.6",
+            "kind": "select-retained-name",
+            "sourceSection": "P-105.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.3.6",
+            "sourceSection": "P-105.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.6",
+            "sourceSection": "P-105.1",
             "traceRequired": true
           }
         ],
@@ -841,7 +841,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-105",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -855,46 +855,46 @@
       }
     },
     {
-      "id": "P-101.3.7",
+      "id": "P-105.2.1",
       "order": 653,
-      "title": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’",
+      "title": "Substitution of nucleosides",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
+      "family": "nucleoside-or-nucleotide",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
+          "family": "nucleoside-or-nucleotide",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_101_3_7.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.3.7 as a natural-product-or-biochemical-class leaf concerning Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_105_2_1.domain",
+            "kind": "derivative-construction",
+            "summary": "Treat P-105.2.1 as a nucleoside-or-nucleotide leaf concerning Substitution of nucleosides. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.3.7",
+            "kind": "derive-substituted-name",
+            "sourceSection": "P-105.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.3.7",
+            "sourceSection": "P-105.2.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.3.7",
+            "sourceSection": "P-105.2.1",
             "traceRequired": true
           }
         ],
@@ -912,7 +912,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-105",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -926,12 +926,12 @@
       }
     },
     {
-      "id": "P-101.4.1",
+      "id": "P-105.2.2",
       "order": 654,
-      "title": "General methodology",
+      "title": "Nomenclature when a higher priority characteristic group is present",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        35
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -947,25 +947,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_4_1.domain",
+            "id": "p_105_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.4.1 as a natural-product-or-biochemical-class leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-105.2.2 as a natural-product-or-biochemical-class leaf concerning Nomenclature when a higher priority characteristic group is present. The executable rule must apply priority chain within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.4.1",
+            "kind": "apply-priority-chain",
+            "sourceSection": "P-105.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.4.1",
+            "sourceSection": "P-105.2.2",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.4.1",
+            "sourceSection": "P-105.2.2",
             "traceRequired": true
           }
         ],
@@ -983,7 +983,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-105",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -997,12 +997,12 @@
       }
     },
     {
-      "id": "P-101.4.2",
+      "id": "P-106.0",
       "order": 655,
-      "title": "Skeletal replacement of carbon atoms by heteroatoms",
+      "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        36
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1018,25 +1018,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_4_2.domain",
+            "id": "p_106_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.4.2 as a natural-product-or-biochemical-class leaf concerning Skeletal replacement of carbon atoms by heteroatoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-106.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.4.2",
+            "sourceSection": "P-106.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.4.2",
+            "sourceSection": "P-106.0",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.4.2",
+            "sourceSection": "P-106.0",
             "traceRequired": true
           }
         ],
@@ -1054,7 +1054,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-106",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -1068,12 +1068,12 @@
       }
     },
     {
-      "id": "P-101.4.3",
+      "id": "P-106.1",
       "order": 656,
-      "title": "Skeletal replacement of heteroatoms by carbon atoms",
+      "title": "Retained Names",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        36
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1089,25 +1089,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_4_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.4.3 as a natural-product-or-biochemical-class leaf concerning Skeletal replacement of heteroatoms by carbon atoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_106_1.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Treat P-106.1 as a natural-product-or-biochemical-class leaf concerning Retained Names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.4.3",
+            "kind": "select-retained-name",
+            "sourceSection": "P-106.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.4.3",
+            "sourceSection": "P-106.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.4.3",
+            "sourceSection": "P-106.1",
             "traceRequired": true
           }
         ],
@@ -1125,7 +1125,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-106",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -1139,46 +1139,46 @@
       }
     },
     {
-      "id": "P-101.4.4",
+      "id": "P-106.2",
       "order": 657,
-      "title": "Skeketal replacement of heteroatoms by other heteroatoms",
+      "title": "Nucleoside Diphosphates and Triphosphates",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        36
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
+      "family": "nucleoside-or-nucleotide",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
+          "family": "nucleoside-or-nucleotide",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_101_4_4.domain",
+            "id": "p_106_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.4.4 as a natural-product-or-biochemical-class leaf concerning Skeketal replacement of heteroatoms by other heteroatoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-106.2 as a nucleoside-or-nucleotide leaf concerning Nucleoside Diphosphates and Triphosphates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.4.4",
+            "sourceSection": "P-106.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.4.4",
+            "sourceSection": "P-106.2",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.4.4",
+            "sourceSection": "P-106.2",
             "traceRequired": true
           }
         ],
@@ -1196,7 +1196,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-106",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -1210,46 +1210,46 @@
       }
     },
     {
-      "id": "P-101.4.5",
+      "id": "P-106.3.1",
       "order": 658,
-      "title": "Indicated hydrogen",
+      "title": "Nucleotides having retained names",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        36
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
+      "family": "nucleoside-or-nucleotide",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
+          "family": "nucleoside-or-nucleotide",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_101_4_5.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-101.4.5 as a natural-product-or-biochemical-class leaf concerning Indicated hydrogen. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_106_3_1.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Treat P-106.3.1 as a nucleoside-or-nucleotide leaf concerning Nucleotides having retained names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.4.5",
+            "kind": "select-retained-name",
+            "sourceSection": "P-106.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.4.5",
+            "sourceSection": "P-106.3.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.4.5",
+            "sourceSection": "P-106.3.1",
             "traceRequired": true
           }
         ],
@@ -1267,7 +1267,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-106",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -1281,46 +1281,46 @@
       }
     },
     {
-      "id": "P-101.5.1",
+      "id": "P-106.3.2",
       "order": 659,
-      "title": "Mancude rings and ring systems incorporated by fusion nomenclature",
+      "title": "Analogues of nucleoside di- and polyphosphates",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        36
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
+      "family": "nucleoside-or-nucleotide",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
+          "family": "nucleoside-or-nucleotide",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_101_5_1.domain",
+            "id": "p_106_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.5.1 as a natural-product-or-biochemical-class leaf concerning Mancude rings and ring systems incorporated by fusion nomenclature. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-106.3.2 as a nucleoside-or-nucleotide leaf concerning Analogues of nucleoside di- and polyphosphates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.5.1",
+            "sourceSection": "P-106.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.5.1",
+            "sourceSection": "P-106.3.2",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.5.1",
+            "sourceSection": "P-106.3.2",
             "traceRequired": true
           }
         ],
@@ -1338,7 +1338,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-106",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],
@@ -1352,12 +1352,12 @@
       }
     },
     {
-      "id": "P-101.5.2",
+      "id": "P-106.3.3",
       "order": 660,
-      "title": "Rings and ring systems incorporated by bridged fused ring nomenclature",
+      "title": "Nomenclature when a higher priority characteristic group is present",
       "chapter": 10,
       "sourcePdfPages": [
-        33
+        36
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1373,25 +1373,25 @@
         },
         "predicates": [
           {
-            "id": "p_101_5_2.domain",
+            "id": "p_106_3_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-101.5.2 as a natural-product-or-biochemical-class leaf concerning Rings and ring systems incorporated by bridged fused ring nomenclature. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-106.3.3 as a natural-product-or-biochemical-class leaf concerning Nomenclature when a higher priority characteristic group is present. The executable rule must apply priority chain within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-101.5.2",
+            "kind": "apply-priority-chain",
+            "sourceSection": "P-106.3.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-101.5.2",
+            "sourceSection": "P-106.3.3",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-101.5.2",
+            "sourceSection": "P-106.3.3",
             "traceRequired": true
           }
         ],
@@ -1409,7 +1409,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-101",
+        "P-106",
         "base-organic-name-generated-before-modification",
         "retained-parent-or-biochemical-class-domain"
       ],

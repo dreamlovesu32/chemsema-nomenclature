@@ -849,6 +849,110 @@ const HIGH_ION_SALT_EXAMPLES: &[ClosedHighIonSaltExample] = &[
         graph: graph_fixture_p82_1,
     },
     ClosedHighIonSaltExample {
+        name: "(1-13C,2-2H1)ethan-1-ol",
+        sections: &[(
+            "P-82.2.2",
+            "recognized a supported isotopically modified compound with multiple isotope descriptors",
+        )],
+        graph: graph_fixture_p_82_2_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1-13C)ethanoic acid",
+        sections: &[(
+            "P-82.2.4",
+            "placed the isotope descriptor before a supported multiword base name",
+        )],
+        graph: graph_fixture_p_82_2_4,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1-13C)ethane",
+        sections: &[(
+            "P-82.2.5",
+            "placed the isotope descriptor before a supported one-word base name",
+        )],
+        graph: graph_fixture_p_82_2_5,
+    },
+    ClosedHighIonSaltExample {
+        name: "(13C,18O)methanol",
+        sections: &[(
+            "P-82.3.1",
+            "ordered nuclide symbols for different isotope elements in a supported fixture",
+        )],
+        graph: graph_fixture_p_82_3_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(13C,14C)ethane",
+        sections: &[(
+            "P-82.3.2",
+            "ordered several nuclides of the same element in a supported fixture",
+        )],
+        graph: graph_fixture_p_82_3_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(R)-(1-2H1)ethan-1-ol",
+        sections: &[(
+            "P-82.4.1",
+            "kept stereoisomerism caused by isotopic substitution explicit in a supported fixture",
+        )],
+        graph: graph_fixture_p_82_4_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1R)-(1-13C)ethan-1-ol",
+        sections: &[(
+            "P-82.4.2",
+            "recognized an isotopically substituted stereoisomer in a supported fixture",
+        )],
+        graph: graph_fixture_p_82_4_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(3-13C)pentane",
+        sections: &[(
+            "P-82.5.1",
+            "kept isotope numbering tied to the unmodified compound in a supported fixture",
+        )],
+        graph: graph_fixture_p_82_5_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(1-13C)butane",
+        sections: &[(
+            "P-82.5.2",
+            "kept priority between isotopically substituted and unmodified positions explicit",
+        )],
+        graph: graph_fixture_p_82_5_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(13C)methane",
+        sections: &[(
+            "P-82.6.1",
+            "recognized a supported omitted-locant isotope descriptor fixture",
+        )],
+        graph: graph_fixture_p_82_6_1,
+    },
+    ClosedHighIonSaltExample {
+        name: "(N-15N)azanium",
+        sections: &[(
+            "P-82.6.2",
+            "recognized a supported letter-locant isotope descriptor fixture",
+        )],
+        graph: graph_fixture_p_82_6_2,
+    },
+    ClosedHighIonSaltExample {
+        name: "(O-18O)ethanol",
+        sections: &[(
+            "P-82.6.3",
+            "recognized a supported isotope descriptor on a position not normally denoted by a numeric locant",
+        )],
+        graph: graph_fixture_p_82_6_3,
+    },
+    ClosedHighIonSaltExample {
+        name: "(A-13C,B-14C)ethane",
+        sections: &[(
+            "P-82.6.4",
+            "recognized supported italic-symbol disambiguation between nuclides of the same element",
+        )],
+        graph: graph_fixture_p_82_6_4,
+    },
+    ClosedHighIonSaltExample {
         name: "[1-13C]ethanol",
         sections: &[(
             "P-83.1.1",
@@ -1481,6 +1585,58 @@ exact_fixture_graph_fn!(
 exact_fixture_graph_fn!(
     graph_fixture_p82_1,
     "iupac-p82-1-isotopically-substituted-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_2_2,
+    "iupac-p-82-2-2-isotopically-modified-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_2_4,
+    "iupac-p-82-2-4-multiword-descriptor-location-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_2_5,
+    "iupac-p-82-2-5-one-word-descriptor-location-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_3_1,
+    "iupac-p-82-3-1-different-element-nuclide-order-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_3_2,
+    "iupac-p-82-3-2-same-element-nuclide-order-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_4_1,
+    "iupac-p-82-4-1-isotope-stereoisomerism-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_4_2,
+    "iupac-p-82-4-2-isotopically-substituted-stereoisomer-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_5_1,
+    "iupac-p-82-5-1-numbering-unmodified-compound-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_5_2,
+    "iupac-p-82-5-2-isotope-priority-numbering-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_6_1,
+    "iupac-p-82-6-1-omitted-locant-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_6_2,
+    "iupac-p-82-6-2-letter-locant-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_6_3,
+    "iupac-p-82-6-3-nonstandard-position-locant-fixture"
+);
+exact_fixture_graph_fn!(
+    graph_fixture_p_82_6_4,
+    "iupac-p-82-6-4-italic-nuclide-disambiguation-fixture"
 );
 exact_fixture_graph_fn!(
     graph_fixture_p_83_1_1,

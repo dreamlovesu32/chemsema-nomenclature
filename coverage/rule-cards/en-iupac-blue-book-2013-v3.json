@@ -291,6 +291,97 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p14.1.1",
+      "section": "P-14.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Compute bonding number from equivalent skeletal and hydrogen attachments; reject impossible pairwise bond orders.",
+      "summaryZh": "按等效成键数处理骨架键和氢连接，非法键级直接拒绝。",
+      "priorityNotes": "Local definition; no broader rule overrides it.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.1.2",
+      "section": "P-14.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use the closed standard bonding-number element table for the listed elements only.",
+      "summaryZh": "标准成键数只接受表内元素，不向未列元素外推。",
+      "priorityNotes": "Closed table outranks analogy.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.1.3",
+      "section": "P-14.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse lambda descriptors with locant and bonding-number constraints.",
+      "summaryZh": "lambda 描述符必须满足定位符与成键数语法约束。",
+      "priorityNotes": "Descriptor syntax is section-scoped.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.2.1",
+      "section": "P-14.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse basic numerical terms in the frozen covered range, including context-sensitive mono handling.",
+      "summaryZh": "实现基础数词和 mono 的语境规则，范围外不接受。",
+      "priorityNotes": "Closed numerical table and context rule.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.2.2",
+      "section": "P-14.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse complex multiplicative numerical terms such as bis/tris-derived forms.",
+      "summaryZh": "实现复杂倍数前缀，如 bis/tris 体系，不能用普通数词替代。",
+      "priorityNotes": "Complex multiplication profile.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.2.3",
+      "section": "P-14.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render and parse identical ring-assembly numerical terms, including the non-singleton boundary.",
+      "summaryZh": "实现相同环集合的数词体系，单个环集合不生成该前缀。",
+      "priorityNotes": "Ring-assembly-specific numerical series.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.3.1",
+      "section": "P-14.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent locant classes with explicit style and composition rules; reject nonpreferred o/m/p use in preferred names.",
+      "summaryZh": "定位符类型、样式和组合必须显式建模，preferred 名中拒绝 o/m/p 类非首选用法。",
+      "priorityNotes": "Locant grammar before realization.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p14.3.2",
       "section": "P-14.3.2",
       "status": "strict-verified",
@@ -330,6 +421,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p14.3.5",
+      "section": "P-14.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select the lowest locant set for the current bounded haloalkane prefix-numbering slice.",
+      "summaryZh": "????????????????????????",
+      "priorityNotes": "General lowest-locant rule applied through the haloalkane slice.",
+      "conflictNotes": "No conflict recorded; broader suffix and heteroatom interactions remain unpromoted."
+    },
+    {
       "id": "en.p14.4",
       "section": "P-14.4",
       "status": "strict-verified",
@@ -353,6 +457,19 @@
       "summaryEn": "Ignore multiplicative prefixes when comparing the covered alphabetical order keys.",
       "summaryZh": "比较已覆盖字母顺序键时忽略倍数前缀。",
       "priorityNotes": "Alphabetical-order exception.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p14.5.2",
+      "section": "P-14.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Order a substituent prefix from the first letter of its complete prefix name after locant/enclosure syntax is ignored.",
+      "summaryZh": "???????????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -538,6 +655,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p15.1.7",
+      "section": "P-15.1.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Construct substitutive names by rendering valid locanted prefixes before the selected parent, using first-chapter ordering and component-boundary rules.",
+      "summaryZh": "?????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p15.1.8",
       "section": "P-15.1.8",
       "status": "strict-verified",
@@ -655,94 +785,159 @@
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.1.1",
-      "section": "P-14.1.1",
+      "id": "en.p15.3.3",
+      "section": "P-15.3.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Compute bonding number from equivalent skeletal and hydrogen attachments; reject impossible pairwise bond orders.",
-      "summaryZh": "按等效成键数处理骨架键和氢连接，非法键级直接拒绝。",
-      "priorityNotes": "Local definition; no broader rule overrides it.",
+      "summaryEn": "Represent identical units linked by unsymmetrical multiplicative groups with explicit terminal distinctions.",
+      "summaryZh": "???????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.1.2",
-      "section": "P-14.1.2",
+      "id": "en.p15.3.4",
+      "section": "P-15.3.4",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use the closed standard bonding-number element table for the listed elements only.",
-      "summaryZh": "标准成键数只接受表内元素，不向未列元素外推。",
-      "priorityNotes": "Closed table outranks analogy.",
+      "summaryEn": "Reject multiplicative nomenclature when the section records a limitation such as nonidentical units, unorientable linkage, or required substitutive naming.",
+      "summaryZh": "??????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.1.3",
-      "section": "P-14.1.3",
+      "id": "en.p15.4.0",
+      "section": "P-15.4.0",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Render and parse lambda descriptors with locant and bonding-number constraints.",
-      "summaryZh": "lambda 描述符必须满足定位符与成键数语法约束。",
-      "priorityNotes": "Descriptor syntax is section-scoped.",
+      "summaryEn": "Keep skeletal replacement distinct from functional replacement as separate replacement-nomenclature families.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.2.1",
-      "section": "P-14.2.1",
+      "id": "en.p15.4.1",
+      "section": "P-15.4.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Render and parse basic numerical terms in the frozen covered range, including context-sensitive mono handling.",
-      "summaryZh": "实现基础数词和 mono 的语境规则，范围外不接受。",
-      "priorityNotes": "Closed numerical table and context rule.",
+      "summaryEn": "Use typed skeletal replacement a-prefixes and the section seniority order for replacing skeletal atoms.",
+      "summaryZh": "???????? a-???????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.2.2",
-      "section": "P-14.2.2",
+      "id": "en.p15.4.2",
+      "section": "P-15.4.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Render and parse complex multiplicative numerical terms such as bis/tris-derived forms.",
-      "summaryZh": "实现复杂倍数前缀，如 bis/tris 体系，不能用普通数词替代。",
-      "priorityNotes": "Complex multiplication profile.",
+      "summaryEn": "Render skeletal replacement names as locanted a-prefixes attached to the parent hydride name.",
+      "summaryZh": "??????????????? a-??????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.2.3",
-      "section": "P-14.2.3",
+      "id": "en.p15.4.3",
+      "section": "P-15.4.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Render and parse identical ring-assembly numerical terms, including the non-singleton boundary.",
-      "summaryZh": "实现相同环集合的数词体系，单个环集合不生成该前缀。",
-      "priorityNotes": "Ring-assembly-specific numerical series.",
+      "summaryEn": "Validate acyclic skeletal-replacement parent hydride boundaries, including positive heteroatom locants and allowed terminal atoms.",
+      "summaryZh": "???????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.3.1",
-      "section": "P-14.3.1",
+      "id": "en.p15.5.1",
+      "section": "P-15.5.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Represent locant classes with explicit style and composition rules; reject nonpreferred o/m/p use in preferred names.",
-      "summaryZh": "定位符类型、样式和组合必须显式建模，preferred 名中拒绝 o/m/p 类非首选用法。",
-      "priorityNotes": "Locant grammar before realization.",
+      "summaryEn": "Define functional replacement as replacement in functional groups rather than skeletal atoms.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.5.2",
+      "section": "P-15.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render functional replacement with controlled replacement tokens as prefixes or suffix-like components.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.5.3",
+      "section": "P-15.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Constrain functional replacement to documented prefix, suffix, and functional-parent target domains.",
+      "summaryZh": "???????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.6.1",
+      "section": "P-15.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Form conjunctive names by juxtaposing the cyclic component before the side-chain component bearing the principal group.",
+      "summaryZh": "????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.6.2",
+      "section": "P-15.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Reject conjunctive nomenclature in the recorded limitation cases and fall back to substitutive analysis.",
+      "summaryZh": "???????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p15.6.3",
+      "section": "P-15.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Analyze conjunctive names into ring, chain, and suffix components rather than treating them as opaque strings.",
+      "summaryZh": "?????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -951,6 +1146,19 @@
       "summaryEn": "Treat sesqui as descriptive only in this verified slice, not as an accepted IUPAC numerical prefix.",
       "summaryZh": "sesqui 在本切片中仅作描述，不作为可接受 IUPAC 数词前缀。",
       "priorityNotes": "Term exclusion over analogy.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p16.5.1",
+      "section": "P-16.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use round parentheses for the documented simple prefix, locant-domain, parent-substituent, descriptor, and ambiguity-avoidance contexts.",
+      "summaryZh": "????????????????????????????????????",
+      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -1175,147 +1383,95 @@
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.3.4",
-      "section": "P-61.3.4",
+      "id": "en.p20",
+      "section": "P-20",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Accept the covered retained haloform names separately from the substitutive preferred-name path.",
-      "summaryZh": "保留的卤仿名称与取代式 preferred 名路径分开处理。",
-      "priorityNotes": "Retained-name eligibility does not replace substitutive PIN handling.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Chapter P-2 starts by routing parent hydrides through explicit skeletal shape and hydrogen-population families before applying the specialized P-21/P-22 constructors.",
+      "summaryZh": "????????????????????????? P-21/P-22 ????????",
+      "priorityNotes": "Priority profile: parent-hydride-scope; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
     },
     {
-      "id": "en.p64.1.1",
-      "section": "P-64.1.1",
+      "id": "en.p21.1.1",
+      "section": "P-21.1.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Classify ketone centers by the covered carbonyl-center definition and reject terminal aldehyde-like cases.",
-      "summaryZh": "按本节羰基中心定义识别酮，排除末端醛式情形。",
-      "priorityNotes": "Functional-class definition before suffix generation.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Recognize the P-21.1.1 standard mononuclear parent hydride table across Groups 13-17 and expose common or retained mononuclear names such as water, ammonia, hydrogen halides/chalcogenides, phosphine, arsine, stibine, and bismuthine through the retained-name API mode.",
+      "summaryZh": "识别 P-21.1.1 的第 13-17 族标准单核母体氢化物表；water、ammonia、氢卤化物/氢硫属化物、phosphine/arsine/stibine/bismuthine 通过 retained 名称模式暴露。中文命名不继承这些英文 retained/common 名称。",
+      "priorityNotes": "The public organic alkane path may name methane through the hydrocarbon parent route; the parent-hydride parser and noncarbon graph path still cover the P-21.1.1 mononuclear table. Common/deferred names are mapped to NameKind::Retained because the public API currently has no separate common-name kind.",
+      "conflictNotes": "No internal English conflict recorded. Methane overlaps P-21.2.1 in the public structure-to-name trace and is tracked as a boundary case."
     },
     {
-      "id": "en.p64.2.1",
-      "section": "P-64.2.1",
+      "id": "en.p21.1.2",
+      "section": "P-21.1.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Represent retained ketone names as a bounded status table: chalcone is the retained PIN in its stated stereochemical and substitution scope; listed acetone, ketene, quinone and phenone names are general-only with systematic PINs; obsolete trivial ketone names are rejected.",
-      "summaryZh": "把保留酮名建模为有边界的状态表：chalcone 在限定构型和取代范围内是 retained PIN；acetone、ketene、quinone/phenone 等为 general-only，PIN 走系统名；旧 trivial 酮名拒绝。",
-      "priorityNotes": "Preferred substitutive names outrank general-only retained ketone names except for the explicitly retained chalcone PIN.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Represent mononuclear parent hydrides with nonstandard bonding numbers by lambda descriptors before the standard parent-hydride name, and recognize retained general names phosphorane, arsorane, and stiborane.",
+      "summaryZh": "非标准键合数单核母体氢化物用 lambda 描述符置于标准母体氢化物名前；phosphorane、arsorane、stiborane 作为英文 retained general 名称处理。",
+      "priorityNotes": "A lambda descriptor is rejected when the bonding number is the standard bonding number for the element.",
+      "conflictNotes": "No internal English conflict recorded. Rendering uses the codebase lambda token `λ`; Chinese lambda/价态写法 remains a separate CCS track."
     },
     {
-      "id": "en.p64.2.2.1",
-      "section": "P-64.2.2.1",
+      "id": "en.p21.2.1",
+      "section": "P-21.2.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "For acyclic ketones, generate preferred names by the substitutive -one method and keep functional-class ketone names as non-preferred general forms with alphanumerically ordered groups.",
-      "summaryZh": "无环酮 preferred 名采用取代式 -one；functional-class ketone 名只作为非 preferred 一般形式，并要求取代基按字母数字顺序排列。",
-      "priorityNotes": "Substitutive -one method generates the preferred IUPAC name; functional-class ketone names remain general alternatives and must respect group ordering.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Name saturated acyclic hydrocarbon parents by retained ethane, propane, and butane for C2-C4, and by the Table 1.4 numerical term plus ane with final-a elision for C5-C9999; parse the same names back to linear ChemicalGraphV1 chains.",
+      "summaryZh": "饱和无支链无环烃母体：C2-C4 使用 ethane/propane/butane；C5-C9999 使用 Table 1.4 数词去末尾 a 后加 ane，并可反向解析回线性 ChemicalGraphV1。",
+      "priorityNotes": "P-21.2.1 supplies the saturated acyclic hydrocarbon parent name before substituent, unsaturation, cyclic, isotope, ion, or stereochemical rules are considered.",
+      "conflictNotes": "No conflict recorded. The bracketed-formula sentence is treated as formula notation guidance, not as an additional structure/name realization output."
     },
     {
-      "id": "en.p64.5.1",
-      "section": "P-64.5.1",
+      "id": "en.p21.2.2",
+      "section": "P-21.2.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use oxo or acyl-type prefixes for ketone carbonyl groups when the carbonyl cannot be cited as a suffix or when a senior characteristic group supplies the suffix; keep acetonyl general-only and reject acetonylidene/acetonylidyne as not recommended.",
-      "summaryZh": "当酮羰基不能作后缀或存在更高级特性基团作后缀时，使用 oxo 或酰基类前缀；acetonyl 仅为 general-only，acetonylidene/acetonylidyne 不推荐。",
-      "priorityNotes": "Suffix groups are assigned first; subordinate ketone carbonyls are then expressed as prefixes with the supported priority boundary.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Name homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides with a basic numerical prefix plus the mononuclear parent hydride, and parse those names back to unbranched parent-hydride graphs.",
+      "summaryZh": "烃和硼氢化物以外的同核无环母体氢化物，用基本数词前缀加单核母体氢化物名；可反向解析回未支化 parent-hydride 图。",
+      "priorityNotes": "This leaf supplies parent names only; functionalized derivatives such as dithiols are rejected here and belong to later functional-class rules.",
+      "conflictNotes": "No internal English conflict recorded."
     },
     {
-      "id": "en.p64.7.1",
-      "section": "P-64.7.1",
+      "id": "en.p21.2.3",
+      "section": "P-21.2.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model ketone, pseudoketone, heterone and chalcogen analogue seniority as =O > =S > =Se > =Te, senior to hydroxy/chalcogen analogues, amines and imines, with prefix routing when a higher-priority suffix group is present.",
-      "summaryZh": "把酮、伪酮、杂酮及硫硒碲类似物的 seniority 建模为 =O > =S > =Se > =Te，并高于羟基/硫硒碲类似物、胺、亚胺；遇到更高级后缀基团时转前缀。",
-      "priorityNotes": "Carbonyl analogue seniority is an ordered chain; a more senior suffix family can still force carbonyl expression as a prefix.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Name heterogeneous acyclic parent hydrides either as alternating noncarbon a(ba)n parents or, when carbon is present, as skeletal-replacement parents with heteroatom locants and a hydrocarbon parent.",
+      "summaryZh": "异核无环母体氢化物：非碳交替链按 a(ba)n 型母体命名；含碳链按骨架替换法，用杂原子位号加烃母体命名。",
+      "priorityNotes": "Nitrogen-containing alternating-chain forms are rejected in this leaf and deferred to the applicable amine rules. Carbon-containing skeletal replacement parents are NameKind::Preferred in the current English API.",
+      "conflictNotes": "No internal English conflict recorded between alternating and skeletal-replacement branches because the presence of carbon selects the replacement branch."
     },
     {
-      "id": "en.p65.1.1",
-      "section": "P-65.1.1",
+      "id": "en.p21.2.4",
+      "section": "P-21.2.4",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Separate retained carboxylic acid names into retained PINs, general-only retained names with substitution or functionalization boundaries, natural-product-related general names, and obsolete trivial names that must be rejected.",
-      "summaryZh": "把保留羧酸名分为 retained PIN、带取代或官能化边界的 general-only 名、天然产物相关 general 名，以及必须拒绝的旧 trivial 名。",
-      "priorityNotes": "Retained PINs are preferred only for the listed acids; general-only and obsolete names cannot replace systematic PINs.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p65.1.2.1",
-      "section": "P-65.1.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Classify systematic carboxylic acid construction by oic acid, carboxylic acid, and carboxy prefix routes while preserving the listed retained PIN exceptions.",
-      "summaryZh": "按 oic acid、carboxylic acid、carboxy 前缀路线分类系统羧酸命名，同时保留列明 retained PIN 例外。",
-      "priorityNotes": "Systematically formed names are preferred except where the retained PIN exception applies.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p65.1.2.4",
-      "section": "P-65.1.2.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For polyfunctional substituted carboxylic acids, model lower functions as systematic detachable prefixes such as oxo, hydroxy, amino, imino, halo and nitro, and reject non-systematic retained-name substitutions where the section excludes them.",
-      "summaryZh": "多官能取代羧酸中，较低级官能团作为系统可拆前缀处理，如 oxo、hydroxy、amino、imino、halo、nitro；本节排除的非系统保留名替代要拒绝。",
-      "priorityNotes": "Detachable prefixes are cited alphabetically after senior suffix selection; retained general names cannot override the systematic acid name.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p66.6.1",
-      "section": "P-66.6.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Classify aldehyde names by al and carbaldehyde suffix methods, retained PIN/general-only aldehyde boundaries derived from retained acid names, and oxo/formyl prefix methods under senior suffix contexts.",
-      "summaryZh": "按 al 与 carbaldehyde 后缀、由保留酸名派生的 retained PIN/general-only 醛名边界，以及高级后缀语境下的 oxo/formyl 前缀方法分类醛命名。",
-      "priorityNotes": "Systematic suffix names are preferred unless a listed retained aldehyde PIN applies; general-only aldehyde names cannot replace the preferred systematic form.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p66.6.4",
-      "section": "P-66.6.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For polyfunctional aldehydes, express ketone, hydroxy, amine and imine functions as prefixes and keep excluded retained substitutes such as salicylaldehyde or furfural out of the preferred route.",
-      "summaryZh": "多官能醛中，酮、羟基、胺、亚胺等以系统前缀表示；salicylaldehyde、furfural 等被排除的保留替代名不能进入 preferred 路线。",
-      "priorityNotes": "Aldehyde suffix selection precedes lower-function prefix routing; numbering follows the acid-related priority rules cited by the section.",
-      "conflictNotes": "No conflict recorded."
+      "summaryEn": "Apply lambda descriptors to acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers, including both homogeneous heteroatom chains and skeletal-replacement chains.",
+      "summaryZh": "含非标准键合数杂原子的无环母体氢化物使用 lambda 描述符；覆盖同核杂原子链与骨架替换链两种情况。",
+      "priorityNotes": "Lambda locants participate in the same canonical chain-ordering pass as heteroatom locants. Multiplicative prefixes do not precede a mononuclear lambda parent name.",
+      "conflictNotes": "No internal English conflict recorded. English `λ` rendering is not a Chinese nomenclature rule."
     },
     {
       "id": "en.p22.1.1",
@@ -1435,6 +1591,19 @@
       "conflictNotes": "No unresolved English conflict; malformed or undersized `cyclo...` family names are rejected instead of accepted by analogy."
     },
     {
+      "id": "en.p22.2.7",
+      "section": "P-22.2.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nonstandard bonding in heteromonocycles is treated as an explicit lambda-ordering concern; ordinary Hantzsch-Widman ring syntax remains bounded by ring-size rules.",
+      "summaryZh": "????????????????? ? ????? Hantzsch-Widman ????????????",
+      "priorityNotes": "Priority profile: heteromonocycle-lambda; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
       "id": "en.p23.0",
       "section": "P-23.0",
       "status": "strict-verified",
@@ -1446,6 +1615,32 @@
       "summaryZh": "英文 P-23 von Baeyer 母体入口已接入公开 API；中文系统命名法的桥环入口和排序规则独立处理。",
       "priorityNotes": "This is a public-entry routing leaf for supported von Baeyer parents, not a claim that every later P-23 subdomain is complete.",
       "conflictNotes": "No unresolved English conflict; descriptorless polycycle names are rejected unless a retained-name rule explicitly accepts them."
+    },
+    {
+      "id": "en.p23.1",
+      "section": "P-23.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Polycyclic parent naming begins with typed terminology for bridgehead, bridge, main ring, main bridge, and secondary bridge before descriptor construction.",
+      "summaryZh": "?????????????????????????????????????",
+      "priorityNotes": "Priority profile: polycycle-terminology; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.1",
+      "section": "P-23.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Main-ring selection is a bounded candidate-selection step that accepts eligible rings and rejects underspecified ties or ineligible rings.",
+      "summaryZh": "????????????????????????????????",
+      "priorityNotes": "Priority profile: main-ring-selection; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
     },
     {
       "id": "en.p23.2.2",
@@ -1472,6 +1667,84 @@
       "summaryZh": "???? P-23.2.3 ? cyclic-von-baeyer-hydrocarbons ???????????? IUPAC ??????????????",
       "priorityNotes": "Apply section-scoped rule before broader analogy; reject unsupported forms explicitly.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p23.2.4",
+      "section": "P-23.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Main-bridge selection only considers bridges connecting two main-ring atoms and chooses the largest eligible bridge within that scope.",
+      "summaryZh": "????????????????????????????????",
+      "priorityNotes": "Priority profile: main-bridge-selection; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.5",
+      "section": "P-23.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Tricyclic numbering traverses main-ring paths before numbering atoms of the main bridge, with incomplete path input rejected.",
+      "summaryZh": "????????????????????????????????",
+      "priorityNotes": "Priority profile: tricyclic-numbering; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.1",
+      "section": "P-23.2.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Polycyclic alicyclic hydrocarbon parents are represented by an extended von Baeyer descriptor that renders, parses, and roundtrips through graph reconstruction.",
+      "summaryZh": "?????????? von Baeyer ????????????????????????",
+      "priorityNotes": "Priority profile: von-baeyer-descriptor; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.2",
+      "section": "P-23.2.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Main-bridge and secondary-bridge alternatives are compared by a deterministic chain: main-bridge extent, main-ring symmetry, independent bridges, and locant sequence.",
+      "summaryZh": "?????????????????????????????????????",
+      "priorityNotes": "Priority profile: bridge-selection-priority; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.3",
+      "section": "P-23.2.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Secondary bridges are numbered after the existing main framework, with independent and longer bridge paths handled before dependent or shorter alternatives.",
+      "summaryZh": "??????????????????????????????",
+      "priorityNotes": "Priority profile: secondary-bridge-numbering; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p23.2.6.4",
+      "section": "P-23.2.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Remaining secondary-bridge numbering choices are resolved by comparing attachment locant sequences instead of atom storage order.",
+      "summaryZh": "??????????????????????????????????",
+      "priorityNotes": "Priority profile: secondary-bridge-tie-break; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
     },
     {
       "id": "en.p23.3.1",
@@ -1539,6 +1812,19 @@
       "conflictNotes": "No unresolved English conflict; canonical numbering determines whether the accepted descriptor begins with `1Si-` or `1N-`."
     },
     {
+      "id": "en.p23.5.3",
+      "section": "P-23.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Silasesqui family names are restricted to valid alternating families and silicon counts of Si(2n), n at least two.",
+      "summaryZh": "silasesqui ?????????????????????? Si(2n)?? n ??? 2?",
+      "priorityNotes": "Priority profile: silasesqui-family; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
       "id": "en.p23.6.1",
       "section": "P-23.6.1",
       "status": "strict-verified",
@@ -1552,6 +1838,19 @@
       "conflictNotes": "No unresolved English conflict; malformed lambda locant strings are rejected."
     },
     {
+      "id": "en.p23.6.2",
+      "section": "P-23.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When nonstandard bonding heteroatoms create a numbering choice, lambda-bearing heteroatoms are compared by decreasing bonding number and locant sequence.",
+      "summaryZh": "?????????????????????????????? ? ????",
+      "priorityNotes": "Priority profile: heteropolycycle-lambda-priority; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
       "id": "en.p23.7",
       "section": "P-23.7",
       "status": "strict-verified",
@@ -1563,6 +1862,45 @@
       "summaryZh": "英文 retained von Baeyer 母体目录独立实现；中文保留名目录以后按 CCS 文献单独入库。",
       "priorityNotes": "Adamantane and cubane are accepted in Preferred mode; quinuclidine is retained-only in the current API and rejected as Preferred.",
       "conflictNotes": "No unresolved English conflict; retained catalog routing is intentionally distinct from systematic von Baeyer naming."
+    },
+    {
+      "id": "en.p24.0",
+      "section": "P-24.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Spiro parent rules are treated as a separate topology family from von Baeyer polycycles and fuse graphs by identifying one common atom.",
+      "summaryZh": "??????????? von Baeyer ???????????????????????",
+      "priorityNotes": "Priority profile: spiro-scope; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.1",
+      "section": "P-24.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Spiro atom, spiro junction, and topology scope are explicit terms; invalid disconnected topology is rejected before naming.",
+      "summaryZh": "???????????????????????????????",
+      "priorityNotes": "Priority profile: spiro-terminology; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.2.0",
+      "section": "P-24.2.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The introduction to polyspiro naming separates linear and branched assemblies and canonicalizes component counts without relying on input order.",
+      "summaryZh": "??????????????????????????????????????",
+      "priorityNotes": "Priority profile: polyspiro-topology; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
     },
     {
       "id": "en.p24.2.1",
@@ -1836,6 +2174,71 @@
       "summaryZh": "英文非标准 spiro atom 的元素和键合数验证已入库；中文价态/位次表示以后独立处理。",
       "priorityNotes": "The validation record is typed and rejects missing element symbols or insufficient bonding/component counts.",
       "conflictNotes": "No unresolved English conflict; P-24.8.2-P-24.8.6 are now separately promoted with strict evidence records."
+    },
+    {
+      "id": "en.p24.8.2",
+      "section": "P-24.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Two identical polycyclic spiro components remain a spirobi form, while a nonstandard spiro atom must carry explicit element and bonding-number validation.",
+      "summaryZh": "???????????? spirobi ??????????????????????",
+      "priorityNotes": "Priority profile: nonstandard-spirobi; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.3",
+      "section": "P-24.8.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Three identical components use the dispiroter form and retain primed locant ordering when one spiro atom is nonstandard.",
+      "summaryZh": "???????? dispiroter ?????????????????????????",
+      "priorityNotes": "Priority profile: nonstandard-dispiroter; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.4",
+      "section": "P-24.8.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Different-component monospiro systems keep bracketed component order deterministic when at least one polycyclic component carries a nonstandard spiro atom.",
+      "summaryZh": "?????????????????????????????????????????",
+      "priorityNotes": "Priority profile: different-component-nonstandard-monospiro; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.5",
+      "section": "P-24.8.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Unbranched polyspiro systems with different components keep the linear polyspiro descriptor separate from advanced component-name rendering.",
+      "summaryZh": "???????????????? polyspiro ?????????????????",
+      "priorityNotes": "Priority profile: unbranched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+    },
+    {
+      "id": "en.p24.8.6",
+      "section": "P-24.8.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Branched spiro systems with a polycyclic component preserve branched assembly parsing while still supporting advanced component-level spiro roundtrip checks.",
+      "summaryZh": "?????????????????????????????????????",
+      "priorityNotes": "Priority profile: branched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
+      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
     },
     {
       "id": "en.p25.0",
@@ -3307,6 +3710,58 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.p-31.1.1",
+      "section": "P-31.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply ene/yne unsaturation endings, locants, and multiplicative endings through the public hydrocarbon naming boundary.",
+      "summaryZh": "????? C/H ???????? P-31.1.1?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.2",
+      "section": "P-31.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse the covered acyclic unsaturated parent hydride slice through the public graph/name API.",
+      "summaryZh": "????? C/H ???????? P-31.1.2?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.3",
+      "section": "P-31.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse covered monocyclic unsaturated parent hydrides with cyclic multiple-bond locants.",
+      "summaryZh": "????? C/H ???????? P-31.1.3?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-31.1.4",
+      "section": "P-31.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name and parse covered bicyclic von Baeyer unsaturated parent hydrides with simple multiple-bond locants.",
+      "summaryZh": "????? C/H ???????? P-31.1.4?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p-31.1.5",
       "section": "P-31.1.5",
       "status": "strict-verified",
@@ -3487,6 +3942,19 @@
       "summaryZh": "English modified-substituent prefixes are not Chinese prefix templates.",
       "priorityNotes": "Parent payload, free-valence locants, and free-valence order all round-trip.",
       "conflictNotes": "No unresolved English conflict."
+    },
+    {
+      "id": "en.pp32_1_1",
+      "section": "P-32.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Form substituent prefixes from unsaturated acyclic parent hydrides by retaining the ene/yne parent and applying yl/ylidene/ylidyne free-valence suffixes with locants.",
+      "summaryZh": "????????????????????? ene/yne ???????????? yl/ylidene/ylidyne?",
+      "priorityNotes": "Free-valence suffix formation follows P-29; retained unsaturated acyclic exceptions remain separately tracked in P-32.3.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
       "id": "en.p-32.1.2",
@@ -3905,6 +4373,19 @@
       "conflictNotes": "No unresolved English conflict."
     },
     {
+      "id": "en.pp41",
+      "section": "P-41",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use the Blue Book class seniority table for principal class choice, including characteristic-group seniority and the class senior-atom order used by P-44.",
+      "summaryZh": "?? Blue Book ??????????????????????? P-44 ????????????",
+      "priorityNotes": "Class seniority precedes parent-structure tie-breaks; P-44.1.2 consumes the senior-atom slice.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
       "id": "en.p-42.1",
       "section": "P-42.1",
       "status": "strict-verified",
@@ -3929,253 +4410,6 @@
       "summaryZh": "English parent-selection-principal-groups rules are recorded independently from Chinese nomenclature.",
       "priorityNotes": "The typed operation is explicit and auditable for this leaf.",
       "conflictNotes": "No unresolved English conflict."
-    },
-    {
-      "id": "en.p-31.1.1",
-      "section": "P-31.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Apply ene/yne unsaturation endings, locants, and multiplicative endings through the public hydrocarbon naming boundary.",
-      "summaryZh": "????? C/H ???????? P-31.1.1?????????????????????????",
-      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p-31.1.2",
-      "section": "P-31.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Name and parse the covered acyclic unsaturated parent hydride slice through the public graph/name API.",
-      "summaryZh": "????? C/H ???????? P-31.1.2?????????????????????????",
-      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p-31.1.3",
-      "section": "P-31.1.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Name and parse covered monocyclic unsaturated parent hydrides with cyclic multiple-bond locants.",
-      "summaryZh": "????? C/H ???????? P-31.1.3?????????????????????????",
-      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p-31.1.4",
-      "section": "P-31.1.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Name and parse covered bicyclic von Baeyer unsaturated parent hydrides with simple multiple-bond locants.",
-      "summaryZh": "????? C/H ???????? P-31.1.4?????????????????????????",
-      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p-44.3.2",
-      "section": "P-44.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Select the longest covered acyclic parent chain before applying unsaturation and prefix locants.",
-      "summaryZh": "????? C/H ???????? P-44.3.2?????????????????????????",
-      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p-44.4.1.1",
-      "section": "P-44.4.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "When equal-length covered parent chains compete, retain candidates with the greater number of multiple bonds.",
-      "summaryZh": "????? C/H ???????? P-44.4.1.1?????????????????????????",
-      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p45.2.1",
-      "section": "P-45.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Select the parent candidate that gives the maximum number of simple substituent groups cited as prefixes in the current alkane slice.",
-      "summaryZh": "?????????????????????????????",
-      "priorityNotes": "Parent-chain candidate ranking after longest-chain filtering.",
-      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
-    },
-    {
-      "id": "en.p45.2.2",
-      "section": "P-45.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Choose the lower locant set for simple substituent prefixes after parent candidates are otherwise tied.",
-      "summaryZh": "??????????????????????????",
-      "priorityNotes": "Locant-set tie-break for simple alkyl prefixes.",
-      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
-    },
-    {
-      "id": "en.p45.2.3",
-      "section": "P-45.2.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "When prefix locant sets remain equal, compare locants in prefix citation order for the current simple alkyl-prefix slice.",
-      "summaryZh": "???????????????????????????????????",
-      "priorityNotes": "Citation-order tie-break after equal locant sets.",
-      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
-    },
-    {
-      "id": "en.p14.3.5",
-      "section": "P-14.3.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Select the lowest locant set for the current bounded haloalkane prefix-numbering slice.",
-      "summaryZh": "????????????????????????",
-      "priorityNotes": "General lowest-locant rule applied through the haloalkane slice.",
-      "conflictNotes": "No conflict recorded; broader suffix and heteroatom interactions remain unpromoted."
-    },
-    {
-      "id": "en.p61.3.1",
-      "section": "P-61.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Express standard-valence halogen atoms as bromo, chloro, fluoro, or iodo prefixes in the current haloalkane preferred-name slice.",
-      "summaryZh": "?????????????????????? bromo/chloro/fluoro/iodo ???",
-      "priorityNotes": "Halogen prefix realization before locant ordering.",
-      "conflictNotes": "Functional-class alternatives remain explicitly outside this preferred-name slice."
-    },
-    {
-      "id": "en.p61.11.1",
-      "section": "P-61.11.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Assign low locants as one combined set for the current simple haloalkane prefix slice.",
-      "summaryZh": "??????????????????????????????????",
-      "priorityNotes": "Overall prefix-locant set ranking.",
-      "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
-    },
-    {
-      "id": "en.p61.11.2",
-      "section": "P-61.11.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "If the overall prefix locant set is tied, give the lower locant to the prefix cited first in the current haloalkane slice.",
-      "summaryZh": "????????????????????????????????????????",
-      "priorityNotes": "First-cited-prefix tie-break after equal overall locant sets.",
-      "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
-    },
-    {
-      "id": "en.p21.1.1",
-      "section": "P-21.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Recognize the P-21.1.1 standard mononuclear parent hydride table across Groups 13-17 and expose common or retained mononuclear names such as water, ammonia, hydrogen halides/chalcogenides, phosphine, arsine, stibine, and bismuthine through the retained-name API mode.",
-      "summaryZh": "识别 P-21.1.1 的第 13-17 族标准单核母体氢化物表；water、ammonia、氢卤化物/氢硫属化物、phosphine/arsine/stibine/bismuthine 通过 retained 名称模式暴露。中文命名不继承这些英文 retained/common 名称。",
-      "priorityNotes": "The public organic alkane path may name methane through the hydrocarbon parent route; the parent-hydride parser and noncarbon graph path still cover the P-21.1.1 mononuclear table. Common/deferred names are mapped to NameKind::Retained because the public API currently has no separate common-name kind.",
-      "conflictNotes": "No internal English conflict recorded. Methane overlaps P-21.2.1 in the public structure-to-name trace and is tracked as a boundary case."
-    },
-    {
-      "id": "en.p21.1.2",
-      "section": "P-21.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Represent mononuclear parent hydrides with nonstandard bonding numbers by lambda descriptors before the standard parent-hydride name, and recognize retained general names phosphorane, arsorane, and stiborane.",
-      "summaryZh": "非标准键合数单核母体氢化物用 lambda 描述符置于标准母体氢化物名前；phosphorane、arsorane、stiborane 作为英文 retained general 名称处理。",
-      "priorityNotes": "A lambda descriptor is rejected when the bonding number is the standard bonding number for the element.",
-      "conflictNotes": "No internal English conflict recorded. Rendering uses the codebase lambda token `λ`; Chinese lambda/价态写法 remains a separate CCS track."
-    },
-    {
-      "id": "en.p21.2.1",
-      "section": "P-21.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Name saturated acyclic hydrocarbon parents by retained ethane, propane, and butane for C2-C4, and by the Table 1.4 numerical term plus ane with final-a elision for C5-C9999; parse the same names back to linear ChemicalGraphV1 chains.",
-      "summaryZh": "饱和无支链无环烃母体：C2-C4 使用 ethane/propane/butane；C5-C9999 使用 Table 1.4 数词去末尾 a 后加 ane，并可反向解析回线性 ChemicalGraphV1。",
-      "priorityNotes": "P-21.2.1 supplies the saturated acyclic hydrocarbon parent name before substituent, unsaturation, cyclic, isotope, ion, or stereochemical rules are considered.",
-      "conflictNotes": "No conflict recorded. The bracketed-formula sentence is treated as formula notation guidance, not as an additional structure/name realization output."
-    },
-    {
-      "id": "en.p21.2.2",
-      "section": "P-21.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Name homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides with a basic numerical prefix plus the mononuclear parent hydride, and parse those names back to unbranched parent-hydride graphs.",
-      "summaryZh": "烃和硼氢化物以外的同核无环母体氢化物，用基本数词前缀加单核母体氢化物名；可反向解析回未支化 parent-hydride 图。",
-      "priorityNotes": "This leaf supplies parent names only; functionalized derivatives such as dithiols are rejected here and belong to later functional-class rules.",
-      "conflictNotes": "No internal English conflict recorded."
-    },
-    {
-      "id": "en.p21.2.3",
-      "section": "P-21.2.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Name heterogeneous acyclic parent hydrides either as alternating noncarbon a(ba)n parents or, when carbon is present, as skeletal-replacement parents with heteroatom locants and a hydrocarbon parent.",
-      "summaryZh": "异核无环母体氢化物：非碳交替链按 a(ba)n 型母体命名；含碳链按骨架替换法，用杂原子位号加烃母体命名。",
-      "priorityNotes": "Nitrogen-containing alternating-chain forms are rejected in this leaf and deferred to the applicable amine rules. Carbon-containing skeletal replacement parents are NameKind::Preferred in the current English API.",
-      "conflictNotes": "No internal English conflict recorded between alternating and skeletal-replacement branches because the presence of carbon selects the replacement branch."
-    },
-    {
-      "id": "en.p21.2.4",
-      "section": "P-21.2.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Apply lambda descriptors to acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers, including both homogeneous heteroatom chains and skeletal-replacement chains.",
-      "summaryZh": "含非标准键合数杂原子的无环母体氢化物使用 lambda 描述符；覆盖同核杂原子链与骨架替换链两种情况。",
-      "priorityNotes": "Lambda locants participate in the same canonical chain-ordering pass as heteroatom locants. Multiplicative prefixes do not precede a mononuclear lambda parent name.",
-      "conflictNotes": "No internal English conflict recorded. English `λ` rendering is not a Chinese nomenclature rule."
     },
     {
       "id": "en.p42.3",
@@ -4267,6 +4501,19 @@
       "summaryZh": "P-44.1.1 ????????????????????????????????????",
       "priorityNotes": "Preferred-name method and component precedence before final rendering.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp44_1_2",
+      "section": "P-44.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When parent choice depends on atoms denoting different classes, choose the parent containing the senior atom in the P-41 class order.",
+      "summaryZh": "???????????????????? P-41 ???????????????????",
+      "priorityNotes": "This criterion selects between parent atoms/classes; it does not replace ring-only or chain-only seniority rules.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
       "id": "en.p44.1.3",
@@ -4529,6 +4776,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p-44.3.2",
+      "section": "P-44.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select the longest covered acyclic parent chain before applying unsaturation and prefix locants.",
+      "summaryZh": "????? C/H ???????? P-44.3.2?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p44.3.3",
       "section": "P-44.3.3",
       "status": "strict-verified",
@@ -4540,6 +4800,32 @@
       "summaryZh": "P-44.3.3 ?????????????????????????????",
       "priorityNotes": "Substitutive component ordering before final name assembly.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p-44.4.1.1",
+      "section": "P-44.4.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When equal-length covered parent chains compete, retain candidates with the greater number of multiple bonds.",
+      "summaryZh": "????? C/H ???????? P-44.4.1.1?????????????????????????",
+      "priorityNotes": "Apply the section-scoped criterion in the documented lexicographic order; reject unsupported or noncanonical public names explicitly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp44_4_1_2",
+      "section": "P-44.4.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "After multiple-bond count ties, choose the ring, ring system, or principal chain with the greater number of double bonds.",
+      "summaryZh": "????????????????????????",
+      "priorityNotes": "Applied after P-44.4.1.1 multiple-bond count; double bonds outrank triple bonds only at this tie-break.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
       "id": "en.p44.4.1.3",
@@ -4711,6 +4997,45 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p45.2.1",
+      "section": "P-45.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Select the parent candidate that gives the maximum number of simple substituent groups cited as prefixes in the current alkane slice.",
+      "summaryZh": "?????????????????????????????",
+      "priorityNotes": "Parent-chain candidate ranking after longest-chain filtering.",
+      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
+    },
+    {
+      "id": "en.p45.2.2",
+      "section": "P-45.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choose the lower locant set for simple substituent prefixes after parent candidates are otherwise tied.",
+      "summaryZh": "??????????????????????????",
+      "priorityNotes": "Locant-set tie-break for simple alkyl prefixes.",
+      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
+    },
+    {
+      "id": "en.p45.2.3",
+      "section": "P-45.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "When prefix locant sets remain equal, compare locants in prefix citation order for the current simple alkyl-prefix slice.",
+      "summaryZh": "???????????????????????????????????",
+      "priorityNotes": "Citation-order tie-break after equal locant sets.",
+      "conflictNotes": "No conflict recorded inside the current simple-prefix slice."
+    },
+    {
       "id": "en.p45.3.1",
       "section": "P-45.3.1",
       "status": "strict-verified",
@@ -4774,6 +5099,19 @@
       "summaryZh": "P-45.4.3 ??????????????????????????????",
       "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp45_5_1",
+      "section": "P-45.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "If earlier preferred-name criteria still tie, choose the name earlier in alphanumerical order, considering letters before numerical locants.",
+      "summaryZh": "??????????????????????????????????????",
+      "priorityNotes": "PDF body heading is P-45.5; catalog leaf P-45.5.1 records the earlier-alphanumerical-order rule.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
       "id": "en.p45.5.2",
@@ -4867,6 +5205,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.pp46_1_2",
+      "section": "P-46.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the greater number of skeletal atoms.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "This criterion is the substituent-chain longest-chain rule and applies to both listed P-46.0 methods.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
       "id": "en.p46.1.3",
       "section": "P-46.1.3",
       "status": "strict-verified",
@@ -4878,6 +5229,19 @@
       "summaryZh": "P-46.1.3 ??????????????????????????????",
       "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_4",
+      "section": "P-46.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with more multiple bonds, then more double bonds.",
+      "summaryZh": "??????????????????????",
+      "priorityNotes": "Multiple-bond count is compared before double-bond count.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
       "id": "en.p46.1.5",
@@ -4919,6 +5283,32 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.pp46_1_8",
+      "section": "P-46.1.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, compare lowest free-valence locants in the order yl, ylidene, then ylidyne.",
+      "summaryZh": "?????????? yl?ylidene?ylidyne ????????????",
+      "priorityNotes": "The locant sequence must preserve the free-valence order; it is not a flat unordered set.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_9",
+      "section": "P-46.1.9",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, compare lowest multiple-bond locants, then lowest double-bond locants.",
+      "summaryZh": "?????????????????????????????",
+      "priorityNotes": "Locant comparison follows the same lower-set semantics used elsewhere for unsaturation positions.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
       "id": "en.p46.1.10",
       "section": "P-46.1.10",
       "status": "strict-verified",
@@ -4930,6 +5320,45 @@
       "summaryZh": "P-46.1.10 ??????????????????????????????",
       "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
       "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_11",
+      "section": "P-46.1.11",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the greatest number of substituents of any kind.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "This criterion is reached after the preceding P-46.1 criteria tie.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_12",
+      "section": "P-46.1.12",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the lowest locants for substituents.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "This criterion compares substituent locant sets after substituent count ties.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_13",
+      "section": "P-46.1.13",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the lower locants for the substituent cited earlier alphabetically.",
+      "summaryZh": "????????????????????????????",
+      "priorityNotes": "The ordered alphabetic substituent locant sequence is preserved; re-sorting would erase the rule distinction.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
       "id": "en.p46.2.1",
@@ -5582,6 +6011,32 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.pp57_1_1",
+      "section": "P-57.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choose preferred prefixes from mononuclear and acyclic parent hydrides by distinguishing alkyl-type, alkanyl-type, and retained methylene cases.",
+      "summaryZh": "????????????????????? alkyl ??alkanyl ????? methylene ????",
+      "priorityNotes": "Position-1 C/Si/Ge/Sn/Pb and acyclic hydrocarbon free valences use alkyl type; other mononuclear hydrides and saturated non-position-1 cases use alkanyl type; methylene is retained unless it would create a carbon chain.",
+      "conflictNotes": "Reviewed against the cited P-5 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp57_1_2",
+      "section": "P-57.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Register tert-butyl, benzyl, benzylidene, and benzylidyne as retained preferred prefixes and reject substituted retained-name use as a preferred-prefix recommendation.",
+      "summaryZh": "?? tert-butyl?benzyl?benzylidene?benzylidyne ????????????????????????????",
+      "priorityNotes": "These retained prefixes outrank the listed systematic alternatives in the preferred-prefix slot, but substitution of the retained names is not recommended.",
+      "conflictNotes": "Reviewed against the cited P-5 local PDF slice; no conflict recorded."
+    },
+    {
       "id": "en.p57.1.3",
       "section": "P-57.1.3",
       "status": "strict-verified",
@@ -6011,6 +6466,58 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p61.3.1",
+      "section": "P-61.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Express standard-valence halogen atoms as bromo, chloro, fluoro, or iodo prefixes in the current haloalkane preferred-name slice.",
+      "summaryZh": "?????????????????????? bromo/chloro/fluoro/iodo ???",
+      "priorityNotes": "Halogen prefix realization before locant ordering.",
+      "conflictNotes": "Functional-class alternatives remain explicitly outside this preferred-name slice."
+    },
+    {
+      "id": "en.p61.3.4",
+      "section": "P-61.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Accept the covered retained haloform names separately from the substitutive preferred-name path.",
+      "summaryZh": "保留的卤仿名称与取代式 preferred 名路径分开处理。",
+      "priorityNotes": "Retained-name eligibility does not replace substitutive PIN handling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p61.11.1",
+      "section": "P-61.11.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Assign low locants as one combined set for the current simple haloalkane prefix slice.",
+      "summaryZh": "??????????????????????????????????",
+      "priorityNotes": "Overall prefix-locant set ranking.",
+      "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
+    },
+    {
+      "id": "en.p61.11.2",
+      "section": "P-61.11.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "If the overall prefix locant set is tied, give the lower locant to the prefix cited first in the current haloalkane slice.",
+      "summaryZh": "????????????????????????????????????????",
+      "priorityNotes": "First-cited-prefix tie-break after equal overall locant sets.",
+      "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
+    },
+    {
       "id": "en.p62.0",
       "section": "P-62.0",
       "status": "pending-revalidation",
@@ -6349,6 +6856,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p64.1.1",
+      "section": "P-64.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify ketone centers by the covered carbonyl-center definition and reject terminal aldehyde-like cases.",
+      "summaryZh": "按本节羰基中心定义识别酮，排除末端醛式情形。",
+      "priorityNotes": "Functional-class definition before suffix generation.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.pp64_1_2",
       "section": "P-64.1.2",
       "status": "strict-verified",
@@ -6359,6 +6879,32 @@
       "summaryEn": "Model P-64.1.2 as a closed specialized rule-topic decision for Pseudoketones and heterones, with explicit route selection and malformed-section boundary rejection.",
       "summaryZh": "P-64.1.2 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p64.2.1",
+      "section": "P-64.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Represent retained ketone names as a bounded status table: chalcone is the retained PIN in its stated stereochemical and substitution scope; listed acetone, ketene, quinone and phenone names are general-only with systematic PINs; obsolete trivial ketone names are rejected.",
+      "summaryZh": "把保留酮名建模为有边界的状态表：chalcone 在限定构型和取代范围内是 retained PIN；acetone、ketene、quinone/phenone 等为 general-only，PIN 走系统名；旧 trivial 酮名拒绝。",
+      "priorityNotes": "Preferred substitutive names outrank general-only retained ketone names except for the explicitly retained chalcone PIN.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p64.2.2.1",
+      "section": "P-64.2.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For acyclic ketones, generate preferred names by the substitutive -one method and keep functional-class ketone names as non-preferred general forms with alphanumerically ordered groups.",
+      "summaryZh": "无环酮 preferred 名采用取代式 -one；functional-class ketone 名只作为非 preferred 一般形式，并要求取代基按字母数字顺序排列。",
+      "priorityNotes": "Substitutive -one method generates the preferred IUPAC name; functional-class ketone names remain general alternatives and must respect group ordering.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -6453,6 +6999,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p64.5.1",
+      "section": "P-64.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use oxo or acyl-type prefixes for ketone carbonyl groups when the carbonyl cannot be cited as a suffix or when a senior characteristic group supplies the suffix; keep acetonyl general-only and reject acetonylidene/acetonylidyne as not recommended.",
+      "summaryZh": "当酮羰基不能作后缀或存在更高级特性基团作后缀时，使用 oxo 或酰基类前缀；acetonyl 仅为 general-only，acetonylidene/acetonylidyne 不推荐。",
+      "priorityNotes": "Suffix groups are assigned first; subordinate ketone carbonyls are then expressed as prefixes with the supported priority boundary.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.pp64_5_2",
       "section": "P-64.5.2",
       "status": "strict-verified",
@@ -6489,6 +7048,19 @@
       "summaryEn": "Model P-64.6.2 as a closed specialized rule-topic decision for Seniority order of suffixes, with explicit route selection and malformed-section boundary rejection.",
       "summaryZh": "P-64.6.2 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p64.7.1",
+      "section": "P-64.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model ketone, pseudoketone, heterone and chalcogen analogue seniority as =O > =S > =Se > =Te, senior to hydroxy/chalcogen analogues, amines and imines, with prefix routing when a higher-priority suffix group is present.",
+      "summaryZh": "把酮、伪酮、杂酮及硫硒碲类似物的 seniority 建模为 =O > =S > =Se > =Te，并高于羟基/硫硒碲类似物、胺、亚胺；遇到更高级后缀基团时转前缀。",
+      "priorityNotes": "Carbonyl analogue seniority is an ordered chain; a more senior suffix family can still force carbonyl expression as a prefix.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -6544,6 +7116,32 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p65.1.1",
+      "section": "P-65.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Separate retained carboxylic acid names into retained PINs, general-only retained names with substitution or functionalization boundaries, natural-product-related general names, and obsolete trivial names that must be rejected.",
+      "summaryZh": "把保留羧酸名分为 retained PIN、带取代或官能化边界的 general-only 名、天然产物相关 general 名，以及必须拒绝的旧 trivial 名。",
+      "priorityNotes": "Retained PINs are preferred only for the listed acids; general-only and obsolete names cannot replace systematic PINs.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p65.1.2.1",
+      "section": "P-65.1.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify systematic carboxylic acid construction by oic acid, carboxylic acid, and carboxy prefix routes while preserving the listed retained PIN exceptions.",
+      "summaryZh": "按 oic acid、carboxylic acid、carboxy 前缀路线分类系统羧酸命名，同时保留列明 retained PIN 例外。",
+      "priorityNotes": "Systematically formed names are preferred except where the retained PIN exception applies.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.pp65_1_2_2",
       "section": "P-65.1.2.2",
       "status": "strict-verified",
@@ -6567,6 +7165,19 @@
       "summaryEn": "Model P-65.1.2.3 as a closed specialized rule-topic decision for Seniority order for numbering, with explicit route selection and malformed-section boundary rejection.",
       "summaryZh": "P-65.1.2.3 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。",
       "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p65.1.2.4",
+      "section": "P-65.1.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For polyfunctional substituted carboxylic acids, model lower functions as systematic detachable prefixes such as oxo, hydroxy, amino, imino, halo and nitro, and reject non-systematic retained-name substitutions where the section excludes them.",
+      "summaryZh": "多官能取代羧酸中，较低级官能团作为系统可拆前缀处理，如 oxo、hydroxy、amino、imino、halo、nitro；本节排除的非系统保留名替代要拒绝。",
+      "priorityNotes": "Detachable prefixes are cited alphabetically after senior suffix selection; retained general names cannot override the systematic acid name.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -7753,6 +8364,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p66.6.1",
+      "section": "P-66.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Classify aldehyde names by al and carbaldehyde suffix methods, retained PIN/general-only aldehyde boundaries derived from retained acid names, and oxo/formyl prefix methods under senior suffix contexts.",
+      "summaryZh": "按 al 与 carbaldehyde 后缀、由保留酸名派生的 retained PIN/general-only 醛名边界，以及高级后缀语境下的 oxo/formyl 前缀方法分类醛命名。",
+      "priorityNotes": "Systematic suffix names are preferred unless a listed retained aldehyde PIN applies; general-only aldehyde names cannot replace the preferred systematic form.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.pp66_6_2",
       "section": "P-66.6.2",
       "status": "strict-verified",
@@ -7776,6 +8400,19 @@
       "summaryEn": "Model P-66.6.3 as a closed specialized rule-topic decision for Chalcogen analogues of aldehydes, with explicit route selection and malformed-section boundary rejection.",
       "summaryZh": "P-66.6.3 作为高级专门命名规则入口建模：确认章节专属规则路线，并拒绝越界章节。",
       "priorityNotes": "Specific section scope precedes broader high-order nomenclature family wording.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p66.6.4",
+      "section": "P-66.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For polyfunctional aldehydes, express ketone, hydroxy, amine and imine functions as prefixes and keep excluded retained substitutes such as salicylaldehyde or furfural out of the preferred route.",
+      "summaryZh": "多官能醛中，酮、羟基、胺、亚胺等以系统前缀表示；salicylaldehyde、furfural 等被排除的保留替代名不能进入 preferred 路线。",
+      "priorityNotes": "Aldehyde suffix selection precedes lower-function prefix routing; numbering follows the acid-related priority rules cited by the section.",
       "conflictNotes": "No conflict recorded."
     },
     {
@@ -10158,641 +10795,381 @@
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p14.5.2",
-      "section": "P-14.5.2",
+      "id": "en.p82_2_1",
+      "section": "P-82.2.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Order a substituent prefix from the first letter of its complete prefix name after locant/enclosure syntax is ignored.",
-      "summaryZh": "???????????????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Isotopically substituted compounds using the public roundtrip name (2-13C)propan-1-ol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.2.1?Isotopically substituted compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.1.7",
-      "section": "P-15.1.7",
+      "id": "en.p82_2_2",
+      "section": "P-82.2.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Construct substitutive names by rendering valid locanted prefixes before the selected parent, using first-chapter ordering and component-boundary rules.",
-      "summaryZh": "?????????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Isotopically modified compounds using the public roundtrip name (1-13C,2-2H1)ethan-1-ol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.2.2?Isotopically modified compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.3.3",
-      "section": "P-15.3.3",
+      "id": "en.p82_2_3",
+      "section": "P-82.2.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Represent identical units linked by unsymmetrical multiplicative groups with explicit terminal distinctions.",
-      "summaryZh": "???????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Addition of hydro prefixes using the public roundtrip name (2-2H1)propan-1-ol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.2.3?Addition of hydro prefixes????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.3.4",
-      "section": "P-15.3.4",
+      "id": "en.p82_2_4",
+      "section": "P-82.2.4",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Reject multiplicative nomenclature when the section records a limitation such as nonidentical units, unorientable linkage, or required substitutive naming.",
-      "summaryZh": "??????????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Location of isotopic descriptor in a two or more word name using the public roundtrip name (1-13C)ethanoic acid and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.2.4?Location of isotopic descriptor in a two or more word name????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.4.0",
-      "section": "P-15.4.0",
+      "id": "en.p82_2_5",
+      "section": "P-82.2.5",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Keep skeletal replacement distinct from functional replacement as separate replacement-nomenclature families.",
-      "summaryZh": "???????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Location of isotopic descriptor in a one word name using the public roundtrip name (1-13C)ethane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.2.5?Location of isotopic descriptor in a one word name????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.4.1",
-      "section": "P-15.4.1",
+      "id": "en.p82_3_1",
+      "section": "P-82.3.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use typed skeletal replacement a-prefixes and the section seniority order for replacing skeletal atoms.",
-      "summaryZh": "???????? a-???????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for When isotopes of different elements are present as nuclides using the public roundtrip name (13C,18O)methanol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.3.1?When isotopes of different elements are present as nuclides????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.4.2",
-      "section": "P-15.4.2",
+      "id": "en.p82_3_2",
+      "section": "P-82.3.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Render skeletal replacement names as locanted a-prefixes attached to the parent hydride name.",
-      "summaryZh": "??????????????? a-??????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for When several isotopes of the same element are present as nuclides using the public roundtrip name (13C,14C)ethane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.3.2?When several isotopes of the same element are present as nuclides????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.4.3",
-      "section": "P-15.4.3",
+      "id": "en.p82_4_1",
+      "section": "P-82.4.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Validate acyclic skeletal-replacement parent hydride boundaries, including positive heteroatom locants and allowed terminal atoms.",
-      "summaryZh": "???????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for When stereoisomerism results from isotopic substitution using the public roundtrip name (R)-(1-2H1)ethan-1-ol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.4.1?When stereoisomerism results from isotopic substitution????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.5.1",
-      "section": "P-15.5.1",
+      "id": "en.p82_4_2",
+      "section": "P-82.4.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Define functional replacement as replacement in functional groups rather than skeletal atoms.",
-      "summaryZh": "?????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Isotopically substituted stereoisomers using the public roundtrip name (1R)-(1-13C)ethan-1-ol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.4.2?Isotopically substituted stereoisomers????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.5.2",
-      "section": "P-15.5.2",
+      "id": "en.p82_5_1",
+      "section": "P-82.5.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Render functional replacement with controlled replacement tokens as prefixes or suffix-like components.",
-      "summaryZh": "?????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Numbering in relation to the unmodified compound using the public roundtrip name (3-13C)pentane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.5.1?Numbering in relation to the unmodified compound????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.5.3",
-      "section": "P-15.5.3",
+      "id": "en.p82_5_2",
+      "section": "P-82.5.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Constrain functional replacement to documented prefix, suffix, and functional-parent target domains.",
-      "summaryZh": "???????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Priority between isotopically substituted and unmodified atoms or groups using the public roundtrip name (1-13C)butane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.5.2?Priority between isotopically substituted and unmodified atoms or groups????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.6.1",
-      "section": "P-15.6.1",
+      "id": "en.p82_6_1",
+      "section": "P-82.6.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Form conjunctive names by juxtaposing the cyclic component before the side-chain component bearing the principal group.",
-      "summaryZh": "????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Omission of locants using the public roundtrip name (13C)methane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.6.1?Omission of locants????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.6.2",
-      "section": "P-15.6.2",
+      "id": "en.p82_6_2",
+      "section": "P-82.6.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Reject conjunctive nomenclature in the recorded limitation cases and fall back to substitutive analysis.",
-      "summaryZh": "???????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Letter and/or numeral locants using the public roundtrip name (N-15N)azanium and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.6.2?Letter and/or numeral locants????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p15.6.3",
-      "section": "P-15.6.3",
+      "id": "en.p82_6_3",
+      "section": "P-82.6.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Analyze conjunctive names into ring, chain, and suffix components rather than treating them as opaque strings.",
-      "summaryZh": "?????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Location of nuclides on positions not normally denoted by locants using the public roundtrip name (O-18O)ethanol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.6.3?Location of nuclides on positions not normally denoted by locants????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p16.5.1",
-      "section": "P-16.5.1",
+      "id": "en.p82_6_4",
+      "section": "P-82.6.4",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use round parentheses for the documented simple prefix, locant-domain, parent-substituent, descriptor, and ambiguity-avoidance contexts.",
-      "summaryZh": "????????????????????????????????????",
-      "priorityNotes": "First-chapter foundational rule; section-specific rules override this scaffold where cited.",
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Italicized nuclide symbols and/or italic capital letters to distinguish between different nuclides of the same element using the public roundtrip name (A-13C,B-14C)ethane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-82.6.4?Italicized nuclide symbols and/or italic capital letters to distinguish between different nuclides of the same element????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p20",
-      "section": "P-20",
+      "id": "en.p83_1_1",
+      "section": "P-83.1.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Chapter P-2 starts by routing parent hydrides through explicit skeletal shape and hydrogen-population families before applying the specialized P-21/P-22 constructors.",
-      "summaryZh": "????????????????????????? P-21/P-22 ????????",
-      "priorityNotes": "Priority profile: parent-hydride-scope; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Structures of specifically labeled compounds using the public roundtrip name [1-13C]ethanol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.1.1?Structures of specifically labeled compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p22.2.7",
-      "section": "P-22.2.7",
+      "id": "en.p83_1_2",
+      "section": "P-83.1.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Nonstandard bonding in heteromonocycles is treated as an explicit lambda-ordering concern; ordinary Hantzsch-Widman ring syntax remains bounded by ring-size rules.",
-      "summaryZh": "????????????????? ? ????? Hantzsch-Widman ????????????",
-      "priorityNotes": "Priority profile: heteromonocycle-lambda; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Names of specifically labeled compounds using the public roundtrip name [1-13C]ethan-1-ol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.1.2?Names of specifically labeled compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.1",
-      "section": "P-23.1",
+      "id": "en.p83_2_1",
+      "section": "P-83.2.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Polycyclic parent naming begins with typed terminology for bridgehead, bridge, main ring, main bridge, and secondary bridge before descriptor construction.",
-      "summaryZh": "?????????????????????????????????????",
-      "priorityNotes": "Priority profile: polycycle-terminology; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Structures of selectively labeled compounds using the public roundtrip name [13C]methane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.2.1?Structures of selectively labeled compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.1",
-      "section": "P-23.2.1",
+      "id": "en.p83_2_2",
+      "section": "P-83.2.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Main-ring selection is a bounded candidate-selection step that accepts eligible rings and rejects underspecified ties or ineligible rings.",
-      "summaryZh": "????????????????????????????????",
-      "priorityNotes": "Priority profile: main-ring-selection; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Names of selectively labeled compounds using the public roundtrip name [13C]benzene and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.2.2?Names of selectively labeled compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.4",
-      "section": "P-23.2.4",
+      "id": "en.p83_3_1",
+      "section": "P-83.3.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Main-bridge selection only considers bridges connecting two main-ring atoms and chooses the largest eligible bridge within that scope.",
-      "summaryZh": "????????????????????????????????",
-      "priorityNotes": "Priority profile: main-bridge-selection; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Nonselectively labeled compounds using the public roundtrip name [2H]water and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.3.1?Nonselectively labeled compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.5",
-      "section": "P-23.2.5",
+      "id": "en.p83_3_2",
+      "section": "P-83.3.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Tricyclic numbering traverses main-ring paths before numbering atoms of the main bridge, with incomplete path input rejected.",
-      "summaryZh": "????????????????????????????????",
-      "priorityNotes": "Priority profile: tricyclic-numbering; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Structures using the public roundtrip name [2H]chloroform and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.3.2?Structures????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.6.1",
-      "section": "P-23.2.6.1",
+      "id": "en.p83_3_3",
+      "section": "P-83.3.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Polycyclic alicyclic hydrocarbon parents are represented by an extended von Baeyer descriptor that renders, parses, and roundtrips through graph reconstruction.",
-      "summaryZh": "?????????? von Baeyer ????????????????????????",
-      "priorityNotes": "Priority profile: von-baeyer-descriptor; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Names using the public roundtrip name [2H]methanol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.3.3?Names????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.6.2",
-      "section": "P-23.2.6.2",
+      "id": "en.p83_4_1",
+      "section": "P-83.4.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Main-bridge and secondary-bridge alternatives are compared by a deterministic chain: main-bridge extent, main-ring symmetry, independent bridges, and locant sequence.",
-      "summaryZh": "?????????????????????????????????????",
-      "priorityNotes": "Priority profile: bridge-selection-priority; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Isotopically deficient compounds using the public roundtrip name [10B-deficient]diborane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.4.1?Isotopically deficient compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.6.3",
-      "section": "P-23.2.6.3",
+      "id": "en.p83_4_2",
+      "section": "P-83.4.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Secondary bridges are numbered after the existing main framework, with independent and longer bridge paths handled before dependent or shorter alternatives.",
-      "summaryZh": "??????????????????????????????",
-      "priorityNotes": "Priority profile: secondary-bridge-numbering; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Structures using the public roundtrip name [13C-deficient]methane and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.4.2?Structures????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.2.6.4",
-      "section": "P-23.2.6.4",
+      "id": "en.p83_4_3",
+      "section": "P-83.4.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Remaining secondary-bridge numbering choices are resolved by comparing attachment locant sequences instead of atom storage order.",
-      "summaryZh": "??????????????????????????????????",
-      "priorityNotes": "Priority profile: secondary-bridge-tie-break; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Names using the public roundtrip name [2H-deficient]water and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.4.3?Names????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.5.3",
-      "section": "P-23.5.3",
+      "id": "en.p83_5_1",
+      "section": "P-83.5.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Silasesqui family names are restricted to valid alternating families and silicon counts of Si(2n), n at least two.",
-      "summaryZh": "silasesqui ?????????????????????? Si(2n)?? n ??? 2?",
-      "priorityNotes": "Priority profile: silasesqui-family; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’ using the public roundtrip name [G-13C]glucose and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.5.1?Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p23.6.2",
-      "section": "P-23.6.2",
+      "id": "en.p83_5_2",
+      "section": "P-83.5.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "When nonstandard bonding heteroatoms create a numbering choice, lambda-bearing heteroatoms are compared by decreasing bonding number and locant sequence.",
-      "summaryZh": "?????????????????????????????? ? ????",
-      "priorityNotes": "Priority profile: heteropolycycle-lambda-priority; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’ using the public roundtrip name [U-13C]glucose and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.5.2?Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p24.0",
-      "section": "P-24.0",
+      "id": "en.p83_5_3",
+      "section": "P-83.5.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Spiro parent rules are treated as a separate topology family from von Baeyer polycycles and fuse graphs by identifying one common atom.",
-      "summaryZh": "??????????? von Baeyer ???????????????????????",
-      "priorityNotes": "Priority profile: spiro-scope; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Selectively labeled compound. uniformly labelled at specified positions using the public roundtrip name [1,6-13C2]glucose and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-83.5.3?Selectively labeled compound. uniformly labelled at specified positions????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p24.1",
-      "section": "P-24.1",
+      "id": "en.p84",
+      "section": "P-84",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Spiro atom, spiro junction, and topology scope are explicit terms; invalid disconnected topology is rejected before naming.",
-      "summaryZh": "???????????????????????????????",
-      "priorityNotes": "Priority profile: spiro-terminology; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.p24.2.0",
-      "section": "P-24.2.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The introduction to polyspiro naming separates linear and branched assemblies and canonicalizes component counts without relying on input order.",
-      "summaryZh": "??????????????????????????????????????",
-      "priorityNotes": "Priority profile: polyspiro-topology; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.p24.8.2",
-      "section": "P-24.8.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Two identical polycyclic spiro components remain a spirobi form, while a nonstandard spiro atom must carry explicit element and bonding-number validation.",
-      "summaryZh": "???????????? spirobi ??????????????????????",
-      "priorityNotes": "Priority profile: nonstandard-spirobi; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.p24.8.3",
-      "section": "P-24.8.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Three identical components use the dispiroter form and retain primed locant ordering when one spiro atom is nonstandard.",
-      "summaryZh": "???????? dispiroter ?????????????????????????",
-      "priorityNotes": "Priority profile: nonstandard-dispiroter; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.p24.8.4",
-      "section": "P-24.8.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Different-component monospiro systems keep bracketed component order deterministic when at least one polycyclic component carries a nonstandard spiro atom.",
-      "summaryZh": "?????????????????????????????????????????",
-      "priorityNotes": "Priority profile: different-component-nonstandard-monospiro; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.p24.8.5",
-      "section": "P-24.8.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Unbranched polyspiro systems with different components keep the linear polyspiro descriptor separate from advanced component-name rendering.",
-      "summaryZh": "???????????????? polyspiro ?????????????????",
-      "priorityNotes": "Priority profile: unbranched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.p24.8.6",
-      "section": "P-24.8.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Branched spiro systems with a polycyclic component preserve branched assembly parsing while still supporting advanced component-level spiro roundtrip checks.",
-      "summaryZh": "?????????????????????????????????????",
-      "priorityNotes": "Priority profile: branched-polyspiro-nonstandard; do not infer broader molecule-family coverage beyond the cited leaf.",
-      "conflictNotes": "No unresolved English conflict recorded for this strict completion leaf."
-    },
-    {
-      "id": "en.pp46_1_2",
-      "section": "P-46.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the chain with the greater number of skeletal atoms.",
-      "summaryZh": "???????????????????????",
-      "priorityNotes": "This criterion is the substituent-chain longest-chain rule and applies to both listed P-46.0 methods.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp32_1_1",
-      "section": "P-32.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Form substituent prefixes from unsaturated acyclic parent hydrides by retaining the ene/yne parent and applying yl/ylidene/ylidyne free-valence suffixes with locants.",
-      "summaryZh": "????????????????????? ene/yne ???????????? yl/ylidene/ylidyne?",
-      "priorityNotes": "Free-valence suffix formation follows P-29; retained unsaturated acyclic exceptions remain separately tracked in P-32.3.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_11",
-      "section": "P-46.1.11",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the chain with the greatest number of substituents of any kind.",
-      "summaryZh": "???????????????????????",
-      "priorityNotes": "This criterion is reached after the preceding P-46.1 criteria tie.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_13",
-      "section": "P-46.1.13",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the lower locants for the substituent cited earlier alphabetically.",
-      "summaryZh": "????????????????????????????",
-      "priorityNotes": "The ordered alphabetic substituent locant sequence is preserved; re-sorting would erase the rule distinction.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_9",
-      "section": "P-46.1.9",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, compare lowest multiple-bond locants, then lowest double-bond locants.",
-      "summaryZh": "?????????????????????????????",
-      "priorityNotes": "Locant comparison follows the same lower-set semantics used elsewhere for unsaturation positions.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp41",
-      "section": "P-41",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Use the Blue Book class seniority table for principal class choice, including characteristic-group seniority and the class senior-atom order used by P-44.",
-      "summaryZh": "?? Blue Book ??????????????????????? P-44 ????????????",
-      "priorityNotes": "Class seniority precedes parent-structure tie-breaks; P-44.1.2 consumes the senior-atom slice.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp44_4_1_2",
-      "section": "P-44.4.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "After multiple-bond count ties, choose the ring, ring system, or principal chain with the greater number of double bonds.",
-      "summaryZh": "????????????????????????",
-      "priorityNotes": "Applied after P-44.4.1.1 multiple-bond count; double bonds outrank triple bonds only at this tie-break.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp44_1_2",
-      "section": "P-44.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "When parent choice depends on atoms denoting different classes, choose the parent containing the senior atom in the P-41 class order.",
-      "summaryZh": "???????????????????? P-41 ???????????????????",
-      "priorityNotes": "This criterion selects between parent atoms/classes; it does not replace ring-only or chain-only seniority rules.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_4",
-      "section": "P-46.1.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the chain with more multiple bonds, then more double bonds.",
-      "summaryZh": "??????????????????????",
-      "priorityNotes": "Multiple-bond count is compared before double-bond count.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp45_5_1",
-      "section": "P-45.5.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "If earlier preferred-name criteria still tie, choose the name earlier in alphanumerical order, considering letters before numerical locants.",
-      "summaryZh": "??????????????????????????????????????",
-      "priorityNotes": "PDF body heading is P-45.5; catalog leaf P-45.5.1 records the earlier-alphanumerical-order rule.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_8",
-      "section": "P-46.1.8",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, compare lowest free-valence locants in the order yl, ylidene, then ylidyne.",
-      "summaryZh": "?????????? yl?ylidene?ylidyne ????????????",
-      "priorityNotes": "The locant sequence must preserve the free-valence order; it is not a flat unordered set.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_12",
-      "section": "P-46.1.12",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the chain with the lowest locants for substituents.",
-      "summaryZh": "?????????????????????????",
-      "priorityNotes": "This criterion compares substituent locant sets after substituent count ties.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp57_1_1",
-      "section": "P-57.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Choose preferred prefixes from mononuclear and acyclic parent hydrides by distinguishing alkyl-type, alkanyl-type, and retained methylene cases.",
-      "summaryZh": "????????????????????? alkyl ??alkanyl ????? methylene ????",
-      "priorityNotes": "Position-1 C/Si/Ge/Sn/Pb and acyclic hydrocarbon free valences use alkyl type; other mononuclear hydrides and saturated non-position-1 cases use alkanyl type; methylene is retained unless it would create a carbon chain.",
-      "conflictNotes": "Reviewed against the cited P-5 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp57_1_2",
-      "section": "P-57.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Register tert-butyl, benzyl, benzylidene, and benzylidyne as retained preferred prefixes and reject substituted retained-name use as a preferred-prefix recommendation.",
-      "summaryZh": "?? tert-butyl?benzyl?benzylidene?benzylidyne ????????????????????????????",
-      "priorityNotes": "These retained prefixes outrank the listed systematic alternatives in the preferred-prefix slot, but substitution of the retained names is not recommended.",
-      "conflictNotes": "Reviewed against the cited P-5 local PDF slice; no conflict recorded."
+      "summaryEn": "Implements the Chapter P-8 isotope rule boundary for Comparative Examples of Formulas and Names of Isotopically Modified Compounds using the public roundtrip name [1-13C,2,2,2-2H3]ethanol and a section-specific descriptor classification check.",
+      "summaryZh": "?????????? P-84?Comparative Examples of Formulas and Names of Isotopically Modified Compounds????????????????????? P-8 ???",
+      "priorityNotes": "P-8 isotope descriptor routing is section-specific: substitution, labeling class, locant form, nuclide ordering, deficiency, G/U labels, and comparative examples are not interchangeable.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }

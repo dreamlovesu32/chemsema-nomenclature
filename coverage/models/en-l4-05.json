@@ -3,41 +3,41 @@
   "id": "en-l4-05",
   "records": [
     {
-      "id": "P-45.4.3",
+      "id": "P-54.4.4",
       "order": 81,
-      "title": "Senior parent structure that has the lowest locant(s) for nuclides of higher mass number",
-      "chapter": 4,
+      "title": "Names modified by ‘dehydro’ prefixes",
+      "chapter": 5,
       "sourcePdfPages": [
-        359
+        379
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_4_3.domain",
-            "kind": "locant-assignment",
-            "summary": "Model P-45.4.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+            "id": "p_54_4_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-54.4.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.4.3",
+            "sourceSection": "P-54.4.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.4.3",
+            "sourceSection": "P-54.4.4",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-54"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,46 +67,41 @@
       }
     },
     {
-      "id": "P-45.5.1",
+      "id": "P-55",
       "order": 82,
-      "title": "Earlier in alphanumerical order",
-      "chapter": 4,
+      "title": "Selecting the Preferred Retained Name for Functional Parent Compounds",
+      "chapter": 5,
       "sourcePdfPages": [
-        14
+        380
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_5_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-45.5.1 as a parent-selection-and-seniority leaf concerning Earlier in alphanumerical order. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_55.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Model P-55 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.5.1",
+            "sourceSection": "P-55",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.5.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-45.5.1",
+            "sourceSection": "P-55",
             "traceRequired": true
           }
         ],
@@ -124,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-55"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -136,41 +131,41 @@
       }
     },
     {
-      "id": "P-45.5.2",
+      "id": "P-56.1",
       "order": 83,
-      "title": "When names based on alphanumerical order are the same",
-      "chapter": 4,
+      "title": "The Suffix ‘peroxol’ for -OOH",
+      "chapter": 5,
       "sourcePdfPages": [
-        360
+        380
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_5_2.domain",
+            "id": "p_56_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-45.5.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+            "summary": "Model P-56.1 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.5.2",
+            "sourceSection": "P-56.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.5.2",
+            "sourceSection": "P-56.1",
             "traceRequired": true
           }
         ],
@@ -188,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-56"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -200,41 +195,41 @@
       }
     },
     {
-      "id": "P-45.6.1",
+      "id": "P-56.2",
       "order": 84,
-      "title": "Introduction",
-      "chapter": 4,
+      "title": "The Suffixes ‘SO-thioperoxol’, and Chalogen Analogues",
+      "chapter": 5,
       "sourcePdfPages": [
-        360
+        380
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_6_1.domain",
+            "id": "p_56_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-45.6.1 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+            "summary": "Model P-56.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.6.1",
+            "sourceSection": "P-56.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.6.1",
+            "sourceSection": "P-56.2",
             "traceRequired": true
           }
         ],
@@ -252,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-56"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -264,41 +259,41 @@
       }
     },
     {
-      "id": "P-45.6.2",
+      "id": "P-56.3",
       "order": 85,
-      "title": "General principles",
-      "chapter": 4,
+      "title": "The Suffixes ‘imidamide’ and ‘carboximidamide’",
+      "chapter": 5,
       "sourcePdfPages": [
-        360
+        381
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_6_2.domain",
+            "id": "p_56_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-45.6.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+            "summary": "Model P-56.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.6.2",
+            "sourceSection": "P-56.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.6.2",
+            "sourceSection": "P-56.3",
             "traceRequired": true
           }
         ],
@@ -316,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-56"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -328,41 +323,41 @@
       }
     },
     {
-      "id": "P-45.6.3",
+      "id": "P-56.4",
       "order": 86,
-      "title": "Alphabetic order of the stereochemical descriptors ‘R’ and ‘S’",
-      "chapter": 4,
+      "title": "The Endings ‘diyl’ and ‘ylidene’ vs. ‘ylene’",
+      "chapter": 5,
       "sourcePdfPages": [
-        361
+        381
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_6_3.domain",
-            "kind": "descriptor-assignment",
-            "summary": "Model P-45.6.3 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+            "id": "p_56_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-56.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.6.3",
+            "sourceSection": "P-56.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.6.3",
+            "sourceSection": "P-56.4",
             "traceRequired": true
           }
         ],
@@ -380,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-56"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -392,41 +387,41 @@
       }
     },
     {
-      "id": "P-45.6.4",
+      "id": "P-57.1.3",
       "order": 87,
-      "title": "Application of CIP sequence rules 4 and 5",
-      "chapter": 4,
+      "title": "Retained prefixes recommended only for general nomenclature",
+      "chapter": 5,
       "sourcePdfPages": [
-        361
+        381
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_45_6_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-45.6.4 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
+            "id": "p_57_1_3.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Model P-57.1.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-45.6.4",
+            "sourceSection": "P-57.1.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-45.6.4",
+            "sourceSection": "P-57.1.3",
             "traceRequired": true
           }
         ],
@@ -444,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-45"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -456,46 +451,41 @@
       }
     },
     {
-      "id": "P-46.1.2",
+      "id": "P-57.1.4",
       "order": 88,
-      "title": "Greater number of skeletal atoms",
-      "chapter": 4,
+      "title": "Retained prefixes no longer recommended",
+      "chapter": 5,
       "sourcePdfPages": [
-        14
+        382
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_46_1_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-46.1.2 as a parent-selection-and-seniority leaf concerning Greater number of skeletal atoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_57_1_4.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Model P-57.1.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-46.1.2",
+            "sourceSection": "P-57.1.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-46.1.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.2",
+            "sourceSection": "P-57.1.4",
             "traceRequired": true
           }
         ],
@@ -513,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-46"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -525,46 +515,41 @@
       }
     },
     {
-      "id": "P-46.1.4",
+      "id": "P-57.1.5",
       "order": 89,
-      "title": "Greater number of multiple bonds, then double bonds",
-      "chapter": 4,
+      "title": "Prefixes derived from cyclic parent hydrides",
+      "chapter": 5,
       "sourcePdfPages": [
-        14
+        382
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_46_1_4.domain",
+            "id": "p_57_1_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-46.1.4 as a parent-selection-and-seniority leaf concerning Greater number of multiple bonds, then double bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Model P-57.1.5 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-46.1.4",
+            "sourceSection": "P-57.1.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-46.1.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.4",
+            "sourceSection": "P-57.1.5",
             "traceRequired": true
           }
         ],
@@ -582,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-46"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -594,46 +579,41 @@
       }
     },
     {
-      "id": "P-46.1.8",
+      "id": "P-57.1.6",
       "order": 90,
-      "title": "Lowest locants for free valences of any kind in the order ‘yl’ > ‘ylidene’ > ‘ylidyne’",
-      "chapter": 4,
+      "title": "Prefixes derived from parent hydrides with modified degrees of hydrogenation",
+      "chapter": 5,
       "sourcePdfPages": [
-        14
+        382
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_46_1_8.domain",
-            "kind": "locant-assignment",
-            "summary": "Treat P-46.1.8 as a parent-selection-and-seniority leaf concerning Lowest locants for free valences of any kind in the order ‘yl’ > ‘ylidene’ > ‘ylidyne’. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_57_1_6.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-57.1.6 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
-            "kind": "assign-or-compare-locants",
-            "sourceSection": "P-46.1.8",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-57.1.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-46.1.8",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.8",
+            "sourceSection": "P-57.1.6",
             "traceRequired": true
           }
         ],
@@ -651,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-46"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -663,46 +643,41 @@
       }
     },
     {
-      "id": "P-46.1.9",
+      "id": "P-57.2",
       "order": 91,
-      "title": "Lowest locant(s) for multiple bonds, then double bonds",
-      "chapter": 4,
+      "title": "Prefixes Derived from Characteristic (functional) Groups",
+      "chapter": 5,
       "sourcePdfPages": [
-        15
+        383
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_46_1_9.domain",
-            "kind": "locant-assignment",
-            "summary": "Treat P-46.1.9 as a parent-selection-and-seniority leaf concerning Lowest locant(s) for multiple bonds, then double bonds. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_57_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-57.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
-            "kind": "assign-or-compare-locants",
-            "sourceSection": "P-46.1.9",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-57.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-46.1.9",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.9",
+            "sourceSection": "P-57.2",
             "traceRequired": true
           }
         ],
@@ -720,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-46"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -732,46 +707,41 @@
       }
     },
     {
-      "id": "P-46.1.11",
+      "id": "P-57.3",
       "order": 92,
-      "title": "Greatest number of substituents of any kind",
-      "chapter": 4,
+      "title": "Prefixes Derived from Organic Functional Parent Compounds",
+      "chapter": 5,
       "sourcePdfPages": [
-        15
+        383
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_46_1_11.domain",
+            "id": "p_57_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-46.1.11 as a parent-selection-and-seniority leaf concerning Greatest number of substituents of any kind. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Model P-57.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-46.1.11",
+            "sourceSection": "P-57.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-46.1.11",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.11",
+            "sourceSection": "P-57.3",
             "traceRequired": true
           }
         ],
@@ -789,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-46"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -801,179 +771,41 @@
       }
     },
     {
-      "id": "P-46.1.12",
+      "id": "P-57.4",
       "order": 93,
-      "title": "Lowest locants for substituents",
-      "chapter": 4,
+      "title": "Construction of Linear Compound and/or Complex Substituent Prefixes",
+      "chapter": 5,
       "sourcePdfPages": [
-        15
+        383
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
+      "family": "preferred-name-construction",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
+          "family": "preferred-name-construction",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_46_1_12.domain",
-            "kind": "locant-assignment",
-            "summary": "Treat P-46.1.12 as a parent-selection-and-seniority leaf concerning Lowest locants for substituents. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "assign-or-compare-locants",
-            "sourceSection": "P-46.1.12",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-46.1.12",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.12",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-46"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-46.1.13",
-      "order": 94,
-      "title": "Lowest locants for the substituent(s) cited earlier in alphanumerical order",
-      "chapter": 4,
-      "sourcePdfPages": [
-        15
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "parent-selection-and-seniority",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-selection-and-seniority",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_46_1_13.domain",
-            "kind": "locant-assignment",
-            "summary": "Treat P-46.1.13 as a parent-selection-and-seniority leaf concerning Lowest locants for the substituent(s) cited earlier in alphanumerical order. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "assign-or-compare-locants",
-            "sourceSection": "P-46.1.13",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-46.1.13",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-46.1.13",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-46"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-46.3.1",
-      "order": 95,
-      "title": "Greater number of (Z)-double bonds",
-      "chapter": 4,
-      "sourcePdfPages": [
-        365
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "parent-structure-seniority",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "parent-structure-seniority",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_46_3_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-46.3.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "id": "p_57_4.domain",
+            "kind": "name-construction",
+            "summary": "Model P-57.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-46.3.1",
+            "sourceSection": "P-57.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-46.3.1",
+            "sourceSection": "P-57.4",
             "traceRequired": true
           }
         ],
@@ -991,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-46"
+        "P-57"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1003,12 +835,12 @@
       }
     },
     {
-      "id": "P-51.0",
-      "order": 96,
+      "id": "P-58.1",
+      "order": 94,
       "title": "Introduction",
       "chapter": 5,
       "sourcePdfPages": [
-        366
+        384
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1024,20 +856,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_0.domain",
+            "id": "p_58_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.0 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-58.1 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.0",
+            "sourceSection": "P-58.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.0",
+            "sourceSection": "P-58.1",
             "traceRequired": true
           }
         ],
@@ -1055,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-58"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1067,12 +899,140 @@
       }
     },
     {
-      "id": "P-51.2.1",
+      "id": "P-58.2.1",
+      "order": 95,
+      "title": "Indicated hydrogen",
+      "chapter": 5,
+      "sourcePdfPages": [
+        384
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_58_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-58.2.1 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-58.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-58.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-58"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-58.2.2",
+      "order": 96,
+      "title": "‘Added indicated hydrogen’",
+      "chapter": 5,
+      "sourcePdfPages": [
+        384
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "preferred-name-construction",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "preferred-name-construction",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_58_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-58.2.2 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-58.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-58.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-58"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-58.2.3",
       "order": 97,
-      "title": "Characteristic groups with preferred IUPAC names using functional class nomenclature",
+      "title": "Specific rules related to indicated hydrogen, ‘added indicated hydrogen’ and hydro prefixes",
       "chapter": 5,
       "sourcePdfPages": [
-        368
+        385
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1088,20 +1048,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_2_1.domain",
+            "id": "p_58_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.2.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-58.2.3 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.2.1",
+            "sourceSection": "P-58.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.2.1",
+            "sourceSection": "P-58.2.3",
             "traceRequired": true
           }
         ],
@@ -1119,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-58"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1131,12 +1091,12 @@
       }
     },
     {
-      "id": "P-51.2.2",
+      "id": "P-58.2.4",
       "order": 98,
-      "title": "Functional class nomenclature for general nomenclature",
+      "title": "Prefix nomenclature",
       "chapter": 5,
       "sourcePdfPages": [
-        368
+        385
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1152,20 +1112,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_2_2.domain",
+            "id": "p_58_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.2.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-58.2.4 as a retained-parent, modification, hydro/dehydro, or substituent-prefix rule with explicit topic routing and boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.2.2",
+            "sourceSection": "P-58.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.2.2",
+            "sourceSection": "P-58.2.4",
             "traceRequired": true
           }
         ],
@@ -1183,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-58"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1195,12 +1155,12 @@
       }
     },
     {
-      "id": "P-51.3.1",
+      "id": "P-58.2.5",
       "order": 99,
-      "title": "Preferred IUPAC multiplicative names",
+      "title": "Nondetachable hydro prefixes vs. indicated hydrogen",
       "chapter": 5,
       "sourcePdfPages": [
-        368
+        386
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1216,20 +1176,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_3_1.domain",
+            "id": "p_58_2_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.3.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-58.2.5 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.3.1",
+            "sourceSection": "P-58.2.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.3.1",
+            "sourceSection": "P-58.2.5",
             "traceRequired": true
           }
         ],
@@ -1247,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-58"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1259,12 +1219,12 @@
       }
     },
     {
-      "id": "P-51.3.2",
+      "id": "P-58.3.1",
       "order": 100,
-      "title": "When more than two identical parent structures occur in the structure",
+      "title": "Preselected names for unbranched homogeneous heteroacyclic parent hydrides",
       "chapter": 5,
       "sourcePdfPages": [
-        369
+        386
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1280,20 +1240,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_3_2.domain",
+            "id": "p_58_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.3.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-58.3.1 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.3.2",
+            "sourceSection": "P-58.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.3.2",
+            "sourceSection": "P-58.3.1",
             "traceRequired": true
           }
         ],
@@ -1311,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-58"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

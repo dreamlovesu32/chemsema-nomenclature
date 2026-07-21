@@ -136,6 +136,48 @@
       "note": "The complete general-rule domain for this leaf is represented by typed locant, numbering, ordering, hydrogen, or adduct semantics with positive and negative validation."
     },
     {
+      "id": "P-14.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Bonding number is an executable checked sum of skeletal bond equivalents and attached hydrogens, with direct examples for divalent sulfur and pentavalent phosphorus."
+    },
+    {
+      "id": "P-14.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "All Group 13-17 elements in Table 1.3 map through a closed Element enum to their standard bonding number, so both name construction and input validation use the same table."
+    },
+    {
+      "id": "P-14.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Typed lambda descriptors render and parse an optional locant immediately followed by λ and a positive arabic bonding number; invalid symbols and numbers are rejected."
+    },
+    {
+      "id": "P-14.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Basic numerical terms are generated systematically for 1-9999, including mono/hen, di/do, undeca, inverse digit order, icosa vowel elision, and hecta/cta/kilia/lia forms, with table examples as regressions."
+    },
+    {
+      "id": "P-14.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Compound/complex multiplicative terms use bis, tris, and the systematic basic-term-plus-kis series; mono is explicitly rejected and the 231 example is verified."
+    },
+    {
+      "id": "P-14.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Assembly multiplicative terms use bi through deci and systematically change the final a of 11-9999 basic terms to i."
+    },
+    {
+      "id": "P-14.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "A typed Locant enum preserves arabic, primed, fused letter, italic element, Greek, compound, and newer composite locants and enforces 4′a rather than 4a′ ordering."
+    },
+    {
       "id": "P-14.3.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -154,6 +196,12 @@
       "note": "The complete general-rule domain for this leaf is represented by typed locant, numbering, ordering, hydrogen, or adduct semantics with positive and negative validation."
     },
     {
+      "id": "P-14.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers lowest locant set selection in the current standard-valence haloalkane slice."
+    },
+    {
       "id": "P-14.4",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -164,6 +212,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "The complete general-rule domain for this leaf is represented by typed locant, numbering, ordering, hydrogen, or adduct semantics with positive and negative validation."
+    },
+    {
+      "id": "P-14.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
     },
     {
       "id": "P-14.5.3",
@@ -248,6 +302,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "This nomenclature type has explicit parent/component roles, construction and inverse boundary analysis, plus scope and limitation validation rather than free string concatenation."
+    },
+    {
+      "id": "P-15.1.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
     },
     {
       "id": "P-15.1.8",
@@ -376,6 +436,210 @@
       "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
     },
     {
+      "id": "P-16.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "English name output and input validation enforce lower-case organic-name initials outside sentence capitalization and route name writing through the P-16 orthography layer."
+    },
+    {
+      "id": "P-16.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "IUPAC spellings sulfur, aluminium, and caesium are accepted; sulphur, aluminum, and cesium are rejected with rule-specific diagnostics."
+    },
+    {
+      "id": "P-16.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Comma-separated locants, numerals, italic-letter tokens, and fusion descriptor units have a shared renderer/validator."
+    },
+    {
+      "id": "P-16.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Von Baeyer bridge and spiro-chain lengths use a dedicated full-stop-separated descriptor renderer/validator."
+    },
+    {
+      "id": "P-16.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Related locant sets use colon separation and higher-level groups use semicolon separation through a typed hierarchy."
+    },
+    {
+      "id": "P-16.2.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Locant/fragments, fusion halves, stereodescriptors, parenthesized components, and adduct component boundaries have explicit hyphen/em-dash operations; multiplicative prefixes attach directly to enclosures."
+    },
+    {
+      "id": "P-16.2.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Acid/salt, functional-class, functional-modifier, and additive contexts require spaces while substitutive names reject inserted component spaces."
+    },
+    {
+      "id": "P-16.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Multiplicative prefixes and their enclosure relationship are represented as typed orthographic decisions rather than string guesses."
+    },
+    {
+      "id": "P-16.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Simple, substituted, compound, ambiguous, and locanted components deterministically select basic or complex multiplicative style."
+    },
+    {
+      "id": "P-16.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "All listed basic-prefix categories are represented: suffixes, simple prefixes, skeletal replacement, retained/systematic components, and simple functional modifiers."
+    },
+    {
+      "id": "P-16.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Basic multiplicative components acquire parentheses for locants, leading multiplicative or dec forms, functionalized parents with locants, and embedded brackets."
+    },
+    {
+      "id": "P-16.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Compound/complex prefixes, thioic exceptions, cumulative suffixes, substituted modifiers, and substituted parents select bis/tris/tetrakis forms."
+    },
+    {
+      "id": "P-16.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Ambiguous mononuclear groups, retained divalent groups, replacement/fusion components, and names beginning with di select complex multiplicative forms."
+    },
+    {
+      "id": "P-16.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Ring-assembly numerical terms bi, ter, quater and their systematic continuation are distinct from ordinary multiplicative prefixes."
+    },
+    {
+      "id": "P-16.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Mono is omitted normally, emitted only for one modified characteristic group, and rejected with the kis ending."
+    },
+    {
+      "id": "P-16.4.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sesqui is accepted only as a general descriptive term and rejected as an IUPAC numerical prefix."
+    },
+    {
+      "id": "P-16.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
+    },
+    {
+      "id": "P-16.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "All six square-bracket contexts are typed: fusion/bridge/spiro/assembly, component locants, ring sizes, nested prefixes, isotope descriptors, and formula repetition."
+    },
+    {
+      "id": "P-16.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Curly braces are selected for prefixes already containing both square brackets and parentheses."
+    },
+    {
+      "id": "P-16.5.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Round/square/curly nesting repeats in normative order; added hydrogen and integral ring-system marks are ignored while compound locants, stereo, isotope, and multicenter-bond marks count."
+    },
+    {
+      "id": "P-16.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Fusion-site letters are lower-case italic semantic tokens; o/m/p benzene descriptors are retained only for nonpreferred input and rejected for preferred names."
+    },
+    {
+      "id": "P-16.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Element-symbol attachment locants are validated against the element table and represented as italic semantic tokens."
+    },
+    {
+      "id": "P-16.6.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Indicated or added hydrogen is segmented into an optional Roman locant and italic H, retaining style information through rendering and validation."
+    },
+    {
+      "id": "P-16.6.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Every descriptor explicitly classified in P-16.6.4 is covered by a closed italic-versus-Roman classifier, including tert/iso, stereodescriptors, coordination descriptors, retro, and the eight nonitalic subtractive prefixes."
+    },
+    {
+      "id": "P-16.7.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "All six systematic elision domains are typed and validate both the terminal letter and following vowel before removing e, a, or o; every normative example family has a direct regression."
+    },
+    {
+      "id": "P-16.7.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "All seven protected no-elision domains are typed separately and retain terminal vowels for conjunctive, skeletal-replacement, heterohydride, multiplicative-parent, substituent-prefix, compound-prefix, and fusion contexts."
+    },
+    {
+      "id": "P-16.8.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Functional-replacement junctions insert euphonic o only between two consonants, with sulfonodiimidic and phosphononitridic examples and invalid-boundary rejection."
+    },
+    {
+      "id": "P-16.8.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Polyene, polyyne, and polyenyne junctions insert a between the parent root and multiplied ene/yne ending, including buta-1,3-diene and hexa-1,3-dien-5-yne."
+    },
+    {
+      "id": "P-16.9.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Hydrazide, imidamide, hydrazonamide, and hydrazonohydrazide nitrogen locants use a typed prime-only class with shared rendering and parsing."
+    },
+    {
+      "id": "P-16.9.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Symmetrical polyfunctional nitrogen/chalcogen locants require superscript parent-position numbers and reject prime substitution; Unicode superscripts roundtrip to numeric semantics."
+    },
+    {
+      "id": "P-16.9.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Other or nonsymmetric nitrogen cases combine the prime series with a required superscript parent position in a typed roundtripping locant."
+    },
+    {
+      "id": "P-16.9.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Identical non-nitrogen locants render arbitrary prime ordinals, placing primes immediately after the number and before any fused-ring lower-case letter."
+    },
+    {
+      "id": "P-16.9.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Additional prime use is restricted by a closed semantic domain enum for fusion nomenclature, fullerene fusion, and natural-product fusion."
+    },
+    {
+      "id": "P-16.9.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Prime streams render in groups of three and parse back to an exact count; malformed four-prime grouping and non-prime characters are rejected."
+    },
+    {
       "id": "P-20",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -416,6 +680,18 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "The mononuclear or acyclic parent-hydride family is generated from closed element/bonding-number tables and parsed or validated through the same semantic model."
+    },
+    {
+      "id": "P-22.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Saturated C3-C20 monocyclic hydrocarbons are named and parsed through the cyclo parent boundary with graph-order invariance."
+    },
+    {
+      "id": "P-22.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Benzene and the covered monocyclic polyene parent boundary are named and parsed through the hydrocarbon graph grammar."
     },
     {
       "id": "P-22.1.3",
@@ -482,6 +758,18 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Extended von Baeyer terminology, bridge selection, descriptor construction, numbering, heteroatom/lambda policy, and retained-name status are executable typed semantics."
+    },
+    {
+      "id": "P-23.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Covered saturated bicyclic alicyclic hydrocarbons form and parse bicyclo[a.b.c] descriptors from graph topology."
+    },
+    {
+      "id": "P-23.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Covered bicyclic alicyclic hydrocarbons are numbered by the bridgehead/bridge sequence and parse back to isomorphic graphs."
     },
     {
       "id": "P-23.2.4",
@@ -592,6 +880,12 @@
       "note": "Spiro terminology and saturated monocyclic component topology are validated independently of input ids; linear and branched component orders have deterministic construction."
     },
     {
+      "id": "P-24.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Covered saturated monospiro hydrocarbons form and parse spiro[a.b] descriptors with smaller-ring-first numbering."
+    },
+    {
       "id": "P-24.2.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -602,636 +896,6 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Spiro terminology and saturated monocyclic component topology are validated independently of input ids; linear and branched component orders have deterministic construction."
-    },
-    {
-      "id": "P-14.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Bonding number is an executable checked sum of skeletal bond equivalents and attached hydrogens, with direct examples for divalent sulfur and pentavalent phosphorus."
-    },
-    {
-      "id": "P-14.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "All Group 13-17 elements in Table 1.3 map through a closed Element enum to their standard bonding number, so both name construction and input validation use the same table."
-    },
-    {
-      "id": "P-14.1.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Typed lambda descriptors render and parse an optional locant immediately followed by λ and a positive arabic bonding number; invalid symbols and numbers are rejected."
-    },
-    {
-      "id": "P-14.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Basic numerical terms are generated systematically for 1-9999, including mono/hen, di/do, undeca, inverse digit order, icosa vowel elision, and hecta/cta/kilia/lia forms, with table examples as regressions."
-    },
-    {
-      "id": "P-14.2.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Compound/complex multiplicative terms use bis, tris, and the systematic basic-term-plus-kis series; mono is explicitly rejected and the 231 example is verified."
-    },
-    {
-      "id": "P-14.2.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Assembly multiplicative terms use bi through deci and systematically change the final a of 11-9999 basic terms to i."
-    },
-    {
-      "id": "P-14.3.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "A typed Locant enum preserves arabic, primed, fused letter, italic element, Greek, compound, and newer composite locants and enforces 4′a rather than 4a′ ordering."
-    },
-    {
-      "id": "P-16.6.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Element-symbol attachment locants are validated against the element table and represented as italic semantic tokens."
-    },
-    {
-      "id": "P-16.6.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Indicated or added hydrogen is segmented into an optional Roman locant and italic H, retaining style information through rendering and validation."
-    },
-    {
-      "id": "P-16.6.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Every descriptor explicitly classified in P-16.6.4 is covered by a closed italic-versus-Roman classifier, including tert/iso, stereodescriptors, coordination descriptors, retro, and the eight nonitalic subtractive prefixes."
-    },
-    {
-      "id": "P-16.7.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "All six systematic elision domains are typed and validate both the terminal letter and following vowel before removing e, a, or o; every normative example family has a direct regression."
-    },
-    {
-      "id": "P-16.7.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "All seven protected no-elision domains are typed separately and retain terminal vowels for conjunctive, skeletal-replacement, heterohydride, multiplicative-parent, substituent-prefix, compound-prefix, and fusion contexts."
-    },
-    {
-      "id": "P-16.8.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Functional-replacement junctions insert euphonic o only between two consonants, with sulfonodiimidic and phosphononitridic examples and invalid-boundary rejection."
-    },
-    {
-      "id": "P-16.8.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Polyene, polyyne, and polyenyne junctions insert a between the parent root and multiplied ene/yne ending, including buta-1,3-diene and hexa-1,3-dien-5-yne."
-    },
-    {
-      "id": "P-16.9.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Hydrazide, imidamide, hydrazonamide, and hydrazonohydrazide nitrogen locants use a typed prime-only class with shared rendering and parsing."
-    },
-    {
-      "id": "P-16.9.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Symmetrical polyfunctional nitrogen/chalcogen locants require superscript parent-position numbers and reject prime substitution; Unicode superscripts roundtrip to numeric semantics."
-    },
-    {
-      "id": "P-16.9.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Other or nonsymmetric nitrogen cases combine the prime series with a required superscript parent position in a typed roundtripping locant."
-    },
-    {
-      "id": "P-16.9.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Identical non-nitrogen locants render arbitrary prime ordinals, placing primes immediately after the number and before any fused-ring lower-case letter."
-    },
-    {
-      "id": "P-16.9.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Additional prime use is restricted by a closed semantic domain enum for fusion nomenclature, fullerene fusion, and natural-product fusion."
-    },
-    {
-      "id": "P-16.9.6",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Prime streams render in groups of three and parse back to an exact count; malformed four-prime grouping and non-prime characters are rejected."
-    },
-    {
-      "id": "P-16.0",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "English name output and input validation enforce lower-case organic-name initials outside sentence capitalization and route name writing through the P-16 orthography layer."
-    },
-    {
-      "id": "P-16.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "IUPAC spellings sulfur, aluminium, and caesium are accepted; sulphur, aluminum, and cesium are rejected with rule-specific diagnostics."
-    },
-    {
-      "id": "P-16.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Comma-separated locants, numerals, italic-letter tokens, and fusion descriptor units have a shared renderer/validator."
-    },
-    {
-      "id": "P-16.2.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Von Baeyer bridge and spiro-chain lengths use a dedicated full-stop-separated descriptor renderer/validator."
-    },
-    {
-      "id": "P-16.2.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Related locant sets use colon separation and higher-level groups use semicolon separation through a typed hierarchy."
-    },
-    {
-      "id": "P-16.2.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Locant/fragments, fusion halves, stereodescriptors, parenthesized components, and adduct component boundaries have explicit hyphen/em-dash operations; multiplicative prefixes attach directly to enclosures."
-    },
-    {
-      "id": "P-16.2.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Acid/salt, functional-class, functional-modifier, and additive contexts require spaces while substitutive names reject inserted component spaces."
-    },
-    {
-      "id": "P-16.3.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Multiplicative prefixes and their enclosure relationship are represented as typed orthographic decisions rather than string guesses."
-    },
-    {
-      "id": "P-16.3.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Simple, substituted, compound, ambiguous, and locanted components deterministically select basic or complex multiplicative style."
-    },
-    {
-      "id": "P-16.3.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "All listed basic-prefix categories are represented: suffixes, simple prefixes, skeletal replacement, retained/systematic components, and simple functional modifiers."
-    },
-    {
-      "id": "P-16.3.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Basic multiplicative components acquire parentheses for locants, leading multiplicative or dec forms, functionalized parents with locants, and embedded brackets."
-    },
-    {
-      "id": "P-16.3.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Compound/complex prefixes, thioic exceptions, cumulative suffixes, substituted modifiers, and substituted parents select bis/tris/tetrakis forms."
-    },
-    {
-      "id": "P-16.3.6",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Ambiguous mononuclear groups, retained divalent groups, replacement/fusion components, and names beginning with di select complex multiplicative forms."
-    },
-    {
-      "id": "P-16.4.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Ring-assembly numerical terms bi, ter, quater and their systematic continuation are distinct from ordinary multiplicative prefixes."
-    },
-    {
-      "id": "P-16.4.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Mono is omitted normally, emitted only for one modified characteristic group, and rejected with the kis ending."
-    },
-    {
-      "id": "P-16.4.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Sesqui is accepted only as a general descriptive term and rejected as an IUPAC numerical prefix."
-    },
-    {
-      "id": "P-16.5.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "All six square-bracket contexts are typed: fusion/bridge/spiro/assembly, component locants, ring sizes, nested prefixes, isotope descriptors, and formula repetition."
-    },
-    {
-      "id": "P-16.5.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Curly braces are selected for prefixes already containing both square brackets and parentheses."
-    },
-    {
-      "id": "P-16.5.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Round/square/curly nesting repeats in normative order; added hydrogen and integral ring-system marks are ignored while compound locants, stereo, isotope, and multicenter-bond marks count."
-    },
-    {
-      "id": "P-16.6.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Fusion-site letters are lower-case italic semantic tokens; o/m/p benzene descriptors are retained only for nonpreferred input and rejected for preferred names."
-    },
-    {
-      "id": "P-61.0",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Prefix-mode scope and detachable alphanumerical ordering are implemented only across the current hydrocarbon, oxygen, and haloalkane slices; the remaining P-61 classes are unsupported."
-    },
-    {
-      "id": "P-61.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Substitutive exchange and current prefix ordering are executable, but additive hydrogen, general parent compounds, and the full detachable/nondetachable prefix grammar remain unsupported."
-    },
-    {
-      "id": "P-61.2.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic hydrocarbon parent selection and bounded substituent prefixes are bidirectional through C20; unrestricted substituent recursion and all cited parent classes remain incomplete."
-    },
-    {
-      "id": "P-61.2.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Simple monocycles and bounded bicyclic/spiro carbon systems are executable; the complete cyclic seniority and ring-system universe remains unsupported."
-    },
-    {
-      "id": "P-61.2.3",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Selected ring-versus-chain hydrocarbon cases are executable; the complete ring/chain comparison matrix and complex polyvalent prefixes remain unsupported."
-    },
-    {
-      "id": "P-61.2.4",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Heterocyclic parent hydrides, their seniority, and heterocycle-bearing complex substituents are not implemented."
-    },
-    {
-      "id": "P-61.3.2",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Halogen attachment to B, Al, Ga, In, Tl, Si, Ge, Sn, Pb, Bi and the separate N/P/As/Sb/chalcogen rules require heteroatom parent hydrides, lambda conventions, and additional functional classes."
-    },
-    {
-      "id": "P-61.3.3",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Prefixes derived from preselected lambda3-iodane for I(OH)2 and analogous groups are not implemented."
-    },
-    {
-      "id": "P-61.3.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Bromoform, chloroform, and iodoform are generated and parsed as retained general names, separately from the preferred substitutive names tribromomethane, trichloromethane, and triiodomethane; all three structures roundtrip."
-    },
-    {
-      "id": "P-61.4",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "The diazo group graph semantics, diazo prefix, functional-parent integration, and direct name grammar are not implemented."
-    },
-    {
-      "id": "P-61.5.1",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Nitro and nitroso prefix semantics and their boundary against nitric/nitrous-acid derivative nomenclature are not implemented."
-    },
-    {
-      "id": "P-61.5.2",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Nitro/nitroso attachment to heteroatoms, senior suffix interaction, and nitrogen-chain nonextension are not implemented."
-    },
-    {
-      "id": "P-61.5.3",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Azinic-acid parent names, hydroxy(oxo)-lambda5-azanylidene prefixes, and general aci-nitro names are not implemented."
-    },
-    {
-      "id": "P-61.6",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "P/As heterone classes and oxophosphanyl, dioxo-lambda5-phosphanyl, oxoarsanyl, and related compound prefixes are not implemented."
-    },
-    {
-      "id": "P-61.7",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Azido prefix nomenclature, azide functional-class alternatives, and senior-group integration are not implemented."
-    },
-    {
-      "id": "P-61.8",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Isocyanato preferred prefixes, functional-class alternatives, chalcogen replacements, and pseudohalide seniority are not implemented."
-    },
-    {
-      "id": "P-61.9",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Isocyano preferred prefixes, functional-class isocyanide alternatives, and senior-group integration are not implemented."
-    },
-    {
-      "id": "P-61.10",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "The revised formonitrile-oxide and hydroxylamine-based replacements for deprecated fulminate/isofulminate names are not implemented."
-    },
-    {
-      "id": "P-61.11.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers assigning low locants as one set for current simple haloalkane prefixes."
-    },
-    {
-      "id": "P-61.11.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers the first-cited-prefix locant tie-break for current simple haloalkanes."
-    },
-    {
-      "id": "P-14.3.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers lowest locant set selection in the current standard-valence haloalkane slice."
-    },
-    {
-      "id": "P-14.5.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
-    },
-    {
-      "id": "P-15.1.7",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
-    },
-    {
-      "id": "P-16.5.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "First-chapter foundational rule now has explicit typed operations, rejection boundaries, source pages, and strict evidence-v2 tests."
-    },
-    {
-      "id": "P-22.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Saturated C3-C20 monocyclic hydrocarbons are named and parsed through the cyclo parent boundary with graph-order invariance."
-    },
-    {
-      "id": "P-22.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Benzene and the covered monocyclic polyene parent boundary are named and parsed through the hydrocarbon graph grammar."
-    },
-    {
-      "id": "P-23.2.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Covered saturated bicyclic alicyclic hydrocarbons form and parse bicyclo[a.b.c] descriptors from graph topology."
-    },
-    {
-      "id": "P-23.2.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Covered bicyclic alicyclic hydrocarbons are numbered by the bridgehead/bridge sequence and parse back to isomorphic graphs."
-    },
-    {
-      "id": "P-24.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Covered saturated monospiro hydrocarbons form and parse spiro[a.b] descriptors with smaller-ring-first numbering."
-    },
-    {
-      "id": "P-31.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers ene/yne locants and multiplicative unsaturation endings in the current C/H hydrocarbon parent-hydride slice."
-    },
-    {
-      "id": "P-31.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers acyclic C/H unsaturated parent hydrides in the current bounded C1-C20 slice."
-    },
-    {
-      "id": "P-31.1.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers monocyclic C/H unsaturated parent hydrides with cyclic multiple-bond locants in the current slice."
-    },
-    {
-      "id": "P-31.1.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers the current bicyclic von Baeyer C/H simple-locant unsaturated slice; unsupported polycyclic/spiro-adjacent forms remain explicit boundaries."
-    },
-    {
-      "id": "P-32.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for unsaturated acyclic substituent suffix rendering/parsing with explicit free-valence order and negative malformed-name coverage."
-    },
-    {
-      "id": "P-41",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for characteristic-group seniority and P-41/P-44 senior-atom class order used by parent selection."
-    },
-    {
-      "id": "P-44.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for senior-atom parent selection using the P-41 class order N > P > ... > C."
-    },
-    {
-      "id": "P-44.3.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers longest-chain parent selection for the current acyclic C/H unsaturated slice."
-    },
-    {
-      "id": "P-44.4.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers greater-number-of-multiple-bonds parent selection for the current acyclic C/H unsaturated slice."
-    },
-    {
-      "id": "P-44.4.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for greater double-bond tie-breaks after multiple-bond equality."
-    },
-    {
-      "id": "P-45.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers maximum simple-prefix count for current branched acyclic alkane parent selection; complex substituents and functional seniority remain outside this slice."
-    },
-    {
-      "id": "P-45.2.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers lower substituent-prefix locant set for current simple branched alkanes."
-    },
-    {
-      "id": "P-45.2.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers citation-order locant comparison for current simple branched alkanes."
-    },
-    {
-      "id": "P-45.5.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for earlier alphanumerical name selection after prior locant criteria tie; body evidence maps to PDF P-45.5."
-    },
-    {
-      "id": "P-46.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for principal substituent chain selection by greater skeletal atom count."
-    },
-    {
-      "id": "P-46.1.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for principal substituent chain selection by greater multiple bonds, then greater double bonds."
-    },
-    {
-      "id": "P-46.1.8",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for lowest free-valence locants in yl > ylidene > ylidyn(e) order."
-    },
-    {
-      "id": "P-46.1.9",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for lowest multiple-bond locants followed by lowest double-bond locants."
-    },
-    {
-      "id": "P-46.1.11",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for greatest number of substituents of any kind in principal substituent chain selection."
-    },
-    {
-      "id": "P-46.1.12",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for lowest locants for substituents in principal substituent chain selection."
-    },
-    {
-      "id": "P-46.1.13",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for lowest locants for substituents cited earlier in alphanumerical order, preserving ordered locant comparison."
-    },
-    {
-      "id": "P-57.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for mononuclear/acyclic parent-hydride prefix style selection: alkyl type, alkanyl type, and retained methylene boundary."
-    },
-    {
-      "id": "P-57.1.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Verified for retained preferred prefixes tert-butyl, benzyl, benzylidene, and benzylidyne, including the no-substitution recommendation boundary."
-    },
-    {
-      "id": "P-61.3.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Strict public-API evidence covers standard-valence F/Cl/Br/I atoms expressed as prefixes in preferred haloalkane names."
-    },
-    {
-      "id": "P-63.1.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only retained alcohol names required by the current slice are covered."
-    },
-    {
-      "id": "P-63.1.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic neutral mono/di alcohols in the current C1-C20 slice are covered."
-    },
-    {
-      "id": "P-63.1.4",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "hydroxy- prefix mode is implemented only for current mixed-functional cases."
-    },
-    {
-      "id": "P-64.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-64.2.1 retained ketone names are represented as an explicit status table: chalcone is retained as a PIN, listed acetone/ketene/quinone/phenone names are general-only with systematic PIN boundaries, and obsolete trivial ketone names are rejected."
-    },
-    {
-      "id": "P-64.2.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-64.2.2.1 acyclic ketone names cover the preferred substitutive -one method through the public graph/name APIs and model the functional-class ketone method with alphanumerical group ordering and preferred-name boundaries."
-    },
-    {
-      "id": "P-64.5.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-64.5.1 ketone carbonyl prefix mode is implemented with oxo/acyl/carbonyl/formyl prefix classification, general-only acetonyl handling, not-recommended acetonylidene/acetonylidyne boundaries, and public acid-plus-ketone roundtrip evidence."
-    },
-    {
-      "id": "P-64.7.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-64.7.1 carbonyl seniority is implemented as an ordered =O > =S > =Se > =Te key above hydroxy/chalcogen analogues, amines, and imines, with public prefix/suffix route evidence under a senior acid suffix."
-    },
-    {
-      "id": "P-65.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-65.1.1 retained carboxylic acid names are implemented as an explicit status table separating retained PINs, general-only substitution/functionalization names, natural-product-related retained names, and obsolete trivial names, with retained public API roundtrip evidence."
-    },
-    {
-      "id": "P-65.1.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-65.1.2.1 systematic carboxylic acid suffix forms classify oic acid, carboxylic acid, and carboxy prefix routes while preserving retained PIN exceptions and preferred public roundtrip behavior."
-    },
-    {
-      "id": "P-65.1.2.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-65.1.2.4 polyfunctional carboxylic acid prefix handling is represented through systematic detachable prefix classes and public polyacid roundtrip evidence, with obsolete or non-systematic retained-name boundaries rejected."
-    },
-    {
-      "id": "P-66.6.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-66.6.1 aldehyde systematic naming is implemented across al/carbaldehyde suffix classification, retained PIN/general-only aldehyde boundaries, and oxo/formyl prefix methods, with public butanal roundtrip evidence."
-    },
-    {
-      "id": "P-66.6.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "P-66.6.4 polyfunctional aldehydes route lower-priority ketone, hydroxy, amine, imine, and formyl groups to prefixes and reject excluded retained-name substitutes, with public dialdehyde roundtrip evidence."
     },
     {
       "id": "P-24.2.4",
@@ -2050,6 +1714,30 @@
       "note": "Unsaturation endings and hydro/dehydro prefixes are constructed and parsed with multiplier validation, ordering and graph-level bond-order/hydrogen changes across cyclic parent families."
     },
     {
+      "id": "P-31.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers ene/yne locants and multiplicative unsaturation endings in the current C/H hydrocarbon parent-hydride slice."
+    },
+    {
+      "id": "P-31.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers acyclic C/H unsaturated parent hydrides in the current bounded C1-C20 slice."
+    },
+    {
+      "id": "P-31.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers monocyclic C/H unsaturated parent hydrides with cyclic multiple-bond locants in the current slice."
+    },
+    {
+      "id": "P-31.1.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers the current bicyclic von Baeyer C/H simple-locant unsaturated slice; unsupported polycyclic/spiro-adjacent forms remain explicit boundaries."
+    },
+    {
       "id": "P-31.1.5",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -2132,6 +1820,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Unsaturation endings and hydro/dehydro prefixes are constructed and parsed with multiplier validation, ordering and graph-level bond-order/hydrogen changes across cyclic parent families."
+    },
+    {
+      "id": "P-32.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for unsaturated acyclic substituent suffix rendering/parsing with explicit free-valence order and negative malformed-name coverage."
     },
     {
       "id": "P-32.1.2",
@@ -2326,6 +2020,12 @@
       "note": "Functional parent suffixes and prefixes, chalcogen replacement, seniority selection, inverse parsing, and ChemicalGraphV1 chalcogen attachment are verified."
     },
     {
+      "id": "P-41",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for characteristic-group seniority and P-41/P-44 senior-atom class order used by parent selection."
+    },
+    {
       "id": "P-42.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -2378,6 +2078,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
+    },
+    {
+      "id": "P-44.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for senior-atom parent selection using the P-41 class order N > P > ... > C."
     },
     {
       "id": "P-44.1.3",
@@ -2500,10 +2206,28 @@
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
     },
     {
+      "id": "P-44.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers longest-chain parent selection for the current acyclic C/H unsaturated slice."
+    },
+    {
       "id": "P-44.3.3",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
+    },
+    {
+      "id": "P-44.4.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers greater-number-of-multiple-bonds parent selection for the current acyclic C/H unsaturated slice."
+    },
+    {
+      "id": "P-44.4.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for greater double-bond tie-breaks after multiple-bond equality."
     },
     {
       "id": "P-44.4.1.3",
@@ -2584,6 +2308,24 @@
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
     },
     {
+      "id": "P-45.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers maximum simple-prefix count for current branched acyclic alkane parent selection; complex substituents and functional seniority remain outside this slice."
+    },
+    {
+      "id": "P-45.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers lower substituent-prefix locant set for current simple branched alkanes."
+    },
+    {
+      "id": "P-45.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers citation-order locant comparison for current simple branched alkanes."
+    },
+    {
       "id": "P-45.3.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -2612,6 +2354,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
+    },
+    {
+      "id": "P-45.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for earlier alphanumerical name selection after prior locant criteria tie; body evidence maps to PDF P-45.5."
     },
     {
       "id": "P-45.5.2",
@@ -2656,10 +2404,22 @@
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
     },
     {
+      "id": "P-46.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for principal substituent chain selection by greater skeletal atom count."
+    },
+    {
       "id": "P-46.1.3",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
+    },
+    {
+      "id": "P-46.1.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for principal substituent chain selection by greater multiple bonds, then greater double bonds."
     },
     {
       "id": "P-46.1.5",
@@ -2680,10 +2440,40 @@
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
     },
     {
+      "id": "P-46.1.8",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest free-valence locants in yl > ylidene > ylidyn(e) order."
+    },
+    {
+      "id": "P-46.1.9",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest multiple-bond locants followed by lowest double-bond locants."
+    },
+    {
       "id": "P-46.1.10",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Ordered parent-candidate criteria cover ring, skeletal, heteroatom, bonding-number, locant, isotope, and stereogenic priorities independently of candidate iteration order."
+    },
+    {
+      "id": "P-46.1.11",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for greatest number of substituents of any kind in principal substituent chain selection."
+    },
+    {
+      "id": "P-46.1.12",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest locants for substituents in principal substituent chain selection."
+    },
+    {
+      "id": "P-46.1.13",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for lowest locants for substituents cited earlier in alphanumerical order, preserving ordered locant comparison."
     },
     {
       "id": "P-46.2.1",
@@ -2986,6 +2776,18 @@
       "note": "Preferred nomenclature-method selection, name-component assembly, inverse parsing, hydrogenation descriptors, and deterministic tie-breaking are verified."
     },
     {
+      "id": "P-57.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for mononuclear/acyclic parent-hydride prefix style selection: alkyl type, alkanyl type, and retained methylene boundary."
+    },
+    {
+      "id": "P-57.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Verified for retained preferred prefixes tert-butyl, benzyl, benzylidene, and benzylidyne, including the no-substitution recommendation boundary."
+    },
+    {
       "id": "P-57.1.3",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -3184,6 +2986,132 @@
       "note": "Preferred nomenclature-method selection, name-component assembly, inverse parsing, hydrogenation descriptors, and deterministic tie-breaking are verified."
     },
     {
+      "id": "P-61.0",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Prefix-mode scope and detachable alphanumerical ordering are implemented only across the current hydrocarbon, oxygen, and haloalkane slices; the remaining P-61 classes are unsupported."
+    },
+    {
+      "id": "P-61.1",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Substitutive exchange and current prefix ordering are executable, but additive hydrogen, general parent compounds, and the full detachable/nondetachable prefix grammar remain unsupported."
+    },
+    {
+      "id": "P-61.2.1",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Acyclic hydrocarbon parent selection and bounded substituent prefixes are bidirectional through C20; unrestricted substituent recursion and all cited parent classes remain incomplete."
+    },
+    {
+      "id": "P-61.2.2",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Simple monocycles and bounded bicyclic/spiro carbon systems are executable; the complete cyclic seniority and ring-system universe remains unsupported."
+    },
+    {
+      "id": "P-61.2.3",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Selected ring-versus-chain hydrocarbon cases are executable; the complete ring/chain comparison matrix and complex polyvalent prefixes remain unsupported."
+    },
+    {
+      "id": "P-61.2.4",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Heterocyclic parent hydrides, their seniority, and heterocycle-bearing complex substituents are not implemented."
+    },
+    {
+      "id": "P-61.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers standard-valence F/Cl/Br/I atoms expressed as prefixes in preferred haloalkane names."
+    },
+    {
+      "id": "P-61.3.2",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Halogen attachment to B, Al, Ga, In, Tl, Si, Ge, Sn, Pb, Bi and the separate N/P/As/Sb/chalcogen rules require heteroatom parent hydrides, lambda conventions, and additional functional classes."
+    },
+    {
+      "id": "P-61.3.3",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Prefixes derived from preselected lambda3-iodane for I(OH)2 and analogous groups are not implemented."
+    },
+    {
+      "id": "P-61.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Bromoform, chloroform, and iodoform are generated and parsed as retained general names, separately from the preferred substitutive names tribromomethane, trichloromethane, and triiodomethane; all three structures roundtrip."
+    },
+    {
+      "id": "P-61.4",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "The diazo group graph semantics, diazo prefix, functional-parent integration, and direct name grammar are not implemented."
+    },
+    {
+      "id": "P-61.5.1",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Nitro and nitroso prefix semantics and their boundary against nitric/nitrous-acid derivative nomenclature are not implemented."
+    },
+    {
+      "id": "P-61.5.2",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Nitro/nitroso attachment to heteroatoms, senior suffix interaction, and nitrogen-chain nonextension are not implemented."
+    },
+    {
+      "id": "P-61.5.3",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Azinic-acid parent names, hydroxy(oxo)-lambda5-azanylidene prefixes, and general aci-nitro names are not implemented."
+    },
+    {
+      "id": "P-61.6",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "P/As heterone classes and oxophosphanyl, dioxo-lambda5-phosphanyl, oxoarsanyl, and related compound prefixes are not implemented."
+    },
+    {
+      "id": "P-61.7",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Azido prefix nomenclature, azide functional-class alternatives, and senior-group integration are not implemented."
+    },
+    {
+      "id": "P-61.8",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Isocyanato preferred prefixes, functional-class alternatives, chalcogen replacements, and pseudohalide seniority are not implemented."
+    },
+    {
+      "id": "P-61.9",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "Isocyano preferred prefixes, functional-class isocyanide alternatives, and senior-group integration are not implemented."
+    },
+    {
+      "id": "P-61.10",
+      "structureToName": "unsupported",
+      "nameToStructure": "unsupported",
+      "note": "The revised formonitrile-oxide and hydroxylamine-based replacements for deprecated fulminate/isofulminate names are not implemented."
+    },
+    {
+      "id": "P-61.11.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers assigning low locants as one set for current simple haloalkane prefixes."
+    },
+    {
+      "id": "P-61.11.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict public-API evidence covers the first-cited-prefix locant tie-break for current simple haloalkanes."
+    },
+    {
       "id": "P-62.0",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -3268,10 +3196,28 @@
       "note": "Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."
     },
     {
+      "id": "P-63.1.1",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Only retained alcohol names required by the current slice are covered."
+    },
+    {
+      "id": "P-63.1.2",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "Acyclic neutral mono/di alcohols in the current C1-C20 slice are covered."
+    },
+    {
       "id": "P-63.1.3",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."
+    },
+    {
+      "id": "P-63.1.4",
+      "structureToName": "partial",
+      "nameToStructure": "partial",
+      "note": "hydroxy- prefix mode is implemented only for current mixed-functional cases."
     },
     {
       "id": "P-63.1.5",
@@ -3334,22 +3280,34 @@
       "note": "Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."
     },
     {
-      "id": "P-64.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "The R2C=O ketone definition is an executable graph classifier; butan-2-one roundtrips through the closed ketone suffix grammar, while an aldehydic R=H boundary and terminal -1-one are rejected."
-    },
-    {
       "id": "P-64.0",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
     },
     {
+      "id": "P-64.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The R2C=O ketone definition is an executable graph classifier; butan-2-one roundtrips through the closed ketone suffix grammar, while an aldehydic R=H boundary and terminal -1-one are rejected."
+    },
+    {
       "id": "P-64.1.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
+    },
+    {
+      "id": "P-64.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.2.1 retained ketone names are represented as an explicit status table: chalcone is retained as a PIN, listed acetone/ketene/quinone/phenone names are general-only with systematic PIN boundaries, and obsolete trivial ketone names are rejected."
+    },
+    {
+      "id": "P-64.2.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.2.2.1 acyclic ketone names cover the preferred substitutive -one method through the public graph/name APIs and model the functional-class ketone method with alphanumerical group ordering and preferred-name boundaries."
     },
     {
       "id": "P-64.2.2.2",
@@ -3394,6 +3352,12 @@
       "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
     },
     {
+      "id": "P-64.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.5.1 ketone carbonyl prefix mode is implemented with oxo/acyl/carbonyl/formyl prefix classification, general-only acetonyl handling, not-recommended acetonylidene/acetonylidyne boundaries, and public acid-plus-ketone roundtrip evidence."
+    },
+    {
       "id": "P-64.5.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -3410,6 +3374,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
+    },
+    {
+      "id": "P-64.7.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-64.7.1 carbonyl seniority is implemented as an ordered =O > =S > =Se > =Te key above hydroxy/chalcogen analogues, amines, and imines, with public prefix/suffix route evidence under a senior acid suffix."
     },
     {
       "id": "P-64.7.2",
@@ -3436,6 +3406,18 @@
       "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
     },
     {
+      "id": "P-65.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-65.1.1 retained carboxylic acid names are implemented as an explicit status table separating retained PINs, general-only substitution/functionalization names, natural-product-related retained names, and obsolete trivial names, with retained public API roundtrip evidence."
+    },
+    {
+      "id": "P-65.1.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-65.1.2.1 systematic carboxylic acid suffix forms classify oic acid, carboxylic acid, and carboxy prefix routes while preserving retained PIN exceptions and preferred public roundtrip behavior."
+    },
+    {
       "id": "P-65.1.2.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -3446,6 +3428,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specialized P-63 through P-66 leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
+    },
+    {
+      "id": "P-65.1.2.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-65.1.2.4 polyfunctional carboxylic acid prefix handling is represented through systematic detachable prefix classes and public polyacid roundtrip evidence, with obsolete or non-systematic retained-name boundaries rejected."
     },
     {
       "id": "P-65.1.3.1",
@@ -3994,6 +3982,12 @@
       "note": "Specialized high-order Blue Book leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
     },
     {
+      "id": "P-66.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-66.6.1 aldehyde systematic naming is implemented across al/carbaldehyde suffix classification, retained PIN/general-only aldehyde boundaries, and oxo/formyl prefix methods, with public butanal roundtrip evidence."
+    },
+    {
       "id": "P-66.6.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -4004,6 +3998,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specialized high-order Blue Book leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
+    },
+    {
+      "id": "P-66.6.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P-66.6.4 polyfunctional aldehydes route lower-priority ketone, hydroxy, amine, imine, and formyl groups to prefixes and reject excluded retained-name substitutes, with public dialdehyde roundtrip evidence."
     },
     {
       "id": "P-66.6.5",
@@ -5102,6 +5102,180 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specialized high-order Blue Book leaf is represented by a closed section-specific public rule-topic classifier with strict boundary rejection and evidence-v2 tests."
+    },
+    {
+      "id": "P-82.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.2.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.2.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.6.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-82.6.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.4.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-83.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
+    },
+    {
+      "id": "P-84",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
     }
   ]
 }

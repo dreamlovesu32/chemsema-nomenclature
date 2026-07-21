@@ -3,158 +3,18 @@
   "id": "en-l2l3-01",
   "records": [
     {
-      "id": "P-14.5.2",
-      "title": "The name of a prefix for a substituent",
-      "chapter": 1,
-      "sourcePdfPages": [
-        3
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-14.5.2 as a general-nomenclature-operation leaf concerning The name of a prefix for a substituent. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-14"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-14.5.2.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-15.1.7",
-      "title": "Construction of substitutive names",
-      "chapter": 1,
-      "sourcePdfPages": [
-        3
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.1.7 as a general-nomenclature-operation leaf concerning Construction of substitutive names. The executable rule must construct name form within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "construct-name-form",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-15"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.1.7.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-15.3.3",
-      "title": "Identical structural units linked by unsymmetrical multiplicative groups",
-      "chapter": 1,
-      "sourcePdfPages": [
-        3
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.3.3 as a general-nomenclature-operation leaf concerning Identical structural units linked by unsymmetrical multiplicative groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-15"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.3.3.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-15.3.4",
-      "title": "Limitations of multiplicative nomenclature",
-      "chapter": 1,
-      "sourcePdfPages": [
-        3
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.3.4 as a general-nomenclature-operation leaf concerning Limitations of multiplicative nomenclature. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-15"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.3.4.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-15.4.0",
+      "id": "P-61.0",
       "title": "Introduction",
-      "chapter": 1,
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        17
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.4.0 as a general-nomenclature-operation leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.0 as a functional-class-and-replacement leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -164,12 +24,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.4.0.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.0.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -178,18 +38,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.4.1",
-      "title": "General rules",
-      "chapter": 1,
+      "id": "P-61.1",
+      "title": "General Methodology",
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        17
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.4.1 as a general-nomenclature-operation leaf concerning General rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.1 as a functional-class-and-replacement leaf concerning General Methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -199,12 +59,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.4.1.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -213,18 +73,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.4.2",
-      "title": "Skeletal replacement (‘a’) nomenclature",
-      "chapter": 1,
+      "id": "P-61.2.1",
+      "title": "Acyclic hydrocarbons",
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.4.2 as a general-nomenclature-operation leaf concerning Skeletal replacement (‘a’) nomenclature. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.2.1 as a functional-class-and-replacement leaf concerning Acyclic hydrocarbons. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -234,12 +94,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.4.2.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.2.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -248,18 +108,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.4.3",
-      "title": "Skeletal replacement (‘a’) nomenclature for acyclic parent hydrides",
-      "chapter": 1,
+      "id": "P-61.2.2",
+      "title": "Cyclic hydrocarbons",
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.4.3 as a general-nomenclature-operation leaf concerning Skeletal replacement (‘a’) nomenclature for acyclic parent hydrides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.2.2 as a functional-class-and-replacement leaf concerning Cyclic hydrocarbons. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -269,12 +129,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.4.3.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.2.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -283,53 +143,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.5.1",
-      "title": "Definition",
-      "chapter": 1,
+      "id": "P-61.2.3",
+      "title": "Hydrocarbons consisting of rings and chains",
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.5.1 as a general-nomenclature-operation leaf concerning Definition. The executable rule must define domain terms within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.2.3 as a functional-class-and-replacement leaf concerning Hydrocarbons consisting of rings and chains. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "define-domain-terms",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-15"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.5.1.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-15.5.2",
-      "title": "General methodology",
-      "chapter": 1,
-      "sourcePdfPages": [
-        3
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.5.2 as a general-nomenclature-operation leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -339,12 +164,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.5.2.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.2.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -353,18 +178,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.5.3",
-      "title": "Scope of functional replacement nomenclature",
-      "chapter": 1,
+      "id": "P-61.2.4",
+      "title": "Structures containing heterocycles",
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.5.3 as a general-nomenclature-operation leaf concerning Scope of functional replacement nomenclature. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.2.4 as a functional-class-and-replacement leaf concerning Structures containing heterocycles. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -374,12 +199,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.5.3.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.2.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -388,53 +213,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.6.1",
-      "title": "Name formation",
-      "chapter": 1,
+      "id": "P-61.3.2",
+      "title": "Halogen atoms attached to heteroatoms",
+      "chapter": 6,
       "sourcePdfPages": [
-        3
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.6.1 as a general-nomenclature-operation leaf concerning Name formation. The executable rule must construct name form within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.3.2 as a functional-class-and-replacement leaf concerning Halogen atoms attached to heteroatoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "construct-name-form",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-15"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.6.1.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-15.6.2",
-      "title": "Limitations of conjunctive nomenclature",
-      "chapter": 1,
-      "sourcePdfPages": [
-        4
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.6.2 as a general-nomenclature-operation leaf concerning Limitations of conjunctive nomenclature. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -444,12 +234,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-15"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.6.2.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.3.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -458,53 +248,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-15.6.3",
-      "title": "Analysis of conjunctive name construction",
-      "chapter": 1,
+      "id": "P-61.3.3",
+      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "chapter": 6,
       "sourcePdfPages": [
-        4
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-15.6.3 as a general-nomenclature-operation leaf concerning Analysis of conjunctive name construction. The executable rule must construct name form within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.3.3 as a functional-class-and-replacement leaf concerning Compounds containing the group –I(OH)2 or similar groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "construct-name-form",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-15"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-15.6.3.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-16.5.1",
-      "title": "Parentheses (also called curves or round brackets)",
-      "chapter": 1,
-      "sourcePdfPages": [
-        4
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "general-nomenclature-operation",
-      "summaryEn": "Treat P-16.5.1 as a general-nomenclature-operation leaf concerning Parentheses (also called curves or round brackets). The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the general-nomenclature-operation domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -514,12 +269,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-16"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal general-nomenclature-operation case that should trigger P-16.5.1.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.3.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -528,18 +283,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-20",
-      "title": "Introduction",
-      "chapter": 2,
+      "id": "P-61.4",
+      "title": "Diazo Compounds",
+      "chapter": 6,
       "sourcePdfPages": [
-        5
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "parent-hydride-and-skeleton",
-      "summaryEn": "Treat P-20 as a parent-hydride-and-skeleton leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.4 as a functional-class-and-replacement leaf concerning Diazo Compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the parent-hydride-and-skeleton domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -549,12 +304,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-20"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal parent-hydride-and-skeleton case that should trigger P-20.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -563,18 +318,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-22.2.7",
-      "title": "Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers",
-      "chapter": 2,
+      "id": "P-61.5.1",
+      "title": "Nitro and nitroso compounds",
+      "chapter": 6,
       "sourcePdfPages": [
-        5
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "parent-hydride-and-skeleton",
-      "summaryEn": "Treat P-22.2.7 as a parent-hydride-and-skeleton leaf concerning Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.5.1 as a functional-class-and-replacement leaf concerning Nitro and nitroso compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the parent-hydride-and-skeleton domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -584,12 +339,12 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-22"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal parent-hydride-and-skeleton case that should trigger P-22.2.7.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.5.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -598,33 +353,33 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-23.1",
-      "title": "Definitions and Terminology",
-      "chapter": 2,
+      "id": "P-61.5.2",
+      "title": "Nitro attached to heteroatoms",
+      "chapter": 6,
       "sourcePdfPages": [
-        5
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "parent-hydride-and-skeleton",
-      "summaryEn": "Treat P-23.1 as a parent-hydride-and-skeleton leaf concerning Definitions and Terminology. The executable rule must define domain terms within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.5.2 as a functional-class-and-replacement leaf concerning Nitro attached to heteroatoms. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the parent-hydride-and-skeleton domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "define-domain-terms",
+        "classify-and-route-rule-family",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-23"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal parent-hydride-and-skeleton case that should trigger P-23.1.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.5.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -633,33 +388,33 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-23.2.1",
-      "title": "Selection of the main ring",
-      "chapter": 2,
+      "id": "P-61.5.3",
+      "title": "aci-Nitro compounds",
+      "chapter": 6,
       "sourcePdfPages": [
-        5
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "parent-hydride-and-skeleton",
-      "summaryEn": "Treat P-23.2.1 as a parent-hydride-and-skeleton leaf concerning Selection of the main ring. The executable rule must select or rank candidates within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.5.3 as a functional-class-and-replacement leaf concerning aci-Nitro compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the parent-hydride-and-skeleton domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "select-or-rank-candidates",
+        "classify-and-route-rule-family",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-23"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal parent-hydride-and-skeleton case that should trigger P-23.2.1.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.5.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -668,33 +423,278 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-23.2.4",
-      "title": "Selection of the main bridge",
-      "chapter": 2,
+      "id": "P-61.6",
+      "title": "Heterones",
+      "chapter": 6,
       "sourcePdfPages": [
-        5
+        18
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "parent-hydride-and-skeleton",
-      "summaryEn": "Treat P-23.2.4 as a parent-hydride-and-skeleton leaf concerning Selection of the main bridge. The executable rule must select or rank candidates within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.6 as a functional-class-and-replacement leaf concerning Heterones. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the parent-hydride-and-skeleton domain",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "select-or-rank-candidates",
+        "classify-and-route-rule-family",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-23"
+        "P-61"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal parent-hydride-and-skeleton case that should trigger P-23.2.4.",
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.6.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-61.7",
+      "title": "Azides",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.7 as a functional-class-and-replacement leaf concerning Azides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-61"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.7.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-61.8",
+      "title": "Isocyanates",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.8 as a functional-class-and-replacement leaf concerning Isocyanates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-61"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.8.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-61.9",
+      "title": "Isocyanides",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.9 as a functional-class-and-replacement leaf concerning Isocyanides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-61"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.9.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-61.10",
+      "title": "Fulminates and Isofulminates",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-61.10 as a functional-class-and-replacement leaf concerning Fulminates and Isofulminates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-61"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.10.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-63.1.1",
+      "title": "Retained names",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-63.1.1 as a functional-class-and-replacement leaf concerning Retained names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "select-retained-name",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-63"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.1.1.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-63.1.2",
+      "title": "Systematic names of alcohols, phenols, enols, and ynols",
+      "chapter": 6,
+      "sourcePdfPages": [
+        18
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-63.1.2 as a functional-class-and-replacement leaf concerning Systematic names of alcohols, phenols, enols, and ynols. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-63"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.1.2.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-63.1.4",
+      "title": "Substitutive nomenclature, prefix mode",
+      "chapter": 6,
+      "sourcePdfPages": [
+        19
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "functional-class-and-replacement",
+      "summaryEn": "Treat P-63.1.4 as a functional-class-and-replacement leaf concerning Substitutive nomenclature, prefix mode. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-63"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.1.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."

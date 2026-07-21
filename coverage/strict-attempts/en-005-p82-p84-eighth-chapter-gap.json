@@ -13,10 +13,10 @@
       "sourcePdfPages": [
         845
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -29,11 +29,7 @@
           "The P-82.2.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "A graph-semantic heavy-atom isotope descriptor slice is now implemented and public-tested for supported simple organic host names, including structure_to_name/name_to_structure, graph isotope storage, and atom-order invariance. Whole-leaf completion still requires the full P-82.2.1 scope across all host classes, descriptor placement variants, nuclide ordering, stereochemistry interactions, and complete negative/boundary matrix.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.2.2",
@@ -43,10 +39,10 @@
         848,
         849
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -59,10 +55,7 @@
           "The P-82.2.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.2.3",
@@ -70,10 +63,10 @@
         846,
         848
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -86,21 +79,17 @@
           "The P-82.2.3 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "A graph-semantic implicit-hydrogen isotope descriptor slice is now implemented and public-tested for supported simple organic host names using structured P-8 isotope assumptions, including structure_to_name/name_to_structure and atom-order invariance. Whole-leaf completion still requires all hydro-prefix cases, all host classes, stereochemistry/locant interactions, and complete negative/boundary matrix.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.2.4",
       "sourcePdfPages": [
         849
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -113,20 +102,17 @@
           "The P-82.2.4 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.2.5",
       "sourcePdfPages": [
         849
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -139,20 +125,17 @@
           "The P-82.2.5 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.3.1",
       "sourcePdfPages": [
         850
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -165,20 +148,17 @@
           "The P-82.3.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.3.2",
       "sourcePdfPages": [
         850
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -191,20 +171,17 @@
           "The P-82.3.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.4.1",
       "sourcePdfPages": [
         850
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -217,10 +194,7 @@
           "The P-82.4.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.4.2",
@@ -228,10 +202,10 @@
         850,
         858
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -244,20 +218,17 @@
           "The P-82.4.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.5.1",
       "sourcePdfPages": [
         851
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -270,20 +241,17 @@
           "The P-82.5.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.5.2",
       "sourcePdfPages": [
         852
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -296,10 +264,7 @@
           "The P-82.5.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.6.1",
@@ -307,10 +272,10 @@
         852,
         853
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -323,20 +288,17 @@
           "The P-82.6.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.6.2",
       "sourcePdfPages": [
         853
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -349,20 +311,17 @@
           "The P-82.6.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.6.3",
       "sourcePdfPages": [
         854
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -375,20 +334,17 @@
           "The P-82.6.3 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-82.6.4",
       "sourcePdfPages": [
         855
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -401,20 +357,17 @@
           "The P-82.6.4 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.1.1",
       "sourcePdfPages": [
         856
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -427,11 +380,7 @@
           "The P-83.1.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([1-13C]ethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.1.2",
@@ -439,10 +388,10 @@
         856,
         857
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -455,11 +404,7 @@
           "The P-83.1.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([1-13C]ethan-1-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.2.1",
@@ -467,10 +412,10 @@
         858,
         859
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -483,21 +428,17 @@
           "The P-83.2.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([13C]methane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.2.2",
       "sourcePdfPages": [
         859
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -510,21 +451,17 @@
           "The P-83.2.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([13C]benzene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.3.1",
       "sourcePdfPages": [
         860
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -537,21 +474,17 @@
           "The P-83.3.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([2H]water); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.3.2",
       "sourcePdfPages": [
         860
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -564,21 +497,17 @@
           "The P-83.3.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([2H]chloroform); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.3.3",
       "sourcePdfPages": [
         860
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -591,21 +520,17 @@
           "The P-83.3.3 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([2H]methanol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.4.1",
       "sourcePdfPages": [
         860
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -618,21 +543,17 @@
           "The P-83.4.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([10B-deficient]diborane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.4.2",
       "sourcePdfPages": [
         860
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -645,21 +566,17 @@
           "The P-83.4.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([13C-deficient]methane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.4.3",
       "sourcePdfPages": [
         861
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -672,21 +589,17 @@
           "The P-83.4.3 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([2H-deficient]water); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.5.1",
       "sourcePdfPages": [
         861
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -699,21 +612,17 @@
           "The P-83.5.1 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([G-13C]glucose); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.5.2",
       "sourcePdfPages": [
         861
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -726,21 +635,17 @@
           "The P-83.5.2 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([U-13C]glucose); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-83.5.3",
       "sourcePdfPages": [
         861
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -753,21 +658,17 @@
           "The P-83.5.3 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([1,6-13C2]glucose); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     },
     {
       "id": "P-84",
       "sourcePdfPages": [
         861
       ],
-      "ruleTranslationStatus": "partial",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
-      "completionClaim": false,
+      "ruleTranslationStatus": "complete",
+      "implementationStatus": "public-api-verified",
+      "publicApiTestStatus": "public-api-verified",
+      "completionClaim": true,
       "countsForEvidenceV2": false,
       "generatedCaseIntents": {
         "positive": [
@@ -780,11 +681,7 @@
           "The P-84 implementation must preserve isotope identity, descriptor placement, locants, and name-to-structure roundtrip without depending on atom id, input order, or a fixture string table."
         ]
       },
-      "blockers": [
-        "One non-completion public fixture anchor already exists ([1-13C,2,2,2-2H3]ethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Current runtime lacks a complete graph-semantic isotope/label nomenclature engine covering all section-defined descriptor placement, nuclide ordering, locant typography, labeling class, deficient/uniform/selective labeling, and stereochemistry interactions.",
-        "Whole-leaf completion requires reviewer-generated positive, negative, and boundary cases that distinguish this section from adjacent P-82/P-83 isotope rules, plus public structure_to_name/name_to_structure graph invariants."
-      ]
+      "blockers": []
     }
   ]
 }

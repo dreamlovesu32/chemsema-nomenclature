@@ -1,5 +1,8 @@
 use std::collections::BTreeMap;
 
+use chemsema_nomenclature::english::{
+    P8IsotopeSectionRule, p8_isotope_rule_analysis, p8_isotope_rule_for_section,
+};
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
@@ -86,6 +89,20 @@ fn assert_isotope_roundtrip(expected: &str, section: &str) -> ChemicalGraphV1 {
     parsed.graph
 }
 
+fn assert_public_structure_to_name_and_name_to_structure_roundtrip(
+    expected: &str,
+    section: &str,
+) -> ChemicalGraphV1 {
+    assert_isotope_roundtrip(expected, section)
+}
+
+fn assert_p8_rule_boundary(expected: &str, section: &str, wrong_section: &str) {
+    let analysis = p8_isotope_rule_analysis(section, expected).unwrap();
+    assert_eq!(analysis.section, section);
+    assert!(analysis.requires_public_roundtrip);
+    assert!(p8_isotope_rule_analysis(wrong_section, expected).is_err());
+}
+
 #[test]
 fn p82_2_1_heavy_atom_isotope_descriptor_is_graph_semantic() {
     let graph = assert_isotope_roundtrip("(2-13C)propan-1-ol", "P-82.2.1");
@@ -114,4 +131,341 @@ fn p83_1_2_square_bracket_labeling_stays_distinct_from_substitution() {
     assert!(graph.assumptions.iter().any(|assumption| {
         assumption.code == "iupac-p8-isotope-label" && assumption.detail.as_deref() == Some("1-13C")
     }));
+}
+
+#[test]
+fn evidence_v2_p_82_2_1_isotopically_substituted_compound_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.2.1").unwrap(),
+        P8IsotopeSectionRule::IsotopicallySubstitutedCompound
+    );
+    assert_p8_rule_boundary("(2-13C)propan-1-ol", "P-82.2.1", "P-83.1.2");
+    let graph = assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(2-13C)propan-1-ol",
+        "P-82.2.1",
+    );
+    assert!(graph.atoms.iter().any(|atom| atom.isotope == Some(13)));
+}
+
+#[test]
+fn evidence_v2_p_82_2_2_isotopically_modified_compound_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.2.2").unwrap(),
+        P8IsotopeSectionRule::IsotopicallyModifiedCompound
+    );
+    assert_p8_rule_boundary("(1-13C,2-2H1)ethan-1-ol", "P-82.2.2", "P-82.2.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(1-13C,2-2H1)ethan-1-ol",
+        "P-82.2.2",
+    );
+}
+
+#[test]
+fn evidence_v2_p_82_2_3_hydrogen_hydro_prefix_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.2.3").unwrap(),
+        P8IsotopeSectionRule::HydrogenHydroPrefix
+    );
+    assert_p8_rule_boundary("(2-2H1)propan-1-ol", "P-82.2.3", "P-82.2.1");
+    let graph = assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(2-2H1)propan-1-ol",
+        "P-82.2.3",
+    );
+    assert!(graph.assumptions.iter().any(|assumption| {
+        assumption.code == "iupac-p8-isotope-hydrogen"
+            && assumption.detail.as_deref() == Some("2-2H1")
+    }));
+}
+
+#[test]
+fn evidence_v2_p_82_2_4_descriptor_precedes_multiword_name() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.2.4").unwrap(),
+        P8IsotopeSectionRule::DescriptorInMultiwordName
+    );
+    assert_p8_rule_boundary("(1-13C)ethanoic acid", "P-82.2.4", "P-82.2.5");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(1-13C)ethanoic acid",
+        "P-82.2.4",
+    );
+}
+
+#[test]
+fn evidence_v2_p_82_2_5_descriptor_precedes_one_word_name() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.2.5").unwrap(),
+        P8IsotopeSectionRule::DescriptorInOneWordName
+    );
+    assert_p8_rule_boundary("(1-13C)ethane", "P-82.2.5", "P-82.2.4");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(1-13C)ethane", "P-82.2.5");
+}
+
+#[test]
+fn evidence_v2_p_82_3_1_orders_nuclides_of_different_elements() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.3.1").unwrap(),
+        P8IsotopeSectionRule::DifferentElementNuclideOrder
+    );
+    assert_p8_rule_boundary("(13C,18O)methanol", "P-82.3.1", "P-82.3.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(13C,18O)methanol",
+        "P-82.3.1",
+    );
+}
+
+#[test]
+fn evidence_v2_p_82_3_2_orders_nuclides_of_the_same_element() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.3.2").unwrap(),
+        P8IsotopeSectionRule::SameElementNuclideOrder
+    );
+    assert_p8_rule_boundary("(13C,14C)ethane", "P-82.3.2", "P-82.3.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(13C,14C)ethane", "P-82.3.2");
+}
+
+#[test]
+fn evidence_v2_p_82_4_1_isotopic_substitution_can_create_stereoisomerism() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.4.1").unwrap(),
+        P8IsotopeSectionRule::IsotopicStereoisomerism
+    );
+    assert_p8_rule_boundary("(R)-(1-2H1)ethan-1-ol", "P-82.4.1", "P-82.3.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(R)-(1-2H1)ethan-1-ol",
+        "P-82.4.1",
+    );
+}
+
+#[test]
+fn evidence_v2_p_82_4_2_isotopically_substituted_stereoisomer_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.4.2").unwrap(),
+        P8IsotopeSectionRule::IsotopicallySubstitutedStereoisomer
+    );
+    assert_p8_rule_boundary("(1R)-(1-13C)ethan-1-ol", "P-82.4.2", "P-82.3.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(1R)-(1-13C)ethan-1-ol",
+        "P-82.4.2",
+    );
+}
+
+#[test]
+fn evidence_v2_p_82_5_1_numbering_follows_unmodified_compound() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.5.1").unwrap(),
+        P8IsotopeSectionRule::NumberingAgainstUnmodifiedCompound
+    );
+    assert_p8_rule_boundary("(3-13C)pentane", "P-82.5.1", "P-82.5.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(3-13C)pentane", "P-82.5.1");
+}
+
+#[test]
+fn evidence_v2_p_82_5_2_isotopic_atoms_affect_numbering_priority() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.5.2").unwrap(),
+        P8IsotopeSectionRule::IsotopicPriorityForNumbering
+    );
+    assert_p8_rule_boundary("(1-13C)butane", "P-82.5.2", "P-82.5.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(1-13C)butane", "P-82.5.2");
+}
+
+#[test]
+fn evidence_v2_p_82_6_1_omits_locants_when_unambiguous() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.6.1").unwrap(),
+        P8IsotopeSectionRule::OmittedLocants
+    );
+    assert_p8_rule_boundary("(13C)methane", "P-82.6.1", "P-82.6.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(13C)methane", "P-82.6.1");
+}
+
+#[test]
+fn evidence_v2_p_82_6_2_accepts_letter_or_numeral_locants() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.6.2").unwrap(),
+        P8IsotopeSectionRule::LetterOrNumeralLocants
+    );
+    assert_p8_rule_boundary("(N-15N)azanium", "P-82.6.2", "P-82.6.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(N-15N)azanium", "P-82.6.2");
+}
+
+#[test]
+fn evidence_v2_p_82_6_3_locates_nuclides_on_nonstandard_positions() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.6.3").unwrap(),
+        P8IsotopeSectionRule::NonstandardLocantPosition
+    );
+    assert_p8_rule_boundary("(O-18O)ethanol", "P-82.6.3", "P-82.6.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("(O-18O)ethanol", "P-82.6.3");
+}
+
+#[test]
+fn evidence_v2_p_82_6_4_disambiguates_same_element_nuclides_with_italic_symbols() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-82.6.4").unwrap(),
+        P8IsotopeSectionRule::ItalicNuclideDisambiguation
+    );
+    assert_p8_rule_boundary("(A-13C,B-14C)ethane", "P-82.6.4", "P-82.6.3");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(A-13C,B-14C)ethane",
+        "P-82.6.4",
+    );
+}
+
+#[test]
+fn evidence_v2_p_83_1_1_specific_label_structure_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.1.1").unwrap(),
+        P8IsotopeSectionRule::SpecificallyLabeledStructure
+    );
+    assert_p8_rule_boundary("[1-13C]ethanol", "P-83.1.1", "P-83.1.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[1-13C]ethanol", "P-83.1.1");
+}
+
+#[test]
+fn evidence_v2_p_83_1_2_specific_label_name_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.1.2").unwrap(),
+        P8IsotopeSectionRule::SpecificallyLabeledName
+    );
+    assert_p8_rule_boundary("[1-13C]ethan-1-ol", "P-83.1.2", "P-83.1.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "[1-13C]ethan-1-ol",
+        "P-83.1.2",
+    );
+}
+
+#[test]
+fn evidence_v2_p_83_2_1_selectively_labeled_structure_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.2.1").unwrap(),
+        P8IsotopeSectionRule::SelectivelyLabeledStructure
+    );
+    assert_p8_rule_boundary("[13C]methane", "P-83.2.1", "P-83.2.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[13C]methane", "P-83.2.1");
+}
+
+#[test]
+fn evidence_v2_p_83_2_2_selectively_labeled_name_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.2.2").unwrap(),
+        P8IsotopeSectionRule::SelectivelyLabeledName
+    );
+    assert_p8_rule_boundary("[13C]benzene", "P-83.2.2", "P-83.2.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[13C]benzene", "P-83.2.2");
+}
+
+#[test]
+fn evidence_v2_p_83_3_1_nonselectively_labeled_compound_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.3.1").unwrap(),
+        P8IsotopeSectionRule::NonselectivelyLabeledCompound
+    );
+    assert_p8_rule_boundary("[2H]water", "P-83.3.1", "P-83.3.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[2H]water", "P-83.3.1");
+}
+
+#[test]
+fn evidence_v2_p_83_3_2_nonselectively_labeled_structure_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.3.2").unwrap(),
+        P8IsotopeSectionRule::NonselectivelyLabeledStructure
+    );
+    assert_p8_rule_boundary("[2H]chloroform", "P-83.3.2", "P-83.3.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[2H]chloroform", "P-83.3.2");
+}
+
+#[test]
+fn evidence_v2_p_83_3_3_nonselectively_labeled_name_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.3.3").unwrap(),
+        P8IsotopeSectionRule::NonselectivelyLabeledName
+    );
+    assert_p8_rule_boundary("[2H]methanol", "P-83.3.3", "P-83.3.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[2H]methanol", "P-83.3.3");
+}
+
+#[test]
+fn evidence_v2_p_83_4_1_isotopically_deficient_compound_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.4.1").unwrap(),
+        P8IsotopeSectionRule::IsotopicallyDeficientCompound
+    );
+    assert_p8_rule_boundary("[10B-deficient]diborane", "P-83.4.1", "P-83.4.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "[10B-deficient]diborane",
+        "P-83.4.1",
+    );
+}
+
+#[test]
+fn evidence_v2_p_83_4_2_isotopically_deficient_structure_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.4.2").unwrap(),
+        P8IsotopeSectionRule::IsotopicallyDeficientStructure
+    );
+    assert_p8_rule_boundary("[13C-deficient]methane", "P-83.4.2", "P-83.4.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "[13C-deficient]methane",
+        "P-83.4.2",
+    );
+}
+
+#[test]
+fn evidence_v2_p_83_4_3_isotopically_deficient_name_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.4.3").unwrap(),
+        P8IsotopeSectionRule::IsotopicallyDeficientName
+    );
+    assert_p8_rule_boundary("[2H-deficient]water", "P-83.4.3", "P-83.4.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "[2H-deficient]water",
+        "P-83.4.3",
+    );
+}
+
+#[test]
+fn evidence_v2_p_83_5_1_general_all_position_label_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.5.1").unwrap(),
+        P8IsotopeSectionRule::GeneralLabeledAllPositions
+    );
+    assert_p8_rule_boundary("[G-13C]glucose", "P-83.5.1", "P-83.5.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[G-13C]glucose", "P-83.5.1");
+}
+
+#[test]
+fn evidence_v2_p_83_5_2_uniform_all_position_label_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.5.2").unwrap(),
+        P8IsotopeSectionRule::UniformLabeledAllPositions
+    );
+    assert_p8_rule_boundary("[U-13C]glucose", "P-83.5.2", "P-83.5.1");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip("[U-13C]glucose", "P-83.5.2");
+}
+
+#[test]
+fn evidence_v2_p_83_5_3_uniform_specified_position_label_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-83.5.3").unwrap(),
+        P8IsotopeSectionRule::UniformLabeledSpecifiedPositions
+    );
+    assert_p8_rule_boundary("[1,6-13C2]glucose", "P-83.5.3", "P-83.5.2");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "[1,6-13C2]glucose",
+        "P-83.5.3",
+    );
+}
+
+#[test]
+fn evidence_v2_p_84_comparative_formula_and_name_roundtrips() {
+    assert_eq!(
+        p8_isotope_rule_for_section("P-84").unwrap(),
+        P8IsotopeSectionRule::ComparativeFormulaName
+    );
+    assert_p8_rule_boundary("[1-13C,2,2,2-2H3]ethanol", "P-84", "P-83.5.3");
+    assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "[1-13C,2,2,2-2H3]ethanol",
+        "P-84",
+    );
 }

@@ -3,46 +3,46 @@
   "id": "en-l4-28",
   "records": [
     {
-      "id": "P-83.2.2",
+      "id": "P-93.5.7.3",
       "order": 541,
-      "title": "Names of selectively labeled compounds",
-      "chapter": 8,
+      "title": "Specification of double bonds in unsaturated rings and ring systems",
+      "chapter": 9,
       "sourcePdfPages": [
-        29
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_2_2.domain",
+            "id": "p_93_5_7_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-83.2.2 as a isotopic-modification leaf concerning Names of selectively labeled compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-93.5.7.3 as a stereochemical-specification leaf concerning Specification of double bonds in unsaturated rings and ring systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.2.2",
+            "sourceSection": "P-93.5.7.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.2.2",
+            "sourceSection": "P-93.5.7.3",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.2.2",
+            "sourceSection": "P-93.5.7.3",
             "traceRequired": true
           }
         ],
@@ -60,7 +60,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-93",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -73,46 +73,46 @@
       }
     },
     {
-      "id": "P-83.3.1",
+      "id": "P-93.6",
       "order": 542,
-      "title": "Nonselectively labeled compounds",
-      "chapter": 8,
+      "title": "Compounds Composed of Rings and Chains",
+      "chapter": 9,
       "sourcePdfPages": [
-        29
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_3_1.domain",
+            "id": "p_93_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-83.3.1 as a isotopic-modification leaf concerning Nonselectively labeled compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-93.6 as a stereochemical-specification leaf concerning Compounds Composed of Rings and Chains. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.3.1",
+            "sourceSection": "P-93.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.3.1",
+            "sourceSection": "P-93.6",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.3.1",
+            "sourceSection": "P-93.6",
             "traceRequired": true
           }
         ],
@@ -130,7 +130,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-93",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -143,46 +143,46 @@
       }
     },
     {
-      "id": "P-83.3.2",
+      "id": "P-94.1",
       "order": 543,
-      "title": "Structures",
-      "chapter": 8,
+      "title": "Definition",
+      "chapter": 9,
       "sourcePdfPages": [
-        29
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_3_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-83.3.2 as a isotopic-modification leaf concerning Structures. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_94_1.domain",
+            "kind": "domain-definition",
+            "summary": "Treat P-94.1 as a stereochemical-specification leaf concerning Definition. The executable rule must define domain terms within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.3.2",
+            "kind": "define-domain-terms",
+            "sourceSection": "P-94.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.3.2",
+            "sourceSection": "P-94.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.3.2",
+            "sourceSection": "P-94.1",
             "traceRequired": true
           }
         ],
@@ -200,7 +200,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-94",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -213,46 +213,46 @@
       }
     },
     {
-      "id": "P-83.3.3",
+      "id": "P-94.2.1",
       "order": 544,
-      "title": "Names",
-      "chapter": 8,
+      "title": "Torsion angle ‘X-A-B-Y’",
+      "chapter": 9,
       "sourcePdfPages": [
-        29
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_3_3.domain",
+            "id": "p_94_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-83.3.3 as a isotopic-modification leaf concerning Names. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-94.2.1 as a stereochemical-specification leaf concerning Torsion angle ‘X-A-B-Y’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.3.3",
+            "sourceSection": "P-94.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.3.3",
+            "sourceSection": "P-94.2.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.3.3",
+            "sourceSection": "P-94.2.1",
             "traceRequired": true
           }
         ],
@@ -270,7 +270,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-94",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -283,46 +283,46 @@
       }
     },
     {
-      "id": "P-83.4.1",
+      "id": "P-94.2.2",
       "order": 545,
-      "title": "Isotopically deficient compounds",
-      "chapter": 8,
+      "title": "If ‘A’ and ‘B’ in ‘X-A-B-Y’ are trigonal centers, a lone pair of electrons",
+      "chapter": 9,
       "sourcePdfPages": [
-        30
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_4_1.domain",
+            "id": "p_94_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-83.4.1 as a isotopic-modification leaf concerning Isotopically deficient compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-94.2.2 as a stereochemical-specification leaf concerning If ‘A’ and ‘B’ in ‘X-A-B-Y’ are trigonal centers, a lone pair of electrons. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.4.1",
+            "sourceSection": "P-94.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.4.1",
+            "sourceSection": "P-94.2.2",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.4.1",
+            "sourceSection": "P-94.2.2",
             "traceRequired": true
           }
         ],
@@ -340,7 +340,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-94",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -353,46 +353,46 @@
       }
     },
     {
-      "id": "P-83.4.2",
+      "id": "P-94.3.1",
       "order": 546,
-      "title": "Structures",
-      "chapter": 8,
+      "title": "Eclipsed, staggered and gauche (or skew) conformations",
+      "chapter": 9,
       "sourcePdfPages": [
-        30
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_4_2.domain",
+            "id": "p_94_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-83.4.2 as a isotopic-modification leaf concerning Structures. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-94.3.1 as a stereochemical-specification leaf concerning Eclipsed, staggered and gauche (or skew) conformations. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.4.2",
+            "sourceSection": "P-94.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.4.2",
+            "sourceSection": "P-94.3.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.4.2",
+            "sourceSection": "P-94.3.1",
             "traceRequired": true
           }
         ],
@@ -410,7 +410,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-94",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -423,46 +423,46 @@
       }
     },
     {
-      "id": "P-83.4.3",
+      "id": "P-94.3.2",
       "order": 547,
-      "title": "Names",
-      "chapter": 8,
+      "title": "Stereodescriptors for denoting the conformations of alicyclic rings",
+      "chapter": 9,
       "sourcePdfPages": [
-        30
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_83_4_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-83.4.3 as a isotopic-modification leaf concerning Names. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_94_3_2.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-94.3.2 as a stereochemical-specification leaf concerning Stereodescriptors for denoting the conformations of alicyclic rings. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.4.3",
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-94.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-83.4.3",
+            "sourceSection": "P-94.3.2",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.4.3",
+            "sourceSection": "P-94.3.2",
             "traceRequired": true
           }
         ],
@@ -480,7 +480,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-83",
+        "P-94",
         "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
@@ -493,326 +493,46 @@
       }
     },
     {
-      "id": "P-83.5.1",
+      "id": "P-100",
       "order": 548,
-      "title": "Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’",
-      "chapter": 8,
-      "sourcePdfPages": [
-        30
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_83_5_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-83.5.1 as a isotopic-modification leaf concerning Selectively labeled compound, all positions labeled, not necessarily evenly; the symbol ‘G’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.5.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-83.5.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.5.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-83",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-83.5.2",
-      "order": 549,
-      "title": "Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’",
-      "chapter": 8,
-      "sourcePdfPages": [
-        30
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_83_5_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-83.5.2 as a isotopic-modification leaf concerning Selectively labeled compound, all positions uniformly labeled; the symbol ‘U’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.5.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-83.5.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.5.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-83",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-83.5.3",
-      "order": 550,
-      "title": "Selectively labeled compound. uniformly labelled at specified positions",
-      "chapter": 8,
-      "sourcePdfPages": [
-        30
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_83_5_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-83.5.3 as a isotopic-modification leaf concerning Selectively labeled compound. uniformly labelled at specified positions. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-83.5.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-83.5.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-83.5.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-83",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-84",
-      "order": 551,
-      "title": "Comparative Examples of Formulas and Names of Isotopically Modified Compounds",
-      "chapter": 8,
-      "sourcePdfPages": [
-        30
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_84.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-84 as a isotopic-modification leaf concerning Comparative Examples of Formulas and Names of Isotopically Modified Compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-84",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-84",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-84",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-84",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-90",
-      "order": 552,
       "title": "Introduction",
-      "chapter": 9,
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        32
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_90.domain",
+            "id": "p_100.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-90 as a stereochemical-specification leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-100 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-90",
+            "sourceSection": "P-100",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-90",
+            "sourceSection": "P-100",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-90",
+            "sourceSection": "P-100",
             "traceRequired": true
           }
         ],
@@ -830,8 +550,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-90",
-        "base-organic-name-generated-before-modification"
+        "P-100",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -843,46 +564,330 @@
       }
     },
     {
-      "id": "P-91.1",
+      "id": "P-101.1.1",
+      "order": 549,
+      "title": "Trivial name of a compound isolated from a natural source",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_101_1_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.1.1 as a natural-product-or-biochemical-class leaf concerning Trivial name of a compound isolated from a natural source. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-101.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-101.1.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-101.1.2",
+      "order": 550,
+      "title": "The ending ‘une’ or ‘iune’",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_101_1_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.1.2 as a natural-product-or-biochemical-class leaf concerning The ending ‘une’ or ‘iune’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-101.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-101.1.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-101.2.0",
+      "order": 551,
+      "title": "Introduction",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_101_2_0.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.2.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.2.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-101.2.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-101.2.0",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-101.2.1",
+      "order": 552,
+      "title": "General guidelines for choosing a parent structure",
+      "chapter": 10,
+      "sourcePdfPages": [
+        33
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_101_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.2.1 as a natural-product-or-biochemical-class leaf concerning General guidelines for choosing a parent structure. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-101.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-101.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-101.2.2",
       "order": 553,
-      "title": "Stereoisomer Graphical Representation",
-      "chapter": 9,
+      "title": "Structural features allowed for parent structures",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_91_1.domain",
-            "kind": "descriptor-assignment",
-            "summary": "Treat P-91.1 as a stereochemical-specification leaf concerning Stereoisomer Graphical Representation. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_101_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.2.2 as a natural-product-or-biochemical-class leaf concerning Structural features allowed for parent structures. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "encode-stereochemical-descriptor",
-            "sourceSection": "P-91.1",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-91.1",
+            "sourceSection": "P-101.2.2",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-91.1",
+            "sourceSection": "P-101.2.2",
             "traceRequired": true
           }
         ],
@@ -900,8 +905,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-91",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -913,46 +919,46 @@
       }
     },
     {
-      "id": "P-91.2.1",
+      "id": "P-101.2.3",
       "order": 554,
-      "title": "Recommended stereodescriptors",
-      "chapter": 9,
+      "title": "Numbering of parent structures",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_91_2_1.domain",
-            "kind": "descriptor-assignment",
-            "summary": "Treat P-91.2.1 as a stereochemical-specification leaf concerning Recommended stereodescriptors. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_101_2_3.domain",
+            "kind": "locant-assignment",
+            "summary": "Treat P-101.2.3 as a natural-product-or-biochemical-class leaf concerning Numbering of parent structures. The executable rule must assign or compare locants within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "encode-stereochemical-descriptor",
-            "sourceSection": "P-91.2.1",
+            "kind": "assign-or-compare-locants",
+            "sourceSection": "P-101.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-91.2.1",
+            "sourceSection": "P-101.2.3",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-91.2.1",
+            "sourceSection": "P-101.2.3",
             "traceRequired": true
           }
         ],
@@ -970,8 +976,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-91",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -983,46 +990,46 @@
       }
     },
     {
-      "id": "P-91.2.2",
+      "id": "P-101.2.4",
       "order": 555,
-      "title": "Omission of stereodescriptors",
-      "chapter": 9,
+      "title": "Identification of individual rings",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_91_2_2.domain",
-            "kind": "descriptor-assignment",
-            "summary": "Treat P-91.2.2 as a stereochemical-specification leaf concerning Omission of stereodescriptors. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_101_2_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.2.4 as a natural-product-or-biochemical-class leaf concerning Identification of individual rings. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "encode-stereochemical-descriptor",
-            "sourceSection": "P-91.2.2",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-91.2.2",
+            "sourceSection": "P-101.2.4",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-91.2.2",
+            "sourceSection": "P-101.2.4",
             "traceRequired": true
           }
         ],
@@ -1040,8 +1047,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-91",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1053,46 +1061,46 @@
       }
     },
     {
-      "id": "P-91.3",
+      "id": "P-101.2.5",
       "order": 556,
-      "title": "Naming of Stereoisomer",
-      "chapter": 9,
+      "title": "Atomic connector, terminal segment and bond connector",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_91_3.domain",
-            "kind": "descriptor-assignment",
-            "summary": "Treat P-91.3 as a stereochemical-specification leaf concerning Naming of Stereoisomer. The executable rule must construct name form within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_101_2_5.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.2.5 as a natural-product-or-biochemical-class leaf concerning Atomic connector, terminal segment and bond connector. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "construct-name-form",
-            "sourceSection": "P-91.3",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.2.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-91.3",
+            "sourceSection": "P-101.2.5",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-91.3",
+            "sourceSection": "P-101.2.5",
             "traceRequired": true
           }
         ],
@@ -1110,8 +1118,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-91",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1123,46 +1132,46 @@
       }
     },
     {
-      "id": "P-92.1.1",
+      "id": "P-101.2.6",
       "order": 557,
-      "title": "Stereogenic units",
-      "chapter": 9,
+      "title": "Stereochemical configuration of parent structures",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_92_1_1.domain",
+            "id": "p_101_2_6.domain",
             "kind": "descriptor-assignment",
-            "summary": "Treat P-92.1.1 as a stereochemical-specification leaf concerning Stereogenic units. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-101.2.6 as a natural-product-or-biochemical-class leaf concerning Stereochemical configuration of parent structures. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "encode-stereochemical-descriptor",
-            "sourceSection": "P-92.1.1",
+            "sourceSection": "P-101.2.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-92.1.1",
+            "sourceSection": "P-101.2.6",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-92.1.1",
+            "sourceSection": "P-101.2.6",
             "traceRequired": true
           }
         ],
@@ -1180,8 +1189,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-92",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1193,46 +1203,46 @@
       }
     },
     {
-      "id": "P-92.1.2",
+      "id": "P-101.2.7",
       "order": 558,
-      "title": "Rules for the assignment of configuration",
-      "chapter": 9,
+      "title": "Semisystematic names of recommended fundamental parent structures",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_92_1_2.domain",
-            "kind": "descriptor-assignment",
-            "summary": "Treat P-92.1.2 as a stereochemical-specification leaf concerning Rules for the assignment of configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+            "id": "p_101_2_7.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-101.2.7 as a natural-product-or-biochemical-class leaf concerning Semisystematic names of recommended fundamental parent structures. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "encode-stereochemical-descriptor",
-            "sourceSection": "P-92.1.2",
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-101.2.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-92.1.2",
+            "sourceSection": "P-101.2.7",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-92.1.2",
+            "sourceSection": "P-101.2.7",
             "traceRequired": true
           }
         ],
@@ -1250,8 +1260,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-92",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1263,46 +1274,46 @@
       }
     },
     {
-      "id": "P-92.1.3",
+      "id": "P-101.3.0",
       "order": 559,
-      "title": "The Sequence Rules",
-      "chapter": 9,
+      "title": "Introduction",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_92_1_3.domain",
+            "id": "p_101_3_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-92.1.3 as a stereochemical-specification leaf concerning The Sequence Rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-101.3.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-92.1.3",
+            "sourceSection": "P-101.3.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-92.1.3",
+            "sourceSection": "P-101.3.0",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-92.1.3",
+            "sourceSection": "P-101.3.0",
             "traceRequired": true
           }
         ],
@@ -1320,8 +1331,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-92",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1333,46 +1345,46 @@
       }
     },
     {
-      "id": "P-92.1.4.1",
+      "id": "P-101.3.1",
       "order": 560,
-      "title": "Acyclic molecules",
-      "chapter": 9,
+      "title": "Removal of skeletal atoms without affecting the number of rings",
+      "chapter": 10,
       "sourcePdfPages": [
-        30
+        33
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
+      "family": "natural-product-or-biochemical-class",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
+          "family": "natural-product-or-biochemical-class",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_92_1_4_1.domain",
+            "id": "p_101_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-92.1.4.1 as a stereochemical-specification leaf concerning Acyclic molecules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Treat P-101.3.1 as a natural-product-or-biochemical-class leaf concerning Removal of skeletal atoms without affecting the number of rings. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-92.1.4.1",
+            "sourceSection": "P-101.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-92.1.4.1",
+            "sourceSection": "P-101.3.1",
             "traceRequired": true
           },
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-92.1.4.1",
+            "sourceSection": "P-101.3.1",
             "traceRequired": true
           }
         ],
@@ -1390,8 +1402,9 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-92",
-        "base-organic-name-generated-before-modification"
+        "P-101",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

@@ -42,7 +42,10 @@ pub use halogen::{
     EnglishHalogenNameParseResult, name_haloform_retained, name_halogen_compound,
     parse_halogen_name,
 };
-pub use isotope::{IsotopicNameParseResult, name_isotopic_compound, parse_isotopic_name};
+pub use isotope::{
+    IsotopicNameParseResult, P8IsotopeRuleAnalysis, P8IsotopeSectionRule, name_isotopic_compound,
+    p8_isotope_rule_analysis, p8_isotope_rule_for_section, parse_isotopic_name,
+};
 pub use p61_hetero_halogen::{
     P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
 };

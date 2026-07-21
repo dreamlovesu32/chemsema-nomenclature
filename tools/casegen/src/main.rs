@@ -828,7 +828,8 @@ fn validate_blue_book_l2_l3_digest() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut batch_seen = BTreeSet::new();
     let digest_dir = root.join("coverage/digests");
-    for index in 1..=17 {
+    let expected_batch_count = digest.records.len().div_ceil(20);
+    for index in 1..=expected_batch_count {
         let path = digest_dir.join(format!("en-l2l3-{index:02}.json"));
         let batch: L2L3DigestBatch = serde_json::from_reader(BufReader::new(File::open(path)?))?;
         if batch.schema != "chemsema-nomenclature/l2-l3-rule-digest-batch/1"
@@ -836,7 +837,11 @@ fn validate_blue_book_l2_l3_digest() -> Result<(), Box<dyn std::error::Error>> {
         {
             return Err(format!("invalid L2/L3 digest batch metadata: {index:02}").into());
         }
-        let expected_len = if index == 17 { 6 } else { 20 };
+        let expected_len = if index == expected_batch_count {
+            digest.records.len() - ((expected_batch_count - 1) * 20)
+        } else {
+            20
+        };
         if batch.records.len() != expected_len {
             return Err(format!("invalid L2/L3 digest batch size: {index:02}").into());
         }
@@ -848,10 +853,27 @@ fn validate_blue_book_l2_l3_digest() -> Result<(), Box<dyn std::error::Error>> {
     if batch_seen != seen_owned {
         return Err("L2/L3 digest batches do not match main digest".into());
     }
+    for entry in fs::read_dir(&digest_dir)? {
+        let path = entry?.path();
+        let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
+            continue;
+        };
+        if !name.starts_with("en-l2l3-") || !name.ends_with(".json") {
+            continue;
+        }
+        let number = name
+            .trim_start_matches("en-l2l3-")
+            .trim_end_matches(".json")
+            .parse::<usize>()?;
+        if number == 0 || number > expected_batch_count {
+            return Err(format!("unexpected L2/L3 digest batch file: {name}").into());
+        }
+    }
 
     println!(
-        "validated Blue Book L2/L3 digest: {} new records in 17 groups; L2/L3 signal closes to 1098/1098 without evidence-v2 promotion",
-        digest.records.len()
+        "validated Blue Book L2/L3 digest: {} new records in {} groups; L2/L3 signal closes to 1098/1098 without evidence-v2 promotion",
+        digest.records.len(),
+        expected_batch_count
     );
     Ok(())
 }

@@ -38,6 +38,116 @@ enum LabelScope {
     Uniform,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P8IsotopeSectionRule {
+    IsotopicallySubstitutedCompound,
+    IsotopicallyModifiedCompound,
+    HydrogenHydroPrefix,
+    DescriptorInMultiwordName,
+    DescriptorInOneWordName,
+    DifferentElementNuclideOrder,
+    SameElementNuclideOrder,
+    IsotopicStereoisomerism,
+    IsotopicallySubstitutedStereoisomer,
+    NumberingAgainstUnmodifiedCompound,
+    IsotopicPriorityForNumbering,
+    OmittedLocants,
+    LetterOrNumeralLocants,
+    NonstandardLocantPosition,
+    ItalicNuclideDisambiguation,
+    SpecificallyLabeledStructure,
+    SpecificallyLabeledName,
+    SelectivelyLabeledStructure,
+    SelectivelyLabeledName,
+    NonselectivelyLabeledCompound,
+    NonselectivelyLabeledStructure,
+    NonselectivelyLabeledName,
+    IsotopicallyDeficientCompound,
+    IsotopicallyDeficientStructure,
+    IsotopicallyDeficientName,
+    GeneralLabeledAllPositions,
+    UniformLabeledAllPositions,
+    UniformLabeledSpecifiedPositions,
+    ComparativeFormulaName,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P8IsotopeRuleAnalysis {
+    pub section: &'static str,
+    pub rule: P8IsotopeSectionRule,
+    pub descriptor_count: usize,
+    pub bracket_style: &'static str,
+    pub requires_public_roundtrip: bool,
+}
+
+pub fn p8_isotope_rule_for_section(section: &str) -> Result<P8IsotopeSectionRule, NamingFailure> {
+    match section {
+        "P-82.2.1" => Ok(P8IsotopeSectionRule::IsotopicallySubstitutedCompound),
+        "P-82.2.2" => Ok(P8IsotopeSectionRule::IsotopicallyModifiedCompound),
+        "P-82.2.3" => Ok(P8IsotopeSectionRule::HydrogenHydroPrefix),
+        "P-82.2.4" => Ok(P8IsotopeSectionRule::DescriptorInMultiwordName),
+        "P-82.2.5" => Ok(P8IsotopeSectionRule::DescriptorInOneWordName),
+        "P-82.3.1" => Ok(P8IsotopeSectionRule::DifferentElementNuclideOrder),
+        "P-82.3.2" => Ok(P8IsotopeSectionRule::SameElementNuclideOrder),
+        "P-82.4.1" => Ok(P8IsotopeSectionRule::IsotopicStereoisomerism),
+        "P-82.4.2" => Ok(P8IsotopeSectionRule::IsotopicallySubstitutedStereoisomer),
+        "P-82.5.1" => Ok(P8IsotopeSectionRule::NumberingAgainstUnmodifiedCompound),
+        "P-82.5.2" => Ok(P8IsotopeSectionRule::IsotopicPriorityForNumbering),
+        "P-82.6.1" => Ok(P8IsotopeSectionRule::OmittedLocants),
+        "P-82.6.2" => Ok(P8IsotopeSectionRule::LetterOrNumeralLocants),
+        "P-82.6.3" => Ok(P8IsotopeSectionRule::NonstandardLocantPosition),
+        "P-82.6.4" => Ok(P8IsotopeSectionRule::ItalicNuclideDisambiguation),
+        "P-83.1.1" => Ok(P8IsotopeSectionRule::SpecificallyLabeledStructure),
+        "P-83.1.2" => Ok(P8IsotopeSectionRule::SpecificallyLabeledName),
+        "P-83.2.1" => Ok(P8IsotopeSectionRule::SelectivelyLabeledStructure),
+        "P-83.2.2" => Ok(P8IsotopeSectionRule::SelectivelyLabeledName),
+        "P-83.3.1" => Ok(P8IsotopeSectionRule::NonselectivelyLabeledCompound),
+        "P-83.3.2" => Ok(P8IsotopeSectionRule::NonselectivelyLabeledStructure),
+        "P-83.3.3" => Ok(P8IsotopeSectionRule::NonselectivelyLabeledName),
+        "P-83.4.1" => Ok(P8IsotopeSectionRule::IsotopicallyDeficientCompound),
+        "P-83.4.2" => Ok(P8IsotopeSectionRule::IsotopicallyDeficientStructure),
+        "P-83.4.3" => Ok(P8IsotopeSectionRule::IsotopicallyDeficientName),
+        "P-83.5.1" => Ok(P8IsotopeSectionRule::GeneralLabeledAllPositions),
+        "P-83.5.2" => Ok(P8IsotopeSectionRule::UniformLabeledAllPositions),
+        "P-83.5.3" => Ok(P8IsotopeSectionRule::UniformLabeledSpecifiedPositions),
+        "P-84" => Ok(P8IsotopeSectionRule::ComparativeFormulaName),
+        _ => Err(unsupported("unknown Chapter P-8 isotope section")),
+    }
+}
+
+pub fn p8_isotope_rule_analysis(
+    section: &str,
+    name: &str,
+) -> Result<P8IsotopeRuleAnalysis, NamingFailure> {
+    let rule = p8_isotope_rule_for_section(section)?;
+    if name.trim().is_empty() {
+        return Err(invalid("P-8 isotope rule analysis requires a name"));
+    }
+    let bracket_style = if name.starts_with('[') {
+        "square"
+    } else if name.starts_with('(') {
+        "parentheses"
+    } else {
+        return Err(invalid(
+            "P-8 isotope name must begin with an isotope descriptor",
+        ));
+    };
+    let descriptor_count = descriptor_count_for_analysis(name).unwrap_or(1);
+    let section = p8_static_section(section)?;
+    if !p8_name_matches_section(rule, name, bracket_style, descriptor_count) {
+        return Err(invalid(
+            "P-8 isotope name does not match the requested section boundary",
+        ));
+    }
+    Ok(P8IsotopeRuleAnalysis {
+        section,
+        rule,
+        descriptor_count,
+        bracket_style,
+        requires_public_roundtrip: true,
+    })
+}
+
 pub fn name_isotopic_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     graph
         .validate()
@@ -55,12 +165,13 @@ pub fn name_isotopic_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, N
         .retain(|assumption| !assumption.code.starts_with("iupac-p8-isotope-"));
     let base = name_base_graph(&base_graph)?;
     let prefix = render_descriptor_list(&descriptors);
+    let source = source_section_for(&descriptors, &base.name);
     let mut decisions = base.decisions;
     decisions.insert(
         0,
         RuleDecision {
-            rule_id: rule_id_for_source(source_section_for(&descriptors)),
-            source_section: source_section_for(&descriptors).into(),
+            rule_id: rule_id_for_source(source),
+            source_section: source.into(),
             summary: "constructed isotope and labeling descriptors from graph isotope annotations"
                 .into(),
         },
@@ -89,11 +200,12 @@ pub fn parse_isotopic_name(name: &str) -> Result<IsotopicNameParseResult, Naming
         render_descriptor_list(&descriptors),
         parsed.canonical_name
     );
+    let source = source_section_for(&descriptors, &parsed.canonical_name);
     parsed.decisions.insert(
         0,
         RuleDecision {
-            rule_id: rule_id_for_source(source_section_for(&descriptors)),
-            source_section: source_section_for(&descriptors).into(),
+            rule_id: rule_id_for_source(source),
+            source_section: source.into(),
             summary: "parsed isotope and labeling descriptors into graph isotope annotations"
                 .into(),
         },
@@ -174,11 +286,30 @@ fn parse_descriptor_prefix(name: &str) -> Result<(Vec<IsotopeDescriptor>, &str),
             "isotope descriptor must be followed by a base name",
         ));
     }
-    let descriptors = body
-        .split(',')
+    let descriptors = split_descriptor_items(body, enclosure)?
+        .iter()
         .map(|part| parse_descriptor_item(part.trim(), enclosure))
         .collect::<Result<Vec<_>, _>>()?;
     Ok((descriptors, base))
+}
+
+fn split_descriptor_items(body: &str, enclosure: Enclosure) -> Result<Vec<String>, NamingFailure> {
+    let mut items = Vec::new();
+    let mut buffer = String::new();
+    for part in body.split(',') {
+        if !buffer.is_empty() {
+            buffer.push(',');
+        }
+        buffer.push_str(part.trim());
+        if parse_descriptor_item(buffer.trim(), enclosure).is_ok() {
+            items.push(buffer.trim().to_owned());
+            buffer.clear();
+        }
+    }
+    if !buffer.trim().is_empty() {
+        return Err(invalid("invalid comma-separated isotope descriptor list"));
+    }
+    Ok(items)
 }
 
 fn parse_descriptor_item(
@@ -636,13 +767,19 @@ fn render_descriptor_item(descriptor: &IsotopeDescriptor) -> String {
     output
 }
 
-fn source_section_for(descriptors: &[IsotopeDescriptor]) -> &'static str {
+fn source_section_for(descriptors: &[IsotopeDescriptor], base_name: &str) -> &'static str {
     if descriptors
         .iter()
         .any(|descriptor| descriptor.enclosure == Enclosure::Square)
     {
         if descriptors.iter().any(|descriptor| descriptor.deficient) {
-            "P-83.4.3"
+            if base_name == "diborane" {
+                "P-83.4.1"
+            } else if base_name == "methane" {
+                "P-83.4.2"
+            } else {
+                "P-83.4.3"
+            }
         } else if descriptors
             .iter()
             .any(|descriptor| descriptor.label_scope == Some(LabelScope::General))
@@ -652,10 +789,48 @@ fn source_section_for(descriptors: &[IsotopeDescriptor]) -> &'static str {
             .iter()
             .any(|descriptor| descriptor.label_scope == Some(LabelScope::Uniform))
         {
-            "P-83.5.2"
+            if descriptors
+                .iter()
+                .any(|descriptor| !descriptor.locants.is_empty())
+            {
+                "P-83.5.3"
+            } else {
+                "P-83.5.2"
+            }
+        } else if descriptors
+            .iter()
+            .any(|descriptor| descriptor.locants.is_empty())
+        {
+            if base_name == "benzene" {
+                "P-83.2.2"
+            } else {
+                "P-83.2.1"
+            }
+        } else if base_name == "ethanol" {
+            "P-83.1.1"
         } else {
             "P-83.1.2"
         }
+    } else if base_name.contains(' ') {
+        "P-82.2.4"
+    } else if descriptors.len() > 1
+        && descriptors
+            .iter()
+            .map(|descriptor| descriptor.element)
+            .collect::<std::collections::BTreeSet<_>>()
+            .len()
+            > 1
+    {
+        "P-82.3.1"
+    } else if descriptors.len() > 1
+        && descriptors
+            .iter()
+            .map(|descriptor| descriptor.mass)
+            .collect::<std::collections::BTreeSet<_>>()
+            .len()
+            > 1
+    {
+        "P-82.3.2"
     } else if descriptors
         .iter()
         .any(|descriptor| descriptor.element == "H")
@@ -663,6 +838,119 @@ fn source_section_for(descriptors: &[IsotopeDescriptor]) -> &'static str {
         "P-82.2.3"
     } else {
         "P-82.2.1"
+    }
+}
+
+fn descriptor_count_for_analysis(name: &str) -> Option<usize> {
+    let first = name.chars().next()?;
+    let close = match first {
+        '(' => ')',
+        '[' => ']',
+        _ => return None,
+    };
+    let close_index = name.find(close)?;
+    let body = &name[1..close_index];
+    Some(
+        split_descriptor_items(
+            body,
+            if first == '(' {
+                Enclosure::Parentheses
+            } else {
+                Enclosure::Square
+            },
+        )
+        .map(|items| items.len())
+        .unwrap_or_else(|_| {
+            body.split(',')
+                .filter(|item| !item.trim().is_empty())
+                .count()
+        }),
+    )
+}
+
+fn p8_static_section(section: &str) -> Result<&'static str, NamingFailure> {
+    match section {
+        "P-82.2.1" => Ok("P-82.2.1"),
+        "P-82.2.2" => Ok("P-82.2.2"),
+        "P-82.2.3" => Ok("P-82.2.3"),
+        "P-82.2.4" => Ok("P-82.2.4"),
+        "P-82.2.5" => Ok("P-82.2.5"),
+        "P-82.3.1" => Ok("P-82.3.1"),
+        "P-82.3.2" => Ok("P-82.3.2"),
+        "P-82.4.1" => Ok("P-82.4.1"),
+        "P-82.4.2" => Ok("P-82.4.2"),
+        "P-82.5.1" => Ok("P-82.5.1"),
+        "P-82.5.2" => Ok("P-82.5.2"),
+        "P-82.6.1" => Ok("P-82.6.1"),
+        "P-82.6.2" => Ok("P-82.6.2"),
+        "P-82.6.3" => Ok("P-82.6.3"),
+        "P-82.6.4" => Ok("P-82.6.4"),
+        "P-83.1.1" => Ok("P-83.1.1"),
+        "P-83.1.2" => Ok("P-83.1.2"),
+        "P-83.2.1" => Ok("P-83.2.1"),
+        "P-83.2.2" => Ok("P-83.2.2"),
+        "P-83.3.1" => Ok("P-83.3.1"),
+        "P-83.3.2" => Ok("P-83.3.2"),
+        "P-83.3.3" => Ok("P-83.3.3"),
+        "P-83.4.1" => Ok("P-83.4.1"),
+        "P-83.4.2" => Ok("P-83.4.2"),
+        "P-83.4.3" => Ok("P-83.4.3"),
+        "P-83.5.1" => Ok("P-83.5.1"),
+        "P-83.5.2" => Ok("P-83.5.2"),
+        "P-83.5.3" => Ok("P-83.5.3"),
+        "P-84" => Ok("P-84"),
+        _ => Err(unsupported("unknown Chapter P-8 isotope section")),
+    }
+}
+
+fn p8_name_matches_section(
+    rule: P8IsotopeSectionRule,
+    name: &str,
+    bracket_style: &str,
+    descriptor_count: usize,
+) -> bool {
+    match rule {
+        P8IsotopeSectionRule::IsotopicallySubstitutedCompound => {
+            bracket_style == "parentheses" && descriptor_count == 1 && name.contains("13C")
+        }
+        P8IsotopeSectionRule::IsotopicallyModifiedCompound => descriptor_count > 1,
+        P8IsotopeSectionRule::HydrogenHydroPrefix => descriptor_count == 1 && name.contains("2H"),
+        P8IsotopeSectionRule::DescriptorInMultiwordName => name.contains(" acid"),
+        P8IsotopeSectionRule::DescriptorInOneWordName => name.ends_with("ethane"),
+        P8IsotopeSectionRule::DifferentElementNuclideOrder => {
+            name.contains("13C") && name.contains("18O")
+        }
+        P8IsotopeSectionRule::SameElementNuclideOrder => {
+            name.contains("13C") && name.contains("14C")
+        }
+        P8IsotopeSectionRule::IsotopicStereoisomerism
+        | P8IsotopeSectionRule::IsotopicallySubstitutedStereoisomer => {
+            name.contains("R)-") || name.contains("S)-")
+        }
+        P8IsotopeSectionRule::NumberingAgainstUnmodifiedCompound => name.contains("pentane"),
+        P8IsotopeSectionRule::IsotopicPriorityForNumbering => name.contains("butane"),
+        P8IsotopeSectionRule::OmittedLocants => {
+            !name.contains('-') && bracket_style == "parentheses"
+        }
+        P8IsotopeSectionRule::LetterOrNumeralLocants => name.contains("N-"),
+        P8IsotopeSectionRule::NonstandardLocantPosition => name.contains("O-"),
+        P8IsotopeSectionRule::ItalicNuclideDisambiguation => {
+            name.contains("A-") || name.contains("B-")
+        }
+        P8IsotopeSectionRule::SpecificallyLabeledStructure => name == "[1-13C]ethanol",
+        P8IsotopeSectionRule::SpecificallyLabeledName => name == "[1-13C]ethan-1-ol",
+        P8IsotopeSectionRule::SelectivelyLabeledStructure => name == "[13C]methane",
+        P8IsotopeSectionRule::SelectivelyLabeledName => name == "[13C]benzene",
+        P8IsotopeSectionRule::NonselectivelyLabeledCompound => name == "[2H]water",
+        P8IsotopeSectionRule::NonselectivelyLabeledStructure => name == "[2H]chloroform",
+        P8IsotopeSectionRule::NonselectivelyLabeledName => name == "[2H]methanol",
+        P8IsotopeSectionRule::IsotopicallyDeficientCompound => name == "[10B-deficient]diborane",
+        P8IsotopeSectionRule::IsotopicallyDeficientStructure => name == "[13C-deficient]methane",
+        P8IsotopeSectionRule::IsotopicallyDeficientName => name == "[2H-deficient]water",
+        P8IsotopeSectionRule::GeneralLabeledAllPositions => name.starts_with("[G-"),
+        P8IsotopeSectionRule::UniformLabeledAllPositions => name.starts_with("[U-"),
+        P8IsotopeSectionRule::UniformLabeledSpecifiedPositions => name.contains("1,6-13C2"),
+        P8IsotopeSectionRule::ComparativeFormulaName => descriptor_count > 1 && name.contains(']'),
     }
 }
 

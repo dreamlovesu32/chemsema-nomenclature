@@ -3,12 +3,12 @@
   "id": "en-l4-06",
   "records": [
     {
-      "id": "P-51.3.3",
+      "id": "P-58.3.2",
       "order": 101,
-      "title": "When conditions (1), (2), and (3) as defined in",
+      "title": "Atoms expressed by a principal characteristic group, a functional parent compound, or a compulsory prefix",
       "chapter": 5,
       "sourcePdfPages": [
-        369
+        386
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,20 +24,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_3_3.domain",
+            "id": "p_58_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.3.3 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-58.3.2 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.3.3",
+            "sourceSection": "P-58.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.3.3",
+            "sourceSection": "P-58.3.2",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-58"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,12 +67,12 @@
       }
     },
     {
-      "id": "P-51.4.1",
+      "id": "P-59.0",
       "order": 102,
-      "title": "Skeletal replacement (‘a’) nomenclature in acyclic chains",
+      "title": "Introduction",
       "chapter": 5,
       "sourcePdfPages": [
-        369
+        387
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -88,20 +88,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_4_1.domain",
+            "id": "p_59_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.4.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-59.0 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.4.1",
+            "sourceSection": "P-59.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.4.1",
+            "sourceSection": "P-59.0",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,12 +131,12 @@
       }
     },
     {
-      "id": "P-51.4.2",
+      "id": "P-59.1.1",
       "order": 103,
-      "title": "Skeletal replacement (‘a’) nomenclature for cyclic compounds",
+      "title": "Determine the type(s) of nomenclature and operations to be used",
       "chapter": 5,
       "sourcePdfPages": [
-        370
+        387
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -152,20 +152,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_4_2.domain",
+            "id": "p_59_1_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.4.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-59.1.1 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.4.2",
+            "sourceSection": "P-59.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.4.2",
+            "sourceSection": "P-59.1.1",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,12 +195,12 @@
       }
     },
     {
-      "id": "P-51.5",
+      "id": "P-59.1.2",
       "order": 104,
-      "title": "Conjunctive Nomenclature vs. Substitutive Nomenclature",
+      "title": "Determine the type(s) of nomenclature and operations to be used",
       "chapter": 5,
       "sourcePdfPages": [
-        370
+        387
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -216,20 +216,20 @@
         },
         "predicates": [
           {
-            "id": "p_51_5.domain",
+            "id": "p_59_1_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-51.5 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-59.1.2 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-51.5",
+            "sourceSection": "P-59.1.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-51.5",
+            "sourceSection": "P-59.1.2",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-51"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,12 +259,12 @@
       }
     },
     {
-      "id": "P-52.1.1",
+      "id": "P-59.1.3",
       "order": 105,
-      "title": "Mononuclear parent hydride names",
+      "title": "Select the parent hydride(s)",
       "chapter": 5,
       "sourcePdfPages": [
-        370
+        388
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -280,20 +280,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_1.domain",
+            "id": "p_59_1_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.1.1 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-59.1.3 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.1",
+            "sourceSection": "P-59.1.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.1",
+            "sourceSection": "P-59.1.3",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,12 +323,12 @@
       }
     },
     {
-      "id": "P-52.1.2",
+      "id": "P-59.1.4",
       "order": 106,
-      "title": "Preselected names for homogeneous acyclic polynuclear parent hydrides",
+      "title": "Name the parent hydride, and the principal characteristic group",
       "chapter": 5,
       "sourcePdfPages": [
-        371
+        388
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -344,20 +344,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_2.domain",
+            "id": "p_59_1_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.1.2 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-59.1.4 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.2",
+            "sourceSection": "P-59.1.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.2",
+            "sourceSection": "P-59.1.4",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,12 +387,12 @@
       }
     },
     {
-      "id": "P-52.1.3",
+      "id": "P-59.1.5",
       "order": 107,
-      "title": "Preselected names for heterogeneous acyclic parent hydrides",
+      "title": "Determine affixes and/or prefixes",
       "chapter": 5,
       "sourcePdfPages": [
-        371
+        388
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -408,20 +408,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_3.domain",
+            "id": "p_59_1_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.1.3 as a typed parent, principal characteristic group, suffix, prefix, multiplicative, or replacement rule with explicit invalid-boundary rejection."
+            "summary": "Model P-59.1.5 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.3",
+            "sourceSection": "P-59.1.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.3",
+            "sourceSection": "P-59.1.5",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,12 +451,12 @@
       }
     },
     {
-      "id": "P-52.1.4",
+      "id": "P-59.1.6",
       "order": 108,
-      "title": "Preselected names for parent hydrides with nonstandard bonding numbers",
+      "title": "Name substituent groups and characteristic groups not cited as principal characteristic groups as prefixes",
       "chapter": 5,
       "sourcePdfPages": [
-        372
+        389
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -472,20 +472,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_4.domain",
+            "id": "p_59_1_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.1.4 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.1.6 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.4",
+            "sourceSection": "P-59.1.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.4",
+            "sourceSection": "P-59.1.6",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,12 +515,12 @@
       }
     },
     {
-      "id": "P-52.1.5",
+      "id": "P-59.1.7",
       "order": 109,
-      "title": "Heteromonocyclic noncarbon Hantzsch-Widman parent hydrides",
+      "title": "Assemble the components into a complete name",
       "chapter": 5,
       "sourcePdfPages": [
-        372
+        389
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -536,20 +536,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_5.domain",
+            "id": "p_59_1_7.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.1.5 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.1.7 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.5",
+            "sourceSection": "P-59.1.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.5",
+            "sourceSection": "P-59.1.7",
             "traceRequired": true
           }
         ],
@@ -567,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,12 +579,12 @@
       }
     },
     {
-      "id": "P-52.1.6",
+      "id": "P-59.1.8",
       "order": 110,
-      "title": "Heterocyclic noncarbon von Baeyer and spiro compounds",
+      "title": "Complete the name with all required descriptors for stereochemical features",
       "chapter": 5,
       "sourcePdfPages": [
-        372
+        389
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -600,20 +600,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_6.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-52.1.6 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "id": "p_59_1_8.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Model P-59.1.8 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.6",
+            "sourceSection": "P-59.1.8",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.6",
+            "sourceSection": "P-59.1.8",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,12 +643,12 @@
       }
     },
     {
-      "id": "P-52.1.7",
+      "id": "P-59.1.9",
       "order": 111,
-      "title": "Preselected names for homogeneous and heterogeneous heterobi- and heteropolycyclic fused ring systems",
+      "title": "Characteristic groups",
       "chapter": 5,
       "sourcePdfPages": [
-        373
+        390
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -664,20 +664,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_1_7.domain",
+            "id": "p_59_1_9.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.1.7 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.1.9 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.1.7",
+            "sourceSection": "P-59.1.9",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.1.7",
+            "sourceSection": "P-59.1.9",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,12 +707,12 @@
       }
     },
     {
-      "id": "P-52.2.1",
+      "id": "P-59.1.10",
       "order": 112,
-      "title": "Acyclic and monocyclic hydrocarbons",
+      "title": "Numbering nomenclatural features",
       "chapter": 5,
       "sourcePdfPages": [
-        373
+        390
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -728,20 +728,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_2_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-52.2.1 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "id": "p_59_1_10.domain",
+            "kind": "locant-assignment",
+            "summary": "Model P-59.1.10 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.1",
+            "sourceSection": "P-59.1.10",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.1",
+            "sourceSection": "P-59.1.10",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,12 +771,12 @@
       }
     },
     {
-      "id": "P-52.2.2",
+      "id": "P-59.2.1",
       "order": 113,
-      "title": "Heteroacyclic and heteromonocycles",
+      "title": "Selection of parent hydrides",
       "chapter": 5,
       "sourcePdfPages": [
-        373
+        390
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -792,20 +792,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_2_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-52.2.2 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "id": "p_59_2_1.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-59.2.1 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.2",
+            "sourceSection": "P-59.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.2",
+            "sourceSection": "P-59.2.1",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,12 +835,12 @@
       }
     },
     {
-      "id": "P-52.2.3",
+      "id": "P-59.2.2",
       "order": 114,
-      "title": "Unsaturated heteromonocyclic compounds with more than ten ring members",
+      "title": "Seniority of heteroatoms over suffixes",
       "chapter": 5,
       "sourcePdfPages": [
-        374
+        391
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -856,20 +856,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_2_3.domain",
+            "id": "p_59_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.3 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.2.2 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.3",
+            "sourceSection": "P-59.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.3",
+            "sourceSection": "P-59.2.2",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,12 +899,12 @@
       }
     },
     {
-      "id": "P-52.2.4.1",
+      "id": "P-59.2.3",
       "order": 115,
-      "title": "Five-membered ring requirement",
+      "title": "Seniority of principal characteristic groups over unsaturation",
       "chapter": 5,
       "sourcePdfPages": [
-        374
+        391
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -920,20 +920,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_2_4_1.domain",
+            "id": "p_59_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.4.1 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.2.3 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.4.1",
+            "sourceSection": "P-59.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.4.1",
+            "sourceSection": "P-59.2.3",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,12 +963,12 @@
       }
     },
     {
-      "id": "P-52.2.4.2",
+      "id": "P-59.2.4",
       "order": 116,
-      "title": "Heteromonocycles as components in fusion names",
+      "title": "Seniority of 'ene' and 'yne' endins and hydro prefixes over detachable prefixes",
       "chapter": 5,
       "sourcePdfPages": [
-        374
+        391
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -984,20 +984,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_2_4_2.domain",
+            "id": "p_59_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.4.2 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.2.4 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.4.2",
+            "sourceSection": "P-59.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.4.2",
+            "sourceSection": "P-59.2.4",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,12 +1027,12 @@
       }
     },
     {
-      "id": "P-52.2.4.3",
+      "id": "P-59.2.5",
       "order": 117,
-      "title": "Multiparent fused ring systems with three or more interparent components",
+      "title": "Treatment of detachable prefixes",
       "chapter": 5,
       "sourcePdfPages": [
-        375
+        392
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1048,20 +1048,20 @@
         },
         "predicates": [
           {
-            "id": "p_52_2_4_3.domain",
+            "id": "p_59_2_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.4.3 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-59.2.5 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.4.3",
+            "sourceSection": "P-59.2.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.4.3",
+            "sourceSection": "P-59.2.5",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-59"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,41 +1091,41 @@
       }
     },
     {
-      "id": "P-52.2.4.4",
+      "id": "P-60.1",
       "order": 118,
-      "title": "Limitations to fusion nomenclature",
-      "chapter": 5,
+      "title": "Topical Outline",
+      "chapter": 6,
       "sourcePdfPages": [
-        375
+        392
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "preferred-name-construction",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "preferred-name-construction",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_52_2_4_4.domain",
+            "id": "p_60_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.4.4 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-60.1 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.4.4",
+            "sourceSection": "P-60.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.4.4",
+            "sourceSection": "P-60.1",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-60"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,41 +1155,41 @@
       }
     },
     {
-      "id": "P-52.2.5",
+      "id": "P-60.2",
       "order": 119,
-      "title": "Preferred IUPAC names in phane nomenclature",
-      "chapter": 5,
+      "title": "Presentation of Names",
+      "chapter": 6,
       "sourcePdfPages": [
-        375
+        393
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "preferred-name-construction",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "preferred-name-construction",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_52_2_5.domain",
+            "id": "p_60_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.5 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Model P-60.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.5",
+            "sourceSection": "P-60.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.5",
+            "sourceSection": "P-60.2",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-60"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,41 +1219,46 @@
       }
     },
     {
-      "id": "P-52.2.6",
+      "id": "P-61.0",
       "order": 120,
-      "title": "Preferred IUPAC names for (C60-Ih)[5,6]fullerene and (C70-D5h(6))[5,6]fullerene with ‘nor’ or ‘seco’ prefixes",
-      "chapter": 5,
+      "title": "Introduction",
+      "chapter": 6,
       "sourcePdfPages": [
-        376
+        17
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "preferred-name-construction",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "preferred-name-construction",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_52_2_6.domain",
+            "id": "p_61_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-52.2.6 as a typed suffix, replacement, retained parent, or functional-parent boundary rule with explicit invalid input rejection."
+            "summary": "Treat P-61.0 as a functional-class-and-replacement leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-52.2.6",
+            "sourceSection": "P-61.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-52.2.6",
+            "sourceSection": "P-61.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.0",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1276,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-52"
+        "P-61"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

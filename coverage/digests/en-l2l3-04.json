@@ -3,18 +3,18 @@
   "id": "en-l2l3-04",
   "records": [
     {
-      "id": "P-61.5.3",
-      "title": "aci-Nitro compounds",
-      "chapter": 6,
+      "id": "P-93.2.4",
+      "title": "Phosphates, phosphonates, and related compounds",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-61.5.3 as a functional-class-and-replacement leaf concerning aci-Nitro compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.2.4 as a stereochemical-specification leaf concerning Phosphates, phosphonates, and related compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -24,12 +24,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-61"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.5.3.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -38,18 +39,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-61.6",
-      "title": "Heterones",
-      "chapter": 6,
+      "id": "P-93.2.5",
+      "title": "Sulfates, sulfonates, and related compounds",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-61.6 as a functional-class-and-replacement leaf concerning Heterones. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.2.5 as a stereochemical-specification leaf concerning Sulfates, sulfonates, and related compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -59,12 +60,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-61"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.6.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.5.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -73,18 +75,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-61.7",
-      "title": "Azides",
-      "chapter": 6,
+      "id": "P-93.2.6",
+      "title": "Compounds of Group 14 (other than carbon compounds)",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-61.7 as a functional-class-and-replacement leaf concerning Azides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.2.6 as a stereochemical-specification leaf concerning Compounds of Group 14 (other than carbon compounds). The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -94,12 +96,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-61"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.7.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.2.6.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -108,18 +111,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-61.8",
-      "title": "Isocyanates",
-      "chapter": 6,
+      "id": "P-93.3.1",
+      "title": "General methodology",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-61.8 as a functional-class-and-replacement leaf concerning Isocyanates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.1 as a stereochemical-specification leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -129,12 +132,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-61"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.8.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -143,18 +147,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-61.9",
-      "title": "Isocyanides",
-      "chapter": 6,
+      "id": "P-93.3.2",
+      "title": "Polyhedral symbols",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-61.9 as a functional-class-and-replacement leaf concerning Isocyanides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.2 as a stereochemical-specification leaf concerning Polyhedral symbols. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -164,12 +168,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-61"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.9.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -178,18 +183,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-61.10",
-      "title": "Fulminates and Isofulminates",
-      "chapter": 6,
+      "id": "P-93.3.3.1",
+      "title": "General methodology",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-61.10 as a functional-class-and-replacement leaf concerning Fulminates and Isofulminates. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.1 as a stereochemical-specification leaf concerning General methodology. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -199,12 +204,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-61"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-61.10.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -213,53 +219,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.1.1",
-      "title": "Retained names",
-      "chapter": 6,
+      "id": "P-93.3.3.2",
+      "title": "Trigonal pyramid",
+      "chapter": 9,
       "sourcePdfPages": [
-        18
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.1.1 as a functional-class-and-replacement leaf concerning Retained names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.2 as a stereochemical-specification leaf concerning Trigonal pyramid. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "select-retained-name",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-63"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.1.1.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-63.1.2",
-      "title": "Systematic names of alcohols, phenols, enols, and ynols",
-      "chapter": 6,
-      "sourcePdfPages": [
-        18
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.1.2 as a functional-class-and-replacement leaf concerning Systematic names of alcohols, phenols, enols, and ynols. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -269,12 +240,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.1.2.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -283,18 +255,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.1.4",
-      "title": "Substitutive nomenclature, prefix mode",
-      "chapter": 6,
+      "id": "P-93.3.3.3",
+      "title": "T-shape systems",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.1.4 as a functional-class-and-replacement leaf concerning Substitutive nomenclature, prefix mode. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.3 as a stereochemical-specification leaf concerning T-shape systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -304,12 +276,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.1.4.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -318,18 +291,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.2.4",
-      "title": "Systematic names of ethers",
-      "chapter": 6,
+      "id": "P-93.3.3.4",
+      "title": "See-saw systems",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.2.4 as a functional-class-and-replacement leaf concerning Systematic names of ethers. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.4 as a stereochemical-specification leaf concerning See-saw systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -339,12 +312,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.2.4.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.4.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -353,18 +327,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.2.5",
-      "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
-      "chapter": 6,
+      "id": "P-93.3.3.5",
+      "title": "Trigonal bipyramid",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.2.5 as a functional-class-and-replacement leaf concerning Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.5 as a stereochemical-specification leaf concerning Trigonal bipyramid. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -374,12 +348,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.2.5.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.5.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -388,18 +363,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.3.1",
-      "title": "Peroxides, disulfides, diselenides, and ditellurides",
-      "chapter": 6,
+      "id": "P-93.3.3.6",
+      "title": "Square pyramid",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.3.1 as a functional-class-and-replacement leaf concerning Peroxides, disulfides, diselenides, and ditellurides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.6 as a stereochemical-specification leaf concerning Square pyramid. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -409,12 +384,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.3.1.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.6.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -423,18 +399,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.3.2",
-      "title": "Mixed chalcogen analogues of peroxides",
-      "chapter": 6,
+      "id": "P-93.3.3.7",
+      "title": "Octahedron",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.3.2 as a functional-class-and-replacement leaf concerning Mixed chalcogen analogues of peroxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.3.7 as a stereochemical-specification leaf concerning Octahedron. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -444,12 +420,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.3.2.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.3.7.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -458,18 +435,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.4.1",
-      "title": "Hydroperoxides",
-      "chapter": 6,
+      "id": "P-93.3.4.1",
+      "title": "The chirality symbols ‘R/S’",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.4.1 as a functional-class-and-replacement leaf concerning Hydroperoxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.4.1 as a stereochemical-specification leaf concerning The chirality symbols ‘R/S’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -479,12 +456,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.4.1.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.4.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -493,18 +471,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-63.4.2",
-      "title": "Chalcogen analogues of hydroperoxides",
-      "chapter": 6,
+      "id": "P-93.3.4.2",
+      "title": "The chirality symbols ‘A’ and ‘C’",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-63.4.2 as a functional-class-and-replacement leaf concerning Chalcogen analogues of hydroperoxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.3.4.2 as a stereochemical-specification leaf concerning The chirality symbols ‘A’ and ‘C’. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -514,12 +492,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-63"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-63.4.2.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.3.4.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -528,33 +507,34 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-64.2.1",
-      "title": "Retained names",
-      "chapter": 6,
+      "id": "P-93.4.1",
+      "title": "Specification of stereogenic centers",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-64.2.1 as a functional-class-and-replacement leaf concerning Retained names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.4.1 as a stereochemical-specification leaf concerning Specification of stereogenic centers. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "select-retained-name",
+        "encode-stereochemical-descriptor",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-64"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-64.2.1.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.4.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -563,33 +543,34 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-64.2.2.1",
-      "title": "Acyclic ketones",
-      "chapter": 6,
+      "id": "P-93.4.2",
+      "title": "Specification of configuration for double bonds",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-64.2.2.1 as a functional-class-and-replacement leaf concerning Acyclic ketones. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.4.2 as a stereochemical-specification leaf concerning Specification of configuration for double bonds. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "classify-and-route-rule-family",
+        "encode-stereochemical-descriptor",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-64"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-64.2.2.1.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.4.2.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -598,53 +579,18 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-64.5.1",
-      "title": "Ketones",
-      "chapter": 6,
+      "id": "P-93.5.0",
+      "title": "Introduction",
+      "chapter": 9,
       "sourcePdfPages": [
-        19
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-64.5.1 as a functional-class-and-replacement leaf concerning Ketones. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.5.0 as a stereochemical-specification leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-64"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-64.5.1.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-64.7.1",
-      "title": "Ketones, pseudoketones and heterones, and their chalcogen analogues",
-      "chapter": 6,
-      "sourcePdfPages": [
-        20
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-64.7.1 as a functional-class-and-replacement leaf concerning Ketones, pseudoketones and heterones, and their chalcogen analogues. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
@@ -654,12 +600,13 @@
       ],
       "exceptions": [],
       "dependencies": [
-        "P-64"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-64.7.1.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.5.0.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
@@ -668,33 +615,106 @@
       "countsForEvidenceV2": false
     },
     {
-      "id": "P-65.1.1",
-      "title": "Retained names",
-      "chapter": 6,
+      "id": "P-93.5.1.1",
+      "title": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’",
+      "chapter": 9,
       "sourcePdfPages": [
-        20
+        31
       ],
       "maturityLevel": "L3-case-designed",
-      "family": "functional-class-and-replacement",
-      "summaryEn": "Treat P-65.1.1 as a functional-class-and-replacement leaf concerning Retained names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.5.1.1 as a stereochemical-specification leaf concerning Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
       "preconditions": [
         "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the functional-class-and-replacement domain",
+        "candidate or name form belongs to the stereochemical-specification domain",
         "the referenced source pages have been re-read before executable implementation"
       ],
       "decisionActions": [
-        "select-retained-name",
+        "encode-stereochemical-descriptor",
         "trace-source-section",
         "return-unsupported-until-public-api-implementation-exists"
       ],
       "exceptions": [],
       "dependencies": [
-        "P-65"
+        "P-93",
+        "base-organic-name-generated-before-modification"
       ],
       "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal functional-class-and-replacement case that should trigger P-65.1.1.",
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.5.1.1.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-93.5.1.2",
+      "title": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.5.1.2 as a stereochemical-specification leaf concerning Relative configuration: stereodescriptors ‘cis’ and ‘trans’. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the stereochemical-specification domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "encode-stereochemical-descriptor",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.5.1.2.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-93.5.1.3",
+      "title": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’",
+      "chapter": 9,
+      "sourcePdfPages": [
+        31
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "stereochemical-specification",
+      "summaryEn": "Treat P-93.5.1.3 as a stereochemical-specification leaf concerning Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the stereochemical-specification domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "encode-stereochemical-descriptor",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-93",
+        "base-organic-name-generated-before-modification"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal stereochemical-specification case that should trigger P-93.5.1.3.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."

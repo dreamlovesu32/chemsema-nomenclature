@@ -3,41 +3,41 @@
   "id": "en-l4-24",
   "records": [
     {
-      "id": "P-72.6.1",
+      "id": "P-81.4",
       "order": 461,
-      "title": "Prefixes for anionic centers derived from acid characteristic groups",
-      "chapter": 7,
+      "title": "Isotopically Unmodified Compounds",
+      "chapter": 8,
       "sourcePdfPages": [
-        806
+        845
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "isotopic-modification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "isotopic-modification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_72_6_1.domain",
+            "id": "p_81_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.6.1 as a closed specialized rule-topic decision for Prefixes for anionic centers derived from acid characteristic groups, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-81.4 as a closed specialized rule-topic decision for Isotopically Unmodified Compounds, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.6.1",
+            "sourceSection": "P-81.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.6.1",
+            "sourceSection": "P-81.4",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-81"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,41 +67,41 @@
       }
     },
     {
-      "id": "P-72.6.2",
+      "id": "P-81.5",
       "order": 462,
-      "title": "Prefixes for anionic chalcogens",
-      "chapter": 7,
+      "title": "Isotopically Modified Compounds",
+      "chapter": 8,
       "sourcePdfPages": [
-        806
+        845
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "isotopic-modification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "isotopic-modification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_72_6_2.domain",
+            "id": "p_81_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.6.2 as a closed specialized rule-topic decision for Prefixes for anionic chalcogens, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-81.5 as a closed specialized rule-topic decision for Isotopically Modified Compounds, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.6.2",
+            "sourceSection": "P-81.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.6.2",
+            "sourceSection": "P-81.5",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-81"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,297 +131,41 @@
       }
     },
     {
-      "id": "P-72.6.3",
+      "id": "P-82.0",
       "order": 463,
-      "title": "Systematically formed prefixes that include anionic center(s)",
-      "chapter": 7,
-      "sourcePdfPages": [
-        806
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_72_6_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-72.6.3 as a closed specialized rule-topic decision for Systematically formed prefixes that include anionic center(s), with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.6.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-72.6.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-72"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-72.7",
-      "order": 464,
-      "title": "Choice of an Anionic Parent Structure",
-      "chapter": 7,
-      "sourcePdfPages": [
-        807
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_72_7.domain",
-            "kind": "candidate-selection",
-            "summary": "Model P-72.7 as a closed specialized rule-topic decision for Choice of an Anionic Parent Structure, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.7",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-72.7",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-72"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-72.8.1",
-      "order": 465,
-      "title": "The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention",
-      "chapter": 7,
-      "sourcePdfPages": [
-        808
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_72_8_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-72.8.1 as a closed specialized rule-topic decision for The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.8.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-72.8.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-72"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-72.8.2",
-      "order": 466,
-      "title": "The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention",
-      "chapter": 7,
-      "sourcePdfPages": [
-        809
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_72_8_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-72.8.2 as a closed specialized rule-topic decision for The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.8.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-72.8.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-72"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-73.0",
-      "order": 467,
       "title": "Introduction",
-      "chapter": 7,
+      "chapter": 8,
       "sourcePdfPages": [
-        809
+        845
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "isotopic-modification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "isotopic-modification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_0.domain",
+            "id": "p_82_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-82.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.0",
+            "sourceSection": "P-82.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.0",
+            "sourceSection": "P-82.0",
             "traceRequired": true
           }
         ],
@@ -439,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-82"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,41 +195,320 @@
       }
     },
     {
-      "id": "P-73.1.1",
+      "id": "P-82.1",
+      "order": 464,
+      "title": "Formulas",
+      "chapter": 8,
+      "sourcePdfPages": [
+        845
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "isotopic-modification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "isotopic-modification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_82_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-82.1 as a closed specialized rule-topic decision for Formulas, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-82.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-82.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-82"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-90",
+      "order": 465,
+      "title": "Introduction",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_90.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-90 as a stereochemical-specification leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-90",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-90",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-90",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-90",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-91.1",
+      "order": 466,
+      "title": "Stereoisomer Graphical Representation",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_91_1.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-91.1 as a stereochemical-specification leaf concerning Stereoisomer Graphical Representation. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-91.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-91.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-91.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-91",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-91.2.1",
+      "order": 467,
+      "title": "Recommended stereodescriptors",
+      "chapter": 9,
+      "sourcePdfPages": [
+        30
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "stereochemical-specification",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "stereochemical-specification",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_91_2_1.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-91.2.1 as a stereochemical-specification leaf concerning Recommended stereodescriptors. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-91.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-91.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-91.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-91",
+        "base-organic-name-generated-before-modification"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-91.2.2",
       "order": 468,
-      "title": "Cationic centers in parent hydrides",
-      "chapter": 7,
+      "title": "Omission of stereodescriptors",
+      "chapter": 9,
       "sourcePdfPages": [
-        809
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_1_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-73.1.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_91_2_2.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-91.2.2 as a stereochemical-specification leaf concerning Omission of stereodescriptors. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.1.1",
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-91.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.1.1",
+            "sourceSection": "P-91.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-91.2.2",
             "traceRequired": true
           }
         ],
@@ -503,7 +526,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-91",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,41 +539,46 @@
       }
     },
     {
-      "id": "P-73.1.2.1",
+      "id": "P-91.3",
       "order": 469,
-      "title": "Cationic compounds derived from neutral compounds expressed by suffixes",
-      "chapter": 7,
+      "title": "Naming of Stereoisomer",
+      "chapter": 9,
       "sourcePdfPages": [
-        811
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_1_2_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-73.1.2.1 as a closed specialized rule-topic decision for Cationic compounds derived from neutral compounds expressed by suffixes, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_91_3.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-91.3 as a stereochemical-specification leaf concerning Naming of Stereoisomer. The executable rule must construct name form within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.1.2.1",
+            "kind": "construct-name-form",
+            "sourceSection": "P-91.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.1.2.1",
+            "sourceSection": "P-91.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-91.3",
             "traceRequired": true
           }
         ],
@@ -567,7 +596,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-91",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,41 +609,46 @@
       }
     },
     {
-      "id": "P-73.1.2.2",
+      "id": "P-92.1.1",
       "order": 470,
-      "title": "Uronium ions and chalcogen analogues",
-      "chapter": 7,
+      "title": "Stereogenic units",
+      "chapter": 9,
       "sourcePdfPages": [
-        811
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_1_2_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-73.1.2.2 as a closed specialized rule-topic decision for Uronium ions and chalcogen analogues, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_92_1_1.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-92.1.1 as a stereochemical-specification leaf concerning Stereogenic units. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.1.2.2",
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-92.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.1.2.2",
+            "sourceSection": "P-92.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.1",
             "traceRequired": true
           }
         ],
@@ -631,7 +666,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,41 +679,46 @@
       }
     },
     {
-      "id": "P-73.2.1",
+      "id": "P-92.1.2",
       "order": 471,
-      "title": "Functional class names",
-      "chapter": 7,
+      "title": "Rules for the assignment of configuration",
+      "chapter": 9,
       "sourcePdfPages": [
-        814
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-73.2.1 as a closed specialized rule-topic decision for Functional class names, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_92_1_2.domain",
+            "kind": "descriptor-assignment",
+            "summary": "Treat P-92.1.2 as a stereochemical-specification leaf concerning Rules for the assignment of configuration. The executable rule must encode stereochemical descriptor within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.1",
+            "kind": "encode-stereochemical-descriptor",
+            "sourceSection": "P-92.1.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.1",
+            "sourceSection": "P-92.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.2",
             "traceRequired": true
           }
         ],
@@ -695,7 +736,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,41 +749,46 @@
       }
     },
     {
-      "id": "P-73.2.2.1",
+      "id": "P-92.1.3",
       "order": 472,
-      "title": "Cationic centers in parent hydrides",
-      "chapter": 7,
+      "title": "The Sequence Rules",
+      "chapter": 9,
       "sourcePdfPages": [
-        814
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_2_1.domain",
+            "id": "p_92_1_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.2.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.1.3 as a stereochemical-specification leaf concerning The Sequence Rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.2.1",
+            "sourceSection": "P-92.1.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.2.1",
+            "sourceSection": "P-92.1.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.3",
             "traceRequired": true
           }
         ],
@@ -759,7 +806,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,41 +819,46 @@
       }
     },
     {
-      "id": "P-73.2.2.2",
+      "id": "P-92.1.4.1",
       "order": 473,
-      "title": "‘Added indicated hydrogen’",
-      "chapter": 7,
+      "title": "Acyclic molecules",
+      "chapter": 9,
       "sourcePdfPages": [
-        814
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_2_2.domain",
+            "id": "p_92_1_4_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.2.2 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.1.4.1 as a stereochemical-specification leaf concerning Acyclic molecules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.2.2",
+            "sourceSection": "P-92.1.4.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.2.2",
+            "sourceSection": "P-92.1.4.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.1",
             "traceRequired": true
           }
         ],
@@ -823,7 +876,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,41 +889,46 @@
       }
     },
     {
-      "id": "P-73.2.2.3",
+      "id": "P-92.1.4.2",
       "order": 474,
-      "title": "Diazonium ions",
-      "chapter": 7,
+      "title": "Double and triple bonds",
+      "chapter": 9,
       "sourcePdfPages": [
-        814
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_2_3.domain",
+            "id": "p_92_1_4_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.2.3 as a closed specialized rule-topic decision for Diazonium ions, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.1.4.2 as a stereochemical-specification leaf concerning Double and triple bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.2.3",
+            "sourceSection": "P-92.1.4.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.2.3",
+            "sourceSection": "P-92.1.4.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.2",
             "traceRequired": true
           }
         ],
@@ -887,7 +946,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,41 +959,46 @@
       }
     },
     {
-      "id": "P-73.2.3",
+      "id": "P-92.1.4.3",
       "order": 475,
-      "title": "Cationic centers on characteristic groups",
-      "chapter": 7,
+      "title": "Saturated rings and ring systems",
+      "chapter": 9,
       "sourcePdfPages": [
-        814
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_3.domain",
+            "id": "p_92_1_4_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.3 as a closed specialized rule-topic decision for Cationic centers on characteristic groups, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.1.4.3 as a stereochemical-specification leaf concerning Saturated rings and ring systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.3",
+            "sourceSection": "P-92.1.4.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.3",
+            "sourceSection": "P-92.1.4.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.3",
             "traceRequired": true
           }
         ],
@@ -951,7 +1016,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,41 +1029,46 @@
       }
     },
     {
-      "id": "P-73.3.1",
+      "id": "P-92.1.4.4",
       "order": 476,
-      "title": "Application of the λ-convention with the suffix ‘ylium’",
-      "chapter": 7,
+      "title": "Mancude rings and ring systems",
+      "chapter": 9,
       "sourcePdfPages": [
-        819
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_3_1.domain",
+            "id": "p_92_1_4_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.3.1 as a closed specialized rule-topic decision for Application of the λ-convention with the suffix ‘ylium’, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.1.4.4 as a stereochemical-specification leaf concerning Mancude rings and ring systems. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.3.1",
+            "sourceSection": "P-92.1.4.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.3.1",
+            "sourceSection": "P-92.1.4.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.4.4",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1086,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,41 +1099,46 @@
       }
     },
     {
-      "id": "P-73.3.2",
+      "id": "P-92.1.5",
       "order": 477,
-      "title": "Retained names",
-      "chapter": 7,
+      "title": "Exploration of a hierarchical digraph",
+      "chapter": 9,
       "sourcePdfPages": [
-        820
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_3_2.domain",
-            "kind": "retained-name-eligibility",
-            "summary": "Model P-73.3.2 as a closed specialized rule-topic decision for Retained names, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_92_1_5.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-92.1.5 as a stereochemical-specification leaf concerning Exploration of a hierarchical digraph. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.3.2",
+            "sourceSection": "P-92.1.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.3.2",
+            "sourceSection": "P-92.1.5",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.5",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1156,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,41 +1169,46 @@
       }
     },
     {
-      "id": "P-73.4",
+      "id": "P-92.1.6",
       "order": 478,
-      "title": "Skeletal Replacement (‘a’) Nomenclature for Cations",
-      "chapter": 7,
+      "title": "Ligand ranking: application of the five Sequence Rules",
+      "chapter": 9,
       "sourcePdfPages": [
-        819
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_4.domain",
+            "id": "p_92_1_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature for Cations, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.1.6 as a stereochemical-specification leaf concerning Ligand ranking: application of the five Sequence Rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.4",
+            "sourceSection": "P-92.1.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.4",
+            "sourceSection": "P-92.1.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.1.6",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1226,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,41 +1239,46 @@
       }
     },
     {
-      "id": "P-73.5.1",
+      "id": "P-92.2.1.1",
       "order": 479,
-      "title": "Assemblies of parent cations",
-      "chapter": 7,
+      "title": "Saturated compounds",
+      "chapter": 9,
       "sourcePdfPages": [
-        823
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_5_1.domain",
+            "id": "p_92_2_1_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.5.1 as a closed specialized rule-topic decision for Assemblies of parent cations, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.2.1.1 as a stereochemical-specification leaf concerning Saturated compounds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.5.1",
+            "sourceSection": "P-92.2.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.5.1",
+            "sourceSection": "P-92.2.1.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.2.1.1",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1296,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,41 +1309,46 @@
       }
     },
     {
-      "id": "P-73.5.2",
+      "id": "P-92.2.1.2",
       "order": 480,
-      "title": "‘Ium’ and ‘ylium’ centers in the same parent hydride",
-      "chapter": 7,
+      "title": "Double and triple bonds",
+      "chapter": 9,
       "sourcePdfPages": [
-        823
+        30
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "stereochemical-specification",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "stereochemical-specification",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_5_2.domain",
+            "id": "p_92_2_1_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.5.2 as a closed specialized rule-topic decision for ‘Ium’ and ‘ylium’ centers in the same parent hydride, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-92.2.1.2 as a stereochemical-specification leaf concerning Double and triple bonds. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.5.2",
+            "sourceSection": "P-92.2.1.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.5.2",
+            "sourceSection": "P-92.2.1.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-92.2.1.2",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1366,8 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-92",
+        "base-organic-name-generated-before-modification"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

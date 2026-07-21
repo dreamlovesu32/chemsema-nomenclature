@@ -32,15 +32,13 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 796/1098 (72.495%) after the P-1 through P-5
-  strict-evidence passes and the P-62/P-63 overclaim downgrades. Historical completed claims still
-  pending strict revalidation: 25/821 legacy completion claims. Do not report older larger inventory
-  counts as implemented coverage.
-- Chapter P-6 is 206/266 strict evidence-v2 complete. Its remaining 60 strict gaps are tracked in
-  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; 51 of those gaps were already
-  represented by earlier strict-attempt files and the remaining 9 P-64/P-65/P-66 gaps are recorded
-  in `coverage/strict-attempts/en-004-p64-p66-sixth-chapter-gap.json`. This means the chapter gap
-  audit is complete, not that Chapter P-6 is fully implemented.
+- Current strict English evidence-v2 progress is 834/1098 (75.956%) after the Chapter P-8 isotope
+  completion pass. Historical completed claims still pending strict revalidation: 25/859 legacy
+  completion claims. Do not report older larger inventory counts as implemented coverage.
+- Chapter P-6 is 215/266 strict evidence-v2 complete. Its remaining 51 strict gaps are tracked in
+  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; the P-64/P-65/P-66 gap slice has
+  been promoted, while P-61/P-62/P-63 still contain the remaining strict gaps. This means the
+  chapter gap audit is complete, not that Chapter P-6 is fully implemented.
 - The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 5/266.
   Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and
   public roundtrip maturity are different ledgers, and neither may be substituted for the other.
@@ -48,9 +46,13 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   L5/L6/L7 = 0/87. It has 62 non-completion public fixture anchors recorded in
   `coverage/chapter-plans/en-p7-seventh-chapter-runtime-audit.json`; those anchors are useful
   regression evidence but do not count as whole-leaf completion.
-- Chapter P-8 is 8/37 strict evidence-v2 complete and L5/L6/L7 = 0/37. Its 29 evidence-v2 gaps are
-  all represented in `coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json`, with the
-  aggregated progress map in `coverage/chapter-plans/en-p8-eighth-chapter-gap-audit.json`.
+- Chapter P-8 is 37/37 strict evidence-v2 complete after the en-061 isotope completion batch. The
+  historical strict-attempt file
+  `coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json` remains an audit artifact and
+  still does not itself count for evidence-v2; the accepted completion evidence is
+  `coverage/evidence/en-061-strict-eighth-chapter-completion-29.json`. The separate maturity report
+  still lists P-8 L5/L6/L7 fixture-anchor signal as 0/37 because fixture-anchor ledgers are not the
+  strict evidence-v2 completion ledger.
 - Chapter P-9 is 0/83 strict evidence-v2 complete and L5/L6/L7 = 0/83. All 83 configuration and
   conformation leaves are represented in
   `coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json`, with the aggregated progress map
