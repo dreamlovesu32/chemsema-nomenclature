@@ -20,6 +20,7 @@ mod parser;
 pub mod polycycles;
 pub mod preferred;
 pub mod retained_hydrocarbons;
+pub mod rule_tables;
 pub mod specialized;
 mod stereo;
 

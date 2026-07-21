@@ -19,6 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate" => validate_all_cases(),
         [command] if command == "validate-datasets" => validate_datasets(),
         [command] if command == "validate-coverage" => validate_blue_book_coverage(),
+        [command] if command == "validate-rule-db" => validate_rule_activation_db(),
         [command] if command == "validate-phase1-audit" => validate_blue_book_phase1_audit(),
         [command] if command == "validate-maturity-report" => validate_blue_book_maturity_report(),
         [command] if command == "validate-l2-l3-digest" => validate_blue_book_l2_l3_digest(),
@@ -32,7 +33,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-strict-attempts | validate-l5-l7-public-roundtrip | validate-l5-public-api | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-rule-db | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-strict-attempts | validate-l5-l7-public-roundtrip | validate-l5-public-api | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -54,6 +55,66 @@ struct NormativeSectionRecord {
     title: String,
     chapter: usize,
     leaf: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleActivationDb {
+    schema: String,
+    rule_set: String,
+    catalog: String,
+    source_policy: String,
+    completion_policy: String,
+    records: Vec<RuleActivationRecord>,
+    test_activations: Vec<RuleTestActivation>,
+    table_inventories: Vec<RuleTableInventory>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleActivationRecord {
+    id: String,
+    rule_id: String,
+    chapter: String,
+    section: String,
+    title: String,
+    rule_kind: String,
+    status: String,
+    source_spans: Vec<RuleSourceSpan>,
+    implementation_symbols: Vec<String>,
+    test_activations: Vec<String>,
+    dependencies: Vec<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleSourceSpan {
+    page: usize,
+    paragraph: usize,
+    kind: String,
+    text_hash: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleTestActivation {
+    test_id: String,
+    test_file: String,
+    activates: Vec<String>,
+    assertion_kinds: Vec<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RuleTableInventory {
+    id: String,
+    rule_kind: String,
+    rust_symbol: String,
+    entry_count: usize,
+    entry_rule_ids: Vec<String>,
+    consumer_tests: Vec<String>,
+    representative_api_tests: Vec<String>,
+    completion_note: String,
 }
 
 #[derive(Deserialize)]
@@ -2223,6 +2284,253 @@ fn workspace_root() -> PathBuf {
         .join("../..")
         .canonicalize()
         .expect("workspace root must exist")
+}
+
+fn validate_rule_activation_db() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    let leaf_by_id: BTreeMap<&str, &NormativeSectionRecord> = catalog
+        .sections
+        .iter()
+        .filter(|section| section.leaf)
+        .map(|section| (section.id.as_str(), section))
+        .collect();
+
+    let db_path = root.join("coverage/rule-db/en-iupac-blue-book-2013-v3.json");
+    let db: RuleActivationDb = serde_json::from_reader(BufReader::new(File::open(db_path)?))?;
+    if db.schema != "chemsema-nomenclature/rule-activation-db/1"
+        || db.rule_set != "en-iupac-blue-book-2013-v3"
+        || db.catalog != "../blue-book-2013-v3-sections.json"
+        || db.source_policy.is_empty()
+        || db.completion_policy.is_empty()
+    {
+        return Err("invalid rule activation database metadata".into());
+    }
+
+    let mut record_ids = HashSet::new();
+    let mut records_by_id = BTreeMap::new();
+    for record in &db.records {
+        if !record_ids.insert(record.id.as_str()) {
+            return Err(format!("duplicate rule activation record: {}", record.id).into());
+        }
+        let catalog_section = leaf_by_id.get(record.id.as_str()).ok_or_else(|| {
+            format!(
+                "rule activation record is not a frozen catalog leaf: {}",
+                record.id
+            )
+        })?;
+        let expected_rule_id = format!("en.iupac2013.{}", record.id.to_ascii_lowercase());
+        let expected_chapter = format!("P-{}", catalog_section.chapter);
+        if record.rule_id != expected_rule_id
+            || record.section != record.id
+            || record.chapter != expected_chapter
+            || record.title.is_empty()
+        {
+            return Err(format!("invalid rule activation identity: {}", record.id).into());
+        }
+        if !matches!(
+            record.rule_kind.as_str(),
+            "executable" | "definition" | "priority" | "exception" | "table"
+        ) {
+            return Err(format!("invalid rule kind for {}", record.id).into());
+        }
+        if !matches!(
+            record.status.as_str(),
+            "raw" | "researched" | "implemented" | "public-tested" | "evidence-v2"
+        ) {
+            return Err(format!("invalid rule status for {}", record.id).into());
+        }
+        if record.source_spans.is_empty() {
+            return Err(format!("rule lacks source spans: {}", record.id).into());
+        }
+        for span in &record.source_spans {
+            if span.page == 0
+                || span.paragraph == 0
+                || span.kind.is_empty()
+                || !span.text_hash.starts_with("sha256:")
+            {
+                return Err(format!("invalid source span for {}", record.id).into());
+            }
+        }
+        if matches!(
+            record.status.as_str(),
+            "implemented" | "public-tested" | "evidence-v2"
+        ) && record.implementation_symbols.is_empty()
+        {
+            return Err(format!("implemented rule lacks Rust symbols: {}", record.id).into());
+        }
+        if matches!(record.status.as_str(), "public-tested" | "evidence-v2")
+            && record.test_activations.is_empty()
+        {
+            return Err(format!("public-tested rule lacks tests: {}", record.id).into());
+        }
+        for symbol in &record.implementation_symbols {
+            validate_symbol_reference(&root, symbol)?;
+        }
+        for dependency in &record.dependencies {
+            if !leaf_by_id.contains_key(dependency.as_str()) {
+                return Err(format!(
+                    "rule {} depends on non-leaf section {}",
+                    record.id, dependency
+                )
+                .into());
+            }
+        }
+        records_by_id.insert(record.id.as_str(), record);
+    }
+
+    let activation_ids: HashSet<&str> = db
+        .test_activations
+        .iter()
+        .map(|activation| activation.test_id.as_str())
+        .collect();
+    let mut activated_rules = HashSet::new();
+    for activation in &db.test_activations {
+        if activation.test_id.is_empty()
+            || activation.test_file.is_empty()
+            || activation.assertion_kinds.is_empty()
+        {
+            return Err("invalid rule test activation metadata".into());
+        }
+        validate_test_reference(&root, &activation.test_id, &activation.test_file)?;
+        if activation.activates.is_empty()
+            && !activation
+                .assertion_kinds
+                .iter()
+                .any(|kind| kind == "enumeration-table-representative")
+        {
+            return Err(format!(
+                "test activation has no rules and is not a table representative: {}",
+                activation.test_id
+            )
+            .into());
+        }
+        for rule_id in &activation.activates {
+            if !records_by_id.contains_key(rule_id.as_str()) {
+                return Err(format!(
+                    "test activation references missing rule record: {} -> {}",
+                    activation.test_id, rule_id
+                )
+                .into());
+            }
+            activated_rules.insert(rule_id.as_str());
+        }
+    }
+
+    for record in &db.records {
+        for activation in &record.test_activations {
+            if !activation_ids.contains(activation.as_str()) {
+                return Err(format!(
+                    "rule {} references missing test activation {}",
+                    record.id, activation
+                )
+                .into());
+            }
+        }
+        if matches!(record.status.as_str(), "public-tested" | "evidence-v2")
+            && !activated_rules.contains(record.id.as_str())
+        {
+            return Err(format!("public-tested rule is not activated: {}", record.id).into());
+        }
+    }
+
+    let mut table_ids = HashSet::new();
+    for inventory in &db.table_inventories {
+        if inventory.id.is_empty()
+            || !table_ids.insert(inventory.id.as_str())
+            || inventory.rule_kind != "enumeration-table"
+            || inventory.entry_count == 0
+            || inventory.entry_rule_ids.is_empty()
+            || inventory.consumer_tests.is_empty()
+            || inventory.representative_api_tests.is_empty()
+            || inventory.completion_note.is_empty()
+        {
+            return Err(format!("invalid rule table inventory: {}", inventory.id).into());
+        }
+        validate_symbol_reference(&root, &inventory.rust_symbol)?;
+        if inventory.entry_rule_ids.len() != inventory.entry_count {
+            return Err(format!("table inventory {} entry count mismatch", inventory.id).into());
+        }
+        for rule_id in &inventory.entry_rule_ids {
+            if !leaf_by_id.contains_key(rule_id.as_str()) {
+                return Err(format!(
+                    "table inventory {} references non-leaf section {}",
+                    inventory.id, rule_id
+                )
+                .into());
+            }
+        }
+        for test in inventory
+            .consumer_tests
+            .iter()
+            .chain(inventory.representative_api_tests.iter())
+        {
+            let (test_file, _) = test
+                .rsplit_once("::")
+                .ok_or_else(|| format!("invalid table test reference: {test}"))?;
+            validate_test_reference(&root, test, test_file)?;
+        }
+    }
+
+    println!(
+        "validated rule activation db: {} public rule records, {} test activations, {} table inventories",
+        db.records.len(),
+        db.test_activations.len(),
+        db.table_inventories.len()
+    );
+    Ok(())
+}
+
+fn validate_symbol_reference(
+    root: &Path,
+    reference: &str,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let (relative_path, symbol) = reference
+        .rsplit_once("::")
+        .ok_or_else(|| format!("symbol reference must be path::symbol: {reference}"))?;
+    let path = safe_relative_path(root, relative_path)?;
+    let source = fs::read_to_string(&path)?;
+    if !source.contains(symbol) {
+        return Err(format!("symbol {symbol} not found in {}", path.display()).into());
+    }
+    Ok(())
+}
+
+fn validate_test_reference(
+    root: &Path,
+    test_id: &str,
+    declared_file: &str,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let (test_file, symbol) = test_id
+        .rsplit_once("::")
+        .ok_or_else(|| format!("test reference must be path::symbol: {test_id}"))?;
+    if test_file != declared_file {
+        return Err(format!("test activation file mismatch for {test_id}").into());
+    }
+    let path = safe_relative_path(root, test_file)?;
+    let source = fs::read_to_string(&path)?;
+    if !source.contains(&format!("fn {symbol}")) {
+        return Err(format!("test function {symbol} not found in {}", path.display()).into());
+    }
+    Ok(())
+}
+
+fn safe_relative_path(root: &Path, relative: &str) -> Result<PathBuf, Box<dyn std::error::Error>> {
+    let path = Path::new(relative);
+    if path.is_absolute()
+        || path
+            .components()
+            .any(|component| matches!(component, std::path::Component::ParentDir))
+    {
+        return Err(format!("unsafe repository-relative path: {relative}").into());
+    }
+    let joined = root.join(path);
+    if !joined.exists() {
+        return Err(format!("repository path does not exist: {}", joined.display()).into());
+    }
+    Ok(joined)
 }
 
 fn validate_all_cases() -> Result<(), Box<dyn std::error::Error>> {

@@ -202,6 +202,21 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - `coverage/rule-cards/en-iupac-blue-book-2013-v3.json` stores independent executable summaries in
   English plus developer-facing Chinese explanations. These cards are implementation notes, not a
   copied or translated replacement for the copyrighted book text.
+- `coverage/rule-db/en-iupac-blue-book-2013-v3.json` is the rule activation database. It maps
+  source-located rule records to implementation symbols and test activations. A rule may be called
+  `public-tested` only when `cargo run -p chemsema-casegen -- validate-rule-db` can prove that the
+  source locator exists, the implementation symbols exist in Rust files, and at least one real test
+  activates the rule.
+- Long enumerations such as functional-group rows, isotope element rows, prefix/suffix tables, and
+  retained-name inventories should be represented as reusable Rust tables plus table-inventory
+  records in the rule activation database. Do not require one public API example per mechanically
+  repeated row when the normative operation is the same. Do require one consumer test for the table,
+  one representative public API test for the family, and separate rule-level activation tests for
+  any row or subsection that introduces distinct logic, priority, exception handling, or output
+  grammar.
+- A table-inventory record is not whole-leaf completion. It proves that the enumeration is
+  structured and consumable; it does not promote every referenced section to evidence-v2 unless the
+  complete-section standard and rule activation tests are also satisfied.
 - The detailed section-to-code and section-to-test mapping remains in evidence-v2 records. The
   audit database must point at those records, and `chemsema-casegen validate-coverage` must reject a
   strict leaf that has evidence but no section-audit entry or no rule-card entry.
