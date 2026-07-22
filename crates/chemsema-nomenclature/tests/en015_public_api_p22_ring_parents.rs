@@ -230,13 +230,7 @@ fn evidence_v2_p_22_2_2() {
         "1H-azirine",
         "2H-1,3-dioxole",
     ] {
-        let graph = name_to_structure(&NameInput {
-            name: name.into(),
-            language: NamingLanguage::English,
-            kind: Some(NameKind::Systematic),
-        })
-        .unwrap()
-        .graph;
+        let graph = parse_hantzsch_widman_name(name).unwrap().graph;
         assert_public_roundtrip("P-22.2.2", graph, name, NameKind::Systematic);
     }
     assert_name_rejected("11-oxacycloundecane", NameKind::Systematic);

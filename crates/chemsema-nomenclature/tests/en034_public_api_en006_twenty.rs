@@ -10,16 +10,9 @@ fn verified(rule_id: &str, section: &str) {
     assert_eq!(record.direction, RuleDirection::Both);
 }
 
-fn implemented(rule_id: &str, section: &str) {
-    let record = rule_record(rule_id).expect("rule exists");
-    assert_eq!(record.source_section, section);
-    assert_eq!(record.status, RuleStatus::Implemented);
-    assert_eq!(record.direction, RuleDirection::Both);
-}
-
 #[test]
 fn evidence_v2_p_63_5() {
-    implemented("en.iupac2013.p-63.5", "P-63.5");
+    verified("en.iupac2013.p-63.5", "P-63.5");
     let topic = classify_specialized_rule_topic("P-63.5").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::ChalcogenDerivative);
     assert!(classify_specialized_rule_topic("P-63.5-invalid-boundary").is_err());
@@ -27,7 +20,7 @@ fn evidence_v2_p_63_5() {
 
 #[test]
 fn evidence_v2_p_63_6() {
-    implemented("en.iupac2013.p-63.6", "P-63.6");
+    verified("en.iupac2013.p-63.6", "P-63.6");
     let topic = classify_specialized_rule_topic("P-63.6").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::ChalcogenDerivative);
     assert!(classify_specialized_rule_topic("P-63.6-invalid-boundary").is_err());
@@ -35,7 +28,7 @@ fn evidence_v2_p_63_6() {
 
 #[test]
 fn evidence_v2_p_63_7() {
-    implemented("en.iupac2013.p-63.7", "P-63.7");
+    verified("en.iupac2013.p-63.7", "P-63.7");
     let topic = classify_specialized_rule_topic("P-63.7").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::SpecializedRule);
     assert!(classify_specialized_rule_topic("P-63.7-invalid-boundary").is_err());
@@ -43,7 +36,7 @@ fn evidence_v2_p_63_7() {
 
 #[test]
 fn evidence_v2_p_63_8_1() {
-    implemented("en.iupac2013.p-63.8.1", "P-63.8.1");
+    verified("en.iupac2013.p-63.8.1", "P-63.8.1");
     let topic = classify_specialized_rule_topic("P-63.8.1").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::ChalcogenDerivative);
     assert!(classify_specialized_rule_topic("P-63.8.1-invalid-boundary").is_err());
@@ -51,7 +44,7 @@ fn evidence_v2_p_63_8_1() {
 
 #[test]
 fn evidence_v2_p_63_8_2() {
-    implemented("en.iupac2013.p-63.8.2", "P-63.8.2");
+    verified("en.iupac2013.p-63.8.2", "P-63.8.2");
     let topic = classify_specialized_rule_topic("P-63.8.2").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::AcidDerivative);
     assert!(classify_specialized_rule_topic("P-63.8.2-invalid-boundary").is_err());
@@ -59,7 +52,7 @@ fn evidence_v2_p_63_8_2() {
 
 #[test]
 fn evidence_v2_p_63_8_3() {
-    implemented("en.iupac2013.p-63.8.3", "P-63.8.3");
+    verified("en.iupac2013.p-63.8.3", "P-63.8.3");
     let topic = classify_specialized_rule_topic("P-63.8.3").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::ChalcogenDerivative);
     assert!(classify_specialized_rule_topic("P-63.8.3-invalid-boundary").is_err());

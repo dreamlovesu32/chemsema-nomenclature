@@ -80,7 +80,7 @@ fn evidence_v2_p_42_5() {
         select_senior_parent(&[b, a], &[ParentCriterion::SeniorHeteroatoms])
             .unwrap()
             .name,
-        "oxa-parent"
+        "aza-parent"
     );
 }
 

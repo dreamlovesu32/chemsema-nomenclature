@@ -1054,6 +1054,11 @@ fn name_simple_ether(
                 summary: "recognized a neutral simple ether with one oxygen bonded to two carbon groups".into(),
             },
             RuleDecision {
+                rule_id: "en.iupac2013.p-63.2.2".into(),
+                source_section: "P-63.2.2".into(),
+                summary: "used an alkoxy substituent-group prefix with one free valence for attachment to the parent hydride".into(),
+            },
+            RuleDecision {
                 rule_id: "en.iupac2013.p-63.2.4".into(),
                 source_section: "P-63.2.4".into(),
                 summary: "formed a systematic alkoxyalkane name in the supported simple ether public API slice".into(),
@@ -2126,6 +2131,12 @@ fn render_mixed_result(
         summary: "selected the senior characteristic group as suffix and expressed a lower-seniority carbonyl group as a prefix".into(),
     });
     if word == "hydroxy" {
+        result.decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary: "entered the hydroxy-compound and chalcogen analogue nomenclature family"
+                .into(),
+        });
         result.decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p-63.1.4".into(),
             source_section: "P-63.1.4".into(),

@@ -478,11 +478,13 @@ fn p62_6_2_source_adducts_are_public_bidirectional() {
         assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
     }
 
-    let (class, decisions) = p62_6_2_indefinite_salt_adduct(
-        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
-    )
-    .unwrap();
-    assert_eq!(class, P6262IndefiniteSaltAdduct::PinAvailableForOrganicAcidAdduct);
+    let (class, decisions) =
+        p62_6_2_indefinite_salt_adduct("methanesulfonic acid--cyclopentane-1,3-diamine (1/1)")
+            .unwrap();
+    assert_eq!(
+        class,
+        P6262IndefiniteSaltAdduct::PinAvailableForOrganicAcidAdduct
+    );
     validate_decision_trace(&decisions).unwrap();
 
     let section = "P-62.6.2";

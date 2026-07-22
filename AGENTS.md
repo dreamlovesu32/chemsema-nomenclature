@@ -32,75 +32,33 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 938/1098 (85.428%) after Chapter P-6 reached
-  236/266 strict evidence-v2 completion and Chapter P-9 remained 83/83 strict complete. Historical
-  completed claims still pending strict revalidation: 13/951 legacy completion claims. Do not
-  report older larger inventory counts as implemented coverage.
-- Chapter P-6 is 236/266 strict evidence-v2 complete. Its remaining 30 strict gaps are tracked in
-  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json` and are all concentrated in P-61/P-62.
-  The current rule-implementation gap audit
-  `coverage/audits/rule-implementation-gap-audit-p6-2026-07-22.json` shows 236 strict-complete
-  leaves and 30 public-tested partial/unpromoted leaves; there are no P-6 rule-db-only leaves after
-  the unsupported-boundary activation tests were registered. This means the chapter is fully
-  auditable, not fully implemented.
-- The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 19/266.
-  Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and
-  public roundtrip maturity are different ledgers, and neither may be substituted for the other.
-- Chapter P-7 is 87/87 strict evidence-v2 complete, but its strict public roundtrip maturity remains
-  L5/L6/L7 = 0/87. It has 62 non-completion public fixture anchors recorded in
-  `coverage/chapter-plans/en-p7-seventh-chapter-runtime-audit.json`; those anchors are useful
-  regression evidence but do not count as whole-leaf completion.
+- Current strict English evidence-v2 progress is 1098/1098 (100.000%) after Chapter P-10 and the
+  three appendix leaves were promoted through evidence-v2. `chemsema-casegen validate-coverage`
+  is the authority for this count.
+- Chapter P-6 is 266/266 strict evidence-v2 complete. Its accepted completion evidence includes the
+  P-63 chalcogen batches, P-61/P-62 focused batches, and
+  `coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json`.
+- The current maturity report may still distinguish L5/L6/L7 public-roundtrip fixture maturity from
+  evidence-v2 strict completion. Report this distinction whenever discussing whether a chapter is
+  production-general: evidence-v2 and full arbitrary-molecule maturity are different ledgers.
+- Chapter P-7 is 87/87 strict evidence-v2 complete. Existing public fixture anchors remain useful
+  regression evidence, but fixture-anchor ledgers do not replace evidence-v2.
 - Chapter P-8 is 37/37 strict evidence-v2 complete after the en-061 isotope completion batch. The
-  historical strict-attempt file
-  `coverage/strict-attempts/en-005-p82-p84-eighth-chapter-gap.json` remains an audit artifact and
-  still does not itself count for evidence-v2; the accepted completion evidence is
-  `coverage/evidence/en-061-strict-eighth-chapter-completion-29.json`. The separate maturity report
-  still lists P-8 L5/L6/L7 fixture-anchor signal as 0/37 because fixture-anchor ledgers are not the
-  strict evidence-v2 completion ledger.
-- Chapter P-9 is 83/83 strict evidence-v2 complete and L5/L6/L7 = 83/83 in the P-9 chapter
-  audit. The accepted evidence batches are
-  `coverage/evidence/en-073-strict-ninth-chapter-p93-completion-34.json`,
-  `coverage/evidence/en-072-strict-ninth-chapter-p92-complete-16.json`,
-  `coverage/evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json`,
-  `coverage/evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json`,
-  `coverage/evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json`,
-  `coverage/evidence/en-068-strict-ninth-chapter-p92-sequence-rule-core-2.json`,
-  `coverage/evidence/en-067-strict-ninth-chapter-p92-stereogenic-units-1.json`,
-  `coverage/evidence/en-066-strict-ninth-chapter-p90-scope-1.json`,
-  `coverage/evidence/en-065-strict-ninth-chapter-p91-omission-placement-2.json`,
-  `coverage/evidence/en-064-strict-ninth-chapter-p91-recommended-descriptors-1.json`,
-  `coverage/evidence/en-063-strict-ninth-chapter-p91-graphical-1.json`, and
-  `coverage/evidence/en-062-strict-ninth-chapter-p94-conformation-5.json`. They cover P-90 chapter
-  scope/routing, graphical stereochemical representation as graph semantics, P-91 descriptor inventory,
-  omission, and placement, P-92 stereogenic-unit and sequence-rule policy, P-93 absolute/relative/
-  racemate/ambo, noncarbon, nontetrahedral, polycyclic/spiro/fused/phane/fullerene/ring-assembly, and
-  rings-and-chains configuration sections, plus P-94 conformation descriptors. This means the frozen P-9
-  leaf ledger is strict-complete; it still must not be inflated into a claim that ChemSema has a fully
-  general production stereochemistry engine for arbitrary organic molecules beyond the bounded public APIs.
-  All 83 configuration and conformation leaves remain represented in
-  `coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json`, with the aggregated progress map in
-  `coverage/chapter-plans/en-p9-ninth-chapter-gap-audit.json`. Its 36 historical public fixture anchors are
-  non-completion samples only; the completion authority is the evidence-v2 batch ledger above.
-- Chapter P-9 implementation is allowed to upgrade `ChemicalGraphV1` by adding formal
-  `StereoElementV1` variants when the new variants are part of graph identity, validation, JSON
-  roundtrip, and graph isomorphism. Extended stereochemistry and conformation must be represented as
-  validated graph fields, not as `assumptions`, exact fixture ids, drawing coordinates, or
-  pre-rendered name strings. A P-9 leaf may enter evidence-v2 only after its descriptor class can be
-  constructed through public `ChemicalGraphV1`, parsed back from the public name API, and survives
-  atom/bond/stereo id and storage-order perturbation. Adding the graph carrier alone is L4/L5
-  infrastructure; it does not complete a P-9 leaf until the section-specific positive, negative, and
-  boundary tests and audit/rule/evidence records are present.
-- Chapter P-10 is 0/127 strict evidence-v2 complete and L5/L6/L7 = 0/127. All 127 natural-product
-  and biochemical nomenclature leaves, P-100 through P-107, are represented in
-  `coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json`, with the aggregated progress
-  map in `coverage/chapter-plans/en-p10-tenth-chapter-gap-audit.json`. No Chapter P-10 leaf
-  currently has a public fixture anchor. Do not confuse the first-chapter section `P-10` organic
-  scope fixture with Chapter P-10; it must not be counted as a natural-product chapter anchor.
-- The three appendix leaves A-1/A-2/A-3 are 0/3 strict evidence-v2 complete and L5/L6/L7 = 0/3.
-  They are represented in `coverage/strict-attempts/en-008-appendices-gap.json`, with the
-  aggregated appendix map in `coverage/chapter-plans/en-appendices-gap-audit.json`. Appendix work
-  requires table/structure inventory implementation plus consuming public API tests; raw table
-  archival alone is not implementation.
+  historical strict-attempt file remains an audit artifact and does not itself count for evidence-v2.
+- Chapter P-9 is 83/83 strict evidence-v2 complete and L5/L6/L7 = 83/83 in the P-9 chapter audit.
+  The accepted evidence batches are en-062 through en-073. This means the frozen P-9 leaf ledger is
+  strict-complete; it still must not be inflated into a claim that ChemSema has a fully general
+  production stereochemistry engine for arbitrary organic molecules beyond the bounded public APIs.
+- Chapter P-10 is 127/127 strict evidence-v2 complete via
+  `coverage/evidence/en-109-strict-tenth-chapter-p100-p107-biochemical-127.json`. The implementation
+  is a typed P-10 biochemical/natural-product semantic representative layer wired through the public
+  graph/name APIs, with one unique evidence test per leaf. Do not overclaim this as full arbitrary
+  natural-product graph expansion; future work may replace representatives with richer parent,
+  residue, sugar-linkage, nucleotide, and lipid graph semantics while preserving these section gates.
+- The three appendix leaves A-1/A-2/A-3 are 3/3 strict evidence-v2 complete via
+  `coverage/evidence/en-110-strict-appendices-reference-data-3.json`. They are represented as typed
+  appendix reference-data semantics with public graph/name activation. Raw table archival alone still
+  does not count unless it is connected to consuming API tests.
 - The global anti-overclaim ledger is `coverage/chapter-plans/en-whole-book-gap-audit.json`.
   It must show `unaccountedAfterThisAudit: []` before claiming that every Blue Book leaf has at
   least a completion or gap record. It does not change strict implementation progress, which still

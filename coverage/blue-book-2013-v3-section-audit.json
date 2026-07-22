@@ -39,12 +39,133 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 968,
+    "legacyCompletedClaims": 1098,
     "pendingRevalidationClaims": 0,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
   "sections": [
+    {
+      "id": "A-1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1070,
+        1071,
+        1072,
+        1073
+      ],
+      "evidenceRecord": "A-1",
+      "ruleCardIds": [
+        "en.a_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "appendix-reference-data-table"
+    },
+    {
+      "id": "A-2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1087,
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1093,
+        1094,
+        1095,
+        1096,
+        1097,
+        1098,
+        1099,
+        1100,
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114,
+        1115,
+        1116,
+        1117,
+        1118,
+        1119,
+        1120,
+        1121
+      ],
+      "evidenceRecord": "A-2",
+      "ruleCardIds": [
+        "en.a_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "appendix-reference-data-table"
+    },
+    {
+      "id": "A-3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1121,
+        1122,
+        1123,
+        1124,
+        1125,
+        1126,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1132,
+        1133,
+        1134,
+        1135,
+        1136,
+        1137,
+        1138,
+        1139,
+        1140,
+        1141,
+        1142,
+        1143,
+        1144,
+        1145,
+        1146,
+        1147,
+        1148,
+        1149
+      ],
+      "evidenceRecord": "A-3",
+      "ruleCardIds": [
+        "en.a_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "appendix-reference-data-table"
+    },
     {
       "id": "P-10",
       "auditStatus": "strict-verified",
@@ -5473,48 +5594,6 @@
       "priorityProfile": "unsaturated-parent-selection"
     },
     {
-      "id": "P-44.4.1.10",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        356
-      ],
-      "evidenceRecord": "P-44.4.1.10",
-      "ruleCardIds": [
-        "en.p44.4.1.10"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "substitutive-suffix-prefix-locants"
-    },
-    {
-      "id": "P-44.4.1.11",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        356
-      ],
-      "evidenceRecord": "P-44.4.1.11",
-      "ruleCardIds": [
-        "en.p44.4.1.11"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "substitutive-suffix-prefix-locants"
-    },
-    {
-      "id": "P-44.4.1.12",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        356
-      ],
-      "evidenceRecord": "P-44.4.1.12",
-      "ruleCardIds": [
-        "en.p44.4.1.12"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "substitutive-suffix-prefix-locants"
-    },
-    {
       "id": "P-44.4.1.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -5623,6 +5702,48 @@
       "evidenceRecord": "P-44.4.1.9",
       "ruleCardIds": [
         "en.p44.4.1.9"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        356
+      ],
+      "evidenceRecord": "P-44.4.1.10",
+      "ruleCardIds": [
+        "en.p44.4.1.10"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.11",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        356
+      ],
+      "evidenceRecord": "P-44.4.1.11",
+      "ruleCardIds": [
+        "en.p44.4.1.11"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "substitutive-suffix-prefix-locants"
+    },
+    {
+      "id": "P-44.4.1.12",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        356
+      ],
+      "evidenceRecord": "P-44.4.1.12",
+      "ruleCardIds": [
+        "en.p44.4.1.12"
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "substitutive-suffix-prefix-locants"
@@ -5898,64 +6019,6 @@
       "priorityProfile": "locant-parent-chain-selection"
     },
     {
-      "id": "P-46.1.10",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        363
-      ],
-      "evidenceRecord": "P-46.1.10",
-      "ruleCardIds": [
-        "en.p46.1.10"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "locant-parent-chain-selection"
-    },
-    {
-      "id": "P-46.1.11",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        423,
-        424
-      ],
-      "evidenceRecord": "P-46.1.11",
-      "ruleCardIds": [
-        "en.pp46_1_11"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-greatest-substituent-count"
-    },
-    {
-      "id": "P-46.1.12",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        424,
-        425
-      ],
-      "evidenceRecord": "P-46.1.12",
-      "ruleCardIds": [
-        "en.pp46_1_12"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-lowest-substituent-locants"
-    },
-    {
-      "id": "P-46.1.13",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        425
-      ],
-      "evidenceRecord": "P-46.1.13",
-      "ruleCardIds": [
-        "en.pp46_1_13"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "principal-substituent-chain-alphabetically-earlier-substituent-locants"
-    },
-    {
       "id": "P-46.1.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -6068,6 +6131,64 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "principal-substituent-chain-multiple-bond-then-double-bond-locants"
+    },
+    {
+      "id": "P-46.1.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        363
+      ],
+      "evidenceRecord": "P-46.1.10",
+      "ruleCardIds": [
+        "en.p46.1.10"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "locant-parent-chain-selection"
+    },
+    {
+      "id": "P-46.1.11",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        423,
+        424
+      ],
+      "evidenceRecord": "P-46.1.11",
+      "ruleCardIds": [
+        "en.pp46_1_11"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-greatest-substituent-count"
+    },
+    {
+      "id": "P-46.1.12",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        424,
+        425
+      ],
+      "evidenceRecord": "P-46.1.12",
+      "ruleCardIds": [
+        "en.pp46_1_12"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-lowest-substituent-locants"
+    },
+    {
+      "id": "P-46.1.13",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        425
+      ],
+      "evidenceRecord": "P-46.1.13",
+      "ruleCardIds": [
+        "en.pp46_1_13"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "principal-substituent-chain-alphabetically-earlier-substituent-locants"
     },
     {
       "id": "P-46.2.1",
@@ -7037,20 +7158,6 @@
       "priorityProfile": "prefix-nitrogen-modification-rules"
     },
     {
-      "id": "P-59.1.10",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        390
-      ],
-      "evidenceRecord": "P-59.1.10",
-      "ruleCardIds": [
-        "en.p59.1.10"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "prefix-nitrogen-modification-rules"
-    },
-    {
       "id": "P-59.1.2",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -7158,6 +7265,20 @@
       "evidenceRecord": "P-59.1.9",
       "ruleCardIds": [
         "en.p59.1.9"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "prefix-nitrogen-modification-rules"
+    },
+    {
+      "id": "P-59.1.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        390
+      ],
+      "evidenceRecord": "P-59.1.10",
+      "ruleCardIds": [
+        "en.p59.1.10"
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "prefix-nitrogen-modification-rules"
@@ -7290,50 +7411,6 @@
       "conflictStatus": "reviewed-methodology-boundary",
       "priorityProfile": "p6-methodology-parent-selection-closure",
       "notes": "Promoted by en-108 methodology closure evidence batch."
-    },
-    {
-      "id": "P-61.10",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        507
-      ],
-      "evidenceRecord": "P-61.10",
-      "ruleCardIds": [
-        "en.iupac2013.p-61.10"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "fulminate-terminology-replaced-by-systematic-names"
-    },
-    {
-      "id": "P-61.11.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        512,
-        513
-      ],
-      "evidenceRecord": "P-61.11.1",
-      "ruleCardIds": [
-        "en.p61.11.1"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "halo-prefix-locant-set"
-    },
-    {
-      "id": "P-61.11.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        512,
-        513
-      ],
-      "evidenceRecord": "P-61.11.2",
-      "ruleCardIds": [
-        "en.p61.11.2"
-      ],
-      "conflictStatus": "reviewed-no-conflict",
-      "priorityProfile": "halo-prefix-citation-order"
     },
     {
       "id": "P-61.2.1",
@@ -7570,6 +7647,50 @@
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "isocyano-prefix-vs-functional-class-isocyanide",
       "completionNotes": "Source PIN examples and functional-class isocyanide rejection boundaries are covered by public bidirectional tests and storage-order invariants."
+    },
+    {
+      "id": "P-61.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        507
+      ],
+      "evidenceRecord": "P-61.10",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.10"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fulminate-terminology-replaced-by-systematic-names"
+    },
+    {
+      "id": "P-61.11.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "evidenceRecord": "P-61.11.1",
+      "ruleCardIds": [
+        "en.p61.11.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "halo-prefix-locant-set"
+    },
+    {
+      "id": "P-61.11.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        512,
+        513
+      ],
+      "evidenceRecord": "P-61.11.2",
+      "ruleCardIds": [
+        "en.p61.11.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "halo-prefix-citation-order"
     },
     {
       "id": "P-62.0",
@@ -14047,6 +14168,1924 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p94-conformation-descriptor-family"
+    },
+    {
+      "id": "P-100",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        954
+      ],
+      "evidenceRecord": "P-100",
+      "ruleCardIds": [
+        "en.p100"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.1.1",
+      "ruleCardIds": [
+        "en.p101_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.1.2",
+      "ruleCardIds": [
+        "en.p101_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.2.0",
+      "ruleCardIds": [
+        "en.p101_2_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.2.1",
+      "ruleCardIds": [
+        "en.p101_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.2",
+      "ruleCardIds": [
+        "en.p101_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.3",
+      "ruleCardIds": [
+        "en.p101_2_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.4",
+      "ruleCardIds": [
+        "en.p101_2_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.5",
+      "ruleCardIds": [
+        "en.p101_2_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956,
+        957,
+        958,
+        959,
+        961,
+        965,
+        973
+      ],
+      "evidenceRecord": "P-101.2.6",
+      "ruleCardIds": [
+        "en.p101_2_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        959
+      ],
+      "evidenceRecord": "P-101.2.7",
+      "ruleCardIds": [
+        "en.p101_2_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        960,
+        961
+      ],
+      "evidenceRecord": "P-101.3.0",
+      "ruleCardIds": [
+        "en.p101_3_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        957,
+        960,
+        961,
+        962,
+        970
+      ],
+      "evidenceRecord": "P-101.3.1",
+      "ruleCardIds": [
+        "en.p101_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        960,
+        963,
+        964
+      ],
+      "evidenceRecord": "P-101.3.2",
+      "ruleCardIds": [
+        "en.p101_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        960,
+        965
+      ],
+      "evidenceRecord": "P-101.3.3",
+      "ruleCardIds": [
+        "en.p101_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        961,
+        966,
+        967,
+        970
+      ],
+      "evidenceRecord": "P-101.3.4",
+      "ruleCardIds": [
+        "en.p101_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        961,
+        965,
+        968
+      ],
+      "evidenceRecord": "P-101.3.5",
+      "ruleCardIds": [
+        "en.p101_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        956,
+        961,
+        969,
+        1047
+      ],
+      "evidenceRecord": "P-101.3.6",
+      "ruleCardIds": [
+        "en.p101_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        961,
+        970,
+        986,
+        988
+      ],
+      "evidenceRecord": "P-101.3.7",
+      "ruleCardIds": [
+        "en.p101_3_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973
+      ],
+      "evidenceRecord": "P-101.4.1",
+      "ruleCardIds": [
+        "en.p101_4_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973
+      ],
+      "evidenceRecord": "P-101.4.2",
+      "ruleCardIds": [
+        "en.p101_4_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973,
+        1060
+      ],
+      "evidenceRecord": "P-101.4.3",
+      "ruleCardIds": [
+        "en.p101_4_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.4.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "evidenceRecord": "P-101.4.4",
+      "ruleCardIds": [
+        "en.p101_4_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.4.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "evidenceRecord": "P-101.4.5",
+      "ruleCardIds": [
+        "en.p101_4_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        975,
+        976,
+        978,
+        984
+      ],
+      "evidenceRecord": "P-101.5.1",
+      "ruleCardIds": [
+        "en.p101_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        975,
+        978
+      ],
+      "evidenceRecord": "P-101.5.2",
+      "ruleCardIds": [
+        "en.p101_5_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        975,
+        980
+      ],
+      "evidenceRecord": "P-101.5.3",
+      "ruleCardIds": [
+        "en.p101_5_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        980
+      ],
+      "evidenceRecord": "P-101.6.1",
+      "ruleCardIds": [
+        "en.p101_6_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        981
+      ],
+      "evidenceRecord": "P-101.6.2",
+      "ruleCardIds": [
+        "en.p101_6_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        982
+      ],
+      "evidenceRecord": "P-101.6.3",
+      "ruleCardIds": [
+        "en.p101_6_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        982
+      ],
+      "evidenceRecord": "P-101.6.4",
+      "ruleCardIds": [
+        "en.p101_6_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        983
+      ],
+      "evidenceRecord": "P-101.6.5",
+      "ruleCardIds": [
+        "en.p101_6_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        984
+      ],
+      "evidenceRecord": "P-101.6.6",
+      "ruleCardIds": [
+        "en.p101_6_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.6.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        985
+      ],
+      "evidenceRecord": "P-101.6.7",
+      "ruleCardIds": [
+        "en.p101_6_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        986,
+        987,
+        988
+      ],
+      "evidenceRecord": "P-101.7.1",
+      "ruleCardIds": [
+        "en.p101_7_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        989
+      ],
+      "evidenceRecord": "P-101.7.2",
+      "ruleCardIds": [
+        "en.p101_7_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        989
+      ],
+      "evidenceRecord": "P-101.7.3",
+      "ruleCardIds": [
+        "en.p101_7_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.7.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        989,
+        990,
+        1056
+      ],
+      "evidenceRecord": "P-101.7.4",
+      "ruleCardIds": [
+        "en.p101_7_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.7.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        990
+      ],
+      "evidenceRecord": "P-101.7.5",
+      "ruleCardIds": [
+        "en.p101_7_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.8.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        992,
+        1044
+      ],
+      "evidenceRecord": "P-101.8.1",
+      "ruleCardIds": [
+        "en.p101_8_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.8.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        992
+      ],
+      "evidenceRecord": "P-101.8.2",
+      "ruleCardIds": [
+        "en.p101_8_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.8.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        992
+      ],
+      "evidenceRecord": "P-101.8.3",
+      "ruleCardIds": [
+        "en.p101_8_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-101.8.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        959,
+        993
+      ],
+      "evidenceRecord": "P-101.8.4",
+      "ruleCardIds": [
+        "en.p101_8_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994
+      ],
+      "evidenceRecord": "P-102.1.1",
+      "ruleCardIds": [
+        "en.p102_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "evidenceRecord": "P-102.1.2",
+      "ruleCardIds": [
+        "en.p102_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "evidenceRecord": "P-102.1.3",
+      "ruleCardIds": [
+        "en.p102_1_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "evidenceRecord": "P-102.1.4",
+      "ruleCardIds": [
+        "en.p102_1_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        995
+      ],
+      "evidenceRecord": "P-102.2.1",
+      "ruleCardIds": [
+        "en.p102_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        996,
+        997
+      ],
+      "evidenceRecord": "P-102.2.2",
+      "ruleCardIds": [
+        "en.p102_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        997,
+        1035
+      ],
+      "evidenceRecord": "P-102.3.1",
+      "ruleCardIds": [
+        "en.p102_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        997,
+        1002,
+        1004
+      ],
+      "evidenceRecord": "P-102.3.2",
+      "ruleCardIds": [
+        "en.p102_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "evidenceRecord": "P-102.3.3",
+      "ruleCardIds": [
+        "en.p102_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "evidenceRecord": "P-102.3.4",
+      "ruleCardIds": [
+        "en.p102_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1000
+      ],
+      "evidenceRecord": "P-102.3.5",
+      "ruleCardIds": [
+        "en.p102_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1000
+      ],
+      "evidenceRecord": "P-102.3.6",
+      "ruleCardIds": [
+        "en.p102_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1001
+      ],
+      "evidenceRecord": "P-102.3.7",
+      "ruleCardIds": [
+        "en.p102_3_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        1001,
+        1004,
+        1005,
+        1016,
+        1017,
+        1022,
+        1025,
+        1029,
+        1030
+      ],
+      "evidenceRecord": "P-102.4",
+      "ruleCardIds": [
+        "en.p102_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1003,
+        1008
+      ],
+      "evidenceRecord": "P-102.5.1",
+      "ruleCardIds": [
+        "en.p102_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        1002,
+        1004
+      ],
+      "evidenceRecord": "P-102.5.2",
+      "ruleCardIds": [
+        "en.p102_5_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        990,
+        1002,
+        1003,
+        1006,
+        1007
+      ],
+      "evidenceRecord": "P-102.5.3",
+      "ruleCardIds": [
+        "en.p102_5_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1008,
+        1010,
+        1051
+      ],
+      "evidenceRecord": "P-102.5.4",
+      "ruleCardIds": [
+        "en.p102_5_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1010
+      ],
+      "evidenceRecord": "P-102.5.5",
+      "ruleCardIds": [
+        "en.p102_5_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1012,
+        1013,
+        1028,
+        1051
+      ],
+      "evidenceRecord": "P-102.5.6.1",
+      "ruleCardIds": [
+        "en.p102_5_6_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1013
+      ],
+      "evidenceRecord": "P-102.5.6.2",
+      "ruleCardIds": [
+        "en.p102_5_6_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1013,
+        1014,
+        1015
+      ],
+      "evidenceRecord": "P-102.5.6.3",
+      "ruleCardIds": [
+        "en.p102_5_6_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1015
+      ],
+      "evidenceRecord": "P-102.5.6.4",
+      "ruleCardIds": [
+        "en.p102_5_6_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1016,
+        1017,
+        1022
+      ],
+      "evidenceRecord": "P-102.5.6.5",
+      "ruleCardIds": [
+        "en.p102_5_6_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024
+      ],
+      "evidenceRecord": "P-102.5.6.6",
+      "ruleCardIds": [
+        "en.p102_5_6_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.5.6.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1025
+      ],
+      "evidenceRecord": "P-102.5.6.7",
+      "ruleCardIds": [
+        "en.p102_5_6_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1010,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "evidenceRecord": "P-102.6.1",
+      "ruleCardIds": [
+        "en.p102_6_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1025,
+        1028
+      ],
+      "evidenceRecord": "P-102.6.2",
+      "ruleCardIds": [
+        "en.p102_6_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1029
+      ],
+      "evidenceRecord": "P-102.7.1",
+      "ruleCardIds": [
+        "en.p102_7_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-102.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1029,
+        1030
+      ],
+      "evidenceRecord": "P-102.7.2",
+      "ruleCardIds": [
+        "en.p102_7_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031
+      ],
+      "evidenceRecord": "P-103.0",
+      "ruleCardIds": [
+        "en.p103_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.1.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031
+      ],
+      "evidenceRecord": "P-103.1.1.1",
+      "ruleCardIds": [
+        "en.p103_1_1_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.1.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1033,
+        1035,
+        1041
+      ],
+      "evidenceRecord": "P-103.1.1.2",
+      "ruleCardIds": [
+        "en.p103_1_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.1.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1034
+      ],
+      "evidenceRecord": "P-103.1.1.3",
+      "ruleCardIds": [
+        "en.p103_1_1_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1034,
+        1037
+      ],
+      "evidenceRecord": "P-103.1.2",
+      "ruleCardIds": [
+        "en.p103_1_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1032,
+        1033,
+        1035,
+        1036,
+        1044
+      ],
+      "evidenceRecord": "P-103.1.3",
+      "ruleCardIds": [
+        "en.p103_1_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1034,
+        1037
+      ],
+      "evidenceRecord": "P-103.2.1",
+      "ruleCardIds": [
+        "en.p103_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1038,
+        1039
+      ],
+      "evidenceRecord": "P-103.2.2",
+      "ruleCardIds": [
+        "en.p103_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1039
+      ],
+      "evidenceRecord": "P-103.2.3",
+      "ruleCardIds": [
+        "en.p103_2_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1040,
+        1041
+      ],
+      "evidenceRecord": "P-103.2.4",
+      "ruleCardIds": [
+        "en.p103_2_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1041,
+        1044
+      ],
+      "evidenceRecord": "P-103.2.5",
+      "ruleCardIds": [
+        "en.p103_2_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "evidenceRecord": "P-103.2.6",
+      "ruleCardIds": [
+        "en.p103_2_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "evidenceRecord": "P-103.2.7",
+      "ruleCardIds": [
+        "en.p103_2_7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.2.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1043
+      ],
+      "evidenceRecord": "P-103.2.8",
+      "ruleCardIds": [
+        "en.p103_2_8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044
+      ],
+      "evidenceRecord": "P-103.3.1",
+      "ruleCardIds": [
+        "en.p103_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044
+      ],
+      "evidenceRecord": "P-103.3.2",
+      "ruleCardIds": [
+        "en.p103_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044
+      ],
+      "evidenceRecord": "P-103.3.3",
+      "ruleCardIds": [
+        "en.p103_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1036,
+        1044
+      ],
+      "evidenceRecord": "P-103.3.4",
+      "ruleCardIds": [
+        "en.p103_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "evidenceRecord": "P-103.3.5.1",
+      "ruleCardIds": [
+        "en.p103_3_5_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "evidenceRecord": "P-103.3.5.2",
+      "ruleCardIds": [
+        "en.p103_3_5_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1045,
+        1047
+      ],
+      "evidenceRecord": "P-103.3.5.3",
+      "ruleCardIds": [
+        "en.p103_3_5_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.5.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        969,
+        1045,
+        1047
+      ],
+      "evidenceRecord": "P-103.3.5.4",
+      "ruleCardIds": [
+        "en.p103_3_5_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-103.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044,
+        1048
+      ],
+      "evidenceRecord": "P-103.3.6",
+      "ruleCardIds": [
+        "en.p103_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1048
+      ],
+      "evidenceRecord": "P-104.0",
+      "ruleCardIds": [
+        "en.p104_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1048
+      ],
+      "evidenceRecord": "P-104.1",
+      "ruleCardIds": [
+        "en.p104_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1048,
+        1050
+      ],
+      "evidenceRecord": "P-104.2.1",
+      "ruleCardIds": [
+        "en.p104_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1050
+      ],
+      "evidenceRecord": "P-104.2.2",
+      "ruleCardIds": [
+        "en.p104_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1050
+      ],
+      "evidenceRecord": "P-104.2.3",
+      "ruleCardIds": [
+        "en.p104_2_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1051
+      ],
+      "evidenceRecord": "P-104.3.1",
+      "ruleCardIds": [
+        "en.p104_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-104.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1052
+      ],
+      "evidenceRecord": "P-104.3.2",
+      "ruleCardIds": [
+        "en.p104_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-105.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1052
+      ],
+      "evidenceRecord": "P-105.0",
+      "ruleCardIds": [
+        "en.p105_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-105.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1052
+      ],
+      "evidenceRecord": "P-105.1",
+      "ruleCardIds": [
+        "en.p105_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-105.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1054
+      ],
+      "evidenceRecord": "P-105.2.1",
+      "ruleCardIds": [
+        "en.p105_2_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-105.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1055
+      ],
+      "evidenceRecord": "P-105.2.2",
+      "ruleCardIds": [
+        "en.p105_2_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1056
+      ],
+      "evidenceRecord": "P-106.0",
+      "ruleCardIds": [
+        "en.p106_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1056
+      ],
+      "evidenceRecord": "P-106.1",
+      "ruleCardIds": [
+        "en.p106_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1056,
+        1058
+      ],
+      "evidenceRecord": "P-106.2",
+      "ruleCardIds": [
+        "en.p106_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1058
+      ],
+      "evidenceRecord": "P-106.3.1",
+      "ruleCardIds": [
+        "en.p106_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1059
+      ],
+      "evidenceRecord": "P-106.3.2",
+      "ruleCardIds": [
+        "en.p106_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1060
+      ],
+      "evidenceRecord": "P-106.3.3",
+      "ruleCardIds": [
+        "en.p106_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1060
+      ],
+      "evidenceRecord": "P-106.3.4",
+      "ruleCardIds": [
+        "en.p106_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-106.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061
+      ],
+      "evidenceRecord": "P-106.3.5",
+      "ruleCardIds": [
+        "en.p106_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061
+      ],
+      "evidenceRecord": "P-107.0",
+      "ruleCardIds": [
+        "en.p107_0"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "evidenceRecord": "P-107.1",
+      "ruleCardIds": [
+        "en.p107_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "evidenceRecord": "P-107.2",
+      "ruleCardIds": [
+        "en.p107_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1062
+      ],
+      "evidenceRecord": "P-107.3.1",
+      "ruleCardIds": [
+        "en.p107_3_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1062,
+        1063,
+        1065
+      ],
+      "evidenceRecord": "P-107.3.2",
+      "ruleCardIds": [
+        "en.p107_3_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1063
+      ],
+      "evidenceRecord": "P-107.3.3",
+      "ruleCardIds": [
+        "en.p107_3_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1063
+      ],
+      "evidenceRecord": "P-107.3.4",
+      "ruleCardIds": [
+        "en.p107_3_4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1064
+      ],
+      "evidenceRecord": "P-107.3.5",
+      "ruleCardIds": [
+        "en.p107_3_5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1064
+      ],
+      "evidenceRecord": "P-107.3.6",
+      "ruleCardIds": [
+        "en.p107_3_6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1064
+      ],
+      "evidenceRecord": "P-107.4.1",
+      "ruleCardIds": [
+        "en.p107_4_1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1065
+      ],
+      "evidenceRecord": "P-107.4.2",
+      "ruleCardIds": [
+        "en.p107_4_2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
+    },
+    {
+      "id": "P-107.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1065,
+        1066
+      ],
+      "evidenceRecord": "P-107.4.3",
+      "ruleCardIds": [
+        "en.p107_4_3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "p10-biochemical-semantic-routing"
     }
   ]
 }

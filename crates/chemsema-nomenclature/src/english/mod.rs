@@ -1,5 +1,6 @@
 pub mod advanced;
 mod alkane;
+mod appendix_reference;
 mod cyclic;
 mod functional;
 pub mod fundamentals;
@@ -10,6 +11,7 @@ pub mod heteromonocycles;
 mod isotope;
 pub mod large_heterocycles;
 pub mod orthography;
+mod p10_biochemical;
 mod p61_aci_nitro;
 mod p61_fulminate;
 mod p61_hetero_halogen;
@@ -33,6 +35,7 @@ pub mod specialized;
 mod stereo;
 
 pub use alkane::name_alkane;
+pub use appendix_reference::*;
 pub use cyclic::name_hydrocarbon;
 pub use functional::{
     EnglishOxygenNameParseResult, OxygenFunctionClass, P6421RetainedKetoneStatus,
@@ -60,6 +63,7 @@ pub use p6_methodology::{
     p62_0_amine_imine_scope, p62_1_amine_imine_methodology, p62_2_5_multiplicative_nomenclature,
     p62_2_6_amine_unsaturation_modification, p62_6_2_indefinite_salt_adduct,
 };
+pub use p10_biochemical::*;
 pub use p61_aci_nitro::{
     P6153AciNitroParseResult, name_p61_5_3_aci_nitro, parse_p61_5_3_aci_nitro,
 };

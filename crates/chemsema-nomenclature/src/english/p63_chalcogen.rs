@@ -2963,14 +2963,18 @@ fn p63_7_decisions(chalcogen: P63PolyfunctionalChalcogen) -> Vec<RuleDecision> {
 }
 
 fn p63_8_decisions(rule: P63_8Rule) -> Vec<RuleDecision> {
-    let (section, summary) = match rule {
+    let (section, summary, salt_section, salt_summary) = match rule {
         P63_8Rule::NeutralSalt => (
             "P-63.8.1",
             "formed a neutral salt name by citing the cation followed by the hydroxy/chalcogen-derived anion",
+            "P-77.2.1",
+            "formed the corresponding supported binary salt of an alcohol-derived anion",
         ),
         P63_8Rule::PartialSalt => (
             "P-63.8.3",
             "formed a partial salt of a polyol on the basis of the corresponding hydroxy anion",
+            "P-77.2.2",
+            "formed the corresponding supported monosalt of a polyhydroxy compound",
         ),
     };
     vec![
@@ -2978,6 +2982,11 @@ fn p63_8_decisions(rule: P63_8Rule) -> Vec<RuleDecision> {
             rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
             source_section: section.into(),
             summary: summary.into(),
+        },
+        RuleDecision {
+            rule_id: format!("en.iupac2013.{}", salt_section.to_ascii_lowercase()),
+            source_section: salt_section.into(),
+            summary: salt_summary.into(),
         },
         RuleDecision {
             rule_id: "en.iupac2013.p-72.2.2.2.2".into(),

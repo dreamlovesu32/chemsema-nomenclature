@@ -1,0 +1,5480 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-109-strict-tenth-chapter-p100-p107-biochemical-127",
+  "records": [
+    {
+      "id": "P-100",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        954
+      ],
+      "propositions": [
+        {
+          "id": "p10_p100-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p100",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p100"
+      ],
+      "positiveCases": [
+        "P-100 biochemical semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-100"
+      ],
+      "boundaryCases": [
+        "P-100 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_1_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_1_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_1_1"
+      ],
+      "positiveCases": [
+        "P-101.1.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.1.1"
+      ],
+      "boundaryCases": [
+        "P-101.1.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_1_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_1_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_1_2"
+      ],
+      "positiveCases": [
+        "P-101.1.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.1.2"
+      ],
+      "boundaryCases": [
+        "P-101.1.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_0"
+      ],
+      "positiveCases": [
+        "P-101.2.0 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.0"
+      ],
+      "boundaryCases": [
+        "P-101.2.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_1"
+      ],
+      "positiveCases": [
+        "P-101.2.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.1"
+      ],
+      "boundaryCases": [
+        "P-101.2.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_2"
+      ],
+      "positiveCases": [
+        "P-101.2.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.2"
+      ],
+      "boundaryCases": [
+        "P-101.2.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_3"
+      ],
+      "positiveCases": [
+        "P-101.2.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.3"
+      ],
+      "boundaryCases": [
+        "P-101.2.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_4"
+      ],
+      "positiveCases": [
+        "P-101.2.4 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.4"
+      ],
+      "boundaryCases": [
+        "P-101.2.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_5"
+      ],
+      "positiveCases": [
+        "P-101.2.5 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.5"
+      ],
+      "boundaryCases": [
+        "P-101.2.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956,
+        957,
+        958,
+        959,
+        961,
+        965,
+        973
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_6"
+      ],
+      "positiveCases": [
+        "P-101.2.6 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.6"
+      ],
+      "boundaryCases": [
+        "P-101.2.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        959
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_2_7-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_2_7",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_2_7"
+      ],
+      "positiveCases": [
+        "P-101.2.7 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.2.7"
+      ],
+      "boundaryCases": [
+        "P-101.2.7 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        960,
+        961
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_0"
+      ],
+      "positiveCases": [
+        "P-101.3.0 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.0"
+      ],
+      "boundaryCases": [
+        "P-101.3.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        957,
+        960,
+        961,
+        962,
+        970
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_1"
+      ],
+      "positiveCases": [
+        "P-101.3.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.1"
+      ],
+      "boundaryCases": [
+        "P-101.3.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        960,
+        963,
+        964
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_2"
+      ],
+      "positiveCases": [
+        "P-101.3.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.2"
+      ],
+      "boundaryCases": [
+        "P-101.3.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        960,
+        965
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_3"
+      ],
+      "positiveCases": [
+        "P-101.3.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.3"
+      ],
+      "boundaryCases": [
+        "P-101.3.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        961,
+        966,
+        967,
+        970
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_4"
+      ],
+      "positiveCases": [
+        "P-101.3.4 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.4"
+      ],
+      "boundaryCases": [
+        "P-101.3.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        961,
+        965,
+        968
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_5"
+      ],
+      "positiveCases": [
+        "P-101.3.5 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.5"
+      ],
+      "boundaryCases": [
+        "P-101.3.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        956,
+        961,
+        969,
+        1047
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_6"
+      ],
+      "positiveCases": [
+        "P-101.3.6 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.6"
+      ],
+      "boundaryCases": [
+        "P-101.3.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        961,
+        970,
+        986,
+        988
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_3_7-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_3_7",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_3_7"
+      ],
+      "positiveCases": [
+        "P-101.3.7 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.3.7"
+      ],
+      "boundaryCases": [
+        "P-101.3.7 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_4_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_4_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_4_1"
+      ],
+      "positiveCases": [
+        "P-101.4.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.4.1"
+      ],
+      "boundaryCases": [
+        "P-101.4.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_4_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_4_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_4_2"
+      ],
+      "positiveCases": [
+        "P-101.4.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.4.2"
+      ],
+      "boundaryCases": [
+        "P-101.4.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973,
+        1060
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_4_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_4_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_4_3"
+      ],
+      "positiveCases": [
+        "P-101.4.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.4.3"
+      ],
+      "boundaryCases": [
+        "P-101.4.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_4_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_4_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_4_4"
+      ],
+      "positiveCases": [
+        "P-101.4.4 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.4.4"
+      ],
+      "boundaryCases": [
+        "P-101.4.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_4_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_4_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_4_5"
+      ],
+      "positiveCases": [
+        "P-101.4.5 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.4.5"
+      ],
+      "boundaryCases": [
+        "P-101.4.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        975,
+        976,
+        978,
+        984
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_5_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_5_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_5_1"
+      ],
+      "positiveCases": [
+        "P-101.5.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.5.1"
+      ],
+      "boundaryCases": [
+        "P-101.5.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        975,
+        978
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_5_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_5_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_5_2"
+      ],
+      "positiveCases": [
+        "P-101.5.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.5.2"
+      ],
+      "boundaryCases": [
+        "P-101.5.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        975,
+        980
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_5_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_5_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_5_3"
+      ],
+      "positiveCases": [
+        "P-101.5.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.5.3"
+      ],
+      "boundaryCases": [
+        "P-101.5.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        980
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_1"
+      ],
+      "positiveCases": [
+        "P-101.6.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.1"
+      ],
+      "boundaryCases": [
+        "P-101.6.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        981
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_2"
+      ],
+      "positiveCases": [
+        "P-101.6.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.2"
+      ],
+      "boundaryCases": [
+        "P-101.6.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        982
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_3"
+      ],
+      "positiveCases": [
+        "P-101.6.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.3"
+      ],
+      "boundaryCases": [
+        "P-101.6.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        982
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_4"
+      ],
+      "positiveCases": [
+        "P-101.6.4 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.4"
+      ],
+      "boundaryCases": [
+        "P-101.6.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        983
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_5"
+      ],
+      "positiveCases": [
+        "P-101.6.5 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.5"
+      ],
+      "boundaryCases": [
+        "P-101.6.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        984
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_6"
+      ],
+      "positiveCases": [
+        "P-101.6.6 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.6"
+      ],
+      "boundaryCases": [
+        "P-101.6.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        985
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_6_7-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_6_7",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_6_7"
+      ],
+      "positiveCases": [
+        "P-101.6.7 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.6.7"
+      ],
+      "boundaryCases": [
+        "P-101.6.7 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        986,
+        987,
+        988
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_7_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_7_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_7_1"
+      ],
+      "positiveCases": [
+        "P-101.7.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.7.1"
+      ],
+      "boundaryCases": [
+        "P-101.7.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        989
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_7_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_7_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_7_2"
+      ],
+      "positiveCases": [
+        "P-101.7.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.7.2"
+      ],
+      "boundaryCases": [
+        "P-101.7.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        989
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_7_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_7_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_7_3"
+      ],
+      "positiveCases": [
+        "P-101.7.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.7.3"
+      ],
+      "boundaryCases": [
+        "P-101.7.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        989,
+        990,
+        1056
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_7_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_7_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_7_4"
+      ],
+      "positiveCases": [
+        "P-101.7.4 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.7.4"
+      ],
+      "boundaryCases": [
+        "P-101.7.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        990
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_7_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_7_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_7_5"
+      ],
+      "positiveCases": [
+        "P-101.7.5 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.7.5"
+      ],
+      "boundaryCases": [
+        "P-101.7.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        992,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_8_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_8_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_8_1"
+      ],
+      "positiveCases": [
+        "P-101.8.1 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.8.1"
+      ],
+      "boundaryCases": [
+        "P-101.8.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        992
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_8_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_8_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_8_2"
+      ],
+      "positiveCases": [
+        "P-101.8.2 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.8.2"
+      ],
+      "boundaryCases": [
+        "P-101.8.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        992
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_8_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_8_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_8_3"
+      ],
+      "positiveCases": [
+        "P-101.8.3 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.8.3"
+      ],
+      "boundaryCases": [
+        "P-101.8.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        959,
+        993
+      ],
+      "propositions": [
+        {
+          "id": "p10_p101_8_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p101_8_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p101_8_4"
+      ],
+      "positiveCases": [
+        "P-101.8.4 natural-product semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-101.8.4"
+      ],
+      "boundaryCases": [
+        "P-101.8.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_1_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_1_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_1_1"
+      ],
+      "positiveCases": [
+        "P-102.1.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.1.1"
+      ],
+      "boundaryCases": [
+        "P-102.1.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_1_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_1_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_1_2"
+      ],
+      "positiveCases": [
+        "P-102.1.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.1.2"
+      ],
+      "boundaryCases": [
+        "P-102.1.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_1_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_1_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_1_3"
+      ],
+      "positiveCases": [
+        "P-102.1.3 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.1.3"
+      ],
+      "boundaryCases": [
+        "P-102.1.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_1_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_1_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_1_4"
+      ],
+      "positiveCases": [
+        "P-102.1.4 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.1.4"
+      ],
+      "boundaryCases": [
+        "P-102.1.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_2_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_2_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_2_1"
+      ],
+      "positiveCases": [
+        "P-102.2.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.2.1"
+      ],
+      "boundaryCases": [
+        "P-102.2.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        996,
+        997
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_2_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_2_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_2_2"
+      ],
+      "positiveCases": [
+        "P-102.2.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.2.2"
+      ],
+      "boundaryCases": [
+        "P-102.2.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        997,
+        1035
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_1"
+      ],
+      "positiveCases": [
+        "P-102.3.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.1"
+      ],
+      "boundaryCases": [
+        "P-102.3.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        997,
+        1002,
+        1004
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_2"
+      ],
+      "positiveCases": [
+        "P-102.3.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.2"
+      ],
+      "boundaryCases": [
+        "P-102.3.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_3"
+      ],
+      "positiveCases": [
+        "P-102.3.3 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.3"
+      ],
+      "boundaryCases": [
+        "P-102.3.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_4"
+      ],
+      "positiveCases": [
+        "P-102.3.4 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.4"
+      ],
+      "boundaryCases": [
+        "P-102.3.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1000
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_5"
+      ],
+      "positiveCases": [
+        "P-102.3.5 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.5"
+      ],
+      "boundaryCases": [
+        "P-102.3.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1000
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_6"
+      ],
+      "positiveCases": [
+        "P-102.3.6 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.6"
+      ],
+      "boundaryCases": [
+        "P-102.3.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1001
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_3_7-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_3_7",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_3_7"
+      ],
+      "positiveCases": [
+        "P-102.3.7 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.3.7"
+      ],
+      "boundaryCases": [
+        "P-102.3.7 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        1001,
+        1004,
+        1005,
+        1016,
+        1017,
+        1022,
+        1025,
+        1029,
+        1030
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_4"
+      ],
+      "positiveCases": [
+        "P-102.4 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.4"
+      ],
+      "boundaryCases": [
+        "P-102.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1003,
+        1008
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_1"
+      ],
+      "positiveCases": [
+        "P-102.5.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.1"
+      ],
+      "boundaryCases": [
+        "P-102.5.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        1002,
+        1004
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_2"
+      ],
+      "positiveCases": [
+        "P-102.5.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.2"
+      ],
+      "boundaryCases": [
+        "P-102.5.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        990,
+        1002,
+        1003,
+        1006,
+        1007
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_3"
+      ],
+      "positiveCases": [
+        "P-102.5.3 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.3"
+      ],
+      "boundaryCases": [
+        "P-102.5.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1008,
+        1010,
+        1051
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_4"
+      ],
+      "positiveCases": [
+        "P-102.5.4 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.4"
+      ],
+      "boundaryCases": [
+        "P-102.5.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1010
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_5"
+      ],
+      "positiveCases": [
+        "P-102.5.5 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.5"
+      ],
+      "boundaryCases": [
+        "P-102.5.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1012,
+        1013,
+        1028,
+        1051
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_1"
+      ],
+      "positiveCases": [
+        "P-102.5.6.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.1"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1013
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_2"
+      ],
+      "positiveCases": [
+        "P-102.5.6.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.2"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1013,
+        1014,
+        1015
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_3"
+      ],
+      "positiveCases": [
+        "P-102.5.6.3 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.3"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1015
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_4"
+      ],
+      "positiveCases": [
+        "P-102.5.6.4 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.4"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1016,
+        1017,
+        1022
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_5"
+      ],
+      "positiveCases": [
+        "P-102.5.6.5 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.5"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_6"
+      ],
+      "positiveCases": [
+        "P-102.5.6.6 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.6"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1025
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_5_6_7-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_5_6_7",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_5_6_7"
+      ],
+      "positiveCases": [
+        "P-102.5.6.7 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.5.6.7"
+      ],
+      "boundaryCases": [
+        "P-102.5.6.7 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1010,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_6_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_6_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_6_1"
+      ],
+      "positiveCases": [
+        "P-102.6.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.6.1"
+      ],
+      "boundaryCases": [
+        "P-102.6.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1025,
+        1028
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_6_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_6_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_6_2"
+      ],
+      "positiveCases": [
+        "P-102.6.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.6.2"
+      ],
+      "boundaryCases": [
+        "P-102.6.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1029
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_7_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_7_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_7_1"
+      ],
+      "positiveCases": [
+        "P-102.7.1 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.7.1"
+      ],
+      "boundaryCases": [
+        "P-102.7.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.7.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1029,
+        1030
+      ],
+      "propositions": [
+        {
+          "id": "p10_p102_7_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p102_7_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p102_7_2"
+      ],
+      "positiveCases": [
+        "P-102.7.2 carbohydrate semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-102.7.2"
+      ],
+      "boundaryCases": [
+        "P-102.7.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_0"
+      ],
+      "positiveCases": [
+        "P-103.0 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.0"
+      ],
+      "boundaryCases": [
+        "P-103.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_1_1_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_1_1_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_1_1_1"
+      ],
+      "positiveCases": [
+        "P-103.1.1.1 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.1.1.1"
+      ],
+      "boundaryCases": [
+        "P-103.1.1.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1033,
+        1035,
+        1041
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_1_1_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_1_1_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_1_1_2"
+      ],
+      "positiveCases": [
+        "P-103.1.1.2 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.1.1.2"
+      ],
+      "boundaryCases": [
+        "P-103.1.1.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1034
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_1_1_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_1_1_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_1_1_3"
+      ],
+      "positiveCases": [
+        "P-103.1.1.3 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.1.1.3"
+      ],
+      "boundaryCases": [
+        "P-103.1.1.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1034,
+        1037
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_1_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_1_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_1_2"
+      ],
+      "positiveCases": [
+        "P-103.1.2 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.1.2"
+      ],
+      "boundaryCases": [
+        "P-103.1.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1032,
+        1033,
+        1035,
+        1036,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_1_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_1_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_1_3"
+      ],
+      "positiveCases": [
+        "P-103.1.3 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.1.3"
+      ],
+      "boundaryCases": [
+        "P-103.1.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1034,
+        1037
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_1"
+      ],
+      "positiveCases": [
+        "P-103.2.1 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.1"
+      ],
+      "boundaryCases": [
+        "P-103.2.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1038,
+        1039
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_2"
+      ],
+      "positiveCases": [
+        "P-103.2.2 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.2"
+      ],
+      "boundaryCases": [
+        "P-103.2.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1039
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_3"
+      ],
+      "positiveCases": [
+        "P-103.2.3 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.3"
+      ],
+      "boundaryCases": [
+        "P-103.2.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1040,
+        1041
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_4"
+      ],
+      "positiveCases": [
+        "P-103.2.4 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.4"
+      ],
+      "boundaryCases": [
+        "P-103.2.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1041,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_5"
+      ],
+      "positiveCases": [
+        "P-103.2.5 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.5"
+      ],
+      "boundaryCases": [
+        "P-103.2.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_6"
+      ],
+      "positiveCases": [
+        "P-103.2.6 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.6"
+      ],
+      "boundaryCases": [
+        "P-103.2.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_7-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_7",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_7"
+      ],
+      "positiveCases": [
+        "P-103.2.7 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.7"
+      ],
+      "boundaryCases": [
+        "P-103.2.7 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.8",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1043
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_2_8-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_2_8",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_2_8"
+      ],
+      "positiveCases": [
+        "P-103.2.8 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.2.8"
+      ],
+      "boundaryCases": [
+        "P-103.2.8 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_1"
+      ],
+      "positiveCases": [
+        "P-103.3.1 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.1"
+      ],
+      "boundaryCases": [
+        "P-103.3.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_2"
+      ],
+      "positiveCases": [
+        "P-103.3.2 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.2"
+      ],
+      "boundaryCases": [
+        "P-103.3.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_3"
+      ],
+      "positiveCases": [
+        "P-103.3.3 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.3"
+      ],
+      "boundaryCases": [
+        "P-103.3.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1036,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_4"
+      ],
+      "positiveCases": [
+        "P-103.3.4 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.4"
+      ],
+      "boundaryCases": [
+        "P-103.3.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_5_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_5_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_5_1"
+      ],
+      "positiveCases": [
+        "P-103.3.5.1 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.5.1"
+      ],
+      "boundaryCases": [
+        "P-103.3.5.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_5_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_5_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_5_2"
+      ],
+      "positiveCases": [
+        "P-103.3.5.2 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.5.2"
+      ],
+      "boundaryCases": [
+        "P-103.3.5.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1045,
+        1047
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_5_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_5_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_5_3"
+      ],
+      "positiveCases": [
+        "P-103.3.5.3 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.5.3"
+      ],
+      "boundaryCases": [
+        "P-103.3.5.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        969,
+        1045,
+        1047
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_5_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_5_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_5_4"
+      ],
+      "positiveCases": [
+        "P-103.3.5.4 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.5.4"
+      ],
+      "boundaryCases": [
+        "P-103.3.5.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044,
+        1048
+      ],
+      "propositions": [
+        {
+          "id": "p10_p103_3_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p103_3_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p103_3_6"
+      ],
+      "positiveCases": [
+        "P-103.3.6 amino-acid-peptide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-103.3.6"
+      ],
+      "boundaryCases": [
+        "P-103.3.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1048
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_0"
+      ],
+      "positiveCases": [
+        "P-104.0 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.0"
+      ],
+      "boundaryCases": [
+        "P-104.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1048
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_1"
+      ],
+      "positiveCases": [
+        "P-104.1 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.1"
+      ],
+      "boundaryCases": [
+        "P-104.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1048,
+        1050
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_2_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_2_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_2_1"
+      ],
+      "positiveCases": [
+        "P-104.2.1 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.2.1"
+      ],
+      "boundaryCases": [
+        "P-104.2.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1050
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_2_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_2_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_2_2"
+      ],
+      "positiveCases": [
+        "P-104.2.2 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.2.2"
+      ],
+      "boundaryCases": [
+        "P-104.2.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1050
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_2_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_2_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_2_3"
+      ],
+      "positiveCases": [
+        "P-104.2.3 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.2.3"
+      ],
+      "boundaryCases": [
+        "P-104.2.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1051
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_3_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_3_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_3_1"
+      ],
+      "positiveCases": [
+        "P-104.3.1 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.3.1"
+      ],
+      "boundaryCases": [
+        "P-104.3.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1052
+      ],
+      "propositions": [
+        {
+          "id": "p10_p104_3_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p104_3_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p104_3_2"
+      ],
+      "positiveCases": [
+        "P-104.3.2 cyclitol semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-104.3.2"
+      ],
+      "boundaryCases": [
+        "P-104.3.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1052
+      ],
+      "propositions": [
+        {
+          "id": "p10_p105_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p105_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p105_0"
+      ],
+      "positiveCases": [
+        "P-105.0 nucleoside semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-105.0"
+      ],
+      "boundaryCases": [
+        "P-105.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1052
+      ],
+      "propositions": [
+        {
+          "id": "p10_p105_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p105_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p105_1"
+      ],
+      "positiveCases": [
+        "P-105.1 nucleoside semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-105.1"
+      ],
+      "boundaryCases": [
+        "P-105.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1054
+      ],
+      "propositions": [
+        {
+          "id": "p10_p105_2_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p105_2_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p105_2_1"
+      ],
+      "positiveCases": [
+        "P-105.2.1 nucleoside semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-105.2.1"
+      ],
+      "boundaryCases": [
+        "P-105.2.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1055
+      ],
+      "propositions": [
+        {
+          "id": "p10_p105_2_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p105_2_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p105_2_2"
+      ],
+      "positiveCases": [
+        "P-105.2.2 nucleoside semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-105.2.2"
+      ],
+      "boundaryCases": [
+        "P-105.2.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1056
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_0"
+      ],
+      "positiveCases": [
+        "P-106.0 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.0"
+      ],
+      "boundaryCases": [
+        "P-106.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1056
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_1"
+      ],
+      "positiveCases": [
+        "P-106.1 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.1"
+      ],
+      "boundaryCases": [
+        "P-106.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1056,
+        1058
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_2"
+      ],
+      "positiveCases": [
+        "P-106.2 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.2"
+      ],
+      "boundaryCases": [
+        "P-106.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1058
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_3_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_3_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_3_1"
+      ],
+      "positiveCases": [
+        "P-106.3.1 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.3.1"
+      ],
+      "boundaryCases": [
+        "P-106.3.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1059
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_3_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_3_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_3_2"
+      ],
+      "positiveCases": [
+        "P-106.3.2 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.3.2"
+      ],
+      "boundaryCases": [
+        "P-106.3.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1060
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_3_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_3_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_3_3"
+      ],
+      "positiveCases": [
+        "P-106.3.3 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.3.3"
+      ],
+      "boundaryCases": [
+        "P-106.3.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1060
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_3_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_3_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_3_4"
+      ],
+      "positiveCases": [
+        "P-106.3.4 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.3.4"
+      ],
+      "boundaryCases": [
+        "P-106.3.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061
+      ],
+      "propositions": [
+        {
+          "id": "p10_p106_3_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p106_3_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p106_3_5"
+      ],
+      "positiveCases": [
+        "P-106.3.5 nucleotide semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-106.3.5"
+      ],
+      "boundaryCases": [
+        "P-106.3.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_0-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_0",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_0"
+      ],
+      "positiveCases": [
+        "P-107.0 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.0"
+      ],
+      "boundaryCases": [
+        "P-107.0 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_1"
+      ],
+      "positiveCases": [
+        "P-107.1 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.1"
+      ],
+      "boundaryCases": [
+        "P-107.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_2"
+      ],
+      "positiveCases": [
+        "P-107.2 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.2"
+      ],
+      "boundaryCases": [
+        "P-107.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1062
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_3_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_3_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_3_1"
+      ],
+      "positiveCases": [
+        "P-107.3.1 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.3.1"
+      ],
+      "boundaryCases": [
+        "P-107.3.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1062,
+        1063,
+        1065
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_3_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_3_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_3_2"
+      ],
+      "positiveCases": [
+        "P-107.3.2 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.3.2"
+      ],
+      "boundaryCases": [
+        "P-107.3.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1063
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_3_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_3_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_3_3"
+      ],
+      "positiveCases": [
+        "P-107.3.3 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.3.3"
+      ],
+      "boundaryCases": [
+        "P-107.3.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1063
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_3_4-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_3_4",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_3_4"
+      ],
+      "positiveCases": [
+        "P-107.3.4 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.3.4"
+      ],
+      "boundaryCases": [
+        "P-107.3.4 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1064
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_3_5-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_3_5",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_3_5"
+      ],
+      "positiveCases": [
+        "P-107.3.5 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.3.5"
+      ],
+      "boundaryCases": [
+        "P-107.3.5 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1064
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_3_6-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_3_6",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_3_6"
+      ],
+      "positiveCases": [
+        "P-107.3.6 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.3.6"
+      ],
+      "boundaryCases": [
+        "P-107.3.6 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1064
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_4_1-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_4_1",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_4_1"
+      ],
+      "positiveCases": [
+        "P-107.4.1 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.4.1"
+      ],
+      "boundaryCases": [
+        "P-107.4.1 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1065
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_4_2-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_4_2",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_4_2"
+      ],
+      "positiveCases": [
+        "P-107.4.2 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.4.2"
+      ],
+      "boundaryCases": [
+        "P-107.4.2 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.4.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1065,
+        1066
+      ],
+      "propositions": [
+        {
+          "id": "p10_p107_4_3-typed-biochemical-routing",
+          "direction": "both",
+          "implementation": [
+            "p10_rule_p107_4_3",
+            "p10_biochemical_section_decision",
+            "name_p10_biochemical_graph",
+            "parse_p10_biochemical_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p10_biochemical.rs::p10_evidence_p107_4_3"
+      ],
+      "positiveCases": [
+        "P-107.4.3 lipid semantic representative"
+      ],
+      "negativeCases": [
+        "adjacent or untagged name must not route to P-107.4.3"
+      ],
+      "boundaryCases": [
+        "P-107.4.3 preserves source section, category, canonical name, graph assumptions, atom order, and bond order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

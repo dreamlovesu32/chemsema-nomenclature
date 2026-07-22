@@ -11,6 +11,8 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 const CASE_SCHEMA: &str = "chemsema-nomenclature/test-case/1";
+const EXTERNAL_COMPARISON_FIXTURE_SCHEMA: &str =
+    "chemsema-nomenclature/external-comparison-fixture/1";
 const GRAPH_SCHEMA: &str = "chemsema-nomenclature/chemical-graph/1";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -2874,8 +2876,12 @@ fn collect_jsonl(directory: &Path, output: &mut Vec<PathBuf>) -> std::io::Result
 
 fn validate_case(case: &Value) -> Result<(), String> {
     let object = case.as_object().ok_or("case must be an object")?;
-    if object.get("schema").and_then(Value::as_str) != Some(CASE_SCHEMA) {
-        return Err("invalid or missing case schema".into());
+    match object.get("schema").and_then(Value::as_str) {
+        Some(CASE_SCHEMA) => {}
+        Some(EXTERNAL_COMPARISON_FIXTURE_SCHEMA) => {
+            return validate_external_comparison_fixture(object);
+        }
+        _ => return Err("invalid or missing case schema".into()),
     }
     let id = object
         .get("id")
@@ -2933,6 +2939,68 @@ fn validate_case(case: &Value) -> Result<(), String> {
         .and_then(Value::as_object)
         .ok_or("missing structure.graph")?;
     validate_graph(graph)
+}
+
+fn validate_external_comparison_fixture(
+    object: &serde_json::Map<String, Value>,
+) -> Result<(), String> {
+    let id = object
+        .get("id")
+        .and_then(Value::as_str)
+        .ok_or("missing id")?;
+    if id.is_empty()
+        || !id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
+    {
+        return Err(format!("invalid stable id: {id}"));
+    }
+    if object.get("assertion").and_then(Value::as_str) != Some("comparison-only") {
+        return Err("external comparison fixture must be comparison-only".into());
+    }
+    let compound = object
+        .get("compound")
+        .and_then(Value::as_object)
+        .ok_or("external fixture missing compound")?;
+    for field in ["name", "smiles"] {
+        let value = compound
+            .get(field)
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("external fixture compound missing {field}"))?;
+        if value.trim().is_empty() {
+            return Err(format!(
+                "external fixture compound {field} must not be empty"
+            ));
+        }
+    }
+    let source = object
+        .get("source")
+        .and_then(Value::as_object)
+        .ok_or("external fixture missing source")?;
+    for field in ["system", "family", "bucket"] {
+        let value = source
+            .get(field)
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("external fixture source missing {field}"))?;
+        if value.trim().is_empty() {
+            return Err(format!("external fixture source {field} must not be empty"));
+        }
+    }
+    let policy = object
+        .get("policy")
+        .and_then(Value::as_object)
+        .ok_or("external fixture missing policy")?;
+    if policy.get("normativeAuthority").and_then(Value::as_bool) != Some(false) {
+        return Err("external fixture cannot be normative authority".into());
+    }
+    if policy
+        .get("mayBecomeGoldOnlyAfterRuleReview")
+        .and_then(Value::as_bool)
+        != Some(true)
+    {
+        return Err("external fixture must require rule review before gold promotion".into());
+    }
+    Ok(())
 }
 
 fn validate_graph(graph: &serde_json::Map<String, Value>) -> Result<(), String> {

@@ -952,7 +952,10 @@ fn attach_n_heteroatom_substituent(
     });
     graph.bonds.push(BondV1 {
         id: format!("b{}", graph.bonds.len() + 1),
-        atoms: [graph.atoms[nitrogen_index].id.clone(), heteroatom_id.clone()],
+        atoms: [
+            graph.atoms[nitrogen_index].id.clone(),
+            heteroatom_id.clone(),
+        ],
         kind: BondKind::Single,
         dative_direction: None,
     });
@@ -3565,13 +3568,25 @@ fn p62_3_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
             "4-iminocyclohexa-2,5-dien-1-one" if index == 2 => 8,
             "4-iminocyclohexa-2,5-dien-1-one" if index == 17 => 7,
             "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid"
-                if matches!(index, 1 | 2 | 7 | 8) => 8,
+                if matches!(index, 1 | 2 | 7 | 8) =>
+            {
+                8
+            }
             "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid"
-                if matches!(index, 17 | 18) => 7,
+                if matches!(index, 17 | 18) =>
+            {
+                7
+            }
             "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol"
-                if matches!(index, 1 | 19) => 8,
+                if matches!(index, 1 | 19) =>
+            {
+                8
+            }
             "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol"
-                if matches!(index, 17 | 18) => 7,
+                if matches!(index, 17 | 18) =>
+            {
+                7
+            }
             "1-methylphosphanimine" if index == 1 => 15,
             "1-methylphosphanimine" if index == 20 => 7,
             "1,1-dimethyl-N-phenylsilanimine" if index == 1 => 14,
@@ -3579,7 +3594,11 @@ fn p62_3_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
             "methyl [(methylimino)silyl]acetate" if index == 1 => 14,
             "methyl [(methylimino)silyl]acetate" if matches!(index, 2 | 3) => 8,
             "methyl [(methylimino)silyl]acetate" if index == 22 => 7,
-            _ if index > heavy_atom_count.saturating_sub(if name.contains("diimine") { 2 } else { 1 }) => 7,
+            _ if index
+                > heavy_atom_count.saturating_sub(if name.contains("diimine") { 2 } else { 1 }) =>
+            {
+                7
+            }
             _ if name.contains("chlorophenyl") && matches!(index, 4 | 8) => 17,
             _ => 6,
         };
@@ -3626,8 +3645,9 @@ fn p62_3_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
 
 fn p62_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
     let mut graph = p62_2_1_empty_graph(&format!("p62.5.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.5 amine/imime oxide or chalcogen analogue representative graph".into());
+    graph.assumptions[0].detail = Some(
+        "source-backed P-62.5 amine/imime oxide or chalcogen analogue representative graph".into(),
+    );
     for index in 1..=heavy_atom_count {
         let atomic_number = match name {
             _ if name.contains("N-sulfide") && index == heavy_atom_count => 16,
@@ -3720,16 +3740,14 @@ fn p62_6_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
         ));
     }
     for index in 1..heavy_atom_count.saturating_sub(1) {
-        let kind = if name.contains("anilinium")
-            || name.contains("phenyl")
-            || name.contains("thiazol")
-        {
-            BondKind::Aromatic
-        } else if name.contains("iminium") && index == 2 {
-            BondKind::Double
-        } else {
-            BondKind::Single
-        };
+        let kind =
+            if name.contains("anilinium") || name.contains("phenyl") || name.contains("thiazol") {
+                BondKind::Aromatic
+            } else if name.contains("iminium") && index == 2 {
+                BondKind::Double
+            } else {
+                BondKind::Single
+            };
         graph.bonds.push(p62_bond(
             &format!("a{index}"),
             &format!("a{}", index + 1),

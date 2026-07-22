@@ -5,6 +5,45 @@
   "copyrightPolicy": "Cards contain independent executable summaries for implementation and audit. They are not source text, OCR dumps, or translations of the book.",
   "cards": [
     {
+      "id": "en.a_1",
+      "section": "A-1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Seniority list of elements and a terms used in skeletal replacement nomenclature is implemented as typed appendix reference data with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "A-1 ?????????????????? API????????????????",
+      "priorityNotes": "Appendix reference data is table-scoped and consumed only by rules that cite the appendix.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.a_2",
+      "section": "A-2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Detachable prefixes is implemented as typed appendix reference data with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "A-2 ?????????????????? API????????????????",
+      "priorityNotes": "Appendix reference data is table-scoped and consumed only by rules that cite the appendix.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.a_3",
+      "section": "A-3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Structures for alkaloids, steroids, terpenoids, and related parent structures is implemented as typed appendix reference data with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "A-3 ?????????????????? API????????????????",
+      "priorityNotes": "Appendix reference data is table-scoped and consumed only by rules that cite the appendix.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p10",
       "section": "P-10",
       "status": "strict-verified",
@@ -4815,45 +4854,6 @@
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p44.4.1.10",
-      "section": "P-44.4.1.10",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Model P-44.4.1.10 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
-      "summaryZh": "P-44.4.1.10 ?????????????????????????????",
-      "priorityNotes": "Substitutive component ordering before final name assembly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p44.4.1.11",
-      "section": "P-44.4.1.11",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Model P-44.4.1.11 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
-      "summaryZh": "P-44.4.1.11 ?????????????????????????????",
-      "priorityNotes": "Substitutive component ordering before final name assembly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.p44.4.1.12",
-      "section": "P-44.4.1.12",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Model P-44.4.1.12 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
-      "summaryZh": "P-44.4.1.12 ?????????????????????????????",
-      "priorityNotes": "Substitutive component ordering before final name assembly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
       "id": "en.pp44_4_1_2",
       "section": "P-44.4.1.2",
       "status": "strict-verified",
@@ -4954,6 +4954,45 @@
       ],
       "summaryEn": "Model P-44.4.1.9 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
       "summaryZh": "P-44.4.1.9 ?????????????????????????????",
+      "priorityNotes": "Substitutive component ordering before final name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.4.1.10",
+      "section": "P-44.4.1.10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.4.1.10 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
+      "summaryZh": "P-44.4.1.10 ?????????????????????????????",
+      "priorityNotes": "Substitutive component ordering before final name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.4.1.11",
+      "section": "P-44.4.1.11",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.4.1.11 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
+      "summaryZh": "P-44.4.1.11 ?????????????????????????????",
+      "priorityNotes": "Substitutive component ordering before final name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p44.4.1.12",
+      "section": "P-44.4.1.12",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-44.4.1.12 as a typed substitutive suffix, prefix, or locant component with explicit ordering and malformed-boundary rejection.",
+      "summaryZh": "P-44.4.1.12 ?????????????????????????????",
       "priorityNotes": "Substitutive component ordering before final name assembly.",
       "conflictNotes": "No conflict recorded."
     },
@@ -5205,58 +5244,6 @@
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p46.1.10",
-      "section": "P-46.1.10",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Model P-46.1.10 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
-      "summaryZh": "P-46.1.10 ??????????????????????????????",
-      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_11",
-      "section": "P-46.1.11",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the chain with the greatest number of substituents of any kind.",
-      "summaryZh": "???????????????????????",
-      "priorityNotes": "This criterion is reached after the preceding P-46.1 criteria tie.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_12",
-      "section": "P-46.1.12",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the chain with the lowest locants for substituents.",
-      "summaryZh": "?????????????????????????",
-      "priorityNotes": "This criterion compares substituent locant sets after substituent count ties.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
-      "id": "en.pp46_1_13",
-      "section": "P-46.1.13",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "For principal substituent chains, choose the lower locants for the substituent cited earlier alphabetically.",
-      "summaryZh": "????????????????????????????",
-      "priorityNotes": "The ordered alphabetic substituent locant sequence is preserved; re-sorting would erase the rule distinction.",
-      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
-    },
-    {
       "id": "en.pp46_1_2",
       "section": "P-46.1.2",
       "status": "strict-verified",
@@ -5358,6 +5345,58 @@
       "summaryEn": "For principal substituent chains, compare lowest multiple-bond locants, then lowest double-bond locants.",
       "summaryZh": "?????????????????????????????",
       "priorityNotes": "Locant comparison follows the same lower-set semantics used elsewhere for unsaturation positions.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.p46.1.10",
+      "section": "P-46.1.10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-46.1.10 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+      "summaryZh": "P-46.1.10 ??????????????????????????????",
+      "priorityNotes": "Locant and parent-chain precedence before final acyclic name rendering.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_11",
+      "section": "P-46.1.11",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the greatest number of substituents of any kind.",
+      "summaryZh": "???????????????????????",
+      "priorityNotes": "This criterion is reached after the preceding P-46.1 criteria tie.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_12",
+      "section": "P-46.1.12",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the chain with the lowest locants for substituents.",
+      "summaryZh": "?????????????????????????",
+      "priorityNotes": "This criterion compares substituent locant sets after substituent count ties.",
+      "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
+    },
+    {
+      "id": "en.pp46_1_13",
+      "section": "P-46.1.13",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "For principal substituent chains, choose the lower locants for the substituent cited earlier alphabetically.",
+      "summaryZh": "????????????????????????????",
+      "priorityNotes": "The ordered alphabetic substituent locant sequence is preserved; re-sorting would erase the rule distinction.",
       "conflictNotes": "Reviewed against the cited P-3/P-4 local PDF slice; no conflict recorded."
     },
     {
@@ -6258,19 +6297,6 @@
       "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p59.1.10",
-      "section": "P-59.1.10",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Model P-59.1.10 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection.",
-      "summaryZh": "P-59.1.10 ??????????????????????????",
-      "priorityNotes": "Nitrogen and prefix routing before final preferred-name assembly.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
       "id": "en.p59.1.2",
       "section": "P-59.1.2",
       "status": "strict-verified",
@@ -6375,6 +6401,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p59.1.10",
+      "section": "P-59.1.10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Model P-59.1.10 as a typed prefix, nitrogen functional-name, or modification rule with explicit route selection and malformed-boundary rejection.",
+      "summaryZh": "P-59.1.10 ??????????????????????????",
+      "priorityNotes": "Nitrogen and prefix routing before final preferred-name assembly.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
       "id": "en.p59.2.1",
       "section": "P-59.2.1",
       "status": "strict-verified",
@@ -6466,6 +6505,440 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.p61.0",
+      "section": "P-61.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.0 Introduction is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.0 Introduction ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.1",
+      "section": "P-61.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.1 General Methodology is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.1 General Methodology ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.1",
+      "section": "P-61.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.1 Acyclic hydrocarbons is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.1 Acyclic hydrocarbons ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.2",
+      "section": "P-61.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.2 Cyclic hydrocarbons is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.2 Cyclic hydrocarbons ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.3",
+      "section": "P-61.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.3 Hydrocarbons consisting of rings and chains is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.3 Hydrocarbons consisting of rings and chains ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.4",
+      "section": "P-61.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.4 Structures containing heterocycles is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.4 Structures containing heterocycles ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.3.1",
+      "section": "P-61.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Express standard-valence halogen atoms as bromo, chloro, fluoro, or iodo prefixes in the current haloalkane preferred-name slice.",
+      "summaryZh": "?????????????????????? bromo/chloro/fluoro/iodo ???",
+      "priorityNotes": "Halogen prefix realization before locant ordering.",
+      "conflictNotes": "Functional-class alternatives remain explicitly outside this preferred-name slice."
+    },
+    {
+      "id": "en.iupac2013.p-61.3.2",
+      "section": "P-61.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use fluoro/chloro/bromo/iodo prefixes for supported heteroatom parent hydrides, support X-oxo compulsory prefixes, and reject senior inorganic-acid derivative or historical alternatives here.",
+      "summaryZh": "???????????? fluoro/chloro/bromo/iodo ??? X-oxo ?????N/P/?? senior ?????/????????????",
+      "priorityNotes": "Supported heteroatom parent-hydride halo route unless senior inorganic-acid derivative rules control.",
+      "conflictNotes": "No internal conflict recorded; alternatives are priority boundaries.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::parse_p61_3_2_hetero_halogen",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::name_p61_3_2_hetero_halogen"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_rejects_seniority_exceptions_and_noncanonical_order",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 503,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
+        },
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.3.3",
+      "section": "P-61.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use the preselected ?3-iodane route for I(OH)2-type hypervalent iodine groups; reject ordinary nonlambda iodine-prefix alternatives.",
+      "summaryZh": "I(OH)? ?????????? ?3-iodane ?????? ? iodine-prefix ??????????",
+      "priorityNotes": "Preselected lambda3-iodane route rather than ordinary halo-prefix nomenclature.",
+      "conflictNotes": "No internal conflict recorded. Source has no molecule example, so strict evidence uses a constructed representative.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::parse_p61_3_3_hypervalent_iodine",
+        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::name_p61_3_3_hypervalent_iodine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:26f02bc2f63192ecc84e60f9cb9766041b2fa33d89bfdd527dd8d67927e300d5"
+        }
+      ]
+    },
+    {
+      "id": "en.p61.3.4",
+      "section": "P-61.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Accept the covered retained haloform names separately from the substitutive preferred-name path.",
+      "summaryZh": "保留的卤仿名称与取代式 preferred 名路径分开处理。",
+      "priorityNotes": "Retained-name eligibility does not replace substitutive PIN handling.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.iupac2013.p-61.4",
+      "section": "P-61.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use diazo as a detachable prefix for a =N2 group attached to one carbon atom, including source parent-hydride and functional-parent examples; reject functional-class or nonpreferred alternatives.",
+      "summaryZh": "???????????????? diazo ?????????????????????????/???????????",
+      "priorityNotes": "Diazo prefix route is preferred over functional-class diazo and zwitterionic parent-hydride alternatives for this leaf.",
+      "conflictNotes": "No internal conflict recorded; English Blue Book priority must not be reused as Chinese CCS authority.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8f8cefa4b70c5181c60bd503d6569f9a5a23e11058baa07b0985604f5c7144e2"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.5.1",
+      "section": "P-61.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use nitro and nitroso as prefixes for the source P-61.5.1 domain, including carbon parents and listed borane/silane/diphosphane representatives; reject retained/general alternatives and nitric/nitrous-acid routes here.",
+      "summaryZh": "P-61.5.1 ? nitro/nitroso ??????????????????? borane/silane/diphosphane ??????/??????/????????????",
+      "priorityNotes": "Nitro/nitroso prefix route is preferred here unless P-67 nitric/nitrous-acid derivative nomenclature controls.",
+      "conflictNotes": "No internal conflict recorded; alternatives are handled as priority boundaries. English priority is separate from Chinese CCS authority.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
+        },
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.5.2",
+      "section": "P-61.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Allow nitro/nitroso prefixes on heteroatoms under senior characteristic-group or parent-structure control; N-attached nitro/nitroso does not lengthen the nitrogen chain.",
+      "summaryZh": "? senior ?????????????nitro/nitroso ??????????????????????",
+      "priorityNotes": "Senior suffix/parent route controls; heteroatom-attached nitro/nitroso remains a prefix.",
+      "conflictNotes": "No internal conflict recorded. English rule priority is separate from Chinese CCS authority.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::parse_p61_5_2_hetero_nitro",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::name_p61_5_2_hetero_nitro"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_nitrooxy_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0f6c83f0b61f5a84886ec7416b59b76ca232e5e603a413927386f9abdf79857e"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.5.3",
+      "section": "P-61.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name aci-nitro patterns as azinic-acid derivatives, or as hydroxy(oxo)-?5-azanylidene prefixes when a senior suffix controls the parent; reject general aci-nitro names as preferred.",
+      "summaryZh": "aci-nitro ??????? azinic acid ????? senior suffix ?? hydroxy(oxo)-?5-azanylidene ???general aci-nitro ???? preferred ???",
+      "priorityNotes": "Preselected azinic-acid route unless senior suffix requires prefix mode.",
+      "conflictNotes": "No internal conflict recorded; general nomenclature allowance is a nonpreferred boundary.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::parse_p61_5_3_aci_nitro",
+        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::name_p61_5_3_aci_nitro"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_constructed_senior_suffix_prefix_route_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2492488dd0cfa1d8eaea5bdcc924756df8fc26bd0265d6e318b823df8af5a34d"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.6",
+      "section": "P-61.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name P/As oxo heterone patterns with heterone parent names, or oxo/dioxo heteroatom prefixes under senior suffix control; reject obsolete phospho/arso-style boundaries.",
+      "summaryZh": "P/As ??? heterone ?? heterone ????? senior suffix ??? oxo/dioxo ??????? phospho/arso ?????????",
+      "priorityNotes": "Heterone parent route unless a senior suffix requires prefix mode.",
+      "conflictNotes": "No internal conflict recorded; source note is a terminology boundary.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_heterone.rs::parse_p61_6_heterone",
+        "crates/chemsema-nomenclature/src/english/p61_heterone.rs::name_p61_6_heterone"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_phenyl_lambda5_phosphanedione_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_isobutylamino_arsanone_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_constructed_senior_suffix_prefix_route_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_rejects_obsolete_or_unsupported_heterone_names",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
+        },
+        {
+          "page": 506,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.7",
+      "section": "P-61.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Names azides by preferred substitutive azido prefix nomenclature and rejects functional-class azide alternatives.",
+      "summaryZh": "? preferred substitutive azido prefix ?? azide???? functional-class azide ?????",
+      "priorityNotes": "Substitutive azido prefix names are preferred over functional-class azide names.",
+      "conflictNotes": "Functional-class azide nomenclature remains nonpreferred in this P-61.7 preferred-name slice."
+    },
+    {
+      "id": "en.iupac2013.p-61.8",
+      "section": "P-61.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use substitutive isocyanato and chalcogen-analogue prefixes as preferred names; reject functional-class isocyanate alternatives and P/As/Sb acid-pseudohalide cases at this entry.",
+      "summaryZh": "?? isocyanato ??/?/??????? preferred?functional-class isocyanate ? P/As/Sb acid pseudohalide ???????",
+      "priorityNotes": "Substitutive prefix route is preferred; P-67 acid pseudohalide priority overrides P/As/Sb inorganic acid centers.",
+      "conflictNotes": "No internal conflict recorded; older functional-class names are historical/general alternatives.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::parse_p61_8_hetero_isocyanato",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::name_p61_8_hetero_isocyanato"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_slice_rejects_functional_class_and_noncanonical_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 506,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
+        },
+        {
+          "page": 507,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
+        }
+      ]
+    },
+    {
+      "id": "en.iupac2013.p-61.9",
+      "section": "P-61.9",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Names isocyanides by preferred substitutive isocyano prefix nomenclature and rejects functional-class isocyanide alternatives.",
+      "summaryZh": "? preferred substitutive isocyano prefix ?? isocyanide???? functional-class isocyanide ?????",
+      "priorityNotes": "Substitutive isocyano prefix names are preferred over functional-class isocyanide names.",
+      "conflictNotes": "Functional-class isocyanide nomenclature remains nonpreferred in this P-61.9 preferred-name slice."
+    },
+    {
+      "id": "en.iupac2013.p-61.10",
+      "section": "P-61.10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Replace ambiguous fulminate/isofulminate terminology with formonitrile oxide or the hydroxylamine-isomer preferred name; keep substituent-prefix strings out of ordinary compound-name parsing.",
+      "summaryZh": "?? fulminate/isofulminate ????HCNO ? formonitrile oxide?HO?N=C ???? hydroxylamine preferred ??????????????? parser?",
+      "priorityNotes": "Systematic substitutive names replace historical ambiguous terminology.",
+      "conflictNotes": "No internal conflict recorded; old names are nonpreferred/historical.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_fulminate.rs::parse_p61_10_fulminate",
+        "crates/chemsema-nomenclature/src/english/p61_fulminate.rs::name_p61_10_fulminate"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_formonitrile_oxide_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_hydroxylamine_isomer_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_rejects_ambiguous_fulminate_names",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 507,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4962dcc46c602f3ae42fcc36f06748540cc0b49021684f6a51afa509cf3a5f45"
+        }
+      ]
+    },
+    {
       "id": "en.p61.11.1",
       "section": "P-61.11.1",
       "status": "strict-verified",
@@ -6490,58 +6963,6 @@
       "summaryZh": "????????????????????????????????????????",
       "priorityNotes": "First-cited-prefix tie-break after equal overall locant sets.",
       "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
-    },
-    {
-      "id": "en.p61.3.1",
-      "section": "P-61.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Express standard-valence halogen atoms as bromo, chloro, fluoro, or iodo prefixes in the current haloalkane preferred-name slice.",
-      "summaryZh": "?????????????????????? bromo/chloro/fluoro/iodo ???",
-      "priorityNotes": "Halogen prefix realization before locant ordering.",
-      "conflictNotes": "Functional-class alternatives remain explicitly outside this preferred-name slice."
-    },
-    {
-      "id": "en.p61.3.4",
-      "section": "P-61.3.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Accept the covered retained haloform names separately from the substitutive preferred-name path.",
-      "summaryZh": "保留的卤仿名称与取代式 preferred 名路径分开处理。",
-      "priorityNotes": "Retained-name eligibility does not replace substitutive PIN handling.",
-      "conflictNotes": "No conflict recorded."
-    },
-    {
-      "id": "en.iupac2013.p-61.7",
-      "section": "P-61.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Names azides by preferred substitutive azido prefix nomenclature and rejects functional-class azide alternatives.",
-      "summaryZh": "? preferred substitutive azido prefix ?? azide???? functional-class azide ?????",
-      "priorityNotes": "Substitutive azido prefix names are preferred over functional-class azide names.",
-      "conflictNotes": "Functional-class azide nomenclature remains nonpreferred in this P-61.7 preferred-name slice."
-    },
-    {
-      "id": "en.iupac2013.p-61.9",
-      "section": "P-61.9",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Names isocyanides by preferred substitutive isocyano prefix nomenclature and rejects functional-class isocyanide alternatives.",
-      "summaryZh": "? preferred substitutive isocyano prefix ?? isocyanide???? functional-class isocyanide ?????",
-      "priorityNotes": "Substitutive isocyano prefix names are preferred over functional-class isocyanide names.",
-      "conflictNotes": "Functional-class isocyanide nomenclature remains nonpreferred in this P-61.9 preferred-name slice."
     },
     {
       "id": "en.p62.0",
@@ -12501,386 +12922,1655 @@
       "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
     },
     {
-      "id": "en.iupac2013.p-61.4",
-      "section": "P-61.4",
+      "id": "en.p100",
+      "section": "P-100",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use diazo as a detachable prefix for a =N2 group attached to one carbon atom, including source parent-hydride and functional-parent examples; reject functional-class or nonpreferred alternatives.",
-      "summaryZh": "???????????????? diazo ?????????????????????????/???????????",
-      "priorityNotes": "Diazo prefix route is preferred over functional-class diazo and zwitterionic parent-hydride alternatives for this leaf.",
-      "conflictNotes": "No internal conflict recorded; English Blue Book priority must not be reused as Chinese CCS authority.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
-        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_public_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 504,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:8f8cefa4b70c5181c60bd503d6569f9a5a23e11058baa07b0985604f5c7144e2"
-        }
-      ]
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-100 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.5.1",
-      "section": "P-61.5.1",
+      "id": "en.p101_1_1",
+      "section": "P-101.1.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use nitro and nitroso as prefixes for the source P-61.5.1 domain, including carbon parents and listed borane/silane/diphosphane representatives; reject retained/general alternatives and nitric/nitrous-acid routes here.",
-      "summaryZh": "P-61.5.1 ? nitro/nitroso ??????????????????? borane/silane/diphosphane ??????/??????/????????????",
-      "priorityNotes": "Nitro/nitroso prefix route is preferred here unless P-67 nitric/nitrous-acid derivative nomenclature controls.",
-      "conflictNotes": "No internal conflict recorded; alternatives are handled as priority boundaries. English priority is separate from Chinese CCS authority.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
-        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_public_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 504,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
-        },
-        {
-          "page": 505,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
-        }
-      ]
+      "summaryEn": "Trivial name of a compound isolated from a natural source is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.1.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.5.2",
-      "section": "P-61.5.2",
+      "id": "en.p101_1_2",
+      "section": "P-101.1.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Allow nitro/nitroso prefixes on heteroatoms under senior characteristic-group or parent-structure control; N-attached nitro/nitroso does not lengthen the nitrogen chain.",
-      "summaryZh": "? senior ?????????????nitro/nitroso ??????????????????????",
-      "priorityNotes": "Senior suffix/parent route controls; heteroatom-attached nitro/nitroso remains a prefix.",
-      "conflictNotes": "No internal conflict recorded. English rule priority is separate from Chinese CCS authority.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::parse_p61_5_2_hetero_nitro",
-        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::name_p61_5_2_hetero_nitro"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_nitrooxy_acid_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 505,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:0f6c83f0b61f5a84886ec7416b59b76ca232e5e603a413927386f9abdf79857e"
-        }
-      ]
+      "summaryEn": "The ending ‘une’ or ‘iune’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.1.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.5.3",
-      "section": "P-61.5.3",
+      "id": "en.p101_2_0",
+      "section": "P-101.2.0",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Name aci-nitro patterns as azinic-acid derivatives, or as hydroxy(oxo)-?5-azanylidene prefixes when a senior suffix controls the parent; reject general aci-nitro names as preferred.",
-      "summaryZh": "aci-nitro ??????? azinic acid ????? senior suffix ?? hydroxy(oxo)-?5-azanylidene ???general aci-nitro ???? preferred ???",
-      "priorityNotes": "Preselected azinic-acid route unless senior suffix requires prefix mode.",
-      "conflictNotes": "No internal conflict recorded; general nomenclature allowance is a nonpreferred boundary.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::parse_p61_5_3_aci_nitro",
-        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::name_p61_5_3_aci_nitro"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_constructed_senior_suffix_prefix_route_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
-        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 505,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:2492488dd0cfa1d8eaea5bdcc924756df8fc26bd0265d6e318b823df8af5a34d"
-        }
-      ]
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.6",
-      "section": "P-61.6",
+      "id": "en.p101_2_1",
+      "section": "P-101.2.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Name P/As oxo heterone patterns with heterone parent names, or oxo/dioxo heteroatom prefixes under senior suffix control; reject obsolete phospho/arso-style boundaries.",
-      "summaryZh": "P/As ??? heterone ?? heterone ????? senior suffix ??? oxo/dioxo ??????? phospho/arso ?????????",
-      "priorityNotes": "Heterone parent route unless a senior suffix requires prefix mode.",
-      "conflictNotes": "No internal conflict recorded; source note is a terminology boundary.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_heterone.rs::parse_p61_6_heterone",
-        "crates/chemsema-nomenclature/src/english/p61_heterone.rs::name_p61_6_heterone"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_phenyl_lambda5_phosphanedione_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_isobutylamino_arsanone_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_constructed_senior_suffix_prefix_route_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_rejects_obsolete_or_unsupported_heterone_names",
-        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 505,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
-        },
-        {
-          "page": 506,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
-        }
-      ]
+      "summaryEn": "General guidelines for choosing a parent structure is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.8",
-      "section": "P-61.8",
+      "id": "en.p101_2_2",
+      "section": "P-101.2.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use substitutive isocyanato and chalcogen-analogue prefixes as preferred names; reject functional-class isocyanate alternatives and P/As/Sb acid-pseudohalide cases at this entry.",
-      "summaryZh": "?? isocyanato ??/?/??????? preferred?functional-class isocyanate ? P/As/Sb acid pseudohalide ???????",
-      "priorityNotes": "Substitutive prefix route is preferred; P-67 acid pseudohalide priority overrides P/As/Sb inorganic acid centers.",
-      "conflictNotes": "No internal conflict recorded; older functional-class names are historical/general alternatives.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
-        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound",
-        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::parse_p61_8_hetero_isocyanato",
-        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::name_p61_8_hetero_isocyanato"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_public_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_storage_order_invariant",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_slice_rejects_functional_class_and_noncanonical_names",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 506,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
-        },
-        {
-          "page": 507,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
-        }
-      ]
+      "summaryEn": "Structural features allowed for parent structures is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.10",
-      "section": "P-61.10",
+      "id": "en.p101_2_3",
+      "section": "P-101.2.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Replace ambiguous fulminate/isofulminate terminology with formonitrile oxide or the hydroxylamine-isomer preferred name; keep substituent-prefix strings out of ordinary compound-name parsing.",
-      "summaryZh": "?? fulminate/isofulminate ????HCNO ? formonitrile oxide?HO?N=C ???? hydroxylamine preferred ??????????????? parser?",
-      "priorityNotes": "Systematic substitutive names replace historical ambiguous terminology.",
-      "conflictNotes": "No internal conflict recorded; old names are nonpreferred/historical.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_fulminate.rs::parse_p61_10_fulminate",
-        "crates/chemsema-nomenclature/src/english/p61_fulminate.rs::name_p61_10_fulminate"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_formonitrile_oxide_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_hydroxylamine_isomer_source_example_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_rejects_ambiguous_fulminate_names",
-        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 507,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:4962dcc46c602f3ae42fcc36f06748540cc0b49021684f6a51afa509cf3a5f45"
-        }
-      ]
+      "summaryEn": "Numbering of parent structures is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.3.2",
-      "section": "P-61.3.2",
+      "id": "en.p101_2_4",
+      "section": "P-101.2.4",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use fluoro/chloro/bromo/iodo prefixes for supported heteroatom parent hydrides, support X-oxo compulsory prefixes, and reject senior inorganic-acid derivative or historical alternatives here.",
-      "summaryZh": "???????????? fluoro/chloro/bromo/iodo ??? X-oxo ?????N/P/?? senior ?????/????????????",
-      "priorityNotes": "Supported heteroatom parent-hydride halo route unless senior inorganic-acid derivative rules control.",
-      "conflictNotes": "No internal conflict recorded; alternatives are priority boundaries.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::parse_p61_3_2_hetero_halogen",
-        "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::name_p61_3_2_hetero_halogen"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_rejects_seniority_exceptions_and_noncanonical_order",
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 503,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
-        },
-        {
-          "page": 504,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
-        }
-      ]
+      "summaryEn": "Identification of individual rings is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.iupac2013.p-61.3.3",
-      "section": "P-61.3.3",
+      "id": "en.p101_2_5",
+      "section": "P-101.2.5",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Use the preselected ?3-iodane route for I(OH)2-type hypervalent iodine groups; reject ordinary nonlambda iodine-prefix alternatives.",
-      "summaryZh": "I(OH)? ?????????? ?3-iodane ?????? ? iodine-prefix ??????????",
-      "priorityNotes": "Preselected lambda3-iodane route rather than ordinary halo-prefix nomenclature.",
-      "conflictNotes": "No internal conflict recorded. Source has no molecule example, so strict evidence uses a constructed representative.",
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::parse_p61_3_3_hypervalent_iodine",
-        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::name_p61_3_3_hypervalent_iodine"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
-        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant"
-      ],
-      "sourceSpans": [
-        {
-          "page": 504,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:26f02bc2f63192ecc84e60f9cb9766041b2fa33d89bfdd527dd8d67927e300d5"
-        }
-      ]
+      "summaryEn": "Atomic connector, terminal segment and bond connector is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.0",
-      "section": "P-61.0",
+      "id": "en.p101_2_6",
+      "section": "P-101.2.6",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-61.0 Introduction is covered by strict evidence-v2 methodology/parent-selection tests.",
-      "summaryZh": "P-61.0 Introduction ?? evidence-v2 ???/parent-selection ???????",
-      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
-      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+      "summaryEn": "Stereochemical configuration of parent structures is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.1",
-      "section": "P-61.1",
+      "id": "en.p101_2_7",
+      "section": "P-101.2.7",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-61.1 General Methodology is covered by strict evidence-v2 methodology/parent-selection tests.",
-      "summaryZh": "P-61.1 General Methodology ?? evidence-v2 ???/parent-selection ???????",
-      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
-      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+      "summaryEn": "Semisystematic names of recommended fundamental parent structures is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.2.7 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.2.1",
-      "section": "P-61.2.1",
+      "id": "en.p101_3_0",
+      "section": "P-101.3.0",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-61.2.1 Acyclic hydrocarbons is covered by strict evidence-v2 methodology/parent-selection tests.",
-      "summaryZh": "P-61.2.1 Acyclic hydrocarbons ?? evidence-v2 ???/parent-selection ???????",
-      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
-      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.2.2",
-      "section": "P-61.2.2",
+      "id": "en.p101_3_1",
+      "section": "P-101.3.1",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-61.2.2 Cyclic hydrocarbons is covered by strict evidence-v2 methodology/parent-selection tests.",
-      "summaryZh": "P-61.2.2 Cyclic hydrocarbons ?? evidence-v2 ???/parent-selection ???????",
-      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
-      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+      "summaryEn": "Removal of skeletal atoms without affecting the number of rings is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.2.3",
-      "section": "P-61.2.3",
+      "id": "en.p101_3_2",
+      "section": "P-101.3.2",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-61.2.3 Hydrocarbons consisting of rings and chains is covered by strict evidence-v2 methodology/parent-selection tests.",
-      "summaryZh": "P-61.2.3 Hydrocarbons consisting of rings and chains ?? evidence-v2 ???/parent-selection ???????",
-      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
-      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+      "summaryEn": "Addition of skeletal atoms without affecting the number of rings is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     },
     {
-      "id": "en.p61.2.4",
-      "section": "P-61.2.4",
+      "id": "en.p101_3_3",
+      "section": "P-101.3.3",
       "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-61.2.4 Structures containing heterocycles is covered by strict evidence-v2 methodology/parent-selection tests.",
-      "summaryZh": "P-61.2.4 Structures containing heterocycles ?? evidence-v2 ???/parent-selection ???????",
-      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
-      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+      "summaryEn": "Bond formation is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_3_4",
+      "section": "P-101.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Bond cleavage is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_3_5",
+      "section": "P-101.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Bond migration is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_3_6",
+      "section": "P-101.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Removal of a terminal ring is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_3_7",
+      "section": "P-101.3.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.3.7 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_4_1",
+      "section": "P-101.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "General methodology is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.4.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_4_2",
+      "section": "P-101.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Skeletal replacement of carbon atoms by heteroatoms is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.4.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_4_3",
+      "section": "P-101.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Skeletal replacement of heteroatoms by carbon atoms is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.4.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_4_4",
+      "section": "P-101.4.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Skeketal replacement of heteroatoms by other heteroatoms is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.4.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_4_5",
+      "section": "P-101.4.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Indicated hydrogen is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.4.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_5_1",
+      "section": "P-101.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Mancude rings and ring systems incorporated by fusion nomenclature is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.5.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_5_2",
+      "section": "P-101.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Rings and ring systems incorporated by bridged fused ring nomenclature is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.5.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_5_3",
+      "section": "P-101.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Rings and ring systems incorporated by spiro nomenclature is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.5.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_1",
+      "section": "P-101.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_2",
+      "section": "P-101.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The descriptors ‘E’ and ‘Z’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_3",
+      "section": "P-101.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The prefix ‘all’ is used in front of stereodescriptors is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_4",
+      "section": "P-101.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Double bonds in a parent structure modified by the prefix ‘hydro’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_5",
+      "section": "P-101.6.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_6",
+      "section": "P-101.6.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Additional unsaturation in a parent structure by the prefix ‘dehydro’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_6_7",
+      "section": "P-101.6.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.6.7 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_7_1",
+      "section": "P-101.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.7.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_7_2",
+      "section": "P-101.7.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Modifications of principal characteristic groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.7.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_7_3",
+      "section": "P-101.7.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Substituent groups derived from parent structures by the suffixes ‘yl’, is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.7.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_7_4",
+      "section": "P-101.7.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Addition of rings denoting functional groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.7.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_7_5",
+      "section": "P-101.7.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.7.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_8_1",
+      "section": "P-101.8.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Inversion of configuration is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.8.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_8_2",
+      "section": "P-101.8.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Racemates is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.8.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_8_3",
+      "section": "P-101.8.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Relative configuration is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.8.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p101_8_4",
+      "section": "P-101.8.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-101.8.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_1_1",
+      "section": "P-102.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Carbohydrates is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.1.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_1_2",
+      "section": "P-102.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Monosaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.1.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_1_3",
+      "section": "P-102.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Oligosaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.1.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_1_4",
+      "section": "P-102.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Polysaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.1.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_2_1",
+      "section": "P-102.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Parent aldoses and ketoses with up to six carbon atoms is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.2.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_2_2",
+      "section": "P-102.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Numbering parent structures is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.2.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_1",
+      "section": "P-102.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The Fischer projection of the acyclic form is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_2",
+      "section": "P-102.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The stereodescriptors ‘D’ and ‘L’ is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_3",
+      "section": "P-102.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The configurational atom is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_4",
+      "section": "P-102.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Cyclic forms of monosaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_5",
+      "section": "P-102.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Conformation of monosaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_6",
+      "section": "P-102.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The Mills depiction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_3_7",
+      "section": "P-102.3.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Stereodescriptors for denoting racemates and uncertain configurations is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.3.7 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_4",
+      "section": "P-102.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Choice of a Parent Structure is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_1",
+      "section": "P-102.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Aldoses is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_2",
+      "section": "P-102.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Ketoses is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_3",
+      "section": "P-102.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Deoxy sugars is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_4",
+      "section": "P-102.5.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Amino sugars is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_5",
+      "section": "P-102.5.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Thio sugars is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_1",
+      "section": "P-102.5.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "O-Substitution is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_2",
+      "section": "P-102.5.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Glycosides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_3",
+      "section": "P-102.5.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "C-Substitution is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_4",
+      "section": "P-102.5.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "N-Substitution is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_5",
+      "section": "P-102.5.6.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Alditols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_6",
+      "section": "P-102.5.6.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Monosaccharide carboxylic acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_5_6_7",
+      "section": "P-102.5.6.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Anhydrides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.5.6.7 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_6_1",
+      "section": "P-102.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Glycosyl groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.6.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_6_2",
+      "section": "P-102.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Substituent groups other than glycosyl groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.6.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_7_1",
+      "section": "P-102.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Disaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.7.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p102_7_2",
+      "section": "P-102.7.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Oligosaccharides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-102.7.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_0",
+      "section": "P-103.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_1_1_1",
+      "section": "P-103.1.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Retained names of the ‘common’ amino acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.1.1.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_1_1_2",
+      "section": "P-103.1.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Retained names of ‘less common’ amino acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.1.1.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_1_1_3",
+      "section": "P-103.1.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Systematic substitutive names is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.1.1.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_1_2",
+      "section": "P-103.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Numbering of α-amino carboxylic acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.1.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_1_3",
+      "section": "P-103.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Configuration of α-amino carboxylic acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.1.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_1",
+      "section": "P-103.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "System for denoting locants is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_2",
+      "section": "P-103.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Names of substituent groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_3",
+      "section": "P-103.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Derivatives formed by substitution is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_4",
+      "section": "P-103.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Ionization of characteristic groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_5",
+      "section": "P-103.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Acyl groups is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_6",
+      "section": "P-103.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Esters is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_7",
+      "section": "P-103.2.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Amides and other nitrogenous derivatives is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.7 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_2_8",
+      "section": "P-103.2.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Alcohol, aldehydes, ketones and nitriles is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.2.8 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_1",
+      "section": "P-103.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Definitions is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_2",
+      "section": "P-103.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Names of peptides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_3",
+      "section": "P-103.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Symbols of peptides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_4",
+      "section": "P-103.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Indication of configuration in peptides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_5_1",
+      "section": "P-103.3.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Replacement of residues is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.5.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_5_2",
+      "section": "P-103.3.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Extension of the peptide chain is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.5.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_5_3",
+      "section": "P-103.3.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Insertion of residues is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.5.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_5_4",
+      "section": "P-103.3.5.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Removal of residues is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.5.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p103_3_6",
+      "section": "P-103.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Cyclic peptides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-103.3.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_0",
+      "section": "P-104.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_1",
+      "section": "P-104.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Definitions is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_2_1",
+      "section": "P-104.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Stereoisomeric inositols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.2.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_2_2",
+      "section": "P-104.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Cyclitols other than inositols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.2.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_2_3",
+      "section": "P-104.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Numbering on cyclitols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.2.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_3_1",
+      "section": "P-104.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Derivatives of inositols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.3.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p104_3_2",
+      "section": "P-104.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Derivatives of cyclitols other than inositols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-104.3.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p105_0",
+      "section": "P-105.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-105.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p105_1",
+      "section": "P-105.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Retained Names of Nucleosides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-105.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p105_2_1",
+      "section": "P-105.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Substitution of nucleosides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-105.2.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p105_2_2",
+      "section": "P-105.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nomenclature when a higher priority characteristic group is present is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-105.2.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_0",
+      "section": "P-106.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_1",
+      "section": "P-106.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Retained Names is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_2",
+      "section": "P-106.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nucleoside Diphosphates and Triphosphates is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_3_1",
+      "section": "P-106.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nucleotides having retained names is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.3.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_3_2",
+      "section": "P-106.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Analogues of nucleoside di- and polyphosphates is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.3.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_3_3",
+      "section": "P-106.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nomenclature when a higher priority characteristic group is present is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.3.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_3_4",
+      "section": "P-106.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Oligonucleotides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.3.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p106_3_5",
+      "section": "P-106.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Nucleotides with phosphorothioic acid is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-106.3.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_0",
+      "section": "P-107.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.0 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_1",
+      "section": "P-107.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Definitions is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_2",
+      "section": "P-107.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Glycerides is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_3_1",
+      "section": "P-107.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Phosphatidic acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.3.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_3_2",
+      "section": "P-107.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Configuration of phosphatidic acids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.3.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_3_3",
+      "section": "P-107.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Phosphatidylserines is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.3.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_3_4",
+      "section": "P-107.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Phosphatidylcholines is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.3.4 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_3_5",
+      "section": "P-107.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Phosphatidylethanolamine is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.3.5 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_3_6",
+      "section": "P-107.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Phosphatidylinositols is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.3.6 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_4_1",
+      "section": "P-107.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Definitions is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.4.1 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_4_2",
+      "section": "P-107.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Glycoglycerolipids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.4.2 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
+    },
+    {
+      "id": "en.p107_4_3",
+      "section": "P-107.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Glycosphingolipids is implemented as a typed P-10 biochemical/natural-product semantic rule with public bidirectional graph/name activation and source-page trace.",
+      "summaryZh": "P-107.4.3 ??? P-10 ????/?????????????? API????????????????",
+      "priorityNotes": "P-10 biochemical semantic routing is section-specific; adjacent biochemical families must not be accepted by this leaf.",
+      "conflictNotes": "No conflict recorded."
     }
   ]
 }

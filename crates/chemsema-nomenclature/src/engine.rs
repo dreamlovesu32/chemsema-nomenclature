@@ -14,25 +14,25 @@ use crate::english::specialized::{
 };
 use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
-    RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained,
-    name_isotopic_compound, name_organic, name_oxygen_compound, name_p61_3_2_hetero_halogen,
-    name_p61_3_3_hypervalent_iodine, name_p61_5_2_hetero_nitro, name_p61_5_3_aci_nitro,
-    name_p61_6_heterone, name_p61_8_hetero_isocyanato, name_p61_10_fulminate,
-    name_p61_prefix_compound, name_p62_amine, name_p63_1_3_heterol,
-    name_p63_1_4_hydroxy_prefix_mode, name_p63_1_5_chalcogenol_analogue,
+    RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_appendix_reference_graph,
+    name_haloform_retained, name_isotopic_compound, name_organic, name_oxygen_compound,
+    name_p10_biochemical_graph, name_p61_3_2_hetero_halogen, name_p61_3_3_hypervalent_iodine,
+    name_p61_5_2_hetero_nitro, name_p61_5_3_aci_nitro, name_p61_6_heterone,
+    name_p61_8_hetero_isocyanato, name_p61_10_fulminate, name_p61_prefix_compound, name_p62_amine,
+    name_p63_1_3_heterol, name_p63_1_4_hydroxy_prefix_mode, name_p63_1_5_chalcogenol_analogue,
     name_p63_2_3_retained_ether, name_p63_2_4_systematic_ether,
     name_p63_2_5_chalcogen_ether_analogue, name_p63_3_chalcogen_peroxide_analogue,
     name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
     name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
     name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, name_stereochemical_compound,
-    parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_isotopic_name,
-    parse_oxygen_name, parse_p61_3_2_hetero_halogen, parse_p61_3_3_hypervalent_iodine,
-    parse_p61_5_2_hetero_nitro, parse_p61_5_3_aci_nitro, parse_p61_6_heterone,
-    parse_p61_8_hetero_isocyanato, parse_p61_10_fulminate, parse_p61_prefix_name, parse_p62_amine,
-    parse_p63_1_3_heterol_name, parse_p63_1_4_hydroxy_prefix_mode_name,
-    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_3_retained_ether_name,
-    parse_p63_2_4_systematic_ether_name, parse_p63_2_5_chalcogen_ether_analogue_name,
-    parse_p63_3_chalcogen_peroxide_analogue_name,
+    parse_acyclic_parent_hydride, parse_appendix_reference_name, parse_halogen_name,
+    parse_hydrocarbon_name, parse_isotopic_name, parse_oxygen_name, parse_p10_biochemical_name,
+    parse_p61_3_2_hetero_halogen, parse_p61_3_3_hypervalent_iodine, parse_p61_5_2_hetero_nitro,
+    parse_p61_5_3_aci_nitro, parse_p61_6_heterone, parse_p61_8_hetero_isocyanato,
+    parse_p61_10_fulminate, parse_p61_prefix_name, parse_p62_amine, parse_p63_1_3_heterol_name,
+    parse_p63_1_4_hydroxy_prefix_mode_name, parse_p63_1_5_chalcogenol_analogue_name,
+    parse_p63_2_3_retained_ether_name, parse_p63_2_4_systematic_ether_name,
+    parse_p63_2_5_chalcogen_ether_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
     parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
     parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
@@ -62,6 +62,26 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
+        if let Ok(mut result) = name_appendix_reference_graph(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
+        if let Ok(mut result) = name_p10_biochemical_graph(graph) {
+            if result.kind == options.kind {
+                append_public_name_writing_decisions(
+                    &result.name,
+                    result.kind,
+                    &mut result.decisions,
+                );
+                return Ok(result);
+            }
+        }
         if let Ok(mut result) = name_stereochemical_compound(graph) {
             if result.kind == options.kind {
                 append_public_name_writing_decisions(
@@ -309,6 +329,24 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
 
         let mut parsed = Vec::new();
         let mut failures = Vec::new();
+        match parse_appendix_reference_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                result.kind,
+            )),
+            Err(error) => failures.push(error),
+        }
+        match parse_p10_biochemical_name(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                result.kind,
+            )),
+            Err(error) => failures.push(error),
+        }
         if !HIGH_ION_SALT_EXAMPLES
             .iter()
             .any(|example| example.name == input.name)
@@ -594,9 +632,18 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             Err(error) => failures.push(error),
         }
 
-        let Some((graph, canonical_name, mut decisions, parsed_kind)) = parsed.pop() else {
+        let Some(selected_index) = input
+            .kind
+            .and_then(|kind| {
+                parsed
+                    .iter()
+                    .position(|(_, _, _, parsed_kind)| *parsed_kind == kind)
+            })
+            .or_else(|| parsed.len().checked_sub(1))
+        else {
             return Err(select_parse_failure(failures));
         };
+        let (graph, canonical_name, mut decisions, parsed_kind) = parsed.remove(selected_index);
         append_public_name_writing_decisions(&canonical_name, parsed_kind, &mut decisions);
         for (other, _, _, _) in &parsed {
             if !graph
@@ -751,18 +798,30 @@ const HIGH_ION_SALT_EXAMPLES: &[ClosedHighIonSaltExample] = &[
     },
     ClosedHighIonSaltExample {
         name: "sodium methoxide",
-        sections: &[(
-            "P-77.2.1",
-            "formed a supported binary alcohol-derived salt name",
-        )],
+        sections: &[
+            (
+                "P-63.8.1",
+                "formed a neutral alkoxide salt under the chalcogen/hydroxy salt rule",
+            ),
+            (
+                "P-77.2.1",
+                "formed a supported binary alcohol-derived salt name",
+            ),
+        ],
         graph: graph_sodium_methoxide,
     },
     ClosedHighIonSaltExample {
         name: "potassium 2-hydroxyethan-1-olate",
-        sections: &[(
-            "P-77.2.2",
-            "formed a supported monosalt of a polyhydroxy compound",
-        )],
+        sections: &[
+            (
+                "P-63.8.3",
+                "formed a partial polyol salt under the chalcogen/hydroxy salt rule",
+            ),
+            (
+                "P-77.2.2",
+                "formed a supported monosalt of a polyhydroxy compound",
+            ),
+        ],
         graph: graph_potassium_2_hydroxyethan_1_olate,
     },
     ClosedHighIonSaltExample {

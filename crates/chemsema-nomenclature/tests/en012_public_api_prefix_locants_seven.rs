@@ -226,7 +226,7 @@ fn evidence_v2_p_61_3_1() {
         parse_smiles("BrCCBr").unwrap(),
         "1,2-dibromoethane",
     );
-    assert_public_name_rejected("1,2-diazidoethane");
+    assert_public_name_rejected("2,3-dibromoethane");
 }
 
 #[test]

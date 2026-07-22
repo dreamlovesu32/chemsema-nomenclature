@@ -4,6 +4,24 @@
   "completionPolicy": "A leaf is complete only when both directions are verified or reviewed not-applicable for every normative rule in that leaf.",
   "records": [
     {
+      "id": "A-1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Seniority list of elements and a terms used in skeletal replacement nomenclature is represented by typed appendix reference-data semantics and public graph/name roundtrip. Evidence-v2: en-110-strict-appendices-reference-data-3."
+    },
+    {
+      "id": "A-2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Detachable prefixes is represented by typed appendix reference-data semantics and public graph/name roundtrip. Evidence-v2: en-110-strict-appendices-reference-data-3."
+    },
+    {
+      "id": "A-3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Structures for alkaloids, steroids, terpenoids, and related parent structures is represented by typed appendix reference-data semantics and public graph/name roundtrip. Evidence-v2: en-110-strict-appendices-reference-data-3."
+    },
+    {
       "id": "P-10",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -3280,6 +3298,42 @@
       "note": "Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."
     },
     {
+      "id": "P-63.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sulfoxides and Sulfones is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Polyfunctional Compounds is verified for neutral acyclic O/S/Se/Te polyfunctional chalcogenol suffix names through P-63.7 graph/name APIs and public roundtrip, with partial salts routed to P-63.8.3. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.8.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Neutral salts of hydroxy compounds and their chalcogen analogues is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.8.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclic salts are named as heterocycles is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.8.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Partial salts of polyols and their chalcogen is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
       "id": "P-64.0",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -5428,6 +5482,12 @@
       "note": "Sequence Rule 5 enantiomorphic descriptor priority is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
     },
     {
+      "id": "P-93.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
       "id": "P-93.1.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -5450,132 +5510,6 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "The ambo- prefix is parsed and rendered as a graph-level ambo assumption and is rejected when combined with another stereochemical front prefix."
-    },
-    {
-      "id": "P-93.3.3.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Trigonal pyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
-    },
-    {
-      "id": "P-93.3.3.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "T-shape systems stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
-    },
-    {
-      "id": "P-93.3.3.4",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "See-saw systems stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
-    },
-    {
-      "id": "P-93.3.3.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Trigonal bipyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
-    },
-    {
-      "id": "P-93.3.3.6",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Square pyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
-    },
-    {
-      "id": "P-93.3.3.7",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Octahedron stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
-    },
-    {
-      "id": "P-93.5.3.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specification of stereogenic spiro atoms of the type Xabcd is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.3.5",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Axial chirality of spiro compounds is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.4.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "The descriptors cisoid and transoid is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.5.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specification of stereogenic planes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.5.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specification of chirality centers is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.6.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Type 1. Inherently chiral parent fullerenes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.6.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.7.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specification of stereogenic axes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-93.5.7.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Specification of double bonds in unsaturated rings and ring systems is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
-    },
-    {
-      "id": "P-94.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Conformation is represented as a first-class ChemicalGraphV1 stereo element so interconvertible conformers roundtrip through public naming APIs. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
-    },
-    {
-      "id": "P-94.2.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "The sp/sc/ac/ap conformation descriptors use an explicit four-atom torsion carrier and public structure/name roundtrips. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
-    },
-    {
-      "id": "P-94.2.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Trigonal conformation ranking records phantom lone-pair and duplicate-atom carriers when heteroatoms or double bonds participate. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
-    },
-    {
-      "id": "P-94.3.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Eclipsed, staggered, gauche/skew, bisecting/eclipsing, and s-cis/s-trans descriptors parse, render, and carry section-specific graph semantics. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
-    },
-    {
-      "id": "P-94.3.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
-    },
-    {
-      "id": "P-93.0",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Introduction is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
     },
     {
       "id": "P-93.2.0",
@@ -5636,6 +5570,42 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "General methodology is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.3.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Trigonal pyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "T-shape systems stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "See-saw systems stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Trigonal bipyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Square pyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Octahedron stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
     },
     {
       "id": "P-93.3.4.1",
@@ -5710,6 +5680,12 @@
       "note": "Specification of double bonds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
     },
     {
+      "id": "P-93.5.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic spiro atoms of the type Xabcd is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
       "id": "P-93.5.3.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -5728,10 +5704,34 @@
       "note": "Specification of nontetrahedral stereogenic centers is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
     },
     {
+      "id": "P-93.5.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Axial chirality of spiro compounds is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
       "id": "P-93.5.4.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specification of configuration by CIP stereodescriptors is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The descriptors cisoid and transoid is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic planes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of chirality centers is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
     },
     {
       "id": "P-93.5.5.3",
@@ -5744,6 +5744,18 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Definitions and general methodology is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Type 1. Inherently chiral parent fullerenes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.6.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
     },
     {
       "id": "P-93.5.6.4",
@@ -5764,10 +5776,22 @@
       "note": "Superimposition of stereogenic elements in a fullerene molecule is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
     },
     {
+      "id": "P-93.5.7.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic axes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
       "id": "P-93.5.7.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Specification of stereogenic centers is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.7.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of double bonds in unsaturated rings and ring systems is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
     },
     {
       "id": "P-93.6",
@@ -5776,40 +5800,796 @@
       "note": "Compounds Composed of Rings and Chains is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
     },
     {
-      "id": "P-63.5",
+      "id": "P-94.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+      "note": "Conformation is represented as a first-class ChemicalGraphV1 stereo element so interconvertible conformers roundtrip through public naming APIs. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
     },
     {
-      "id": "P-63.6",
+      "id": "P-94.2.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Sulfoxides and Sulfones is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+      "note": "The sp/sc/ac/ap conformation descriptors use an explicit four-atom torsion carrier and public structure/name roundtrips. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
     },
     {
-      "id": "P-63.7",
+      "id": "P-94.2.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Polyfunctional Compounds is verified for neutral acyclic O/S/Se/Te polyfunctional chalcogenol suffix names through P-63.7 graph/name APIs and public roundtrip, with partial salts routed to P-63.8.3. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+      "note": "Trigonal conformation ranking records phantom lone-pair and duplicate-atom carriers when heteroatoms or double bonds participate. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
     },
     {
-      "id": "P-63.8.1",
+      "id": "P-94.3.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Neutral salts of hydroxy compounds and their chalcogen analogues is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+      "note": "Eclipsed, staggered, gauche/skew, bisecting/eclipsing, and s-cis/s-trans descriptors parse, render, and carry section-specific graph semantics. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
     },
     {
-      "id": "P-63.8.2",
+      "id": "P-94.3.2",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Cyclic salts are named as heterocycles is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+      "note": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
     },
     {
-      "id": "P-63.8.3",
+      "id": "P-100",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Partial salts of polyols and their chalcogen is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Trivial name of a compound isolated from a natural source is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The ending ‘une’ or ‘iune’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "General guidelines for choosing a parent structure is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Structural features allowed for parent structures is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Numbering of parent structures is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Identification of individual rings is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Atomic connector, terminal segment and bond connector is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereochemical configuration of parent structures is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.2.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Semisystematic names of recommended fundamental parent structures is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Removal of skeletal atoms without affecting the number of rings is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Addition of skeletal atoms without affecting the number of rings is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Bond formation is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Bond cleavage is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Bond migration is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Removal of a terminal ring is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.3.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "General methodology is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Skeletal replacement of carbon atoms by heteroatoms is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.4.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Skeletal replacement of heteroatoms by carbon atoms is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.4.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Skeketal replacement of heteroatoms by other heteroatoms is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.4.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Indicated hydrogen is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Mancude rings and ring systems incorporated by fusion nomenclature is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Rings and ring systems incorporated by bridged fused ring nomenclature is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Rings and ring systems incorporated by spiro nomenclature is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The descriptors ‘E’ and ‘Z’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The prefix ‘all’ is used in front of stereodescriptors is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Double bonds in a parent structure modified by the prefix ‘hydro’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Additional unsaturation in a parent structure by the prefix ‘dehydro’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.6.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.7.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.7.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Modifications of principal characteristic groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.7.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Substituent groups derived from parent structures by the suffixes ‘yl’, is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.7.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Addition of rings denoting functional groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.7.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.8.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Inversion of configuration is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.8.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Racemates is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.8.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Relative configuration is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-101.8.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Carbohydrates is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Monosaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Oligosaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.1.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Polysaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Parent aldoses and ketoses with up to six carbon atoms is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Numbering parent structures is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The Fischer projection of the acyclic form is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The stereodescriptors ‘D’ and ‘L’ is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The configurational atom is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclic forms of monosaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Conformation of monosaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The Mills depiction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.3.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereodescriptors for denoting racemates and uncertain configurations is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Choice of a Parent Structure is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Aldoses is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Ketoses is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Deoxy sugars is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Amino sugars is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Thio sugars is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "O-Substitution is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Glycosides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "C-Substitution is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "N-Substitution is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Alditols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Monosaccharide carboxylic acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.5.6.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Anhydrides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Glycosyl groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Substituent groups other than glycosyl groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.7.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Disaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-102.7.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Oligosaccharides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.1.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Retained names of the ‘common’ amino acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.1.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Retained names of ‘less common’ amino acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.1.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Systematic substitutive names is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Numbering of α-amino carboxylic acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Configuration of α-amino carboxylic acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "System for denoting locants is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Names of substituent groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Derivatives formed by substitution is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Ionization of characteristic groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Acyl groups is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Esters is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Amides and other nitrogenous derivatives is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.2.8",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Alcohol, aldehydes, ketones and nitriles is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Definitions is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Names of peptides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Symbols of peptides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Indication of configuration in peptides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Replacement of residues is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Extension of the peptide chain is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Insertion of residues is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.5.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Removal of residues is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-103.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclic peptides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Definitions is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereoisomeric inositols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclitols other than inositols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Numbering on cyclitols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Derivatives of inositols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-104.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Derivatives of cyclitols other than inositols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-105.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-105.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Retained Names of Nucleosides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-105.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Substitution of nucleosides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-105.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Nomenclature when a higher priority characteristic group is present is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Retained Names is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Nucleoside Diphosphates and Triphosphates is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Nucleotides having retained names is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Analogues of nucleoside di- and polyphosphates is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Nomenclature when a higher priority characteristic group is present is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Oligonucleotides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-106.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Nucleotides with phosphorothioic acid is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Definitions is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Glycerides is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phosphatidic acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Configuration of phosphatidic acids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phosphatidylserines is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phosphatidylcholines is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phosphatidylethanolamine is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phosphatidylinositols is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Definitions is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Glycoglycerolipids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
+    },
+    {
+      "id": "P-107.4.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Glycosphingolipids is represented by the typed P-10 biochemical semantic rule layer and public graph/name roundtrip. Evidence-v2: en-109-strict-tenth-chapter-p100-p107-biochemical-127."
     }
   ]
 }
