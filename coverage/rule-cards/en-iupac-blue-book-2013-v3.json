@@ -12327,6 +12327,19 @@
       "summaryZh": "P-63.2.4 已以专属图/名称 API 覆盖中性无环系统醚名：用烷氧基前缀修饰烷烃母体，必要时保留母体位号。",
       "priorityNotes": "Systematic oxygen ethers route to P-63.2.4; S/Se/Te ether analogues route to P-63.2.5; R-O-O-R peroxide chains route to P-63.3; functional-class ether synonyms are comparison inputs and are rejected by the strict P-63.2.4 parser.",
       "conflictNotes": "Strict record cites graph/name evidence-v2 tests, locant canonicalization, functional-class synonym rejection, and chalcogen/peroxide boundary rejection."
+    },
+    {
+      "id": "en.iupac2013.p-63.2.1",
+      "section": "P-63.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The P-63.2 ether definition and general methodology are activated by public oxygen-ether and S/Se/Te ether-analogue graph/name routes, while peroxide chains remain outside P-63.2.",
+      "summaryZh": "P-63.2.1 作为醚及硫/硒/碲醚类似物的总方法规则，已通过公共结构/名称双向 trace 被 P-63.2.4 与 P-63.2.5 激活；过氧化物边界仍归 P-63.3。",
+      "priorityNotes": "P-63.2.1 is a methodology trace for P-63.2.4 oxygen ethers and P-63.2.5 chalcogen ether analogues; it must not absorb peroxide or hydroperoxide families.",
+      "conflictNotes": "Strict record resolves the prior classifier-only overclaim by requiring child-rule public roundtrip traces and a P-63.3 boundary test."
     }
   ]
 }

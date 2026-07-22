@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 228,
-  "strictEvidenceV2Missing": 38,
-  "missingAttemptRecords": 38,
+  "strictEvidenceV2Complete": 229,
+  "strictEvidenceV2Missing": 37,
+  "missingAttemptRecords": 37,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -24,7 +24,7 @@
   "missingByFamily": {
     "P-61": 17,
     "P-62": 13,
-    "P-63": 8,
+    "P-63": 7,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -590,17 +590,20 @@
     {
       "id": "P-63.2.1",
       "title": "Definitions and general methodology",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         398
       ],
-      "blockers": [
-        "Previous classifier evidence was downgraded; requires actual ether graph recognition and public name construction."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-079-strict-sixth-chapter-p63-ether-methodology-1.json::P-63.2.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families"
+      ],
+      "completionNotes": "P-63.2.1 is completed as the public methodology trace for oxygen systematic ethers and S/Se/Te ether analogues, with peroxide-chain boundary routing to P-63.3."
     },
     {
       "id": "P-63.2.2",

@@ -1984,11 +1984,16 @@ fn p63_1_5_decisions(chalcogen: P63AlcoholAnalogueChalcogen) -> Vec<RuleDecision
 }
 
 fn p63_2_4_decisions() -> Vec<RuleDecision> {
-    vec![RuleDecision {
-        rule_id: "en.iupac2013.p-63.2.4".into(),
-        source_section: "P-63.2.4".into(),
-        summary: "formed a neutral acyclic systematic ether name using an alkoxy prefix on the alkane parent".into(),
-    }]
+    vec![
+        p63_2_1_decision(
+            "recognized the graph/name as an ether governed by P-63.2 definitions and methodology",
+        ),
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.2.4".into(),
+            source_section: "P-63.2.4".into(),
+            summary: "formed a neutral acyclic systematic ether name using an alkoxy prefix on the alkane parent".into(),
+        },
+    ]
 }
 
 fn p63_2_5_decisions(chalcogen: P63EtherAnalogueChalcogen) -> Vec<RuleDecision> {
@@ -2003,11 +2008,24 @@ fn p63_2_5_decisions(chalcogen: P63EtherAnalogueChalcogen) -> Vec<RuleDecision> 
             "formed a neutral acyclic telluride as the tellurium analogue of an ether"
         }
     };
-    vec![RuleDecision {
-        rule_id: "en.iupac2013.p-63.2.5".into(),
-        source_section: "P-63.2.5".into(),
+    vec![
+        p63_2_1_decision(
+            "recognized the graph/name as a chalcogen analogue of an ether governed by P-63.2 definitions and methodology",
+        ),
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.2.5".into(),
+            source_section: "P-63.2.5".into(),
+            summary: summary.into(),
+        },
+    ]
+}
+
+pub fn p63_2_1_decision(summary: &str) -> RuleDecision {
+    RuleDecision {
+        rule_id: "en.iupac2013.p-63.2.1".into(),
+        source_section: "P-63.2.1".into(),
         summary: summary.into(),
-    }]
+    }
 }
 
 fn p63_3_decisions(candidate: P63_3Candidate) -> Vec<RuleDecision> {

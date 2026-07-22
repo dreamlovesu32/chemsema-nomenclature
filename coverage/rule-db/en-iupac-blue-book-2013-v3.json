@@ -954,24 +954,27 @@
       "section": "P-63.2.1",
       "title": "Definitions and general methodology",
       "ruleKind": "definition",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
-          "page": 398,
+          "page": 537,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:960369ada73cd5269ae724a0223a8889b9796d500b7049d4ce55bfbacff647b9"
+          "kind": "rule-card-source",
+          "textHash": "sha256:c8e5b8ac2f6144c8b4fcfeebd6f3d92ce820463d45d9d5a1de8db4c88ff5ca7c"
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::p63_2_1_decision",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_4_systematic_ether",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_5_chalcogen_ether_analogue"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_2_4_simple_systematic_ethers"
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families"
       ],
       "dependencies": [
-        "P-63.0"
+        "P-63.2.4",
+        "P-63.2.5",
+        "P-63.3.1"
       ]
     },
     {
@@ -11989,6 +11992,20 @@
         "public-name-to-structure",
         "negative-boundary",
         "graph-order-invariance",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "methodology-trace",
+        "negative-boundary",
         "evidence-v2"
       ]
     }

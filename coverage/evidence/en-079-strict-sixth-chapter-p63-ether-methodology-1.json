@@ -1,0 +1,45 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-079-strict-sixth-chapter-p63-ether-methodology-1",
+  "records": [
+    {
+      "id": "P-63.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [19],
+      "propositions": [
+        {
+          "id": "p_63_2_1.ether-definition-methodology-public-route",
+          "direction": "both",
+          "implementation": [
+            "p63_2_1_decision",
+            "name_p63_2_4_systematic_ether",
+            "name_p63_2_5_chalcogen_ether_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families"
+      ],
+      "positiveCases": [
+        "p-63.2.1-oxygen-and-chalcogen-ether-methodology-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.2.1-functional-class-ether-synonym-rejected-by-systematic-parser"
+      ],
+      "boundaryCases": [
+        "p-63.2.1-peroxide-chain-routes-to-p63.3"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

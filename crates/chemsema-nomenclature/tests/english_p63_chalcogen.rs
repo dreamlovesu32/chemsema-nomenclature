@@ -5,7 +5,7 @@ use chemsema_nomenclature::english::{
     name_p63_2_5_chalcogen_ether_analogue, name_p63_3_chalcogen_peroxide_analogue,
     name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
     name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
-    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, p63_2_1_decision,
     parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_4_systematic_ether_name,
     parse_p63_2_5_chalcogen_ether_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
@@ -78,6 +78,50 @@ fn evidence_v2_p_63_1_5_chalcogenol_analogues_use_suffix_route() {
         );
         assert_public_roundtrip_cites(section, name);
     }
+}
+
+#[test]
+fn evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families() {
+    let section = "P-63.2.1";
+    assert_eq!(p63_2_1_decision("test activation").source_section, section);
+    for name in ["methoxyethane", "2-methoxypropane"] {
+        let parsed = parse_p63_2_4_systematic_ether_name(name).unwrap();
+        assert!(
+            name_p63_2_4_systematic_ether(&parsed.graph)
+                .unwrap()
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+    for name in ["methyl ethyl sulfide", "methyl propyl selenide"] {
+        let parsed = parse_p63_2_5_chalcogen_ether_analogue_name(name).unwrap();
+        assert!(
+            name_p63_2_5_chalcogen_ether_analogue(&parsed.graph)
+                .unwrap()
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+    assert!(
+        !name_to_structure(&NameInput {
+            name: "methyl ethyl peroxide".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap()
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == section),
+        "R-O-O-R peroxide chains must route to P-63.3 rather than P-63.2.1"
+    );
+    assert!(
+        parse_p63_2_4_systematic_ether_name("ethyl methyl ether").is_err(),
+        "functional-class ether synonyms do not satisfy the strict systematic-name parser"
+    );
 }
 
 #[test]
