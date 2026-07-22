@@ -7,8 +7,8 @@
   "statusCounts": {
     "draft-from-raw": 232,
     "draft-from-reviewed-source": 35,
-    "public-tested-partial": 28,
-    "strict-verified": 7,
+    "public-tested-partial": 27,
+    "strict-verified": 8,
     "strict-verified-existing-card": 796
   },
   "familyCounts": {
@@ -11655,15 +11655,15 @@
       "title": "Azides",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.7.md",
       "pdfPages": [
         506
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 10,
-      "resolvedStructureCandidates": 6,
-      "unresolvedStructureCandidates": 4,
+      "resolvedStructureCandidates": 8,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         506
       ],

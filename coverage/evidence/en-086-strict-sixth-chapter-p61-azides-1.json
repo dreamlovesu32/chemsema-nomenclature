@@ -1,0 +1,61 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-086-strict-sixth-chapter-p61-azides-1",
+  "records": [
+    {
+      "id": "P-61.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        506
+      ],
+      "propositions": [
+        {
+          "id": "p61.7.azido-prefix-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name"
+          ]
+        },
+        {
+          "id": "p61.7.functional-class-azide-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_prefix_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_prefix_structure_to_name_is_atom_and_bond_order_invariant"
+      ],
+      "positiveCases": [
+        "azidomethane",
+        "azidobenzene",
+        "(2-azidoethyl)benzene",
+        "3-azidonaphthalene-2-sulfonic-acid"
+      ],
+      "negativeCases": [
+        "2-phenylethyl-azide",
+        "phenethyl-azide",
+        "methyl-azide-functional-class"
+      ],
+      "boundaryCases": [
+        "canonical-locants-for-alkyl-azides",
+        "storage-order-invariant-source-special-azido-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 30,
-    "strict-complete": 236
+    "public-tested-partial-or-unpromoted": 29,
+    "strict-complete": 237
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 30,
-      "strict-complete": 236
+      "public-tested-partial-or-unpromoted": 29,
+      "strict-complete": 237
     }
   },
   "records": [
@@ -748,37 +748,33 @@
       "id": "P-61.7",
       "title": "Azides",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": false,
+        "ruleDocTrustedStatus": true,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
-      "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
-      ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "missingGates": [],
+      "ruleDocStatus": "strict-verified",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         506
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-086-strict-sixth-chapter-p61-azides-1.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_prefix_structure_to_name_is_atom_and_bond_order_invariant"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [

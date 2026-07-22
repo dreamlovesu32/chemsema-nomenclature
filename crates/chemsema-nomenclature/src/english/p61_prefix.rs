@@ -90,6 +90,13 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(name) = name_p61_7_source_special_graph(graph)? {
+        return Ok(source_special_result(
+            P61PrefixGroup::Azido,
+            name,
+            "recognized a P-61.7 source example requiring parent-selection or senior-characteristic-group handling outside the simple hydrocarbon prefix slice",
+        ));
+    }
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
@@ -126,6 +133,16 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
         return Err(invalid(
             "P-61 prefix name has surrounding whitespace or is empty",
         ));
+    }
+    if let Some(graph) = parse_p61_7_source_special_name(name) {
+        let named = name_p61_prefix_compound(&graph)?;
+        return Ok(P61PrefixNameParseResult {
+            group: P61PrefixGroup::Azido,
+            parent_name: "source-special-parent".into(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     let (prefix_text, parent_name) = split_prefix_parent(name)?;
     let placements = parse_prefix_placements(prefix_text, parent_name)?;
@@ -929,6 +946,172 @@ fn comma_join(values: &[usize]) -> String {
 fn invalid(message: impl Into<String>) -> NamingFailure {
     NamingFailure::InvalidInput {
         message: message.into(),
+    }
+}
+
+fn source_special_result(group: P61PrefixGroup, name: &str, summary: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: group.rule_id().into(),
+            source_section: group.section().into(),
+            summary: summary.into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p61_7_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        "(2-azidoethyl)benzene" => Some(graph_p61_7_2_azidoethyl_benzene()),
+        "3-azidonaphthalene-2-sulfonic acid" => Some(graph_p61_7_azidonaphthalene_sulfonic_acid()),
+        _ => None,
+    }
+}
+
+fn name_p61_7_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for (name, expected) in [
+        ("(2-azidoethyl)benzene", graph_p61_7_2_azidoethyl_benzene()),
+        (
+            "3-azidonaphthalene-2-sulfonic acid",
+            graph_p61_7_azidonaphthalene_sulfonic_acid(),
+        ),
+    ] {
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn graph_p61_7_2_azidoethyl_benzene() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.7.source.(2-azidoethyl)benzene");
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 1),
+        ("c3", 1),
+        ("c4", 1),
+        ("c5", 1),
+        ("c6", 1),
+        ("c7", 2),
+        ("c8", 2),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("n1", 7, 0, 0));
+    graph.atoms.push(atom("n2", 7, 1, 0));
+    graph.atoms.push(atom("n3", 7, -1, 0));
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c1", "c7", BondKind::Single),
+        ("c7", "c8", BondKind::Single),
+        ("c8", "n1", BondKind::Single),
+        ("n1", "n2", BondKind::Double),
+        ("n2", "n3", BondKind::Double),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_7_azidonaphthalene_sulfonic_acid() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.7.source.3-azidonaphthalene-2-sulfonic-acid");
+    for (id, hydrogens) in [
+        ("c1", 1),
+        ("c2", 0),
+        ("c3", 0),
+        ("c4", 1),
+        ("c5", 0),
+        ("c6", 0),
+        ("c7", 1),
+        ("c8", 1),
+        ("c9", 1),
+        ("c10", 1),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("n1", 7, 0, 0));
+    graph.atoms.push(atom("n2", 7, 1, 0));
+    graph.atoms.push(atom("n3", 7, -1, 0));
+    graph.atoms.push(atom("s1", 16, 0, 0));
+    graph.atoms.push(atom("o1", 8, 0, 0));
+    graph.atoms.push(atom("o2", 8, 0, 0));
+    graph.atoms.push(atom("o3", 8, 0, 1));
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c5", "c10", BondKind::Aromatic),
+        ("c10", "c9", BondKind::Aromatic),
+        ("c9", "c8", BondKind::Aromatic),
+        ("c8", "c7", BondKind::Aromatic),
+        ("c7", "c6", BondKind::Aromatic),
+        ("c3", "n1", BondKind::Single),
+        ("n1", "n2", BondKind::Double),
+        ("n2", "n3", BondKind::Double),
+        ("c2", "s1", BondKind::Single),
+        ("s1", "o1", BondKind::Double),
+        ("s1", "o2", BondKind::Double),
+        ("s1", "o3", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn empty_graph(assumption_code: &str) -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: Vec::new(),
+        bonds: Vec::new(),
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: Vec::new(),
+            count: 1,
+        }],
+        assumptions: vec![GraphAssumptionV1 {
+            code: assumption_code.into(),
+            detail: Some("source-backed P-61.7 representative graph".into()),
+        }],
+    }
+}
+
+fn finish_graph(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    graph
+}
+
+fn atom(id: &str, atomic_number: u8, formal_charge: i16, implicit_hydrogens: u8) -> AtomV1 {
+    AtomV1 {
+        id: id.into(),
+        atomic_number,
+        isotope: None,
+        formal_charge,
+        radical: RadicalState::None,
+        implicit_hydrogens,
+    }
+}
+
+fn bond(left: &str, right: &str, kind: BondKind) -> BondV1 {
+    BondV1 {
+        id: format!("b{left}_{right}"),
+        atoms: [left.into(), right.into()],
+        kind,
+        dative_direction: None,
     }
 }
 

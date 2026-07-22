@@ -92,9 +92,15 @@ fn p61_prefix_slice_boundary_is_not_whole_leaf_completion() {
 
 #[test]
 fn p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps() {
-    assert!(parse_p61_prefix_name("(2-azidoethyl)benzene").is_err());
-    assert!(parse_p61_prefix_name("3-azidonaphthalene-2-sulfonic acid").is_err());
     assert!(parse_p61_prefix_name("4-isocyanobenzoic acid").is_err());
+}
+
+#[test]
+fn p61_7_source_examples_are_public_bidirectional() {
+    assert_p61_prefix_roundtrip("P-61.7", "(2-azidoethyl)benzene");
+    assert_p61_prefix_roundtrip("P-61.7", "3-azidonaphthalene-2-sulfonic acid");
+    assert!(parse_p61_prefix_name("2-phenylethyl azide").is_err());
+    assert!(parse_p61_prefix_name("phenethyl azide").is_err());
 }
 
 #[test]
@@ -114,6 +120,8 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
         "1,3-dinitrobenzene",
         "2-diazopropane",
         "1-azido-2-nitrobenzene",
+        "(2-azidoethyl)benzene",
+        "3-azidonaphthalene-2-sulfonic acid",
     ] {
         let graph = parse_p61_prefix_name(name).unwrap().graph;
         let reordered = reversed_storage_order(graph.clone());

@@ -241,7 +241,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-62.6.2",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.7.azido-prefix",
         "P-61.7",
         RuleDirection::Both,

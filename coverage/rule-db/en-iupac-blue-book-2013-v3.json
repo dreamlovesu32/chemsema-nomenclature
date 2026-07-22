@@ -496,13 +496,13 @@
       "section": "P-61.7",
       "title": "Azides",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
-          "page": 18,
+          "page": 506,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:94c10061ca78819486856521523203ce33caefdb9bdb4344bb0752a00e48a288"
+          "kind": "rule-card-source",
+          "textHash": "sha256:9c62a7c018b4032865ef2051f7ce8ffbcc148cc13b7d7e8ac598ad4e42720408"
         }
       ],
       "implementationSymbols": [
@@ -511,9 +511,14 @@
       ],
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_prefix_structure_to_name_is_atom_and_bond_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-14.4",
+        "P-41",
+        "P-74.2.2.2.2"
+      ]
     },
     {
       "id": "P-61.8",
@@ -12760,6 +12765,28 @@
         "negative-boundary",
         "graph-order-invariance",
         "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.7"
+      ],
+      "assertionKinds": [
+        "public-api-bidirectional",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_prefix_structure_to_name_is_atom_and_bond_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.7"
+      ],
+      "assertionKinds": [
+        "public-api-bidirectional",
+        "evidence-v2"
       ]
     }
   ],

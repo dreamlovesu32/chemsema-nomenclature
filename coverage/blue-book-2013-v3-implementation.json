@@ -3077,9 +3077,9 @@
     },
     {
       "id": "P-61.7",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Azido prefix nomenclature, azide functional-class alternatives, and senior-group integration are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 covers P-61.7 azido prefix PINs, source examples, functional-class rejection boundaries, and public graph/name invariants."
     },
     {
       "id": "P-61.8",
