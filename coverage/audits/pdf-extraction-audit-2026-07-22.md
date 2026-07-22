@@ -1,9 +1,9 @@
-# PDF extraction audit — 2026-07-22
+# PDF extraction audit - 2026-07-22
 
 This audit was generated after rerunning the Blue Book source extractor with
 multi-candidate detection enabled.
 
-## Result
+## Current result
 
 - Leaf sections audited: 1098
 - Clean single-candidate raw extracts: 331
@@ -11,12 +11,27 @@ multi-candidate detection enabled.
   - Ambiguous heading candidates: 762
   - Implicit-parent candidates: 5
   - Missing: 0
-- Rule-doc suspicious records from historical generated cards: 794
-- Strict rule-doc cards with suspicious/unreviewed extraction metadata: 575
+- Rule-doc suspicious records from historical generated cards after review overrides: 700
+- Strict rule-doc cards still suspicious/unreviewed after review overrides: 481
+- Review overrides applied: 94
 
 Machine-readable full report:
 
 - `coverage/audits/pdf-extraction-audit-2026-07-22.json`
+
+Review batch records:
+
+- `coverage/audits/pdf-extraction-review-2026-07-22-batch-001.json`
+- `coverage/audits/pdf-extraction-review-2026-07-22-batch-001.md`
+
+## Batch 001 review result
+
+- Requested records: 100
+- Auto-verified: 94
+- Needs manual page review: 6
+
+The six non-cleared records remain visible in the strict-unreviewed list. They
+were not silently accepted.
 
 ## Manifest suspicious records by chapter
 
@@ -33,7 +48,7 @@ Machine-readable full report:
 | P-09 | 69 |
 | P-10 | 86 |
 
-## Strict-unreviewed hotspots by section prefix
+## Remaining strict-unreviewed hotspots by section prefix
 
 | Prefix | Count |
 |---|---:|
@@ -42,16 +57,16 @@ Machine-readable full report:
 | P-66 | 40 |
 | P-25 | 34 |
 | P-44 | 28 |
-| P-24 | 25 |
 | P-67 | 25 |
-| P-16 | 23 |
-| P-15 | 20 |
+| P-24 | 24 |
 | P-29 | 16 |
 | P-31 | 16 |
 | P-72 | 15 |
 | P-73 | 15 |
-| P-14 | 14 |
 | P-71 | 14 |
+| P-27 | 12 |
+| P-26 | 10 |
+| P-45 | 10 |
 
 ## Interpretation
 
@@ -65,12 +80,11 @@ The new policy is:
 - Multiple heading candidates are `raw-suspicious`.
 - Suspicious raw extraction cannot support strict rule promotion.
 - A strict card must be backed by reviewed source pages (`raw-verified`,
-  `rule-ready`, or equivalent manual status), or the strict source claim must be
-  repaired before further implementation work.
+  `rule-ready`, `manual-verified`, or `auto-verified` review override), or the
+  strict source claim must be repaired before further implementation work.
 
 ## Next recommended remediation
 
-Do not continue large chapter implementation against old generated rule docs.
-First run focused repair batches over the strict-unreviewed list in the JSON
-report, prioritizing page jumps, appendix/table-region hits, and high-count
-prefixes such as P-65, P-68, and P-66.
+Continue review batches over the remaining strict-unreviewed list in the JSON
+report. Prioritize high-count prefixes such as P-65, P-68, and P-66, plus any
+records whose old pages jump far from the selected body page.

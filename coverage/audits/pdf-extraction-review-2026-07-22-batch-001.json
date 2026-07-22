@@ -1,0 +1,2138 @@
+{
+  "schema": "chemsema-nomenclature/pdf-extraction-review-batch/1",
+  "id": "pdf-extraction-review-2026-07-22-batch-001",
+  "generatedAt": "2026-07-22",
+  "method": "automatic conservative body-heading review against current extractor candidateHeadings",
+  "start": 0,
+  "requestedCount": 100,
+  "statusCounts": {
+    "auto-verified": 94,
+    "needs-manual-page-review": 6
+  },
+  "records": [
+    {
+      "section": "P-10",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        90,
+        91,
+        92
+      ],
+      "selectedPages": [
+        48
+      ],
+      "candidateCount": 18,
+      "selectedHeadingLine": "P-10 INTRODUCTION For nomenclature purposes, a structure containing at least one carbon atom is considered to be an organic compound and can be named using the principles of organic nomenclature, such as substitutive or replacement nomencla",
+      "selectedCharCount": 3053,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-11",
+      "title": "Scope of nomenclature for organic compounds",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        48,
+        49
+      ],
+      "selectedPages": [
+        48,
+        49
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-11 SCOPE OF NOMENCLATURE FOR ORGANIC COMPOUNDS For nomenclature purposes we consider all compounds containing carbon as the principal element to be organic compounds as qualified above (see P-10). Oxygen, hydrogen, and nitrogen are the th",
+      "selectedCharCount": 3061,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-12.1",
+      "title": "Preferred IUPAC Names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        49,
+        50,
+        51
+      ],
+      "selectedPages": [
+        49,
+        50,
+        51
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-12.1 PREFERRED IUPAC NAMES Preferred IUPAC names are names for structures or structural components that are preferred among two or more names for the same structure generated from two or more recommended IUPAC rules for organic compounds",
+      "selectedCharCount": 6630,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-12.2",
+      "title": "Preselected Names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "selectedPages": [
+        53
+      ],
+      "candidateCount": 107,
+      "selectedHeadingLine": "P-12.2 PRESELECTED NAMES Preselected names are names for structures or structural components chosen among two or more names for noncarbon-containing (inorganic) parents to be used as the basis for preferred IUPAC names for organic derivativ",
+      "selectedCharCount": 1806,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-12.3",
+      "title": "Retained Names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        50,
+        51
+      ],
+      "selectedPages": [
+        53
+      ],
+      "candidateCount": 5,
+      "selectedHeadingLine": "P-12.3 RETAINED NAMES Retained names are traditional or common, well-established names that may be either preferred IUPAC names, such as naphthalene, pyridine, and acetic acid; or preselected names, such as hydrazine and hydroxylamine; or a",
+      "selectedCharCount": 314,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-12.4",
+      "title": "Methodology",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        53
+      ],
+      "selectedPages": [
+        53
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-12.4 METHODOLOGY In this book, names of parent structures, characteristic groups and their prefixes, and organic compounds are systematically identified as preferred IUPAC names, prefixes, and suffixes; or as preselected names, prefixes,",
+      "selectedCharCount": 567,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-13.1",
+      "title": "The Substitutive Operation",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        51,
+        52,
+        53
+      ],
+      "selectedPages": [
+        54
+      ],
+      "candidateCount": 11,
+      "selectedHeadingLine": "P-13.1 The substitutive operation P-13.2 The replacement operation P-13.3 The additive operation P-13.4 The subtractive operation P-13.5 The conjunctive operation P-13.6 The multiplicative operation P-13.7 The fusion operation P-13.8 Operat",
+      "selectedCharCount": 227,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-13.2",
+      "title": "The Replacement Operation",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        54,
+        55,
+        56
+      ],
+      "selectedPages": [
+        54,
+        55,
+        56
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-13.2 THE REPLACEMENT OPERATION P-13.2.1 The replacement operation involves the exchange of one group of atoms or a single nonhydrogen atom for another. This can be expressed in several ways, as shown in the following subsections. P-13.2.1",
+      "selectedCharCount": 3473,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-13.5.2",
+      "title": "By juxtaposition of component names (conjunctive nomenclature)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        51,
+        52,
+        53
+      ],
+      "selectedPages": [
+        60,
+        61
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-13.5.2 By juxtaposition of component names (conjunctive nomenclature) This method is used by Chemical Abstracts Service. It is not recommended for constructing preferred IUPAC names; substitutive nomenclature is the recommended operation",
+      "selectedCharCount": 1059,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-13.5.3",
+      "title": "Ring formation",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        965,
+        966
+      ],
+      "selectedPages": [
+        61
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-13.5.3 Ring formation The formation of a ring by means of a direct link between any two atoms of a parent structure with loss of one hydrogen atom from each is indicated by the prefix ‘cyclo’. Examples: CH3-CH2-CH3   propane (PIN)  cyclop",
+      "selectedCharCount": 401,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-13.6",
+      "title": "The Multiplicative Operation",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        61,
+        62
+      ],
+      "selectedPages": [
+        61,
+        62
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-13.6 THE MULTIPLICATIVE OPERATION This operation allows the expression of multiple occurrences of parent structures connected by a symmetrical multivalent structure. P-13.6.1 In substitutive nomenclature the multiplicative operation is us",
+      "selectedCharCount": 1303,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-13.7",
+      "title": "The Fusion Operation",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        62
+      ],
+      "selectedPages": [
+        62
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-13.7 THE FUSION OPERATION The fusion operation involves the union of two rings or ring systems so that atoms or atoms and bonds are common to each. Spiro systems have one atom in common; fused ring systems have both atoms and bonds in com",
+      "selectedCharCount": 445,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.0",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        64
+      ],
+      "selectedPages": [
+        64
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-14.0 INTRODUCTION Rules described in this section are of general application for naming types of compounds and individual compounds. They must be closely followed to construct preferred IUPAC names as well as names for general use. P-14.1",
+      "selectedCharCount": 234,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.1.3",
+      "title": "Nonstandard bonding numbers (λ-convention)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        108,
+        109
+      ],
+      "selectedPages": [
+        65
+      ],
+      "candidateCount": 5,
+      "selectedHeadingLine": "P-14.1.3 Nonstandard bonding numbers A nonstandard bonding number of a neutral skeletal atom of a parent hydride is indicated by the symbol ‘λn’, cited in conjunction with an appropriate locant. Note that the ‘n’ in the symbol ‘λn’ is itali",
+      "selectedCharCount": 544,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.2.2",
+      "title": "Numerical terms for compound or complex features",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        88,
+        89,
+        90
+      ],
+      "selectedPages": [
+        66
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-14.2.2 Numerical terms for compound or complex features Multiplicative prefixes for compound or complex entities, such as substituted substituents, are formed by adding the ending ‘kis’ to the basic multiplicative prefix ending in ‘a’, ‘t",
+      "selectedCharCount": 463,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.2.3",
+      "title": "Multiplicative prefixes for naming assemblies of identical units",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        291,
+        292,
+        293
+      ],
+      "selectedPages": [
+        66
+      ],
+      "candidateCount": 6,
+      "selectedHeadingLine": "P-14.2.3 Multiplicative prefixes for naming assemblies of identical units The traditional prefixes used to denote the number of repeated identical units in unbranched ring assemblies (see P-28) are as follows: 2 bi   5 quinque   8 octi 3 te",
+      "selectedCharCount": 529,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.3.1",
+      "title": "Types of locants",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        292,
+        293
+      ],
+      "selectedPages": [
+        66
+      ],
+      "candidateCount": 5,
+      "selectedHeadingLine": "P-14.3.1 Types of locants Traditional types of locants are arabic numbers, for example, 1, 2, 3; primed locants, for example, 1′, 1′′′, 2′′; locants including a lower case Roman letter, for example, 3a, 3b; italicized Roman letters, for exa",
+      "selectedCharCount": 2178,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.3.2",
+      "title": "Position of locants",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        89,
+        90
+      ],
+      "selectedPages": [
+        66,
+        67
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-14.3.2 Position of locants Locants (numerals and/or letters) are placed immediately before that part of the name to which they relate, except in the case of the traditional contracted names when locants are placed at the front of their na",
+      "selectedCharCount": 438,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.3.4",
+      "title": "Omission of locants",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "selectedPages": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-14.3.4 Omission of locants The practice of omitting locants when there is no ambiguity is widespread. However, for absolute clarity in preferred IUPAC names it is necessary to be prescriptive about when omission of locants is permissible.",
+      "selectedCharCount": 5054,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.3.5",
+      "title": "Lowest set of locants",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        246,
+        247,
+        248,
+        249
+      ],
+      "selectedPages": [
+        71
+      ],
+      "candidateCount": 13,
+      "selectedHeadingLine": "P-14.3.5 Lowest set of locants The lowest set of locants is defined as the set that, when compared term by term with other locant sets, each cited in order of increasing value, has the lowest term at the first point of difference; for examp",
+      "selectedCharCount": 1263,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.4",
+      "title": "Numbering",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "selectedPages": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "candidateCount": 42,
+      "selectedHeadingLine": "P-14.4 NUMBERING When several structural features appear in cyclic and acyclic compounds, low locants are assigned to them in the following decreasing order of seniority: Two important changes have been made to the 1979 recommendations (ref",
+      "selectedCharCount": 6069,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.6",
+      "title": "Nonalphanumerical Order",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        79,
+        80
+      ],
+      "selectedPages": [
+        79,
+        80
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-14.6 NONALPHANUMERICAL ORDER Alphanumerical ordering resolves practically all of the ordering problems for organic names. However, there are the occasional names in which the alphanumerical character numberings are identical. In such case",
+      "selectedCharCount": 2280,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.7.1",
+      "title": "Indicated hydrogen",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "selectedPages": [
+        80
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-14.7.1 Indicated hydrogen. Under certain circumstances it is necessary to indicate in the name of a mancude ring or ring system, i.e., one that contains the maximum number of noncumulative double bonds, one or more positions where no mult",
+      "selectedCharCount": 1293,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.7.2",
+      "title": "‘Added indicated hydrogen’",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        80,
+        81
+      ],
+      "selectedPages": [
+        80,
+        81
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-14.7.2 ‘Added indicated hydrogen’. A second type of indicated hydrogen is called ‘added indicated hydrogen’. It describes hydrogen atoms added to a specified structure as the consequence of the addition of a suffix describing a structural",
+      "selectedCharCount": 1529,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.8.1",
+      "title": "Organic adducts",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        81,
+        82,
+        83
+      ],
+      "selectedPages": [
+        81,
+        82,
+        83
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-14.8.1 Organic adducts An adduct is a chemical species, each molecular entity of which is formed by direct combination of separate molecular entities in such a way that there may be a change of connectivity but no loss of atoms from any o",
+      "selectedCharCount": 4138,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-14.8.2",
+      "title": "Mixed organic – inorganic adducts",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        83,
+        84
+      ],
+      "selectedPages": [
+        83,
+        84
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-14.8.2 Mixed organic – inorganic adducts Formulas for mixed adducts composed of organic and inorganic chemical species are written in the following order: organic components in order as described in P-14.8.1, inorganic components in order",
+      "selectedCharCount": 1610,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.0",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        84,
+        85
+      ],
+      "selectedPages": [
+        84,
+        85
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.0 INTRODUCTION ‘Nomenclature’, in chemistry, is a system by which names are formed using various nomenclatural operations in accordance with a set of principles, rules, and conventions. There are fundamentally two types of nomenclature",
+      "selectedCharCount": 4101,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.1.1",
+      "title": "Parent hydrides",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        88,
+        89,
+        90
+      ],
+      "selectedPages": [
+        85
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-15.1.1 Parent hydrides Parent hydrides are unbranched acyclic, cyclic structures, or acyclic/cyclic structures to which only hydrogen atoms are attached. They may have retained names as described in Chapters P-2 and P-3, semisystematic na",
+      "selectedCharCount": 424,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.1.2",
+      "title": "Functional parent compounds",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "selectedPages": [
+        86
+      ],
+      "candidateCount": 6,
+      "selectedHeadingLine": "P-15.1.2 Functional parent compounds P-15.1.2.1 Functional parent compounds used in systematic organic nomenclature are structures having retained names that imply the presence of at least one characteristic group and which have one or more",
+      "selectedCharCount": 855,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.1.3",
+      "title": "Suffixes",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        401,
+        402,
+        403,
+        404
+      ],
+      "selectedPages": [
+        86
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.1.3 Suffixes (see also P-33) There are, in general, two kinds of suffixes, functional suffixes and cumulative suffixes. (1) Functional suffixes are generally simple suffixes used for describing characteristic groups that express classe",
+      "selectedCharCount": 1214,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.1.5",
+      "title": "Prefixes and their order in names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        87
+      ],
+      "selectedPages": [
+        87
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.1.5 Prefixes and their order in names There are two kinds of prefixes, nondetachable and detachable. Nondetachable prefixes describe structural modifications to the parent structure creating new parent structures, for example, replacem",
+      "selectedCharCount": 3607,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.1.8",
+      "title": "Substitution rules for parent structures with retained names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        90,
+        91,
+        92
+      ],
+      "selectedPages": [
+        90,
+        91,
+        92
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-15.1.8 Substitution rules for parent structures with retained names The following rules describe the substitutability of parent structures having retained names found in P-22.1.2, P-22.1.3, Tables 2.2, 2.3, 2.7, 2.8, Tables 3.1, 3.2, and",
+      "selectedCharCount": 4859,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.2.1",
+      "title": "Functional class nomenclature using substituent group names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        93,
+        94
+      ],
+      "selectedPages": [
+        93,
+        94
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.2.1 Functional class nomenclature using substituent group names P-15.2.1.1 Functional class names are formed by expressing the functional class name of the compound as one word and the remainder of the molecule as a monovalent group na",
+      "selectedCharCount": 1614,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.2.2",
+      "title": "Functional class nomenclature using functional modifiers",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        94
+      ],
+      "selectedPages": [
+        94
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.2.2 Functional class nomenclature using functional modifiers Many derivatives of principal characteristic groups or functional parent compounds (see P-34) may be named by modifiers consisting of one or more separate words placed after",
+      "selectedCharCount": 1448,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.2.3",
+      "title": "Seniority of functional classes",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        94,
+        95
+      ],
+      "selectedPages": [
+        94,
+        95
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.2.3 Seniority of functional classes. When two classes are present and both named by functional class nomenclature, the senior class must be chosen in accordance with the seniority order of classes (see P-41). The relevant order for pre",
+      "selectedCharCount": 934,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.2.4",
+      "title": "Polyfunctional compounds",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        95
+      ],
+      "selectedPages": [
+        95
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.2.4 Polyfunctional compounds Functional class names for polyfunctional compounds are not recommended. Substitutive nomenclature is preferred. HO-CH2-CH2-CO-CH3  4-hydroxybutan-2-one (PIN; substitutive name)  2-hydroxyethyl methyl keton",
+      "selectedCharCount": 266,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.3.0",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        95,
+        96
+      ],
+      "selectedPages": [
+        95,
+        96
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-15.3.0 Introduction Multiplicative nomenclature is used to name assemblies of identical parent structures. There are two subsets of multiplicative nomenclature: (1) A subset of substitutive nomenclature in which the identical structural u",
+      "selectedCharCount": 2582,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.3.1",
+      "title": "General methodology",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "selectedPages": [
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-15.3.1 General methodology P-15.3.1.1 Identical parent structures  P-15.3.1.2 Multiplicative substituent groups P-15.3.1.3 Multiplicative name formation P-15.3.1.1 Identical structural units There are four types of identical parent struct",
+      "selectedCharCount": 8584,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.3.2",
+      "title": "Construction of multiplicative names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "selectedPages": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-15.3.2 Construction of multiplicative names P-15.3.2.1 Assemblies of identical structural units (see P-15.3.1.1)  P-15.3.2.2 Locants for nitrogen atoms in identical structural units  P-15.3.2.3 Use of multiplicative prefixes ‘bis’, ‘tris’",
+      "selectedCharCount": 10285,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.3.3",
+      "title": "Identical structural units linked by unsymmetrical multiplicative groups",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "selected candidate did not satisfy conservative body-heading checks",
+      "oldPages": [
+        105,
+        106
+      ],
+      "selectedPages": [
+        95
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.3.3 Identical structural units linked by unsymmetrical multiplicative groups P-15.3.4 Limitations of multiplicative nomenclature P-15.3.0 Introduction Multiplicative nomenclature is used to name assemblies of identical parent structure",
+      "selectedCharCount": 82,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.3.4",
+      "title": "Limitations of multiplicative nomenclature",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        106,
+        107
+      ],
+      "selectedPages": [
+        106,
+        107
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.3.4 Limitations of multiplicative nomenclature Multiplicative nomenclature is not used in the following circumstances. When multiplicative nomenclature is not possible, substitutive nomenclature is used to generate preferred IUPAC name",
+      "selectedCharCount": 2749,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.4.3",
+      "title": "Skeletal replacement (‘a’) nomenclature for acyclic parent hydrides",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        109,
+        110,
+        111
+      ],
+      "selectedPages": [
+        109,
+        110,
+        111
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-15.4.3 Skeletal replacement (‘a’) nomenclature for acyclic parent hydrides P-15.4.3.1 Skeletal replacement names are formed by placing skeletal replacement (‘a’) prefixes in front of the name of the unbranched parent structure in accord w",
+      "selectedCharCount": 3362,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.5.1",
+      "title": "Definition",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        111
+      ],
+      "selectedPages": [
+        111
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.5.1 Definition Functional replacement nomenclature is a method by which oxygen atoms of characteristic groups and in functional parent compounds are replaced by halogen, chalcogen, and/or nitrogen atoms. P-15.5.2 General methodology Th",
+      "selectedCharCount": 209,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.5.2",
+      "title": "General methodology",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "selectedPages": [
+        111
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-15.5.2 General methodology The replacement of oxygen atoms or hydroxy groups by other atoms or groups can be described by nondetachable prefixes attached to, or infixes inserted into, names of characteristic groups, parent hydrides and fu",
+      "selectedCharCount": 1057,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.5.3",
+      "title": "Scope of functional replacement nomenclature",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        111,
+        112,
+        113
+      ],
+      "selectedPages": [
+        111,
+        112,
+        113
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.5.3 Scope of functional replacement nomenclature Prefixes and infixes given in Table 1.6 are used in accordance with specific rules describing replacement in: P-15.5.3.1 Replacement in heterocyclic parent hydrides P-15.5.3.2 Replacemen",
+      "selectedCharCount": 4813,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-15.6.2",
+      "title": "Limitations of conjunctive nomenclature",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        116,
+        117
+      ],
+      "selectedPages": [
+        116,
+        117
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.6.2 Limitations of conjunctive nomenclature  Conjunctive nomenclature is not used when: (a) a double bond links the acyclic component to the ring system; (b) a double bond or a heteroatom is present in the side chain; (c) two identical",
+      "selectedCharCount": 977,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.0",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        118
+      ],
+      "selectedPages": [
+        118
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.0\tINTRODUCTION Names\tare\twritten\tin\taccordance\twith\ta\tsymbolism\tspecific\tto\tthe\tnomenclature\tof\torganic\tcompounds\tin\torder\tto\t avoid\t ambiguity\t and\t to\t establish\t an\t unequivocal\t relationship\t between\t a\t name\t and\t the\t correspondi",
+      "selectedCharCount": 977,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.1",
+      "title": "Spelling",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        118
+      ],
+      "selectedPages": [
+        118
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.1\tSPELLING\tThe\t spelling\t of\t elements\t is\t that\t given\t in\t the\t IUPAC\tNomenclature\t of\t Inorganic\t Chemistry\t(ref.\t 12,\t Table\t I,\t\tpp.\t248-249),\tfor\texample,\tsulfur\tnot\tsulphur,\taluminium\tnot\taluminum,\tand\tcaesium\tnot\tcesium.\tP-16.2",
+      "selectedCharCount": 234,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.2.1",
+      "title": "Commas",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        118
+      ],
+      "selectedPages": [
+        118
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.2.1\tCommas\tare\tused: (a)\tto\tseparate\tlocants,\tnumerals,\tor\titalicized\tletters;\tExamples:\t 1,2-dibromoethane\t(PIN,\tP-61.3.1)\tN,N-diethylfuran-2-carboxamide\t(PIN,\tP-66.1.1.3.1.1)\t(b)\t to\t separate\t numbers,\t as\t well\t as\t italicized\t let",
+      "selectedCharCount": 119,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.2.2",
+      "title": "Full stops",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        118
+      ],
+      "selectedPages": [
+        118
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.2.2\tFull\tstops Full\t stops\t are\t used\t to\t separate\t numbers\t that\t denote\t lengths\t of\t bridges\t in\t polyalicyclic\t names\t constructed\taccording\t to\t the\t von\t Baeyer\t system\t (see\tP-23.2.5.1)\t and\t of\t chain\t lengths\t between\t spiro",
+      "selectedCharCount": 330,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.2.3",
+      "title": "Colons and semicolons",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        118,
+        119
+      ],
+      "selectedPages": [
+        118,
+        119
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.2.3\tColons\tand\tsemicolons Colons\tseparate\trelated\tsets\tof\tlocants;\tif\ta\thigher\tlevel\tof\tseparation\tis\trequired,\tsemicolons\tare\tused.\tExamples:",
+      "selectedCharCount": 300,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.2.4",
+      "title": "Hyphens",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        119
+      ],
+      "selectedPages": [
+        119
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.2.4\tHyphens P-16.2.4.1\tHyphens\tare\tused\tin\tsubstitutive\tnames:\t(a)\tto\tseparate\tlocants\tfrom\twords\tor\tword\tfragments;\tExample:\t 2-chloro-2-methylpropane\t(PIN,\tP-61.3.1)\t(b)\tafter\tparentheses,\tif\tthe\tclosing\tparenthesis\tis\tfollowed\tby\ta",
+      "selectedCharCount": 163,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.2.5",
+      "title": "Spaces",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        119
+      ],
+      "selectedPages": [
+        119
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.2.5\tSpaces\tare\ta\tvery\timportant\ttype\tof\tpunctuation\tfor\tmany\tkinds\tof\tnames\tin\tthe\tEnglish\tlanguage.\tIf\ta\tspace\tis\trequired\tin\ta\tname,\tit\tmust\tbe\tused.\tOn\tthe\tother\thand,\tthe\tuse\tof\tspaces\twhere\tthey\tare\tnot\trequired,\tfor\texample,\tin\ts",
+      "selectedCharCount": 511,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.3.2",
+      "title": "General methodology",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        124
+      ],
+      "selectedPages": [
+        120
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.3.2\tGeneral\tmethodology.\tThe\t general\t method\t to\t best\t determine\t whether\t ‘di’,\t ‘tri’,\t etc.\t or\t ‘bis’,\t ‘tris’,\t etc.\t should\t be\t used\t involves\t the\tfollowing\tsteps,\tnot\tnecessarily\tin\tthe\torder\tgiven:\t(a)\t determine\t whether",
+      "selectedCharCount": 1075,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.3.3",
+      "title": "The basic numerical prefixes ‘di’, ‘tri’, ‘tetra’, etc",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        88,
+        89,
+        90
+      ],
+      "selectedPages": [
+        120,
+        121
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-16.3.3\tThe\tbasic\tnumerical\tprefixes\t‘di’,\t‘tri’,\t‘tetra’,\tetc.\tare\tused\tto\tindicate\ta\tmultiplicity\tof: (a)\tfunctional\tand\tcumulative\tsuffixes,\tbasic\tor\tmodified\tby\tfunctional\treplacement,\twith\tthe\texception\tof\t‘thioic\tacid’\tand\t‘dithioic\t",
+      "selectedCharCount": 1694,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.3.4",
+      "title": "Parentheses (round brackets)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        103,
+        104,
+        105
+      ],
+      "selectedPages": [
+        121,
+        122
+      ],
+      "candidateCount": 8,
+      "selectedHeadingLine": "P-16.3.4\tParentheses\t(round\tbrackets)\t(see\tP-16.6.1)\tare\tused\tto\tenclose\tmultiplied\tcomponents\tthat\tare: (a)\tsimple\tsubstituent\tprefixes\thaving\tlocants;\tExamples:\t di(propan-2-yl)\t(preferred\tprefix;\tsee\tP-61.2.3)\ttetra(naphthalen-2-yl)\t(pre",
+      "selectedCharCount": 1733,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.3.5",
+      "title": "The numerical prefixes ‘bis’, ‘tris’, ‘tetrakis’, etc",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        88,
+        89,
+        90
+      ],
+      "selectedPages": [
+        122,
+        123
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-16.3.5\tThe\tnumerical\tprefixes\t‘bis’,\t‘tris’,\t‘tetrakis’,\tetc.\tare\tused\tto\tindicate\ta\tmultiplicity\tof: (a)\tcompound\tor\tcomplex\t(i.e.\tsubstituted)\tprefixes\t(see\tP-35.3\tand\tP-35.4);\t\tExamples:\t\t bis(2-chloropropan-2-yl)\t(preferred\tprefix;\tse",
+      "selectedCharCount": 1597,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.3.6",
+      "title": "The prefixes ‘bis’, ‘tris’, ‘tetrakis’, etc",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        103,
+        104,
+        105
+      ],
+      "selectedPages": [
+        123,
+        124
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-16.3.6\tThe\tprefixes\t‘bis’,\t‘tris’,\t‘tetrakis’,\tetc.\tare\talso\tused\tto\tavoid\tambiguity: (a)\tbefore\ta\tmononuclear\tsubset\tof\ta\tpolynyclear\tacyclic\tstructure;\tExamples:\t bis(sulfanyl)\t(preferred\tprefix;\t\tdefines\ttwo\t–SH\tgroups,\tsee\tP-63.1.5;",
+      "selectedCharCount": 4276,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.5.1",
+      "title": "Parentheses (also called curves or round brackets)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "selectedPages": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.5.1\tParentheses\t(also\tcalled\tcurves\tor\tround\tbrackets) P-16.5.1.1\tParentheses\tare\tused\taround\tcompound\t(see\tP-29.1.2)\tand\tcomplex\t(see\tP-29.1.3)\tprefixes;\tafter\tthe\tmultiplicative\t prefixes\t ‘bis’,\t ‘tris’,\t etc.;\t to\t enclose\t a\t mult",
+      "selectedCharCount": 5167,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.5.2",
+      "title": "Brackets (also called square brackets)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        129
+      ],
+      "selectedPages": [
+        129
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.5.2\tBrackets\t(also\tcalled\tsquare\tbrackets) P-16.5.2.1\tBrackets\t enclose\t descriptors\t denoting\t fusion\t sites\t in\t fused\t ring\t systems\t and\t enclose\t numbers\tdenoting\t the\t length\t of\tbridges\t and\t chains\t connecting\t spiro\t atoms\t in",
+      "selectedCharCount": 578,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.5.3",
+      "title": "Braces (also called curly brackets)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        130
+      ],
+      "selectedPages": [
+        130
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.5.3\tBraces\t(also\tcalled\tcurly\tbrackets) P-16.5.3.1\tBraces\tare\tused\tto\tenclose\tsubstituent\tprefixes\tin\twhich\tbrackets\tand\tparentheses\thave\talready\tbeen\tused.\tExample:",
+      "selectedCharCount": 233,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.5.4",
+      "title": "Multiple types of enclosing marks",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        131,
+        132
+      ],
+      "selectedPages": [
+        130,
+        131
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-16.5.4\tMultiple\ttypes\tof\tenclosing\tmarks\tWhen\t multiple\t types\t of\t enclosing\t marks\t are\t required,\t the\t nesting\t order\t is\t as\t follows:\t {[({[(\t )]})]},\t etc.\t as\tillustrated\t in\tFig.1.3.\t It\t must\t be\t noted,\t however,\t that\t the\t pr",
+      "selectedCharCount": 1336,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.6.1",
+      "title": "Lower case italic letters",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        121,
+        122
+      ],
+      "selectedPages": [
+        132
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.6.1\tLower\tcase\titalic\tletters\tare\tused\tin\tdescriptors\tfor\tfusion\tsites\tin\tnames\tof\tfused\tring\tsystems.\tExample:\t\t selenopheno[2,3-b]selenophene\t(PIN,\tP-25.3.1.3)\tThe\tletters\to,\tm,\tand\tp\thave\tbeen\tused\tin\tplace\tof\tortho,\tmeta,\tand\tpara,",
+      "selectedCharCount": 474,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.7.1",
+      "title": "Vowels systematically elided",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        133
+      ],
+      "selectedPages": [
+        133
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.7.1\tVowels\tare\tsystematically\telided\tas\tfollows:\t(a)\t the\t terminal\t letter\t ‘e’\t in\t names\t of\t parent\t hydrides\t or\t endings\t ‘ene’\t and\t ‘yne’\t when\t followed\t by\t a\t suffix\t or\tending\tbeginning\twith\t‘a’,\t‘e’,\t‘i’,\t‘o’,\t‘u’,\tor\t‘y’;",
+      "selectedCharCount": 372,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.7.2",
+      "title": "There is no elision of terminal vowels",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        133,
+        134
+      ],
+      "selectedPages": [
+        133,
+        134
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.7.2\tThere\tis\tno\telision\tof\tterminal\tvowels\tin\tthe\tfollowing\tcases:\t (a)\tin\tconjunctive\tnames;\tExample:\t\t benzeneacetic\tacid\t(P-15.6.1.1)\t\t[phenylacetic\tacid\t(PIN)]\t(b)\tfrom\treplacement\tor\tnumerical\tmultiplicative\tprefixes\tin\tskeletal\tr",
+      "selectedCharCount": 1735,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.9.1",
+      "title": "Primes (′), double primes (′′), triple primes (′′′), etc., with nitrogen",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        134,
+        135
+      ],
+      "selectedPages": [
+        134,
+        135
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.9.1\tPrimes\t (′),\t double\t primes\t (′′),\t triple\t primes\t (′′′),\t etc.\t are\t used\t to\t differentiate\t the\t nitrogen\t atoms\t of\thydrazides\t (P-66.3),\t imidamides\t (amidines)\t (see\tP-66.4.1),\t hydrazonamides\t (amidrazones)\t (see\tP-66.4.2)",
+      "selectedCharCount": 453,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.9.2",
+      "title": "Superscript arabic numbers,",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        520,
+        521
+      ],
+      "selectedPages": [
+        135,
+        136
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-16.9.2\tSuperscript\tarabic\tnumbers,\twhich\tare\tthe\tlocants\tof\tthe\tparent\tstructure,\tare\tused\tto\tdifferentiate\tthe\tnitrogen\tatoms\tof\tdi-\tand\tpolyamines,\tdi-\tand\tpolyimines,\tdi-\tand\tpolyamides,\texcept\tfor\tgeminal\tamines,\timines,\tand\tamides. S",
+      "selectedCharCount": 1513,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.9.3",
+      "title": "Primes (′), double primes (′′), triple primes (′′′), etc., with superscripted numerical locants",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        517,
+        518
+      ],
+      "selectedPages": [
+        136
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-16.9.3\tPrimes\t (′),\t double\t primes\t (′′),\t triple\t primes\t (′′′),\t etc.,\t with\t superscripted\t numerical\t locants\t indicating\tthe\tposition\tof\tthe\tsuffix\ton\tthe\tparent\tstructure,\tare\tused\tto\tdifferentiate\tthe\tnitrogen\tatoms\tin\tcases\tother",
+      "selectedCharCount": 525,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.9.5",
+      "title": "Other uses of primes",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "selected candidate did not satisfy conservative body-heading checks",
+      "oldPages": [
+        138
+      ],
+      "selectedPages": [
+        138
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-16.9.5\tPrimes\talso\toccur: (a)\tin\tfusion\tnomenclature,\tto\tidentify\tfirst\tand\thigher\tattached\tcomponents,\tidentical\tattached\tcomponents,\tand\tmultiparent\tnames;\tExamples:\t\t pyrido[1′′,2′′:1′,2′]imidazo[4′,5′:5,6]pyrazino[2,3-b]phenazine\t(PIN",
+      "selectedCharCount": 544,
+      "titleScore": 0,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": [
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-20",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        139
+      ],
+      "selectedPages": [
+        139
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-20 INTRODUCTION A parent hydride is the structure that is named before the addition of affixes denoting substituents to yield the name of a specific compound. Its name is understood to signify a definite population of hydrogen atoms attac",
+      "selectedCharCount": 1926,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-21.1.1",
+      "title": "Mononuclear parent hydrides with standard bonding numbers",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        139,
+        140,
+        141
+      ],
+      "selectedPages": [
+        139,
+        140,
+        141
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-21.1.1 Mononuclear parent hydrides with standard bonding numbers  P-21.1.1.1 Systematic names The names of mononuclear hydrides of the elements for use as parents in naming organic compounds by substitutive nomenclature are given in Table",
+      "selectedCharCount": 4612,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-21.1.2",
+      "title": "Mononuclear parent hydrides with nonstandard bonding numbers",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        141
+      ],
+      "selectedPages": [
+        141
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-21.1.2 Mononuclear parent hydrides with nonstandard bonding numbers P-21.1.2.1 Systematic and traditional names If the bonding number of the element differs from the standard one as defined in P-14.1 and exemplified in Table 2.1, the name",
+      "selectedCharCount": 1052,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-21.2.1",
+      "title": "Hydrocarbons",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        50,
+        51
+      ],
+      "selectedPages": [
+        141,
+        142
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-21.2.1 Hydrocarbons The saturated unbranched acyclic hydrocarbons C2H6, C3H8, and C4H10 have the retained names ethane, propane, and butane, respectively. Systematic names for the higher members of this series consist of a numerical term",
+      "selectedCharCount": 781,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-21.2.2",
+      "title": "Homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        134
+      ],
+      "selectedPages": [
+        142
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-21.2.2 Homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides A compound consisting of an unbranched chain containing two or more identical heteroatoms saturated with hydrogen atoms is named by citing the appropria",
+      "selectedCharCount": 837,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-21.2.3",
+      "title": "Heterogenous acyclic parent hydrides",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "selected candidate did not satisfy conservative body-heading checks",
+      "oldPages": [
+        142,
+        143
+      ],
+      "selectedPages": [
+        141
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-21.2.3 Heterogenous acyclic parent hydrides P-21.2.4 Acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers P-21.2.1 Hydrocarbons The saturated unbranched acyclic hydrocarbons C2H6, C3H8, and C4H10 have the retain",
+      "selectedCharCount": 46,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-21.2.4",
+      "title": "Acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        143
+      ],
+      "selectedPages": [
+        143
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-21.2.4 Acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers. P-21.2.4.1 Heteroatoms with nonstandard bonding numbers are denoted by the λn symbol which is placed after each appropriate locant (see P-14.1). Low n",
+      "selectedCharCount": 1020,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.1.1",
+      "title": "Saturated monocyclic hydrocarbons",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        143,
+        144
+      ],
+      "selectedPages": [
+        143,
+        144
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-22.1.1 The names of saturated monocyclic hydrocarbons are formed by attaching the nondetachable prefix ‘cyclo’ to the name of the acyclic saturated unbranched hydrocarbon with the same number of carbon atoms. The generic name of monocycli",
+      "selectedCharCount": 486,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.1.2",
+      "title": "Unsubstituted monocyclic hydrocarbon polyenes",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        90,
+        91,
+        92
+      ],
+      "selectedPages": [
+        144,
+        145
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-22.1.2 Unsubstituted monocyclic hydrocarbon polyenes having the maximum number of non-cumulative double bonds (mancude) and with the general formula of CnHn or CnHn+1 (with n greater than 6) are called annulenes generically. A specific an",
+      "selectedCharCount": 1679,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.1.3",
+      "title": "Parent hydrocarbons having retained names",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        90,
+        91,
+        92
+      ],
+      "selectedPages": [
+        145
+      ],
+      "candidateCount": 12,
+      "selectedHeadingLine": "P-22.1.3 Parent hydrocarbons having retained names Toluene, xylene, and mesitylene are specific parent hydrides that are composed of two components, one cyclic and the other acyclic and saturated. These names are retained due to a long and",
+      "selectedCharCount": 1019,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.1",
+      "title": "Retained names of heteromonocycles",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        145,
+        146,
+        147,
+        148
+      ],
+      "selectedPages": [
+        145,
+        146,
+        147,
+        148
+      ],
+      "candidateCount": 5,
+      "selectedHeadingLine": "P-22.2.1 Retained names of heteromonocycles Retained names for ‘mancude’ heteromonocycles and their chalcogen analogues are listed in Table 2.2. Note: The term ‘mancude’ is an acronym for MAximum number of NonCUmulative DoublE bonds. The na",
+      "selectedCharCount": 2231,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.2",
+      "title": "Heteromonocyclic parent hydrides with 3-10 membered rings (Hantzsch-Widman names)",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216
+      ],
+      "selectedPages": [
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "candidateCount": 10,
+      "selectedHeadingLine": "P-22.2.2 Heteromonocyclic parent hydrides with 3 through 10 membered rings (Hantzsch-Widman names) Heteromonocyclic parent hydrides with no more than ten ring members and containing one or more heteroatoms are named by using the extended Ha",
+      "selectedCharCount": 7269,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.3",
+      "title": "Heteromonocyclic parent hydrides named by skeletal replacement (‘a’) nomenclature",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "selected candidate did not satisfy conservative body-heading checks",
+      "oldPages": [
+        436,
+        437
+      ],
+      "selectedPages": [
+        145
+      ],
+      "candidateCount": 12,
+      "selectedHeadingLine": "P-22.2.3  Heteromonocyclic parent hydrides named by skeletal replacement (‘a’) nomenclature P-22.2.4 Heteromonocycles with eleven or more members with the maximum number of noncumulative double bonds P-22.2.5 Homogeneous monocyclic parent h",
+      "selectedCharCount": 92,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.4",
+      "title": "Heteromonocycles with eleven or more members with the maximum number of noncumulative double bonds",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        155
+      ],
+      "selectedPages": [
+        155
+      ],
+      "candidateCount": 6,
+      "selectedHeadingLine": "P-22.2.4 Heteromonocycles with eleven or more members with the maximum number of noncumulative double bonds. Names of heteromonocyclic parent components with more than ten ring members are discussed in this subsection. They are used to gene",
+      "selectedCharCount": 1484,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.5",
+      "title": "Homogeneous monocyclic parent hydrides other than boron hydrides",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "selectedPages": [
+        155,
+        156
+      ],
+      "candidateCount": 9,
+      "selectedHeadingLine": "P-22.2.5 Homogeneous heteromonocyclic parent hydrides other than boron hydrides. A saturated heteromonocycle consisting of identical heteroatoms can be named by adding the prefix ‘cyclo’ to the name of the saturated unbranched chain that ha",
+      "selectedCharCount": 839,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.6",
+      "title": "Heteromonocyclic parent hydrides composed of repeating heterounits",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        156,
+        157
+      ],
+      "selectedPages": [
+        156,
+        157
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-22.2.6 Heteromonocyclic parent hydrides composed of repeating units [(ab)n cyclic hydrides]. Names may be constructed by citing successively the prefix ‘cyclo’, a multiplying affix (‘di’, ‘tri’, ‘tetra’, etc.) indicating the number of eac",
+      "selectedCharCount": 1411,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.7",
+      "title": "Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "selected candidate did not satisfy conservative body-heading checks",
+      "oldPages": [
+        157,
+        158
+      ],
+      "selectedPages": [
+        145
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-22.2.7 Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers P-22.2.1 Retained names of heteromonocycles Retained names for ‘mancude’ heteromonocycles and their chalcogen analogues are listed in Table 2.2. N",
+      "selectedCharCount": 94,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.0",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        158
+      ],
+      "selectedPages": [
+        158
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-23.0 INTRODUCTION This section is based on the recent publication “Extension and Revision of the von Baeyer system for naming polycyclic compounds (including bicyclic compounds) (IUPAC Recommendations 1999)” (ref. 7). It supersedes Rules",
+      "selectedCharCount": 671,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.1",
+      "title": "Definitions and Terminology",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        158,
+        159
+      ],
+      "selectedPages": [
+        158,
+        159
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-23.1 DEFINITIONS AND TERMINOLOGY P-23.1.1 A ‘bridgehead’ is any skeletal atom of the ring system that is bonded to three or more skeletal atoms (excluding hydrogen).",
+      "selectedCharCount": 1267,
+      "titleScore": 2,
+      "contextOk": true,
+      "matchedTitleWords": 2,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.2.1",
+      "title": "Selection of the main ring",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        159
+      ],
+      "selectedPages": [
+        159
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-23.2.1 Selection of the main ring The main ring of a polycyclic hydrocarbon ring system is selected so as to include as many skeletal atoms of the structure as possible. The main ring is shown as bold lines in subsections P-23.2.1 through",
+      "selectedCharCount": 317,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.2.2",
+      "title": "Naming bicyclic alicyclic hydrocarbons",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        161
+      ],
+      "selectedPages": [
+        159
+      ],
+      "candidateCount": 5,
+      "selectedHeadingLine": "P-23.2.2 Naming bicyclic alicyclic hydrocarbons Saturated homogeneous bicyclic hydrocarbons having two or more atoms in common are named by prefixing ‘bicyclo’ to the name of the acyclic hydrocarbon having the same total number of skeletal ",
+      "selectedCharCount": 521,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.2.3",
+      "title": "Numbering bicyclic alicyclic hydrocarbons",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        166,
+        167
+      ],
+      "selectedPages": [
+        159,
+        160
+      ],
+      "candidateCount": 5,
+      "selectedHeadingLine": "P-23.2.3 Numbering bicyclic alicyclic hydrocarbons",
+      "selectedCharCount": 490,
+      "titleScore": 4,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.2.4",
+      "title": "Selection of the main bridge",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        162,
+        163
+      ],
+      "selectedPages": [
+        160
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-23.2.4 Selection of the main bridge In a polycyclic ring system there is more than one bridge connecting atoms of the main ring and/or the main bridge. In the tricyclic ring below, the main ring is shown in solid bold lines, and the main ",
+      "selectedCharCount": 494,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.2.5",
+      "title": "Naming and numbering tricyclic alicyclic hydrocarbons",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        166,
+        167
+      ],
+      "selectedPages": [
+        160,
+        161
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-23.2.5 Naming and numbering tricyclic alicyclic hydrocarbons P-23.2.5.1 Tricyclic hydrocarbons having an independent secondary bridge are named on the basis of a bicyclic system described in P-23.2.2. Rings not described by the bicyclic s",
+      "selectedCharCount": 1704,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.2.6.3",
+      "title": "Numbering of secondary bridges",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        163,
+        164
+      ],
+      "selectedPages": [
+        163,
+        164
+      ],
+      "candidateCount": 4,
+      "selectedHeadingLine": "P-23.2.6.3 Numbering of secondary bridges After numbering the main ring and main bridge, independent secondary bridges are numbered before dependent secondary bridges; the numbering continues from the highest number of the main ring and mai",
+      "selectedCharCount": 2108,
+      "titleScore": 3,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.3.1",
+      "title": "Heterogeneous heterocyclic von Baeyer systems",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        436,
+        437
+      ],
+      "selectedPages": [
+        165
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-23.3.1 The only general method to name heterogeneous heterocyclic von Baeyer systems is skeletal replacement (‘a’) nomenclature. The replacement (‘a’) prefixes denoting the heteroatoms are placed in front of the name of the corresponding ",
+      "selectedCharCount": 563,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.4",
+      "title": "Homogeneous Heterocyclic von Baeyer Parent Hydrides",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        440,
+        441
+      ],
+      "selectedPages": [
+        166
+      ],
+      "candidateCount": 3,
+      "selectedHeadingLine": "P-23.4 HOMOGENEOUS HETEROCYCLIC VON BAEYER PARENT HYDRIDES Heterocyclic von Baeyer systems composed entirely of the same heteroatom are named: (a) as described for bi- and polycyclic hydrocarbons in P-23.2 using the name of the acyclic pare",
+      "selectedCharCount": 948,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.5.1",
+      "title": "Heterogeneous von Baeyer systems composed of alternating skeletal heteroatoms",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        166,
+        167
+      ],
+      "selectedPages": [
+        166,
+        167
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-23.5.1 Heterogeneous von Baeyer systems composed of alternating skeletal heteroatoms may be named in two ways: (a) by citing a nondetachable prefix ‘bicyclo’, ‘tricyclo’, etc. before a von Baeyer descriptor (see  P-23.2.2, P-23.2.5, and P",
+      "selectedCharCount": 1938,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.5.2",
+      "title": "The prefixes ‘Si-’ or ‘N-’ preceded by the italic number ‘1’",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "selected candidate did not satisfy conservative body-heading checks",
+      "oldPages": [
+        167
+      ],
+      "selectedPages": [
+        167
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-23.5.2 The prefixes ‘Si-’ or ‘N-’ preceded by the italic number ‘1’ are used when necessary to specify the atom at the bridgehead that is to have the locant ‘1’. Names are identified as (a) and (b) according to the two methods described i",
+      "selectedCharCount": 553,
+      "titleScore": 5,
+      "contextOk": false,
+      "matchedTitleWords": 5,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-23.7",
+      "title": "Retained Names for von Baeyer Parent Hydrides",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        168,
+        169
+      ],
+      "selectedPages": [
+        168,
+        169
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-23.7 RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names. The name quinuclidine is retained for general nomenclature only (see Table 2.6). Th",
+      "selectedCharCount": 561,
+      "titleScore": 5,
+      "contextOk": true,
+      "matchedTitleWords": 5,
+      "riskFlags": []
+    },
+    {
+      "section": "P-24.0",
+      "title": "Introduction",
+      "reviewStatus": "auto-verified",
+      "reviewReason": "selected candidate is a context-valid body heading with matching section/title and non-heading-only span",
+      "oldPages": [
+        169
+      ],
+      "selectedPages": [
+        169
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-24.0 INTRODUCTION This Section is based on the recent publication ‘Extension and Revision of the Nomenclature for Spiro Compounds, IUPAC Recommendations1999’ (ref. 8). It supersedes Rules A-41, A-43, B-10, and B-12 in the 1979 Recommendat",
+      "selectedCharCount": 905,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": []
+    }
+  ]
+}

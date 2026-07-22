@@ -18,13 +18,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 RAW_ROOT = ROOT / "research" / "raw" / "en-bluebook-2013-v3"
 RULE_DOCS_JSONL = ROOT / "rules" / "en" / "iupac-blue-book-2013-v3" / "rule-docs.jsonl"
+AUDIT_ROOT = ROOT / "coverage" / "audits"
 
 SUSPICIOUS_BOUNDARY_MARKERS = (
     "selected-longest-of",
     "ambiguous-heading-candidates",
     "context-fallback",
 )
-VERIFIED_REVIEW_STATUSES = {"raw-verified", "rule-ready", "manual-verified"}
+VERIFIED_REVIEW_STATUSES = {"raw-verified", "rule-ready", "manual-verified", "auto-verified"}
 
 
 def load_json(path: Path) -> Any:
@@ -39,6 +40,24 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
         if line.strip():
             records.append(json.loads(line))
     return records
+
+
+def load_review_overrides() -> dict[str, dict[str, Any]]:
+    overrides: dict[str, dict[str, Any]] = {}
+    for path in sorted(AUDIT_ROOT.glob("pdf-extraction-review-*.json")):
+        data = load_json(path)
+        for item in data.get("records", []):
+            section = item.get("section")
+            status = item.get("reviewStatus")
+            if section and status in VERIFIED_REVIEW_STATUSES:
+                overrides[section] = {
+                    "reviewStatus": status,
+                    "reviewBatch": data.get("id", path.stem),
+                    "reviewPath": str(path.relative_to(ROOT)).replace("\\", "/"),
+                    "selectedPages": item.get("selectedPages", []),
+                    "reviewReason": item.get("reviewReason"),
+                }
+    return overrides
 
 
 def is_suspicious_boundary(boundary: str) -> bool:
@@ -71,6 +90,7 @@ def main() -> None:
 
     manifest_path = RAW_ROOT / "source-extraction-manifest.json"
     manifest = load_json(manifest_path) if manifest_path.exists() else {"records": [], "statusCounts": {}}
+    review_overrides = load_review_overrides()
     manifest_records = manifest.get("records", [])
     suspicious_manifest = [
         record
@@ -91,12 +111,14 @@ def main() -> None:
         source = record.get("source", {})
         boundary = str(source.get("boundaryConfidence") or "")
         review = str(source.get("extractionReviewStatus") or "unknown")
-        if is_suspicious_boundary(boundary) and review not in VERIFIED_REVIEW_STATUSES:
+        override = review_overrides.get(record.get("section"))
+        effective_review = override.get("reviewStatus") if override else review
+        if is_suspicious_boundary(boundary) and effective_review not in VERIFIED_REVIEW_STATUSES:
             item = {
                 "section": record.get("section"),
                 "status": record.get("status"),
                 "boundaryConfidence": boundary,
-                "extractionReviewStatus": review,
+                "extractionReviewStatus": effective_review,
                 "pdfPages": source.get("pdfPages", []),
                 "candidateHeadingCount": len(source.get("candidateHeadings", [])),
             }
@@ -110,6 +132,7 @@ def main() -> None:
         "manifestSuspiciousCount": len(suspicious_manifest),
         "ruleDocSuspiciousCount": len(suspicious_rule_docs),
         "strictUnreviewedCount": len(strict_unreviewed),
+        "reviewOverrideCount": len(review_overrides),
         "manifestSuspicious": suspicious_manifest if args.full else suspicious_manifest[:20],
         "ruleDocSuspicious": suspicious_rule_docs if args.full else suspicious_rule_docs[:20],
         "strictUnreviewed": strict_unreviewed if args.full else strict_unreviewed[:50],
