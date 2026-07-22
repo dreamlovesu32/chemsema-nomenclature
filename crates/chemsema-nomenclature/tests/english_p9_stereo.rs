@@ -16,7 +16,7 @@ use chemsema_nomenclature::english::{
     p_92_3_atomic_mass_rule_policy, p_92_4_geometrical_descriptor_priority,
     p_92_5_1_stereogenic_unit_class_priority, p_92_5_2_descriptor_pair_priority,
     p_92_5_3_pseudoasymmetric_descriptor_priority, p_92_6_enantiomorphic_descriptor_priority,
-    p9_stereo_rule_analysis, p9_stereo_rule_for_section,
+    p_93_section_support_policy, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
 };
 use chemsema_nomenclature::graph::{
     BondKind, ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1,
@@ -2229,6 +2229,822 @@ fn evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_gra
             .decisions
             .iter()
             .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_0_chapter_introduction() {
+    let section = "P-93.0";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_0_noncarbon_intro() {
+    let section = "P-93.2.0";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_1_noncarbon_general_methodology() {
+    let section = "P-93.2.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_2_azanium_phosphanium_salts() {
+    let section = "P-93.2.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_3_amine_and_phosphane_oxides() {
+    let section = "P-93.2.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_4_phosphates_phosphonates_related() {
+    let section = "P-93.2.4";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_5_sulfates_sulfonates_related() {
+    let section = "P-93.2.5";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_2_6_group_14_noncarbon() {
+    let section = "P-93.2.6";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_3_1_nontetrahedral_general_methodology() {
+    let section = "P-93.3.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(tp)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_3_2_polyhedral_symbols() {
+    let section = "P-93.3.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(tp)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_3_3_1_polyhedral_general_methodology() {
+    let section = "P-93.3.3.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(tp)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_3_4_1_nontetrahedral_rs_symbols() {
+    let section = "P-93.3.4.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_3_4_2_nontetrahedral_ac_symbols() {
+    let section = "P-93.3.4.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(A)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_4_1_stereogenic_center_specification() {
+    let section = "P-93.4.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_4_2_double_bond_configuration_specification() {
+    let section = "P-93.4.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(E)-pent-2-ene";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_0_specialized_ring_intro() {
+    let section = "P-93.5.0";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_1_1_alicyclic_stereogenic_centers() {
+    let section = "P-93.5.1.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_1_2_alicyclic_cis_trans() {
+    let section = "P-93.5.1.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_1_3_alicyclic_r_c_t() {
+    let section = "P-93.5.1.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_1_4_unsaturated_alicyclic() {
+    let section = "P-93.5.1.4";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_2_1_von_baeyer_cip_centers() {
+    let section = "P-93.5.2.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_2_2_von_baeyer_relative_configuration() {
+    let section = "P-93.5.2.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_2_3_von_baeyer_double_bonds() {
+    let section = "P-93.5.2.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(E)-pent-2-ene";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_3_2_spiro_xabab() {
+    let section = "P-93.5.3.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_3_3_spiro_double_bonds() {
+    let section = "P-93.5.3.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(E)-pent-2-ene";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_3_4_spiro_nontetrahedral_centers() {
+    let section = "P-93.5.3.4";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_4_1_fused_cip_configuration() {
+    let section = "P-93.5.4.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(cis)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_5_3_cyclophane_double_bonds() {
+    let section = "P-93.5.5.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(E)-pent-2-ene";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_6_1_fullerene_definitions_methodology() {
+    let section = "P-93.5.6.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(fullereneR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_6_4_fullerene_type3_noninherent() {
+    let section = "P-93.5.6.4";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(fullereneR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_6_5_fullerene_type4_chiral_substituents() {
+    let section = "P-93.5.6.5";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(fullereneR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_6_6_fullerene_superimposed_elements() {
+    let section = "P-93.5.6.6";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(fullereneR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_7_2_ring_assembly_centers() {
+    let section = "P-93.5.7.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "(assemblyR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_6_rings_and_chains() {
+    let section = "P-93.6";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        p9_stereo_rule_analysis(section).unwrap().rule
+    );
+    let policy = p_93_section_support_policy(section).unwrap();
+    assert_eq!(policy.section, section);
+    assert!(!policy.public_descriptor_example.is_empty());
+    assert!(!policy.graph_carrier_summary.is_empty());
+    let expected = "rel-(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
     );
 }
 

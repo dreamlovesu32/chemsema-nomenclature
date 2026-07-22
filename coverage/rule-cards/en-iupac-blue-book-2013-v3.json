@@ -11807,6 +11807,448 @@
       "summaryZh": "P-94.3.2 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
       "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
       "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-93.0",
+      "section": "P-93.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.0 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.0",
+      "section": "P-93.2.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.0 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.1",
+      "section": "P-93.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "General methodogy is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.2",
+      "section": "P-93.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Azanium (ammonium) and phosphanium (phosphonium) salts is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.3",
+      "section": "P-93.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Amine oxides and phosphane oxides is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.3 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.4",
+      "section": "P-93.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Phosphates, phosphonates, and related compounds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.4 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.5",
+      "section": "P-93.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sulfates, sulfonates, and related compounds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.5 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.2.6",
+      "section": "P-93.2.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Compounds of Group 14 (other than carbon compounds) is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.2.6 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.3.1",
+      "section": "P-93.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "General methodology is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.3.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.3.2",
+      "section": "P-93.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Polyhedral symbols is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.3.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.3.3.1",
+      "section": "P-93.3.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "General methodology is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.3.3.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.3.4.1",
+      "section": "P-93.3.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The chirality symbols ‘R/S’ is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.3.4.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.3.4.2",
+      "section": "P-93.3.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The chirality symbols ‘A’ and ‘C’ is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.3.4.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.4.1",
+      "section": "P-93.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic centers is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.4.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.4.2",
+      "section": "P-93.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of configuration for double bonds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.4.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.0",
+      "section": "P-93.5.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Introduction is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.0 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.1.1",
+      "section": "P-93.5.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’ is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.1.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.1.2",
+      "section": "P-93.5.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’ is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.1.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.1.3",
+      "section": "P-93.5.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’ is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.1.3 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.1.4",
+      "section": "P-93.5.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Unsaturated alicyclic compounds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.1.4 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.2.1",
+      "section": "P-93.5.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic centers by CIP stereodescriptors is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.2.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.2.2",
+      "section": "P-93.5.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’) is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.2.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.2.3",
+      "section": "P-93.5.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of double bonds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.2.3 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.3.2",
+      "section": "P-93.5.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’ is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.3.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.3.3",
+      "section": "P-93.5.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of double bonds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.3.3 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.3.4",
+      "section": "P-93.5.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of nontetrahedral stereogenic centers is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.3.4 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.4.1",
+      "section": "P-93.5.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of configuration by CIP stereodescriptors is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.4.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.5.3",
+      "section": "P-93.5.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of double bonds is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.5.3 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.6.1",
+      "section": "P-93.5.6.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Definitions and general methodology is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.6.1 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.6.4",
+      "section": "P-93.5.6.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.6.4 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.6.5",
+      "section": "P-93.5.6.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Type 4. Chirality due to chiral substituents is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.6.5 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.6.6",
+      "section": "P-93.5.6.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Superimposition of stereogenic elements in a fullerene molecule is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.6.6 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.5.7.2",
+      "section": "P-93.5.7.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic centers is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.5.7.2 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-93.6",
+      "section": "P-93.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Compounds Composed of Rings and Chains is represented by an explicit P-93 section policy and activated through public stereodescriptor graph semantics.",
+      "summaryZh": "P-93.6 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
+      "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
+      "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
     }
   ]
 }

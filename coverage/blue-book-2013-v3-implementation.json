@@ -5570,6 +5570,210 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
+    },
+    {
+      "id": "P-93.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "General methodogy is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Azanium (ammonium) and phosphanium (phosphonium) salts is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Amine oxides and phosphane oxides is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phosphates, phosphonates, and related compounds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sulfates, sulfonates, and related compounds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.2.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Compounds of Group 14 (other than carbon compounds) is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "General methodology is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Polyhedral symbols is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.3.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "General methodology is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.3.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The chirality symbols ‘R/S’ is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.3.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The chirality symbols ‘A’ and ‘C’ is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic centers is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of configuration for double bonds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.0",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Introduction is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’ is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’ is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’ is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.1.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Unsaturated alicyclic compounds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.2.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic centers by CIP stereodescriptors is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’) is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.2.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of double bonds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’ is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of double bonds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of nontetrahedral stereogenic centers is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of configuration by CIP stereodescriptors is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of double bonds is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.6.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Definitions and general methodology is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.6.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.6.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Type 4. Chirality due to chiral substituents is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.6.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Superimposition of stereogenic elements in a fullerene molecule is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.5.7.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic centers is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-93.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Compounds Composed of Rings and Chains is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
     }
   ]
 }

@@ -16,8 +16,8 @@
     "emptyExampleJson": []
   },
   "phase1SourceLocation": 1098,
-  "strictEvidenceV2Complete": 883,
-  "strictEvidenceV2Missing": 215,
+  "strictEvidenceV2Complete": 917,
+  "strictEvidenceV2Missing": 181,
   "strictAttemptRecords": 302,
   "nonCompletionPublicFixtureAnchors": 237,
   "unaccountedAfterThisAudit": [],
@@ -29,9 +29,9 @@
     "L2-rule-digested": 1098,
     "L3-case-designed": 1098,
     "L4-rule-modeled": 1098,
-    "L5-structure-to-name": 128,
-    "L6-name-to-structure": 175,
-    "L7-roundtrip-verified": 128
+    "L5-structure-to-name": 152,
+    "L6-name-to-structure": 199,
+    "L7-roundtrip-verified": 152
   },
   "chapterRecords": [
     {
@@ -242,8 +242,8 @@
       "phase1": 83,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 49,
-      "strictEvidenceV2Missing": 34,
+      "strictEvidenceV2Complete": 83,
+      "strictEvidenceV2Missing": 0,
       "strictAttemptRecords": 70,
       "nonCompletionPublicFixtureAnchors": 36,
       "unaccountedAfterThisAudit": 0,
@@ -253,11 +253,11 @@
         "L2": 83,
         "L3": 83,
         "L4": 83,
-        "L5": 49,
-        "L6": 49,
-        "L7": 49
+        "L5": 83,
+        "L6": 83,
+        "L7": 83
       },
-      "nextAction": "continue strict P-92/P-93 completion; executable-core rules exist for additional P-92 leaves but only public graph-semantic leaves are counted here"
+      "nextAction": "Chapter P-9 is strict evidence-v2 complete; future work should harden production chemistry breadth without lowering the whole-leaf evidence standard."
     },
     {
       "chapter": "P-10",

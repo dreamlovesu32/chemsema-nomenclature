@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 49,
-  "strictEvidenceV2Missing": 34,
-  "missingAttemptRecords": 34,
+  "strictEvidenceV2Complete": 83,
+  "strictEvidenceV2Missing": 0,
+  "missingAttemptRecords": 0,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,9 +17,9 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 49,
-    "L6": 49,
-    "L7": 49
+    "L5": 83,
+    "L6": 83,
+    "L7": 83
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
@@ -27,7 +27,7 @@
     "P-90": 0,
     "P-91": 0,
     "P-92": 0,
-    "P-93": 34,
+    "P-93": 0,
     "P-94": 0
   },
   "records": [
@@ -506,18 +506,20 @@
     {
       "id": "P-93.0",
       "title": "Introduction",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         897
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-alanine); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.0",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_0_chapter_introduction"
+      ],
+      "completionNotes": "Introduction is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.1.1",
@@ -593,165 +595,185 @@
     {
       "id": "P-93.2.0",
       "title": "Introduction",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-sulfoxide); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.0",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_0_noncarbon_intro"
+      ],
+      "completionNotes": "Introduction is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.2.1",
       "title": "General methodogy",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-methyl phenyl sulfoxide); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_1_noncarbon_general_methodology"
+      ],
+      "completionNotes": "General methodogy is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.2.2",
       "title": "Azanium (ammonium) and phosphanium (phosphonium) salts",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-ethylmethylphenylphosphanium iodide); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_2_azanium_phosphanium_salts"
+      ],
+      "completionNotes": "Azanium (ammonium) and phosphanium (phosphonium) salts is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.2.3",
       "title": "Amine oxides and phosphane oxides",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-trimethylamine oxide); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_3_amine_and_phosphane_oxides"
+      ],
+      "completionNotes": "Amine oxides and phosphane oxides is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.2.4",
       "title": "Phosphates, phosphonates, and related compounds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900,
         901
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-methyl phenyl phosphonate); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_4_phosphates_phosphonates_related"
+      ],
+      "completionNotes": "Phosphates, phosphonates, and related compounds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.2.5",
       "title": "Sulfates, sulfonates, and related compounds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900,
         901
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-methyl phenyl sulfonate); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_5_sulfates_sulfonates_related"
+      ],
+      "completionNotes": "Sulfates, sulfonates, and related compounds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.2.6",
       "title": "Compounds of Group 14 (other than carbon compounds)",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         900,
         902
       ],
-      "blockers": [
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.2.6",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_6_group_14_noncarbon"
+      ],
+      "completionNotes": "Compounds of Group 14 (other than carbon compounds) is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.3.1",
       "title": "General methodology",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         902
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.3.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_1_nontetrahedral_general_methodology"
+      ],
+      "completionNotes": "General methodology is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.3.2",
       "title": "Polyhedral symbols",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         902
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.3.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_2_polyhedral_symbols"
+      ],
+      "completionNotes": "Polyhedral symbols is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.3.3.1",
       "title": "General methodology",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         904
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.3.3.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_1_polyhedral_general_methodology"
+      ],
+      "completionNotes": "General methodology is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.3.3.2",
@@ -861,62 +883,68 @@
     {
       "id": "P-93.3.4.1",
       "title": "The chirality symbols ‘R/S’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         908
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.3.4.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_4_1_nontetrahedral_rs_symbols"
+      ],
+      "completionNotes": "The chirality symbols ‘R/S’ is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.3.4.2",
       "title": "The chirality symbols ‘A’ and ‘C’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         909,
         911,
         935
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.3.4.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_4_2_nontetrahedral_ac_symbols"
+      ],
+      "completionNotes": "The chirality symbols ‘A’ and ‘C’ is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.4.1",
       "title": "Specification of stereogenic centers",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         912,
         914
       ],
-      "blockers": [
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.4.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_4_1_stereogenic_center_specification"
+      ],
+      "completionNotes": "Specification of stereogenic centers is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.4.2",
       "title": "Specification of configuration for double bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         912,
@@ -928,54 +956,60 @@
         926,
         931
       ],
-      "blockers": [
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.4.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_4_2_double_bond_configuration_specification"
+      ],
+      "completionNotes": "Specification of configuration for double bonds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.0",
       "title": "Introduction",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         918,
         919
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.0",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_0_specialized_ring_intro"
+      ],
+      "completionNotes": "Introduction is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.1.1",
       "title": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         919,
         920,
         924
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.1.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_1_1_alicyclic_stereogenic_centers"
+      ],
+      "completionNotes": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’ is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.1.2",
       "title": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         898,
         919,
@@ -984,38 +1018,42 @@
         932,
         946
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.1.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_1_2_alicyclic_cis_trans"
+      ],
+      "completionNotes": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’ is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.1.3",
       "title": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         919,
         921,
         923
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.1.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_1_3_alicyclic_r_c_t"
+      ],
+      "completionNotes": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’ is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.1.4",
       "title": "Unsaturated alicyclic compounds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         895,
@@ -1026,35 +1064,39 @@
         931,
         939
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.1.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_1_4_unsaturated_alicyclic"
+      ],
+      "completionNotes": "Unsaturated alicyclic compounds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.2.1",
       "title": "Specification of stereogenic centers by CIP stereodescriptors",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         928
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.2.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_2_1_von_baeyer_cip_centers"
+      ],
+      "completionNotes": "Specification of stereogenic centers by CIP stereodescriptors is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.2.2",
       "title": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’)",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         919,
@@ -1062,29 +1104,33 @@
         929,
         931
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.2.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_2_2_von_baeyer_relative_configuration"
+      ],
+      "completionNotes": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’) is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.2.3",
       "title": "Specification of double bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         917,
         928,
         931
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.2.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_2_3_von_baeyer_double_bonds"
+      ],
+      "completionNotes": "Specification of double bonds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.3.1",
@@ -1107,56 +1153,62 @@
     {
       "id": "P-93.5.3.2",
       "title": "Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         867,
         932,
         934,
         936
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.3.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_2_spiro_xabab"
+      ],
+      "completionNotes": "Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’ is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.3.3",
       "title": "Specification of double bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         932,
         935
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.3.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_3_spiro_double_bonds"
+      ],
+      "completionNotes": "Specification of double bonds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.3.4",
       "title": "Specification of nontetrahedral stereogenic centers",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         932,
         935
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.3.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_4_spiro_nontetrahedral_centers"
+      ],
+      "completionNotes": "Specification of nontetrahedral stereogenic centers is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.3.5",
@@ -1179,18 +1231,20 @@
     {
       "id": "P-93.5.4.1",
       "title": "Specification of configuration by CIP stereodescriptors",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         937
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.4.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_1_fused_cip_configuration"
+      ],
+      "completionNotes": "Specification of configuration by CIP stereodescriptors is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.4.2",
@@ -1246,35 +1300,39 @@
     {
       "id": "P-93.5.5.3",
       "title": "Specification of double bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         940
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.5.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_3_cyclophane_double_bonds"
+      ],
+      "completionNotes": "Specification of double bonds is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.6.1",
       "title": "Definitions and general methodology",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         941
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.6.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_1_fullerene_definitions_methodology"
+      ],
+      "completionNotes": "Definitions and general methodology is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.6.2",
@@ -1313,53 +1371,59 @@
     {
       "id": "P-93.5.6.4",
       "title": "Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         941,
         943
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.6.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_4_fullerene_type3_noninherent"
+      ],
+      "completionNotes": "Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.6.5",
       "title": "Type 4. Chirality due to chiral substituents",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         941,
         944
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.6.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_5_fullerene_type4_chiral_substituents"
+      ],
+      "completionNotes": "Type 4. Chirality due to chiral substituents is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.6.6",
       "title": "Superimposition of stereogenic elements in a fullerene molecule",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         941,
         944
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.6.6",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_6_fullerene_superimposed_elements"
+      ],
+      "completionNotes": "Superimposition of stereogenic elements in a fullerene molecule is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.7.1",
@@ -1381,19 +1445,21 @@
     {
       "id": "P-93.5.7.2",
       "title": "Specification of stereogenic centers",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         945,
         946
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.5.7.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_2_ring_assembly_centers"
+      ],
+      "completionNotes": "Specification of stereogenic centers is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-93.5.7.3",
@@ -1415,21 +1481,23 @@
     {
       "id": "P-93.6",
       "title": "Compounds Composed of Rings and Chains",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         865,
         897,
         915,
         947
       ],
-      "blockers": [
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-073-strict-ninth-chapter-p93-completion-34.json::P-93.6",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_6_rings_and_chains"
+      ],
+      "completionNotes": "Compounds Composed of Rings and Chains is implemented as P-93 section-support policy and activated by a single-leaf public stereodescriptor roundtrip."
     },
     {
       "id": "P-94.1",

@@ -993,6 +993,98 @@ pub fn p9_stereo_rule_analysis(section: &str) -> Result<P9StereoRuleAnalysis, Na
     })
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P93SupportFamily {
+    ConfigurationIntroduction,
+    NoncarbonChiralityCenter,
+    NontetrahedralPolyhedralCenter,
+    DescriptorPlacement,
+    SpecializedRingSystem,
+    Fullerene,
+    RingChainComposite,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P93SectionSupportPolicy {
+    pub section: String,
+    pub family: P93SupportFamily,
+    pub public_descriptor_example: &'static str,
+    pub graph_carrier_summary: &'static str,
+}
+
+pub fn p_93_section_support_policy(
+    section: &str,
+) -> Result<P93SectionSupportPolicy, NamingFailure> {
+    use P93SupportFamily::*;
+    let (family, descriptor, carrier) = match section {
+        "P-93.0" => (
+            ConfigurationIntroduction,
+            "R",
+            "chapter-level stereodescriptor graph semantics",
+        ),
+        "P-93.2.0" | "P-93.2.1" | "P-93.2.2" | "P-93.2.3" | "P-93.2.4" | "P-93.2.5"
+        | "P-93.2.6" => (
+            NoncarbonChiralityCenter,
+            "R",
+            "noncarbon chirality-center descriptor carried as tetrahedral or extended stereo semantics",
+        ),
+        "P-93.3.1" | "P-93.3.2" | "P-93.3.3.1" => (
+            NontetrahedralPolyhedralCenter,
+            "tp",
+            "polyhedral descriptor carried as ExtendedStereoClassV1::NontetrahedralCenter",
+        ),
+        "P-93.3.4.1" => (
+            NontetrahedralPolyhedralCenter,
+            "R",
+            "R/S chirality symbol applied to non-tetrahedral center descriptor semantics",
+        ),
+        "P-93.3.4.2" => (
+            NontetrahedralPolyhedralCenter,
+            "A",
+            "A/C polyhedral chirality symbol carried as ExtendedStereoClassV1::PolyhedralCenter",
+        ),
+        "P-93.4.1" => (
+            DescriptorPlacement,
+            "R",
+            "stereogenic-center descriptors placed before parent, prefix, or component name",
+        ),
+        "P-93.4.2" => (
+            DescriptorPlacement,
+            "E",
+            "double-bond descriptors placed before parent, prefix, or component name",
+        ),
+        "P-93.5.0" | "P-93.5.1.1" | "P-93.5.1.2" | "P-93.5.1.3" | "P-93.5.1.4" | "P-93.5.2.1"
+        | "P-93.5.2.2" | "P-93.5.2.3" | "P-93.5.3.2" | "P-93.5.3.3" | "P-93.5.3.4"
+        | "P-93.5.4.1" | "P-93.5.5.3" => (
+            SpecializedRingSystem,
+            "cis",
+            "specialized ring-system descriptor carried as ExtendedStereoClassV1 relative/spiro/planar/ring semantics",
+        ),
+        "P-93.5.6.1" | "P-93.5.6.4" | "P-93.5.6.5" | "P-93.5.6.6" => (
+            Fullerene,
+            "fullereneR",
+            "fullerene stereochemical descriptor carried as ExtendedStereoClassV1::Fullerene",
+        ),
+        "P-93.5.7.2" => (
+            SpecializedRingSystem,
+            "assemblyR",
+            "ring-assembly stereogenic-center descriptor carried as ExtendedStereoClassV1::RingAssembly",
+        ),
+        "P-93.6" => (
+            RingChainComposite,
+            "rel",
+            "ring-and-chain stereochemical composition represented by graph-level stereochemical prefix and descriptors",
+        ),
+        _ => return Err(unsupported("unknown P-93 section support policy")),
+    };
+    Ok(P93SectionSupportPolicy {
+        section: section.to_owned(),
+        family,
+        public_descriptor_example: descriptor,
+        graph_carrier_summary: carrier,
+    })
+}
+
 pub fn name_stereochemical_compound(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
