@@ -765,7 +765,7 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
@@ -777,11 +777,12 @@
         "testsResolvable": true
       },
       "missingGates": [
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-reviewed-source",
+      "ruleDocStatus": "public-tested-partial",
       "ruleDbStatus": "public-tested",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
@@ -807,7 +808,7 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
@@ -819,11 +820,12 @@
         "testsResolvable": true
       },
       "missingGates": [
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
+      "ruleDocStatus": "public-tested-partial",
       "ruleDbStatus": "public-tested",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
