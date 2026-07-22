@@ -813,7 +813,7 @@
       "section": "P-62.6.1",
       "title": "Cation and anion names",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested",
       "sourceSpans": [
         {
           "page": 523,
@@ -822,9 +822,13 @@
           "textHash": "sha256:c336f485e6d804c709fcae2af1d9c025e867b9fdb1155c0b74cffb374b0166db"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional"
       ],
       "dependencies": []
     },
@@ -12486,6 +12490,20 @@
       "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs",
       "activates": [
         "P-62.5"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "negative-boundary",
+        "graph-order-invariance",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs",
+      "activates": [
+        "P-62.6.1"
       ],
       "assertionKinds": [
         "public-structure-to-name",

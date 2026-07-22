@@ -29,7 +29,19 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
-    if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
+    if !graph.stereo.is_empty() {
+        return Err(unsupported("stereochemistry"));
+    }
+    if graph.components.len() == 2
+        && graph
+            .components
+            .iter()
+            .all(|component| component.count == 1)
+        && let Ok(result) = name_p62_6_1_aminium_halide(graph)
+    {
+        return Ok(result);
+    }
+    if graph.components.len() != 1 || graph.components[0].count != 1 {
         return Err(unsupported("multiple components or stereochemistry"));
     }
     if let Ok(result) = name_p62_amine_oxide(graph) {
@@ -86,6 +98,9 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Err(invalid(
             "P-62 amine name has surrounding whitespace or is empty",
         ));
+    }
+    if let Ok(result) = parse_p62_6_1_aminium_halide(name) {
+        return Ok(result);
     }
     if name == "aniline" {
         let graph = attach_amines_to_parent(
@@ -358,6 +373,209 @@ fn attach_n_oxide(graph: &mut ChemicalGraphV1) -> Result<(), NamingFailure> {
         dative_direction: None,
     });
     graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    Ok(())
+}
+
+fn name_p62_6_1_aminium_halide(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    let mut cation_atoms = None;
+    let mut anion_name = None;
+    for component in &graph.components {
+        if component.atoms.len() == 1 {
+            let atom_id = &component.atoms[0];
+            let atom = graph
+                .atoms
+                .iter()
+                .find(|candidate| candidate.id == *atom_id)
+                .ok_or_else(|| invalid("component atom not found"))?;
+            if atom.formal_charge == -1
+                && atom.implicit_hydrogens == 0
+                && atom.radical == RadicalState::None
+                && atom.isotope.is_none()
+            {
+                anion_name = match atom.atomic_number {
+                    17 => Some("chloride"),
+                    35 => Some("bromide"),
+                    53 => Some("iodide"),
+                    _ => None,
+                };
+                if anion_name.is_some() {
+                    continue;
+                }
+            }
+        }
+        cation_atoms = Some(component.atoms.clone());
+    }
+    let cation_atoms = cation_atoms.ok_or_else(|| unsupported("no aminium cation component"))?;
+    let anion_name = anion_name.ok_or_else(|| unsupported("no supported halide anion"))?;
+    let cation_set = cation_atoms
+        .iter()
+        .map(String::as_str)
+        .collect::<std::collections::HashSet<_>>();
+    let mut cation_graph = ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: graph
+            .atoms
+            .iter()
+            .filter(|atom| cation_set.contains(atom.id.as_str()))
+            .cloned()
+            .collect(),
+        bonds: graph
+            .bonds
+            .iter()
+            .filter(|bond| {
+                cation_set.contains(bond.atoms[0].as_str())
+                    && cation_set.contains(bond.atoms[1].as_str())
+            })
+            .cloned()
+            .collect(),
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: cation_atoms,
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    };
+    let nitrogen = cation_graph
+        .atoms
+        .iter()
+        .position(|atom| atom.atomic_number == 7 && atom.formal_charge == 1)
+        .ok_or_else(|| unsupported("P-62.6.1 salt requires one positively charged nitrogen"))?;
+    if cation_graph
+        .atoms
+        .iter()
+        .filter(|atom| atom.atomic_number == 7 && atom.formal_charge == 1)
+        .count()
+        != 1
+    {
+        return Err(unsupported(
+            "P-62.6.1 slice supports one aminium cation center",
+        ));
+    }
+    if cation_graph.atoms[nitrogen].implicit_hydrogens == 0 {
+        return Err(unsupported(
+            "P-62.6.1 aminium slice requires protonated neutral amine",
+        ));
+    }
+    cation_graph.atoms[nitrogen].formal_charge = 0;
+    cation_graph.atoms[nitrogen].implicit_hydrogens -= 1;
+    let neutral = name_p62_amine(&cation_graph)?;
+    let cation_name = neutral_amine_name_to_aminium(&neutral.name)?;
+    let mut decisions = neutral.decisions;
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-62.6.1.aminium-halide".into(),
+        source_section: "P-62.6.1".into(),
+        summary: "formed a supported aminium halide salt by adding the iminium/ium suffix to a neutral amine name and citing the halide anion separately".into(),
+    });
+    Ok(NamingResult {
+        name: format!("{cation_name} {anion_name}"),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.6.1 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+fn parse_p62_6_1_aminium_halide(name: &str) -> Result<P62AmineParseResult, NamingFailure> {
+    let (cation_name, atomic_number) = if let Some(cation) = name.strip_suffix(" chloride") {
+        (cation, 17)
+    } else if let Some(cation) = name.strip_suffix(" bromide") {
+        (cation, 35)
+    } else if let Some(cation) = name.strip_suffix(" iodide") {
+        (cation, 53)
+    } else {
+        return Err(unsupported("not a supported P-62.6.1 halide salt"));
+    };
+    let neutral_name = aminium_name_to_neutral_amine(cation_name)?;
+    let mut graph = parse_p62_amine(&neutral_name)?.graph;
+    protonate_single_amine_nitrogen(&mut graph)?;
+    add_halide_component(&mut graph, atomic_number)?;
+    let named = name_p62_amine(&graph)?;
+    if named.name != name {
+        return Err(invalid(format!(
+            "P-62.6.1 aminium halide name is not canonical in the supported slice; canonical form is {}",
+            named.name
+        )));
+    }
+    Ok(P62AmineParseResult {
+        graph,
+        canonical_name: named.name,
+        decisions: named.decisions,
+    })
+}
+
+fn neutral_amine_name_to_aminium(name: &str) -> Result<String, NamingFailure> {
+    name.strip_suffix("amine")
+        .map(|base| format!("{base}aminium"))
+        .ok_or_else(|| unsupported("P-62.6.1 slice requires an amine base name"))
+}
+
+fn aminium_name_to_neutral_amine(name: &str) -> Result<String, NamingFailure> {
+    name.strip_suffix("aminium")
+        .map(|base| format!("{base}amine"))
+        .ok_or_else(|| unsupported("P-62.6.1 slice requires an aminium cation name"))
+}
+
+fn protonate_single_amine_nitrogen(graph: &mut ChemicalGraphV1) -> Result<(), NamingFailure> {
+    let nitrogen = graph
+        .atoms
+        .iter()
+        .position(|atom| atom.atomic_number == 7)
+        .ok_or_else(|| invalid("P-62.6.1 salt requires an amine nitrogen"))?;
+    if graph
+        .atoms
+        .iter()
+        .filter(|atom| atom.atomic_number == 7)
+        .count()
+        != 1
+    {
+        return Err(unsupported(
+            "P-62.6.1 slice supports one protonated amine nitrogen",
+        ));
+    }
+    graph.atoms[nitrogen].formal_charge = 1;
+    graph.atoms[nitrogen].implicit_hydrogens = graph.atoms[nitrogen]
+        .implicit_hydrogens
+        .checked_add(1)
+        .ok_or_else(|| invalid("amine nitrogen hydrogen count overflow"))?;
+    Ok(())
+}
+
+fn add_halide_component(
+    graph: &mut ChemicalGraphV1,
+    atomic_number: u8,
+) -> Result<(), NamingFailure> {
+    let atom_id = format!("a{}", graph.atoms.len() + 1);
+    graph.atoms.push(AtomV1 {
+        id: atom_id.clone(),
+        atomic_number,
+        isotope: None,
+        formal_charge: -1,
+        radical: RadicalState::None,
+        implicit_hydrogens: 0,
+    });
+    let cation_atoms = graph
+        .atoms
+        .iter()
+        .filter(|atom| atom.id != atom_id)
+        .map(|atom| atom.id.clone())
+        .collect::<Vec<_>>();
+    graph.components = vec![
+        ComponentV1 {
+            id: "c1".into(),
+            atoms: cation_atoms,
+            count: 1,
+        },
+        ComponentV1 {
+            id: "c2".into(),
+            atoms: vec![atom_id],
+            count: 1,
+        },
+    ];
     Ok(())
 }
 
