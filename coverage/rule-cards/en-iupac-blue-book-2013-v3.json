@@ -12533,6 +12533,44 @@
           "textHash": "sha256:2492488dd0cfa1d8eaea5bdcc924756df8fc26bd0265d6e318b823df8af5a34d"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.6",
+      "section": "P-61.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name P/As oxo heterone patterns with heterone parent names, or oxo/dioxo heteroatom prefixes under senior suffix control; reject obsolete phospho/arso-style boundaries.",
+      "summaryZh": "P/As ??? heterone ?? heterone ????? senior suffix ??? oxo/dioxo ??????? phospho/arso ?????????",
+      "priorityNotes": "Heterone parent route unless a senior suffix requires prefix mode.",
+      "conflictNotes": "No internal conflict recorded; source note is a terminology boundary.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_heterone.rs::parse_p61_6_heterone",
+        "crates/chemsema-nomenclature/src/english/p61_heterone.rs::name_p61_6_heterone"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_phenyl_lambda5_phosphanedione_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_isobutylamino_arsanone_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_constructed_senior_suffix_prefix_route_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_rejects_obsolete_or_unsupported_heterone_names",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
+        },
+        {
+          "page": 506,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
+        }
+      ]
     }
   ]
 }

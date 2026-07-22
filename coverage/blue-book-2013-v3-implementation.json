@@ -3071,9 +3071,9 @@
     },
     {
       "id": "P-61.6",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "P/As heterone classes and oxophosphanyl, dioxo-lambda5-phosphanyl, oxoarsanyl, and related compound prefixes are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "P/As heterone parent names, constructed senior-suffix oxophosphanyl prefix route, obsolete phospho/arso-style rejection, and public bidirectional APIs are strict evidence-v2 verified."
     },
     {
       "id": "P-61.7",

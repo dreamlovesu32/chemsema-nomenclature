@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 957,
+    "legacyCompletedClaims": 958,
     "pendingRevalidationClaims": 13,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -7345,6 +7345,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "azinic-acid-vs-senior-suffix-prefix"
+    },
+    {
+      "id": "P-61.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        505,
+        506
+      ],
+      "evidenceRecord": "P-61.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heterone-parent-vs-senior-suffix-prefix"
     },
     {
       "id": "P-61.7",

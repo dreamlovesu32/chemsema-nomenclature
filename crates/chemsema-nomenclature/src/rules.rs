@@ -214,7 +214,11 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.5.3",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p61.6.heterone", "P-61.6", RuleDirection::Both),
+    verified_rule(
+        "en.iupac2013.p61.6.heterone",
+        "P-61.6",
+        RuleDirection::Both,
+    ),
     rule(
         "en.iupac2013.p61.10.formonitrile-oxide",
         "P-61.10",

@@ -475,7 +475,7 @@
       "section": "P-61.6",
       "title": "Heterones",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 505,
@@ -496,10 +496,15 @@
       ],
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_phenyl_lambda5_phosphanedione_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_isobutylamino_arsanone_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_constructed_senior_suffix_prefix_route_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_rejects_obsolete_or_unsupported_heterone_names",
         "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_structure_to_name_is_storage_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-64.1.2.2",
+        "P-64.4"
+      ]
     },
     {
       "id": "P-61.7",
@@ -13009,6 +13014,81 @@
         "constructed-example",
         "preferred-name-boundary",
         "aci-nitro"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_phenyl_lambda5_phosphanedione_source_example_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs",
+      "activates": [
+        "P-61.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "heterone"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_isobutylamino_arsanone_source_example_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs",
+      "activates": [
+        "P-61.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "heterone"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_constructed_senior_suffix_prefix_route_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs",
+      "activates": [
+        "P-61.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "heterone"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_rejects_obsolete_or_unsupported_heterone_names",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs",
+      "activates": [
+        "P-61.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "heterone"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_heterone.rs",
+      "activates": [
+        "P-61.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "heterone"
       ]
     }
   ],
