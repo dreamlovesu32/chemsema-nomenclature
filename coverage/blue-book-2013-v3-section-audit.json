@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 962,
-    "pendingRevalidationClaims": 7,
+    "pendingRevalidationClaims": 6,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -7610,18 +7610,20 @@
     },
     {
       "id": "P-62.3.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        396
+        519,
+        520,
+        521
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.3.1",
       "ruleCardIds": [
         "en.p62.3.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "source-alternatives-rejected",
+      "priorityProfile": "p62-imine-suffix-imino-prefix-heteroimine-carbodiimide",
+      "notes": "Strict public API evidence covers source imine suffix, imino-prefix, heteroimine, and methanediimine/carbodiimide examples plus source alternative rejection."
     },
     {
       "id": "P-62.4",

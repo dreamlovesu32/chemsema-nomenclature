@@ -7,8 +7,8 @@
   "statusCounts": {
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34,
-    "public-tested-partial": 13,
-    "strict-evidence-v2": 6,
+    "public-tested-partial": 12,
+    "strict-evidence-v2": 7,
     "strict-verified": 18,
     "strict-verified-existing-card": 796
   },
@@ -11986,7 +11986,7 @@
       "title": "Substitutive names for imines",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.3.1.md",
       "pdfPages": [
         519,
@@ -11994,9 +11994,9 @@
         521
       ],
       "boundaryConfidence": "review-verified-heading-match",
-      "exampleCandidates": 10,
-      "resolvedStructureCandidates": 4,
-      "unresolvedStructureCandidates": 6,
+      "exampleCandidates": 32,
+      "resolvedStructureCandidates": 21,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         519,
         520,

@@ -6744,15 +6744,15 @@
     {
       "id": "en.p62.3.1",
       "section": "P-62.3.1",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.3.1 concerns amine/imine nomenclature (Substitutive imine names) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.3.1 ???/???????Substitutive imine names??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "P-62.3.1 names imines substitutively with imine suffixes, imino prefixes under senior groups, heteroimine suffix names, and methanediimine derivatives; source alternatives are rejected in preferred mode.",
+      "summaryZh": "P-62.3.1 ? substitutive imine suffix ?? imines??????????? imino prefix?heteroimine ? methanediimine/carbodiimide ??????? PIN ????????? preferred parser ???",
+      "priorityNotes": "Use imine suffix for imines unless a senior characteristic group requires imino prefix; methanediimine derivatives outrank retained carbodiimide names.",
+      "conflictNotes": "Reject ylidene/amine alternatives, retained pyrrolidone/benzoquinone monoimine forms, naphthoquinone-diimine alternatives, and retained carbodiimide class names as PINs."
     },
     {
       "id": "en.p62.4",

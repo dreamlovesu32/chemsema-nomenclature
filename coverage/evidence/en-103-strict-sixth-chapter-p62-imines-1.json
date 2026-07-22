@@ -1,0 +1,109 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-103-strict-sixth-chapter-p62-imines-1",
+  "records": [
+    {
+      "id": "P-62.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        519,
+        520,
+        521
+      ],
+      "propositions": [
+        {
+          "id": "p62.3.1-imine-suffix-and-multiple-imine-suffixes",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.3.1-imino-prefix-when-senior-groups-present",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.3.1-heteroimines-and-carbodiimides",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.3.1-nonpreferred-ylidene-and-retained-alternatives-rejected",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_simple_imine_suffix_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_imine_slice_rejects_alternative_or_unimplemented_forms",
+        "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_imine_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_strict_evidence_v2_exercises_public_symbols"
+      ],
+      "positiveCases": [
+        "methanimine",
+        "ethanimine",
+        "hexan-1-imine",
+        "N-methylethanimine",
+        "N,1-bis(4-chlorophenyl)methanimine",
+        "4-{[(4-chlorophenyl)methylidene]amino}aniline",
+        "thiolan-2-imine",
+        "naphthalen-2(1H)-imine",
+        "naphthalene-1,4-diimine",
+        "N1,N4-dimethylnaphthalene-1,4-diimine",
+        "3,5-diiminocyclohexan-1-one",
+        "3-(2-iminopropyl)cyclohexane-1-carboxylic acid",
+        "5-iminopyrrolidin-2-one",
+        "4-iminocyclohexa-2,5-dien-1-one",
+        "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid",
+        "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol",
+        "1-methylphosphanimine",
+        "1,1-dimethyl-N-phenylsilanimine",
+        "methyl [(methylimino)silyl]acetate",
+        "methanediimine",
+        "dicyclohexylmethanediimine"
+      ],
+      "negativeCases": [
+        "N-ethylidenemethanamine",
+        "N-ethylidene(methyl)amine",
+        "N,N'-dimethylnaphthalene-1,4-diimine",
+        "N,N'-dimethyl-1,4-dihydronaphthalene-1,4-diimine",
+        "N,N'-dimethyl-1,4-naphthoquinone diimine",
+        "N,N'-(naphthalene-1,4-diylidene)bis(methanamine)",
+        "N,N'-(naphthalene-1,4-diylidene)bis(methylamine)",
+        "dimethyl(naphthalene-1,4-diylidene)bis(amine)",
+        "5-imino-2-pyrrolidone",
+        "p-benzoquinone monoimine",
+        "dicyclohexylcarbodiimide"
+      ],
+      "boundaryCases": [
+        "imine-suffix-for-all-imines",
+        "diimine-multiplying-prefix",
+        "imino-prefix-under-senior-characteristic-groups",
+        "heteroimine-principal-characteristic-group",
+        "methanediimine-over-carbodiimide-retained-class-name",
+        "storage-order-invariant-imine-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

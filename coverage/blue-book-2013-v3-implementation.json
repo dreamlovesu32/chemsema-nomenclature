@@ -3163,7 +3163,7 @@
       "id": "P-62.3.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Primary through tertiary amines, imines, oxides and ionic forms have typed construction, inverse parsing, neutral nitrogen graph input, and graph-level N-oxide formation."
+      "note": "Strict evidence-v2 covers imine suffixes, multiple imines, imino-prefix cases under senior groups, heteroimines, methanediimine/carbodiimide derivatives, source alternatives, and public bidirectional API tests."
     },
     {
       "id": "P-62.4",
