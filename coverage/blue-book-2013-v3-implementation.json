@@ -3095,9 +3095,9 @@
     },
     {
       "id": "P-61.10",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "The revised formonitrile-oxide and hydroxylamine-based replacements for deprecated fulminate/isofulminate names are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Formonitrile oxide, hydroxylamine-isomer preferred name, fulminate/isofulminate rejection, substituent-prefix compound-parser boundary, and public bidirectional APIs are strict evidence-v2 verified."
     },
     {
       "id": "P-61.11.1",

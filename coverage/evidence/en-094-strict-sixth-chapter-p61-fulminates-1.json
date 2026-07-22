@@ -1,0 +1,80 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-094-strict-sixth-chapter-p61-fulminates-1",
+  "records": [
+    {
+      "id": "P-61.10",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        507
+      ],
+      "propositions": [
+        {
+          "id": "p61.10.formonitrile-oxide-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_10_fulminate",
+            "parse_p61_10_fulminate"
+          ]
+        },
+        {
+          "id": "p61.10.hydroxylamine-isomer-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_10_fulminate",
+            "parse_p61_10_fulminate"
+          ]
+        },
+        {
+          "id": "p61.10.fulminate-isofulminate-terminology-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_10_fulminate"
+          ]
+        },
+        {
+          "id": "p61.10.substituent-prefix-strings-not-compound-parser",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_10_fulminate"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_formonitrile_oxide_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_hydroxylamine_isomer_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_rejects_ambiguous_fulminate_names",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_structure_to_name_is_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "formonitrile-oxide",
+        "N-hydroxy-lambda2-methanamine"
+      ],
+      "negativeCases": [
+        "fulminic-acid",
+        "isofulminic-acid",
+        "fulminato",
+        "isofulminato",
+        "oxo-lambda5-azanylidyne-methyl-prefix",
+        "lambda2-methylideneamino-oxy-prefix",
+        "lambda2-methylidenehydroxylamine-nonpreferred"
+      ],
+      "boundaryCases": [
+        "hydroxylamine-isomer-route",
+        "substituent-prefix-vs-compound-parser",
+        "storage-order-invariant-fulminate-replacement-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

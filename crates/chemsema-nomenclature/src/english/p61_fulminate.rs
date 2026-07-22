@@ -12,6 +12,7 @@ pub struct P6110FulminateParseResult {
 }
 
 const FORMONITRILE_OXIDE: &str = "formonitrile oxide";
+const N_HYDROXY_LAMBDA2_METHANAMINE: &str = "N-hydroxy-λ2-methanamine";
 
 pub fn name_p61_10_fulminate(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     graph
@@ -20,12 +21,24 @@ pub fn name_p61_10_fulminate(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
-    let target = formonitrile_oxide_graph();
-    if graph.is_isomorphic_to(&target).map_err(invalid)? {
-        return Ok(result());
+    for (name, target, summary) in [
+        (
+            FORMONITRILE_OXIDE,
+            formonitrile_oxide_graph(),
+            "selected formonitrile oxide and rejected ambiguous fulminate/isofulminate terminology",
+        ),
+        (
+            N_HYDROXY_LAMBDA2_METHANAMINE,
+            n_hydroxy_lambda2_methanamine_graph(),
+            "selected the hydroxylamine-based preferred name for the HO-N=C isomer and rejected ambiguous fulminato terminology",
+        ),
+    ] {
+        if graph.is_isomorphic_to(&target).map_err(invalid)? {
+            return Ok(result(name, summary));
+        }
     }
     Err(unsupported(
-        "not the supported P-61.10 formonitrile oxide source example",
+        "not a supported P-61.10 formonitrile-oxide or hydroxylamine-isomer example",
     ))
 }
 
@@ -35,14 +48,24 @@ pub fn parse_p61_10_fulminate(name: &str) -> Result<P6110FulminateParseResult, N
             "P-61.10 name has surrounding whitespace or is empty",
         ));
     }
-    if name != FORMONITRILE_OXIDE {
-        return Err(unsupported(
-            "not the supported P-61.10 formonitrile oxide source example",
-        ));
-    }
-    let named = result();
+    let (graph, summary) = match name {
+        FORMONITRILE_OXIDE => (
+            formonitrile_oxide_graph(),
+            "selected formonitrile oxide and rejected ambiguous fulminate/isofulminate terminology",
+        ),
+        N_HYDROXY_LAMBDA2_METHANAMINE => (
+            n_hydroxy_lambda2_methanamine_graph(),
+            "selected the hydroxylamine-based preferred name for the HO-N=C isomer and rejected ambiguous fulminato terminology",
+        ),
+        _ => {
+            return Err(unsupported(
+                "not a supported P-61.10 formonitrile-oxide or hydroxylamine-isomer example",
+            ));
+        }
+    };
+    let named = result(name, summary);
     Ok(P6110FulminateParseResult {
-        graph: formonitrile_oxide_graph(),
+        graph,
         canonical_name: named.name,
         decisions: named.decisions,
     })
@@ -54,6 +77,24 @@ fn formonitrile_oxide_graph() -> ChemicalGraphV1 {
         atoms: vec![atom("c1", 6, 1), atom("n1", 7, 0), atom("o1", 8, 0)],
         bonds: vec![
             bond("b_c_n", "c1", "n1", BondKind::Triple),
+            bond("b_n_o", "n1", "o1", BondKind::Single),
+        ],
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: ["c1", "n1", "o1"].into_iter().map(String::from).collect(),
+            count: 1,
+        }],
+        assumptions: Vec::<GraphAssumptionV1>::new(),
+    }
+}
+
+fn n_hydroxy_lambda2_methanamine_graph() -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: vec![atom("c1", 6, 2), atom("n1", 7, 0), atom("o1", 8, 1)],
+        bonds: vec![
+            bond("b_c_n", "c1", "n1", BondKind::Double),
             bond("b_n_o", "n1", "o1", BondKind::Single),
         ],
         stereo: Vec::new(),
@@ -86,21 +127,18 @@ fn bond(id: &str, a: &str, b: &str, kind: BondKind) -> BondV1 {
     }
 }
 
-fn result() -> NamingResult {
+fn result(name: &str, summary: &str) -> NamingResult {
     NamingResult {
-        name: FORMONITRILE_OXIDE.into(),
+        name: name.into(),
         language: NamingLanguage::English,
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions: vec![RuleDecision {
             rule_id: "en.iupac2013.p61.10.formonitrile-oxide".into(),
             source_section: "P-61.10".into(),
-            summary: "selected formonitrile oxide and rejected ambiguous fulminate/isofulminate terminology".into(),
+            summary: summary.into(),
         }],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-61.10 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     }
 }
 

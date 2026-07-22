@@ -12612,6 +12612,37 @@
           "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.10",
+      "section": "P-61.10",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Replace ambiguous fulminate/isofulminate terminology with formonitrile oxide or the hydroxylamine-isomer preferred name; keep substituent-prefix strings out of ordinary compound-name parsing.",
+      "summaryZh": "?? fulminate/isofulminate ????HCNO ? formonitrile oxide?HO?N=C ???? hydroxylamine preferred ??????????????? parser?",
+      "priorityNotes": "Systematic substitutive names replace historical ambiguous terminology.",
+      "conflictNotes": "No internal conflict recorded; old names are nonpreferred/historical.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_fulminate.rs::parse_p61_10_fulminate",
+        "crates/chemsema-nomenclature/src/english/p61_fulminate.rs::name_p61_10_fulminate"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_formonitrile_oxide_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_hydroxylamine_isomer_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_rejects_ambiguous_fulminate_names",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 507,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:4962dcc46c602f3ae42fcc36f06748540cc0b49021684f6a51afa509cf3a5f45"
+        }
+      ]
     }
   ]
 }

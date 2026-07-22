@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 959,
+    "legacyCompletedClaims": 960,
     "pendingRevalidationClaims": 13,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -7405,6 +7405,20 @@
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "isocyano-prefix-vs-functional-class-isocyanide",
       "completionNotes": "Source PIN examples and functional-class isocyanide rejection boundaries are covered by public bidirectional tests and storage-order invariants."
+    },
+    {
+      "id": "P-61.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        507
+      ],
+      "evidenceRecord": "P-61.10",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.10"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fulminate-terminology-replaced-by-systematic-names"
     },
     {
       "id": "P-61.11.1",

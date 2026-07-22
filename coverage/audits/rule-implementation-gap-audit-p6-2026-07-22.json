@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 22,
-    "strict-complete": 244
+    "public-tested-partial-or-unpromoted": 21,
+    "strict-complete": 245
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 22,
-      "strict-complete": 244
+      "public-tested-partial-or-unpromoted": 21,
+      "strict-complete": 245
     }
   },
   "records": [
@@ -850,36 +850,32 @@
       "id": "P-61.10",
       "title": "Fulminates and Isofulminates",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": false,
+        "ruleDocTrustedStatus": true,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
-      "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
-      ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "missingGates": [],
+      "ruleDocStatus": "strict-verified",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         507
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-094-strict-sixth-chapter-p61-fulminates-1.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_formonitrile_oxide_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_hydroxylamine_isomer_source_example_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_rejects_ambiguous_fulminate_names",
         "crates/chemsema-nomenclature/tests/english_p61_fulminate.rs::p61_10_structure_to_name_is_storage_order_invariant",
         "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_10_fulminate_gap_is_publicly_rejected"
