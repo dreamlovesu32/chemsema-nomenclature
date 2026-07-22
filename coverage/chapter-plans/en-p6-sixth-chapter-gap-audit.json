@@ -37,14 +37,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "partial",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         498,
         499
       ],
       "blockers": [
-        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below."
-      ]
+        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.1",
@@ -53,14 +55,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         498,
         499
       ],
       "blockers": [
-        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set."
-      ]
+        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.2.1",
@@ -69,13 +73,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         499
       ],
       "blockers": [
-        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf."
-      ]
+        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.2.2",
@@ -84,13 +90,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         499
       ],
       "blockers": [
-        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf."
-      ]
+        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_2_cyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.2.3",
@@ -99,14 +107,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         499,
         500
       ],
       "blockers": [
-        "The rule depends on parent/seniority machinery beyond current simple graph naming slices."
-      ]
+        "The rule depends on parent/seniority machinery beyond current simple graph naming slices.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.2.4",
@@ -115,13 +125,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         500
       ],
       "blockers": [
-        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4."
-      ]
+        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.3.2",
@@ -145,13 +157,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "unsupported-by-current-graph",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         504
       ],
       "blockers": [
-        "Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine."
-      ]
+        "Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_3_3_hypervalent_iodine_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.4",
@@ -191,13 +205,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         505
       ],
       "blockers": [
-        "Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented."
-      ]
+        "Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_2_heteroatom_attached_nitro_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.5.3",
@@ -206,13 +222,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "unsupported-by-current-graph",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         505
       ],
       "blockers": [
-        "Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented."
-      ]
+        "Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_3_aci_nitro_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.6",
@@ -221,14 +239,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "unsupported-by-current-graph",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         505,
         506
       ],
       "blockers": [
-        "Requires P/As oxo valence and seniority modeling beyond current public graph naming."
-      ]
+        "Requires P/As oxo valence and seniority modeling beyond current public graph naming.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_6_heterone_gap_is_publicly_rejected"
     },
     {
       "id": "P-61.7",
@@ -283,13 +303,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "unsupported-by-current-graph",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         507
       ],
       "blockers": [
-        "Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology."
-      ]
+        "Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_10_fulminate_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.0",
@@ -298,13 +320,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         508
       ],
       "blockers": [
-        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below."
-      ]
+        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.1",
@@ -313,14 +337,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         508,
         509
       ],
       "blockers": [
-        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API."
-      ]
+        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.2.1",
@@ -361,13 +387,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         510
       ],
       "blockers": [
-        "Requires characteristic-group seniority integration and N-locant prefix grammar."
-      ]
+        "Requires characteristic-group seniority integration and N-locant prefix grammar.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.2.4",
@@ -392,13 +420,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         511
       ],
       "blockers": [
-        "Requires multi-parent assembly and multiplicative nomenclature infrastructure."
-      ]
+        "Requires multi-parent assembly and multiplicative nomenclature infrastructure.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.2.6",
@@ -407,13 +437,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         511
       ],
       "blockers": [
-        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules."
-      ]
+        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.3.1",
@@ -422,14 +454,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         511,
         512
       ],
       "blockers": [
-        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy."
-      ]
+        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.4",
@@ -438,13 +472,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         512
       ],
       "blockers": [
-        "Requires heteroatom N-substituent grammar and valence validation."
-      ]
+        "Requires heteroatom N-substituent grammar and valence validation.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.5",
@@ -453,14 +489,16 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         512,
         513
       ],
       "blockers": [
-        "Requires charged N-oxide graph handling and chalcogen replacement integration."
-      ]
+        "Requires charged N-oxide graph handling and chalcogen replacement integration.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.6.1",
@@ -469,13 +507,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         513
       ],
       "blockers": [
-        "Requires ion center naming and charge-specific public API integration."
-      ]
+        "Requires ion center naming and charge-specific public API integration.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected"
     },
     {
       "id": "P-62.6.2",
@@ -484,13 +524,15 @@
       "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
       "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "publicApiTestStatus": "gap-boundary-passed",
       "sourcePdfPages": [
         513
       ],
       "blockers": [
-        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming."
-      ]
+        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      ],
+      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected"
     },
     {
       "id": "P-63.0",

@@ -62,7 +62,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -82,7 +84,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -102,7 +106,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -122,7 +128,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_2_cyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -142,7 +150,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -162,7 +172,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -227,7 +239,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_3_3_hypervalent_iodine_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -317,7 +331,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_2_heteroatom_attached_nitro_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -337,7 +353,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_3_aci_nitro_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -357,7 +375,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_6_heterone_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -455,7 +475,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_10_fulminate_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -534,7 +556,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -554,7 +578,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -629,7 +655,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -677,7 +705,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -697,7 +727,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -717,7 +749,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -737,7 +771,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -757,7 +793,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -777,7 +815,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -797,7 +837,9 @@
         }
       ],
       "implementationSymbols": [],
-      "testActivations": [],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected"
+      ],
       "dependencies": []
     },
     {
@@ -10004,6 +10046,32 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_1_retained_phenol_is_preferred_hydroxy_parent",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.1.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "retained-name-kind",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.1.2"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "alcohol-phenol-enol-ynol",
+        "evidence-v2"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names",
       "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
       "activates": [
@@ -10373,30 +10441,106 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_5_cyclic_chalcogen_heterocycle_route_is_public_bidirectional",
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope",
       "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
       "activates": [
-        "P-63.5"
+        "P-63.0"
       ],
       "assertionKinds": [
-        "public-name-to-structure",
         "public-structure-to-name",
-        "graph-order-invariant",
-        "adjacent-rule-negative"
+        "public-name-to-structure",
+        "hydroxy-compound-scope",
+        "heterol-scope",
+        "chalcogen-analogue-scope",
+        "hydroperoxide-scope",
+        "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_1_5_chalcogenol_analogues_are_public_bidirectional",
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_3_heterols_use_suffix_or_retained_acid_route",
       "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
       "activates": [
-        "P-63.1.5"
+        "P-63.1.3"
       ],
       "assertionKinds": [
-        "public-name-to-structure",
         "public-structure-to-name",
-        "graph-order-invariant",
-        "monofunctional-chalcogen-analogue-route",
-        "oxygen-and-polyfunctional-boundaries"
+        "public-name-to-structure",
+        "suffix-preferred-over-prefix",
+        "retained-acid-boundary",
+        "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_4_hydroxy_prefix_mode_uses_original_examples",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.1.4"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "hydroxy-prefix-mode",
+        "senior-characteristic-group",
+        "suffix-not-available-boundary",
+        "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "methodology-trace",
+        "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_2_substituent_groups_have_free_valence_prefix_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.2"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "free-valence-prefix-semantics",
+        "generic-r-prime-substituent-prefix",
+        "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_3_retained_ether_anisole_is_preferred_without_substitution",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.3"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "retained-name-priority",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.4"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "negative-boundary",
+        "graph-order-invariance",
+        "evidence-v2"
       ]
     },
     {
@@ -10470,6 +10614,33 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_1_5_chalcogenol_analogues_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.1.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "monofunctional-chalcogen-analogue-route",
+        "oxygen-and-polyfunctional-boundaries"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_5_cyclic_chalcogen_heterocycle_route_is_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "adjacent-rule-negative"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_6_sulfoxide_sulfone_substitutive_route_is_public_bidirectional",
       "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
       "activates": [
@@ -10536,6 +10707,258 @@
         "public-structure-to-name",
         "graph-order-invariant",
         "partial-polyol-salt"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.0"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_10_fulminate_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.10"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.2.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_2_cyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.2.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.2.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.2.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_3_3_hypervalent_iodine_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.3.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_2_heteroatom_attached_nitro_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_3_aci_nitro_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.5.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_6_heterone_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-61.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.0"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.2.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.2.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.2.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.3.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.6.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
+      "activates": [
+        "P-62.6.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-unsupported-boundary",
+        "gap-blocker",
+        "counts-for-evidence-v2-false"
       ]
     },
     {
@@ -10940,79 +11363,17 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_double_bond_descriptor_is_graph_semantic_not_a_fixture",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-91.3"
+        "P-90"
       ],
       "assertionKinds": [
+        "chapter-scope-routing",
         "public-name-to-structure",
         "public-structure-to-name",
-        "graph-order-invariant"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_rejects_descriptor_that_does_not_match_the_host_graph",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-91.3"
-      ],
-      "assertionKinds": [
-        "negative"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_tetrahedral_descriptor_is_graph_semantic_not_a_fixture",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-91.3",
-        "P-92.1.6"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-order-invariant"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p92_1_6_tetrahedral_cip_ranking_is_reference_order_independent",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-92.1.6"
-      ],
-      "assertionKinds": [
-        "ranking-order-invariant"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.1.3"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-semantic-stereo",
+        "negative-parser-boundary",
         "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_rule_tables.rs::functional_group_inventory_uses_one_public_api_representative",
-      "testFile": "crates/chemsema-nomenclature/tests/english_rule_tables.rs",
-      "activates": [],
-      "assertionKinds": [
-        "enumeration-table-representative"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_rule_tables.rs::isotope_inventory_uses_one_public_api_representative",
-      "testFile": "crates/chemsema-nomenclature/tests/english_rule_tables.rs",
-      "activates": [
-        "P-82.2.1"
-      ],
-      "assertionKinds": [
-        "enumeration-table-representative"
       ]
     },
     {
@@ -11039,71 +11400,6 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "xi-replacement-boundary",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_1_conformation_definition_public_roundtrip",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-94.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "chemical-graph-v1-conformation",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_1_torsion_angle_public_roundtrip",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-94.2.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "chemical-graph-v1-conformation",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_2_trigonal_phantom_carriers_public_roundtrip",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-94.2.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "chemical-graph-v1-conformation",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_1_special_conformation_descriptors_public_roundtrip",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-94.3.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "chemical-graph-v1-conformation",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_2_alicyclic_conformation_descriptors_public_roundtrip",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-94.3.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "chemical-graph-v1-conformation",
         "evidence-v2"
       ]
     },
@@ -11135,20 +11431,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-90"
-      ],
-      "assertionKinds": [
-        "chapter-scope-routing",
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "negative-parser-boundary",
-        "evidence-v2"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
@@ -11163,6 +11445,18 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_2_configuration_assignment_policy_and_public_absolute_descriptor",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_3_sequence_rule_inventory_and_hierarchy",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
@@ -11172,279 +11466,6 @@
         "sequence-rule-inventory",
         "priority-hierarchy",
         "reflection-profile",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-92.1.6"
-      ],
-      "assertionKinds": [
-        "sequence-rule-application-policy",
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-order-invariant",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-92.2.1.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-semantic-stereo",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.1.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-semantic-stereo",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.1.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-semantic-stereo",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.1.4"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "graph-semantic-stereo",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_2_trigonal_pyramid_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.3.3.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_3_t_shape_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.3.3.3"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_4_see_saw_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.3.3.4"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_5_trigonal_bipyramid_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.3.3.5"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_6_square_pyramid_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.3.3.6"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.3.3.7"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.3.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.3.5"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.4.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.5.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.5.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.6.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.6.3"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.7.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-93.5.7.3"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure",
-        "public-structure-to-name",
-        "specialized-extended-stereo-carrier",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_2_configuration_assignment_policy_and_public_absolute_descriptor",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
-      "activates": [
-        "P-92.1.2"
-      ],
-      "assertionKinds": [
-        "public-policy-api",
-        "public-name-to-structure-or-structure-to-name-where-applicable",
         "evidence-v2"
       ]
     },
@@ -11505,6 +11526,33 @@
       "assertionKinds": [
         "public-policy-api",
         "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.6"
+      ],
+      "assertionKinds": [
+        "sequence-rule-application-policy",
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.2.1.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
         "evidence-v2"
       ]
     },
@@ -11641,6 +11689,45 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_2_0_noncarbon_intro",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
@@ -11757,6 +11844,84 @@
       "assertionKinds": [
         "public-policy-api",
         "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_2_trigonal_pyramid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_3_t_shape_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_4_see_saw_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_5_trigonal_bipyramid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_6_square_pyramid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.7"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
         "evidence-v2"
       ]
     },
@@ -11905,6 +12070,19 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.3.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_2_spiro_xabab",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
@@ -11941,6 +12119,19 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.3.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_1_fused_cip_configuration",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
@@ -11949,6 +12140,45 @@
       "assertionKinds": [
         "public-policy-api",
         "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.4.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.5.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
         "evidence-v2"
       ]
     },
@@ -11973,6 +12203,32 @@
       "assertionKinds": [
         "public-policy-api",
         "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.6.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.6.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
         "evidence-v2"
       ]
     },
@@ -12013,6 +12269,19 @@
       ]
     },
     {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.7.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_2_ring_assembly_centers",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
@@ -12021,6 +12290,19 @@
       "assertionKinds": [
         "public-policy-api",
         "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.7.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
         "evidence-v2"
       ]
     },
@@ -12037,132 +12319,144 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_1_conformation_definition_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-63.2.4"
+        "P-94.1"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
         "public-name-to-structure",
-        "negative-boundary",
-        "graph-order-invariance",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
         "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_1_torsion_angle_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-63.2.1"
+        "P-94.2.1"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
         "public-name-to-structure",
-        "methodology-trace",
-        "negative-boundary",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
         "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_3_retained_ether_anisole_is_preferred_without_substitution",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_2_2_trigonal_phantom_carriers_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-63.2.3"
+        "P-94.2.2"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
         "public-name-to-structure",
-        "retained-name-priority",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
         "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_2_substituent_groups_have_free_valence_prefix_semantics",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_1_special_conformation_descriptors_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-63.2.2"
+        "P-94.3.1"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
         "public-name-to-structure",
-        "free-valence-prefix-semantics",
-        "generic-r-prime-substituent-prefix",
-        "negative-boundary",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
         "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_1_retained_phenol_is_preferred_hydroxy_parent",
-      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_94_3_2_alicyclic_conformation_descriptors_public_roundtrip",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-63.1.1"
+        "P-94.3.2"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
         "public-name-to-structure",
-        "retained-name-kind",
+        "public-structure-to-name",
+        "chemical-graph-v1-conformation",
         "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public",
-      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_double_bond_descriptor_is_graph_semantic_not_a_fixture",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-63.1.2"
+        "P-91.3"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
         "public-name-to-structure",
-        "alcohol-phenol-enol-ynol",
+        "public-structure-to-name",
+        "graph-order-invariant"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_rejects_descriptor_that_does_not_match_the_host_graph",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-91.3"
+      ],
+      "assertionKinds": [
+        "negative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_tetrahedral_descriptor_is_graph_semantic_not_a_fixture",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-91.3",
+        "P-92.1.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p92_1_6_tetrahedral_cip_ranking_is_reference_order_independent",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.6"
+      ],
+      "assertionKinds": [
+        "ranking-order-invariant"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
         "evidence-v2"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_3_heterols_use_suffix_or_retained_acid_route",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
-      "activates": [
-        "P-63.1.3"
-      ],
+      "testId": "crates/chemsema-nomenclature/tests/english_rule_tables.rs::functional_group_inventory_uses_one_public_api_representative",
+      "testFile": "crates/chemsema-nomenclature/tests/english_rule_tables.rs",
+      "activates": [],
       "assertionKinds": [
-        "public-structure-to-name",
-        "public-name-to-structure",
-        "suffix-preferred-over-prefix",
-        "retained-acid-boundary",
-        "negative-boundary",
-        "evidence-v2"
+        "enumeration-table-representative"
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_4_hydroxy_prefix_mode_uses_original_examples",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "testId": "crates/chemsema-nomenclature/tests/english_rule_tables.rs::isotope_inventory_uses_one_public_api_representative",
+      "testFile": "crates/chemsema-nomenclature/tests/english_rule_tables.rs",
       "activates": [
-        "P-63.1.4"
+        "P-82.2.1"
       ],
       "assertionKinds": [
-        "public-structure-to-name",
-        "public-name-to-structure",
-        "hydroxy-prefix-mode",
-        "senior-characteristic-group",
-        "suffix-not-available-boundary",
-        "negative-boundary",
-        "evidence-v2"
-      ]
-    },
-    {
-      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
-      "activates": [
-        "P-63.0"
-      ],
-      "assertionKinds": [
-        "public-structure-to-name",
-        "public-name-to-structure",
-        "hydroxy-compound-scope",
-        "heterol-scope",
-        "chalcogen-analogue-scope",
-        "hydroperoxide-scope",
-        "evidence-v2"
+        "enumeration-table-representative"
       ]
     }
   ],

@@ -6,6 +6,9 @@ It deliberately separates two kinds of coverage:
 
 - `records` are rule-level activation records. If a record is `public-tested`, at least one test
   must activate that rule id and the listed implementation symbols must exist.
+- A researched record may also carry a public unsupported-boundary activation. That kind of test
+  proves the current public API rejects an unimplemented rule family instead of misparsing it; it is
+  useful gap evidence, but it is not implementation and must not count for evidence-v2.
 - `tableInventories` are reusable enumeration tables. They may cover many functional groups,
   elements, isotopes, prefixes, or suffix rows through one Rust table plus one representative public
   API test, but they do not by themselves promote every row to whole-section completion.

@@ -32,15 +32,17 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 933/1098 (84.973%) after Chapter P-9 reached
-  83/83 strict evidence-v2 completion, including P-90 scope, P-91 graphical/descriptor placement,
-  P-92 sequence-rule policy, P-93 configuration/specification sections, and P-94 conformation sections.
-  Historical completed claims still pending strict revalidation: 15/948 legacy completion claims. Do not
+- Current strict English evidence-v2 progress is 938/1098 (85.428%) after Chapter P-6 reached
+  236/266 strict evidence-v2 completion and Chapter P-9 remained 83/83 strict complete. Historical
+  completed claims still pending strict revalidation: 13/951 legacy completion claims. Do not
   report older larger inventory counts as implemented coverage.
-- Chapter P-6 is 231/266 strict evidence-v2 complete. Its remaining 35 strict gaps are tracked in
-  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; the P-64/P-65/P-66 gap slice has
-  been promoted, while P-61/P-62 still contain the remaining strict gaps; P-63.1.5, P-63.2.1, P-63.2.2, P-63.2.3, P-63.2.4, P-63.2.5, P-63.3.1, P-63.3.2, P-63.4.1, P-63.4.2, P-63.5, P-63.6, P-63.7, P-63.8.1, P-63.8.2, and P-63.8.3 have been re-promoted with graph/name evidence. This means the
-  chapter gap audit is complete, not that Chapter P-6 is fully implemented.
+- Chapter P-6 is 236/266 strict evidence-v2 complete. Its remaining 30 strict gaps are tracked in
+  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json` and are all concentrated in P-61/P-62.
+  The current rule-implementation gap audit
+  `coverage/audits/rule-implementation-gap-audit-p6-2026-07-22.json` shows 236 strict-complete
+  leaves and 30 public-tested partial/unpromoted leaves; there are no P-6 rule-db-only leaves after
+  the unsupported-boundary activation tests were registered. This means the chapter is fully
+  auditable, not fully implemented.
 - The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 19/266.
   Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and
   public roundtrip maturity are different ledgers, and neither may be substituted for the other.
@@ -408,6 +410,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   downgrading those leaves before adding new progress. Never build later percentages on top of a
   known suspect claim.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
+- Run `python tools/research/audit_rule_implementation_gaps.py` before reporting rule-document /
+  rule-db / evidence-v2 alignment, and run it with `--chapter P-6` before making any P-6 completion
+  claim. This audit is diagnostic only: `public-tested-partial-or-unpromoted` means a public API
+  activation or unsupported-boundary test exists, not that the leaf is implemented or strict
+  evidence-v2 complete.
 - Phase 1 audit progress is a separate metric from executable naming coverage. `coverage/blue-book-2013-v3-phase1-audit.json`
   and `docs/PHASE1_AUDIT_SPEC.zh-CN.md` define the Phase 1 catalog/source-location layer. It may reach
   1098/1098 while executable `evidence-v2` remains lower. Never call Phase 1 completion "implemented",
