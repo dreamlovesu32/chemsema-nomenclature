@@ -50,6 +50,16 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
         .filter(|atom| atom.atomic_number == 7)
         .count()
         == 1
+        && let Ok(result) = name_aniline_retained(graph, &indexed)
+    {
+        return Ok(result);
+    }
+    if indexed
+        .atoms
+        .iter()
+        .filter(|atom| atom.atomic_number == 7)
+        .count()
+        == 1
         && let Ok(result) = name_n_substituted_alkane_amine(graph, &indexed)
     {
         return Ok(result);
@@ -70,6 +80,18 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Err(invalid(
             "P-62 amine name has surrounding whitespace or is empty",
         ));
+    }
+    if name == "aniline" {
+        let graph = attach_amines_to_parent(
+            parse_hydrocarbon_name("benzene")?.graph,
+            &[AminePlacement { locant: 1 }],
+        )?;
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     if let Some((base_name, n_substituents)) = parse_n_substituted_prefix(name) {
         let (parent_name, placements) = parse_amine_name(base_name)?;
@@ -108,6 +130,40 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         graph,
         canonical_name: named.name,
         decisions: named.decisions,
+    })
+}
+
+fn name_aniline_retained(
+    graph: &ChemicalGraphV1,
+    indexed: &IndexedGraph,
+) -> Result<NamingResult, NamingFailure> {
+    let amines = find_primary_amines(graph, indexed)?;
+    if amines.len() != 1 {
+        return Err(unsupported(
+            "retained aniline requires one primary amine group",
+        ));
+    }
+    let parent = parent_after_removing_amines(graph, &amines)?;
+    let parent_name = name_hydrocarbon(&parent)?;
+    if parent_name.name != "benzene" {
+        return Err(unsupported("retained aniline requires a benzene parent"));
+    }
+    let mut decisions = parent_name.decisions;
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-62.2.1.aniline-retained-pin".into(),
+        source_section: "P-62.2.1".into(),
+        summary: "selected aniline as the retained preferred IUPAC name for C6H5-NH2".into(),
+    });
+    Ok(NamingResult {
+        name: "aniline".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: vec![
+            "This implements the P-62.2.1 retained aniline subdomain; P-62.2.1 is not whole-leaf complete."
+                .into(),
+        ],
     })
 }
 
@@ -207,6 +263,9 @@ fn canonical_amine_placements(
         .collect::<Vec<_>>();
     let mut candidates = acyclic_chain_numberings(&indexed, &carbons)?;
     if candidates.is_empty() {
+        if amines.len() == 1 && is_simple_monocycle(&indexed, &carbons) {
+            return Ok(vec![AminePlacement { locant: 1 }]);
+        }
         return Err(unsupported(
             "P-62 amine slice currently requires an unbranched alkane parent",
         ));
@@ -326,11 +385,21 @@ fn render_amine_name(
     parent_name: &str,
     placements: &[AminePlacement],
 ) -> Result<String, NamingFailure> {
-    let carbon_count = parent_size(parent_name)?;
     let locants = placements
         .iter()
         .map(|placement| placement.locant)
         .collect::<Vec<_>>();
+    if placements.len() == 1
+        && let Some(ring_stem) = parent_name.strip_suffix("ane")
+        && ring_stem.starts_with("cyclo")
+    {
+        let locant = placements[0].locant;
+        if locant == 1 {
+            return Ok(format!("{ring_stem}anamine"));
+        }
+        return Ok(format!("{ring_stem}an-{locant}-amine"));
+    }
+    let carbon_count = parent_size(parent_name)?;
     if locants.len() == 1 {
         let locant = locants[0];
         if carbon_count == 1 {
@@ -363,6 +432,11 @@ fn parse_amine_name(name: &str) -> Result<(String, Vec<AminePlacement>), NamingF
     if name == "ethanamine" {
         return Ok(("ethane".into(), vec![AminePlacement { locant: 1 }]));
     }
+    if let Some(stem) = name.strip_suffix("anamine")
+        && stem.starts_with("cyclo")
+    {
+        return Ok((format!("{stem}ane"), vec![AminePlacement { locant: 1 }]));
+    }
     if let Some((stem, locant_text)) = name.strip_suffix("-amine").and_then(|stem| {
         stem.rsplit_once("-")
             .filter(|(left, right)| !left.is_empty() && !right.is_empty())
@@ -394,6 +468,23 @@ fn parse_amine_name(name: &str) -> Result<(String, Vec<AminePlacement>), NamingF
         }
     }
     Err(unsupported("unsupported P-62 primary amine suffix name"))
+}
+
+fn is_simple_monocycle(indexed: &IndexedGraph, carbons: &[usize]) -> bool {
+    if carbons.len() < 3 {
+        return false;
+    }
+    let carbon_set = carbons
+        .iter()
+        .copied()
+        .collect::<std::collections::HashSet<_>>();
+    carbons.iter().all(|carbon| {
+        indexed.adjacency[*carbon]
+            .iter()
+            .filter(|node| carbon_set.contains(node))
+            .count()
+            == 2
+    })
 }
 
 fn name_n_substituted_alkane_amine(

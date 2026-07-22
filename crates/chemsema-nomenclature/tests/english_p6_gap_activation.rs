@@ -77,12 +77,12 @@ fn p61_10_fulminate_gap_is_publicly_rejected() {
 
 #[test]
 fn p62_0_intro_scope_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.0", "aniline");
+    assert_public_name_unsupported("P-62.0", "quinolin-4-amine");
 }
 
 #[test]
 fn p62_1_general_methodology_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.1", "cyclohexanamine");
+    assert_public_name_unsupported("P-62.1", "N-cyclohexylbutan-1-amine");
 }
 
 #[test]

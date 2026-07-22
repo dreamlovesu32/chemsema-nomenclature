@@ -12,9 +12,15 @@ fn p62_2_1_primary_alkane_amine_slice_is_bidirectional() {
         "ethanamine",
         "propan-1-amine",
         "propan-2-amine",
+        "cyclohexanamine",
     ] {
         assert_p62_amine_roundtrip("P-62.2.1", name);
     }
+}
+
+#[test]
+fn p62_2_1_retained_aniline_is_bidirectional() {
+    assert_p62_amine_roundtrip("P-62.2.1", "aniline");
 }
 
 #[test]
@@ -31,6 +37,7 @@ fn p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional() {
         "N,N-dimethylmethanamine",
         "N-methylethanamine",
         "N-ethylethanamine",
+        "N,N-diethylethanamine",
     ] {
         assert_p62_amine_roundtrip("P-62.2.2", name);
     }
@@ -44,7 +51,7 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("triethylamine").is_err());
     assert!(parse_p62_amine("methyl(ethyl)azane").is_err());
     assert!(parse_p62_amine("N,N-diethylmethanamine").is_err());
-    assert!(parse_p62_amine("aniline").is_err());
+    assert!(parse_p62_amine("benzenamine").is_err());
     assert!(parse_p62_amine("2,1-ethanediamine").is_err());
 }
 
@@ -111,7 +118,8 @@ fn assert_p62_amine_roundtrip(section: &str, name: &str) {
         named_public
             .warnings
             .iter()
-            .any(|warning| warning.contains("not whole-leaf completion"))
+            .any(|warning| warning.contains("not whole-leaf completion")
+                || warning.contains("not whole-leaf complete"))
     );
 }
 
