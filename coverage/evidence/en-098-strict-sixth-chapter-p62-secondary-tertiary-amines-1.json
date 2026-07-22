@@ -1,0 +1,93 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-098-strict-sixth-chapter-p62-secondary-tertiary-amines-1",
+  "records": [
+    {
+      "id": "P-62.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        511,
+        512,
+        513
+      ],
+      "propositions": [
+        {
+          "id": "p62.2.2-n-substitution-on-selected-amine-parent",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.2-source-examples-and-parent-priority",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.2-nonpreferred-azane-pseudoparent-deprecated-boundaries",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_source_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "positiveCases": [
+        "N-phenylaniline",
+        "N,N-diethylethanamine",
+        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
+        "N-(2-chloroethyl)propan-1-amine",
+        "N-ethyl-N-propylbutan-1-amine",
+        "N-silylsilanamine",
+        "N-phenylpyridin-3-amine",
+        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
+        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
+        "N,N-dimethylpent-1-yn-3-amine",
+        "N-ethenylbutan-1-amine",
+        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
+        "N-cyclohexylaniline",
+        "N-(furan-2-yl)-1H-pyrrol-2-amine",
+        "N-butylcyclopropanamine",
+        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine"
+      ],
+      "negativeCases": [
+        "diphenylazane",
+        "(diphenyl)amine",
+        "triethylamine",
+        "triethylazane",
+        "bis(2-chloroethyl)azane",
+        "N-(2-chloroethyl)propylamine",
+        "butyl(ethyl)(propyl)azane",
+        "N-ethyl-N-propylbutylamine",
+        "disilazane",
+        "N-(pyridin-3-yl)aniline",
+        "N-cyclopropylbutan-1-amine"
+      ],
+      "boundaryCases": [
+        "retained-aniline-n-substitution",
+        "ring-parent-preferred-over-chain-parent",
+        "source-special-unsaturated-and-fused-parent-graphs",
+        "storage-order-invariant-n-substituted-amine-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

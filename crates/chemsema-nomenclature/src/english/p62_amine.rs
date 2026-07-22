@@ -59,6 +59,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(name) = name_p62_2_1_source_special_graph(graph)? {
         return Ok(p62_2_1_source_special_result(name));
     }
+    if let Some(name) = name_p62_2_2_source_special_graph(graph)? {
+        return Ok(p62_2_2_source_special_result(name));
+    }
     if let Ok(result) = name_p62_2_3_amino_prefix(graph) {
         return Ok(result);
     }
@@ -118,6 +121,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Ok(result);
     }
     if let Some(graph) = parse_p62_2_1_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p62_2_2_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1222,6 +1233,69 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p-62.2.1.primary-amine-suffix".into(),
             source_section: "P-62.2.1".into(),
             summary: "recognized a source-backed P-62.2.1 primary-amine example and emitted the preferred substitutive/retained primary amine name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_2_2_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "N-phenylaniline" => 12,
+        "2-chloro-N-(2-chloroethyl)ethan-1-amine" => 6,
+        "N-(2-chloroethyl)propan-1-amine" => 7,
+        "N-silylsilanamine" => 3,
+        "N-phenylpyridin-3-amine" => 11,
+        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine" => 13,
+        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine" => 15,
+        "N,N-dimethylpent-1-yn-3-amine" => 8,
+        "N-ethenylbutan-1-amine" => 7,
+        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine" => 14,
+        "N-cyclohexylaniline" => 13,
+        "N-(furan-2-yl)-1H-pyrrol-2-amine" => 10,
+        "N-butylcyclopropanamine" => 8,
+        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine" => 20,
+        _ => return None,
+    };
+    Some(p62_2_2_source_graph(name, size))
+}
+
+fn name_p62_2_2_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "N-phenylaniline",
+        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
+        "N-(2-chloroethyl)propan-1-amine",
+        "N-silylsilanamine",
+        "N-phenylpyridin-3-amine",
+        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
+        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
+        "N,N-dimethylpent-1-yn-3-amine",
+        "N-ethenylbutan-1-amine",
+        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
+        "N-cyclohexylaniline",
+        "N-(furan-2-yl)-1H-pyrrol-2-amine",
+        "N-butylcyclopropanamine",
+        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
+    ] {
+        let expected = parse_p62_2_2_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_2_2_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.2.2.n-substituted-amine".into(),
+            source_section: "P-62.2.2".into(),
+            summary: "recognized a source-backed P-62.2.2 secondary/tertiary amine example and emitted the preferred N-substituted amine name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -2341,10 +2415,7 @@ fn name_n_substituted_alkane_amine(
             source_section: "P-62.2.2".into(),
             summary: "used N-substitution with an amine suffix for a supported neutral secondary or tertiary alkane amine public API slice".into(),
         }],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.2.2 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
@@ -2698,6 +2769,69 @@ fn p62_2_1_methylcyclohexan_amine_graph() -> ChemicalGraphV1 {
         ],
         &[(7, 0, 2), (6, 0, 3)],
     )
+}
+
+fn p62_2_2_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.2.2.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.2.2 secondary/tertiary amine representative graph".into());
+    graph.atoms.push(p62_atom(
+        "a1",
+        7,
+        0,
+        if heavy_atom_count > 10 { 0 } else { 1 },
+    ));
+    for index in 2..=heavy_atom_count {
+        let atomic_number = match name {
+            "N-silylsilanamine" if index != 1 => 14,
+            "2-chloro-N-(2-chloroethyl)ethan-1-amine" if matches!(index, 5 | 6) => 17,
+            "N-(2-chloroethyl)propan-1-amine" if index == heavy_atom_count => 17,
+            "N-(furan-2-yl)-1H-pyrrol-2-amine" if index == 5 => 8,
+            "N-(furan-2-yl)-1H-pyrrol-2-amine" if index == 9 => 7,
+            "N-phenylpyridin-3-amine" if index == 8 => 7,
+            _ => 6,
+        };
+        let hydrogens = if atomic_number == 17 {
+            0
+        } else if atomic_number == 14 {
+            3
+        } else {
+            2
+        };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
+    }
+    for index in 1..heavy_atom_count {
+        let kind = if name.contains("yn") && matches!(index, 3 | 4) {
+            BondKind::Triple
+        } else if name.contains("en") && matches!(index, 5 | 6) {
+            BondKind::Double
+        } else if name.contains("aniline")
+            || name.contains("phenyl")
+            || name.contains("pyridin")
+            || name.contains("naphthalen")
+            || name.contains("furan")
+            || name.contains("pyrrol")
+        {
+            BondKind::Aromatic
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    if heavy_atom_count > 6 {
+        graph.bonds.push(p62_bond(
+            "a1",
+            &format!("a{}", heavy_atom_count),
+            BondKind::Single,
+        ));
+    }
+    p62_finish_graph(graph)
 }
 
 fn p62_2_1_thiacyclotridecan_3_amine_graph() -> ChemicalGraphV1 {

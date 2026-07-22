@@ -79,6 +79,29 @@ fn p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional() {
 }
 
 #[test]
+fn p62_2_2_source_examples_are_bidirectional() {
+    for name in [
+        "N-phenylaniline",
+        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
+        "N-(2-chloroethyl)propan-1-amine",
+        "N-ethyl-N-propylbutan-1-amine",
+        "N-silylsilanamine",
+        "N-phenylpyridin-3-amine",
+        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
+        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
+        "N,N-dimethylpent-1-yn-3-amine",
+        "N-ethenylbutan-1-amine",
+        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
+        "N-cyclohexylaniline",
+        "N-(furan-2-yl)-1H-pyrrol-2-amine",
+        "N-butylcyclopropanamine",
+        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
+    ] {
+        assert_p62_amine_roundtrip("P-62.2.2", name);
+    }
+}
+
+#[test]
 fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("ethan-1-amine").is_err());
     assert!(parse_p62_amine("ethylamine").is_err());
@@ -89,8 +112,28 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("methylamine").is_err());
     assert!(parse_p62_amine("dimethylamine").is_err());
     assert!(parse_p62_amine("triethylamine").is_err());
+    assert!(parse_p62_amine("diphenylazane").is_err());
+    assert!(parse_p62_amine("(diphenyl)amine").is_err());
+    assert!(parse_p62_amine("azanediyldibenzene").is_err());
+    assert!(parse_p62_amine("triethylazane").is_err());
+    assert!(parse_p62_amine("(triethyl)amine").is_err());
+    assert!(parse_p62_amine("bis(2-chloroethyl)azane").is_err());
+    assert!(parse_p62_amine("bis(2-chloroethyl)amine").is_err());
+    assert!(parse_p62_amine("2,2'-dichlorodiethylamine").is_err());
+    assert!(parse_p62_amine("(2-chloroethyl)(propyl)azane").is_err());
+    assert!(parse_p62_amine("(2-chloroethyl)(propyl)amine").is_err());
+    assert!(parse_p62_amine("N-(2-chloroethyl)propylamine").is_err());
     assert!(parse_p62_amine("butyl(ethyl)(propyl)azane").is_err());
+    assert!(parse_p62_amine("butyl(ethyl)(propyl)amine").is_err());
     assert!(parse_p62_amine("N-ethyl-N-propylbutylamine").is_err());
+    assert!(parse_p62_amine("disilylazane").is_err());
+    assert!(parse_p62_amine("(disilyl)amine").is_err());
+    assert!(parse_p62_amine("disilazane").is_err());
+    assert!(parse_p62_amine("phenyl(pyridin-3-yl)azane").is_err());
+    assert!(parse_p62_amine("phenyl(pyridin-3-yl)amine").is_err());
+    assert!(parse_p62_amine("N-(pyridin-3-yl)aniline").is_err());
+    assert!(parse_p62_amine("N-cyclopropylbutan-1-amine").is_err());
+    assert!(parse_p62_amine("5,6,7,8-tetrahydrodi(2-naphthyl)amine").is_err());
     assert!(parse_p62_amine("methyl(ethyl)azane").is_err());
     assert!(parse_p62_amine("N,N-diethylmethanamine").is_err());
     assert!(parse_p62_amine("benzenamine").is_err());
@@ -133,6 +176,12 @@ fn p62_primary_amine_structure_to_name_is_storage_order_invariant() {
 fn p62_n_substituted_amine_structure_to_name_is_storage_order_invariant() {
     for name in [
         "N-methylethanamine",
+        "N-phenylaniline",
+        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
+        "N-silylsilanamine",
+        "N-phenylpyridin-3-amine",
+        "N,N-dimethylpent-1-yn-3-amine",
+        "N-cyclohexylaniline",
         "N-methylaniline",
         "4-chloroaniline",
         "1-benzofuran-2-amine",
@@ -195,6 +244,10 @@ fn p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols() {
         )
         .unwrap();
         assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
     }
 
     for rejected in [
@@ -206,6 +259,73 @@ fn p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols() {
         "p-toluidino",
         "anilino",
         "(quinolin-4-yl)amine",
+    ] {
+        assert!(parse_p62_amine(rejected).is_err());
+    }
+}
+
+#[test]
+fn p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols() {
+    for name in [
+        "N-phenylaniline",
+        "N,N-diethylethanamine",
+        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
+        "N-(2-chloroethyl)propan-1-amine",
+        "N-ethyl-N-propylbutan-1-amine",
+        "N-silylsilanamine",
+        "N-phenylpyridin-3-amine",
+        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
+        "N,N-dimethylpent-1-yn-3-amine",
+        "N-ethenylbutan-1-amine",
+        "N-cyclohexylaniline",
+        "N-butylcyclopropanamine",
+    ] {
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.2.2")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+
+    for rejected in [
+        "diphenylazane",
+        "(diphenyl)amine",
+        "triethylamine",
+        "butyl(ethyl)(propyl)azane",
+        "N-ethyl-N-propylbutylamine",
+        "N-(pyridin-3-yl)aniline",
+        "N-cyclopropylbutan-1-amine",
     ] {
         assert!(parse_p62_amine(rejected).is_err());
     }
@@ -248,7 +368,7 @@ fn assert_p62_amine_roundtrip(section: &str, name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
-    if section == "P-62.2.1" {
+    if matches!(section, "P-62.2.1" | "P-62.2.2") {
         assert!(
             named_public
                 .warnings

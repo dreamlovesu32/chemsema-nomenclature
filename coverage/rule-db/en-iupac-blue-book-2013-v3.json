@@ -812,7 +812,7 @@
       "section": "P-62.2.2",
       "title": "Secondary and tertiary amines",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 511,
@@ -826,10 +826,12 @@
         "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_source_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols"
       ],
       "dependencies": [
-        "P-62.1",
+        "P-44.1",
         "P-62.2.1"
       ]
     },

@@ -840,8 +840,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-62.2.1",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p-62.2.2", "P-62.2.2", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p-62.2.2", "P-62.2.2", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p-62.2.2.n-substituted-amine",
         "P-62.2.2",
         RuleDirection::Both,

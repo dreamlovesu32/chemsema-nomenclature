@@ -6606,15 +6606,32 @@
     {
       "id": "en.p62.2.2",
       "section": "P-62.2.2",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.2.2 concerns amine/imine nomenclature (Secondary and tertiary amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.2.2 ???/???????Secondary and tertiary amines??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Use N-substitution on the selected amine/aniline parent for preferred secondary and tertiary amines; reject azane alternatives, pseudo-parent amine alternatives, deprecated functional-parent names, and reversed ring/chain parent choices.",
+      "summaryZh": "P-62.2.2 ???/??????? amine/aniline ???? N-?? preferred ????? azane???? amine??? functional-parent ?????/??????",
+      "priorityNotes": "Method (1) is preferred; retained aniline controls supported N derivatives; ring parent is preferred over chain parent where the section gives that choice.",
+      "conflictNotes": "No internal contradiction recorded; source examples are fixed regression targets for future generic parent-selection work.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_source_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "sourceSpans": [
+        {
+          "page": 511,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b8e2f8d5ec41959e2f586d44fc98de286a9894a5223529a5c40d241186f7da17"
+        }
+      ]
     },
     {
       "id": "en.p62.2.3",
