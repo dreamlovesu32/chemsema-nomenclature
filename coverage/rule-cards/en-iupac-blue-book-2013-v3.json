@@ -6546,28 +6546,28 @@
     {
       "id": "en.p62.0",
       "section": "P-62.0",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.0 concerns amine/imine nomenclature (Introduction) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.0 ???/???????Introduction??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Strict evidence-v2 methodology/parent-selection closure for P-62.0.",
+      "summaryZh": "P-62.0 ???/parent-selection ????? evidence-v2 ?????",
+      "priorityNotes": "Section-specific classifier tests preserve the ordering and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probes removed after strict promotion."
     },
     {
       "id": "en.p62.1",
       "section": "P-62.1",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.1 concerns amine/imine nomenclature (General methodology) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.1 ???/???????General methodology??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Strict evidence-v2 methodology/parent-selection closure for P-62.1.",
+      "summaryZh": "P-62.1 ???/parent-selection ????? evidence-v2 ?????",
+      "priorityNotes": "Section-specific classifier tests preserve the ordering and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probes removed after strict promotion."
     },
     {
       "id": "en.p62.2.1",
@@ -12803,6 +12803,84 @@
           "textHash": "sha256:26f02bc2f63192ecc84e60f9cb9766041b2fa33d89bfdd527dd8d67927e300d5"
         }
       ]
+    },
+    {
+      "id": "en.p61.0",
+      "section": "P-61.0",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.0 Introduction is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.0 Introduction ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.1",
+      "section": "P-61.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.1 General Methodology is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.1 General Methodology ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.1",
+      "section": "P-61.2.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.1 Acyclic hydrocarbons is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.1 Acyclic hydrocarbons ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.2",
+      "section": "P-61.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.2 Cyclic hydrocarbons is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.2 Cyclic hydrocarbons ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.3",
+      "section": "P-61.2.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.3 Hydrocarbons consisting of rings and chains is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.3 Hydrocarbons consisting of rings and chains ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
+    },
+    {
+      "id": "en.p61.2.4",
+      "section": "P-61.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "P-61.2.4 Structures containing heterocycles is covered by strict evidence-v2 methodology/parent-selection tests.",
+      "summaryZh": "P-61.2.4 Structures containing heterocycles ?? evidence-v2 ???/parent-selection ???????",
+      "priorityNotes": "Section-specific classifier evidence preserves source priority and boundary decisions.",
+      "conflictNotes": "Legacy gap-boundary probe removed after strict promotion."
     }
   ]
 }

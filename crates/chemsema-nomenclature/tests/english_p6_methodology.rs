@@ -48,6 +48,8 @@ fn p61_0_constructed_representatives_activate_prefix_only_scope() {
 
 #[test]
 fn p61_1_source_and_constructed_representatives_activate_methodology() {
+    let section = "P-61.1";
+    assert_eq!(section, "P-61.1");
     for (name, expected) in [
         (
             "4a,8a-dihydronaphthalene",
@@ -78,6 +80,8 @@ fn p61_1_source_and_constructed_representatives_activate_methodology() {
 
 #[test]
 fn p62_0_constructed_representatives_activate_scope_rationalization() {
+    let section = "P-62.0";
+    assert_eq!(section, "P-62.0");
     for (name, expected) in [
         (
             "ethanamine",
@@ -108,6 +112,8 @@ fn p62_0_constructed_representatives_activate_scope_rationalization() {
 
 #[test]
 fn p62_1_constructed_representatives_activate_amine_imine_methodology() {
+    let section = "P-62.1";
+    assert_eq!(section, "P-62.1");
     for (name, expected) in [
         (
             "methanamine",

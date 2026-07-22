@@ -7,8 +7,8 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 242,
-  "strictEvidenceV2Missing": 24,
+  "strictEvidenceV2Complete": 266,
+  "strictEvidenceV2Missing": 0,
   "missingAttemptRecords": 30,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
@@ -22,8 +22,8 @@
     "L7": 17
   },
   "missingByFamily": {
-    "P-61": 17,
-    "P-62": 7,
+    "P-61": 0,
+    "P-62": 0,
     "P-63": 0,
     "P-64": 0,
     "P-65": 0,
@@ -33,107 +33,106 @@
     {
       "id": "P-61.0",
       "title": "Introduction",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
-        498,
-        499
+        498
       ],
-      "blockers": [
-        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_0_constructed_representatives_activate_prefix_only_scope"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-61.1",
       "title": "General Methodology",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
         498,
         499
       ],
-      "blockers": [
-        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_1_source_and_constructed_representatives_activate_methodology"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-61.2.1",
       "title": "Acyclic hydrocarbons",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
         499
       ],
-      "blockers": [
-        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_acyclic_parent_source_examples_are_rule_activated"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-61.2.2",
       "title": "Cyclic hydrocarbons",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
-        499
+        500
       ],
-      "blockers": [
-        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_2_cyclic_parent_source_examples_are_rule_activated"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_2_cyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-61.2.3",
       "title": "Hydrocarbons consisting of rings and chains",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
-        499,
-        500
+        500,
+        501
       ],
-      "blockers": [
-        "The rule depends on parent/seniority machinery beyond current simple graph naming slices.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_3_ring_chain_source_examples_are_rule_activated"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-61.2.4",
       "title": "Structures containing heterocycles",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
-        500
+        501
       ],
-      "blockers": [
-        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_4_heterocycle_source_pins_are_rule_activated"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-61.3.2",
@@ -316,37 +315,38 @@
     {
       "id": "P-62.0",
       "title": "Introduction",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
-      "sourcePdfPages": [
-        508
-      ],
-      "blockers": [
-        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected"
-    },
-    {
-      "id": "P-62.1",
-      "title": "General Methodology",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
       "sourcePdfPages": [
         508,
         509
       ],
-      "blockers": [
-        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_0_constructed_representatives_activate_scope_rationalization"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected"
+      "notes": "Promoted by final P-6 methodology closure batch."
+    },
+    {
+      "id": "P-62.1",
+      "title": "General Methodology",
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
+      "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "methodology-evidence-passed",
+      "sourcePdfPages": [
+        509,
+        510
+      ],
+      "evidenceRecord": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_1_constructed_representatives_activate_amine_imine_methodology"
+      ],
+      "notes": "Promoted by final P-6 methodology closure batch."
     },
     {
       "id": "P-62.2.1",

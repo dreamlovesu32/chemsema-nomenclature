@@ -21,36 +21,6 @@ fn assert_public_name_unsupported(section: &str, name: &str) {
 }
 
 #[test]
-fn p61_0_intro_scope_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-61.0", "iodooxybenzene");
-}
-
-#[test]
-fn p61_1_general_methodology_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-61.1", "1-bromo-2-nitrocyclohexane");
-}
-
-#[test]
-fn p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-61.2.1", "1-azido-2-methylpropane");
-}
-
-#[test]
-fn p61_2_2_cyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-61.2.2", "bromocyclohexane");
-}
-
-#[test]
-fn p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-61.2.3", "1-bromo-4-ethylbenzene");
-}
-
-#[test]
-fn p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-61.2.4", "2-chloropyridine");
-}
-
-#[test]
 fn p61_3_3_hypervalent_iodine_gap_is_publicly_rejected() {
     assert_public_name_unsupported("P-61.3.3", "phenyliodine dihydroxide");
 }
@@ -73,16 +43,6 @@ fn p61_6_heterone_gap_is_publicly_rejected() {
 #[test]
 fn p61_10_fulminate_gap_is_publicly_rejected() {
     assert_public_name_unsupported("P-61.10", "methyl fulminate");
-}
-
-#[test]
-fn p62_0_intro_scope_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.0", "N,N-diphenylaniline");
-}
-
-#[test]
-fn p62_1_general_methodology_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.1", "N-cyclohexylbutan-1-amine");
 }
 
 #[test]

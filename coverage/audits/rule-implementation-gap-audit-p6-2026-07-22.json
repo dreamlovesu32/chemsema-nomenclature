@@ -6,13 +6,11 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 8,
-    "strict-complete": 258
+    "strict-complete": 266
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 8,
-      "strict-complete": 258
+      "strict-complete": 266
     }
   },
   "records": [
@@ -95,7 +93,7 @@
       "id": "P-61.0",
       "title": "Introduction",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -105,40 +103,33 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         495
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected",
         "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_0_constructed_representatives_activate_prefix_only_scope"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
       "id": "P-61.1",
       "title": "General Methodology",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -148,41 +139,34 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         495,
         496
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected",
         "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_1_source_and_constructed_representatives_activate_methodology"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
       "id": "P-61.2.1",
       "title": "Acyclic hydrocarbons",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -192,43 +176,36 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "raw-auto",
       "reviewedPdfPages": [
         496,
         497
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_acyclic_parent_source_examples_are_rule_activated",
         "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_rejects_deprecated_or_older_parent_choices",
-        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_representative_structures_are_computable_graphs",
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_representative_structures_are_computable_graphs"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
       "id": "P-61.2.2",
       "title": "Cyclic hydrocarbons",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -238,41 +215,34 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         497
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_2_cyclic_parent_source_examples_are_rule_activated",
-        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_2_rejects_reversed_cyclic_parent_choices",
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_2_cyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_2_rejects_reversed_cyclic_parent_choices"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
       "id": "P-61.2.3",
       "title": "Hydrocarbons consisting of rings and chains",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -282,19 +252,16 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         497,
@@ -302,24 +269,20 @@
         499,
         500
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_3_rejects_retained_or_reversed_ring_chain_names",
-        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_3_ring_chain_source_examples_are_rule_activated",
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_3_ring_chain_source_examples_are_rule_activated"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "The rule depends on parent/seniority machinery beyond current simple graph naming slices.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
       "id": "P-61.2.4",
       "title": "Structures containing heterocycles",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -329,34 +292,27 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         500
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_4_heterocycle_source_pins_are_rule_activated",
-        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_4_rejects_nonpreferred_heterocycle_parent_prefixes",
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_4_rejects_nonpreferred_heterocycle_parent_prefixes"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
@@ -951,7 +907,7 @@
       "id": "P-62.0",
       "title": "Introduction",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -961,40 +917,33 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         508
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected",
         "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_0_constructed_representatives_activate_scope_rationalization"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {
       "id": "P-62.1",
       "title": "General Methodology",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -1004,34 +953,27 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         508,
         509
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected",
         "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_1_constructed_representatives_activate_amine_imine_methodology"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {

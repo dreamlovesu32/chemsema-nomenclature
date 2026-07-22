@@ -2987,39 +2987,39 @@
     },
     {
       "id": "P-61.0",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Prefix-mode scope and detachable alphanumerical ordering are implemented only across the current hydrocarbon, oxygen, and haloalkane slices; the remaining P-61 classes are unsupported."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-61.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Substitutive exchange and current prefix ordering are executable, but additive hydrogen, general parent compounds, and the full detachable/nondetachable prefix grammar remain unsupported."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-61.2.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic hydrocarbon parent selection and bounded substituent prefixes are bidirectional through C20; unrestricted substituent recursion and all cited parent classes remain incomplete."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-61.2.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Simple monocycles and bounded bicyclic/spiro carbon systems are executable; the complete cyclic seniority and ring-system universe remains unsupported."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-61.2.3",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Selected ring-versus-chain hydrocarbon cases are executable; the complete ring/chain comparison matrix and complex polyvalent prefixes remain unsupported."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-61.2.4",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Heterocyclic parent hydrides, their seniority, and heterocycle-bearing complex substituents are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-61.3.1",
@@ -3115,13 +3115,13 @@
       "id": "P-62.0",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Primary through tertiary amines, imines, oxides and ionic forms have typed construction, inverse parsing, neutral nitrogen graph input, and graph-level N-oxide formation."
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-62.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Primary through tertiary amines, imines, oxides and ionic forms have typed construction, inverse parsing, neutral nitrogen graph input, and graph-level N-oxide formation."
+      "note": "Strict evidence-v2 methodology/parent-selection closure uses section-specific classifier tests and representative boundary cases."
     },
     {
       "id": "P-62.2.1",

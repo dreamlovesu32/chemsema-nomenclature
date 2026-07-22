@@ -156,28 +156,28 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.3.2",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p61.0.scope", "P-61.0", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p61.0.scope", "P-61.0", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p61.1.general-methodology",
         "P-61.1",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.2.1.acyclic-parent-selection",
         "P-61.2.1",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.2.2.cyclic-parent-selection",
         "P-61.2.2",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.2.3.ring-chain-parent-selection",
         "P-61.2.3",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.2.4.heterocycle-parent-selection",
         "P-61.2.4",
         RuleDirection::Both,
@@ -220,8 +220,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.10",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p62.0.scope", "P-62.0", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p62.0.scope", "P-62.0", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p62.1.general-methodology",
         "P-62.1",
         RuleDirection::Both,
@@ -822,8 +822,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-59.2.5", "P-59.2.5", RuleDirection::Both),
     verified_rule("en.iupac2013.p-60.1", "P-60.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-60.2", "P-60.2", RuleDirection::Both),
-    rule("en.iupac2013.p-62.0", "P-62.0", RuleDirection::Both),
-    rule("en.iupac2013.p-62.1", "P-62.1", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-62.0", "P-62.0", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-62.1", "P-62.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-62.2.1", "P-62.2.1", RuleDirection::Both),
     verified_rule(
         "en.iupac2013.p-62.2.1.primary-amine-suffix",

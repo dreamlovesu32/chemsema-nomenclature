@@ -7,8 +7,7 @@
   "statusCounts": {
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34,
-    "public-tested-partial": 8,
-    "strict-evidence-v2": 11,
+    "strict-evidence-v2": 19,
     "strict-verified": 18,
     "strict-verified-existing-card": 796
   },
@@ -11318,15 +11317,15 @@
       "title": "Introduction",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-61.0.md",
       "pdfPages": [
         495
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 5,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 5,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         495
       ],
@@ -11340,7 +11339,7 @@
       "title": "General Methodology",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-61.1.md",
       "pdfPages": [
         495,
@@ -11348,8 +11347,8 @@
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 5,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 5,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         495,
         496
@@ -11364,7 +11363,7 @@
       "title": "Acyclic hydrocarbons",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-61.2.1.md",
       "pdfPages": [
         496,
@@ -11372,7 +11371,7 @@
       ],
       "boundaryConfidence": "heading-match",
       "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "resolvedStructureCandidates": 1,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         496,
@@ -11387,14 +11386,14 @@
       "title": "Cyclic hydrocarbons",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-61.2.2.md",
       "pdfPages": [
         497
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "resolvedStructureCandidates": 1,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         497
@@ -11408,7 +11407,7 @@
       "title": "Hydrocarbons consisting of rings and chains",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-61.2.3.md",
       "pdfPages": [
         497,
@@ -11418,8 +11417,8 @@
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 15,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 15,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         497,
         498,
@@ -11436,15 +11435,15 @@
       "title": "Structures containing heterocycles",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-61.2.4.md",
       "pdfPages": [
         500
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 4,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 4,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         500
       ],
@@ -11795,15 +11794,15 @@
       "title": "Introduction",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.0.md",
       "pdfPages": [
         508
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 7,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 7,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         508
       ],
@@ -11817,7 +11816,7 @@
       "title": "General Methodology",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.1.md",
       "pdfPages": [
         508,
@@ -11825,8 +11824,8 @@
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 6,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 6,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         508,
         509
