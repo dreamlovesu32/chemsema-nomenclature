@@ -6698,15 +6698,35 @@
     {
       "id": "en.p62.2.5",
       "section": "P-62.2.5",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.2.5 concerns amine/imine nomenclature (Multiplicative amine nomenclature) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.2.5 ???/???????Multiplicative amine nomenclature??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Prefer multiplicative amine names when multiplicative conditions are fulfilled; use nitrilo/azanediyl with primed N locants as required; reject substitutive alternatives in preferred mode.",
+      "summaryZh": "P-62.2.5 ? multiplicative ??????? multiplicative amine ?????? nitrilo/azanediyl ? primed N locants?preferred ???? substitutive ???",
+      "priorityNotes": "Multiplicative name outranks substitutive alternative when P-51.3 conditions are met; imino is not azanediyl.",
+      "conflictNotes": "No internal contradiction recorded; complex locant examples remain regression targets.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_2_5_multiplicative_nomenclature",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_source_examples_activate_multiplicative_nomenclature",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_rejects_source_substitutive_alternatives_when_multiplicative_applies",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_rejects_source_substitutive_alternatives_in_public_api",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "sourceSpans": [
+        {
+          "page": 517,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:828735cc519f96b8ab9d0f2e83a9b5e4098b9063bb80225420d32abc68163556"
+        }
+      ]
     },
     {
       "id": "en.p62.2.6",

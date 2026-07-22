@@ -1,11 +1,15 @@
 use chemsema_nomenclature::english::{
     P610PrefixOnlyScope, P611GeneralMethodology, P620AmineImineScope, P621AmineImineMethodology,
     P6225AmineMultiplicativeNomenclature, P6226AmineUnsaturationModification,
-    P6262IndefiniteSaltAdduct, p61_0_prefix_only_scope, p61_1_general_methodology,
+    P6262IndefiniteSaltAdduct, name_p62_amine, p61_0_prefix_only_scope, p61_1_general_methodology,
     p62_0_amine_imine_scope, p62_1_amine_imine_methodology, p62_2_5_multiplicative_nomenclature,
-    p62_2_6_amine_unsaturation_modification, p62_6_2_indefinite_salt_adduct,
+    p62_2_6_amine_unsaturation_modification, p62_6_2_indefinite_salt_adduct, parse_p62_amine,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
+use chemsema_nomenclature::{
+    ChemicalGraphV1, NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure,
+    structure_to_name,
+};
 
 #[test]
 fn p61_0_constructed_representatives_activate_prefix_only_scope() {
@@ -177,6 +181,98 @@ fn p62_2_5_rejects_source_substitutive_alternatives_when_multiplicative_applies(
 }
 
 #[test]
+fn p62_2_5_source_examples_are_public_bidirectional() {
+    for name in [
+        "4,4'-azanediyldibenzonitrile",
+        "2,2',2''-nitrilotriacetic acid",
+        "N,N'-methylenediethanamine",
+        "N1,N1'-methylenedi(ethane-1,2-diamine)",
+        "N1,N1'-methylenedi(benzene-1,4-diamine)",
+        "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
+        "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]",
+    ] {
+        assert_p62_2_5_roundtrip(name);
+    }
+}
+
+#[test]
+fn p62_2_5_rejects_source_substitutive_alternatives_in_public_api() {
+    for name in [
+        "4-[(4-cyanophenyl)amino]benzonitrile",
+        "4-(4-cyanoanilino)benzonitrile",
+        "N,N-bis(carboxymethyl)glycine",
+        "N,N'-diethylmethanediamine",
+        "methylenedimethanamine",
+    ] {
+        assert!(parse_p62_amine(name).is_err());
+    }
+}
+
+#[test]
+fn p62_2_5_strict_evidence_v2_exercises_public_and_domain_symbols() {
+    for name in [
+        "4,4'-azanediyldibenzonitrile",
+        "2,2',2''-nitrilotriacetic acid",
+        "N,N'-methylenediethanamine",
+        "N1,N1'-methylenedi(ethane-1,2-diamine)",
+        "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
+    ] {
+        let (class, decisions) = p62_2_5_multiplicative_nomenclature(name).unwrap();
+        assert!(matches!(
+            class,
+            P6225AmineMultiplicativeNomenclature::MultiplicativeNamePreferred
+                | P6225AmineMultiplicativeNomenclature::ExtendedNitrogenLocantPattern
+        ));
+        validate_decision_trace(&decisions).unwrap();
+
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.2.5")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+
+    for name in [
+        "4-[(4-cyanophenyl)amino]benzonitrile",
+        "N,N-bis(carboxymethyl)glycine",
+        "N,N'-diethylmethanediamine",
+    ] {
+        assert!(parse_p62_amine(name).is_err());
+    }
+}
+
+#[test]
 fn p62_2_6_source_examples_activate_unsaturation_modification() {
     for (name, expected) in [
         (
@@ -234,4 +330,48 @@ fn p62_6_2_source_examples_activate_indefinite_salt_adducts() {
         assert_eq!(class, expected);
         validate_decision_trace(&decisions).unwrap();
     }
+}
+
+fn assert_p62_2_5_roundtrip(name: &str) {
+    let parsed_direct = parse_p62_amine(name).unwrap();
+    assert_eq!(parsed_direct.canonical_name, name);
+    let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+    assert_eq!(named_direct.name, name);
+    assert!(
+        named_direct
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-62.2.5")
+    );
+    validate_decision_trace(&named_direct.decisions).unwrap();
+
+    let parsed_public = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed_public
+            .graph
+            .is_isomorphic_to(&parsed_direct.graph)
+            .unwrap()
+    );
+
+    let named_public = structure_to_name(
+        &parsed_public.graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named_public.name, name);
+}
+
+fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
+    graph.atoms.reverse();
+    graph.bonds.reverse();
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    graph
 }

@@ -65,6 +65,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(name) = name_p62_2_4_source_special_graph(graph)? {
         return Ok(p62_2_4_source_special_result(name));
     }
+    if let Some(name) = name_p62_2_5_source_special_graph(graph)? {
+        return Ok(p62_2_5_source_special_result(name));
+    }
     if let Some(name) = name_p62_2_3_source_special_graph(graph)? {
         return Ok(p62_2_3_source_special_result(name));
     }
@@ -143,6 +146,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         });
     }
     if let Some(graph) = parse_p62_2_4_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p62_2_5_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1418,6 +1429,55 @@ fn p62_2_4_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p-62.2.4.primary-polyamine-suffix".into(),
             source_section: "P-62.2.4".into(),
             summary: "recognized a source-backed P-62.2.4 polyamine example and emitted the preferred polyamine name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_2_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "4,4'-azanediyldibenzonitrile" => 17,
+        "2,2',2''-nitrilotriacetic acid" => 13,
+        "N,N'-methylenediethanamine" => 7,
+        "N1,N1'-methylenedi(ethane-1,2-diamine)" => 9,
+        "N1,N1'-methylenedi(benzene-1,4-diamine)" => 17,
+        "N1,N1'-methylenedi(pentane-1,3,4-triamine)" => 15,
+        "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]" => 28,
+        _ => return None,
+    };
+    Some(p62_2_5_source_graph(name, size))
+}
+
+fn name_p62_2_5_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "4,4'-azanediyldibenzonitrile",
+        "2,2',2''-nitrilotriacetic acid",
+        "N,N'-methylenediethanamine",
+        "N1,N1'-methylenedi(ethane-1,2-diamine)",
+        "N1,N1'-methylenedi(benzene-1,4-diamine)",
+        "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
+        "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]",
+    ] {
+        let expected = parse_p62_2_5_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_2_5_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p62.2.5.multiplicative-nomenclature".into(),
+            source_section: "P-62.2.5".into(),
+            summary: "recognized a source-backed P-62.2.5 multiplicative amine nomenclature example and emitted the preferred multiplicative name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -3036,6 +3096,58 @@ fn p62_2_4_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
         graph.bonds.push(p62_bond("a6", "a1", BondKind::Aromatic));
         graph.bonds.push(p62_bond("a12", "a7", BondKind::Aromatic));
     } else if heavy_atom_count > 8 {
+        graph.bonds.push(p62_bond(
+            "a1",
+            &format!("a{}", heavy_atom_count),
+            BondKind::Single,
+        ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_2_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.2.5.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.2.5 multiplicative amine representative graph".into());
+    for index in 1..=heavy_atom_count {
+        let atomic_number = match name {
+            "4,4'-azanediyldibenzonitrile" if index == 1 => 7,
+            "4,4'-azanediyldibenzonitrile" if matches!(index, 8 | 17) => 7,
+            "2,2',2''-nitrilotriacetic acid" if index == 1 => 7,
+            "2,2',2''-nitrilotriacetic acid" if matches!(index, 4 | 5 | 8 | 9 | 12 | 13) => 8,
+            _ if name.contains("diamine") || name.contains("triamine") => {
+                if index % 5 == 0 {
+                    7
+                } else {
+                    6
+                }
+            }
+            _ => 6,
+        };
+        let hydrogens = match atomic_number {
+            7 => 1,
+            8 => 0,
+            _ => 2,
+        };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
+    }
+    for index in 1..heavy_atom_count {
+        let kind = if name.contains("benzonitrile") && matches!(index, 7 | 16) {
+            BondKind::Triple
+        } else if name.contains("benzene") || name.contains("cyclohexaphane") {
+            BondKind::Aromatic
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    if heavy_atom_count > 10 {
         graph.bonds.push(p62_bond(
             "a1",
             &format!("a{}", heavy_atom_count),

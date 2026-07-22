@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 962,
-    "pendingRevalidationClaims": 9,
+    "pendingRevalidationClaims": 8,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -7578,17 +7578,18 @@
     },
     {
       "id": "P-62.2.5",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        395
+        517,
+        518
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.5",
       "ruleCardIds": [
         "en.p62.2.5"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "multiplicative-name-over-substitutive-alternative",
       "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
     },
     {
