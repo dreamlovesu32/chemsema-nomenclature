@@ -3,191 +3,6 @@
   "id": "en-l2l3-10",
   "records": [
     {
-      "id": "P-103.2.6",
-      "title": "Esters",
-      "chapter": 10,
-      "sourcePdfPages": [
-        35
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "natural-product-or-biochemical-class",
-      "summaryEn": "Treat P-103.2.6 as a natural-product-or-biochemical-class leaf concerning Esters. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-103",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-103.2.6.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-103.2.7",
-      "title": "Amides and other nitrogenous derivatives",
-      "chapter": 10,
-      "sourcePdfPages": [
-        35
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "natural-product-or-biochemical-class",
-      "summaryEn": "Treat P-103.2.7 as a natural-product-or-biochemical-class leaf concerning Amides and other nitrogenous derivatives. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "derive-substituted-name",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-103",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-103.2.7.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-103.2.8",
-      "title": "Alcohol, aldehydes, ketones and nitriles",
-      "chapter": 10,
-      "sourcePdfPages": [
-        35
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "natural-product-or-biochemical-class",
-      "summaryEn": "Treat P-103.2.8 as a natural-product-or-biochemical-class leaf concerning Alcohol, aldehydes, ketones and nitriles. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-103",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-103.2.8.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-103.3.1",
-      "title": "Definitions",
-      "chapter": 10,
-      "sourcePdfPages": [
-        35
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "natural-product-or-biochemical-class",
-      "summaryEn": "Treat P-103.3.1 as a natural-product-or-biochemical-class leaf concerning Definitions. The executable rule must define domain terms within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "define-domain-terms",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-103",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-103.3.1.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
-      "id": "P-103.3.2",
-      "title": "Names of peptides",
-      "chapter": 10,
-      "sourcePdfPages": [
-        35
-      ],
-      "maturityLevel": "L3-case-designed",
-      "family": "amino-acid-or-peptide",
-      "summaryEn": "Treat P-103.3.2 as a amino-acid-or-peptide leaf concerning Names of peptides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
-      "preconditions": [
-        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
-        "candidate or name form belongs to the amino-acid-or-peptide domain",
-        "the referenced source pages have been re-read before executable implementation"
-      ],
-      "decisionActions": [
-        "classify-and-route-rule-family",
-        "trace-source-section",
-        "return-unsupported-until-public-api-implementation-exists"
-      ],
-      "exceptions": [],
-      "dependencies": [
-        "P-103",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
-      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
-      "caseDesign": {
-        "positiveIntent": "Generate or transcribe one minimal amino-acid-or-peptide case that should trigger P-103.3.2.",
-        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
-        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
-        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
-      },
-      "implementationStatus": "not-modeled",
-      "countsForEvidenceV2": false
-    },
-    {
       "id": "P-103.3.3",
       "title": "Symbols of peptides",
       "chapter": 10,
@@ -735,6 +550,191 @@
       "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
       "caseDesign": {
         "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-105.0.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-105.1",
+      "title": "Retained Names of Nucleosides",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "nucleoside-or-nucleotide",
+      "summaryEn": "Treat P-105.1 as a nucleoside-or-nucleotide leaf concerning Retained Names of Nucleosides. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the nucleoside-or-nucleotide domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "select-retained-name",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-105",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal nucleoside-or-nucleotide case that should trigger P-105.1.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-105.2.1",
+      "title": "Substitution of nucleosides",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "nucleoside-or-nucleotide",
+      "summaryEn": "Treat P-105.2.1 as a nucleoside-or-nucleotide leaf concerning Substitution of nucleosides. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the nucleoside-or-nucleotide domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "derive-substituted-name",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-105",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal nucleoside-or-nucleotide case that should trigger P-105.2.1.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-105.2.2",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-105.2.2 as a natural-product-or-biochemical-class leaf concerning Nomenclature when a higher priority characteristic group is present. The executable rule must apply priority chain within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "apply-priority-chain",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-105",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-105.2.2.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-106.0",
+      "title": "Introduction",
+      "chapter": 10,
+      "sourcePdfPages": [
+        36
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-106.0 as a natural-product-or-biochemical-class leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "classify-and-route-rule-family",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-106",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-106.0.",
+        "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
+        "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
+        "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."
+      },
+      "implementationStatus": "not-modeled",
+      "countsForEvidenceV2": false
+    },
+    {
+      "id": "P-106.1",
+      "title": "Retained Names",
+      "chapter": 10,
+      "sourcePdfPages": [
+        36
+      ],
+      "maturityLevel": "L3-case-designed",
+      "family": "natural-product-or-biochemical-class",
+      "summaryEn": "Treat P-106.1 as a natural-product-or-biochemical-class leaf concerning Retained Names. The executable rule must select retained name within the section scope and reject adjacent-section or out-of-domain forms.",
+      "preconditions": [
+        "input uses the frozen IUPAC Blue Book 2013 V3 English rule set",
+        "candidate or name form belongs to the natural-product-or-biochemical-class domain",
+        "the referenced source pages have been re-read before executable implementation"
+      ],
+      "decisionActions": [
+        "select-retained-name",
+        "trace-source-section",
+        "return-unsupported-until-public-api-implementation-exists"
+      ],
+      "exceptions": [],
+      "dependencies": [
+        "P-106",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "priorityNotes": "Use the explicit section-scoped rule before broader family wording; if a later implementation finds a contradiction, record it in the conflict ledger before choosing a runtime result.",
+      "conflictNotes": "No concrete conflict is recorded at L2/L3 digest time.",
+      "caseDesign": {
+        "positiveIntent": "Generate or transcribe one minimal natural-product-or-biochemical-class case that should trigger P-106.1.",
         "negativeIntent": "Use a neighboring rule-family or malformed name/structure that must not trigger this leaf.",
         "boundaryIntent": "Exercise the smallest meaningful boundary named by the section title or reviewed source page.",
         "generatedCasePolicy": "Synthetic cases are allowed but must be labeled generated; book examples must stay minimal and cited, never bulk-copied."

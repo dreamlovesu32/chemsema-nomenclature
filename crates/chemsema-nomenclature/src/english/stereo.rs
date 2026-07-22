@@ -75,6 +75,8 @@ enum EzDescriptor {
 }
 
 const RACEMATE_ASSUMPTION: &str = "iupac-p9-racemate";
+const RELATIVE_CONFIGURATION_ASSUMPTION: &str = "iupac-p9-relative-configuration";
+const AMBO_ASSUMPTION: &str = "iupac-p9-ambo";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum P9121DescriptorSystem {
@@ -701,6 +703,174 @@ pub fn p_92_1_6_sequence_rule_application_policy() -> P9216SequenceRuleApplicati
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P92211ExplorationScope {
+    SphereI,
+    SpheresIAndII,
+    BeyondSphereII,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P92211SaturatedRule1aPolicy {
+    pub scope: P92211ExplorationScope,
+    pub comparison_basis: &'static str,
+    pub first_difference_decides: bool,
+    pub lower_precedence_branches_ignored_after_decision: bool,
+}
+
+pub fn p_92_2_1_1_saturated_rule_1a_policy(
+    scope: P92211ExplorationScope,
+) -> P92211SaturatedRule1aPolicy {
+    P92211SaturatedRule1aPolicy {
+        scope,
+        comparison_basis: "lexicographic CIP digraph spheres ranked by atomic number",
+        first_difference_decides: true,
+        lower_precedence_branches_ignored_after_decision: true,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P92212MultipleBondDuplicatePolicy {
+    pub bond_kind: BondKind,
+    pub duplicate_atom_nodes: usize,
+    pub duplicate_nodes_are_compared_in_the_next_sphere: bool,
+}
+
+pub fn p_92_2_1_2_multiple_bond_duplicate_policy(
+    bond_kind: BondKind,
+) -> P92212MultipleBondDuplicatePolicy {
+    P92212MultipleBondDuplicatePolicy {
+        bond_kind,
+        duplicate_atom_nodes: bond_order_for_cip(bond_kind),
+        duplicate_nodes_are_compared_in_the_next_sphere: matches!(
+            bond_kind,
+            BondKind::Double | BondKind::Triple | BondKind::Quadruple
+        ),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P92213RingDuplicatePolicy {
+    pub uses_duplicate_atoms_to_break_ring_cycles: bool,
+    pub duplicated_ring_path_is_ranked_by_next_sphere: bool,
+    pub nonduplicated_continuation_precedes_nothing: bool,
+}
+
+pub fn p_92_2_1_3_saturated_ring_duplicate_policy() -> P92213RingDuplicatePolicy {
+    P92213RingDuplicatePolicy {
+        uses_duplicate_atoms_to_break_ring_cycles: true,
+        duplicated_ring_path_is_ranked_by_next_sphere: true,
+        nonduplicated_continuation_precedes_nothing: true,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9222DuplicateAtomPriorityPolicy {
+    pub nearer_duplicate_atom_precedes_farther_duplicate_atom: bool,
+    pub applied_only_after_rule_1a_tie: bool,
+}
+
+pub fn p_92_2_2_duplicate_atom_priority_policy() -> P9222DuplicateAtomPriorityPolicy {
+    P9222DuplicateAtomPriorityPolicy {
+        nearer_duplicate_atom_precedes_farther_duplicate_atom: true,
+        applied_only_after_rule_1a_tie: true,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P923AtomicMassRulePolicy {
+    pub higher_mass_number_precedes_lower: bool,
+    pub stereochemical_affix_precedes_isotope_affix_at_same_position: bool,
+}
+
+pub fn p_92_3_atomic_mass_rule_policy() -> P923AtomicMassRulePolicy {
+    P923AtomicMassRulePolicy {
+        higher_mass_number_precedes_lower: true,
+        stereochemical_affix_precedes_isotope_affix_at_same_position: true,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P924DescriptorComparisonClass {
+    SeqCisOrZ,
+    SeqTransOrE,
+    Nonstereogenic,
+}
+
+pub fn p_92_4_geometrical_descriptor_priority(descriptor: P924DescriptorComparisonClass) -> u8 {
+    match descriptor {
+        P924DescriptorComparisonClass::SeqCisOrZ => 3,
+        P924DescriptorComparisonClass::SeqTransOrE => 2,
+        P924DescriptorComparisonClass::Nonstereogenic => 1,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P925UnitClass {
+    Chiral,
+    Pseudoasymmetric,
+    Nonstereogenic,
+}
+
+pub fn p_92_5_1_stereogenic_unit_class_priority(unit: P925UnitClass) -> u8 {
+    match unit {
+        P925UnitClass::Chiral => 3,
+        P925UnitClass::Pseudoasymmetric => 2,
+        P925UnitClass::Nonstereogenic => 1,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P925DescriptorPairClass {
+    Like,
+    Unlike,
+}
+
+pub fn p_92_5_2_descriptor_pair_priority(pair: P925DescriptorPairClass) -> u8 {
+    match pair {
+        P925DescriptorPairClass::Like => 2,
+        P925DescriptorPairClass::Unlike => 1,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P925PseudoasymmetricDescriptor {
+    LowerR,
+    LowerS,
+    LowerM,
+    LowerP,
+}
+
+pub fn p_92_5_3_pseudoasymmetric_descriptor_priority(
+    descriptor: P925PseudoasymmetricDescriptor,
+) -> u8 {
+    match descriptor {
+        P925PseudoasymmetricDescriptor::LowerR | P925PseudoasymmetricDescriptor::LowerM => 2,
+        P925PseudoasymmetricDescriptor::LowerS | P925PseudoasymmetricDescriptor::LowerP => 1,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P926EnantiomorphicDescriptor {
+    UpperR,
+    UpperS,
+    UpperM,
+    UpperP,
+    SeqCis,
+    SeqTrans,
+}
+
+pub fn p_92_6_enantiomorphic_descriptor_priority(descriptor: P926EnantiomorphicDescriptor) -> u8 {
+    match descriptor {
+        P926EnantiomorphicDescriptor::UpperR
+        | P926EnantiomorphicDescriptor::UpperM
+        | P926EnantiomorphicDescriptor::SeqCis => 2,
+        P926EnantiomorphicDescriptor::UpperS
+        | P926EnantiomorphicDescriptor::UpperP
+        | P926EnantiomorphicDescriptor::SeqTrans => 1,
+    }
+}
+
 pub fn p9_stereo_rule_for_section(section: &str) -> Result<P9StereoSectionRule, NamingFailure> {
     Ok(p9_stereo_rule_analysis(section)?.rule)
 }
@@ -771,7 +941,7 @@ pub fn name_stereochemical_compound(
     let base = name_base_graph(&base_graph)?;
     let descriptors = descriptors_from_graph(graph)?;
     let prefix = render_descriptor_list(&descriptors);
-    let racemate = has_racemate_assumption(graph);
+    let front_prefix = stereochemical_front_prefix(graph)?;
     let mut decisions = base.decisions;
     decisions.insert(
         0,
@@ -801,7 +971,19 @@ pub fn name_stereochemical_compound(
                 .into(),
         },
     );
-    if racemate {
+    if descriptors_specify_absolute_configuration(&descriptors) {
+        decisions.insert(
+            3,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.1".into(),
+                source_section: "P-93.1.1".into(),
+                summary:
+                    "rendered absolute-configuration stereodescriptors from graph stereo elements"
+                        .into(),
+            },
+        );
+    }
+    if front_prefix == StereochemicalFrontPrefix::Rac {
         decisions.insert(
             3,
             RuleDecision {
@@ -812,13 +994,31 @@ pub fn name_stereochemical_compound(
             },
         );
     }
+    if front_prefix == StereochemicalFrontPrefix::Rel {
+        decisions.insert(
+            3,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.2".into(),
+                source_section: "P-93.1.2".into(),
+                summary:
+                    "rendered a relative-configuration prefix recorded on the stereochemical graph"
+                        .into(),
+            },
+        );
+    }
+    if front_prefix == StereochemicalFrontPrefix::Ambo {
+        decisions.insert(
+            3,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.4".into(),
+                source_section: "P-93.1.4".into(),
+                summary: "rendered an ambo descriptor recorded on the stereochemical graph".into(),
+            },
+        );
+    }
     insert_p94_decisions(&mut decisions, graph);
     Ok(NamingResult {
-        name: format!(
-            "{}{prefix}{}",
-            if racemate { "rac-" } else { "" },
-            base.name
-        ),
+        name: format!("{}{prefix}{}", front_prefix.render(), base.name),
         language: NamingLanguage::English,
         kind: base.kind,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
@@ -830,22 +1030,17 @@ pub fn name_stereochemical_compound(
 pub fn parse_stereochemical_name(
     name: &str,
 ) -> Result<StereochemicalNameParseResult, NamingFailure> {
-    let (racemate, stereo_name) = strip_racemate_prefix(name);
+    let (front_prefix, stereo_name) = strip_stereochemical_front_prefix(name);
     let (descriptors, base_name) = parse_descriptor_prefix(stereo_name)?;
     let mut parsed = parse_base_name(base_name)?;
     for descriptor in &descriptors {
         apply_descriptor(&mut parsed.graph, descriptor)?;
     }
     let canonical_descriptors = descriptors_from_graph(&parsed.graph)?;
-    if racemate {
-        parsed.graph.assumptions.push(GraphAssumptionV1 {
-            code: RACEMATE_ASSUMPTION.into(),
-            detail: Some("rac".into()),
-        });
-    }
+    apply_stereochemical_front_prefix(&mut parsed.graph, front_prefix);
     parsed.canonical_name = format!(
         "{}{}{}",
-        if racemate { "rac-" } else { "" },
+        front_prefix.render(),
         render_descriptor_list(&canonical_descriptors),
         parsed.canonical_name
     );
@@ -877,7 +1072,19 @@ pub fn parse_stereochemical_name(
                 .into(),
         },
     );
-    if racemate {
+    if descriptors_specify_absolute_configuration(&canonical_descriptors) {
+        parsed.decisions.insert(
+            3,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.1".into(),
+                source_section: "P-93.1.1".into(),
+                summary:
+                    "parsed absolute-configuration stereodescriptors into graph stereo elements"
+                        .into(),
+            },
+        );
+    }
+    if front_prefix == StereochemicalFrontPrefix::Rac {
         parsed.decisions.insert(
             3,
             RuleDecision {
@@ -886,6 +1093,29 @@ pub fn parse_stereochemical_name(
                 summary:
                     "parsed a racemate descriptor into a graph-level stereochemical assumption"
                         .into(),
+            },
+        );
+    }
+    if front_prefix == StereochemicalFrontPrefix::Rel {
+        parsed.decisions.insert(
+            3,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.2".into(),
+                source_section: "P-93.1.2".into(),
+                summary:
+                    "parsed a relative-configuration prefix into a graph-level stereochemical assumption"
+                        .into(),
+            },
+        );
+    }
+    if front_prefix == StereochemicalFrontPrefix::Ambo {
+        parsed.decisions.insert(
+            3,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-93.1.4".into(),
+                source_section: "P-93.1.4".into(),
+                summary: "parsed an ambo descriptor into a graph-level stereochemical assumption"
+                    .into(),
             },
         );
     }
@@ -946,10 +1176,76 @@ fn parse_base_name(base_name: &str) -> Result<StereochemicalNameParseResult, Nam
     ))
 }
 
-fn strip_racemate_prefix(name: &str) -> (bool, &str) {
-    name.strip_prefix("rac-")
-        .map(|rest| (true, rest))
-        .unwrap_or((false, name))
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum StereochemicalFrontPrefix {
+    None,
+    Rac,
+    Rel,
+    Ambo,
+}
+
+impl StereochemicalFrontPrefix {
+    fn render(self) -> &'static str {
+        match self {
+            Self::None => "",
+            Self::Rac => "rac-",
+            Self::Rel => "rel-",
+            Self::Ambo => "ambo-",
+        }
+    }
+}
+
+fn strip_stereochemical_front_prefix(name: &str) -> (StereochemicalFrontPrefix, &str) {
+    if let Some(rest) = name.strip_prefix("rac-") {
+        (StereochemicalFrontPrefix::Rac, rest)
+    } else if let Some(rest) = name.strip_prefix("rel-") {
+        (StereochemicalFrontPrefix::Rel, rest)
+    } else if let Some(rest) = name.strip_prefix("ambo-") {
+        (StereochemicalFrontPrefix::Ambo, rest)
+    } else {
+        (StereochemicalFrontPrefix::None, name)
+    }
+}
+
+fn apply_stereochemical_front_prefix(
+    graph: &mut ChemicalGraphV1,
+    prefix: StereochemicalFrontPrefix,
+) {
+    let (code, detail) = match prefix {
+        StereochemicalFrontPrefix::None => return,
+        StereochemicalFrontPrefix::Rac => (RACEMATE_ASSUMPTION, "rac"),
+        StereochemicalFrontPrefix::Rel => (RELATIVE_CONFIGURATION_ASSUMPTION, "rel"),
+        StereochemicalFrontPrefix::Ambo => (AMBO_ASSUMPTION, "ambo"),
+    };
+    graph.assumptions.push(GraphAssumptionV1 {
+        code: code.into(),
+        detail: Some(detail.into()),
+    });
+}
+
+fn stereochemical_front_prefix(
+    graph: &ChemicalGraphV1,
+) -> Result<StereochemicalFrontPrefix, NamingFailure> {
+    let mut prefixes = [
+        (
+            has_racemate_assumption(graph),
+            StereochemicalFrontPrefix::Rac,
+        ),
+        (
+            has_relative_configuration_assumption(graph),
+            StereochemicalFrontPrefix::Rel,
+        ),
+        (has_ambo_assumption(graph), StereochemicalFrontPrefix::Ambo),
+    ]
+    .into_iter()
+    .filter_map(|(present, prefix)| present.then_some(prefix));
+    let first = prefixes.next().unwrap_or(StereochemicalFrontPrefix::None);
+    if prefixes.next().is_some() {
+        return Err(unsupported(
+            "multiple stereochemical front prefixes on one graph",
+        ));
+    }
+    Ok(first)
 }
 
 fn has_racemate_assumption(graph: &ChemicalGraphV1) -> bool {
@@ -957,6 +1253,20 @@ fn has_racemate_assumption(graph: &ChemicalGraphV1) -> bool {
         .assumptions
         .iter()
         .any(|assumption| assumption.code == RACEMATE_ASSUMPTION)
+}
+
+fn has_relative_configuration_assumption(graph: &ChemicalGraphV1) -> bool {
+    graph
+        .assumptions
+        .iter()
+        .any(|assumption| assumption.code == RELATIVE_CONFIGURATION_ASSUMPTION)
+}
+
+fn has_ambo_assumption(graph: &ChemicalGraphV1) -> bool {
+    graph
+        .assumptions
+        .iter()
+        .any(|assumption| assumption.code == AMBO_ASSUMPTION)
 }
 
 fn parse_descriptor_prefix(name: &str) -> Result<(Vec<StereoDescriptor>, &str), NamingFailure> {
@@ -1275,6 +1585,28 @@ fn render_descriptor_list(descriptors: &[StereoDescriptor]) -> String {
         .collect::<Vec<_>>()
         .join(",");
     format!("({body})-")
+}
+
+fn descriptors_specify_absolute_configuration(descriptors: &[StereoDescriptor]) -> bool {
+    descriptors.iter().any(|descriptor| {
+        matches!(descriptor, StereoDescriptor::Tetrahedral { .. })
+            || matches!(
+                descriptor,
+                StereoDescriptor::Extended {
+                    descriptor,
+                    ..
+                } if matches!(
+                    descriptor.as_str(),
+                    "R" | "S"
+                        | "M" | "P"
+                        | "Ra" | "Sa"
+                        | "axR" | "axS" | "axM" | "axP"
+                        | "plR" | "plS"
+                        | "spiroR" | "spiroS"
+                        | "phaneR" | "phaneS"
+                )
+            )
+    })
 }
 
 impl StereoDescriptor {

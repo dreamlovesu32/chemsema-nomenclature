@@ -6507,99 +6507,37 @@
       ]
     },
     {
-      "id": "P-91.3",
-      "ruleId": "en.iupac2013.p-91.3",
+      "id": "P-90",
+      "ruleId": "en.iupac2013.p-90",
       "chapter": "P-9",
-      "section": "P-91.3",
-      "title": "Naming of stereoisomers",
+      "section": "P-90",
+      "title": "Introduction",
       "ruleKind": "executable",
       "status": "public-tested",
       "sourceSpans": [
         {
-          "page": 865,
+          "page": 863,
           "paragraph": 1,
           "kind": "rule-card-source",
-          "textHash": "sha256:d36ec43358ef2e8470d05bab751f8a5961aeb402f01fbb49c102c8725e7e9ac7"
+          "textHash": "sha256:2804db6de8c6e565bc8d54d78c8aa74c06005914ae6acdbcd3f0171f3e34fecd"
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P913DescriptorTarget",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P913DescriptorPlacement",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_3_descriptor_placement",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p9_stereo_rule_analysis",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p9_stereo_rule_for_section",
         "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
         "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order"
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes"
       ],
       "dependencies": [
-        "P-92.1.6"
-      ]
-    },
-    {
-      "id": "P-92.1.6",
-      "ruleId": "en.iupac2013.p-92.1.6",
-      "chapter": "P-9",
-      "section": "P-92.1.6",
-      "title": "Ligand ranking: application of the five Sequence Rules",
-      "ruleKind": "executable",
-      "status": "public-tested",
-      "sourceSpans": [
-        {
-          "page": 876,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:d01a5331674ac6a66b26ba875beb264a4c2ec591ccb889e3a0e64a399b1d8666"
-        }
-      ],
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9216SequenceRuleApplicationPolicy",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_6_sequence_rule_application_policy",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::cip_ordered_references"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking"
-      ],
-      "dependencies": [
-        "P-92.1.3",
-        "P-92.2.1.1",
-        "P-92.2.1.2",
-        "P-92.2.1.3",
-        "P-92.2.2",
-        "P-92.3",
-        "P-92.4.2",
-        "P-92.5.1",
-        "P-92.5.2",
-        "P-92.5.3",
-        "P-92.6"
-      ]
-    },
-    {
-      "id": "P-93.1.3",
-      "ruleId": "en.iupac2013.p-93.1.3",
-      "chapter": "P-9",
-      "section": "P-93.1.3",
-      "title": "Racemate descriptors",
-      "ruleKind": "executable",
-      "status": "public-tested",
-      "sourceSpans": [
-        {
-          "page": 897,
-          "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:d8a5d16f-p93.1.3-public-rule-locator"
-        }
-      ],
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics"
-      ],
-      "dependencies": [
+        "P-91.2.1",
+        "P-91.2.2",
         "P-91.3",
-        "P-92.1.6"
+        "P-92.1.3",
+        "P-93.0",
+        "P-94.1"
       ]
     },
     {
@@ -6674,6 +6612,358 @@
         "P-91.1"
       ],
       "notes": "recommended-stereodescriptor-inventory-and-xi-routing"
+    },
+    {
+      "id": "P-91.2.2",
+      "ruleId": "en.iupac2013.p-91.2.2",
+      "chapter": "P-9",
+      "section": "P-91.2.2",
+      "title": "Omission of stereodescriptors",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 865,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:5cf666937fe69373985714f44da0ad0dc6b81482dadb1c5a6d0d004270723596"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9122RingStereoContext",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9122DoubleBondDescriptorPolicy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_2_2_double_bond_descriptor_policy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy"
+      ],
+      "dependencies": [
+        "P-93.5.2.3",
+        "P-93.5.3.3",
+        "P-93.5.4.1",
+        "P-93.5.4.2",
+        "P-93.5.5.3",
+        "P-93.5.7.3"
+      ]
+    },
+    {
+      "id": "P-91.3",
+      "ruleId": "en.iupac2013.p-91.3",
+      "chapter": "P-9",
+      "section": "P-91.3",
+      "title": "Naming of stereoisomers",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 865,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d36ec43358ef2e8470d05bab751f8a5961aeb402f01fbb49c102c8725e7e9ac7"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P913DescriptorTarget",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P913DescriptorPlacement",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_3_descriptor_placement",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order"
+      ],
+      "dependencies": [
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.1.1",
+      "ruleId": "en.iupac2013.p-92.1.1",
+      "chapter": "P-9",
+      "section": "P-92.1.1",
+      "title": "Stereogenic units",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 867,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3cc9b1854f96994aa86e75365271d696eb537d05ffa3d0b00de07675ce4ab74b"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9211StereogenicUnitKind",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9211StereogenicUnitDefinition",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_1_stereogenic_unit_definitions"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers"
+      ],
+      "dependencies": [
+        "P-91.2.2",
+        "P-92.1.2",
+        "P-93.0"
+      ]
+    },
+    {
+      "id": "P-92.1.3",
+      "ruleId": "en.iupac2013.p-92.1.3",
+      "chapter": "P-9",
+      "section": "P-92.1.3",
+      "title": "The Sequence Rules",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 871,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:5e812c78165235a2407a2f19a558d8fb8d3e072b7724b014e398ca2663a35141"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9213SequenceRuleKind",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9213SequenceRuleDefinition",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_3_sequence_rule_definitions"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_3_sequence_rule_inventory_and_hierarchy"
+      ],
+      "dependencies": [
+        "P-92.2.1.1",
+        "P-92.2.1.2",
+        "P-92.2.1.3",
+        "P-92.2.2",
+        "P-92.3",
+        "P-92.4.2",
+        "P-92.5.1",
+        "P-92.5.2",
+        "P-92.5.3",
+        "P-92.6"
+      ]
+    },
+    {
+      "id": "P-92.1.6",
+      "ruleId": "en.iupac2013.p-92.1.6",
+      "chapter": "P-9",
+      "section": "P-92.1.6",
+      "title": "Ligand ranking: application of the five Sequence Rules",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 876,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:d01a5331674ac6a66b26ba875beb264a4c2ec591ccb889e3a0e64a399b1d8666"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9216SequenceRuleApplicationPolicy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_6_sequence_rule_application_policy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::cip_ordered_references"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.2.1.1",
+        "P-92.2.1.2",
+        "P-92.2.1.3",
+        "P-92.2.2",
+        "P-92.3",
+        "P-92.4.2",
+        "P-92.5.1",
+        "P-92.5.2",
+        "P-92.5.3",
+        "P-92.6"
+      ]
+    },
+    {
+      "id": "P-92.2.1.1",
+      "ruleId": "en.iupac2013.p-92.2.1.1",
+      "chapter": "P-9",
+      "section": "P-92.2.1.1",
+      "title": "Saturated compounds",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 876,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.1-strict-public-graph-semantics"
+        },
+        {
+          "page": 877,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.1-strict-public-graph-semantics"
+        },
+        {
+          "page": 878,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.1-strict-public-graph-semantics"
+        },
+        {
+          "page": 879,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.1-strict-public-graph-semantics"
+        },
+        {
+          "page": 880,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.1-strict-public-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_2_1_1_saturated_rule_1a_policy",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-93.1.1",
+      "ruleId": "en.iupac2013.p-93.1.1",
+      "chapter": "P-9",
+      "section": "P-93.1.1",
+      "title": "Absolute configuration",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 897,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.1-strict-public-graph-semantics"
+        },
+        {
+          "page": 898,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.1-strict-public-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-93.1.2",
+      "ruleId": "en.iupac2013.p-93.1.2",
+      "chapter": "P-9",
+      "section": "P-93.1.2",
+      "title": "Relative configuration",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 929,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.2-strict-public-graph-semantics"
+        },
+        {
+          "page": 930,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.2-strict-public-graph-semantics"
+        },
+        {
+          "page": 931,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.2-strict-public-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-93.1.3",
+      "ruleId": "en.iupac2013.p-93.1.3",
+      "chapter": "P-9",
+      "section": "P-93.1.3",
+      "title": "Racemates",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 899,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.3-strict-public-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-93.1.4",
+      "ruleId": "en.iupac2013.p-93.1.4",
+      "chapter": "P-9",
+      "section": "P-93.1.4",
+      "title": "The descriptor ambo",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 899,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.1.4-strict-public-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-92.1.6"
+      ]
     },
     {
       "id": "P-94.1",
@@ -6848,141 +7138,6 @@
         "P-94.1"
       ],
       "notes": "alicyclic-ring-conformation-descriptor-family"
-    },
-    {
-      "id": "P-91.2.2",
-      "ruleId": "en.iupac2013.p-91.2.2",
-      "chapter": "P-9",
-      "section": "P-91.2.2",
-      "title": "Omission of stereodescriptors",
-      "ruleKind": "executable",
-      "status": "public-tested",
-      "sourceSpans": [
-        {
-          "page": 865,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:5cf666937fe69373985714f44da0ad0dc6b81482dadb1c5a6d0d004270723596"
-        }
-      ],
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9122RingStereoContext",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9122DoubleBondDescriptorPolicy",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_2_2_double_bond_descriptor_policy",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy"
-      ],
-      "dependencies": [
-        "P-93.5.2.3",
-        "P-93.5.3.3",
-        "P-93.5.4.1",
-        "P-93.5.4.2",
-        "P-93.5.5.3",
-        "P-93.5.7.3"
-      ]
-    },
-    {
-      "id": "P-90",
-      "ruleId": "en.iupac2013.p-90",
-      "chapter": "P-9",
-      "section": "P-90",
-      "title": "Introduction",
-      "ruleKind": "executable",
-      "status": "public-tested",
-      "sourceSpans": [
-        {
-          "page": 863,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:2804db6de8c6e565bc8d54d78c8aa74c06005914ae6acdbcd3f0171f3e34fecd"
-        }
-      ],
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p9_stereo_rule_analysis",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p9_stereo_rule_for_section",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes"
-      ],
-      "dependencies": [
-        "P-91.2.1",
-        "P-91.2.2",
-        "P-91.3",
-        "P-92.1.3",
-        "P-93.0",
-        "P-94.1"
-      ]
-    },
-    {
-      "id": "P-92.1.1",
-      "ruleId": "en.iupac2013.p-92.1.1",
-      "chapter": "P-9",
-      "section": "P-92.1.1",
-      "title": "Stereogenic units",
-      "ruleKind": "executable",
-      "status": "public-tested",
-      "sourceSpans": [
-        {
-          "page": 867,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:3cc9b1854f96994aa86e75365271d696eb537d05ffa3d0b00de07675ce4ab74b"
-        }
-      ],
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9211StereogenicUnitKind",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9211StereogenicUnitDefinition",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_1_stereogenic_unit_definitions"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers"
-      ],
-      "dependencies": [
-        "P-91.2.2",
-        "P-92.1.2",
-        "P-93.0"
-      ]
-    },
-    {
-      "id": "P-92.1.3",
-      "ruleId": "en.iupac2013.p-92.1.3",
-      "chapter": "P-9",
-      "section": "P-92.1.3",
-      "title": "The Sequence Rules",
-      "ruleKind": "executable",
-      "status": "public-tested",
-      "sourceSpans": [
-        {
-          "page": 871,
-          "paragraph": 1,
-          "kind": "rule-card-source",
-          "textHash": "sha256:5e812c78165235a2407a2f19a558d8fb8d3e072b7724b014e398ca2663a35141"
-        }
-      ],
-      "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9213SequenceRuleKind",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::P9213SequenceRuleDefinition",
-        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_3_sequence_rule_definitions"
-      ],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_3_sequence_rule_inventory_and_hierarchy"
-      ],
-      "dependencies": [
-        "P-92.2.1.1",
-        "P-92.2.1.2",
-        "P-92.2.1.3",
-        "P-92.2.2",
-        "P-92.3",
-        "P-92.4.2",
-        "P-92.5.1",
-        "P-92.5.2",
-        "P-92.5.3",
-        "P-92.6"
-      ]
     }
   ],
   "testActivations": [
@@ -8066,14 +8221,13 @@
       "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics",
       "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
       "activates": [
-        "P-91.3",
-        "P-92.1.6",
         "P-93.1.3"
       ],
       "assertionKinds": [
         "public-name-to-structure",
         "public-structure-to-name",
-        "racemate-boundary"
+        "graph-semantic-stereo",
+        "evidence-v2"
       ]
     },
     {
@@ -8265,6 +8419,58 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "graph-order-invariant",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.2.1.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.1.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-semantic-stereo",
         "evidence-v2"
       ]
     }

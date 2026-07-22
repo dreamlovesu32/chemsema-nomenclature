@@ -5278,6 +5278,12 @@
       "note": "Chapter P-8 isotope leaf is represented by public structure_to_name/name_to_structure roundtrip evidence plus section-specific P-8 rule-boundary activation tests."
     },
     {
+      "id": "P-90",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-9 scope/introduction is implemented as explicit P-9 stereodescriptor routing plus public stereodescriptor-affixed name parsing and canonical rendering. Evidence-v2: en-066-strict-ninth-chapter-p90-scope-1."
+    },
+    {
       "id": "P-91.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
@@ -5288,6 +5294,66 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Recommended stereodescriptors are represented by a typed P-91.2.1 inventory with descriptor system, PIN recommendation, reflection behavior, and xi-replacement class, plus representative public ChemicalGraphV1 roundtrips for supported R and capital-Xi descriptor paths. Evidence-v2: en-064-strict-ninth-chapter-p91-recommended-descriptors-1."
+    },
+    {
+      "id": "P-91.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Omission of double-bond stereodescriptors is implemented as a typed P-91.2.2 policy for supported simple alicyclic rings, with public parser rejection of explicit descriptors where the section omits them and routing records for specialized P-93 ring families. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
+    },
+    {
+      "id": "P-91.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereodescriptor placement and increasing-locant citation order are implemented for the public P-9 stereo graph layer, with canonical rendering and parser rejection of nonincreasing descriptor order. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
+    },
+    {
+      "id": "P-92.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereogenic unit types are implemented as a typed P-92.1.1 inventory with graph carrier mappings and representative public ChemicalGraphV1 roundtrips for chirality-center, cis/trans double-bond, and enantiomorphic-double-bond carrier paths. Evidence-v2: en-067-strict-ninth-chapter-p92-stereogenic-units-1."
+    },
+    {
+      "id": "P-92.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The five CIP Sequence Rules are implemented as a typed ordered P-92.1.3 inventory with reflection-invariance metadata and owning-leaf routing for later concrete applications. Evidence-v2: en-068-strict-ninth-chapter-p92-sequence-rule-core-2."
+    },
+    {
+      "id": "P-92.1.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence-rule application policy is implemented as a typed P-92.1.6 contract, and the public tetrahedral CIP path demonstrates reference-order and graph-order independence under the first-difference priority model. Evidence-v2: en-068-strict-ninth-chapter-p92-sequence-rule-core-2."
+    },
+    {
+      "id": "P-92.2.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Saturated Rule 1a is implemented as lexicographic CIP sphere exploration with first-difference priority, public tetrahedral graph roundtrip, graph-order invariance, and wrong-descriptor rejection."
+    },
+    {
+      "id": "P-93.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Absolute R/S configuration is carried by ChemicalGraphV1 stereo elements and both parse and naming traces cite P-93.1.1."
+    },
+    {
+      "id": "P-93.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The rel- prefix is parsed and rendered as a graph-level relative-configuration assumption with public roundtrip support."
+    },
+    {
+      "id": "P-93.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The rac- prefix is parsed and rendered as a graph-level racemate assumption with public roundtrip and graph-order invariance."
+    },
+    {
+      "id": "P-93.1.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The ambo- prefix is parsed and rendered as a graph-level ambo assumption and is rejected when combined with another stereochemical front prefix."
     },
     {
       "id": "P-94.1",
@@ -5318,42 +5384,6 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
-    },
-    {
-      "id": "P-91.2.2",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Omission of double-bond stereodescriptors is implemented as a typed P-91.2.2 policy for supported simple alicyclic rings, with public parser rejection of explicit descriptors where the section omits them and routing records for specialized P-93 ring families. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
-    },
-    {
-      "id": "P-91.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Stereodescriptor placement and increasing-locant citation order are implemented for the public P-9 stereo graph layer, with canonical rendering and parser rejection of nonincreasing descriptor order. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
-    },
-    {
-      "id": "P-90",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Chapter P-9 scope/introduction is implemented as explicit P-9 stereodescriptor routing plus public stereodescriptor-affixed name parsing and canonical rendering. Evidence-v2: en-066-strict-ninth-chapter-p90-scope-1."
-    },
-    {
-      "id": "P-92.1.1",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Stereogenic unit types are implemented as a typed P-92.1.1 inventory with graph carrier mappings and representative public ChemicalGraphV1 roundtrips for chirality-center, cis/trans double-bond, and enantiomorphic-double-bond carrier paths. Evidence-v2: en-067-strict-ninth-chapter-p92-stereogenic-units-1."
-    },
-    {
-      "id": "P-92.1.3",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "The five CIP Sequence Rules are implemented as a typed ordered P-92.1.3 inventory with reflection-invariance metadata and owning-leaf routing for later concrete applications. Evidence-v2: en-068-strict-ninth-chapter-p92-sequence-rule-core-2."
-    },
-    {
-      "id": "P-92.1.6",
-      "structureToName": "verified",
-      "nameToStructure": "verified",
-      "note": "Sequence-rule application policy is implemented as a typed P-92.1.6 contract, and the public tetrahedral CIP path demonstrates reference-order and graph-order independence under the first-difference priority model. Evidence-v2: en-068-strict-ninth-chapter-p92-sequence-rule-core-2."
     }
   ]
 }

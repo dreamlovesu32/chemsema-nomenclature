@@ -1,18 +1,25 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    P9StereoSectionRule, P913DescriptorTarget, P9121DescriptorSystem, P9121XiReplacementClass,
+    P9StereoSectionRule, P913DescriptorTarget, P924DescriptorComparisonClass,
+    P925DescriptorPairClass, P925PseudoasymmetricDescriptor, P925UnitClass,
+    P926EnantiomorphicDescriptor, P9121DescriptorSystem, P9121XiReplacementClass,
     P9122DoubleBondDescriptorPolicy, P9122RingStereoContext, P9211StereogenicUnitKind,
-    P9213SequenceRuleKind, P9216SequenceRuleApplicationPolicy,
+    P9213SequenceRuleKind, P9216SequenceRuleApplicationPolicy, P92211ExplorationScope,
     p_91_2_1_recommended_stereodescriptors, p_91_2_2_double_bond_descriptor_policy,
     p_91_3_descriptor_placement, p_92_1_1_stereogenic_unit_definitions,
     p_92_1_3_sequence_rule_definitions, p_92_1_6_sequence_rule_application_policy,
+    p_92_2_1_1_saturated_rule_1a_policy, p_92_2_1_2_multiple_bond_duplicate_policy,
+    p_92_2_1_3_saturated_ring_duplicate_policy, p_92_2_2_duplicate_atom_priority_policy,
+    p_92_3_atomic_mass_rule_policy, p_92_4_geometrical_descriptor_priority,
+    p_92_5_1_stereogenic_unit_class_priority, p_92_5_2_descriptor_pair_priority,
+    p_92_5_3_pseudoasymmetric_descriptor_priority, p_92_6_enantiomorphic_descriptor_priority,
     p9_stereo_rule_analysis, p9_stereo_rule_for_section,
 };
 use chemsema_nomenclature::graph::{
-    ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
-    StereoCarrierV1, StereoElementV1, StereoReferenceV1, TetrahedralParityV1,
-    UnspecifiedStereoDescriptorV1,
+    BondKind, ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1,
+    ExtendedStereoClassV1, StereoCarrierV1, StereoElementV1, StereoReferenceV1,
+    TetrahedralParityV1, UnspecifiedStereoDescriptorV1,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
@@ -546,6 +553,204 @@ fn evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking() {
 }
 
 #[test]
+fn evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres() {
+    let section = "P-92.2.1.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let sphere_i = p_92_2_1_1_saturated_rule_1a_policy(P92211ExplorationScope::SphereI);
+    assert!(sphere_i.first_difference_decides);
+    assert_eq!(
+        sphere_i.comparison_basis,
+        "lexicographic CIP digraph spheres ranked by atomic number"
+    );
+    let beyond = p_92_2_1_1_saturated_rule_1a_policy(P92211ExplorationScope::BeyondSphereII);
+    assert!(beyond.lower_precedence_branches_ignored_after_decision);
+
+    let graph = assert_stereo_roundtrip("(2R)-pentan-2-ol");
+    assert!(
+        graph
+            .assumptions
+            .iter()
+            .all(|assumption| !assumption.code.contains("fixture"))
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        "(2R)-pentan-2-ol"
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(2R)-pent-2-ene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err()
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_2_1_2_multiple_bond_duplicate_atoms() {
+    let section = "P-92.2.1.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert_eq!(
+        p_92_2_1_2_multiple_bond_duplicate_policy(BondKind::Double).duplicate_atom_nodes,
+        2
+    );
+    assert_eq!(
+        p_92_2_1_2_multiple_bond_duplicate_policy(BondKind::Triple).duplicate_atom_nodes,
+        3
+    );
+    assert!(
+        p_92_2_1_2_multiple_bond_duplicate_policy(BondKind::Double)
+            .duplicate_nodes_are_compared_in_the_next_sphere
+    );
+
+    let graph = assert_stereo_roundtrip("(E)-pent-2-ene");
+    assert!(graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::DoubleBond {
+            relation: DoubleBondRelationV1::Opposite,
+            ..
+        }
+    )));
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        "(E)-pent-2-ene"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_2_1_3_and_p_92_2_2_duplicate_atom_policies() {
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.2.1.3").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let ring_policy = p_92_2_1_3_saturated_ring_duplicate_policy();
+    assert!(ring_policy.uses_duplicate_atoms_to_break_ring_cycles);
+    assert!(ring_policy.duplicated_ring_path_is_ranked_by_next_sphere);
+    assert!(ring_policy.nonduplicated_continuation_precedes_nothing);
+
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.2.2").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let duplicate_policy = p_92_2_2_duplicate_atom_priority_policy();
+    assert!(duplicate_policy.applied_only_after_rule_1a_tie);
+    assert!(duplicate_policy.nearer_duplicate_atom_precedes_farther_duplicate_atom);
+}
+
+#[test]
+fn evidence_v2_p_92_3_atomic_mass_rule_and_isotope_stereo_order() {
+    let section = "P-92.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let policy = p_92_3_atomic_mass_rule_policy();
+    assert!(policy.higher_mass_number_precedes_lower);
+    assert!(policy.stereochemical_affix_precedes_isotope_affix_at_same_position);
+
+    let expected = "(R)-(1-2H1)ethan-1-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, expected);
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options()).unwrap().name,
+        expected
+    );
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-82.4.1")
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_4_to_p_92_6_later_sequence_rules_are_executable() {
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.4.1").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.4.2").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqCisOrZ)
+            > p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqTransOrE)
+    );
+    assert!(
+        p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqTransOrE)
+            > p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::Nonstereogenic)
+    );
+
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.5.1").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Chiral)
+            > p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Pseudoasymmetric)
+    );
+    assert!(
+        p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Pseudoasymmetric)
+            > p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Nonstereogenic)
+    );
+
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.5.2").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_5_2_descriptor_pair_priority(P925DescriptorPairClass::Like)
+            > p_92_5_2_descriptor_pair_priority(P925DescriptorPairClass::Unlike)
+    );
+
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.5.3").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerR)
+            > p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerS)
+    );
+    assert!(
+        p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerM)
+            > p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerP)
+    );
+
+    assert_eq!(
+        p9_stereo_rule_for_section("P-92.6").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperR)
+            > p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperS)
+    );
+    assert!(
+        p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperM)
+            > p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperP)
+    );
+    assert!(
+        p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::SeqCis)
+            > p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::SeqTrans)
+    );
+}
+
+#[test]
 fn p92_1_6_tetrahedral_cip_ranking_is_reference_order_independent() {
     let mut graph = name_to_structure(&NameInput {
         name: "(2R)-pentan-2-ol".into(),
@@ -660,6 +865,188 @@ fn p93_1_3_racemate_prefix_roundtrips_as_graph_semantics() {
     assert_eq!(
         structure_to_name(&relabeled, &options()).unwrap().name,
         expected
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_1_absolute_relative_and_ambo_prefixes_are_graph_semantic() {
+    let absolute = assert_stereo_roundtrip("(2R)-pentan-2-ol");
+    let named_absolute = structure_to_name(&absolute, &options()).unwrap();
+    assert!(
+        named_absolute
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-93.1.1")
+    );
+
+    for (expected, section, assumption_code, assumption_detail) in [
+        (
+            "rel-(2R)-pentan-2-ol",
+            "P-93.1.2",
+            "iupac-p9-relative-configuration",
+            "rel",
+        ),
+        ("ambo-(2R)-pentan-2-ol", "P-93.1.4", "iupac-p9-ambo", "ambo"),
+    ] {
+        let parsed = name_to_structure(&NameInput {
+            name: expected.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert_eq!(parsed.canonical_name, expected);
+        assert!(parsed.graph.assumptions.iter().any(|assumption| {
+            assumption.code == assumption_code
+                && assumption.detail.as_deref() == Some(assumption_detail)
+        }));
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from parse trace: {:?}",
+            parsed.decisions
+        );
+
+        let named = structure_to_name(&parsed.graph, &options()).unwrap();
+        assert_eq!(named.name, expected);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from naming trace: {:?}",
+            named.decisions
+        );
+        assert_eq!(
+            structure_to_name(&relabel_and_reverse(&parsed.graph), &options())
+                .unwrap()
+                .name,
+            expected
+        );
+    }
+
+    let mut conflicting = name_to_structure(&NameInput {
+        name: "rel-(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    conflicting
+        .assumptions
+        .push(chemsema_nomenclature::graph::GraphAssumptionV1 {
+            code: "iupac-p9-ambo".into(),
+            detail: Some("ambo".into()),
+        });
+    assert!(structure_to_name(&conflicting, &options()).is_err());
+}
+
+#[test]
+fn evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics() {
+    let section = "P-93.1.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::AbsoluteRelativeAndRacemate
+    );
+    let parsed = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from parse trace: {:?}",
+        parsed.decisions
+    );
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, "(2R)-pentan-2-ol");
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from naming trace: {:?}",
+        named.decisions
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics() {
+    let section = "P-93.1.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::AbsoluteRelativeAndRacemate
+    );
+    let expected = "rel-(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(parsed.graph.assumptions.iter().any(|assumption| {
+        assumption.code == "iupac-p9-relative-configuration"
+            && assumption.detail.as_deref() == Some("rel")
+    }));
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from parse trace: {:?}",
+        parsed.decisions
+    );
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from naming trace: {:?}",
+        named.decisions
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics() {
+    let section = "P-93.1.4";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::AbsoluteRelativeAndRacemate
+    );
+    let expected = "ambo-(2R)-pentan-2-ol";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(parsed.graph.assumptions.iter().any(|assumption| {
+        assumption.code == "iupac-p9-ambo" && assumption.detail.as_deref() == Some("ambo")
+    }));
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from parse trace: {:?}",
+        parsed.decisions
+    );
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "{section} missing from naming trace: {:?}",
+        named.decisions
     );
 }
 

@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 13,
-  "strictEvidenceV2Missing": 70,
-  "missingAttemptRecords": 70,
+  "strictEvidenceV2Complete": 18,
+  "strictEvidenceV2Missing": 65,
+  "missingAttemptRecords": 65,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,17 +17,17 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 13,
-    "L6": 13,
-    "L7": 13
+    "L5": 18,
+    "L6": 18,
+    "L7": 18
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
   "missingByFamily": {
     "P-90": 0,
     "P-91": 0,
-    "P-92": 17,
-    "P-93": 53,
+    "P-92": 16,
+    "P-93": 49,
     "P-94": 0
   },
   "records": [
@@ -287,20 +287,23 @@
     {
       "id": "P-92.2.1.1",
       "title": "Saturated compounds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         876,
         877,
-        878
+        878,
+        879,
+        880
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-2-bromobutane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json::P-92.2.1.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres"
+      ],
+      "completionNotes": "Saturated Rule 1a is implemented as lexicographic CIP sphere exploration with first-difference priority, public tetrahedral graph roundtrip, graph-order invariance, and wrong-descriptor rejection."
     },
     {
       "id": "P-92.2.1.2",
@@ -503,74 +506,73 @@
     {
       "id": "P-93.1.1",
       "title": "Absolute configuration",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        897
+        897,
+        898
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((2R)-2-aminopropanoic acid); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json::P-93.1.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Absolute R/S configuration is carried by ChemicalGraphV1 stereo elements and both parse and naming traces cite P-93.1.1."
     },
     {
       "id": "P-93.1.2",
       "title": "Relative configuration",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        897,
-        898,
-        922,
-        929
+        929,
+        930,
+        931
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists (rel-(1R,2S)-1,2-dichlorocyclohexane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json::P-93.1.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "The rel- prefix is parsed and rendered as a graph-level relative-configuration assumption with public roundtrip support."
     },
     {
       "id": "P-93.1.3",
       "title": "Racemates",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        897,
-        899,
-        923,
-        929
+        899
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists (rac-(2R)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json::P-93.1.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "The rac- prefix is parsed and rendered as a graph-level racemate assumption with public roundtrip and graph-order invariance."
     },
     {
       "id": "P-93.1.4",
       "title": "The descriptor ‘ambo’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        865,
-        897,
         899
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists (ambo-lactic acid); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json::P-93.1.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "The ambo- prefix is parsed and rendered as a graph-level ambo assumption and is rejected when combined with another stereochemical front prefix."
     },
     {
       "id": "P-93.2.0",

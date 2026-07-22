@@ -1,0 +1,216 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-069-strict-ninth-chapter-p92-p93-core-5",
+  "records": [
+    {
+      "id": "P-92.2.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        876,
+        877,
+        878,
+        879,
+        880
+      ],
+      "propositions": [
+        {
+          "id": "p_92_2_1_1.public-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "p_92_2_1_1_saturated_rule_1a_policy",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "p_92_2_1_1_saturated_rule_1a_policy",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres"
+      ],
+      "positiveCases": [
+        "p-92.2.1.1-rule-1a-sphere-i-and-beyond-sphere-ii-policy",
+        "p-92.2.1.1-(2r)-pentan-2-ol-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-92.2.1.1-r-descriptor-rejected-on-alkene-host"
+      ],
+      "boundaryCases": [
+        "p-92.2.1.1-relabel-and-reverse-atom-storage-order-keeps-canonical-r-descriptor"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        897,
+        898
+      ],
+      "propositions": [
+        {
+          "id": "p_93_1_1.public-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.1.1-(2r)-pentan-2-ol-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.1.1-absolute-descriptor-is-not-treated-as-relative-racemate-or-ambo-prefix"
+      ],
+      "boundaryCases": [
+        "p-93.1.1-p93-trace-citation-is-added-without-changing-p91-placement-or-p92-ranking"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        929,
+        930,
+        931
+      ],
+      "propositions": [
+        {
+          "id": "p_93_1_2.public-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.1.2-rel-prefix-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.1.2-rel-prefix-is-kept-distinct-from-rac-and-ambo"
+      ],
+      "boundaryCases": [
+        "p-93.1.2-relative-prefix-precedes-the-stereodescriptor-list"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        899
+      ],
+      "propositions": [
+        {
+          "id": "p_93_1_3.public-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p93_1_3_racemate_prefix_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.1.3-rac-prefix-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.1.3-rac-prefix-is-preferred-over-rs-sr-general-fixture-spelling"
+      ],
+      "boundaryCases": [
+        "p-93.1.3-rac-prefix-applies-to-the-entire-stereochemical-graph"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.1.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        899
+      ],
+      "propositions": [
+        {
+          "id": "p_93_1_4.public-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.1.4-ambo-prefix-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.1.4-ambo-and-rel-front-prefix-conflict-is-rejected"
+      ],
+      "boundaryCases": [
+        "p-93.1.4-ambo-prefix-precedes-the-stereodescriptor-list"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

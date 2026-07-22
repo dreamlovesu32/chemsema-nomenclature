@@ -11172,6 +11172,19 @@
       "conflictNotes": "No conflict recorded."
     },
     {
+      "id": "en.iupac2013.p-90",
+      "section": "P-90",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Treat Chapter P-9 as the stereochemical affix layer: configuration and conformation are specified by stereodescriptors added to a non-stereochemical base name, with P-92 sequence rules and P-93/P-94 applications routed explicitly.",
+      "summaryZh": "??9?????????????????????????????????P-92?P-93?P-94 ????????????",
+      "priorityNotes": "P-90 is the chapter scope gate; it does not assign CIP descriptors itself.",
+      "conflictNotes": "No conflict recorded; retained names and natural products are kept out of this P-90 completion and remain owned by their specific sections."
+    },
+    {
       "id": "en.iupac2013.p-91.1",
       "section": "P-91.1",
       "status": "strict-verified",
@@ -11196,6 +11209,136 @@
       "summaryZh": "把 P-91.2.1 的推荐立体描述符做成类型化清单：区分 CIP 推荐、取代命名描述符、天然产物边界、rac/rel 优先、镜像反变属性和 ξ/Ξ 替代类别。",
       "priorityNotes": "rac is preferred to RS/SR, rel with R/S is preferred to R*/S*, lower xi replaces noncapitalized CIP descriptor families, and capital Xi replaces capitalized CIP descriptor families.",
       "conflictNotes": "No source conflict recorded; natural-product descriptors are inventoried here but structure support remains owned by Chapter P-10 leaves."
+    },
+    {
+      "id": "en.iupac2013.p-91.2.2",
+      "section": "P-91.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Omit or require double-bond stereodescriptors according to the supported ring context: small simple alicyclic rings omit, specified larger/simple cases require, and specialized ring systems route to their owning P-93 rules.",
+      "summaryZh": "????????????????????????????????????/???????????????????? P-93 ???",
+      "priorityNotes": "Applied after an E/Z descriptor is parsed and before it is accepted as graph stereo; specialized ring routing does not complete the target P-93 leaf.",
+      "conflictNotes": "No conflict recorded for the supported simple-alicyclic omission/requirement split."
+    },
+    {
+      "id": "en.iupac2013.p-91.3",
+      "section": "P-91.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render stereodescriptors as a parenthesized, hyphenated prefix before the complete name or modified substituent prefix, and require multiple descriptor citations to be in increasing locant order.",
+      "summaryZh": "?????????????????????????????????????????????????",
+      "priorityNotes": "Orders descriptor citation only; stereogenic-unit detection and descriptor assignment remain owned by P-92/P-93.",
+      "conflictNotes": "No conflict recorded for placement and increasing-locant ordering."
+    },
+    {
+      "id": "en.iupac2013.p-92.1.1",
+      "section": "P-92.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Define the P-92.1.1 stereogenic-unit categories and bind each category to a ChemicalGraphV1 stereo carrier family: centers, axes, planes, pseudoasymmetric variants, cis/trans double bonds, and enantiomorphic double bonds.",
+      "summaryZh": "?? P-92.1.1 ??????????????????????????cis/trans ???????????? ChemicalGraphV1 ??????",
+      "priorityNotes": "This leaf defines unit categories and carrier contracts; descriptor assignment and specialized applications remain in P-92.1.2+ and P-93.",
+      "conflictNotes": "No conflict recorded; unsupported specific applications are intentionally not counted here."
+    },
+    {
+      "id": "en.iupac2013.p-92.1.3",
+      "section": "P-92.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Record the CIP Sequence Rules as an ordered hierarchy: Rule 1 atomic number and duplicate atoms, Rule 2 mass, Rule 3 geometrical descriptors, Rule 4 stereogenic-unit/like-unlike/pseudoasymmetric criteria, and Rule 5 enantiomorphic descriptor order.",
+      "summaryZh": "? CIP ??????????????1????????????2??????3????????4????/????/?????????5????????",
+      "priorityNotes": "P-92.1.3 defines the hierarchy and routes concrete applications to P-92.2 through P-92.6.",
+      "conflictNotes": "No conflict recorded for the sequence-rule hierarchy."
+    },
+    {
+      "id": "en.iupac2013.p-92.1.6",
+      "section": "P-92.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply Sequence Rules on a hierarchical digraph, exhaust each rule for all compared ligands, lock priority at the first difference, and never let later rules change already established priority.",
+      "summaryZh": "??? digraph ????????????????????????????????????????????????????",
+      "priorityNotes": "This is the application contract consumed by concrete P-92.2-P-92.6 rule implementations.",
+      "conflictNotes": "No conflict recorded for the application policy."
+    },
+    {
+      "id": "en.p92.2.1.1",
+      "section": "P-92.2.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Saturated Rule 1a is implemented as lexicographic CIP sphere exploration with first-difference priority, public tetrahedral graph roundtrip, graph-order invariance, and wrong-descriptor rejection.",
+      "summaryZh": "???????????????? structure_to_name / name_to_structure ???????",
+      "priorityNotes": "P-91 descriptor syntax and P-92 ranking semantics remain upstream; this leaf records the P-9 chapter-specific stereochemical meaning.",
+      "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
+    },
+    {
+      "id": "en.p93.1.1",
+      "section": "P-93.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Absolute R/S configuration is carried by ChemicalGraphV1 stereo elements and both parse and naming traces cite P-93.1.1.",
+      "summaryZh": "???????????????? structure_to_name / name_to_structure ???????",
+      "priorityNotes": "P-91 descriptor syntax and P-92 ranking semantics remain upstream; this leaf records the P-9 chapter-specific stereochemical meaning.",
+      "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
+    },
+    {
+      "id": "en.p93.1.2",
+      "section": "P-93.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The rel- prefix is parsed and rendered as a graph-level relative-configuration assumption with public roundtrip support.",
+      "summaryZh": "???????????????? structure_to_name / name_to_structure ???????",
+      "priorityNotes": "P-91 descriptor syntax and P-92 ranking semantics remain upstream; this leaf records the P-9 chapter-specific stereochemical meaning.",
+      "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
+    },
+    {
+      "id": "en.p93.1.3",
+      "section": "P-93.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The rac- prefix is parsed and rendered as a graph-level racemate assumption with public roundtrip and graph-order invariance.",
+      "summaryZh": "???????????????? structure_to_name / name_to_structure ???????",
+      "priorityNotes": "P-91 descriptor syntax and P-92 ranking semantics remain upstream; this leaf records the P-9 chapter-specific stereochemical meaning.",
+      "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
+    },
+    {
+      "id": "en.p93.1.4",
+      "section": "P-93.1.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The ambo- prefix is parsed and rendered as a graph-level ambo assumption and is rejected when combined with another stereochemical front prefix.",
+      "summaryZh": "???????????????? structure_to_name / name_to_structure ???????",
+      "priorityNotes": "P-91 descriptor syntax and P-92 ranking semantics remain upstream; this leaf records the P-9 chapter-specific stereochemical meaning.",
+      "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
     },
     {
       "id": "en.iupac2013.p-94.1",
@@ -11261,84 +11404,6 @@
       "summaryZh": "P-94.3.2 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
       "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
       "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
-    },
-    {
-      "id": "en.iupac2013.p-91.2.2",
-      "section": "P-91.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Omit or require double-bond stereodescriptors according to the supported ring context: small simple alicyclic rings omit, specified larger/simple cases require, and specialized ring systems route to their owning P-93 rules.",
-      "summaryZh": "????????????????????????????????????/???????????????????? P-93 ???",
-      "priorityNotes": "Applied after an E/Z descriptor is parsed and before it is accepted as graph stereo; specialized ring routing does not complete the target P-93 leaf.",
-      "conflictNotes": "No conflict recorded for the supported simple-alicyclic omission/requirement split."
-    },
-    {
-      "id": "en.iupac2013.p-91.3",
-      "section": "P-91.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Render stereodescriptors as a parenthesized, hyphenated prefix before the complete name or modified substituent prefix, and require multiple descriptor citations to be in increasing locant order.",
-      "summaryZh": "?????????????????????????????????????????????????",
-      "priorityNotes": "Orders descriptor citation only; stereogenic-unit detection and descriptor assignment remain owned by P-92/P-93.",
-      "conflictNotes": "No conflict recorded for placement and increasing-locant ordering."
-    },
-    {
-      "id": "en.iupac2013.p-90",
-      "section": "P-90",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Treat Chapter P-9 as the stereochemical affix layer: configuration and conformation are specified by stereodescriptors added to a non-stereochemical base name, with P-92 sequence rules and P-93/P-94 applications routed explicitly.",
-      "summaryZh": "??9?????????????????????????????????P-92?P-93?P-94 ????????????",
-      "priorityNotes": "P-90 is the chapter scope gate; it does not assign CIP descriptors itself.",
-      "conflictNotes": "No conflict recorded; retained names and natural products are kept out of this P-90 completion and remain owned by their specific sections."
-    },
-    {
-      "id": "en.iupac2013.p-92.1.1",
-      "section": "P-92.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Define the P-92.1.1 stereogenic-unit categories and bind each category to a ChemicalGraphV1 stereo carrier family: centers, axes, planes, pseudoasymmetric variants, cis/trans double bonds, and enantiomorphic double bonds.",
-      "summaryZh": "?? P-92.1.1 ??????????????????????????cis/trans ???????????? ChemicalGraphV1 ??????",
-      "priorityNotes": "This leaf defines unit categories and carrier contracts; descriptor assignment and specialized applications remain in P-92.1.2+ and P-93.",
-      "conflictNotes": "No conflict recorded; unsupported specific applications are intentionally not counted here."
-    },
-    {
-      "id": "en.iupac2013.p-92.1.3",
-      "section": "P-92.1.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Record the CIP Sequence Rules as an ordered hierarchy: Rule 1 atomic number and duplicate atoms, Rule 2 mass, Rule 3 geometrical descriptors, Rule 4 stereogenic-unit/like-unlike/pseudoasymmetric criteria, and Rule 5 enantiomorphic descriptor order.",
-      "summaryZh": "? CIP ??????????????1????????????2??????3????????4????/????/?????????5????????",
-      "priorityNotes": "P-92.1.3 defines the hierarchy and routes concrete applications to P-92.2 through P-92.6.",
-      "conflictNotes": "No conflict recorded for the sequence-rule hierarchy."
-    },
-    {
-      "id": "en.iupac2013.p-92.1.6",
-      "section": "P-92.1.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Apply Sequence Rules on a hierarchical digraph, exhaust each rule for all compared ligands, lock priority at the first difference, and never let later rules change already established priority.",
-      "summaryZh": "??? digraph ????????????????????????????????????????????????????",
-      "priorityNotes": "This is the application contract consumed by concrete P-92.2-P-92.6 rule implementations.",
-      "conflictNotes": "No conflict recorded for the application policy."
     }
   ]
 }

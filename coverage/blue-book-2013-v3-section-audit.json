@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 872,
+    "legacyCompletedClaims": 877,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12375,6 +12375,20 @@
       "priorityProfile": "p8-isotope-section-boundary-and-descriptor-routing"
     },
     {
+      "id": "P-90",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        863
+      ],
+      "evidenceRecord": "P-90",
+      "ruleCardIds": [
+        "en.iupac2013.p-90"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p90-stereodescriptor-affix-scope-and-p9-routing"
+    },
+    {
       "id": "P-91.1",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -12403,6 +12417,157 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p91-recommended-stereodescriptor-inventory-and-xi-routing"
+    },
+    {
+      "id": "P-91.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        865
+      ],
+      "evidenceRecord": "P-91.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-91.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p91-omission-of-stereodescriptors-for-supported-ring-contexts"
+    },
+    {
+      "id": "P-91.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        865,
+        866,
+        867
+      ],
+      "evidenceRecord": "P-91.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-91.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p91-stereodescriptor-placement-and-increasing-locant-order"
+    },
+    {
+      "id": "P-92.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        867,
+        868
+      ],
+      "evidenceRecord": "P-92.1.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-92.1.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p92-stereogenic-unit-type-inventory-and-carrier-contract"
+    },
+    {
+      "id": "P-92.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        871,
+        872
+      ],
+      "evidenceRecord": "P-92.1.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-92.1.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p92-sequence-rule-inventory-hierarchy-and-routing"
+    },
+    {
+      "id": "P-92.1.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        876
+      ],
+      "evidenceRecord": "P-92.1.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-92.1.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p92-sequence-rule-application-policy"
+    },
+    {
+      "id": "P-92.2.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        876,
+        877,
+        878,
+        879,
+        880
+      ],
+      "evidenceRecord": "P-92.2.1.1",
+      "ruleCardIds": [
+        "en.p92.2.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-sequence-rule-1a"
+    },
+    {
+      "id": "P-93.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        897,
+        898
+      ],
+      "evidenceRecord": "P-93.1.1",
+      "ruleCardIds": [
+        "en.p93.1.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "absolute-configuration"
+    },
+    {
+      "id": "P-93.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        929,
+        930,
+        931
+      ],
+      "evidenceRecord": "P-93.1.2",
+      "ruleCardIds": [
+        "en.p93.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "relative-configuration"
+    },
+    {
+      "id": "P-93.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        899
+      ],
+      "evidenceRecord": "P-93.1.3",
+      "ruleCardIds": [
+        "en.p93.1.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "racemate"
+    },
+    {
+      "id": "P-93.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        899
+      ],
+      "evidenceRecord": "P-93.1.4",
+      "ruleCardIds": [
+        "en.p93.1.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ambo"
     },
     {
       "id": "P-94.1",
@@ -12478,94 +12643,6 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p94-conformation-descriptor-family"
-    },
-    {
-      "id": "P-91.2.2",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        865
-      ],
-      "evidenceRecord": "P-91.2.2",
-      "ruleCardIds": [
-        "en.iupac2013.p-91.2.2"
-      ],
-      "conflictStatus": "none-recorded",
-      "priorityProfile": "p91-omission-of-stereodescriptors-for-supported-ring-contexts"
-    },
-    {
-      "id": "P-91.3",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        865,
-        866,
-        867
-      ],
-      "evidenceRecord": "P-91.3",
-      "ruleCardIds": [
-        "en.iupac2013.p-91.3"
-      ],
-      "conflictStatus": "none-recorded",
-      "priorityProfile": "p91-stereodescriptor-placement-and-increasing-locant-order"
-    },
-    {
-      "id": "P-90",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        863
-      ],
-      "evidenceRecord": "P-90",
-      "ruleCardIds": [
-        "en.iupac2013.p-90"
-      ],
-      "conflictStatus": "none-recorded",
-      "priorityProfile": "p90-stereodescriptor-affix-scope-and-p9-routing"
-    },
-    {
-      "id": "P-92.1.1",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        867,
-        868
-      ],
-      "evidenceRecord": "P-92.1.1",
-      "ruleCardIds": [
-        "en.iupac2013.p-92.1.1"
-      ],
-      "conflictStatus": "none-recorded",
-      "priorityProfile": "p92-stereogenic-unit-type-inventory-and-carrier-contract"
-    },
-    {
-      "id": "P-92.1.3",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        871,
-        872
-      ],
-      "evidenceRecord": "P-92.1.3",
-      "ruleCardIds": [
-        "en.iupac2013.p-92.1.3"
-      ],
-      "conflictStatus": "none-recorded",
-      "priorityProfile": "p92-sequence-rule-inventory-hierarchy-and-routing"
-    },
-    {
-      "id": "P-92.1.6",
-      "auditStatus": "strict-verified",
-      "language": "en",
-      "sourcePdfPages": [
-        876
-      ],
-      "evidenceRecord": "P-92.1.6",
-      "ruleCardIds": [
-        "en.iupac2013.p-92.1.6"
-      ],
-      "conflictStatus": "none-recorded",
-      "priorityProfile": "p92-sequence-rule-application-policy"
     }
   ]
 }
