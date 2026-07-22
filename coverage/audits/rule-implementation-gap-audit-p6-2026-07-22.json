@@ -777,6 +777,7 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps",
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional"
       ],
       "missingTestSymbols": [],
@@ -861,6 +862,7 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps",
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_isocyano_prefix_public_slice_is_bidirectional"
       ],
       "missingTestSymbols": [],

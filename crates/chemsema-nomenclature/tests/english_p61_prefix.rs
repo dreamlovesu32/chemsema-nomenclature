@@ -91,6 +91,13 @@ fn p61_prefix_slice_boundary_is_not_whole_leaf_completion() {
 }
 
 #[test]
+fn p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps() {
+    assert!(parse_p61_prefix_name("(2-azidoethyl)benzene").is_err());
+    assert!(parse_p61_prefix_name("3-azidonaphthalene-2-sulfonic acid").is_err());
+    assert!(parse_p61_prefix_name("4-isocyanobenzoic acid").is_err());
+}
+
+#[test]
 fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
     for name in [
         "1-azido-4-isocyanatobenzene",

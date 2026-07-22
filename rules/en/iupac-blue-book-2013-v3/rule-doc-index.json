@@ -11660,16 +11660,17 @@
       "pdfPages": [
         506
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 10,
+      "resolvedStructureCandidates": 6,
+      "unresolvedStructureCandidates": 4,
       "rawExtractedPdfPages": [
         506
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 5
+      "candidateHeadingCount": 5,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.8",
@@ -11704,16 +11705,17 @@
       "pdfPages": [
         507
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 6,
+      "resolvedStructureCandidates": 4,
+      "unresolvedStructureCandidates": 2,
       "rawExtractedPdfPages": [
         507
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 3
+      "candidateHeadingCount": 3,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.10",
