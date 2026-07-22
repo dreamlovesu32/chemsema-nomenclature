@@ -198,6 +198,17 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   section `raw-suspicious`/`draft-needs-source-review`. Do not implement or promote the leaf until a
   reviewer visually checks the body page, records all candidate pages, rejects the false candidates,
   and updates the source status to `raw-verified` or `rule-ready`.
+- Current English Blue Book PDF extraction provenance is clean at the manifest, rule-doc, and strict
+  source layers as of `coverage/audits/pdf-extraction-audit-2026-07-22.json`. After changing raw
+  extraction, rule docs, or review overrides, rerun
+  `python tools/research/audit_pdf_extraction.py --strict` and
+  `python tools/research/sync_rule_docs_from_pdf_review.py`, then validate rule docs. Do not report
+  `ok=true` unless manifest suspicious records, rule-doc suspicious records, and strict suspicious
+  records are all zero.
+- Rule-doc source review is not implementation. A card with `draft-from-reviewed-source` has trusted
+  PDF pages and boundary evidence, but still needs independent rule distillation, a rule database
+  entry or explicit non-executable rationale, generated positive/negative/boundary cases, and public
+  API activation before it can contribute to evidence-v2.
 - Never use "longest extracted span" as the deciding rule for source boundaries. Long spans often
   come from later appendices, indexes, prefix tables, or duplicated section references; the true body
   rule may be shorter. The extractor may recommend a candidate, but multi-candidate extraction is

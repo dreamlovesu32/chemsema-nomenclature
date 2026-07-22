@@ -1,0 +1,16 @@
+{
+  "schema": "chemsema-nomenclature/rule-doc-source-sync/1",
+  "generatedAt": "2026-07-22",
+  "ruleDocRecords": 1098,
+  "changedRuleDocSources": 0,
+  "changedMarkdownFiles": 0,
+  "ruleDocStatusCounts": {
+    "draft-from-raw": 254,
+    "draft-from-reviewed-source": 41,
+    "strict-verified": 7,
+    "strict-verified-existing-card": 796
+  },
+  "statusChanges": {},
+  "reviewOverrideCount": 795,
+  "ruleDbOverlayRecords": 378
+}

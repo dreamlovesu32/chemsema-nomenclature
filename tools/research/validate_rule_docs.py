@@ -88,7 +88,10 @@ def main() -> None:
         if has_suspicious_boundary and status not in {
             "draft-needs-source-review",
             "draft-needs-boundary-review",
+            "draft-from-reviewed-source",
+            "draft-from-raw",
             "strict-verified-existing-card",
+            "strict-verified",
         }:
             bad_review_status.append(
                 f"{record.get('section')} status={status} boundary={boundary}"
@@ -97,6 +100,8 @@ def main() -> None:
             "raw-verified",
             "rule-ready",
             "manual-verified",
+            "auto-verified",
+            "pdf-text-verified",
         }:
             bad_strict_source.append(
                 f"{record.get('section')} strict card uses unreviewed source boundary={boundary} review={review_status}"

@@ -12,3 +12,13 @@ It deliberately separates two kinds of coverage:
 
 This avoids mechanical test explosions for long enumerations while keeping actual decision rules
 auditable. Whole-leaf Blue Book completion still requires the stricter evidence-v2 standard.
+
+## Source review overlay
+
+- `source-review-overlay.json` maps the current rule activation records to the reviewed PDF
+  provenance synchronized from `rules/en/iupac-blue-book-2013-v3/rule-docs.jsonl`.
+- The overlay is intentionally separate from the activation DB schema: it does not change executable
+  status, evidence-v2 completion, or test activation counts.
+- A rule may be source-reviewed without being implemented. Source review means the PDF pages and
+  extraction boundary are auditable; implementation still requires rule predicates, priority,
+  positive/negative/boundary cases, and public API tests.
