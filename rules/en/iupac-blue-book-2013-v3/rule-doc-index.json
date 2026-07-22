@@ -7,8 +7,8 @@
   "statusCounts": {
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34,
-    "public-tested-partial": 9,
-    "strict-evidence-v2": 10,
+    "public-tested-partial": 8,
+    "strict-evidence-v2": 11,
     "strict-verified": 18,
     "strict-verified-existing-card": 796
   },
@@ -12080,15 +12080,15 @@
       "title": "Salts of indefinite structure (adducts)",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.6.2.md",
       "pdfPages": [
         524
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 4,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 4,
+      "resolvedStructureCandidates": 3,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         524
       ],

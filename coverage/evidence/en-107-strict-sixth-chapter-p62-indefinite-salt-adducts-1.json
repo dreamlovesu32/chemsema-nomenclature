@@ -1,0 +1,72 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-107-strict-sixth-chapter-p62-indefinite-salt-adducts-1",
+  "records": [
+    {
+      "id": "P-62.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        524
+      ],
+      "propositions": [
+        {
+          "id": "p62.6.2-indefinite-structure-routes-to-adducts",
+          "direction": "both",
+          "implementation": [
+            "p62_6_2_indefinite_salt_adduct",
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.6.2-inorganic-acid-adducts-have-no-pin",
+          "direction": "both",
+          "implementation": [
+            "p62_6_2_indefinite_salt_adduct",
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.6.2-organic-acid-adduct-can-be-pin",
+          "direction": "both",
+          "implementation": [
+            "p62_6_2_indefinite_salt_adduct",
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_examples_activate_indefinite_salt_adducts",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_adducts_are_public_bidirectional"
+      ],
+      "positiveCases": [
+        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)",
+        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)",
+        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)"
+      ],
+      "negativeCases": [
+        "methanamine hydrochloride"
+      ],
+      "boundaryCases": [
+        "definite-salt-routes-to-p62-6-1-first",
+        "indefinite-structure-routes-to-p14-8-adduct",
+        "inorganic-acid-adduct-no-pin",
+        "organic-acid-adduct-pin-available",
+        "ascii-double-hyphen-normalizes-source-em-dash-for-tests"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

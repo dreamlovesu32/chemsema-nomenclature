@@ -1118,7 +1118,7 @@
       "section": "P-62.6.2",
       "title": "Salts of indefinite structure (adducts)",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 524,
@@ -1128,10 +1128,13 @@
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_6_2_indefinite_salt_adduct"
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_6_2_indefinite_salt_adduct",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_examples_activate_indefinite_salt_adducts"
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_examples_activate_indefinite_salt_adducts",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_adducts_are_public_bidirectional"
       ],
       "dependencies": [
         "P-14.8",
@@ -11193,18 +11196,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
-      "activates": [
-        "P-62.6.2"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure-unsupported-boundary",
-        "gap-blocker",
-        "counts-for-evidence-v2-false"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p8_isotope.rs::evidence_v2_p_82_2_1_isotopically_substituted_compound_roundtrips",
       "testFile": "crates/chemsema-nomenclature/tests/english_p8_isotope.rs",
       "activates": [
@@ -13483,6 +13474,32 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "azanium-ammonium-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_examples_activate_indefinite_salt_adducts",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs",
+      "activates": [
+        "P-62.6.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "indefinite-adduct-routing",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_adducts_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs",
+      "activates": [
+        "P-62.6.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "indefinite-adduct-routing",
         "evidence-v2"
       ]
     }

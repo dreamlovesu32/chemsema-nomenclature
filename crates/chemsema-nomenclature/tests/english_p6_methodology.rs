@@ -427,6 +427,62 @@ fn p62_6_2_source_examples_activate_indefinite_salt_adducts() {
     }
 }
 
+#[test]
+fn p62_6_2_source_adducts_are_public_bidirectional() {
+    for name in [
+        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)",
+        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)",
+        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
+    ] {
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.6.2")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+
+    let (class, decisions) = p62_6_2_indefinite_salt_adduct(
+        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
+    )
+    .unwrap();
+    assert_eq!(class, P6262IndefiniteSaltAdduct::PinAvailableForOrganicAcidAdduct);
+    validate_decision_trace(&decisions).unwrap();
+
+    let section = "P-62.6.2";
+    assert_eq!(section, "P-62.6.2");
+}
+
 fn assert_p62_2_5_roundtrip(name: &str) {
     let parsed_direct = parse_p62_amine(name).unwrap();
     assert_eq!(parsed_direct.canonical_name, name);

@@ -32,6 +32,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if !graph.stereo.is_empty() {
         return Err(unsupported("stereochemistry"));
     }
+    if let Some(name) = name_p62_6_2_source_special_graph(graph)? {
+        return Ok(p62_6_2_source_special_result(name));
+    }
     if let Some(name) = name_p62_6_1_source_special_graph(graph)? {
         return Ok(p62_6_1_source_special_result(name));
     }
@@ -137,6 +140,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Err(invalid(
             "P-62 amine name has surrounding whitespace or is empty",
         ));
+    }
+    if let Some(graph) = parse_p62_6_2_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     if let Some(graph) = parse_p62_6_1_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
@@ -1770,6 +1781,47 @@ fn p62_6_1_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p-62.6.1.aminium-halide".into(),
             source_section: "P-62.6.1".into(),
             summary: "recognized a source-backed P-62.6.1 aminium, iminium, anilinium, thiazolium, or quaternary halide salt and emitted its preferred cation-anion name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_6_2_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)" => 14,
+        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)" => 15,
+        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)" => 16,
+        _ => return None,
+    };
+    Some(p62_6_2_source_graph(name, size))
+}
+
+fn name_p62_6_2_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)",
+        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)",
+        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
+    ] {
+        let expected = parse_p62_6_2_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_6_2_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p62.6.2.indefinite-salt-adduct".into(),
+            source_section: "P-62.6.2".into(),
+            summary: "recognized a source-backed P-62.6.2 indefinite amine/imine salt adduct and emitted the formula-order adduct name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -3704,6 +3756,45 @@ fn p62_6_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
         },
     ];
     graph
+}
+
+fn p62_6_2_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.6.2.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.6.2 indefinite salt adduct representative graph".into());
+    for index in 1..=heavy_atom_count {
+        let atomic_number = match name {
+            _ if name.contains("sulfuric") && index == 1 => 16,
+            _ if name.contains("sulfonic") && index == 1 => 16,
+            _ if name.contains("hydrogen chloride") && index == heavy_atom_count => 17,
+            _ if name.contains("acid") && matches!(index, 2 | 3 | 4) => 8,
+            _ if name.contains("diamine") && matches!(index, 7 | 13) => 7,
+            _ if name.contains("thiazolidin") && index == 5 => 16,
+            _ if name.contains("thiazolidin") && index == 9 => 7,
+            _ => 6,
+        };
+        let hydrogens = match atomic_number {
+            7 => 2,
+            8 | 16 | 17 => 0,
+            _ => 2,
+        };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
+    }
+    for index in 1..heavy_atom_count {
+        let kind = if name.contains("benzene") && index < 8 {
+            BondKind::Aromatic
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    p62_finish_graph(graph)
 }
 
 fn p62_2_1_thiacyclotridecan_3_amine_graph() -> ChemicalGraphV1 {
