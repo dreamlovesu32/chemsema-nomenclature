@@ -362,7 +362,7 @@
       "section": "P-61.5.3",
       "title": "aci-Nitro compounds",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 505,
@@ -371,9 +371,14 @@
           "textHash": "sha256:2492488dd0cfa1d8eaea5bdcc924756df8fc26bd0265d6e318b823df8af5a34d"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::parse_p61_5_3_aci_nitro",
+        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::name_p61_5_3_aci_nitro"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_3_aci_nitro_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant"
       ],
       "dependencies": []
     },

@@ -179,6 +179,11 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::Both,
     ),
     rule(
+        "en.iupac2013.p61.5.3.azinic-acid",
+        "P-61.5.3",
+        RuleDirection::Both,
+    ),
+    rule(
         "en.iupac2013.p61.7.azido-prefix",
         "P-61.7",
         RuleDirection::Both,

@@ -10,6 +10,7 @@ pub mod heteromonocycles;
 mod isotope;
 pub mod large_heterocycles;
 pub mod orthography;
+mod p61_aci_nitro;
 mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;
 mod p61_hetero_nitro;
@@ -46,6 +47,9 @@ pub use halogen::{
 pub use isotope::{
     IsotopicNameParseResult, P8IsotopeRuleAnalysis, P8IsotopeSectionRule, name_isotopic_compound,
     p8_isotope_rule_analysis, p8_isotope_rule_for_section, parse_isotopic_name,
+};
+pub use p61_aci_nitro::{
+    P6153AciNitroParseResult, name_p61_5_3_aci_nitro, parse_p61_5_3_aci_nitro,
 };
 pub use p61_hetero_halogen::{
     P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
