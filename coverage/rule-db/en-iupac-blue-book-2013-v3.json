@@ -1023,7 +1023,7 @@
       "section": "P-62.4",
       "title": "N-Substitution of Amines and Imines by Heteroatoms",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 521,
@@ -1037,10 +1037,16 @@
         "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected",
-        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_rejects_names_senior_to_other_classes_or_outside_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_strict_evidence_v2_exercises_public_symbols"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-41",
+        "P-62.2",
+        "P-68.3.1.1.1"
+      ]
     },
     {
       "id": "P-62.5",
@@ -11176,18 +11182,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
-      "activates": [
-        "P-62.4"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure-unsupported-boundary",
-        "gap-blocker",
-        "counts-for-evidence-v2-false"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected",
       "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
       "activates": [
@@ -12750,21 +12744,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs",
-      "activates": [
-        "P-62.4"
-      ],
-      "assertionKinds": [
-        "public-structure-to-name",
-        "public-name-to-structure",
-        "negative-boundary",
-        "graph-order-invariance",
-        "senior-class-boundary",
-        "counts-for-evidence-v2-false"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
       "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine.rs",
       "activates": [
@@ -13389,6 +13368,58 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "preferred-name-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs",
+      "activates": [
+        "P-62.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "senior-class-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_rejects_names_senior_to_other_classes_or_outside_slice",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs",
+      "activates": [
+        "P-62.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "senior-class-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs",
+      "activates": [
+        "P-62.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "senior-class-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_strict_evidence_v2_exercises_public_symbols",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs",
+      "activates": [
+        "P-62.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "senior-class-boundary",
         "evidence-v2"
       ]
     }

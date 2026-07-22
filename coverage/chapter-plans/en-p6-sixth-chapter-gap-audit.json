@@ -7,8 +7,8 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 238,
-  "strictEvidenceV2Missing": 28,
+  "strictEvidenceV2Complete": 239,
+  "strictEvidenceV2Missing": 27,
   "missingAttemptRecords": 30,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
@@ -23,7 +23,7 @@
   },
   "missingByFamily": {
     "P-61": 17,
-    "P-62": 11,
+    "P-62": 10,
     "P-63": 0,
     "P-64": 0,
     "P-65": 0,
@@ -476,19 +476,23 @@
     {
       "id": "P-62.4",
       "title": "N-Substitution of Amines and Imines by Heteroatoms",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "public-api-bidirectional-passed",
       "sourcePdfPages": [
-        512
+        521,
+        522
       ],
-      "blockers": [
-        "Requires heteroatom N-substituent grammar and valence validation.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-104-strict-sixth-chapter-p62-n-heteroatom-substitution-1.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_rejects_names_senior_to_other_classes_or_outside_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_strict_evidence_v2_exercises_public_symbols"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected"
+      "notes": "Promoted with source N-hydroxy/N-methoxy examples, generated S/Se/Te analogues, and senior-class displacement negatives."
     },
     {
       "id": "P-62.5",

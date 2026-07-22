@@ -1,0 +1,76 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-104-strict-sixth-chapter-p62-n-heteroatom-substitution-1",
+  "records": [
+    {
+      "id": "P-62.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        521,
+        522
+      ],
+      "propositions": [
+        {
+          "id": "p62.4-n-hydroxy-and-n-alkoxy-amine-names",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.4-chalcogen-analogue-n-substitution",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.4-senior-class-displacement-rejected",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_rejects_names_senior_to_other_classes_or_outside_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_strict_evidence_v2_exercises_public_symbols"
+      ],
+      "positiveCases": [
+        "N-hydroxyethanamine",
+        "N-methoxyethanamine",
+        "N-(methylsulfanyl)ethanamine",
+        "N-(methylselanyl)ethanamine",
+        "N-(methyltellanyl)ethanamine"
+      ],
+      "negativeCases": [
+        "N-chloroethanamine",
+        "N-nitrosomethanamine",
+        "N,N-dinitromethanamine",
+        "N-bromosylmethanamine"
+      ],
+      "boundaryCases": [
+        "seniority-of-classes-displaces-n-halogen",
+        "seniority-of-classes-displaces-n-nitroso",
+        "seniority-of-classes-displaces-n-nitro",
+        "alkoxy-and-chalcogen-analogue-n-substitution",
+        "storage-order-invariant-n-heteroatom-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

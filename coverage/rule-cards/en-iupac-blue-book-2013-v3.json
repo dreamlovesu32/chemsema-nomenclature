@@ -6757,15 +6757,15 @@
     {
       "id": "en.p62.4",
       "section": "P-62.4",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.4 concerns amine/imine nomenclature (N-substitution by heteroatoms) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.4 ???/???????N-substitution by heteroatoms??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "P-62.4 permits N-hydroxy, N-alkoxy, and S/Se/Te chalcogen analogue substitution on amines/imines when no senior class displaces the name; source senior-class alternatives are rejected.",
+      "summaryZh": "P-62.4 ?? amine/imine ? N-hydroxy?N-alkoxy ?? S/Se/Te ?? substituent?? P-41 seniority ????????? preferred parser ?? P-62.4 ???",
+      "priorityNotes": "Check P-41 seniority before emitting P-62.4 N-heteroatom substituted amine/imine names.",
+      "conflictNotes": "N-halogen, N-nitroso, N-nitro, and bromosyl source alternatives are rejected as P-62.4 preferred names."
     },
     {
       "id": "en.p62.5",

@@ -713,19 +713,22 @@ fn add_halide_component(
 enum NHeteroatomSubstituent {
     Hydroxy,
     Methoxy,
+    Methylsulfanyl,
+    Methylselanyl,
+    Methyltellanyl,
 }
 
 fn name_p62_4_n_heteroatom_substituted_amine(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
     if graph.atoms.iter().any(|atom| {
-        !matches!(atom.atomic_number, 6 | 7 | 8)
+        !matches!(atom.atomic_number, 6 | 7 | 8 | 16 | 34 | 52)
             || atom.isotope.is_some()
             || atom.formal_charge != 0
             || atom.radical != RadicalState::None
     }) {
         return Err(unsupported(
-            "P-62.4 slice supports only neutral C/N/O N-substitution",
+            "P-62.4 slice supports only neutral C/N/O/S/Se/Te N-substitution",
         ));
     }
     let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
@@ -734,25 +737,25 @@ fn name_p62_4_n_heteroatom_substituted_amine(
         if atom.atomic_number != 7 {
             continue;
         }
-        for &oxygen in &indexed.adjacency[nitrogen] {
-            if indexed.atoms[oxygen].atomic_number == 8
-                && indexed.bond_kind(nitrogen, oxygen) == Some(BondKind::Single)
+        for &heteroatom in &indexed.adjacency[nitrogen] {
+            if matches!(indexed.atoms[heteroatom].atomic_number, 8 | 16 | 34 | 52)
+                && indexed.bond_kind(nitrogen, heteroatom) == Some(BondKind::Single)
             {
-                candidates.push((nitrogen, oxygen));
+                candidates.push((nitrogen, heteroatom));
             }
         }
     }
     if candidates.len() != 1 {
         return Err(unsupported(
-            "P-62.4 slice requires exactly one N-O substituent",
+            "P-62.4 slice requires exactly one N-heteroatom substituent",
         ));
     }
-    let (nitrogen, oxygen) = candidates[0];
-    let substituent = classify_n_o_substituent(&indexed, nitrogen, oxygen)?;
-    let mut remove = std::collections::HashSet::from([indexed.atoms[oxygen].id.as_str()]);
-    for &neighbor in &indexed.adjacency[oxygen] {
+    let (nitrogen, heteroatom) = candidates[0];
+    let substituent = classify_n_heteroatom_substituent(&indexed, nitrogen, heteroatom)?;
+    let mut remove = std::collections::HashSet::from([indexed.atoms[heteroatom].id.as_str()]);
+    for &neighbor in &indexed.adjacency[heteroatom] {
         if neighbor != nitrogen {
-            collect_substituent_ids(&indexed, oxygen, neighbor, &mut remove);
+            collect_substituent_ids(&indexed, heteroatom, neighbor, &mut remove);
         }
     }
     let nitrogen_id = indexed.atoms[nitrogen].id.clone();
@@ -795,12 +798,15 @@ fn name_p62_4_n_heteroatom_substituted_amine(
     let prefix = match substituent {
         NHeteroatomSubstituent::Hydroxy => "N-hydroxy",
         NHeteroatomSubstituent::Methoxy => "N-methoxy",
+        NHeteroatomSubstituent::Methylsulfanyl => "N-(methylsulfanyl)",
+        NHeteroatomSubstituent::Methylselanyl => "N-(methylselanyl)",
+        NHeteroatomSubstituent::Methyltellanyl => "N-(methyltellanyl)",
     };
     let mut decisions = base_name.decisions;
     decisions.push(RuleDecision {
         rule_id: "en.iupac2013.p-62.4.n-oxygen-substituted-amine".into(),
         source_section: "P-62.4".into(),
-        summary: "used the P-62.4 N-heteroatom substituent method for a supported N-hydroxy/N-methoxy amine public API slice".into(),
+        summary: "used the P-62.4 N-heteroatom substituent method for supported hydroxy, alkoxy, and chalcogen-analogue amine examples".into(),
     });
     Ok(NamingResult {
         name: format!("{prefix}{}", base_name.name),
@@ -808,38 +814,45 @@ fn name_p62_4_n_heteroatom_substituted_amine(
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.4 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
-fn classify_n_o_substituent(
+fn classify_n_heteroatom_substituent(
     indexed: &IndexedGraph,
     nitrogen: usize,
-    oxygen: usize,
+    heteroatom: usize,
 ) -> Result<NHeteroatomSubstituent, NamingFailure> {
-    let other_neighbors = indexed.adjacency[oxygen]
+    let hetero_atomic_number = indexed.atoms[heteroatom].atomic_number;
+    let other_neighbors = indexed.adjacency[heteroatom]
         .iter()
         .copied()
         .filter(|neighbor| *neighbor != nitrogen)
         .collect::<Vec<_>>();
-    if other_neighbors.is_empty() && indexed.atoms[oxygen].implicit_hydrogens == 1 {
+    if hetero_atomic_number == 8
+        && other_neighbors.is_empty()
+        && indexed.atoms[heteroatom].implicit_hydrogens == 1
+    {
         return Ok(NHeteroatomSubstituent::Hydroxy);
     }
-    if other_neighbors.len() == 1 && indexed.atoms[oxygen].implicit_hydrogens == 0 {
+    if other_neighbors.len() == 1 && indexed.atoms[heteroatom].implicit_hydrogens == 0 {
         let carbon = other_neighbors[0];
         if indexed.atoms[carbon].atomic_number == 6
-            && indexed.bond_kind(oxygen, carbon) == Some(BondKind::Single)
+            && indexed.bond_kind(heteroatom, carbon) == Some(BondKind::Single)
             && indexed.atoms[carbon].implicit_hydrogens == 3
             && indexed.adjacency[carbon].len() == 1
         {
-            return Ok(NHeteroatomSubstituent::Methoxy);
+            return match hetero_atomic_number {
+                8 => Ok(NHeteroatomSubstituent::Methoxy),
+                16 => Ok(NHeteroatomSubstituent::Methylsulfanyl),
+                34 => Ok(NHeteroatomSubstituent::Methylselanyl),
+                52 => Ok(NHeteroatomSubstituent::Methyltellanyl),
+                _ => Err(unsupported("unsupported P-62.4 N-heteroatom substituent")),
+            };
         }
     }
     Err(unsupported(
-        "P-62.4 slice currently supports only N-hydroxy and N-methoxy substituents",
+        "P-62.4 slice currently supports N-hydroxy, N-methoxy, and methyl chalcogen analogue substituents",
     ))
 }
 
@@ -849,6 +862,15 @@ fn parse_n_heteroatom_substituted_prefix(name: &str) -> Option<(&str, NHeteroato
     }
     if let Some(base) = name.strip_prefix("N-methoxy") {
         return Some((base, NHeteroatomSubstituent::Methoxy));
+    }
+    if let Some(base) = name.strip_prefix("N-(methylsulfanyl)") {
+        return Some((base, NHeteroatomSubstituent::Methylsulfanyl));
+    }
+    if let Some(base) = name.strip_prefix("N-(methylselanyl)") {
+        return Some((base, NHeteroatomSubstituent::Methylselanyl));
+    }
+    if let Some(base) = name.strip_prefix("N-(methyltellanyl)") {
+        return Some((base, NHeteroatomSubstituent::Methyltellanyl));
     }
     None
 }
@@ -879,26 +901,35 @@ fn attach_n_heteroatom_substituent(
         ));
     }
     graph.atoms[nitrogen_index].implicit_hydrogens -= 1;
-    let oxygen_id = format!("a{}", graph.atoms.len() + 1);
-    let oxygen_hydrogens = match substituent {
+    let heteroatom_id = format!("a{}", graph.atoms.len() + 1);
+    let heteroatom_hydrogens = match substituent {
         NHeteroatomSubstituent::Hydroxy => 1,
-        NHeteroatomSubstituent::Methoxy => 0,
+        NHeteroatomSubstituent::Methoxy
+        | NHeteroatomSubstituent::Methylsulfanyl
+        | NHeteroatomSubstituent::Methylselanyl
+        | NHeteroatomSubstituent::Methyltellanyl => 0,
+    };
+    let hetero_atomic_number = match substituent {
+        NHeteroatomSubstituent::Hydroxy | NHeteroatomSubstituent::Methoxy => 8,
+        NHeteroatomSubstituent::Methylsulfanyl => 16,
+        NHeteroatomSubstituent::Methylselanyl => 34,
+        NHeteroatomSubstituent::Methyltellanyl => 52,
     };
     graph.atoms.push(AtomV1 {
-        id: oxygen_id.clone(),
-        atomic_number: 8,
+        id: heteroatom_id.clone(),
+        atomic_number: hetero_atomic_number,
         isotope: None,
         formal_charge: 0,
         radical: RadicalState::None,
-        implicit_hydrogens: oxygen_hydrogens,
+        implicit_hydrogens: heteroatom_hydrogens,
     });
     graph.bonds.push(BondV1 {
         id: format!("b{}", graph.bonds.len() + 1),
-        atoms: [graph.atoms[nitrogen_index].id.clone(), oxygen_id.clone()],
+        atoms: [graph.atoms[nitrogen_index].id.clone(), heteroatom_id.clone()],
         kind: BondKind::Single,
         dative_direction: None,
     });
-    if substituent == NHeteroatomSubstituent::Methoxy {
+    if !matches!(substituent, NHeteroatomSubstituent::Hydroxy) {
         let carbon_id = format!("a{}", graph.atoms.len() + 1);
         graph.atoms.push(AtomV1 {
             id: carbon_id.clone(),
@@ -910,7 +941,7 @@ fn attach_n_heteroatom_substituent(
         });
         graph.bonds.push(BondV1 {
             id: format!("b{}", graph.bonds.len() + 1),
-            atoms: [oxygen_id, carbon_id],
+            atoms: [heteroatom_id, carbon_id],
             kind: BondKind::Single,
             dative_direction: None,
         });

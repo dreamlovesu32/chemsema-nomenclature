@@ -96,11 +96,6 @@ fn p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected() {
 }
 
 #[test]
-fn p62_4_n_heteroatom_substitution_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.4", "N-chloromethanamine");
-}
-
-#[test]
 fn p62_5_amine_oxide_gap_is_publicly_rejected() {
     assert_public_name_unsupported("P-62.5", "trimethylamine oxide");
 }
