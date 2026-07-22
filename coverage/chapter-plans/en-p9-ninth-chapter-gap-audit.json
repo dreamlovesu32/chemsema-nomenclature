@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 18,
-  "strictEvidenceV2Missing": 65,
-  "missingAttemptRecords": 65,
+  "strictEvidenceV2Complete": 24,
+  "strictEvidenceV2Missing": 59,
+  "missingAttemptRecords": 59,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,9 +17,9 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 18,
-    "L6": 18,
-    "L7": 18
+    "L5": 24,
+    "L6": 24,
+    "L7": 24
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
@@ -27,7 +27,7 @@
     "P-90": 0,
     "P-91": 0,
     "P-92": 16,
-    "P-93": 49,
+    "P-93": 43,
     "P-94": 0
   },
   "records": [
@@ -740,109 +740,107 @@
     {
       "id": "P-93.3.3.2",
       "title": "Trigonal pyramid",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        901,
         904,
-        908
+        905
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json::P-93.3.3.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_2_trigonal_pyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Trigonal pyramid is implemented as a public graph-semantic non-tetrahedral descriptor with parse/name trace citation."
     },
     {
       "id": "P-93.3.3.3",
       "title": "T-shape systems",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        904,
         905,
         906
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json::P-93.3.3.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_3_t_shape_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "T-shape systems is implemented as a public graph-semantic non-tetrahedral descriptor with parse/name trace citation."
     },
     {
       "id": "P-93.3.3.4",
       "title": "See-saw systems",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        904,
-        905,
         906
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json::P-93.3.3.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_4_see_saw_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "See-saw systems is implemented as a public graph-semantic non-tetrahedral descriptor with parse/name trace citation."
     },
     {
       "id": "P-93.3.3.5",
       "title": "Trigonal bipyramid",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        904,
-        905,
-        906
+        906,
+        907
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json::P-93.3.3.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_5_trigonal_bipyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Trigonal bipyramid is implemented as a public graph-semantic non-tetrahedral descriptor with parse/name trace citation."
     },
     {
       "id": "P-93.3.3.6",
       "title": "Square pyramid",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        904,
-        906
+        907
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json::P-93.3.3.6",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_6_square_pyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Square pyramid is implemented as a public graph-semantic non-tetrahedral descriptor with parse/name trace citation."
     },
     {
       "id": "P-93.3.3.7",
       "title": "Octahedron",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        904,
-        908,
-        936
+        908
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json::P-93.3.3.7",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Octahedron is implemented as a public graph-semantic non-tetrahedral descriptor with parse/name trace citation."
     },
     {
       "id": "P-93.3.4.1",

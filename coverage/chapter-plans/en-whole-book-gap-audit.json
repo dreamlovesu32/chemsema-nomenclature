@@ -16,8 +16,8 @@
     "emptyExampleJson": []
   },
   "phase1SourceLocation": 1098,
-  "strictEvidenceV2Complete": 852,
-  "strictEvidenceV2Missing": 246,
+  "strictEvidenceV2Complete": 858,
+  "strictEvidenceV2Missing": 240,
   "strictAttemptRecords": 302,
   "nonCompletionPublicFixtureAnchors": 237,
   "unaccountedAfterThisAudit": [],
@@ -29,9 +29,9 @@
     "L2-rule-digested": 1098,
     "L3-case-designed": 1098,
     "L4-rule-modeled": 1098,
-    "L5-structure-to-name": 97,
-    "L6-name-to-structure": 144,
-    "L7-roundtrip-verified": 97
+    "L5-structure-to-name": 103,
+    "L6-name-to-structure": 150,
+    "L7-roundtrip-verified": 103
   },
   "chapterRecords": [
     {
@@ -242,8 +242,8 @@
       "phase1": 83,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 18,
-      "strictEvidenceV2Missing": 65,
+      "strictEvidenceV2Complete": 24,
+      "strictEvidenceV2Missing": 59,
       "strictAttemptRecords": 70,
       "nonCompletionPublicFixtureAnchors": 36,
       "unaccountedAfterThisAudit": 0,
@@ -253,9 +253,9 @@
         "L2": 83,
         "L3": 83,
         "L4": 83,
-        "L5": 18,
-        "L6": 18,
-        "L7": 18
+        "L5": 24,
+        "L6": 24,
+        "L7": 24
       },
       "nextAction": "continue strict P-92/P-93 completion; executable-core rules exist for additional P-92 leaves but only public graph-semantic leaves are counted here"
     },

@@ -6966,6 +6966,198 @@
       ]
     },
     {
+      "id": "P-93.3.3.2",
+      "ruleId": "en.iupac2013.p-93.3.3.2",
+      "chapter": "P-9",
+      "section": "P-93.3.3.2",
+      "title": "Trigonal pyramid",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 904,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.2-extended-polyhedral-graph-semantics"
+        },
+        {
+          "page": 905,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.2-extended-polyhedral-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_2_trigonal_pyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-93.3.3.1"
+      ]
+    },
+    {
+      "id": "P-93.3.3.3",
+      "ruleId": "en.iupac2013.p-93.3.3.3",
+      "chapter": "P-9",
+      "section": "P-93.3.3.3",
+      "title": "T-shape systems",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 905,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.3-extended-polyhedral-graph-semantics"
+        },
+        {
+          "page": 906,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.3-extended-polyhedral-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_3_t_shape_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-93.3.3.1"
+      ]
+    },
+    {
+      "id": "P-93.3.3.4",
+      "ruleId": "en.iupac2013.p-93.3.3.4",
+      "chapter": "P-9",
+      "section": "P-93.3.3.4",
+      "title": "See-saw systems",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 906,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.4-extended-polyhedral-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_4_see_saw_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-93.3.3.1"
+      ]
+    },
+    {
+      "id": "P-93.3.3.5",
+      "ruleId": "en.iupac2013.p-93.3.3.5",
+      "chapter": "P-9",
+      "section": "P-93.3.3.5",
+      "title": "Trigonal bipyramid",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 906,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.5-extended-polyhedral-graph-semantics"
+        },
+        {
+          "page": 907,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.5-extended-polyhedral-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_5_trigonal_bipyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-93.3.3.1"
+      ]
+    },
+    {
+      "id": "P-93.3.3.6",
+      "ruleId": "en.iupac2013.p-93.3.3.6",
+      "chapter": "P-9",
+      "section": "P-93.3.3.6",
+      "title": "Square pyramid",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 907,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.6-extended-polyhedral-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_6_square_pyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-93.3.3.1"
+      ]
+    },
+    {
+      "id": "P-93.3.3.7",
+      "ruleId": "en.iupac2013.p-93.3.3.7",
+      "chapter": "P-9",
+      "section": "P-93.3.3.7",
+      "title": "Octahedron",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 908,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.3.3.7-extended-polyhedral-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3",
+        "P-93.3.3.1"
+      ]
+    },
+    {
       "id": "P-94.1",
       "ruleId": "en.iupac2013.p-94.1",
       "chapter": "P-9",
@@ -8471,6 +8663,84 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "graph-semantic-stereo",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_2_trigonal_pyramid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_3_t_shape_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_4_see_saw_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.4"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_5_trigonal_bipyramid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_6_square_pyramid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.3.3.7"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "extended-stereo-carrier",
         "evidence-v2"
       ]
     }

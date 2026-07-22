@@ -11341,6 +11341,84 @@
       "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
     },
     {
+      "id": "en.p93.3.3.2",
+      "section": "P-93.3.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Trigonal pyramid stereochemistry is represented by a typed non-tetrahedral extended stereo carrier and exact descriptor trace.",
+      "summaryZh": "??????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor classification follows P-93.3 polyhedral geometry after P-91 descriptor parsing.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.3.3.3",
+      "section": "P-93.3.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "T-shape systems stereochemistry is represented by a typed non-tetrahedral extended stereo carrier and exact descriptor trace.",
+      "summaryZh": "??????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor classification follows P-93.3 polyhedral geometry after P-91 descriptor parsing.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.3.3.4",
+      "section": "P-93.3.3.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "See-saw systems stereochemistry is represented by a typed non-tetrahedral extended stereo carrier and exact descriptor trace.",
+      "summaryZh": "??????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor classification follows P-93.3 polyhedral geometry after P-91 descriptor parsing.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.3.3.5",
+      "section": "P-93.3.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Trigonal bipyramid stereochemistry is represented by a typed non-tetrahedral extended stereo carrier and exact descriptor trace.",
+      "summaryZh": "??????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor classification follows P-93.3 polyhedral geometry after P-91 descriptor parsing.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.3.3.6",
+      "section": "P-93.3.3.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Square pyramid stereochemistry is represented by a typed non-tetrahedral extended stereo carrier and exact descriptor trace.",
+      "summaryZh": "??????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor classification follows P-93.3 polyhedral geometry after P-91 descriptor parsing.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.3.3.7",
+      "section": "P-93.3.3.7",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Octahedron stereochemistry is represented by a typed non-tetrahedral extended stereo carrier and exact descriptor trace.",
+      "summaryZh": "??????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor classification follows P-93.3 polyhedral geometry after P-91 descriptor parsing.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
       "id": "en.iupac2013.p-94.1",
       "section": "P-94.1",
       "status": "strict-verified",

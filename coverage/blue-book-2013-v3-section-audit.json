@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 877,
+    "legacyCompletedClaims": 883,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12568,6 +12568,93 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "ambo"
+    },
+    {
+      "id": "P-93.3.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        904,
+        905
+      ],
+      "evidenceRecord": "P-93.3.3.2",
+      "ruleCardIds": [
+        "en.p93.3.3.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nontetrahedral-trigonal-pyramid"
+    },
+    {
+      "id": "P-93.3.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        905,
+        906
+      ],
+      "evidenceRecord": "P-93.3.3.3",
+      "ruleCardIds": [
+        "en.p93.3.3.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nontetrahedral-t-shape"
+    },
+    {
+      "id": "P-93.3.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        906
+      ],
+      "evidenceRecord": "P-93.3.3.4",
+      "ruleCardIds": [
+        "en.p93.3.3.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nontetrahedral-see-saw"
+    },
+    {
+      "id": "P-93.3.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        906,
+        907
+      ],
+      "evidenceRecord": "P-93.3.3.5",
+      "ruleCardIds": [
+        "en.p93.3.3.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nontetrahedral-trigonal-bipyramid"
+    },
+    {
+      "id": "P-93.3.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        907
+      ],
+      "evidenceRecord": "P-93.3.3.6",
+      "ruleCardIds": [
+        "en.p93.3.3.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nontetrahedral-square-pyramid"
+    },
+    {
+      "id": "P-93.3.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        908
+      ],
+      "evidenceRecord": "P-93.3.3.7",
+      "ruleCardIds": [
+        "en.p93.3.3.7"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nontetrahedral-octahedral"
     },
     {
       "id": "P-94.1",

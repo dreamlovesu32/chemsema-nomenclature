@@ -5356,6 +5356,42 @@
       "note": "The ambo- prefix is parsed and rendered as a graph-level ambo assumption and is rejected when combined with another stereochemical front prefix."
     },
     {
+      "id": "P-93.3.3.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Trigonal pyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "T-shape systems stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "See-saw systems stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Trigonal bipyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Square pyramid stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
+      "id": "P-93.3.3.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Octahedron stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
+    },
+    {
       "id": "P-94.1",
       "structureToName": "verified",
       "nameToStructure": "verified",

@@ -32,10 +32,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 852/1098 (77.596%) after the Chapter P-9 P-90 scope,
+- Current strict English evidence-v2 progress is 858/1098 (78.142%) after the Chapter P-9 P-90 scope,
   P-91.2.2 omission, P-91.3 descriptor-placement, P-92.1.1 stereogenic-unit, P-92.1.3 sequence-rule,
   P-92.1.6 sequence-rule-application, P-92.2.1.1 saturated Rule 1a, and P-93.1.1-P-93.1.4
-  absolute/relative/racemate/ambo passes. Historical completed claims still pending strict revalidation: 25/877 legacy
+  absolute/relative/racemate/ambo passes. Historical completed claims still pending strict revalidation: 25/883 legacy
   completion claims. Do not report older larger inventory counts as implemented coverage.
 - Chapter P-6 is 215/266 strict evidence-v2 complete. Its remaining 51 strict gaps are tracked in
   `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; the P-64/P-65/P-66 gap slice has
@@ -55,9 +55,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `coverage/evidence/en-061-strict-eighth-chapter-completion-29.json`. The separate maturity report
   still lists P-8 L5/L6/L7 fixture-anchor signal as 0/37 because fixture-anchor ledgers are not the
   strict evidence-v2 completion ledger.
-- Chapter P-9 is 18/83 strict evidence-v2 complete and L5/L6/L7 = 18/83. The completed strict leaves
+- Chapter P-9 is 24/83 strict evidence-v2 complete and L5/L6/L7 = 24/83. The completed strict leaves
   are P-90, P-91.1, P-91.2.1, P-91.2.2, P-91.3, P-92.1.1, P-92.1.3, P-92.1.6, P-94.1, P-94.2.1,
   P-92.2.1.1, P-93.1.1, P-93.1.2, P-93.1.3, P-93.1.4, P-94.2.2, P-94.3.1, and P-94.3.2, recorded in
+  `coverage/evidence/en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6.json`,
   `coverage/evidence/en-069-strict-ninth-chapter-p92-p93-core-5.json`,
   `coverage/evidence/en-068-strict-ninth-chapter-p92-sequence-rule-core-2.json`,
   `coverage/evidence/en-067-strict-ninth-chapter-p92-stereogenic-units-1.json`,
@@ -73,7 +74,7 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   hierarchy, P-92.1.6 sequence-rule application policy, conformation as a graph semantic state, torsion carriers,
   trigonal phantom lone-pair and duplicate-atom carriers, eclipsed/staggered/gauche/skew/bisecting/
   eclipsing/s-cis/s-trans descriptors, and alicyclic chair/boat/twist/envelope/half-chair/crown/tub/
-  in-out descriptors. P-92.1.2, P-92.1.4.*, P-92.1.5, P-92.2.1.2, P-92.2.1.3, P-92.2.2, P-92.3, P-92.4.*, P-92.5.*, P-92.6, and P-93.0/P-93.2.*-P-93.6 remain strict gaps; P-93.1.1-P-93.1.4 are now strict. All 83 configuration and
+  in-out descriptors. P-92.1.2, P-92.1.4.*, P-92.1.5, P-92.2.1.2, P-92.2.1.3, P-92.2.2, P-92.3, P-92.4.*, P-92.5.*, P-92.6, and P-93.0/P-93.2.*-P-93.6 remain strict gaps; P-93.1.1-P-93.1.4 and P-93.3.3.2-P-93.3.3.7 are now strict. All 83 configuration and
   conformation leaves are represented in
   `coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json`, with the aggregated progress map
   in `coverage/chapter-plans/en-p9-ninth-chapter-gap-audit.json`. Its 36 public fixture anchors are

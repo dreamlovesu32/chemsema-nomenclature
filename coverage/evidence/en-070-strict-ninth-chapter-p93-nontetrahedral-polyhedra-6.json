@@ -1,0 +1,249 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-070-strict-ninth-chapter-p93-nontetrahedral-polyhedra-6",
+  "records": [
+    {
+      "id": "P-93.3.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        904,
+        905
+      ],
+      "propositions": [
+        {
+          "id": "p_93_3_3_2.extended-polyhedral-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_2_trigonal_pyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.3.3.2-tp-descriptor-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.3.3.2-descriptor-stays-in-nontetrahedral-center-class-not-conformation-or-fixture"
+      ],
+      "boundaryCases": [
+        "p-93.3.3.2-parse-and-name-traces-cite-the-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.3.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        905,
+        906
+      ],
+      "propositions": [
+        {
+          "id": "p_93_3_3_3.extended-polyhedral-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_3_t_shape_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.3.3.3-tshape-descriptor-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.3.3.3-descriptor-stays-in-nontetrahedral-center-class-not-conformation-or-fixture"
+      ],
+      "boundaryCases": [
+        "p-93.3.3.3-parse-and-name-traces-cite-the-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.3.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        906
+      ],
+      "propositions": [
+        {
+          "id": "p_93_3_3_4.extended-polyhedral-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_4_see_saw_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.3.3.4-seesaw-descriptor-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.3.3.4-descriptor-stays-in-nontetrahedral-center-class-not-conformation-or-fixture"
+      ],
+      "boundaryCases": [
+        "p-93.3.3.4-parse-and-name-traces-cite-the-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.3.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        906,
+        907
+      ],
+      "propositions": [
+        {
+          "id": "p_93_3_3_5.extended-polyhedral-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_5_trigonal_bipyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.3.3.5-tbpy-descriptor-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.3.3.5-descriptor-stays-in-nontetrahedral-center-class-not-conformation-or-fixture"
+      ],
+      "boundaryCases": [
+        "p-93.3.3.5-parse-and-name-traces-cite-the-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.3.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        907
+      ],
+      "propositions": [
+        {
+          "id": "p_93_3_3_6.extended-polyhedral-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_6_square_pyramid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.3.3.6-spy-descriptor-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.3.3.6-descriptor-stays-in-nontetrahedral-center-class-not-conformation-or-fixture"
+      ],
+      "boundaryCases": [
+        "p-93.3.3.6-parse-and-name-traces-cite-the-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.3.3.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        908
+      ],
+      "propositions": [
+        {
+          "id": "p_93_3_3_7.extended-polyhedral-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.3.3.7-oc-descriptor-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.3.3.7-descriptor-stays-in-nontetrahedral-center-class-not-conformation-or-fixture"
+      ],
+      "boundaryCases": [
+        "p-93.3.3.7-parse-and-name-traces-cite-the-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

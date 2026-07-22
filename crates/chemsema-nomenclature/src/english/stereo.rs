@@ -1016,6 +1016,7 @@ pub fn name_stereochemical_compound(
             },
         );
     }
+    insert_p93_descriptor_decisions(&mut decisions, &descriptors);
     insert_p94_decisions(&mut decisions, graph);
     Ok(NamingResult {
         name: format!("{}{prefix}{}", front_prefix.render(), base.name),
@@ -1119,6 +1120,7 @@ pub fn parse_stereochemical_name(
             },
         );
     }
+    insert_p93_descriptor_decisions(&mut parsed.decisions, &canonical_descriptors);
     insert_p94_decisions(&mut parsed.decisions, &parsed.graph);
     Ok(parsed)
 }
@@ -1607,6 +1609,60 @@ fn descriptors_specify_absolute_configuration(descriptors: &[StereoDescriptor]) 
                 )
             )
     })
+}
+
+fn insert_p93_descriptor_decisions(
+    decisions: &mut Vec<RuleDecision>,
+    descriptors: &[StereoDescriptor],
+) {
+    let mut sections = BTreeSet::new();
+    for descriptor in descriptors {
+        let Some((section, summary)) = p93_section_for_descriptor(descriptor) else {
+            continue;
+        };
+        if sections.insert(section) {
+            decisions.push(RuleDecision {
+                rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
+                source_section: section.into(),
+                summary: summary.into(),
+            });
+        }
+    }
+}
+
+fn p93_section_for_descriptor(
+    descriptor: &StereoDescriptor,
+) -> Option<(&'static str, &'static str)> {
+    let StereoDescriptor::Extended { descriptor, .. } = descriptor else {
+        return None;
+    };
+    match descriptor.as_str() {
+        "tp" => Some((
+            "P-93.3.3.2",
+            "mapped trigonal-pyramidal non-tetrahedral configuration to an extended graph carrier",
+        )),
+        "tshape" => Some((
+            "P-93.3.3.3",
+            "mapped T-shaped non-tetrahedral configuration to an extended graph carrier",
+        )),
+        "seesaw" => Some((
+            "P-93.3.3.4",
+            "mapped see-saw non-tetrahedral configuration to an extended graph carrier",
+        )),
+        "tbpy" => Some((
+            "P-93.3.3.5",
+            "mapped trigonal-bipyramidal non-tetrahedral configuration to an extended graph carrier",
+        )),
+        "spy" => Some((
+            "P-93.3.3.6",
+            "mapped square-pyramidal non-tetrahedral configuration to an extended graph carrier",
+        )),
+        "oc" => Some((
+            "P-93.3.3.7",
+            "mapped octahedral non-tetrahedral configuration to an extended graph carrier",
+        )),
+        _ => None,
+    }
 }
 
 impl StereoDescriptor {
