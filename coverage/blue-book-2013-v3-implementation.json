@@ -5336,6 +5336,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Chapter P-9 scope/introduction is implemented as explicit P-9 stereodescriptor routing plus public stereodescriptor-affixed name parsing and canonical rendering. Evidence-v2: en-066-strict-ninth-chapter-p90-scope-1."
+    },
+    {
+      "id": "P-92.1.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereogenic unit types are implemented as a typed P-92.1.1 inventory with graph carrier mappings and representative public ChemicalGraphV1 roundtrips for chirality-center, cis/trans double-bond, and enantiomorphic-double-bond carrier paths. Evidence-v2: en-067-strict-ninth-chapter-p92-stereogenic-units-1."
     }
   ]
 }

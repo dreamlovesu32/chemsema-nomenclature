@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 869,
+    "legacyCompletedClaims": 870,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12522,6 +12522,21 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p90-stereodescriptor-affix-scope-and-p9-routing"
+    },
+    {
+      "id": "P-92.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        867,
+        868
+      ],
+      "evidenceRecord": "P-92.1.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-92.1.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p92-stereogenic-unit-type-inventory-and-carrier-contract"
     }
   ]
 }

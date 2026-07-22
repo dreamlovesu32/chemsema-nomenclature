@@ -534,6 +534,72 @@ pub fn p_91_3_descriptor_placement(
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P9211StereogenicUnitKind {
+    ChiralityCenter,
+    ChiralityAxis,
+    ChiralityPlane,
+    PseudoasymmetricCenter,
+    PseudoasymmetricAxis,
+    PseudoasymmetricPlane,
+    CisTransDoubleBond,
+    EnantiomorphicDoubleBond,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9211StereogenicUnitDefinition {
+    pub kind: P9211StereogenicUnitKind,
+    pub descriptor_family: &'static [&'static str],
+    pub graph_carrier: &'static str,
+}
+
+const P9211_STEREOGENIC_UNIT_DEFINITIONS: &[P9211StereogenicUnitDefinition] = &[
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::ChiralityCenter,
+        descriptor_family: &["R", "S"],
+        graph_carrier: "StereoElementV1::Tetrahedral",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::ChiralityAxis,
+        descriptor_family: &["M", "P", "Ra", "Sa"],
+        graph_carrier: "StereoElementV1::Extended",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::ChiralityPlane,
+        descriptor_family: &["M", "P", "Rp", "Sp"],
+        graph_carrier: "StereoElementV1::Extended",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::PseudoasymmetricCenter,
+        descriptor_family: &["r", "s"],
+        graph_carrier: "StereoElementV1::Tetrahedral",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::PseudoasymmetricAxis,
+        descriptor_family: &["m", "p", "ra", "sa"],
+        graph_carrier: "StereoElementV1::Extended",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::PseudoasymmetricPlane,
+        descriptor_family: &["m", "p", "rp", "sp"],
+        graph_carrier: "StereoElementV1::Extended",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::CisTransDoubleBond,
+        descriptor_family: &["E", "Z"],
+        graph_carrier: "StereoElementV1::DoubleBond",
+    },
+    P9211StereogenicUnitDefinition {
+        kind: P9211StereogenicUnitKind::EnantiomorphicDoubleBond,
+        descriptor_family: &["seqCis", "seqTrans"],
+        graph_carrier: "StereoElementV1::Extended",
+    },
+];
+
+pub fn p_92_1_1_stereogenic_unit_definitions() -> &'static [P9211StereogenicUnitDefinition] {
+    P9211_STEREOGENIC_UNIT_DEFINITIONS
+}
+
 pub fn p9_stereo_rule_for_section(section: &str) -> Result<P9StereoSectionRule, NamingFailure> {
     Ok(p9_stereo_rule_analysis(section)?.rule)
 }

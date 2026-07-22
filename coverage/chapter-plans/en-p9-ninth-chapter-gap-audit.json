@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 10,
-  "strictEvidenceV2Missing": 73,
-  "missingAttemptRecords": 73,
+  "strictEvidenceV2Complete": 11,
+  "strictEvidenceV2Missing": 72,
+  "missingAttemptRecords": 72,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,16 +17,16 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 10,
-    "L6": 10,
-    "L7": 10
+    "L5": 11,
+    "L6": 11,
+    "L7": 11
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
   "missingByFamily": {
     "P-90": 0,
     "P-91": 0,
-    "P-92": 20,
+    "P-92": 19,
     "P-93": 53,
     "P-94": 0
   },
@@ -123,20 +123,20 @@
     {
       "id": "P-92.1.1",
       "title": "Stereogenic units",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "evidenceRecord": "evidence/en-067-strict-ninth-chapter-p92-stereogenic-units-1.json::P-92.1.1",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         867,
-        908,
-        927
+        868
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-chlorofluoromethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers"
+      ],
+      "blockers": [],
+      "completionNotes": "P-92.1.1 stereogenic-unit categories are implemented as typed definitions with graph-carrier mappings and representative public roundtrips for center, cis/trans double-bond, and enantiomorphic-double-bond carriers; specific downstream applications remain with their owning P-93 leaves."
     },
     {
       "id": "P-92.1.2",

@@ -11300,6 +11300,19 @@
       "summaryZh": "??9?????????????????????????????????P-92?P-93?P-94 ????????????",
       "priorityNotes": "P-90 is the chapter scope gate; it does not assign CIP descriptors itself.",
       "conflictNotes": "No conflict recorded; retained names and natural products are kept out of this P-90 completion and remain owned by their specific sections."
+    },
+    {
+      "id": "en.iupac2013.p-92.1.1",
+      "section": "P-92.1.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Define the P-92.1.1 stereogenic-unit categories and bind each category to a ChemicalGraphV1 stereo carrier family: centers, axes, planes, pseudoasymmetric variants, cis/trans double bonds, and enantiomorphic double bonds.",
+      "summaryZh": "?? P-92.1.1 ??????????????????????????cis/trans ???????????? ChemicalGraphV1 ??????",
+      "priorityNotes": "This leaf defines unit categories and carrier contracts; descriptor assignment and specialized applications remain in P-92.1.2+ and P-93.",
+      "conflictNotes": "No conflict recorded; unsupported specific applications are intentionally not counted here."
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-067-strict-ninth-chapter-p92-stereogenic-units-1",
+  "records": [
+    {
+      "id": "P-92.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        867,
+        868
+      ],
+      "propositions": [
+        {
+          "id": "p92_1_1.stereogenic-unit-kind-inventory",
+          "direction": "structure-to-name",
+          "implementation": [
+            "P9211StereogenicUnitKind",
+            "p_92_1_1_stereogenic_unit_definitions",
+            "p9_stereo_rule_for_section"
+          ]
+        },
+        {
+          "id": "p92_1_1.graph-carrier-representatives-for-center-double-bond-and-enantiomorphic-double-bond",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p_92_1_1_stereogenic_unit_definitions",
+        "p9_stereo_rule_for_section",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers"
+      ],
+      "positiveCases": [
+        "p-92.1.1-eight-stereogenic-unit-kinds-registered",
+        "p-92.1.1-(2r)-pentan-2-ol-tetrahedral-carrier",
+        "p-92.1.1-(2z)-but-2-ene-double-bond-carrier",
+        "p-92.1.1-(seqcis)-pentane-enantiomorphic-double-bond-carrier"
+      ],
+      "negativeCases": [
+        "p-92.1.1-specific-axis-plane-applications-remain-owned-by-p93-not-counted-here"
+      ],
+      "boundaryCases": [
+        "p-92.1.1-pseudoasymmetric-kinds-are-inventory-and-carrier-contract-until-owning-p93-applications-complete"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

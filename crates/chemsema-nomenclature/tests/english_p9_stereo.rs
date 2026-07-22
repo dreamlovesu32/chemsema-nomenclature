@@ -2,9 +2,10 @@ use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
     P9StereoSectionRule, P913DescriptorTarget, P9121DescriptorSystem, P9121XiReplacementClass,
-    P9122DoubleBondDescriptorPolicy, P9122RingStereoContext,
+    P9122DoubleBondDescriptorPolicy, P9122RingStereoContext, P9211StereogenicUnitKind,
     p_91_2_1_recommended_stereodescriptors, p_91_2_2_double_bond_descriptor_policy,
-    p_91_3_descriptor_placement, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
+    p_91_3_descriptor_placement, p_92_1_1_stereogenic_unit_definitions, p9_stereo_rule_analysis,
+    p9_stereo_rule_for_section,
 };
 use chemsema_nomenclature::graph::{
     ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
@@ -366,6 +367,94 @@ fn evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes() {
         })
         .is_err(),
         "P-90 records cis/trans as a non-PIN contrast; the strict English preferred parser keeps the stereodescriptor path explicit"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers() {
+    let section = "P-92.1.1";
+    assert_eq!(section, "P-92.1.1");
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let definitions = p_92_1_1_stereogenic_unit_definitions();
+    assert_eq!(definitions.len(), 8);
+    for required in [
+        P9211StereogenicUnitKind::ChiralityCenter,
+        P9211StereogenicUnitKind::ChiralityAxis,
+        P9211StereogenicUnitKind::ChiralityPlane,
+        P9211StereogenicUnitKind::PseudoasymmetricCenter,
+        P9211StereogenicUnitKind::PseudoasymmetricAxis,
+        P9211StereogenicUnitKind::PseudoasymmetricPlane,
+        P9211StereogenicUnitKind::CisTransDoubleBond,
+        P9211StereogenicUnitKind::EnantiomorphicDoubleBond,
+    ] {
+        assert!(
+            definitions
+                .iter()
+                .any(|definition| definition.kind == required),
+            "missing P-92.1.1 stereogenic unit kind {required:?}"
+        );
+    }
+
+    let center = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert!(
+        center
+            .stereo
+            .iter()
+            .any(|stereo| matches!(stereo, StereoElementV1::Tetrahedral { .. }))
+    );
+    assert_eq!(
+        structure_to_name(&center, &options()).unwrap().name,
+        "(2R)-pentan-2-ol"
+    );
+
+    let double_bond = name_to_structure(&NameInput {
+        name: "(2Z)-but-2-ene".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert!(
+        double_bond
+            .stereo
+            .iter()
+            .any(|stereo| matches!(stereo, StereoElementV1::DoubleBond { .. }))
+    );
+    assert_eq!(
+        structure_to_name(&double_bond, &options()).unwrap().name,
+        "(Z)-but-2-ene"
+    );
+
+    let enantiomorphic_double_bond = name_to_structure(&NameInput {
+        name: "(seqCis)-pentane".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert!(enantiomorphic_double_bond.stereo.iter().any(|stereo| {
+        matches!(
+            stereo,
+            StereoElementV1::Extended {
+                class: ExtendedStereoClassV1::RelativeConfiguration,
+                ..
+            }
+        )
+    }));
+    assert_eq!(
+        structure_to_name(&enantiomorphic_double_bond, &options())
+            .unwrap()
+            .name,
+        "(seqCis)-pentane"
     );
 }
 

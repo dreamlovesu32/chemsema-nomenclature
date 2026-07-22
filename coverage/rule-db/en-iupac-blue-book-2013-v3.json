@@ -6903,6 +6903,36 @@
         "P-93.0",
         "P-94.1"
       ]
+    },
+    {
+      "id": "P-92.1.1",
+      "ruleId": "en.iupac2013.p-92.1.1",
+      "chapter": "P-9",
+      "section": "P-92.1.1",
+      "title": "Stereogenic units",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 867,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:3cc9b1854f96994aa86e75365271d696eb537d05ffa3d0b00de07675ce4ab74b"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9211StereogenicUnitKind",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9211StereogenicUnitDefinition",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_1_stereogenic_unit_definitions"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers"
+      ],
+      "dependencies": [
+        "P-91.2.2",
+        "P-92.1.2",
+        "P-93.0"
+      ]
     }
   ],
   "testActivations": [
@@ -8144,6 +8174,20 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "negative-parser-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.1"
+      ],
+      "assertionKinds": [
+        "stereogenic-unit-inventory",
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "chemical-graph-v1-stereo-carriers",
         "evidence-v2"
       ]
     }
