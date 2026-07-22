@@ -73,8 +73,10 @@ pub use parser::{
 };
 pub use retained_hydrocarbons::{RetainedHydrocarbonParent, retained_hydrocarbon_name};
 pub use stereo::{
-    P9StereoRuleAnalysis, P9StereoSectionRule, P9121DescriptorSystem,
-    P9121RecommendedStereodescriptor, P9121XiReplacementClass, StereochemicalNameParseResult,
-    name_stereochemical_compound, p_91_2_1_recommended_stereodescriptors, p9_stereo_rule_analysis,
+    P9StereoRuleAnalysis, P9StereoSectionRule, P913DescriptorPlacement, P913DescriptorTarget,
+    P9121DescriptorSystem, P9121RecommendedStereodescriptor, P9121XiReplacementClass,
+    P9122DoubleBondDescriptorPolicy, P9122RingStereoContext, StereochemicalNameParseResult,
+    name_stereochemical_compound, p_91_2_1_recommended_stereodescriptors,
+    p_91_2_2_double_bond_descriptor_policy, p_91_3_descriptor_placement, p9_stereo_rule_analysis,
     p9_stereo_rule_for_section, parse_stereochemical_name,
 };

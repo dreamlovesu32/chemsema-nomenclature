@@ -446,6 +446,94 @@ pub fn p_91_2_1_recommended_stereodescriptors() -> &'static [P9121RecommendedSte
     P9121_RECOMMENDED_STEREODESCRIPTORS
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P9122RingStereoContext {
+    SimpleAlicyclic {
+        ring_size: usize,
+        double_bond_count: usize,
+    },
+    VonBaeyer,
+    Spiro,
+    Fused,
+    Cyclophane {
+        node_count: usize,
+    },
+    IdenticalRingAssembly,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P9122DoubleBondDescriptorPolicy {
+    Omit,
+    Required,
+    ReferToSpecializedRingRule(&'static str),
+}
+
+pub fn p_91_2_2_double_bond_descriptor_policy(
+    context: P9122RingStereoContext,
+) -> P9122DoubleBondDescriptorPolicy {
+    match context {
+        P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 3..=7, ..
+        } => P9122DoubleBondDescriptorPolicy::Omit,
+        P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 8,
+            double_bond_count: 1,
+        } => P9122DoubleBondDescriptorPolicy::Required,
+        P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 8,
+            double_bond_count: 2..=4,
+        } => P9122DoubleBondDescriptorPolicy::Omit,
+        P9122RingStereoContext::SimpleAlicyclic { ring_size: 9.., .. } => {
+            P9122DoubleBondDescriptorPolicy::Required
+        }
+        P9122RingStereoContext::SimpleAlicyclic { .. } => P9122DoubleBondDescriptorPolicy::Required,
+        P9122RingStereoContext::VonBaeyer => {
+            P9122DoubleBondDescriptorPolicy::ReferToSpecializedRingRule("P-93.5.2.3")
+        }
+        P9122RingStereoContext::Spiro => {
+            P9122DoubleBondDescriptorPolicy::ReferToSpecializedRingRule("P-93.5.3.3")
+        }
+        P9122RingStereoContext::Fused => {
+            P9122DoubleBondDescriptorPolicy::ReferToSpecializedRingRule("P-93.5.4")
+        }
+        P9122RingStereoContext::Cyclophane { node_count: 0..=7 } => {
+            P9122DoubleBondDescriptorPolicy::Omit
+        }
+        P9122RingStereoContext::Cyclophane { node_count: 8.. } => {
+            P9122DoubleBondDescriptorPolicy::ReferToSpecializedRingRule("P-93.5.5.3")
+        }
+        P9122RingStereoContext::IdenticalRingAssembly => {
+            P9122DoubleBondDescriptorPolicy::ReferToSpecializedRingRule("P-93.5.7.3")
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P913DescriptorPlacement {
+    pub target: P913DescriptorTarget,
+    pub parenthesized: bool,
+    pub followed_by_hyphen: bool,
+    pub locants_in_increasing_order: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P913DescriptorTarget {
+    CompleteName,
+    SubstituentPrefix,
+}
+
+pub fn p_91_3_descriptor_placement(
+    target: P913DescriptorTarget,
+    locants: &[usize],
+) -> P913DescriptorPlacement {
+    P913DescriptorPlacement {
+        target,
+        parenthesized: true,
+        followed_by_hyphen: true,
+        locants_in_increasing_order: locants.windows(2).all(|pair| pair[0] <= pair[1]),
+    }
+}
+
 pub fn p9_stereo_rule_for_section(section: &str) -> Result<P9StereoSectionRule, NamingFailure> {
     Ok(p9_stereo_rule_analysis(section)?.rule)
 }
@@ -718,6 +806,11 @@ fn parse_descriptor_prefix(name: &str) -> Result<(Vec<StereoDescriptor>, &str), 
         .split(',')
         .map(parse_descriptor_item)
         .collect::<Result<Vec<_>, _>>()?;
+    if !descriptors_are_in_p91_3_order(&descriptors) {
+        return Err(invalid(
+            "multiple stereodescriptors must be cited in increasing locant order",
+        ));
+    }
     Ok((descriptors, base))
 }
 
@@ -823,6 +916,14 @@ fn apply_descriptor(
             });
         }
         StereoDescriptor::DoubleBond { locant, descriptor } => {
+            if matches!(
+                p_91_2_2_explicit_double_bond_policy(graph),
+                Some(P9122DoubleBondDescriptorPolicy::Omit)
+            ) {
+                return Err(invalid(
+                    "P-91.2.2 omits explicit E/Z descriptors for this unsaturated alicyclic ring",
+                ));
+            }
             let (bond, left_reference, right_reference) = double_bond_for_locant(graph, *locant)?;
             graph.stereo.push(StereoElementV1::DoubleBond {
                 id: format!("stereo-{}-{}", locant.unwrap_or(0), descriptor.render()),
@@ -966,22 +1067,36 @@ fn descriptors_from_graph(graph: &ChemicalGraphV1) -> Result<Vec<StereoDescripto
             }
         }
     }
-    descriptors.sort_by_key(|descriptor| match descriptor {
+    descriptors.sort_by_key(p91_3_descriptor_sort_key);
+    Ok(descriptors)
+}
+
+fn p91_3_descriptor_sort_key(descriptor: &StereoDescriptor) -> (usize, usize, usize) {
+    match descriptor {
         StereoDescriptor::Tetrahedral { locant, descriptor } => {
-            (0, locant.unwrap_or(usize::MAX), *descriptor as u8)
+            (locant.unwrap_or(usize::MAX), 0, *descriptor as u8 as usize)
         }
         StereoDescriptor::DoubleBond { locant, descriptor } => {
-            (1, locant.unwrap_or(usize::MAX), *descriptor as u8)
+            (locant.unwrap_or(usize::MAX), 1, *descriptor as u8 as usize)
         }
-        StereoDescriptor::Extended { class, descriptor } => {
-            (2, *class as u8 as usize, descriptor.as_bytes()[0])
+        StereoDescriptor::Extended { class, descriptor } => (
+            usize::MAX,
+            2 + *class as u8 as usize,
+            descriptor.as_bytes()[0] as usize,
+        ),
+        StereoDescriptor::Conformation { descriptor } => {
+            (usize::MAX, 32, *descriptor as u8 as usize)
         }
-        StereoDescriptor::Conformation { descriptor } => (3, *descriptor as u8 as usize, 0),
         StereoDescriptor::Unspecified { locant, descriptor } => {
-            (4, locant.unwrap_or(usize::MAX), *descriptor as u8)
+            (locant.unwrap_or(usize::MAX), 33, *descriptor as u8 as usize)
         }
-    });
-    Ok(descriptors)
+    }
+}
+
+fn descriptors_are_in_p91_3_order(descriptors: &[StereoDescriptor]) -> bool {
+    descriptors
+        .windows(2)
+        .all(|pair| p91_3_descriptor_sort_key(&pair[0]) <= p91_3_descriptor_sort_key(&pair[1]))
 }
 
 fn render_descriptor_list(descriptors: &[StereoDescriptor]) -> String {
@@ -1463,6 +1578,60 @@ fn double_bond_for_locant(
         ));
     }
     Ok(candidates.remove(0))
+}
+
+fn p_91_2_2_explicit_double_bond_policy(
+    graph: &ChemicalGraphV1,
+) -> Option<P9122DoubleBondDescriptorPolicy> {
+    let context = p_91_2_2_simple_alicyclic_context(graph)?;
+    Some(p_91_2_2_double_bond_descriptor_policy(context))
+}
+
+fn p_91_2_2_simple_alicyclic_context(graph: &ChemicalGraphV1) -> Option<P9122RingStereoContext> {
+    let ring_size = graph.atoms.len();
+    if ring_size < 3 || graph.bonds.len() != ring_size {
+        return None;
+    }
+    if graph.atoms.iter().any(|atom| atom.atomic_number != 6) {
+        return None;
+    }
+    if graph
+        .bonds
+        .iter()
+        .any(|bond| !matches!(bond.kind, BondKind::Single | BondKind::Double))
+    {
+        return None;
+    }
+    let atom_ids = graph
+        .atoms
+        .iter()
+        .map(|atom| atom.id.as_str())
+        .collect::<BTreeSet<_>>();
+    let mut degree = graph
+        .atoms
+        .iter()
+        .map(|atom| (atom.id.as_str(), 0usize))
+        .collect::<HashMap<_, _>>();
+    for bond in &graph.bonds {
+        if !atom_ids.contains(bond.atoms[0].as_str()) || !atom_ids.contains(bond.atoms[1].as_str())
+        {
+            return None;
+        }
+        *degree.get_mut(bond.atoms[0].as_str())? += 1;
+        *degree.get_mut(bond.atoms[1].as_str())? += 1;
+    }
+    if degree.values().any(|count| *count != 2) {
+        return None;
+    }
+    let double_bond_count = graph
+        .bonds
+        .iter()
+        .filter(|bond| bond.kind == BondKind::Double)
+        .count();
+    (double_bond_count > 0).then_some(P9122RingStereoContext::SimpleAlicyclic {
+        ring_size,
+        double_bond_count,
+    })
 }
 
 fn highest_priority_alkene_reference(

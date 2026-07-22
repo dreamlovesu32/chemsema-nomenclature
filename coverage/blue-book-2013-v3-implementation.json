@@ -5318,6 +5318,18 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Alicyclic chair, boat, twist, envelope, half-chair, crown, tub, and in/out descriptors are modeled with atom-set or bridgehead carriers. Evidence-v2: en-062-strict-ninth-chapter-p94-conformation-5."
+    },
+    {
+      "id": "P-91.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Omission of double-bond stereodescriptors is implemented as a typed P-91.2.2 policy for supported simple alicyclic rings, with public parser rejection of explicit descriptors where the section omits them and routing records for specialized P-93 ring families. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
+    },
+    {
+      "id": "P-91.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Stereodescriptor placement and increasing-locant citation order are implemented for the public P-9 stereo graph layer, with canonical rendering and parser rejection of nonincreasing descriptor order. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
     }
   ]
 }

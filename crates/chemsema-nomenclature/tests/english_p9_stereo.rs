@@ -1,8 +1,10 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    P9StereoSectionRule, P9121DescriptorSystem, P9121XiReplacementClass,
-    p_91_2_1_recommended_stereodescriptors, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
+    P9StereoSectionRule, P913DescriptorTarget, P9121DescriptorSystem, P9121XiReplacementClass,
+    P9122DoubleBondDescriptorPolicy, P9122RingStereoContext,
+    p_91_2_1_recommended_stereodescriptors, p_91_2_2_double_bond_descriptor_policy,
+    p_91_3_descriptor_placement, p9_stereo_rule_analysis, p9_stereo_rule_for_section,
 };
 use chemsema_nomenclature::graph::{
     ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
@@ -701,6 +703,114 @@ fn evidence_v2_p_91_2_1_recommended_stereodescriptor_inventory_and_public_use() 
         })
         .is_err(),
         "P-91.2.1 prefers rac over RS/SR spellings"
+    );
+}
+
+#[test]
+fn evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy() {
+    let section = "P-91.2.2";
+    assert_eq!(section, "P-91.2.2");
+    assert_eq!(
+        p_91_2_2_double_bond_descriptor_policy(P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 6,
+            double_bond_count: 1,
+        }),
+        P9122DoubleBondDescriptorPolicy::Omit
+    );
+    assert_eq!(
+        p_91_2_2_double_bond_descriptor_policy(P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 8,
+            double_bond_count: 1,
+        }),
+        P9122DoubleBondDescriptorPolicy::Required
+    );
+    assert_eq!(
+        p_91_2_2_double_bond_descriptor_policy(P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 8,
+            double_bond_count: 4,
+        }),
+        P9122DoubleBondDescriptorPolicy::Omit
+    );
+    assert_eq!(
+        p_91_2_2_double_bond_descriptor_policy(P9122RingStereoContext::SimpleAlicyclic {
+            ring_size: 9,
+            double_bond_count: 1,
+        }),
+        P9122DoubleBondDescriptorPolicy::Required
+    );
+    for (context, referenced) in [
+        (P9122RingStereoContext::VonBaeyer, "P-93.5.2.3"),
+        (P9122RingStereoContext::Spiro, "P-93.5.3.3"),
+        (P9122RingStereoContext::Fused, "P-93.5.4"),
+        (
+            P9122RingStereoContext::Cyclophane { node_count: 8 },
+            "P-93.5.5.3",
+        ),
+        (P9122RingStereoContext::IdenticalRingAssembly, "P-93.5.7.3"),
+    ] {
+        assert_eq!(
+            p_91_2_2_double_bond_descriptor_policy(context),
+            P9122DoubleBondDescriptorPolicy::ReferToSpecializedRingRule(referenced)
+        );
+    }
+    assert_eq!(
+        p_91_2_2_double_bond_descriptor_policy(P9122RingStereoContext::Cyclophane {
+            node_count: 7
+        }),
+        P9122DoubleBondDescriptorPolicy::Omit
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(Z)-cyclohexene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err(),
+        "P-91.2.2 omits fixed Z descriptors for supported small unsaturated alicycles"
+    );
+}
+
+#[test]
+fn evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order() {
+    let section = "P-91.3";
+    assert_eq!(section, "P-91.3");
+    let parent = p_91_3_descriptor_placement(P913DescriptorTarget::CompleteName, &[2, 4]);
+    assert!(parent.parenthesized);
+    assert!(parent.followed_by_hyphen);
+    assert!(parent.locants_in_increasing_order);
+    let substituent = p_91_3_descriptor_placement(P913DescriptorTarget::SubstituentPrefix, &[1]);
+    assert!(substituent.parenthesized);
+    assert!(substituent.followed_by_hyphen);
+    assert!(substituent.locants_in_increasing_order);
+    assert!(
+        !p_91_3_descriptor_placement(P913DescriptorTarget::CompleteName, &[4, 2])
+            .locants_in_increasing_order
+    );
+
+    let expected = "(2Z,4E)-hexa-2,4-diene";
+    let graph = assert_stereo_roundtrip(expected);
+    assert_eq!(
+        graph
+            .stereo
+            .iter()
+            .filter(|stereo| matches!(stereo, StereoElementV1::DoubleBond { .. }))
+            .count(),
+        2
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        expected
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "(4E,2Z)-hexa-2,4-diene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err(),
+        "P-91.3 rejects descriptor citation order that is not increasing by locant"
     );
 }
 

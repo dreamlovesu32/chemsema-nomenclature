@@ -11261,6 +11261,32 @@
       "summaryZh": "P-94.3.2 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
       "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
       "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-91.2.2",
+      "section": "P-91.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Omit or require double-bond stereodescriptors according to the supported ring context: small simple alicyclic rings omit, specified larger/simple cases require, and specialized ring systems route to their owning P-93 rules.",
+      "summaryZh": "????????????????????????????????????/???????????????????? P-93 ???",
+      "priorityNotes": "Applied after an E/Z descriptor is parsed and before it is accepted as graph stereo; specialized ring routing does not complete the target P-93 leaf.",
+      "conflictNotes": "No conflict recorded for the supported simple-alicyclic omission/requirement split."
+    },
+    {
+      "id": "en.iupac2013.p-91.3",
+      "section": "P-91.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Render stereodescriptors as a parenthesized, hyphenated prefix before the complete name or modified substituent prefix, and require multiple descriptor citations to be in increasing locant order.",
+      "summaryZh": "?????????????????????????????????????????????????",
+      "priorityNotes": "Orders descriptor citation only; stereogenic-unit detection and descriptor assignment remain owned by P-92/P-93.",
+      "conflictNotes": "No conflict recorded for placement and increasing-locant ordering."
     }
   ]
 }

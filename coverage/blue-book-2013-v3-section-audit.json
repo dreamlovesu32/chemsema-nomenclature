@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 866,
+    "legacyCompletedClaims": 868,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12478,6 +12478,36 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p94-conformation-descriptor-family"
+    },
+    {
+      "id": "P-91.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        865
+      ],
+      "evidenceRecord": "P-91.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-91.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p91-omission-of-stereodescriptors-for-supported-ring-contexts"
+    },
+    {
+      "id": "P-91.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        865,
+        866,
+        867
+      ],
+      "evidenceRecord": "P-91.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-91.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p91-stereodescriptor-placement-and-increasing-locant-order"
     }
   ]
 }

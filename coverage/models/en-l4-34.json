@@ -3,150 +3,8 @@
   "id": "en-l4-34",
   "records": [
     {
-      "id": "P-107.3.3",
-      "order": 661,
-      "title": "Phosphatidylserines",
-      "chapter": 10,
-      "sourcePdfPages": [
-        36
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_107_3_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-107.3.3 as a natural-product-or-biochemical-class leaf concerning Phosphatidylserines. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-107.3.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-107.3.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-107.3.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-107",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-107.3.4",
-      "order": 662,
-      "title": "Phosphatidylcholines",
-      "chapter": 10,
-      "sourcePdfPages": [
-        36
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_107_3_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-107.3.4 as a natural-product-or-biochemical-class leaf concerning Phosphatidylcholines. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-107.3.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-107.3.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-107.3.4",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-107",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-107.3.5",
-      "order": 663,
+      "order": 661,
       "title": "Phosphatidylethanolamine",
       "chapter": 10,
       "sourcePdfPages": [
@@ -217,7 +75,7 @@
     },
     {
       "id": "P-107.3.6",
-      "order": 664,
+      "order": 662,
       "title": "Phosphatidylinositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -288,7 +146,7 @@
     },
     {
       "id": "P-107.4.1",
-      "order": 665,
+      "order": 663,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -359,7 +217,7 @@
     },
     {
       "id": "P-107.4.2",
-      "order": 666,
+      "order": 664,
       "title": "Glycoglycerolipids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -430,7 +288,7 @@
     },
     {
       "id": "P-107.4.3",
-      "order": 667,
+      "order": 665,
       "title": "Glycosphingolipids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -501,7 +359,7 @@
     },
     {
       "id": "A-1",
-      "order": 668,
+      "order": 666,
       "title": "Seniority list of elements and a terms used in skeletal replacement nomenclature",
       "chapter": 0,
       "sourcePdfPages": [
@@ -571,7 +429,7 @@
     },
     {
       "id": "A-2",
-      "order": 669,
+      "order": 667,
       "title": "Detachable prefixes",
       "chapter": 0,
       "sourcePdfPages": [
@@ -641,7 +499,7 @@
     },
     {
       "id": "A-3",
-      "order": 670,
+      "order": 668,
       "title": "Structures for alkaloids, steroids, terpenoids, and related parent structures",
       "chapter": 0,
       "sourcePdfPages": [

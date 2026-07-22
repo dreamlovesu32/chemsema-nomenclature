@@ -1,0 +1,112 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-065-strict-ninth-chapter-p91-omission-placement-2",
+  "records": [
+    {
+      "id": "P-91.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        865
+      ],
+      "propositions": [
+        {
+          "id": "p91_2_2.simple-alicyclic-double-bond-descriptor-omission-policy",
+          "direction": "both",
+          "implementation": [
+            "P9122RingStereoContext",
+            "P9122DoubleBondDescriptorPolicy",
+            "p_91_2_2_double_bond_descriptor_policy",
+            "name_to_structure"
+          ]
+        },
+        {
+          "id": "p91_2_2.special-ring-families-route-to-own-p93-rules",
+          "direction": "structure-to-name",
+          "implementation": [
+            "p_91_2_2_double_bond_descriptor_policy"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure",
+        "p_91_2_2_double_bond_descriptor_policy"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy"
+      ],
+      "positiveCases": [
+        "p-91.2.2-cyclohexene-policy-omits-explicit-ez",
+        "p-91.2.2-cyclooctene-monoene-policy-requires-explicit-ez",
+        "p-91.2.2-cycloocta-tetraene-policy-omits-explicit-ez",
+        "p-91.2.2-cyclononene-policy-requires-explicit-ez"
+      ],
+      "negativeCases": [
+        "p-91.2.2-explicit-z-cyclohexene-is-rejected-by-public-parser"
+      ],
+      "boundaryCases": [
+        "p-91.2.2-von-baeyer-spiro-fused-cyclophane-and-ring-assembly-contexts-route-to-p93",
+        "p-91.2.2-cyclophane-node-count-seven-omits-while-node-count-eight-routes-to-p93"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-91.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        865,
+        866,
+        867
+      ],
+      "propositions": [
+        {
+          "id": "p91_3.parenthesized-hyphenated-stereodescriptor-placement",
+          "direction": "both",
+          "implementation": [
+            "P913DescriptorTarget",
+            "p_91_3_descriptor_placement"
+          ]
+        },
+        {
+          "id": "p91_3.multiple-descriptor-citation-order-is-increasing-by-locant",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure",
+        "p_91_3_descriptor_placement"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order"
+      ],
+      "positiveCases": [
+        "p-91.3-(2z,4e)-hexa-2,4-diene-public-roundtrip-with-two-double-bond-stereo-elements"
+      ],
+      "negativeCases": [
+        "p-91.3-(4e,2z)-hexa-2,4-diene-rejected-for-nonincreasing-descriptor-order"
+      ],
+      "boundaryCases": [
+        "p-91.3-complete-name-and-substituent-prefix-targets-both-parenthesized-and-hyphenated",
+        "p-91.3-relabel-and-reverse-graph-order-still-renders-canonical-descriptor-order"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

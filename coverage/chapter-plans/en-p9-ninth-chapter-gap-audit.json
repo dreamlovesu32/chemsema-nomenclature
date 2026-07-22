@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 7,
-  "strictEvidenceV2Missing": 76,
-  "missingAttemptRecords": 76,
+  "strictEvidenceV2Complete": 9,
+  "strictEvidenceV2Missing": 74,
+  "missingAttemptRecords": 74,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,15 +17,15 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 7,
-    "L6": 7,
-    "L7": 7
+    "L5": 9,
+    "L6": 9,
+    "L7": 9
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
   "missingByFamily": {
     "P-90": 1,
-    "P-91": 2,
+    "P-91": 0,
     "P-92": 20,
     "P-93": 53,
     "P-94": 0
@@ -86,43 +86,38 @@
     {
       "id": "P-91.2.2",
       "title": "Omission of stereodescriptors",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "evidenceRecord": "evidence/en-065-strict-ninth-chapter-p91-omission-placement-2.json::P-91.2.2",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        864,
-        865,
-        867,
-        940,
-        947
+        865
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists (stereo-unspecified-but-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy"
+      ],
+      "blockers": [],
+      "completionNotes": "P-91.2.2 omission/requirement policy is implemented for supported simple alicyclic double-bond descriptor contexts, with public parser rejection for omitted explicit descriptors and typed routing records for specialized P-93 ring systems."
     },
     {
       "id": "P-91.3",
-      "title": "Naming of Stereoisomer",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "title": "Naming of stereoisomers",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "evidenceRecord": "evidence/en-065-strict-ninth-chapter-p91-omission-placement-2.json::P-91.3",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        863,
         865,
-        911,
-        912,
-        916,
-        944
+        866,
+        867
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((2S)-butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a general stereochemistry layer that detects stereogenic units, assigns descriptors, places descriptors canonically, and rejects omitted or malformed forms according to the section body."
-      ]
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order"
+      ],
+      "blockers": [],
+      "completionNotes": "P-91.3 descriptor placement and increasing-locant citation order are implemented through graph-semantic rendering and public parser rejection of nonincreasing descriptor prefixes."
     },
     {
       "id": "P-92.1.1",

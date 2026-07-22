@@ -6516,20 +6516,21 @@
       "status": "public-tested",
       "sourceSpans": [
         {
-          "page": 863,
+          "page": 865,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:b1f4140d-p91.3-public-rule-locator"
+          "kind": "rule-card-source",
+          "textHash": "sha256:d36ec43358ef2e8470d05bab751f8a5961aeb402f01fbb49c102c8725e7e9ac7"
         }
       ],
       "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P913DescriptorTarget",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P913DescriptorPlacement",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_3_descriptor_placement",
         "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name",
         "crates/chemsema-nomenclature/src/english/stereo.rs::name_stereochemical_compound"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_tetrahedral_descriptor_is_graph_semantic_not_a_fixture",
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_double_bond_descriptor_is_graph_semantic_not_a_fixture",
-        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::p91_3_rejects_descriptor_that_does_not_match_the_host_graph"
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order"
       ],
       "dependencies": [
         "P-92.1.6"
@@ -6834,6 +6835,40 @@
         "P-94.1"
       ],
       "notes": "alicyclic-ring-conformation-descriptor-family"
+    },
+    {
+      "id": "P-91.2.2",
+      "ruleId": "en.iupac2013.p-91.2.2",
+      "chapter": "P-9",
+      "section": "P-91.2.2",
+      "title": "Omission of stereodescriptors",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 865,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:5cf666937fe69373985714f44da0ad0dc6b81482dadb1c5a6d0d004270723596"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9122RingStereoContext",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::P9122DoubleBondDescriptorPolicy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_91_2_2_double_bond_descriptor_policy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::parse_stereochemical_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy"
+      ],
+      "dependencies": [
+        "P-93.5.2.3",
+        "P-93.5.3.3",
+        "P-93.5.4.1",
+        "P-93.5.4.2",
+        "P-93.5.5.3",
+        "P-93.5.7.3"
+      ]
     }
   ],
   "testActivations": [
@@ -8034,6 +8069,33 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "chemical-graph-v1-conformation",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_2_2_double_bond_descriptor_omission_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-91.2.2"
+      ],
+      "assertionKinds": [
+        "descriptor-omission-policy",
+        "public-name-to-structure",
+        "negative-parser-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_91_3_descriptor_placement_and_increasing_locant_order",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-91.3"
+      ],
+      "assertionKinds": [
+        "descriptor-placement",
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "negative-parser-boundary",
         "evidence-v2"
       ]
     }
