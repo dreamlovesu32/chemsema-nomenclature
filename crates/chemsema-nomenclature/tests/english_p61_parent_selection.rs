@@ -1,7 +1,8 @@
 use chemsema_nomenclature::english::{
     P6121AcyclicParentSelection, P6122CyclicParentSelection, P6123RingChainParentSelection,
-    p61_2_1_acyclic_parent_selection, p61_2_2_cyclic_parent_selection,
-    p61_2_3_ring_chain_parent_selection,
+    P6124HeterocycleParentSelection, p61_2_1_acyclic_parent_selection,
+    p61_2_2_cyclic_parent_selection, p61_2_3_ring_chain_parent_selection,
+    p61_2_4_heterocycle_parent_selection,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -162,6 +163,44 @@ fn p61_2_3_rejects_retained_or_reversed_ring_chain_names() {
         assert_eq!(
             class,
             P6123RingChainParentSelection::DeprecatedRetainedOrReversedName
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+}
+
+#[test]
+fn p61_2_4_heterocycle_source_pins_are_rule_activated() {
+    for (name, expected) in [
+        (
+            "2-(3-ethylidene-7-methyloct-6-en-2-yl)pyridine",
+            P6124HeterocycleParentSelection::HeterocyclePreferredOverUnsaturatedChain,
+        ),
+        (
+            "2,6-di(tetraphen-1-yl)pyridine",
+            P6124HeterocycleParentSelection::SeniorRingSystemPreferredAsPrefix,
+        ),
+    ] {
+        let (class, decisions) = p61_2_4_heterocycle_parent_selection(name).unwrap();
+        assert_eq!(class, expected);
+        assert!(
+            decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.2.4")
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+}
+
+#[test]
+fn p61_2_4_rejects_nonpreferred_heterocycle_parent_prefixes() {
+    for name in [
+        "2-(2-ethylidene-1,6-dimethylhept-5-en-1-yl)pyridine",
+        "2,6-bis(benzo[a]anthracen-1-yl)pyridine",
+    ] {
+        let (class, decisions) = p61_2_4_heterocycle_parent_selection(name).unwrap();
+        assert_eq!(
+            class,
+            P6124HeterocycleParentSelection::NonpreferredParentSubstituentPrefix
         );
         validate_decision_trace(&decisions).unwrap();
     }

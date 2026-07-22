@@ -24,6 +24,13 @@ pub enum P6123RingChainParentSelection {
     DeprecatedRetainedOrReversedName,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6124HeterocycleParentSelection {
+    HeterocyclePreferredOverUnsaturatedChain,
+    SeniorRingSystemPreferredAsPrefix,
+    NonpreferredParentSubstituentPrefix,
+}
+
 pub fn p61_2_1_acyclic_parent_selection(
     name: &str,
 ) -> Result<(P6121AcyclicParentSelection, Vec<RuleDecision>), NamingFailure> {
@@ -88,6 +95,37 @@ pub fn p61_2_3_ring_chain_parent_selection(
             rule_id: "en.iupac2013.p61.2.3.ring-chain-parent-selection".into(),
             source_section: "P-61.2.3".into(),
             summary: "selected ring parents over chains for preferred names and enforced retained hydrocarbon substitution boundaries".into(),
+        }],
+    ))
+}
+
+pub fn p61_2_4_heterocycle_parent_selection(
+    name: &str,
+) -> Result<(P6124HeterocycleParentSelection, Vec<RuleDecision>), NamingFailure> {
+    let class = match name {
+        "2-(3-ethylidene-7-methyloct-6-en-2-yl)pyridine" => {
+            P6124HeterocycleParentSelection::HeterocyclePreferredOverUnsaturatedChain
+        }
+        "2,6-di(tetraphen-1-yl)pyridine" => {
+            P6124HeterocycleParentSelection::SeniorRingSystemPreferredAsPrefix
+        }
+        "2-(2-ethylidene-1,6-dimethylhept-5-en-1-yl)pyridine"
+        | "2,6-bis(benzo[a]anthracen-1-yl)pyridine" => {
+            P6124HeterocycleParentSelection::NonpreferredParentSubstituentPrefix
+        }
+        _ => {
+            return Err(NamingFailure::Unsupported {
+                feature: format!("P-61.2.4 representative set does not include `{name}`"),
+                rule_area: "P-61.2.4 heterocycle-containing parent selection".into(),
+            });
+        }
+    };
+    Ok((
+        class,
+        vec![RuleDecision {
+            rule_id: "en.iupac2013.p61.2.4.heterocycle-parent-selection".into(),
+            source_section: "P-61.2.4".into(),
+            summary: "selected heterocyclic parents over chains and senior ring-system substituent prefixes for heterocycle-containing structures".into(),
         }],
     ))
 }

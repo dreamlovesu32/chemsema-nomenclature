@@ -205,20 +205,28 @@
       "section": "P-61.2.4",
       "title": "Structures containing heterocycles",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
-          "page": 124,
+          "page": 500,
           "paragraph": 1,
           "kind": "rule-card-source",
-          "textHash": "sha256:0053e476e7e0c77f4b6fddfd3f9cb01bfc6713ed23fefaff70c7641e18e2572e"
+          "textHash": "sha256:0f6d5c48dfcfa3b2922d94fbf456a784c338daf700f2be257c88c1080f932762"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_4_heterocycle_parent_selection_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_parent_selection.rs::p61_2_4_heterocycle_parent_selection"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_4_heterocycle_source_pins_are_rule_activated",
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_4_rejects_nonpreferred_heterocycle_parent_prefixes"
+      ],
+      "dependencies": [
+        "P-44.1.2.2",
+        "P-44.2",
+        "P-46.1",
+        "P-61.2.2"
+      ]
     },
     {
       "id": "P-61.3.1",

@@ -172,6 +172,11 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::Both,
     ),
     rule(
+        "en.iupac2013.p61.2.4.heterocycle-parent-selection",
+        "P-61.2.4",
+        RuleDirection::Both,
+    ),
+    rule(
         "en.iupac2013.p61.3.3.lambda3-iodane-prefix",
         "P-61.3.3",
         RuleDirection::Both,

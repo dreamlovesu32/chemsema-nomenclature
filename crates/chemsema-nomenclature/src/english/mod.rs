@@ -72,8 +72,9 @@ pub use p61_hypervalent_iodine::{
 };
 pub use p61_parent_selection::{
     P6121AcyclicParentSelection, P6122CyclicParentSelection, P6123RingChainParentSelection,
-    p61_2_1_acyclic_parent_selection, p61_2_2_cyclic_parent_selection,
-    p61_2_3_ring_chain_parent_selection,
+    P6124HeterocycleParentSelection, p61_2_1_acyclic_parent_selection,
+    p61_2_2_cyclic_parent_selection, p61_2_3_ring_chain_parent_selection,
+    p61_2_4_heterocycle_parent_selection,
 };
 pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,

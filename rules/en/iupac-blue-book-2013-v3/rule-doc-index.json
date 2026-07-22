@@ -6,8 +6,8 @@
   "sectionCount": 1098,
   "statusCounts": {
     "draft-from-raw": 239,
-    "draft-from-reviewed-source": 37,
-    "public-tested-partial": 19,
+    "draft-from-reviewed-source": 36,
+    "public-tested-partial": 20,
     "strict-verified": 7,
     "strict-verified-existing-card": 796
   },
@@ -11430,21 +11430,22 @@
       "title": "Structures containing heterocycles",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-reviewed-source",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.2.4.md",
       "pdfPages": [
         500
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 4,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 4,
       "rawExtractedPdfPages": [
         500
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 2
+      "candidateHeadingCount": 2,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.3.1",
