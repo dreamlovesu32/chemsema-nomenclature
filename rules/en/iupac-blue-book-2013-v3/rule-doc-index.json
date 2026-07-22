@@ -5,11 +5,11 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "draft-from-raw": 232,
-    "draft-from-reviewed-source": 35,
+    "strict-verified-existing-card": 796,
     "public-tested-partial": 26,
-    "strict-verified": 9,
-    "strict-verified-existing-card": 796
+    "strict-verified": 10,
+    "draft-from-raw": 232,
+    "draft-from-reviewed-source": 34
   },
   "familyCounts": {
     "appendix-reference-data": 3,
@@ -38,7 +38,10 @@
       "OPSIN web service",
       "NCI/Cactus CIR"
     ],
-    "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)"
+    "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)",
+    "resolvedStructureCandidates": 1709,
+    "unresolvedStructureCandidates": 2030,
+    "exampleCandidates": 5434
   },
   "cards": [
     {
@@ -11546,21 +11549,22 @@
       "title": "Diazo Compounds",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-reviewed-source",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.4.md",
       "pdfPages": [
         504
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=6",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 4,
+      "resolvedStructureCandidates": 4,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         504
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 6
+      "candidateHeadingCount": 6,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.5.1",

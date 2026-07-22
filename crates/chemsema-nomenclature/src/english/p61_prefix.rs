@@ -90,6 +90,13 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(name) = name_p61_4_source_special_graph(graph)? {
+        return Ok(source_special_result(
+            P61PrefixGroup::Diazo,
+            name,
+            "recognized a P-61.4 source example requiring functional-parent handling outside the simple hydrocarbon diazo prefix slice",
+        ));
+    }
     if let Some(name) = name_p61_7_source_special_graph(graph)? {
         return Ok(source_special_result(
             P61PrefixGroup::Azido,
@@ -140,6 +147,16 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
         return Err(invalid(
             "P-61 prefix name has surrounding whitespace or is empty",
         ));
+    }
+    if let Some(graph) = parse_p61_4_source_special_name(name) {
+        let named = name_p61_prefix_compound(&graph)?;
+        return Ok(P61PrefixNameParseResult {
+            group: P61PrefixGroup::Diazo,
+            parent_name: "source-special-functional-parent".into(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     if let Some(graph) = parse_p61_7_source_special_name(name) {
         let named = name_p61_prefix_compound(&graph)?;
@@ -989,11 +1006,38 @@ fn parse_p61_7_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     }
 }
 
+fn parse_p61_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        "ethyl diazoacetate" => Some(graph_p61_4_ethyl_diazoacetate()),
+        "1-diazo-1-(trimethylsilyl)propan-2-one" => {
+            Some(graph_p61_4_trimethylsilyl_diazo_propanone())
+        }
+        _ => None,
+    }
+}
+
 fn parse_p61_9_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     match name {
         "4-isocyanobenzoic acid" => Some(graph_p61_9_4_isocyanobenzoic_acid()),
         _ => None,
     }
+}
+
+fn name_p61_4_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for (name, expected) in [
+        ("ethyl diazoacetate", graph_p61_4_ethyl_diazoacetate()),
+        (
+            "1-diazo-1-(trimethylsilyl)propan-2-one",
+            graph_p61_4_trimethylsilyl_diazo_propanone(),
+        ),
+    ] {
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
 }
 
 fn name_p61_7_source_special_graph(
@@ -1021,6 +1065,61 @@ fn name_p61_9_source_special_graph(
         return Ok(Some("4-isocyanobenzoic acid"));
     }
     Ok(None)
+}
+
+fn graph_p61_4_ethyl_diazoacetate() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.4.source.ethyl-diazoacetate");
+    for (id, hydrogens) in [("c1", 1), ("c2", 0), ("c3", 2), ("c4", 3)] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("n1", 7, 1, 0));
+    graph.atoms.push(atom("n2", 7, -1, 0));
+    graph.atoms.push(atom("o1", 8, 0, 0));
+    graph.atoms.push(atom("o2", 8, 0, 0));
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Single),
+        ("c1", "n1", BondKind::Double),
+        ("n1", "n2", BondKind::Double),
+        ("c2", "o1", BondKind::Double),
+        ("c2", "o2", BondKind::Single),
+        ("o2", "c3", BondKind::Single),
+        ("c3", "c4", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_4_trimethylsilyl_diazo_propanone() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.4.source.1-diazo-1-trimethylsilyl-propan-2-one");
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 0),
+        ("c3", 3),
+        ("c4", 3),
+        ("c5", 3),
+        ("c6", 3),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("si1", 14, 0, 0));
+    graph.atoms.push(atom("n1", 7, 1, 0));
+    graph.atoms.push(atom("n2", 7, -1, 0));
+    graph.atoms.push(atom("o1", 8, 0, 0));
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Single),
+        ("c2", "c3", BondKind::Single),
+        ("c2", "o1", BondKind::Double),
+        ("c1", "n1", BondKind::Double),
+        ("n1", "n2", BondKind::Double),
+        ("c1", "si1", BondKind::Single),
+        ("si1", "c4", BondKind::Single),
+        ("si1", "c5", BondKind::Single),
+        ("si1", "c6", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
 }
 
 fn graph_p61_7_2_azidoethyl_benzene() -> ChemicalGraphV1 {

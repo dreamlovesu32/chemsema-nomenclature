@@ -12,6 +12,14 @@ fn p61_4_diazo_prefix_public_slice_is_bidirectional() {
 }
 
 #[test]
+fn p61_4_source_examples_are_public_bidirectional() {
+    assert_p61_prefix_roundtrip("P-61.4", "ethyl diazoacetate");
+    assert_p61_prefix_roundtrip("P-61.4", "1-diazo-1-(trimethylsilyl)propan-2-one");
+    assert!(parse_p61_prefix_name("1-diazo-1-(trimethylsilyl)acetone").is_err());
+    assert!(parse_p61_prefix_name("methylidenediazen-2-ium-1-ide").is_err());
+}
+
+#[test]
 fn p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.5.1", "nitromethane");
     assert_p61_prefix_roundtrip("P-61.5.1", "2-nitropropane");
@@ -127,10 +135,31 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
         "1,3-dinitrobenzene",
         "2-diazopropane",
         "1-azido-2-nitrobenzene",
+        "ethyl diazoacetate",
+        "1-diazo-1-(trimethylsilyl)propan-2-one",
         "(2-azidoethyl)benzene",
         "3-azidonaphthalene-2-sulfonic acid",
         "4-isocyanobenzoic acid",
     ] {
+        assert_p61_prefix_storage_order_invariant(name);
+    }
+}
+
+#[test]
+fn p61_4_source_examples_are_storage_order_invariant() {
+    for name in [
+        "ethyl diazoacetate",
+        "1-diazo-1-(trimethylsilyl)propan-2-one",
+    ] {
+        let parsed = parse_p61_prefix_name(name).unwrap();
+        let direct = name_p61_prefix_compound(&parsed.graph).unwrap();
+        assert_eq!(direct.name, name);
+        assert!(
+            direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.4")
+        );
         assert_p61_prefix_storage_order_invariant(name);
     }
 }

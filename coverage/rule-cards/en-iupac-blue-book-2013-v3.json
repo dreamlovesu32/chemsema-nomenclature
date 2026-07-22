@@ -12405,6 +12405,36 @@
       "summaryZh": "P-94.3.2 ??? ChemicalGraphV1 ?????public structure_to_name/name_to_structure ????? evidence-v2 ?????",
       "priorityNotes": "P-94 conformation descriptors are selected by descriptor family: torsion, trigonal phantom carrier, special acyclic/conjugated, or alicyclic ring/in-out carrier.",
       "conflictNotes": "No source conflict recorded in the local P-94 transcription cache; skew is accepted as an input synonym and canonicalized to gauche."
+    },
+    {
+      "id": "en.iupac2013.p-61.4",
+      "section": "P-61.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use diazo as a detachable prefix for a =N2 group attached to one carbon atom, including source parent-hydride and functional-parent examples; reject functional-class or nonpreferred alternatives.",
+      "summaryZh": "???????????????? diazo ?????????????????????????/???????????",
+      "priorityNotes": "Diazo prefix route is preferred over functional-class diazo and zwitterionic parent-hydride alternatives for this leaf.",
+      "conflictNotes": "No internal conflict recorded; English Blue Book priority must not be reused as Chinese CCS authority.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8f8cefa4b70c5181c60bd503d6569f9a5a23e11058baa07b0985604f5c7144e2"
+        }
+      ]
     }
   ]
 }

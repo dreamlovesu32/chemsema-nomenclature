@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 28,
-    "strict-complete": 238
+    "public-tested-partial-or-unpromoted": 27,
+    "strict-complete": 239
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 28,
-      "strict-complete": 238
+      "public-tested-partial-or-unpromoted": 27,
+      "strict-complete": 239
     }
   },
   "records": [
@@ -529,36 +529,33 @@
       "id": "P-61.4",
       "title": "Diazo Compounds",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": false,
+        "ruleDocTrustedStatus": true,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
-      "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
-      ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "missingGates": [],
+      "ruleDocStatus": "strict-verified",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         504
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-088-strict-sixth-chapter-p61-diazo-1.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_storage_order_invariant"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [

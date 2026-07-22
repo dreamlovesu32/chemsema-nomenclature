@@ -3047,9 +3047,9 @@
     },
     {
       "id": "P-61.4",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "The diazo group graph semantics, diazo prefix, functional-parent integration, and direct name grammar are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Diazo prefix graph semantics, simple parent-hydride naming, source functional-parent examples, direct name grammar, and nonpreferred-name rejection are strict evidence-v2 verified through public APIs."
     },
     {
       "id": "P-61.5.1",

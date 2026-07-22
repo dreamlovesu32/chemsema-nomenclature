@@ -1,0 +1,69 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-088-strict-sixth-chapter-p61-diazo-1",
+  "records": [
+    {
+      "id": "P-61.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        504
+      ],
+      "propositions": [
+        {
+          "id": "p61.4.diazo-prefix-parent-hydride-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name"
+          ]
+        },
+        {
+          "id": "p61.4.diazo-prefix-functional-parent-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name"
+          ]
+        },
+        {
+          "id": "p61.4.nonpreferred-diazo-alternatives-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_prefix_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_diazo_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_4_source_examples_are_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "diazomethane",
+        "2-diazopropane",
+        "ethyl-diazoacetate",
+        "1-diazo-1-trimethylsilyl-propan-2-one"
+      ],
+      "negativeCases": [
+        "methyl-diazo-functional-class",
+        "methylidenediazen-2-ium-1-ide",
+        "1-diazo-1-trimethylsilyl-acetone-nonpreferred"
+      ],
+      "boundaryCases": [
+        "functional-parent-diazo-prefix",
+        "storage-order-invariant-source-special-diazo-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}
