@@ -380,7 +380,7 @@
       "section": "P-61.5.1",
       "title": "Nitro and nitroso compounds",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 504,
@@ -400,9 +400,15 @@
         "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_storage_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-67.1.2.5",
+        "P-67.1.2.6",
+        "P-67.1.3"
+      ]
     },
     {
       "id": "P-61.5.2",
@@ -12853,6 +12859,36 @@
         "public-structure-to-name",
         "source-example",
         "preferred-name-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.5.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "nitro-prefix",
+        "nitroso-prefix"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.5.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "nitro-prefix",
+        "nitroso-prefix"
       ]
     }
   ],

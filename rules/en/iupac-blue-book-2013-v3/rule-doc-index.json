@@ -7,8 +7,8 @@
   "statusCounts": {
     "strict-verified-existing-card": 796,
     "public-tested-partial": 26,
-    "strict-verified": 10,
-    "draft-from-raw": 232,
+    "strict-verified": 11,
+    "draft-from-raw": 231,
     "draft-from-reviewed-source": 34
   },
   "familyCounts": {
@@ -39,9 +39,9 @@
       "NCI/Cactus CIR"
     ],
     "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)",
-    "resolvedStructureCandidates": 1709,
+    "resolvedStructureCandidates": 1720,
     "unresolvedStructureCandidates": 2030,
-    "exampleCandidates": 5434
+    "exampleCandidates": 5445
   },
   "cards": [
     {
@@ -11571,15 +11571,15 @@
       "title": "Nitro and nitroso compounds",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.5.1.md",
       "pdfPages": [
         504,
         505
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 11,
+      "resolvedStructureCandidates": 11,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         504,
@@ -11587,7 +11587,8 @@
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 5
+      "candidateHeadingCount": 5,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.5.2",

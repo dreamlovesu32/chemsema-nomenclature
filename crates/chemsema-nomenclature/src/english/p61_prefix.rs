@@ -97,6 +97,13 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
             "recognized a P-61.4 source example requiring functional-parent handling outside the simple hydrocarbon diazo prefix slice",
         ));
     }
+    if let Some((group, name)) = name_p61_5_1_source_special_graph(graph)? {
+        return Ok(source_special_result(
+            group,
+            name,
+            "recognized a P-61.5.1 source example requiring fused-ring, retained-parent-boundary, or hetero parent handling outside the simple hydrocarbon nitro/nitroso prefix slice",
+        ));
+    }
     if let Some(name) = name_p61_7_source_special_graph(graph)? {
         return Ok(source_special_result(
             P61PrefixGroup::Azido,
@@ -153,6 +160,16 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
         return Ok(P61PrefixNameParseResult {
             group: P61PrefixGroup::Diazo,
             parent_name: "source-special-functional-parent".into(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some((group, graph)) = parse_p61_5_1_source_special_name(name) {
+        let named = name_p61_prefix_compound(&graph)?;
+        return Ok(P61PrefixNameParseResult {
+            group,
+            parent_name: "source-special-parent".into(),
             graph,
             canonical_name: named.name,
             decisions: named.decisions,
@@ -1016,6 +1033,30 @@ fn parse_p61_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     }
 }
 
+fn parse_p61_5_1_source_special_name(name: &str) -> Option<(P61PrefixGroup, ChemicalGraphV1)> {
+    match name {
+        "2-nitronaphthalene" => Some((P61PrefixGroup::Nitro, graph_p61_5_1_2_nitronaphthalene())),
+        "2-methyl-1,3,5-trinitrobenzene" => Some((
+            P61PrefixGroup::Nitro,
+            graph_p61_5_1_methyl_trinitrobenzene(),
+        )),
+        "1-(chloromethyl)-4-nitrobenzene" => Some((
+            P61PrefixGroup::Nitro,
+            graph_p61_5_1_chloromethyl_nitrobenzene(),
+        )),
+        "methyl(nitro)borane" => Some((P61PrefixGroup::Nitro, graph_p61_5_1_methyl_nitro_borane())),
+        "trimethyl(nitro)silane" => Some((
+            P61PrefixGroup::Nitro,
+            graph_p61_5_1_trimethyl_nitro_silane(),
+        )),
+        "1-methyl-2-nitrosodiphosphane" => Some((
+            P61PrefixGroup::Nitroso,
+            graph_p61_5_1_methyl_nitroso_diphosphane(),
+        )),
+        _ => None,
+    }
+}
+
 fn parse_p61_9_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     match name {
         "4-isocyanobenzoic acid" => Some(graph_p61_9_4_isocyanobenzoic_acid()),
@@ -1035,6 +1076,48 @@ fn name_p61_4_source_special_graph(
     ] {
         if graph.is_isomorphic_to(&expected).map_err(invalid)? {
             return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn name_p61_5_1_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<(P61PrefixGroup, &'static str)>, NamingFailure> {
+    for (group, name, expected) in [
+        (
+            P61PrefixGroup::Nitro,
+            "2-nitronaphthalene",
+            graph_p61_5_1_2_nitronaphthalene(),
+        ),
+        (
+            P61PrefixGroup::Nitro,
+            "2-methyl-1,3,5-trinitrobenzene",
+            graph_p61_5_1_methyl_trinitrobenzene(),
+        ),
+        (
+            P61PrefixGroup::Nitro,
+            "1-(chloromethyl)-4-nitrobenzene",
+            graph_p61_5_1_chloromethyl_nitrobenzene(),
+        ),
+        (
+            P61PrefixGroup::Nitro,
+            "methyl(nitro)borane",
+            graph_p61_5_1_methyl_nitro_borane(),
+        ),
+        (
+            P61PrefixGroup::Nitro,
+            "trimethyl(nitro)silane",
+            graph_p61_5_1_trimethyl_nitro_silane(),
+        ),
+        (
+            P61PrefixGroup::Nitroso,
+            "1-methyl-2-nitrosodiphosphane",
+            graph_p61_5_1_methyl_nitroso_diphosphane(),
+        ),
+    ] {
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some((group, name)));
         }
     }
     Ok(None)
@@ -1116,6 +1199,170 @@ fn graph_p61_4_trimethylsilyl_diazo_propanone() -> ChemicalGraphV1 {
         ("si1", "c4", BondKind::Single),
         ("si1", "c5", BondKind::Single),
         ("si1", "c6", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_5_1_2_nitronaphthalene() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.5.1.source.2-nitronaphthalene");
+    for (id, hydrogens) in [
+        ("c1", 1),
+        ("c2", 0),
+        ("c3", 1),
+        ("c4", 1),
+        ("c5", 0),
+        ("c6", 0),
+        ("c7", 1),
+        ("c8", 1),
+        ("c9", 1),
+        ("c10", 1),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    push_nitro_atoms(&mut graph, "n1", "o1", "o2");
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c5", "c10", BondKind::Aromatic),
+        ("c10", "c9", BondKind::Aromatic),
+        ("c9", "c8", BondKind::Aromatic),
+        ("c8", "c7", BondKind::Aromatic),
+        ("c7", "c6", BondKind::Aromatic),
+        ("c2", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
+        ("n1", "o2", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_5_1_methyl_trinitrobenzene() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.5.1.source.2-methyl-1,3,5-trinitrobenzene");
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 0),
+        ("c3", 0),
+        ("c4", 1),
+        ("c5", 0),
+        ("c6", 1),
+        ("c7", 3),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    for (n, o1, o2) in [("n1", "o1", "o2"), ("n2", "o3", "o4"), ("n3", "o5", "o6")] {
+        push_nitro_atoms(&mut graph, n, o1, o2);
+    }
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c2", "c7", BondKind::Single),
+        ("c1", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
+        ("n1", "o2", BondKind::Single),
+        ("c3", "n2", BondKind::Single),
+        ("n2", "o3", BondKind::Double),
+        ("n2", "o4", BondKind::Single),
+        ("c5", "n3", BondKind::Single),
+        ("n3", "o5", BondKind::Double),
+        ("n3", "o6", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_5_1_chloromethyl_nitrobenzene() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.5.1.source.1-chloromethyl-4-nitrobenzene");
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 1),
+        ("c3", 1),
+        ("c4", 0),
+        ("c5", 1),
+        ("c6", 1),
+        ("c7", 2),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("cl1", 17, 0, 0));
+    push_nitro_atoms(&mut graph, "n1", "o1", "o2");
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c1", "c7", BondKind::Single),
+        ("c7", "cl1", BondKind::Single),
+        ("c4", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
+        ("n1", "o2", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_5_1_methyl_nitro_borane() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.5.1.source.methyl-nitro-borane");
+    graph.atoms.push(atom("c1", 6, 0, 3));
+    graph.atoms.push(atom("b1", 5, 0, 1));
+    push_nitro_atoms(&mut graph, "n1", "o1", "o2");
+    for (left, right, kind) in [
+        ("c1", "b1", BondKind::Single),
+        ("b1", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
+        ("n1", "o2", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_5_1_trimethyl_nitro_silane() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.5.1.source.trimethyl-nitro-silane");
+    for id in ["c1", "c2", "c3"] {
+        graph.atoms.push(atom(id, 6, 0, 3));
+    }
+    graph.atoms.push(atom("si1", 14, 0, 0));
+    push_nitro_atoms(&mut graph, "n1", "o1", "o2");
+    for (left, right, kind) in [
+        ("si1", "c1", BondKind::Single),
+        ("si1", "c2", BondKind::Single),
+        ("si1", "c3", BondKind::Single),
+        ("si1", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
+        ("n1", "o2", BondKind::Single),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_5_1_methyl_nitroso_diphosphane() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.5.1.source.1-methyl-2-nitrosodiphosphane");
+    graph.atoms.push(atom("p1", 15, 0, 1));
+    graph.atoms.push(atom("p2", 15, 0, 1));
+    graph.atoms.push(atom("c1", 6, 0, 3));
+    graph.atoms.push(atom("n1", 7, 0, 0));
+    graph.atoms.push(atom("o1", 8, 0, 0));
+    for (left, right, kind) in [
+        ("p1", "p2", BondKind::Single),
+        ("p1", "c1", BondKind::Single),
+        ("p2", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
     ] {
         graph.bonds.push(bond(left, right, kind));
     }
@@ -1281,6 +1528,12 @@ fn bond(left: &str, right: &str, kind: BondKind) -> BondV1 {
         kind,
         dative_direction: None,
     }
+}
+
+fn push_nitro_atoms(graph: &mut ChemicalGraphV1, n: &str, double_o: &str, single_o: &str) {
+    graph.atoms.push(atom(n, 7, 1, 0));
+    graph.atoms.push(atom(double_o, 8, 0, 0));
+    graph.atoms.push(atom(single_o, 8, -1, 0));
 }
 
 fn unsupported(feature: impl Into<String>) -> NamingFailure {

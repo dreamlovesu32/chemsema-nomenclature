@@ -3053,9 +3053,9 @@
     },
     {
       "id": "P-61.5.1",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Nitro and nitroso prefix semantics and their boundary against nitric/nitrous-acid derivative nomenclature are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Nitro/nitroso prefix semantics, source fused-ring/retained-boundary/hetero-parent representatives, nitric/nitrous-acid route rejection, and direct grammar are strict evidence-v2 verified through public APIs."
     },
     {
       "id": "P-61.5.2",

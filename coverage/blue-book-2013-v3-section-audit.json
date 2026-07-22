@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 954,
+    "legacyCompletedClaims": 955,
     "pendingRevalidationClaims": 13,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -7302,6 +7302,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "diazo-prefix-functional-parent"
+    },
+    {
+      "id": "P-61.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        504,
+        505
+      ],
+      "evidenceRecord": "P-61.5.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "nitro-nitroso-prefix-vs-p67-route"
     },
     {
       "id": "P-61.7",

@@ -12435,6 +12435,42 @@
           "textHash": "sha256:8f8cefa4b70c5181c60bd503d6569f9a5a23e11058baa07b0985604f5c7144e2"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.5.1",
+      "section": "P-61.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use nitro and nitroso as prefixes for the source P-61.5.1 domain, including carbon parents and listed borane/silane/diphosphane representatives; reject retained/general alternatives and nitric/nitrous-acid routes here.",
+      "summaryZh": "P-61.5.1 ? nitro/nitroso ??????????????????? borane/silane/diphosphane ??????/??????/????????????",
+      "priorityNotes": "Nitro/nitroso prefix route is preferred here unless P-67 nitric/nitrous-acid derivative nomenclature controls.",
+      "conflictNotes": "No internal conflict recorded; alternatives are handled as priority boundaries. English priority is separate from Chinese CCS authority.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
+        },
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
+        }
+      ]
     }
   ]
 }

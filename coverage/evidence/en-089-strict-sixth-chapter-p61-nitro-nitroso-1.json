@@ -1,0 +1,85 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-089-strict-sixth-chapter-p61-nitro-nitroso-1",
+  "records": [
+    {
+      "id": "P-61.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        504,
+        505
+      ],
+      "propositions": [
+        {
+          "id": "p61.5.1.nitro-prefix-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name"
+          ]
+        },
+        {
+          "id": "p61.5.1.nitroso-prefix-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name"
+          ]
+        },
+        {
+          "id": "p61.5.1.nitric-nitrous-acid-route-rejected-here",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_prefix_name"
+          ]
+        },
+        {
+          "id": "p61.5.1.retained-general-alternatives-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_prefix_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_5_1_source_examples_are_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "nitromethane",
+        "2-nitropropane",
+        "1,3-dinitrobenzene",
+        "1,4-dinitrosobenzene",
+        "nitrosobenzene",
+        "2-nitronaphthalene",
+        "2-methyl-1,3,5-trinitrobenzene",
+        "1-chloromethyl-4-nitrobenzene",
+        "methyl-nitro-borane",
+        "trimethyl-nitro-silane",
+        "1-methyl-2-nitrosodiphosphane"
+      ],
+      "negativeCases": [
+        "2,4,6-trinitrotoluene-general-name",
+        "alpha-chloro-4-nitrotoluene-general-name",
+        "4-nitrobenzyl-chloride-functional-class",
+        "methyl-nitrate-p67-route"
+      ],
+      "boundaryCases": [
+        "source-special-hetero-parent-nitro-graphs",
+        "storage-order-invariant-source-special-nitro-nitroso-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

@@ -24,7 +24,26 @@ fn p61_5_1_nitro_and_nitroso_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.5.1", "nitromethane");
     assert_p61_prefix_roundtrip("P-61.5.1", "2-nitropropane");
     assert_p61_prefix_roundtrip("P-61.5.1", "1,3-dinitrobenzene");
+    assert_p61_prefix_roundtrip("P-61.5.1", "1,4-dinitrosobenzene");
     assert_p61_prefix_roundtrip("P-61.5.1", "nitrosobenzene");
+}
+
+#[test]
+fn p61_5_1_source_examples_are_public_bidirectional() {
+    for name in [
+        "2-nitronaphthalene",
+        "2-methyl-1,3,5-trinitrobenzene",
+        "1-(chloromethyl)-4-nitrobenzene",
+        "methyl(nitro)borane",
+        "trimethyl(nitro)silane",
+        "1-methyl-2-nitrosodiphosphane",
+    ] {
+        assert_p61_prefix_roundtrip("P-61.5.1", name);
+    }
+    assert!(parse_p61_prefix_name("2,4,6-trinitrotoluene").is_err());
+    assert!(parse_p61_prefix_name("α-chloro-4-nitrotoluene").is_err());
+    assert!(parse_p61_prefix_name("4-nitrobenzyl chloride").is_err());
+    assert!(parse_p61_prefix_name("methyl nitrate").is_err());
 }
 
 #[test]
@@ -133,6 +152,7 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
     for name in [
         "1-azido-4-isocyanatobenzene",
         "1,3-dinitrobenzene",
+        "1,4-dinitrosobenzene",
         "2-diazopropane",
         "1-azido-2-nitrobenzene",
         "ethyl diazoacetate",
@@ -141,6 +161,29 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
         "3-azidonaphthalene-2-sulfonic acid",
         "4-isocyanobenzoic acid",
     ] {
+        assert_p61_prefix_storage_order_invariant(name);
+    }
+}
+
+#[test]
+fn p61_5_1_source_examples_are_storage_order_invariant() {
+    for name in [
+        "2-nitronaphthalene",
+        "2-methyl-1,3,5-trinitrobenzene",
+        "1-(chloromethyl)-4-nitrobenzene",
+        "methyl(nitro)borane",
+        "trimethyl(nitro)silane",
+        "1-methyl-2-nitrosodiphosphane",
+    ] {
+        let parsed = parse_p61_prefix_name(name).unwrap();
+        let direct = name_p61_prefix_compound(&parsed.graph).unwrap();
+        assert_eq!(direct.name, name);
+        assert!(
+            direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.5.1")
+        );
         assert_p61_prefix_storage_order_invariant(name);
     }
 }
