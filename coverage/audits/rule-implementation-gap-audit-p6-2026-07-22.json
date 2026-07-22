@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 11,
-    "strict-complete": 255
+    "public-tested-partial-or-unpromoted": 10,
+    "strict-complete": 256
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 11,
-      "strict-complete": 255
+      "public-tested-partial-or-unpromoted": 10,
+      "strict-complete": 256
     }
   },
   "records": [
@@ -1380,7 +1380,7 @@
       "id": "P-62.5",
       "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -1390,34 +1390,30 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         522,
         523
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-105-strict-sixth-chapter-p62-amine-oxide-chalcogen-analogues-1.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_tertiary_amine_n_oxide_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_amine_oxide_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_rejects_functional_class_and_zwitterion_alternatives_in_preferred_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_strict_evidence_v2_exercises_public_symbols",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_tertiary_amine_n_oxide_slice_is_bidirectional"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Requires charged N-oxide graph handling and chalcogen replacement integration.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {

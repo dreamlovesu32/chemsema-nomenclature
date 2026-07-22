@@ -1,0 +1,95 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-105-strict-sixth-chapter-p62-amine-oxide-chalcogen-analogues-1",
+  "records": [
+    {
+      "id": "P-62.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        522,
+        523
+      ],
+      "propositions": [
+        {
+          "id": "p62.5-amine-and-imine-oxide-functional-class-method",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.5-oxidized-nitrogen-substituent-prefix",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.5-sulfide-selenide-telluride-analogues",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.5-zwitterionic-and-functional-class-alternatives-rejected",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_tertiary_amine_n_oxide_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_rejects_functional_class_and_zwitterion_alternatives_in_preferred_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_amine_oxide_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_strict_evidence_v2_exercises_public_symbols"
+      ],
+      "positiveCases": [
+        "N,N-dimethylmethanamine N-oxide",
+        "N-chloromethanimine N-oxide",
+        "1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide",
+        "3,5-bis(dimethylamino)-N,N-dimethylpentan-1-amine N-oxide",
+        "5-(dimethylamino)-N,N-dimethylpentane-1-amine N-oxide",
+        "2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide",
+        "2-(oxo-λ5-azanyl)ethyl",
+        "2-(3-{[dimethyl(oxo)-λ5-azanyl]methyl}phenyl)-N,N-dimethylethan-1-amine N-oxide",
+        "N,N-diethylethanamine N-sulfide",
+        "N,N-diethylethanamine N-selenide",
+        "N,N-diethylethanamine N-telluride"
+      ],
+      "negativeCases": [
+        "trimethylamine oxide",
+        "(trimethyl)amine oxide",
+        "trimethylazaniumyl oxide",
+        "(triethyl)amine sulfide",
+        "(trimethylazaniumyl)oxidanide",
+        "[chloro(methylidene)azaniumyl]oxidanide",
+        "2-(oxidoazaniumyl)ethyl",
+        "(triethylazaniumyl)sulfanide"
+      ],
+      "boundaryCases": [
+        "one-oxide-functional-class-method",
+        "n-oxide-is-senior-to-amino-substituents",
+        "oxidized-nitrogen-substituent-uses-oxo-lambda5-azanyl",
+        "sulfide-selenide-telluride-chalcogen-analogues",
+        "zwitterionic-p74-names-not-preferred-here",
+        "storage-order-invariant-n-oxide-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

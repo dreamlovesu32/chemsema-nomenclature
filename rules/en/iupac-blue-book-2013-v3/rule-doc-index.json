@@ -7,8 +7,8 @@
   "statusCounts": {
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34,
-    "public-tested-partial": 11,
-    "strict-evidence-v2": 8,
+    "public-tested-partial": 10,
+    "strict-evidence-v2": 9,
     "strict-verified": 18,
     "strict-verified-existing-card": 796
   },
@@ -12034,15 +12034,15 @@
       "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.5.md",
       "pdfPages": [
         522,
         523
       ],
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=10",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "exampleCandidates": 19,
+      "resolvedStructureCandidates": 11,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         522,

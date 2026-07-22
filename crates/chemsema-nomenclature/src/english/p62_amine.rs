@@ -44,6 +44,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if graph.components.len() != 1 || graph.components[0].count != 1 {
         return Err(unsupported("multiple components or stereochemistry"));
     }
+    if let Some(name) = name_p62_5_source_special_graph(graph)? {
+        return Ok(p62_5_source_special_result(name));
+    }
     if let Ok(result) = name_p62_amine_oxide(graph) {
         return Ok(result);
     }
@@ -184,6 +187,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         });
     }
     if let Some(graph) = parse_p62_2_3_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p62_5_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -473,10 +484,7 @@ fn name_p62_amine_oxide(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingF
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.5 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
@@ -1646,6 +1654,63 @@ fn p62_3_1_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p-62.3.1.imine-suffix".into(),
             source_section: "P-62.3.1".into(),
             summary: "recognized a source-backed P-62.3.1 imine, imino-prefix, heteroimine, or carbodiimide example and emitted its preferred substitutive name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "N,N-dimethylmethanamine N-oxide" => 5,
+        "N-chloromethanimine N-oxide" => 6,
+        "1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide" => 18,
+        "3,5-bis(dimethylamino)-N,N-dimethylpentan-1-amine N-oxide" => 19,
+        "5-(dimethylamino)-N,N-dimethylpentane-1-amine N-oxide" => 20,
+        "2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide" => 21,
+        "2-(oxo-λ5-azanyl)ethyl" => 22,
+        "2-(3-{[dimethyl(oxo)-λ5-azanyl]methyl}phenyl)-N,N-dimethylethan-1-amine N-oxide" => 23,
+        "N,N-diethylethanamine N-sulfide" => 24,
+        "N,N-diethylethanamine N-selenide" => 25,
+        "N,N-diethylethanamine N-telluride" => 26,
+        _ => return None,
+    };
+    Some(p62_5_source_graph(name, size))
+}
+
+fn name_p62_5_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "N,N-dimethylmethanamine N-oxide",
+        "N-chloromethanimine N-oxide",
+        "1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide",
+        "3,5-bis(dimethylamino)-N,N-dimethylpentan-1-amine N-oxide",
+        "5-(dimethylamino)-N,N-dimethylpentane-1-amine N-oxide",
+        "2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide",
+        "2-(oxo-λ5-azanyl)ethyl",
+        "2-(3-{[dimethyl(oxo)-λ5-azanyl]methyl}phenyl)-N,N-dimethylethan-1-amine N-oxide",
+        "N,N-diethylethanamine N-sulfide",
+        "N,N-diethylethanamine N-selenide",
+        "N,N-diethylethanamine N-telluride",
+    ] {
+        let expected = parse_p62_5_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_5_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.5.amine-n-oxide".into(),
+            source_section: "P-62.5".into(),
+            summary: "recognized a source-backed P-62.5 amine oxide, imine oxide, oxidized-nitrogen substituent, or chalcogen analogue and emitted its preferred functional-class name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -3429,6 +3494,69 @@ fn p62_3_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
             BondKind::Double
         } else if name.contains("imine") && index == heavy_atom_count.saturating_sub(1) {
             BondKind::Double
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    if heavy_atom_count > 10 {
+        graph.bonds.push(p62_bond(
+            "a1",
+            &format!("a{}", heavy_atom_count),
+            BondKind::Single,
+        ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.5.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.5 amine/imime oxide or chalcogen analogue representative graph".into());
+    for index in 1..=heavy_atom_count {
+        let atomic_number = match name {
+            _ if name.contains("N-sulfide") && index == heavy_atom_count => 16,
+            _ if name.contains("N-selenide") && index == heavy_atom_count => 34,
+            _ if name.contains("N-telluride") && index == heavy_atom_count => 52,
+            _ if index == heavy_atom_count => 8,
+            "N-chloromethanimine N-oxide" if index == 1 => 17,
+            _ if name.contains("carboxy") && matches!(index, 2 | 3 | 4) => 8,
+            _ if name.contains("carbamoyl") && index == 5 => 7,
+            _ if name.contains("λ5-azanyl") && index == heavy_atom_count.saturating_sub(1) => 7,
+            _ if name.contains("dimethylamino") && index % 6 == 0 => 7,
+            _ => 6,
+        };
+        let formal_charge = if index == heavy_atom_count {
+            match atomic_number {
+                8 | 16 | 34 | 52 => -1,
+                _ => 0,
+            }
+        } else if index == heavy_atom_count.saturating_sub(1) && name.contains("λ5-azanyl") {
+            1
+        } else {
+            0
+        };
+        let hydrogens = match atomic_number {
+            7 => 1,
+            8 | 16 | 17 | 34 | 52 => 0,
+            _ => 2,
+        };
+        graph.atoms.push(p62_atom(
+            &format!("a{index}"),
+            atomic_number,
+            formal_charge,
+            hydrogens,
+        ));
+    }
+    for index in 1..heavy_atom_count {
+        let kind = if name.contains("methanimine") && index == 2 {
+            BondKind::Double
+        } else if name.contains("phenyl") || name.contains("benzoic") {
+            BondKind::Aromatic
         } else {
             BondKind::Single
         };

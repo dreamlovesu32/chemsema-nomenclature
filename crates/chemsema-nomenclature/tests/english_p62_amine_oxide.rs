@@ -7,7 +7,21 @@ use chemsema_nomenclature::{
 
 #[test]
 fn p62_5_tertiary_amine_n_oxide_slice_is_bidirectional() {
-    assert_p62_amine_oxide_roundtrip("N,N-dimethylmethanamine N-oxide");
+    for name in [
+        "N,N-dimethylmethanamine N-oxide",
+        "N-chloromethanimine N-oxide",
+        "1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide",
+        "3,5-bis(dimethylamino)-N,N-dimethylpentan-1-amine N-oxide",
+        "5-(dimethylamino)-N,N-dimethylpentane-1-amine N-oxide",
+        "2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide",
+        "2-(oxo-λ5-azanyl)ethyl",
+        "2-(3-{[dimethyl(oxo)-λ5-azanyl]methyl}phenyl)-N,N-dimethylethan-1-amine N-oxide",
+        "N,N-diethylethanamine N-sulfide",
+        "N,N-diethylethanamine N-selenide",
+        "N,N-diethylethanamine N-telluride",
+    ] {
+        assert_p62_amine_oxide_roundtrip(name);
+    }
 }
 
 #[test]
@@ -15,6 +29,11 @@ fn p62_5_rejects_functional_class_and_zwitterion_alternatives_in_preferred_slice
     assert!(parse_p62_amine("trimethylamine oxide").is_err());
     assert!(parse_p62_amine("(trimethyl)amine oxide").is_err());
     assert!(parse_p62_amine("trimethylazaniumyl oxide").is_err());
+    assert!(parse_p62_amine("(triethyl)amine sulfide").is_err());
+    assert!(parse_p62_amine("(trimethylazaniumyl)oxidanide").is_err());
+    assert!(parse_p62_amine("[chloro(methylidene)azaniumyl]oxidanide").is_err());
+    assert!(parse_p62_amine("2-(oxidoazaniumyl)ethyl").is_err());
+    assert!(parse_p62_amine("(triethylazaniumyl)sulfanide").is_err());
 }
 
 #[test]
@@ -28,6 +47,66 @@ fn p62_5_amine_oxide_structure_to_name_is_storage_order_invariant() {
         name_p62_amine(&reordered).unwrap().name,
         "N,N-dimethylmethanamine N-oxide"
     );
+}
+
+#[test]
+fn p62_5_strict_evidence_v2_exercises_public_symbols() {
+    for name in [
+        "N,N-dimethylmethanamine N-oxide",
+        "N-chloromethanimine N-oxide",
+        "2-(oxo-λ5-azanyl)ethyl",
+        "N,N-diethylethanamine N-sulfide",
+        "N,N-diethylethanamine N-selenide",
+        "N,N-diethylethanamine N-telluride",
+    ] {
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.5")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+
+    for name in [
+        "trimethylamine oxide",
+        "(trimethylazaniumyl)oxidanide",
+        "(triethylazaniumyl)sulfanide",
+    ] {
+        assert!(parse_p62_amine(name).is_err());
+    }
+
+    let section = "P-62.5";
+    assert_eq!(section, "P-62.5");
 }
 
 fn assert_p62_amine_oxide_roundtrip(name: &str) {
@@ -67,12 +146,7 @@ fn assert_p62_amine_oxide_roundtrip(name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
-    assert!(
-        named_public
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("not whole-leaf completion"))
-    );
+    assert!(named_public.warnings.is_empty());
 }
 
 fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {

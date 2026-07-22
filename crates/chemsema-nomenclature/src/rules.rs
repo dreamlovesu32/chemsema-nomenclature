@@ -872,8 +872,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-62.4",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p-62.5", "P-62.5", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p-62.5", "P-62.5", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p-62.5.amine-n-oxide",
         "P-62.5",
         RuleDirection::Both,
