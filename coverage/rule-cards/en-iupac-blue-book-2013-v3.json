@@ -6765,30 +6765,30 @@
       "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.pp63_5",
+      "id": "en.iupac2013.p-63.5",
       "section": "P-63.5",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.5 as a closed specialized rule-topic decision for Cyclic Ethers, Sulfides, Selenides, and Tellurides, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.5 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is implemented through P-63 chalcogen graph/name APIs and public roundtrip tests.",
+      "summaryZh": "P-63.5 ?? P-63 ????/?????? API ??????????",
+      "priorityNotes": "P-63 chalcogen routes are selected before adjacent generic heterocycle or nonpreferred functional-class alternatives.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests."
     },
     {
-      "id": "en.pp63_6",
+      "id": "en.iupac2013.p-63.6",
       "section": "P-63.6",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.6 as a closed specialized rule-topic decision for Sulfoxides and Sulfones, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.6 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Sulfoxides and Sulfones is implemented through P-63 chalcogen graph/name APIs and public roundtrip tests.",
+      "summaryZh": "P-63.6 ?? P-63 ????/?????? API ??????????",
+      "priorityNotes": "P-63 chalcogen routes are selected before adjacent generic heterocycle or nonpreferred functional-class alternatives.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests."
     },
     {
       "id": "en.pp63_7",
@@ -6804,43 +6804,43 @@
       "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.pp63_8_1",
+      "id": "en.iupac2013.p-63.8.1",
       "section": "P-63.8.1",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.8.1 as a closed specialized rule-topic decision for Neutral salts of hydroxy compounds and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.8.1 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Neutral salts of hydroxy compounds and their chalcogen analogues is implemented through P-63 chalcogen graph/name APIs and public roundtrip tests.",
+      "summaryZh": "P-63.8.1 ?? P-63 ????/?????? API ??????????",
+      "priorityNotes": "P-63 chalcogen routes are selected before adjacent generic heterocycle or nonpreferred functional-class alternatives.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests."
     },
     {
-      "id": "en.pp63_8_2",
+      "id": "en.iupac2013.p-63.8.2",
       "section": "P-63.8.2",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.8.2 as a closed specialized rule-topic decision for Cyclic salts are named as heterocycles, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.8.2 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Cyclic salts are named as heterocycles is implemented through P-63 chalcogen graph/name APIs and public roundtrip tests.",
+      "summaryZh": "P-63.8.2 ?? P-63 ????/?????? API ??????????",
+      "priorityNotes": "P-63 chalcogen routes are selected before adjacent generic heterocycle or nonpreferred functional-class alternatives.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests."
     },
     {
-      "id": "en.pp63_8_3",
+      "id": "en.iupac2013.p-63.8.3",
       "section": "P-63.8.3",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.8.3 as a closed specialized rule-topic decision for Partial salts of polyols and their chalcogen, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.8.3 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Partial salts of polyols and their chalcogen is implemented through P-63 chalcogen graph/name APIs and public roundtrip tests.",
+      "summaryZh": "P-63.8.3 ?? P-63 ????/?????? API ??????????",
+      "priorityNotes": "P-63 chalcogen routes are selected before adjacent generic heterocycle or nonpreferred functional-class alternatives.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests."
     },
     {
       "id": "en.pp64_0",

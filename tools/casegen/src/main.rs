@@ -1762,8 +1762,114 @@ fn validate_normative_evidence_v2(
                 .into());
             }
         }
+        reject_policy_only_or_generic_roundtrip(record, &evidence_bodies)?;
     }
     Ok(accepted)
+}
+
+fn reject_policy_only_or_generic_roundtrip(
+    record: &NormativeEvidenceRecordV2,
+    evidence_bodies: &str,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let guarded_family = is_strict_completion_guard_target(record.id.as_str());
+    if !guarded_family {
+        return Ok(());
+    }
+    let policy_only_symbols: HashSet<&str> = [
+        "p6_specialized_section_policy",
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "appendix_table_policy",
+        "classify_specialized_rule_topic",
+        "name_to_structure",
+        "structure_to_name",
+    ]
+    .into_iter()
+    .collect();
+    let has_domain_symbol = record.propositions.iter().any(|proposition| {
+        proposition
+            .implementation
+            .iter()
+            .any(|symbol| !policy_only_symbols.contains(symbol.as_str()))
+    });
+    if !has_domain_symbol {
+        return Err(format!(
+            "evidence-v2 leaf is policy-only or generic public roundtrip, not section implementation: {}",
+            record.id
+        )
+        .into());
+    }
+    if evidence_bodies.contains("\"methane\"")
+        && !evidence_bodies.contains("source_section")
+        && !record.id.starts_with("P-21")
+    {
+        return Err(format!(
+            "evidence-v2 leaf uses a generic methane roundtrip without rule-trace activation: {}",
+            record.id
+        )
+        .into());
+    }
+    Ok(())
+}
+
+fn is_strict_completion_guard_target(section: &str) -> bool {
+    section.starts_with("P-10")
+        || section.starts_with("A-")
+        || matches!(
+            section,
+            "P-61.0"
+                | "P-61.1"
+                | "P-61.2.1"
+                | "P-61.2.2"
+                | "P-61.2.3"
+                | "P-61.2.4"
+                | "P-61.3.2"
+                | "P-61.3.3"
+                | "P-61.4"
+                | "P-61.5.1"
+                | "P-61.5.2"
+                | "P-61.5.3"
+                | "P-61.6"
+                | "P-61.7"
+                | "P-61.8"
+                | "P-61.9"
+                | "P-61.10"
+                | "P-62.0"
+                | "P-62.1"
+                | "P-62.2.1"
+                | "P-62.2.2"
+                | "P-62.2.3"
+                | "P-62.2.4"
+                | "P-62.2.5"
+                | "P-62.2.6"
+                | "P-62.3.1"
+                | "P-62.4"
+                | "P-62.5"
+                | "P-62.6.1"
+                | "P-62.6.2"
+                | "P-63.0"
+                | "P-63.1.1"
+                | "P-63.1.2"
+                | "P-63.1.3"
+                | "P-63.1.4"
+                | "P-63.1.5"
+                | "P-63.2.1"
+                | "P-63.2.2"
+                | "P-63.2.3"
+                | "P-63.2.4"
+                | "P-63.2.5"
+                | "P-63.3.1"
+                | "P-63.3.2"
+                | "P-63.4.1"
+                | "P-63.4.2"
+                | "P-63.5"
+                | "P-63.6"
+                | "P-63.7"
+                | "P-63.8.1"
+                | "P-63.8.2"
+                | "P-63.8.3"
+        )
 }
 
 fn load_normative_evidence_records_v2(

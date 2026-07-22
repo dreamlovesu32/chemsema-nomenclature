@@ -6,255 +6,2254 @@
   "baselineUnmappedDenominator": 543,
   "target": "Complete two hundred and fifty previously unmapped English functional-derivative, main-group, organometallic, radical, anion, and cation leaf sections bidirectionally.",
   "sections": [
-    {"order":1,"id":"P-63.5","workstream":"chalcogen and carbonyl compounds","title":"Cyclic Ethers, Sulfides, Selenides, and Tellurides","researchPdfPage":543,"evidenceStatus":"pending"},
-    {"order":2,"id":"P-63.6","workstream":"chalcogen and carbonyl compounds","title":"Sulfoxides and Sulfones","researchPdfPage":544,"evidenceStatus":"pending"},
-    {"order":3,"id":"P-63.7","workstream":"chalcogen and carbonyl compounds","title":"Polyfunctional Compounds","researchPdfPage":545,"evidenceStatus":"pending"},
-    {"order":4,"id":"P-63.8.1","workstream":"chalcogen and carbonyl compounds","title":"Neutral salts of hydroxy compounds and their chalcogen analogues","researchPdfPage":547,"evidenceStatus":"pending"},
-    {"order":5,"id":"P-63.8.2","workstream":"chalcogen and carbonyl compounds","title":"Cyclic salts are named as heterocycles","researchPdfPage":548,"evidenceStatus":"pending"},
-    {"order":6,"id":"P-63.8.3","workstream":"chalcogen and carbonyl compounds","title":"Partial salts of polyols and their chalcogen","researchPdfPage":548,"evidenceStatus":"pending"},
-    {"order":7,"id":"P-64.0","workstream":"chalcogen and carbonyl compounds","title":"Introduction","sourcePdfPage":548,"researchPdfPage":548,"evidenceStatus":"verified"},
-    {"order":8,"id":"P-64.1.1","workstream":"chalcogen and carbonyl compounds","title":"Ketones","sourcePdfPage":549,"researchPdfPage":549,"evidenceStatus":"verified"},
-    {"order":9,"id":"P-64.1.2","workstream":"chalcogen and carbonyl compounds","title":"Pseudoketones and heterones","sourcePdfPage":549,"researchPdfPage":549,"evidenceStatus":"verified"},
-    {"order":10,"id":"P-64.2.2.2","workstream":"chalcogen and carbonyl compounds","title":"Cyclic ketones","sourcePdfPage":553,"researchPdfPage":553,"evidenceStatus":"verified"},
-    {"order":11,"id":"P-64.2.2.3","workstream":"chalcogen and carbonyl compounds","title":"Seniority order for numbering","sourcePdfPage":556,"researchPdfPage":556,"evidenceStatus":"verified"},
-    {"order":12,"id":"P-64.2.2.4","workstream":"chalcogen and carbonyl compounds","title":"Ketenes","sourcePdfPage":558,"researchPdfPage":558,"evidenceStatus":"verified"},
-    {"order":13,"id":"P-64.3.1","workstream":"chalcogen and carbonyl compounds","title":"Cyclic anhydrides, esters and amides","sourcePdfPage":558,"researchPdfPage":558,"evidenceStatus":"verified"},
-    {"order":14,"id":"P-64.3.2","workstream":"chalcogen and carbonyl compounds","title":"Acyclic pseudoketones","sourcePdfPage":560,"researchPdfPage":560,"evidenceStatus":"verified"},
-    {"order":15,"id":"P-64.4.1","workstream":"chalcogen and carbonyl compounds","title":"Acyclic heterones","sourcePdfPage":561,"researchPdfPage":561,"evidenceStatus":"verified"},
-    {"order":16,"id":"P-64.4.2","workstream":"chalcogen and carbonyl compounds","title":"Thioketone and thioaldehyde oxides","sourcePdfPage":561,"researchPdfPage":561,"evidenceStatus":"verified"},
-    {"order":17,"id":"P-64.5.2","workstream":"chalcogen and carbonyl compounds","title":"Pseudoketones","sourcePdfPage":563,"researchPdfPage":563,"evidenceStatus":"verified"},
-    {"order":18,"id":"P-64.6.1","workstream":"chalcogen and carbonyl compounds","title":"Chalcogen analogues of ketones, pseudoketones and heterones","sourcePdfPage":564,"researchPdfPage":564,"evidenceStatus":"verified"},
-    {"order":19,"id":"P-64.6.2","workstream":"chalcogen and carbonyl compounds","title":"Seniority order of suffixes","sourcePdfPage":565,"researchPdfPage":565,"evidenceStatus":"verified"},
-    {"order":20,"id":"P-64.7.2","workstream":"chalcogen and carbonyl compounds","title":"There is no seniority order difference between ketones and pseudoketones","sourcePdfPage":567,"researchPdfPage":567,"evidenceStatus":"verified"},
-    {"order":21,"id":"P-64.7.3","workstream":"chalcogen and carbonyl compounds","title":"When an oxygen atom of a ketone, pseudoketone, or heterone is replaced by a sulfur, selenium or tellurium atom","sourcePdfPage":567,"researchPdfPage":567,"evidenceStatus":"verified"},
-    {"order":22,"id":"P-64.8","workstream":"chalcogen and carbonyl compounds","title":"Acyloins","sourcePdfPage":548,"researchPdfPage":548,"evidenceStatus":"verified"},
-    {"order":23,"id":"P-65.0","workstream":"acids and acyl derivatives","title":"Introduction","sourcePdfPage":568,"researchPdfPage":568,"evidenceStatus":"verified"},
-    {"order":24,"id":"P-65.1.2.2","workstream":"acids and acyl derivatives","title":"The suffix ‘carboxylic acid’","sourcePdfPage":572,"researchPdfPage":572,"evidenceStatus":"verified"},
-    {"order":25,"id":"P-65.1.2.3","workstream":"acids and acyl derivatives","title":"Seniority order for numbering","sourcePdfPage":574,"researchPdfPage":574,"evidenceStatus":"verified"},
-    {"order":26,"id":"P-65.1.3.1","workstream":"acids and acyl derivatives","title":"Carboximidic acids","sourcePdfPage":576,"researchPdfPage":576,"evidenceStatus":"verified"},
-    {"order":27,"id":"P-65.1.3.2","workstream":"acids and acyl derivatives","title":"Carbohydrazonic acids","sourcePdfPage":578,"researchPdfPage":578,"evidenceStatus":"verified"},
-    {"order":28,"id":"P-65.1.3.3","workstream":"acids and acyl derivatives","title":"Carbohydroximic acids","sourcePdfPage":579,"researchPdfPage":579,"evidenceStatus":"verified"},
-    {"order":29,"id":"P-65.1.4","workstream":"acids and acyl derivatives","title":"Peroxycarboxylic acids","sourcePdfPage":568,"researchPdfPage":568,"evidenceStatus":"verified"},
-    {"order":30,"id":"P-65.1.5.1","workstream":"acids and acyl derivatives","title":"Functional replacement in systematic names of carboxylic acids","sourcePdfPage":582,"researchPdfPage":582,"evidenceStatus":"verified"},
-    {"order":31,"id":"P-65.1.5.2","workstream":"acids and acyl derivatives","title":"Functional replacement in retained names of carboxylic acids","sourcePdfPage":578,"researchPdfPage":578,"evidenceStatus":"verified"},
-    {"order":32,"id":"P-65.1.5.3","workstream":"acids and acyl derivatives","title":"Functional replacement in peroxycarboxylic acids","sourcePdfPage":584,"researchPdfPage":584,"evidenceStatus":"verified"},
-    {"order":33,"id":"P-65.1.6","workstream":"acids and acyl derivatives","title":"Amic, anilic, and aldehydic acids","sourcePdfPage":568,"researchPdfPage":568,"evidenceStatus":"verified"},
-    {"order":34,"id":"P-65.1.7.1","workstream":"acids and acyl derivatives","title":"Definitions and name formation","sourcePdfPage":587,"researchPdfPage":587,"evidenceStatus":"verified"},
-    {"order":35,"id":"P-65.1.7.2","workstream":"acids and acyl derivatives","title":"Carboxylic acids having retained names that are preferred IUPAC names","sourcePdfPage":587,"researchPdfPage":587,"evidenceStatus":"verified"},
-    {"order":36,"id":"P-65.1.7.3","workstream":"acids and acyl derivatives","title":"Carboxylic acids with names retained only for general nomenclature","sourcePdfPage":587,"researchPdfPage":587,"evidenceStatus":"verified"},
-    {"order":37,"id":"P-65.1.7.4","workstream":"acids and acyl derivatives","title":"Systematically named carboxylic acids","sourcePdfPage":587,"researchPdfPage":587,"evidenceStatus":"verified"},
-    {"order":38,"id":"P-65.1.7.5","workstream":"acids and acyl derivatives","title":"Mixed acyl groups","sourcePdfPage":587,"researchPdfPage":587,"evidenceStatus":"verified"},
-    {"order":39,"id":"P-65.1.8","workstream":"acids and acyl derivatives","title":"Formic acid","sourcePdfPage":568,"researchPdfPage":568,"evidenceStatus":"verified"},
-    {"order":40,"id":"P-65.2.1","workstream":"acids and acyl derivatives","title":"Carbonic acid","sourcePdfPage":594,"researchPdfPage":594,"evidenceStatus":"verified"},
-    {"order":41,"id":"P-65.2.2","workstream":"acids and acyl derivatives","title":"Cyanic acid","sourcePdfPage":594,"researchPdfPage":594,"evidenceStatus":"verified"},
-    {"order":42,"id":"P-65.2.3","workstream":"acids and acyl derivatives","title":"Di-, tri-, tetra-, and polycarbonic acids","sourcePdfPage":594,"researchPdfPage":594,"evidenceStatus":"verified"},
-    {"order":43,"id":"P-65.3.0","workstream":"acids and acyl derivatives","title":"Introduction","sourcePdfPage":601,"researchPdfPage":601,"evidenceStatus":"verified"},
-    {"order":44,"id":"P-65.3.1","workstream":"acids and acyl derivatives","title":"Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acid","sourcePdfPage":601,"researchPdfPage":601,"evidenceStatus":"verified"},
-    {"order":45,"id":"P-65.3.2","workstream":"acids and acyl derivatives","title":"Substitutive nomenclature, prefix mode for sulfonic, sulfinic, etc. acids","sourcePdfPage":603,"researchPdfPage":603,"evidenceStatus":"verified"},
-    {"order":46,"id":"P-65.3.3","workstream":"acids and acyl derivatives","title":"Polyfunctional compounds","sourcePdfPage":606,"researchPdfPage":606,"evidenceStatus":"verified"},
-    {"order":47,"id":"P-65.4.1","workstream":"acids and acyl derivatives","title":"General methodology","sourcePdfPage":607,"researchPdfPage":607,"evidenceStatus":"verified"},
-    {"order":48,"id":"P-65.5.1","workstream":"acids and acyl derivatives","title":"Acyl halides from suffix acids","sourcePdfPage":608,"researchPdfPage":608,"evidenceStatus":"verified"},
-    {"order":49,"id":"P-65.5.2","workstream":"acids and acyl derivatives","title":"Acyl pseudohalides from suffix acids","sourcePdfPage":608,"researchPdfPage":608,"evidenceStatus":"verified"},
-    {"order":50,"id":"P-65.5.3","workstream":"acids and acyl derivatives","title":"Acyl halides and pseudohalides from carbonic, cyanic, and the polycarbonic acids","sourcePdfPage":608,"researchPdfPage":608,"evidenceStatus":"verified"},
-    {"order":51,"id":"P-65.5.4","workstream":"acids and acyl derivatives","title":"Acyl halides and pseudohalides as substituent groups","sourcePdfPage":608,"researchPdfPage":608,"evidenceStatus":"verified"},
-    {"order":52,"id":"P-65.6.1","workstream":"acids and acyl derivatives","title":"General methodology","sourcePdfPage":611,"researchPdfPage":611,"evidenceStatus":"verified"},
-    {"order":53,"id":"P-65.6.2","workstream":"acids and acyl derivatives","title":"Salts","sourcePdfPage":611,"researchPdfPage":611,"evidenceStatus":"verified"},
-    {"order":54,"id":"P-65.6.3.1","workstream":"acids and acyl derivatives","title":"Definitions","sourcePdfPage":613,"researchPdfPage":613,"evidenceStatus":"verified"},
-    {"order":55,"id":"P-65.6.3.2","workstream":"acids and acyl derivatives","title":"General methodology","sourcePdfPage":598,"researchPdfPage":598,"evidenceStatus":"verified"},
-    {"order":56,"id":"P-65.6.3.3.1","workstream":"acids and acyl derivatives","title":"Monoesters","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":57,"id":"P-65.6.3.3.2","workstream":"acids and acyl derivatives","title":"Polyesters derived from a single acid component","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":58,"id":"P-65.6.3.3.3","workstream":"acids and acyl derivatives","title":"Polyesters formed from a single ‘alcoholic’ component","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":59,"id":"P-65.6.3.3.4","workstream":"acids and acyl derivatives","title":"Polyesters derived from multiple acid components and multiple ‘alcoholic’ components","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":60,"id":"P-65.6.3.3.5","workstream":"acids and acyl derivatives","title":"Partial esters from polybasic acids and salts","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":61,"id":"P-65.6.3.3.6","workstream":"acids and acyl derivatives","title":"Substitutive nomenclature is senior to functional class nomenclature for preferred IUPAC names for esters","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":62,"id":"P-65.6.3.3.7","workstream":"acids and acyl derivatives","title":"Esters of acids modified by functional replacement","sourcePdfPage":615,"researchPdfPage":615,"evidenceStatus":"verified"},
-    {"order":63,"id":"P-65.6.3.4","workstream":"acids and acyl derivatives","title":"Pseudoesters","sourcePdfPage":613,"researchPdfPage":613,"evidenceStatus":"verified"},
-    {"order":64,"id":"P-65.6.3.5","workstream":"acids and acyl derivatives","title":"Cyclic esters","sourcePdfPage":613,"researchPdfPage":613,"evidenceStatus":"verified"},
-    {"order":65,"id":"P-65.6.3.6","workstream":"acids and acyl derivatives","title":"Acylals","sourcePdfPage":613,"researchPdfPage":613,"evidenceStatus":"verified"},
-    {"order":66,"id":"P-65.7.0","workstream":"acids and acyl derivatives","title":"Introduction","sourcePdfPage":627,"researchPdfPage":627,"evidenceStatus":"verified"},
-    {"order":67,"id":"P-65.7.1","workstream":"acids and acyl derivatives","title":"Symmetric anhydrides","sourcePdfPage":627,"researchPdfPage":627,"evidenceStatus":"verified"},
-    {"order":68,"id":"P-65.7.2","workstream":"acids and acyl derivatives","title":"Mixed anhydrides","sourcePdfPage":598,"researchPdfPage":598,"evidenceStatus":"verified"},
-    {"order":69,"id":"P-65.7.3","workstream":"acids and acyl derivatives","title":"Thioanhydrides and other chalcogen analogues","sourcePdfPage":627,"researchPdfPage":627,"evidenceStatus":"verified"},
-    {"order":70,"id":"P-65.7.4","workstream":"acids and acyl derivatives","title":"Peroxyanhydrides and chalcogen analogues","sourcePdfPage":627,"researchPdfPage":627,"evidenceStatus":"verified"},
-    {"order":71,"id":"P-65.7.5","workstream":"acids and acyl derivatives","title":"Diacyl derivatives of trioxidane and chalcogen analogues","sourcePdfPage":627,"researchPdfPage":627,"evidenceStatus":"verified"},
-    {"order":72,"id":"P-65.7.6","workstream":"acids and acyl derivatives","title":"Di- and polyanhydrides","sourcePdfPage":627,"researchPdfPage":627,"evidenceStatus":"verified"},
-    {"order":73,"id":"P-65.7.7","workstream":"acids and acyl derivatives","title":"Cyclic anhydrides","sourcePdfPage":559,"researchPdfPage":559,"evidenceStatus":"verified"},
-    {"order":74,"id":"P-66.0","workstream":"nitrogen derivatives","title":"Introduction","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":75,"id":"P-66.1.0","workstream":"nitrogen derivatives","title":"Introduction","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":76,"id":"P-66.1.1.1","workstream":"nitrogen derivatives","title":"Carboxamides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":77,"id":"P-66.1.1.2","workstream":"nitrogen derivatives","title":"Sulfonamides, sulfinamides, and related selenium and tellurium amides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":78,"id":"P-66.1.1.3","workstream":"nitrogen derivatives","title":"Substitution of primary amides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":79,"id":"P-66.1.1.4","workstream":"nitrogen derivatives","title":"Amides denoted as prefixes","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":80,"id":"P-66.1.2","workstream":"nitrogen derivatives","title":"Secondary and tertiary amides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":81,"id":"P-66.1.3","workstream":"nitrogen derivatives","title":"‘Hidden’ amides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":82,"id":"P-66.1.4","workstream":"nitrogen derivatives","title":"Chalcogen analogues of amides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":83,"id":"P-66.1.5","workstream":"nitrogen derivatives","title":"Lactams, lactims, sultams, and sultims","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":84,"id":"P-66.1.6.1","workstream":"nitrogen derivatives","title":"Carbonic acid and related compounds","sourcePdfPage":652,"researchPdfPage":652,"evidenceStatus":"verified"},
-    {"order":85,"id":"P-66.1.6.2","workstream":"nitrogen derivatives","title":"Cyanic acid","sourcePdfPage":638,"researchPdfPage":638,"evidenceStatus":"verified"},
-    {"order":86,"id":"P-66.1.6.3","workstream":"nitrogen derivatives","title":"Di- and polycarbonic acids","sourcePdfPage":657,"researchPdfPage":657,"evidenceStatus":"verified"},
-    {"order":87,"id":"P-66.1.7","workstream":"nitrogen derivatives","title":"Polyfunctional amides","sourcePdfPage":637,"researchPdfPage":637,"evidenceStatus":"verified"},
-    {"order":88,"id":"P-66.2.1","workstream":"nitrogen derivatives","title":"Acyclic imides and cyclic imides","sourcePdfPage":658,"researchPdfPage":658,"evidenceStatus":"verified"},
-    {"order":89,"id":"P-66.2.2","workstream":"nitrogen derivatives","title":"Imide prefixes","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":90,"id":"P-66.3.0","workstream":"nitrogen derivatives","title":"Definition","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":91,"id":"P-66.3.1","workstream":"nitrogen derivatives","title":"Systematic names","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":92,"id":"P-66.3.2","workstream":"nitrogen derivatives","title":"Substituent groups derived from hydrazides","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":93,"id":"P-66.3.3","workstream":"nitrogen derivatives","title":"Substituted hydrazides","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":94,"id":"P-66.3.4","workstream":"nitrogen derivatives","title":"Chalogen analogues of hydrazides","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":95,"id":"P-66.3.5","workstream":"nitrogen derivatives","title":"Hydrazides from carbonic, cyanic, and di- and the polycarbonic acids","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":96,"id":"P-66.3.6","workstream":"nitrogen derivatives","title":"Semioxamazones","sourcePdfPage":659,"researchPdfPage":659,"evidenceStatus":"verified"},
-    {"order":97,"id":"P-66.4.1.1","workstream":"nitrogen derivatives","title":"Suffixes for amidines","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":98,"id":"P-66.4.1.2","workstream":"nitrogen derivatives","title":"Amidines of carbonic, and di- and polycarbonic acids","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":99,"id":"P-66.4.1.3","workstream":"nitrogen derivatives","title":"Prefixes for the amidine characteristic group","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":100,"id":"P-66.4.1.4","workstream":"nitrogen derivatives","title":"Substituted amidines","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":101,"id":"P-66.4.1.5","workstream":"nitrogen derivatives","title":"Formamidine disulfides","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":102,"id":"P-66.4.1.6","workstream":"nitrogen derivatives","title":"Diamidides","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":103,"id":"P-66.4.2.1","workstream":"nitrogen derivatives","title":"Amidrazone suffixes","sourcePdfPage":673,"researchPdfPage":673,"evidenceStatus":"verified"},
-    {"order":104,"id":"P-66.4.2.2","workstream":"nitrogen derivatives","title":"Amidrazones of carbonic acid and di- and polycarbonic acids","sourcePdfPage":674,"researchPdfPage":674,"evidenceStatus":"verified"},
-    {"order":105,"id":"P-66.4.2.3","workstream":"nitrogen derivatives","title":"Amidrazone prefixes","sourcePdfPage":674,"researchPdfPage":674,"evidenceStatus":"verified"},
-    {"order":106,"id":"P-66.4.3.1","workstream":"nitrogen derivatives","title":"Hydrazidine suffixes","sourcePdfPage":676,"researchPdfPage":676,"evidenceStatus":"verified"},
-    {"order":107,"id":"P-66.4.3.2","workstream":"nitrogen derivatives","title":"Hydrazidines derived from sulfonic acid, and similar selenium and tellurium acids","sourcePdfPage":677,"researchPdfPage":677,"evidenceStatus":"verified"},
-    {"order":108,"id":"P-66.4.3.3","workstream":"nitrogen derivatives","title":"Hydrazidines derived from carbonic acid and di- and polycarbonic acids","sourcePdfPage":677,"researchPdfPage":677,"evidenceStatus":"verified"},
-    {"order":109,"id":"P-66.4.3.4","workstream":"nitrogen derivatives","title":"Hydrazidine prefixes","sourcePdfPage":678,"researchPdfPage":678,"evidenceStatus":"verified"},
-    {"order":110,"id":"P-66.4.4","workstream":"nitrogen derivatives","title":"Amidoximes (amide oximes)","sourcePdfPage":666,"researchPdfPage":666,"evidenceStatus":"verified"},
-    {"order":111,"id":"P-66.5.0","workstream":"nitrogen derivatives","title":"Introduction","sourcePdfPage":679,"researchPdfPage":679,"evidenceStatus":"verified"},
-    {"order":112,"id":"P-66.5.1","workstream":"nitrogen derivatives","title":"Preferred names for nitriles","sourcePdfPage":679,"researchPdfPage":679,"evidenceStatus":"verified"},
-    {"order":113,"id":"P-66.5.2","workstream":"nitrogen derivatives","title":"Substituted nitriles","sourcePdfPage":679,"researchPdfPage":679,"evidenceStatus":"verified"},
-    {"order":114,"id":"P-66.5.3","workstream":"nitrogen derivatives","title":"Nitriles/cyanides corresponding to carbonic and di- and polycarbonic acids","sourcePdfPage":679,"researchPdfPage":679,"evidenceStatus":"verified"},
-    {"order":115,"id":"P-66.5.4","workstream":"nitrogen derivatives","title":"Nitrile oxides and chalcogen analogues","sourcePdfPage":679,"researchPdfPage":679,"evidenceStatus":"verified"},
-    {"order":116,"id":"P-66.6.0","workstream":"nitrogen derivatives","title":"Introduction","sourcePdfPage":684,"researchPdfPage":684,"evidenceStatus":"verified"},
-    {"order":117,"id":"P-66.6.2","workstream":"nitrogen derivatives","title":"Aldehydes from di- and polycarbonic acids","sourcePdfPage":684,"researchPdfPage":684,"evidenceStatus":"verified"},
-    {"order":118,"id":"P-66.6.3","workstream":"nitrogen derivatives","title":"Chalcogen analogues of aldehydes","sourcePdfPage":684,"researchPdfPage":684,"evidenceStatus":"verified"},
-    {"order":119,"id":"P-66.6.5","workstream":"nitrogen derivatives","title":"Acetals and ketals, hemiacetals and hemiketals, and their chalcogen analogues","sourcePdfPage":684,"researchPdfPage":684,"evidenceStatus":"verified"},
-    {"order":120,"id":"P-67.0","workstream":"noncarbon oxoacids","title":"Introduction","sourcePdfPage":690,"researchPdfPage":690,"evidenceStatus":"verified"},
-    {"order":121,"id":"P-67.1.1","workstream":"noncarbon oxoacids","title":"Names of mononuclear noncarbon oxoacids","sourcePdfPage":691,"researchPdfPage":691,"evidenceStatus":"verified"},
-    {"order":122,"id":"P-67.1.2.1","workstream":"noncarbon oxoacids","title":"Mononuclear acids modified by infixes","sourcePdfPage":693,"researchPdfPage":693,"evidenceStatus":"verified"},
-    {"order":123,"id":"P-67.1.2.2","workstream":"noncarbon oxoacids","title":"Mononuclear acids modified by prefixes","sourcePdfPage":693,"researchPdfPage":693,"evidenceStatus":"verified"},
-    {"order":124,"id":"P-67.1.2.3","workstream":"noncarbon oxoacids","title":"General methodology for functional replacement nomenclature using infixes","sourcePdfPage":693,"researchPdfPage":693,"evidenceStatus":"verified"},
-    {"order":125,"id":"P-67.1.2.4","workstream":"noncarbon oxoacids","title":"Mononuclear noncarbon oxoacids modified by functional replacement nomenclature","sourcePdfPage":693,"researchPdfPage":693,"evidenceStatus":"verified"},
-    {"order":126,"id":"P-67.1.2.5","workstream":"noncarbon oxoacids","title":"Acid halides and pseudohalides","sourcePdfPage":693,"researchPdfPage":693,"evidenceStatus":"verified"},
-    {"order":127,"id":"P-67.1.2.6","workstream":"noncarbon oxoacids","title":"Amides and hydrazides","sourcePdfPage":693,"researchPdfPage":693,"evidenceStatus":"verified"},
-    {"order":128,"id":"P-67.1.3","workstream":"noncarbon oxoacids","title":"Salts, esters and anhydrides of mononucleat noncarbon oxoacids","sourcePdfPage":691,"researchPdfPage":691,"evidenceStatus":"verified"},
-    {"order":129,"id":"P-67.1.4.1.1","workstream":"noncarbon oxoacids","title":"Preselected prefixes","sourcePdfPage":704,"researchPdfPage":704,"evidenceStatus":"verified"},
-    {"order":130,"id":"P-67.1.4.1.2","workstream":"noncarbon oxoacids","title":"Substituent groups for general nomenclature","sourcePdfPage":704,"researchPdfPage":704,"evidenceStatus":"verified"},
-    {"order":131,"id":"P-67.1.4.1.3","workstream":"noncarbon oxoacids","title":"Compound and complex substituent groups","sourcePdfPage":704,"researchPdfPage":704,"evidenceStatus":"verified"},
-    {"order":132,"id":"P-67.1.4.2","workstream":"noncarbon oxoacids","title":"Substituent groups derived from boron acid and silicic acid","sourcePdfPage":704,"researchPdfPage":704,"evidenceStatus":"verified"},
-    {"order":133,"id":"P-67.1.4.3","workstream":"noncarbon oxoacids","title":"Substituent groups derived from nitric and nitrous acids","sourcePdfPage":709,"researchPdfPage":709,"evidenceStatus":"verified"},
-    {"order":134,"id":"P-67.1.4.4","workstream":"noncarbon oxoacids","title":"Substituent groups derived from chalcogen acids","sourcePdfPage":704,"researchPdfPage":704,"evidenceStatus":"verified"},
-    {"order":135,"id":"P-67.1.4.5","workstream":"noncarbon oxoacids","title":"Substituent groups derived from halogen acids","sourcePdfPage":704,"researchPdfPage":704,"evidenceStatus":"verified"},
-    {"order":136,"id":"P-67.1.5","workstream":"noncarbon oxoacids","title":"Seniority order among noncarbon oxoacids and derivatives","sourcePdfPage":691,"researchPdfPage":691,"evidenceStatus":"verified"},
-    {"order":137,"id":"P-67.1.6","workstream":"noncarbon oxoacids","title":"aci-Nitro compounds","sourcePdfPage":691,"researchPdfPage":691,"evidenceStatus":"verified"},
-    {"order":138,"id":"P-67.2.1","workstream":"noncarbon oxoacids","title":"Preselected names","sourcePdfPage":599,"researchPdfPage":599,"evidenceStatus":"verified"},
-    {"order":139,"id":"P-67.2.2","workstream":"noncarbon oxoacids","title":"Functional replacement derivatives of di- and polynuclear noncarbon oxoacids","sourcePdfPage":713,"researchPdfPage":713,"evidenceStatus":"verified"},
-    {"order":140,"id":"P-67.2.3","workstream":"noncarbon oxoacids","title":"Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids","sourcePdfPage":610,"researchPdfPage":610,"evidenceStatus":"verified"},
-    {"order":141,"id":"P-67.2.4","workstream":"noncarbon oxoacids","title":"Amides and hydrazides of di- and polynuclear noncarbon oxoacids","sourcePdfPage":713,"researchPdfPage":713,"evidenceStatus":"verified"},
-    {"order":142,"id":"P-67.2.5","workstream":"noncarbon oxoacids","title":"Esters and anhydrides of di- and polynuclear noncarbon oxoacids","sourcePdfPage":714,"researchPdfPage":714,"evidenceStatus":"verified"},
-    {"order":143,"id":"P-67.2.6","workstream":"noncarbon oxoacids","title":"Substituent groups derived from polyacids","sourcePdfPage":714,"researchPdfPage":714,"evidenceStatus":"verified"},
-    {"order":144,"id":"P-67.3.1","workstream":"noncarbon oxoacids","title":"Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids","sourcePdfPage":694,"researchPdfPage":694,"evidenceStatus":"verified"},
-    {"order":145,"id":"P-67.3.2","workstream":"noncarbon oxoacids","title":"The disulfurous acid name dilemma","sourcePdfPage":721,"researchPdfPage":721,"evidenceStatus":"verified"},
-    {"order":146,"id":"P-68.0","workstream":"main-group compounds","title":"Introduction","sourcePdfPage":723,"researchPdfPage":723,"evidenceStatus":"verified"},
-    {"order":147,"id":"P-68.1.1","workstream":"main-group compounds","title":"Parent hydrides","sourcePdfPage":724,"researchPdfPage":724,"evidenceStatus":"verified"},
-    {"order":148,"id":"P-68.1.2","workstream":"main-group compounds","title":"Names for substituent groups derived from parent hydrides","sourcePdfPage":724,"researchPdfPage":724,"evidenceStatus":"verified"},
-    {"order":149,"id":"P-68.1.3","workstream":"main-group compounds","title":"Modification of the degree of hydrogenation","sourcePdfPage":724,"researchPdfPage":724,"evidenceStatus":"verified"},
-    {"order":150,"id":"P-68.1.4","workstream":"main-group compounds","title":"Functional parent compounds","sourcePdfPage":724,"researchPdfPage":724,"evidenceStatus":"verified"},
-    {"order":151,"id":"P-68.1.5.1","workstream":"main-group compounds","title":"Suffix nomenclature","sourcePdfPage":731,"researchPdfPage":731,"evidenceStatus":"verified"},
-    {"order":152,"id":"P-68.1.5.2","workstream":"main-group compounds","title":"Prefix nomenclature","sourcePdfPage":731,"researchPdfPage":731,"evidenceStatus":"verified"},
-    {"order":153,"id":"P-68.1.6.1","workstream":"main-group compounds","title":"Structures for Lewis ‘adducts’","sourcePdfPage":735,"researchPdfPage":735,"evidenceStatus":"verified"},
-    {"order":154,"id":"P-68.1.6.2","workstream":"main-group compounds","title":"General organic method for naming Lewis adducts","sourcePdfPage":735,"researchPdfPage":735,"evidenceStatus":"verified"},
-    {"order":155,"id":"P-68.1.6.3","workstream":"main-group compounds","title":"Intramolecular adducts","sourcePdfPage":737,"researchPdfPage":737,"evidenceStatus":"verified"},
-    {"order":156,"id":"P-68.2.0","workstream":"main-group compounds","title":"Introducction","sourcePdfPage":738,"researchPdfPage":738,"evidenceStatus":"verified"},
-    {"order":157,"id":"P-68.2.1","workstream":"main-group compounds","title":"Silicon, germanium, tin, and lead parent hydrides","sourcePdfPage":739,"researchPdfPage":739,"evidenceStatus":"verified"},
-    {"order":158,"id":"P-68.2.2","workstream":"main-group compounds","title":"Substituent groups derived from parent hydrides","sourcePdfPage":739,"researchPdfPage":739,"evidenceStatus":"verified"},
-    {"order":159,"id":"P-68.2.3","workstream":"main-group compounds","title":"Modification of the degree of hydrogenation","sourcePdfPage":739,"researchPdfPage":739,"evidenceStatus":"verified"},
-    {"order":160,"id":"P-68.2.4","workstream":"main-group compounds","title":"Silicic acid as a functional parent compound","sourcePdfPage":739,"researchPdfPage":739,"evidenceStatus":"verified"},
-    {"order":161,"id":"P-68.2.5","workstream":"main-group compounds","title":"Substitutive nomenclature: suffix mode","sourcePdfPage":739,"researchPdfPage":739,"evidenceStatus":"verified"},
-    {"order":162,"id":"P-68.2.6","workstream":"main-group compounds","title":"Substitutive nomenclature: prefix mode","sourcePdfPage":739,"researchPdfPage":739,"evidenceStatus":"verified"},
-    {"order":163,"id":"P-68.3.1.0","workstream":"main-group compounds","title":"Introduction","sourcePdfPage":745,"researchPdfPage":745,"evidenceStatus":"verified"},
-    {"order":164,"id":"P-68.3.1.1","workstream":"main-group compounds","title":"Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids","sourcePdfPage":744,"researchPdfPage":744,"evidenceStatus":"verified"},
-    {"order":165,"id":"P-68.3.1.2","workstream":"main-group compounds","title":"Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides","sourcePdfPage":593,"researchPdfPage":593,"evidenceStatus":"verified"},
-    {"order":166,"id":"P-68.3.1.3.1","workstream":"main-group compounds","title":"Substitution of diazene","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":167,"id":"P-68.3.1.3.2","workstream":"main-group compounds","title":"Azo compounds, R-N=N-R′","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":168,"id":"P-68.3.1.3.3","workstream":"main-group compounds","title":"Azoxy compounds, R-N=N(O)-R′","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":169,"id":"P-68.3.1.3.4","workstream":"main-group compounds","title":"Diazenecarbohydrazide, HN=N-CO-NH-NH2","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":170,"id":"P-68.3.1.3.5","workstream":"main-group compounds","title":"Formazan, H2N-N=CH-N=NH","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":171,"id":"P-68.3.1.3.6","workstream":"main-group compounds","title":"Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":172,"id":"P-68.3.1.3.7","workstream":"main-group compounds","title":"Isodiazene, R2N+=N–","sourcePdfPage":753,"researchPdfPage":753,"evidenceStatus":"verified"},
-    {"order":173,"id":"P-68.3.1.4","workstream":"main-group compounds","title":"Polyazanes","sourcePdfPage":745,"researchPdfPage":745,"evidenceStatus":"verified"},
-    {"order":174,"id":"P-68.3.2.1","workstream":"main-group compounds","title":"General methodology","sourcePdfPage":761,"researchPdfPage":761,"evidenceStatus":"verified"},
-    {"order":175,"id":"P-68.3.2.2","workstream":"main-group compounds","title":"Parent hydrides","sourcePdfPage":761,"researchPdfPage":761,"evidenceStatus":"verified"},
-    {"order":176,"id":"P-68.3.2.3","workstream":"main-group compounds","title":"Substitutive nomenclature","sourcePdfPage":761,"researchPdfPage":761,"evidenceStatus":"verified"},
-    {"order":177,"id":"P-68.3.3","workstream":"main-group compounds","title":"Bismuth compounds","sourcePdfPage":744,"researchPdfPage":744,"evidenceStatus":"verified"},
-    {"order":178,"id":"P-68.4.0","workstream":"main-group compounds","title":"Introduction","sourcePdfPage":767,"researchPdfPage":767,"evidenceStatus":"verified"},
-    {"order":179,"id":"P-68.4.1","workstream":"main-group compounds","title":"Three or more homogeneous contiguous chalcogen atoms","sourcePdfPage":767,"researchPdfPage":767,"evidenceStatus":"verified"},
-    {"order":180,"id":"P-68.4.2","workstream":"main-group compounds","title":"Three or more heterogeneous contiguous chalcogen atoms","sourcePdfPage":549,"researchPdfPage":549,"evidenceStatus":"verified"},
-    {"order":181,"id":"P-68.4.3.1","workstream":"main-group compounds","title":"Sulfanes, selanes, and tellanes","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":182,"id":"P-68.4.3.2","workstream":"main-group compounds","title":"Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues","sourcePdfPage":544,"researchPdfPage":544,"evidenceStatus":"verified"},
-    {"order":183,"id":"P-68.4.3.3","workstream":"main-group compounds","title":"Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":184,"id":"P-68.4.3.4","workstream":"main-group compounds","title":"Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":185,"id":"P-68.4.3.5","workstream":"main-group compounds","title":"Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":186,"id":"P-68.4.3.6","workstream":"main-group compounds","title":"Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":187,"id":"P-68.4.3.7","workstream":"main-group compounds","title":"Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te)","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":188,"id":"P-68.4.3.8","workstream":"main-group compounds","title":"Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te)","sourcePdfPage":771,"researchPdfPage":771,"evidenceStatus":"verified"},
-    {"order":189,"id":"P-68.5.0","workstream":"main-group compounds","title":"Substitutive nomenclature","sourcePdfPage":773,"researchPdfPage":773,"evidenceStatus":"verified"},
-    {"order":190,"id":"P-68.5.1","workstream":"main-group compounds","title":"Nomenclature based on halogen parent hydrides","sourcePdfPage":773,"researchPdfPage":773,"evidenceStatus":"verified"},
-    {"order":191,"id":"P-68.5.2","workstream":"main-group compounds","title":"Nomenclature of halogen acids","sourcePdfPage":773,"researchPdfPage":773,"evidenceStatus":"verified"},
-    {"order":192,"id":"P-68.5.3","workstream":"main-group compounds","title":"Amides of halogen acids","sourcePdfPage":773,"researchPdfPage":773,"evidenceStatus":"verified"},
-    {"order":193,"id":"P-69.0","workstream":"organometallic compounds","title":"Introduction","sourcePdfPage":775,"researchPdfPage":775,"evidenceStatus":"verified"},
-    {"order":194,"id":"P-69.1","workstream":"organometallic compounds","title":"Organometallic Compounds of Elements in Groups 13, 14, 15, and 16","sourcePdfPage":775,"researchPdfPage":775,"evidenceStatus":"verified"},
-    {"order":195,"id":"P-69.2.1","workstream":"organometallic compounds","title":"Coordination nomenclature","sourcePdfPage":776,"researchPdfPage":776,"evidenceStatus":"verified"},
-    {"order":196,"id":"P-69.2.2","workstream":"organometallic compounds","title":"Definitions of terms","sourcePdfPage":776,"researchPdfPage":776,"evidenceStatus":"verified"},
-    {"order":197,"id":"P-69.2.3","workstream":"organometallic compounds","title":"Compounds with at least one metal-carbon single bond","sourcePdfPage":777,"researchPdfPage":777,"evidenceStatus":"verified"},
-    {"order":198,"id":"P-69.2.4","workstream":"organometallic compounds","title":"Organometallic groups with multicenter bonding to carbon atoms","sourcePdfPage":777,"researchPdfPage":777,"evidenceStatus":"verified"},
-    {"order":199,"id":"P-69.2.5","workstream":"organometallic compounds","title":"Bridging organometallic groups with multicenter bonding to carbon atoms","sourcePdfPage":778,"researchPdfPage":778,"evidenceStatus":"verified"},
-    {"order":200,"id":"P-69.2.6","workstream":"organometallic compounds","title":"Organometallic compounds with unsaturated molecules and substituent groups","sourcePdfPage":778,"researchPdfPage":778,"evidenceStatus":"verified"},
-    {"order":201,"id":"P-69.2.7","workstream":"organometallic compounds","title":"‘‘Ocenes’’","sourcePdfPage":778,"researchPdfPage":778,"evidenceStatus":"verified"},
-    {"order":202,"id":"P-69.3","workstream":"organometallic compounds","title":"Organometallic Compounds of Elements in Groups 1 and 2","sourcePdfPage":775,"researchPdfPage":775,"evidenceStatus":"verified"},
-    {"order":203,"id":"P-69.4","workstream":"organometallic compounds","title":"Metallacycles","sourcePdfPage":775,"researchPdfPage":775,"evidenceStatus":"verified"},
-    {"order":204,"id":"P-69.5.1","workstream":"organometallic compounds","title":"Compounds having two identical or different metal atoms","sourcePdfPage":782,"researchPdfPage":782,"evidenceStatus":"verified"},
-    {"order":205,"id":"P-69.5.2","workstream":"organometallic compounds","title":"Compounds having one metal atom of class (1) and another atom of class (2)","sourcePdfPage":782,"researchPdfPage":782,"evidenceStatus":"verified"},
-    {"order":206,"id":"P-69.5.3","workstream":"organometallic compounds","title":"For organometallic compounds having two metal atoms belonging to class (2)","sourcePdfPage":783,"researchPdfPage":783,"evidenceStatus":"verified"},
-    {"order":207,"id":"P-70.1","workstream":"radicals","title":"General Methodology","sourcePdfPage":784,"researchPdfPage":784,"evidenceStatus":"verified"},
-    {"order":208,"id":"P-70.2","workstream":"radicals","title":"Seniority of Radicals and Ions","sourcePdfPage":784,"researchPdfPage":784,"evidenceStatus":"verified"},
-    {"order":209,"id":"P-70.3.1","workstream":"radicals","title":"Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature","sourcePdfPage":784,"researchPdfPage":784,"evidenceStatus":"verified"},
-    {"order":210,"id":"P-70.3.2","workstream":"radicals","title":"Basic multiplying prefixes","sourcePdfPage":785,"researchPdfPage":785,"evidenceStatus":"verified"},
-    {"order":211,"id":"P-70.3.3","workstream":"radicals","title":"Order of citing suffixes and endings","sourcePdfPage":785,"researchPdfPage":785,"evidenceStatus":"verified"},
-    {"order":212,"id":"P-70.4","workstream":"radicals","title":"General Rules for the Selection of Preferred Names","sourcePdfPage":784,"researchPdfPage":784,"evidenceStatus":"verified"},
-    {"order":213,"id":"P-71.1","workstream":"radicals","title":"General Methodology","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":214,"id":"P-71.2.1","workstream":"radicals","title":"Monovalent radicals","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":215,"id":"P-71.2.2","workstream":"radicals","title":"Divalent and trivalent radicals","sourcePdfPage":787,"researchPdfPage":787,"evidenceStatus":"verified"},
-    {"order":216,"id":"P-71.2.3","workstream":"radicals","title":"Multiple radical centers (polyradicals)","sourcePdfPage":789,"researchPdfPage":789,"evidenceStatus":"verified"},
-    {"order":217,"id":"P-71.2.4","workstream":"radicals","title":"Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions","sourcePdfPage":790,"researchPdfPage":790,"evidenceStatus":"verified"},
-    {"order":218,"id":"P-71.2.5","workstream":"radicals","title":"The λ-convention","sourcePdfPage":790,"researchPdfPage":790,"evidenceStatus":"verified"},
-    {"order":219,"id":"P-71.2.6","workstream":"radicals","title":"‘Added indicated hydrogen’ for radicals of mancude systems","sourcePdfPage":790,"researchPdfPage":790,"evidenceStatus":"verified"},
-    {"order":220,"id":"P-71.3.1","workstream":"radicals","title":"Acyl radicals","sourcePdfPage":791,"researchPdfPage":791,"evidenceStatus":"verified"},
-    {"order":221,"id":"P-71.3.2","workstream":"radicals","title":"Removal of hydrogen atoms from an amine, imine, or amide characteristic group","sourcePdfPage":785,"researchPdfPage":785,"evidenceStatus":"verified"},
-    {"order":222,"id":"P-71.3.3","workstream":"radicals","title":"Polyamine, polyimine and polyamide radicals","sourcePdfPage":793,"researchPdfPage":793,"evidenceStatus":"verified"},
-    {"order":223,"id":"P-71.3.4","workstream":"radicals","title":"Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":224,"id":"P-71.4","workstream":"radicals","title":"Assemblies of Parent Radicals","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":225,"id":"P-71.5","workstream":"radicals","title":"Prefixes Denoting Radicals","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":226,"id":"P-71.6","workstream":"radicals","title":"Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":227,"id":"P-71.7","workstream":"radicals","title":"Choice of Parent Radical","sourcePdfPage":786,"researchPdfPage":786,"evidenceStatus":"verified"},
-    {"order":228,"id":"P-72.1","workstream":"anions","title":"General Methodology","sourcePdfPage":797,"researchPdfPage":797,"evidenceStatus":"verified"},
-    {"order":229,"id":"P-72.2.1","workstream":"anions","title":"Functional class nomenclature","sourcePdfPage":797,"researchPdfPage":797,"evidenceStatus":"verified"},
-    {"order":230,"id":"P-72.2.2.1","workstream":"anions","title":"Anions derived from parent hydrides and their derivatives","sourcePdfPage":776,"researchPdfPage":776,"evidenceStatus":"verified"},
-    {"order":231,"id":"P-72.2.2.2.1","workstream":"anions","title":"Anions derived from acids","sourcePdfPage":614,"researchPdfPage":614,"evidenceStatus":"verified"},
-    {"order":232,"id":"P-72.2.2.2.2","workstream":"anions","title":"Anions derived from hydroxy compounds","sourcePdfPage":547,"researchPdfPage":547,"evidenceStatus":"verified"},
-    {"order":233,"id":"P-72.2.2.2.3","workstream":"anions","title":"Anions derived from amines and imines","sourcePdfPage":800,"researchPdfPage":800,"evidenceStatus":"verified"},
-    {"order":234,"id":"P-72.2.2.2.4","workstream":"anions","title":"Anions derived from other characteristic groups","sourcePdfPage":800,"researchPdfPage":800,"evidenceStatus":"verified"},
-    {"order":235,"id":"P-72.3","workstream":"anions","title":"Anions Formed by Addition of Hydride Ions","sourcePdfPage":803,"researchPdfPage":803,"evidenceStatus":"verified"},
-    {"order":236,"id":"P-72.4","workstream":"anions","title":"Skeletal Replacement (‘a’) Nomenclature","sourcePdfPage":797,"researchPdfPage":797,"evidenceStatus":"verified"},
-    {"order":237,"id":"P-72.5.1","workstream":"anions","title":"Assemblies of parent anions","sourcePdfPage":805,"researchPdfPage":805,"evidenceStatus":"verified"},
-    {"order":238,"id":"P-72.5.2","workstream":"anions","title":"‘Ide’ and ‘uide’ centers in the same parent hydride","sourcePdfPage":805,"researchPdfPage":805,"evidenceStatus":"verified"},
-    {"order":239,"id":"P-72.5.3","workstream":"anions","title":"Anionic characteristic groups on anionic parent hydrides","sourcePdfPage":805,"researchPdfPage":805,"evidenceStatus":"verified"},
-    {"order":240,"id":"P-72.6.1","workstream":"anions","title":"Prefixes for anionic centers derived from acid characteristic groups","sourcePdfPage":806,"researchPdfPage":806,"evidenceStatus":"verified"},
-    {"order":241,"id":"P-72.6.2","workstream":"anions","title":"Prefixes for anionic chalcogens","sourcePdfPage":806,"researchPdfPage":806,"evidenceStatus":"verified"},
-    {"order":242,"id":"P-72.6.3","workstream":"anions","title":"Systematically formed prefixes that include anionic center(s)","sourcePdfPage":806,"researchPdfPage":806,"evidenceStatus":"verified"},
-    {"order":243,"id":"P-72.7","workstream":"anions","title":"Choice of an Anionic Parent Structure","sourcePdfPage":807,"researchPdfPage":807,"evidenceStatus":"verified"},
-    {"order":244,"id":"P-72.8.1","workstream":"anions","title":"The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention","sourcePdfPage":808,"researchPdfPage":808,"evidenceStatus":"verified"},
-    {"order":245,"id":"P-72.8.2","workstream":"anions","title":"The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention","sourcePdfPage":809,"researchPdfPage":809,"evidenceStatus":"verified"},
-    {"order":246,"id":"P-73.0","workstream":"cations","title":"Introduction","sourcePdfPage":809,"researchPdfPage":809,"evidenceStatus":"verified"},
-    {"order":247,"id":"P-73.1.1","workstream":"cations","title":"Cationic centers in parent hydrides","sourcePdfPage":809,"researchPdfPage":809,"evidenceStatus":"verified"},
-    {"order":248,"id":"P-73.1.2.1","workstream":"cations","title":"Cationic compounds derived from neutral compounds expressed by suffixes","sourcePdfPage":811,"researchPdfPage":811,"evidenceStatus":"verified"},
-    {"order":249,"id":"P-73.1.2.2","workstream":"cations","title":"Uronium ions and chalcogen analogues","sourcePdfPage":811,"researchPdfPage":811,"evidenceStatus":"verified"},
-    {"order":250,"id":"P-73.2.1","workstream":"cations","title":"Functional class names","sourcePdfPage":814,"researchPdfPage":814,"evidenceStatus":"verified"}
+    {
+      "order": 1,
+      "id": "P-63.5",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
+      "researchPdfPage": 543,
+      "evidenceStatus": "verified",
+      "sourcePdfPage": 543
+    },
+    {
+      "order": 2,
+      "id": "P-63.6",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Sulfoxides and Sulfones",
+      "researchPdfPage": 544,
+      "evidenceStatus": "verified",
+      "sourcePdfPage": 544
+    },
+    {
+      "order": 3,
+      "id": "P-63.7",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Polyfunctional Compounds",
+      "researchPdfPage": 545,
+      "evidenceStatus": "pending"
+    },
+    {
+      "order": 4,
+      "id": "P-63.8.1",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
+      "researchPdfPage": 547,
+      "evidenceStatus": "verified",
+      "sourcePdfPage": 547
+    },
+    {
+      "order": 5,
+      "id": "P-63.8.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Cyclic salts are named as heterocycles",
+      "researchPdfPage": 548,
+      "evidenceStatus": "verified",
+      "sourcePdfPage": 548
+    },
+    {
+      "order": 6,
+      "id": "P-63.8.3",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Partial salts of polyols and their chalcogen",
+      "researchPdfPage": 548,
+      "evidenceStatus": "verified",
+      "sourcePdfPage": 548
+    },
+    {
+      "order": 7,
+      "id": "P-64.0",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Introduction",
+      "sourcePdfPage": 548,
+      "researchPdfPage": 548,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 8,
+      "id": "P-64.1.1",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Ketones",
+      "sourcePdfPage": 549,
+      "researchPdfPage": 549,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 9,
+      "id": "P-64.1.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Pseudoketones and heterones",
+      "sourcePdfPage": 549,
+      "researchPdfPage": 549,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 10,
+      "id": "P-64.2.2.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Cyclic ketones",
+      "sourcePdfPage": 553,
+      "researchPdfPage": 553,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 11,
+      "id": "P-64.2.2.3",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Seniority order for numbering",
+      "sourcePdfPage": 556,
+      "researchPdfPage": 556,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 12,
+      "id": "P-64.2.2.4",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Ketenes",
+      "sourcePdfPage": 558,
+      "researchPdfPage": 558,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 13,
+      "id": "P-64.3.1",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Cyclic anhydrides, esters and amides",
+      "sourcePdfPage": 558,
+      "researchPdfPage": 558,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 14,
+      "id": "P-64.3.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Acyclic pseudoketones",
+      "sourcePdfPage": 560,
+      "researchPdfPage": 560,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 15,
+      "id": "P-64.4.1",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Acyclic heterones",
+      "sourcePdfPage": 561,
+      "researchPdfPage": 561,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 16,
+      "id": "P-64.4.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Thioketone and thioaldehyde oxides",
+      "sourcePdfPage": 561,
+      "researchPdfPage": 561,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 17,
+      "id": "P-64.5.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Pseudoketones",
+      "sourcePdfPage": 563,
+      "researchPdfPage": 563,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 18,
+      "id": "P-64.6.1",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Chalcogen analogues of ketones, pseudoketones and heterones",
+      "sourcePdfPage": 564,
+      "researchPdfPage": 564,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 19,
+      "id": "P-64.6.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Seniority order of suffixes",
+      "sourcePdfPage": 565,
+      "researchPdfPage": 565,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 20,
+      "id": "P-64.7.2",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "There is no seniority order difference between ketones and pseudoketones",
+      "sourcePdfPage": 567,
+      "researchPdfPage": 567,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 21,
+      "id": "P-64.7.3",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "When an oxygen atom of a ketone, pseudoketone, or heterone is replaced by a sulfur, selenium or tellurium atom",
+      "sourcePdfPage": 567,
+      "researchPdfPage": 567,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 22,
+      "id": "P-64.8",
+      "workstream": "chalcogen and carbonyl compounds",
+      "title": "Acyloins",
+      "sourcePdfPage": 548,
+      "researchPdfPage": 548,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 23,
+      "id": "P-65.0",
+      "workstream": "acids and acyl derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 568,
+      "researchPdfPage": 568,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 24,
+      "id": "P-65.1.2.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "The suffix ‘carboxylic acid’",
+      "sourcePdfPage": 572,
+      "researchPdfPage": 572,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 25,
+      "id": "P-65.1.2.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Seniority order for numbering",
+      "sourcePdfPage": 574,
+      "researchPdfPage": 574,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 26,
+      "id": "P-65.1.3.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Carboximidic acids",
+      "sourcePdfPage": 576,
+      "researchPdfPage": 576,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 27,
+      "id": "P-65.1.3.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Carbohydrazonic acids",
+      "sourcePdfPage": 578,
+      "researchPdfPage": 578,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 28,
+      "id": "P-65.1.3.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Carbohydroximic acids",
+      "sourcePdfPage": 579,
+      "researchPdfPage": 579,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 29,
+      "id": "P-65.1.4",
+      "workstream": "acids and acyl derivatives",
+      "title": "Peroxycarboxylic acids",
+      "sourcePdfPage": 568,
+      "researchPdfPage": 568,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 30,
+      "id": "P-65.1.5.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Functional replacement in systematic names of carboxylic acids",
+      "sourcePdfPage": 582,
+      "researchPdfPage": 582,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 31,
+      "id": "P-65.1.5.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Functional replacement in retained names of carboxylic acids",
+      "sourcePdfPage": 578,
+      "researchPdfPage": 578,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 32,
+      "id": "P-65.1.5.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Functional replacement in peroxycarboxylic acids",
+      "sourcePdfPage": 584,
+      "researchPdfPage": 584,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 33,
+      "id": "P-65.1.6",
+      "workstream": "acids and acyl derivatives",
+      "title": "Amic, anilic, and aldehydic acids",
+      "sourcePdfPage": 568,
+      "researchPdfPage": 568,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 34,
+      "id": "P-65.1.7.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Definitions and name formation",
+      "sourcePdfPage": 587,
+      "researchPdfPage": 587,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 35,
+      "id": "P-65.1.7.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Carboxylic acids having retained names that are preferred IUPAC names",
+      "sourcePdfPage": 587,
+      "researchPdfPage": 587,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 36,
+      "id": "P-65.1.7.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Carboxylic acids with names retained only for general nomenclature",
+      "sourcePdfPage": 587,
+      "researchPdfPage": 587,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 37,
+      "id": "P-65.1.7.4",
+      "workstream": "acids and acyl derivatives",
+      "title": "Systematically named carboxylic acids",
+      "sourcePdfPage": 587,
+      "researchPdfPage": 587,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 38,
+      "id": "P-65.1.7.5",
+      "workstream": "acids and acyl derivatives",
+      "title": "Mixed acyl groups",
+      "sourcePdfPage": 587,
+      "researchPdfPage": 587,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 39,
+      "id": "P-65.1.8",
+      "workstream": "acids and acyl derivatives",
+      "title": "Formic acid",
+      "sourcePdfPage": 568,
+      "researchPdfPage": 568,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 40,
+      "id": "P-65.2.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Carbonic acid",
+      "sourcePdfPage": 594,
+      "researchPdfPage": 594,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 41,
+      "id": "P-65.2.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Cyanic acid",
+      "sourcePdfPage": 594,
+      "researchPdfPage": 594,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 42,
+      "id": "P-65.2.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Di-, tri-, tetra-, and polycarbonic acids",
+      "sourcePdfPage": 594,
+      "researchPdfPage": 594,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 43,
+      "id": "P-65.3.0",
+      "workstream": "acids and acyl derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 601,
+      "researchPdfPage": 601,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 44,
+      "id": "P-65.3.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acid",
+      "sourcePdfPage": 601,
+      "researchPdfPage": 601,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 45,
+      "id": "P-65.3.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Substitutive nomenclature, prefix mode for sulfonic, sulfinic, etc. acids",
+      "sourcePdfPage": 603,
+      "researchPdfPage": 603,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 46,
+      "id": "P-65.3.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Polyfunctional compounds",
+      "sourcePdfPage": 606,
+      "researchPdfPage": 606,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 47,
+      "id": "P-65.4.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "General methodology",
+      "sourcePdfPage": 607,
+      "researchPdfPage": 607,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 48,
+      "id": "P-65.5.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Acyl halides from suffix acids",
+      "sourcePdfPage": 608,
+      "researchPdfPage": 608,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 49,
+      "id": "P-65.5.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Acyl pseudohalides from suffix acids",
+      "sourcePdfPage": 608,
+      "researchPdfPage": 608,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 50,
+      "id": "P-65.5.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Acyl halides and pseudohalides from carbonic, cyanic, and the polycarbonic acids",
+      "sourcePdfPage": 608,
+      "researchPdfPage": 608,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 51,
+      "id": "P-65.5.4",
+      "workstream": "acids and acyl derivatives",
+      "title": "Acyl halides and pseudohalides as substituent groups",
+      "sourcePdfPage": 608,
+      "researchPdfPage": 608,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 52,
+      "id": "P-65.6.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "General methodology",
+      "sourcePdfPage": 611,
+      "researchPdfPage": 611,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 53,
+      "id": "P-65.6.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Salts",
+      "sourcePdfPage": 611,
+      "researchPdfPage": 611,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 54,
+      "id": "P-65.6.3.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Definitions",
+      "sourcePdfPage": 613,
+      "researchPdfPage": 613,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 55,
+      "id": "P-65.6.3.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "General methodology",
+      "sourcePdfPage": 598,
+      "researchPdfPage": 598,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 56,
+      "id": "P-65.6.3.3.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Monoesters",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 57,
+      "id": "P-65.6.3.3.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Polyesters derived from a single acid component",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 58,
+      "id": "P-65.6.3.3.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Polyesters formed from a single ‘alcoholic’ component",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 59,
+      "id": "P-65.6.3.3.4",
+      "workstream": "acids and acyl derivatives",
+      "title": "Polyesters derived from multiple acid components and multiple ‘alcoholic’ components",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 60,
+      "id": "P-65.6.3.3.5",
+      "workstream": "acids and acyl derivatives",
+      "title": "Partial esters from polybasic acids and salts",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 61,
+      "id": "P-65.6.3.3.6",
+      "workstream": "acids and acyl derivatives",
+      "title": "Substitutive nomenclature is senior to functional class nomenclature for preferred IUPAC names for esters",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 62,
+      "id": "P-65.6.3.3.7",
+      "workstream": "acids and acyl derivatives",
+      "title": "Esters of acids modified by functional replacement",
+      "sourcePdfPage": 615,
+      "researchPdfPage": 615,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 63,
+      "id": "P-65.6.3.4",
+      "workstream": "acids and acyl derivatives",
+      "title": "Pseudoesters",
+      "sourcePdfPage": 613,
+      "researchPdfPage": 613,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 64,
+      "id": "P-65.6.3.5",
+      "workstream": "acids and acyl derivatives",
+      "title": "Cyclic esters",
+      "sourcePdfPage": 613,
+      "researchPdfPage": 613,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 65,
+      "id": "P-65.6.3.6",
+      "workstream": "acids and acyl derivatives",
+      "title": "Acylals",
+      "sourcePdfPage": 613,
+      "researchPdfPage": 613,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 66,
+      "id": "P-65.7.0",
+      "workstream": "acids and acyl derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 627,
+      "researchPdfPage": 627,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 67,
+      "id": "P-65.7.1",
+      "workstream": "acids and acyl derivatives",
+      "title": "Symmetric anhydrides",
+      "sourcePdfPage": 627,
+      "researchPdfPage": 627,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 68,
+      "id": "P-65.7.2",
+      "workstream": "acids and acyl derivatives",
+      "title": "Mixed anhydrides",
+      "sourcePdfPage": 598,
+      "researchPdfPage": 598,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 69,
+      "id": "P-65.7.3",
+      "workstream": "acids and acyl derivatives",
+      "title": "Thioanhydrides and other chalcogen analogues",
+      "sourcePdfPage": 627,
+      "researchPdfPage": 627,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 70,
+      "id": "P-65.7.4",
+      "workstream": "acids and acyl derivatives",
+      "title": "Peroxyanhydrides and chalcogen analogues",
+      "sourcePdfPage": 627,
+      "researchPdfPage": 627,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 71,
+      "id": "P-65.7.5",
+      "workstream": "acids and acyl derivatives",
+      "title": "Diacyl derivatives of trioxidane and chalcogen analogues",
+      "sourcePdfPage": 627,
+      "researchPdfPage": 627,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 72,
+      "id": "P-65.7.6",
+      "workstream": "acids and acyl derivatives",
+      "title": "Di- and polyanhydrides",
+      "sourcePdfPage": 627,
+      "researchPdfPage": 627,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 73,
+      "id": "P-65.7.7",
+      "workstream": "acids and acyl derivatives",
+      "title": "Cyclic anhydrides",
+      "sourcePdfPage": 559,
+      "researchPdfPage": 559,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 74,
+      "id": "P-66.0",
+      "workstream": "nitrogen derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 75,
+      "id": "P-66.1.0",
+      "workstream": "nitrogen derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 76,
+      "id": "P-66.1.1.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Carboxamides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 77,
+      "id": "P-66.1.1.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Sulfonamides, sulfinamides, and related selenium and tellurium amides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 78,
+      "id": "P-66.1.1.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Substitution of primary amides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 79,
+      "id": "P-66.1.1.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Amides denoted as prefixes",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 80,
+      "id": "P-66.1.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Secondary and tertiary amides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 81,
+      "id": "P-66.1.3",
+      "workstream": "nitrogen derivatives",
+      "title": "‘Hidden’ amides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 82,
+      "id": "P-66.1.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Chalcogen analogues of amides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 83,
+      "id": "P-66.1.5",
+      "workstream": "nitrogen derivatives",
+      "title": "Lactams, lactims, sultams, and sultims",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 84,
+      "id": "P-66.1.6.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Carbonic acid and related compounds",
+      "sourcePdfPage": 652,
+      "researchPdfPage": 652,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 85,
+      "id": "P-66.1.6.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Cyanic acid",
+      "sourcePdfPage": 638,
+      "researchPdfPage": 638,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 86,
+      "id": "P-66.1.6.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Di- and polycarbonic acids",
+      "sourcePdfPage": 657,
+      "researchPdfPage": 657,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 87,
+      "id": "P-66.1.7",
+      "workstream": "nitrogen derivatives",
+      "title": "Polyfunctional amides",
+      "sourcePdfPage": 637,
+      "researchPdfPage": 637,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 88,
+      "id": "P-66.2.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Acyclic imides and cyclic imides",
+      "sourcePdfPage": 658,
+      "researchPdfPage": 658,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 89,
+      "id": "P-66.2.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Imide prefixes",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 90,
+      "id": "P-66.3.0",
+      "workstream": "nitrogen derivatives",
+      "title": "Definition",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 91,
+      "id": "P-66.3.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Systematic names",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 92,
+      "id": "P-66.3.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Substituent groups derived from hydrazides",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 93,
+      "id": "P-66.3.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Substituted hydrazides",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 94,
+      "id": "P-66.3.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Chalogen analogues of hydrazides",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 95,
+      "id": "P-66.3.5",
+      "workstream": "nitrogen derivatives",
+      "title": "Hydrazides from carbonic, cyanic, and di- and the polycarbonic acids",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 96,
+      "id": "P-66.3.6",
+      "workstream": "nitrogen derivatives",
+      "title": "Semioxamazones",
+      "sourcePdfPage": 659,
+      "researchPdfPage": 659,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 97,
+      "id": "P-66.4.1.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Suffixes for amidines",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 98,
+      "id": "P-66.4.1.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Amidines of carbonic, and di- and polycarbonic acids",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 99,
+      "id": "P-66.4.1.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Prefixes for the amidine characteristic group",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 100,
+      "id": "P-66.4.1.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Substituted amidines",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 101,
+      "id": "P-66.4.1.5",
+      "workstream": "nitrogen derivatives",
+      "title": "Formamidine disulfides",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 102,
+      "id": "P-66.4.1.6",
+      "workstream": "nitrogen derivatives",
+      "title": "Diamidides",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 103,
+      "id": "P-66.4.2.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Amidrazone suffixes",
+      "sourcePdfPage": 673,
+      "researchPdfPage": 673,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 104,
+      "id": "P-66.4.2.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Amidrazones of carbonic acid and di- and polycarbonic acids",
+      "sourcePdfPage": 674,
+      "researchPdfPage": 674,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 105,
+      "id": "P-66.4.2.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Amidrazone prefixes",
+      "sourcePdfPage": 674,
+      "researchPdfPage": 674,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 106,
+      "id": "P-66.4.3.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Hydrazidine suffixes",
+      "sourcePdfPage": 676,
+      "researchPdfPage": 676,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 107,
+      "id": "P-66.4.3.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Hydrazidines derived from sulfonic acid, and similar selenium and tellurium acids",
+      "sourcePdfPage": 677,
+      "researchPdfPage": 677,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 108,
+      "id": "P-66.4.3.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Hydrazidines derived from carbonic acid and di- and polycarbonic acids",
+      "sourcePdfPage": 677,
+      "researchPdfPage": 677,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 109,
+      "id": "P-66.4.3.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Hydrazidine prefixes",
+      "sourcePdfPage": 678,
+      "researchPdfPage": 678,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 110,
+      "id": "P-66.4.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Amidoximes (amide oximes)",
+      "sourcePdfPage": 666,
+      "researchPdfPage": 666,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 111,
+      "id": "P-66.5.0",
+      "workstream": "nitrogen derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 679,
+      "researchPdfPage": 679,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 112,
+      "id": "P-66.5.1",
+      "workstream": "nitrogen derivatives",
+      "title": "Preferred names for nitriles",
+      "sourcePdfPage": 679,
+      "researchPdfPage": 679,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 113,
+      "id": "P-66.5.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Substituted nitriles",
+      "sourcePdfPage": 679,
+      "researchPdfPage": 679,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 114,
+      "id": "P-66.5.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Nitriles/cyanides corresponding to carbonic and di- and polycarbonic acids",
+      "sourcePdfPage": 679,
+      "researchPdfPage": 679,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 115,
+      "id": "P-66.5.4",
+      "workstream": "nitrogen derivatives",
+      "title": "Nitrile oxides and chalcogen analogues",
+      "sourcePdfPage": 679,
+      "researchPdfPage": 679,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 116,
+      "id": "P-66.6.0",
+      "workstream": "nitrogen derivatives",
+      "title": "Introduction",
+      "sourcePdfPage": 684,
+      "researchPdfPage": 684,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 117,
+      "id": "P-66.6.2",
+      "workstream": "nitrogen derivatives",
+      "title": "Aldehydes from di- and polycarbonic acids",
+      "sourcePdfPage": 684,
+      "researchPdfPage": 684,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 118,
+      "id": "P-66.6.3",
+      "workstream": "nitrogen derivatives",
+      "title": "Chalcogen analogues of aldehydes",
+      "sourcePdfPage": 684,
+      "researchPdfPage": 684,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 119,
+      "id": "P-66.6.5",
+      "workstream": "nitrogen derivatives",
+      "title": "Acetals and ketals, hemiacetals and hemiketals, and their chalcogen analogues",
+      "sourcePdfPage": 684,
+      "researchPdfPage": 684,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 120,
+      "id": "P-67.0",
+      "workstream": "noncarbon oxoacids",
+      "title": "Introduction",
+      "sourcePdfPage": 690,
+      "researchPdfPage": 690,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 121,
+      "id": "P-67.1.1",
+      "workstream": "noncarbon oxoacids",
+      "title": "Names of mononuclear noncarbon oxoacids",
+      "sourcePdfPage": 691,
+      "researchPdfPage": 691,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 122,
+      "id": "P-67.1.2.1",
+      "workstream": "noncarbon oxoacids",
+      "title": "Mononuclear acids modified by infixes",
+      "sourcePdfPage": 693,
+      "researchPdfPage": 693,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 123,
+      "id": "P-67.1.2.2",
+      "workstream": "noncarbon oxoacids",
+      "title": "Mononuclear acids modified by prefixes",
+      "sourcePdfPage": 693,
+      "researchPdfPage": 693,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 124,
+      "id": "P-67.1.2.3",
+      "workstream": "noncarbon oxoacids",
+      "title": "General methodology for functional replacement nomenclature using infixes",
+      "sourcePdfPage": 693,
+      "researchPdfPage": 693,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 125,
+      "id": "P-67.1.2.4",
+      "workstream": "noncarbon oxoacids",
+      "title": "Mononuclear noncarbon oxoacids modified by functional replacement nomenclature",
+      "sourcePdfPage": 693,
+      "researchPdfPage": 693,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 126,
+      "id": "P-67.1.2.5",
+      "workstream": "noncarbon oxoacids",
+      "title": "Acid halides and pseudohalides",
+      "sourcePdfPage": 693,
+      "researchPdfPage": 693,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 127,
+      "id": "P-67.1.2.6",
+      "workstream": "noncarbon oxoacids",
+      "title": "Amides and hydrazides",
+      "sourcePdfPage": 693,
+      "researchPdfPage": 693,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 128,
+      "id": "P-67.1.3",
+      "workstream": "noncarbon oxoacids",
+      "title": "Salts, esters and anhydrides of mononucleat noncarbon oxoacids",
+      "sourcePdfPage": 691,
+      "researchPdfPage": 691,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 129,
+      "id": "P-67.1.4.1.1",
+      "workstream": "noncarbon oxoacids",
+      "title": "Preselected prefixes",
+      "sourcePdfPage": 704,
+      "researchPdfPage": 704,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 130,
+      "id": "P-67.1.4.1.2",
+      "workstream": "noncarbon oxoacids",
+      "title": "Substituent groups for general nomenclature",
+      "sourcePdfPage": 704,
+      "researchPdfPage": 704,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 131,
+      "id": "P-67.1.4.1.3",
+      "workstream": "noncarbon oxoacids",
+      "title": "Compound and complex substituent groups",
+      "sourcePdfPage": 704,
+      "researchPdfPage": 704,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 132,
+      "id": "P-67.1.4.2",
+      "workstream": "noncarbon oxoacids",
+      "title": "Substituent groups derived from boron acid and silicic acid",
+      "sourcePdfPage": 704,
+      "researchPdfPage": 704,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 133,
+      "id": "P-67.1.4.3",
+      "workstream": "noncarbon oxoacids",
+      "title": "Substituent groups derived from nitric and nitrous acids",
+      "sourcePdfPage": 709,
+      "researchPdfPage": 709,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 134,
+      "id": "P-67.1.4.4",
+      "workstream": "noncarbon oxoacids",
+      "title": "Substituent groups derived from chalcogen acids",
+      "sourcePdfPage": 704,
+      "researchPdfPage": 704,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 135,
+      "id": "P-67.1.4.5",
+      "workstream": "noncarbon oxoacids",
+      "title": "Substituent groups derived from halogen acids",
+      "sourcePdfPage": 704,
+      "researchPdfPage": 704,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 136,
+      "id": "P-67.1.5",
+      "workstream": "noncarbon oxoacids",
+      "title": "Seniority order among noncarbon oxoacids and derivatives",
+      "sourcePdfPage": 691,
+      "researchPdfPage": 691,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 137,
+      "id": "P-67.1.6",
+      "workstream": "noncarbon oxoacids",
+      "title": "aci-Nitro compounds",
+      "sourcePdfPage": 691,
+      "researchPdfPage": 691,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 138,
+      "id": "P-67.2.1",
+      "workstream": "noncarbon oxoacids",
+      "title": "Preselected names",
+      "sourcePdfPage": 599,
+      "researchPdfPage": 599,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 139,
+      "id": "P-67.2.2",
+      "workstream": "noncarbon oxoacids",
+      "title": "Functional replacement derivatives of di- and polynuclear noncarbon oxoacids",
+      "sourcePdfPage": 713,
+      "researchPdfPage": 713,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 140,
+      "id": "P-67.2.3",
+      "workstream": "noncarbon oxoacids",
+      "title": "Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids",
+      "sourcePdfPage": 610,
+      "researchPdfPage": 610,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 141,
+      "id": "P-67.2.4",
+      "workstream": "noncarbon oxoacids",
+      "title": "Amides and hydrazides of di- and polynuclear noncarbon oxoacids",
+      "sourcePdfPage": 713,
+      "researchPdfPage": 713,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 142,
+      "id": "P-67.2.5",
+      "workstream": "noncarbon oxoacids",
+      "title": "Esters and anhydrides of di- and polynuclear noncarbon oxoacids",
+      "sourcePdfPage": 714,
+      "researchPdfPage": 714,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 143,
+      "id": "P-67.2.6",
+      "workstream": "noncarbon oxoacids",
+      "title": "Substituent groups derived from polyacids",
+      "sourcePdfPage": 714,
+      "researchPdfPage": 714,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 144,
+      "id": "P-67.3.1",
+      "workstream": "noncarbon oxoacids",
+      "title": "Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids",
+      "sourcePdfPage": 694,
+      "researchPdfPage": 694,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 145,
+      "id": "P-67.3.2",
+      "workstream": "noncarbon oxoacids",
+      "title": "The disulfurous acid name dilemma",
+      "sourcePdfPage": 721,
+      "researchPdfPage": 721,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 146,
+      "id": "P-68.0",
+      "workstream": "main-group compounds",
+      "title": "Introduction",
+      "sourcePdfPage": 723,
+      "researchPdfPage": 723,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 147,
+      "id": "P-68.1.1",
+      "workstream": "main-group compounds",
+      "title": "Parent hydrides",
+      "sourcePdfPage": 724,
+      "researchPdfPage": 724,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 148,
+      "id": "P-68.1.2",
+      "workstream": "main-group compounds",
+      "title": "Names for substituent groups derived from parent hydrides",
+      "sourcePdfPage": 724,
+      "researchPdfPage": 724,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 149,
+      "id": "P-68.1.3",
+      "workstream": "main-group compounds",
+      "title": "Modification of the degree of hydrogenation",
+      "sourcePdfPage": 724,
+      "researchPdfPage": 724,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 150,
+      "id": "P-68.1.4",
+      "workstream": "main-group compounds",
+      "title": "Functional parent compounds",
+      "sourcePdfPage": 724,
+      "researchPdfPage": 724,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 151,
+      "id": "P-68.1.5.1",
+      "workstream": "main-group compounds",
+      "title": "Suffix nomenclature",
+      "sourcePdfPage": 731,
+      "researchPdfPage": 731,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 152,
+      "id": "P-68.1.5.2",
+      "workstream": "main-group compounds",
+      "title": "Prefix nomenclature",
+      "sourcePdfPage": 731,
+      "researchPdfPage": 731,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 153,
+      "id": "P-68.1.6.1",
+      "workstream": "main-group compounds",
+      "title": "Structures for Lewis ‘adducts’",
+      "sourcePdfPage": 735,
+      "researchPdfPage": 735,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 154,
+      "id": "P-68.1.6.2",
+      "workstream": "main-group compounds",
+      "title": "General organic method for naming Lewis adducts",
+      "sourcePdfPage": 735,
+      "researchPdfPage": 735,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 155,
+      "id": "P-68.1.6.3",
+      "workstream": "main-group compounds",
+      "title": "Intramolecular adducts",
+      "sourcePdfPage": 737,
+      "researchPdfPage": 737,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 156,
+      "id": "P-68.2.0",
+      "workstream": "main-group compounds",
+      "title": "Introducction",
+      "sourcePdfPage": 738,
+      "researchPdfPage": 738,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 157,
+      "id": "P-68.2.1",
+      "workstream": "main-group compounds",
+      "title": "Silicon, germanium, tin, and lead parent hydrides",
+      "sourcePdfPage": 739,
+      "researchPdfPage": 739,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 158,
+      "id": "P-68.2.2",
+      "workstream": "main-group compounds",
+      "title": "Substituent groups derived from parent hydrides",
+      "sourcePdfPage": 739,
+      "researchPdfPage": 739,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 159,
+      "id": "P-68.2.3",
+      "workstream": "main-group compounds",
+      "title": "Modification of the degree of hydrogenation",
+      "sourcePdfPage": 739,
+      "researchPdfPage": 739,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 160,
+      "id": "P-68.2.4",
+      "workstream": "main-group compounds",
+      "title": "Silicic acid as a functional parent compound",
+      "sourcePdfPage": 739,
+      "researchPdfPage": 739,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 161,
+      "id": "P-68.2.5",
+      "workstream": "main-group compounds",
+      "title": "Substitutive nomenclature: suffix mode",
+      "sourcePdfPage": 739,
+      "researchPdfPage": 739,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 162,
+      "id": "P-68.2.6",
+      "workstream": "main-group compounds",
+      "title": "Substitutive nomenclature: prefix mode",
+      "sourcePdfPage": 739,
+      "researchPdfPage": 739,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 163,
+      "id": "P-68.3.1.0",
+      "workstream": "main-group compounds",
+      "title": "Introduction",
+      "sourcePdfPage": 745,
+      "researchPdfPage": 745,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 164,
+      "id": "P-68.3.1.1",
+      "workstream": "main-group compounds",
+      "title": "Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids",
+      "sourcePdfPage": 744,
+      "researchPdfPage": 744,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 165,
+      "id": "P-68.3.1.2",
+      "workstream": "main-group compounds",
+      "title": "Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides",
+      "sourcePdfPage": 593,
+      "researchPdfPage": 593,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 166,
+      "id": "P-68.3.1.3.1",
+      "workstream": "main-group compounds",
+      "title": "Substitution of diazene",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 167,
+      "id": "P-68.3.1.3.2",
+      "workstream": "main-group compounds",
+      "title": "Azo compounds, R-N=N-R′",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 168,
+      "id": "P-68.3.1.3.3",
+      "workstream": "main-group compounds",
+      "title": "Azoxy compounds, R-N=N(O)-R′",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 169,
+      "id": "P-68.3.1.3.4",
+      "workstream": "main-group compounds",
+      "title": "Diazenecarbohydrazide, HN=N-CO-NH-NH2",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 170,
+      "id": "P-68.3.1.3.5",
+      "workstream": "main-group compounds",
+      "title": "Formazan, H2N-N=CH-N=NH",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 171,
+      "id": "P-68.3.1.3.6",
+      "workstream": "main-group compounds",
+      "title": "Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 172,
+      "id": "P-68.3.1.3.7",
+      "workstream": "main-group compounds",
+      "title": "Isodiazene, R2N+=N–",
+      "sourcePdfPage": 753,
+      "researchPdfPage": 753,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 173,
+      "id": "P-68.3.1.4",
+      "workstream": "main-group compounds",
+      "title": "Polyazanes",
+      "sourcePdfPage": 745,
+      "researchPdfPage": 745,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 174,
+      "id": "P-68.3.2.1",
+      "workstream": "main-group compounds",
+      "title": "General methodology",
+      "sourcePdfPage": 761,
+      "researchPdfPage": 761,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 175,
+      "id": "P-68.3.2.2",
+      "workstream": "main-group compounds",
+      "title": "Parent hydrides",
+      "sourcePdfPage": 761,
+      "researchPdfPage": 761,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 176,
+      "id": "P-68.3.2.3",
+      "workstream": "main-group compounds",
+      "title": "Substitutive nomenclature",
+      "sourcePdfPage": 761,
+      "researchPdfPage": 761,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 177,
+      "id": "P-68.3.3",
+      "workstream": "main-group compounds",
+      "title": "Bismuth compounds",
+      "sourcePdfPage": 744,
+      "researchPdfPage": 744,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 178,
+      "id": "P-68.4.0",
+      "workstream": "main-group compounds",
+      "title": "Introduction",
+      "sourcePdfPage": 767,
+      "researchPdfPage": 767,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 179,
+      "id": "P-68.4.1",
+      "workstream": "main-group compounds",
+      "title": "Three or more homogeneous contiguous chalcogen atoms",
+      "sourcePdfPage": 767,
+      "researchPdfPage": 767,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 180,
+      "id": "P-68.4.2",
+      "workstream": "main-group compounds",
+      "title": "Three or more heterogeneous contiguous chalcogen atoms",
+      "sourcePdfPage": 549,
+      "researchPdfPage": 549,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 181,
+      "id": "P-68.4.3.1",
+      "workstream": "main-group compounds",
+      "title": "Sulfanes, selanes, and tellanes",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 182,
+      "id": "P-68.4.3.2",
+      "workstream": "main-group compounds",
+      "title": "Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues",
+      "sourcePdfPage": 544,
+      "researchPdfPage": 544,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 183,
+      "id": "P-68.4.3.3",
+      "workstream": "main-group compounds",
+      "title": "Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 184,
+      "id": "P-68.4.3.4",
+      "workstream": "main-group compounds",
+      "title": "Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 185,
+      "id": "P-68.4.3.5",
+      "workstream": "main-group compounds",
+      "title": "Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 186,
+      "id": "P-68.4.3.6",
+      "workstream": "main-group compounds",
+      "title": "Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 187,
+      "id": "P-68.4.3.7",
+      "workstream": "main-group compounds",
+      "title": "Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te)",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 188,
+      "id": "P-68.4.3.8",
+      "workstream": "main-group compounds",
+      "title": "Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te)",
+      "sourcePdfPage": 771,
+      "researchPdfPage": 771,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 189,
+      "id": "P-68.5.0",
+      "workstream": "main-group compounds",
+      "title": "Substitutive nomenclature",
+      "sourcePdfPage": 773,
+      "researchPdfPage": 773,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 190,
+      "id": "P-68.5.1",
+      "workstream": "main-group compounds",
+      "title": "Nomenclature based on halogen parent hydrides",
+      "sourcePdfPage": 773,
+      "researchPdfPage": 773,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 191,
+      "id": "P-68.5.2",
+      "workstream": "main-group compounds",
+      "title": "Nomenclature of halogen acids",
+      "sourcePdfPage": 773,
+      "researchPdfPage": 773,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 192,
+      "id": "P-68.5.3",
+      "workstream": "main-group compounds",
+      "title": "Amides of halogen acids",
+      "sourcePdfPage": 773,
+      "researchPdfPage": 773,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 193,
+      "id": "P-69.0",
+      "workstream": "organometallic compounds",
+      "title": "Introduction",
+      "sourcePdfPage": 775,
+      "researchPdfPage": 775,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 194,
+      "id": "P-69.1",
+      "workstream": "organometallic compounds",
+      "title": "Organometallic Compounds of Elements in Groups 13, 14, 15, and 16",
+      "sourcePdfPage": 775,
+      "researchPdfPage": 775,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 195,
+      "id": "P-69.2.1",
+      "workstream": "organometallic compounds",
+      "title": "Coordination nomenclature",
+      "sourcePdfPage": 776,
+      "researchPdfPage": 776,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 196,
+      "id": "P-69.2.2",
+      "workstream": "organometallic compounds",
+      "title": "Definitions of terms",
+      "sourcePdfPage": 776,
+      "researchPdfPage": 776,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 197,
+      "id": "P-69.2.3",
+      "workstream": "organometallic compounds",
+      "title": "Compounds with at least one metal-carbon single bond",
+      "sourcePdfPage": 777,
+      "researchPdfPage": 777,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 198,
+      "id": "P-69.2.4",
+      "workstream": "organometallic compounds",
+      "title": "Organometallic groups with multicenter bonding to carbon atoms",
+      "sourcePdfPage": 777,
+      "researchPdfPage": 777,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 199,
+      "id": "P-69.2.5",
+      "workstream": "organometallic compounds",
+      "title": "Bridging organometallic groups with multicenter bonding to carbon atoms",
+      "sourcePdfPage": 778,
+      "researchPdfPage": 778,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 200,
+      "id": "P-69.2.6",
+      "workstream": "organometallic compounds",
+      "title": "Organometallic compounds with unsaturated molecules and substituent groups",
+      "sourcePdfPage": 778,
+      "researchPdfPage": 778,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 201,
+      "id": "P-69.2.7",
+      "workstream": "organometallic compounds",
+      "title": "‘‘Ocenes’’",
+      "sourcePdfPage": 778,
+      "researchPdfPage": 778,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 202,
+      "id": "P-69.3",
+      "workstream": "organometallic compounds",
+      "title": "Organometallic Compounds of Elements in Groups 1 and 2",
+      "sourcePdfPage": 775,
+      "researchPdfPage": 775,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 203,
+      "id": "P-69.4",
+      "workstream": "organometallic compounds",
+      "title": "Metallacycles",
+      "sourcePdfPage": 775,
+      "researchPdfPage": 775,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 204,
+      "id": "P-69.5.1",
+      "workstream": "organometallic compounds",
+      "title": "Compounds having two identical or different metal atoms",
+      "sourcePdfPage": 782,
+      "researchPdfPage": 782,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 205,
+      "id": "P-69.5.2",
+      "workstream": "organometallic compounds",
+      "title": "Compounds having one metal atom of class (1) and another atom of class (2)",
+      "sourcePdfPage": 782,
+      "researchPdfPage": 782,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 206,
+      "id": "P-69.5.3",
+      "workstream": "organometallic compounds",
+      "title": "For organometallic compounds having two metal atoms belonging to class (2)",
+      "sourcePdfPage": 783,
+      "researchPdfPage": 783,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 207,
+      "id": "P-70.1",
+      "workstream": "radicals",
+      "title": "General Methodology",
+      "sourcePdfPage": 784,
+      "researchPdfPage": 784,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 208,
+      "id": "P-70.2",
+      "workstream": "radicals",
+      "title": "Seniority of Radicals and Ions",
+      "sourcePdfPage": 784,
+      "researchPdfPage": 784,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 209,
+      "id": "P-70.3.1",
+      "workstream": "radicals",
+      "title": "Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature",
+      "sourcePdfPage": 784,
+      "researchPdfPage": 784,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 210,
+      "id": "P-70.3.2",
+      "workstream": "radicals",
+      "title": "Basic multiplying prefixes",
+      "sourcePdfPage": 785,
+      "researchPdfPage": 785,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 211,
+      "id": "P-70.3.3",
+      "workstream": "radicals",
+      "title": "Order of citing suffixes and endings",
+      "sourcePdfPage": 785,
+      "researchPdfPage": 785,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 212,
+      "id": "P-70.4",
+      "workstream": "radicals",
+      "title": "General Rules for the Selection of Preferred Names",
+      "sourcePdfPage": 784,
+      "researchPdfPage": 784,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 213,
+      "id": "P-71.1",
+      "workstream": "radicals",
+      "title": "General Methodology",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 214,
+      "id": "P-71.2.1",
+      "workstream": "radicals",
+      "title": "Monovalent radicals",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 215,
+      "id": "P-71.2.2",
+      "workstream": "radicals",
+      "title": "Divalent and trivalent radicals",
+      "sourcePdfPage": 787,
+      "researchPdfPage": 787,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 216,
+      "id": "P-71.2.3",
+      "workstream": "radicals",
+      "title": "Multiple radical centers (polyradicals)",
+      "sourcePdfPage": 789,
+      "researchPdfPage": 789,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 217,
+      "id": "P-71.2.4",
+      "workstream": "radicals",
+      "title": "Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions",
+      "sourcePdfPage": 790,
+      "researchPdfPage": 790,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 218,
+      "id": "P-71.2.5",
+      "workstream": "radicals",
+      "title": "The λ-convention",
+      "sourcePdfPage": 790,
+      "researchPdfPage": 790,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 219,
+      "id": "P-71.2.6",
+      "workstream": "radicals",
+      "title": "‘Added indicated hydrogen’ for radicals of mancude systems",
+      "sourcePdfPage": 790,
+      "researchPdfPage": 790,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 220,
+      "id": "P-71.3.1",
+      "workstream": "radicals",
+      "title": "Acyl radicals",
+      "sourcePdfPage": 791,
+      "researchPdfPage": 791,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 221,
+      "id": "P-71.3.2",
+      "workstream": "radicals",
+      "title": "Removal of hydrogen atoms from an amine, imine, or amide characteristic group",
+      "sourcePdfPage": 785,
+      "researchPdfPage": 785,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 222,
+      "id": "P-71.3.3",
+      "workstream": "radicals",
+      "title": "Polyamine, polyimine and polyamide radicals",
+      "sourcePdfPage": 793,
+      "researchPdfPage": 793,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 223,
+      "id": "P-71.3.4",
+      "workstream": "radicals",
+      "title": "Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 224,
+      "id": "P-71.4",
+      "workstream": "radicals",
+      "title": "Assemblies of Parent Radicals",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 225,
+      "id": "P-71.5",
+      "workstream": "radicals",
+      "title": "Prefixes Denoting Radicals",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 226,
+      "id": "P-71.6",
+      "workstream": "radicals",
+      "title": "Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 227,
+      "id": "P-71.7",
+      "workstream": "radicals",
+      "title": "Choice of Parent Radical",
+      "sourcePdfPage": 786,
+      "researchPdfPage": 786,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 228,
+      "id": "P-72.1",
+      "workstream": "anions",
+      "title": "General Methodology",
+      "sourcePdfPage": 797,
+      "researchPdfPage": 797,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 229,
+      "id": "P-72.2.1",
+      "workstream": "anions",
+      "title": "Functional class nomenclature",
+      "sourcePdfPage": 797,
+      "researchPdfPage": 797,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 230,
+      "id": "P-72.2.2.1",
+      "workstream": "anions",
+      "title": "Anions derived from parent hydrides and their derivatives",
+      "sourcePdfPage": 776,
+      "researchPdfPage": 776,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 231,
+      "id": "P-72.2.2.2.1",
+      "workstream": "anions",
+      "title": "Anions derived from acids",
+      "sourcePdfPage": 614,
+      "researchPdfPage": 614,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 232,
+      "id": "P-72.2.2.2.2",
+      "workstream": "anions",
+      "title": "Anions derived from hydroxy compounds",
+      "sourcePdfPage": 547,
+      "researchPdfPage": 547,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 233,
+      "id": "P-72.2.2.2.3",
+      "workstream": "anions",
+      "title": "Anions derived from amines and imines",
+      "sourcePdfPage": 800,
+      "researchPdfPage": 800,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 234,
+      "id": "P-72.2.2.2.4",
+      "workstream": "anions",
+      "title": "Anions derived from other characteristic groups",
+      "sourcePdfPage": 800,
+      "researchPdfPage": 800,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 235,
+      "id": "P-72.3",
+      "workstream": "anions",
+      "title": "Anions Formed by Addition of Hydride Ions",
+      "sourcePdfPage": 803,
+      "researchPdfPage": 803,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 236,
+      "id": "P-72.4",
+      "workstream": "anions",
+      "title": "Skeletal Replacement (‘a’) Nomenclature",
+      "sourcePdfPage": 797,
+      "researchPdfPage": 797,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 237,
+      "id": "P-72.5.1",
+      "workstream": "anions",
+      "title": "Assemblies of parent anions",
+      "sourcePdfPage": 805,
+      "researchPdfPage": 805,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 238,
+      "id": "P-72.5.2",
+      "workstream": "anions",
+      "title": "‘Ide’ and ‘uide’ centers in the same parent hydride",
+      "sourcePdfPage": 805,
+      "researchPdfPage": 805,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 239,
+      "id": "P-72.5.3",
+      "workstream": "anions",
+      "title": "Anionic characteristic groups on anionic parent hydrides",
+      "sourcePdfPage": 805,
+      "researchPdfPage": 805,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 240,
+      "id": "P-72.6.1",
+      "workstream": "anions",
+      "title": "Prefixes for anionic centers derived from acid characteristic groups",
+      "sourcePdfPage": 806,
+      "researchPdfPage": 806,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 241,
+      "id": "P-72.6.2",
+      "workstream": "anions",
+      "title": "Prefixes for anionic chalcogens",
+      "sourcePdfPage": 806,
+      "researchPdfPage": 806,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 242,
+      "id": "P-72.6.3",
+      "workstream": "anions",
+      "title": "Systematically formed prefixes that include anionic center(s)",
+      "sourcePdfPage": 806,
+      "researchPdfPage": 806,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 243,
+      "id": "P-72.7",
+      "workstream": "anions",
+      "title": "Choice of an Anionic Parent Structure",
+      "sourcePdfPage": 807,
+      "researchPdfPage": 807,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 244,
+      "id": "P-72.8.1",
+      "workstream": "anions",
+      "title": "The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention",
+      "sourcePdfPage": 808,
+      "researchPdfPage": 808,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 245,
+      "id": "P-72.8.2",
+      "workstream": "anions",
+      "title": "The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention",
+      "sourcePdfPage": 809,
+      "researchPdfPage": 809,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 246,
+      "id": "P-73.0",
+      "workstream": "cations",
+      "title": "Introduction",
+      "sourcePdfPage": 809,
+      "researchPdfPage": 809,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 247,
+      "id": "P-73.1.1",
+      "workstream": "cations",
+      "title": "Cationic centers in parent hydrides",
+      "sourcePdfPage": 809,
+      "researchPdfPage": 809,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 248,
+      "id": "P-73.1.2.1",
+      "workstream": "cations",
+      "title": "Cationic compounds derived from neutral compounds expressed by suffixes",
+      "sourcePdfPage": 811,
+      "researchPdfPage": 811,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 249,
+      "id": "P-73.1.2.2",
+      "workstream": "cations",
+      "title": "Uronium ions and chalcogen analogues",
+      "sourcePdfPage": 811,
+      "researchPdfPage": 811,
+      "evidenceStatus": "verified"
+    },
+    {
+      "order": 250,
+      "id": "P-73.2.1",
+      "workstream": "cations",
+      "title": "Functional class names",
+      "sourcePdfPage": 814,
+      "researchPdfPage": 814,
+      "evidenceStatus": "verified"
+    }
   ]
 }

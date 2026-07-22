@@ -5774,6 +5774,36 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Compounds Composed of Rings and Chains is implemented as P-93 section-support policy plus public stereodescriptor name/structure roundtrip. Evidence-v2: en-073-strict-ninth-chapter-p93-completion-34."
+    },
+    {
+      "id": "P-63.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sulfoxides and Sulfones is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.8.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Neutral salts of hydroxy compounds and their chalcogen analogues is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.8.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Cyclic salts are named as heterocycles is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
+      "id": "P-63.8.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Partial salts of polyols and their chalcogen is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
     }
   ]
 }

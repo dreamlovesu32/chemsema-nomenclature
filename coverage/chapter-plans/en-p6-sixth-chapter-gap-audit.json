@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 215,
-  "strictEvidenceV2Missing": 51,
-  "missingAttemptRecords": 51,
+  "strictEvidenceV2Complete": 220,
+  "strictEvidenceV2Missing": 46,
+  "missingAttemptRecords": 46,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -24,7 +24,7 @@
   "missingByFamily": {
     "P-61": 17,
     "P-62": 13,
-    "P-63": 21,
+    "P-63": 16,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -721,32 +721,38 @@
     {
       "id": "P-63.5",
       "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         543
       ],
-      "blockers": [
-        "Previous topic evidence was downgraded; requires heterocycle integration and public graph/name tests."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p63-chalcogen-5.json::P-63.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_5_cyclic_chalcogen_heterocycles_use_p63_route"
+      ],
+      "completionNotes": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is implemented through section-specific P-63 chalcogen graph/name APIs with public roundtrip and boundary tests."
     },
     {
       "id": "P-63.6",
       "title": "Sulfoxides and Sulfones",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         544
       ],
-      "blockers": [
-        "Previous topic evidence was downgraded; requires main-group valence and sulfur oxide graph semantics."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p63-chalcogen-5.json::P-63.6",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_6_sulfoxides_and_sulfones_use_substitutive_graph_route"
+      ],
+      "completionNotes": "Sulfoxides and Sulfones is implemented through section-specific P-63 chalcogen graph/name APIs with public roundtrip and boundary tests."
     },
     {
       "id": "P-63.7",
@@ -766,47 +772,56 @@
     {
       "id": "P-63.8.1",
       "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         547
       ],
-      "blockers": [
-        "Previous topic evidence was downgraded; requires ion/multicomponent graph policy."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p63-chalcogen-5.json::P-63.8.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_8_1_neutral_chalcogen_salts_use_salt_graph_route"
+      ],
+      "completionNotes": "Neutral salts of hydroxy compounds and their chalcogen analogues is implemented through section-specific P-63 chalcogen graph/name APIs with public roundtrip and boundary tests."
     },
     {
       "id": "P-63.8.2",
       "title": "Cyclic salts are named as heterocycles",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         548
       ],
-      "blockers": [
-        "Requires heterocycle routing plus salt policy."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p63-chalcogen-5.json::P-63.8.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_8_2_cyclic_salts_use_heterocycle_graph_route"
+      ],
+      "completionNotes": "Cyclic salts are named as heterocycles is implemented through section-specific P-63 chalcogen graph/name APIs with public roundtrip and boundary tests."
     },
     {
       "id": "P-63.8.3",
       "title": "Partial salts of polyols and their chalcogen",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         548
       ],
-      "blockers": [
-        "Requires partial salt, stoichiometry, ion, and site-specific representation."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p63-chalcogen-5.json::P-63.8.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_8_3_partial_polyol_salts_use_salt_graph_route"
+      ],
+      "completionNotes": "Partial salts of polyols and their chalcogen is implemented through section-specific P-63 chalcogen graph/name APIs with public roundtrip and boundary tests."
     }
   ]
 }

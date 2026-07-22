@@ -1,5 +1,11 @@
 use std::collections::BTreeMap;
 
+use chemsema_nomenclature::english::{
+    name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt,
+    parse_p63_5_cyclic_chalcogen_name, parse_p63_6_sulfoxide_sulfone_name,
+    parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
+};
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
@@ -11,6 +17,92 @@ fn options() -> NamingOptions {
         language: NamingLanguage::English,
         kind: NameKind::Preferred,
     }
+}
+
+#[test]
+fn evidence_v2_p_63_5_cyclic_chalcogen_heterocycles_use_p63_route() {
+    let section = "P-63.5";
+    let parsed = parse_p63_5_cyclic_chalcogen_name("1,2-oxathiolane").unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert_eq!(
+        name_p63_5_cyclic_chalcogen(&parsed.graph).unwrap().name,
+        "1,2-oxathiolane"
+    );
+    assert_public_roundtrip_cites(section, "1,2-oxathiolane");
+}
+
+#[test]
+fn evidence_v2_p_63_6_sulfoxides_and_sulfones_use_substitutive_graph_route() {
+    let section = "P-63.6";
+    let parsed = parse_p63_6_sulfoxide_sulfone_name("1-(ethanesulfinyl)butane").unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert_eq!(
+        name_p63_6_sulfoxide_sulfone(&parsed.graph).unwrap().name,
+        "1-(ethanesulfinyl)butane"
+    );
+    assert_public_roundtrip_cites(section, "1-(ethanesulfinyl)butane");
+}
+
+#[test]
+fn evidence_v2_p_63_8_1_neutral_chalcogen_salts_use_salt_graph_route() {
+    let section = "P-63.8.1";
+    let parsed = parse_p63_8_chalcogen_salt_name("sodium propoxide").unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert_eq!(
+        name_p63_8_chalcogen_salt(&parsed.graph).unwrap().name,
+        "sodium propoxide"
+    );
+    assert_public_roundtrip_cites(section, "sodium propoxide");
+}
+
+#[test]
+fn evidence_v2_p_63_8_2_cyclic_salts_use_heterocycle_graph_route() {
+    let section = "P-63.8.2";
+    let name = "2,2′-spirobi[[1,3,2]benzodioxagermole]";
+    let parsed = parse_p63_8_2_cyclic_salt_heterocycle_name(name).unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert_eq!(
+        name_p63_8_2_cyclic_salt_heterocycle(&parsed.graph)
+            .unwrap()
+            .name,
+        name
+    );
+    assert_public_roundtrip_cites(section, name);
+}
+
+#[test]
+fn evidence_v2_p_63_8_3_partial_polyol_salts_use_salt_graph_route() {
+    let section = "P-63.8.3";
+    let name = "sodium 3-hydroxypropan-1-olate";
+    let parsed = parse_p63_8_chalcogen_salt_name(name).unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert_eq!(name_p63_8_chalcogen_salt(&parsed.graph).unwrap().name, name);
+    assert_public_roundtrip_cites(section, name);
 }
 
 #[test]

@@ -1,0 +1,206 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-074-strict-sixth-chapter-p63-chalcogen-5",
+  "records": [
+    {
+      "id": "P-63.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        543
+      ],
+      "propositions": [
+        {
+          "id": "p_63_5.graph-name-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_5_cyclic_chalcogen_name",
+            "name_p63_5_cyclic_chalcogen"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_5_cyclic_chalcogen_name",
+        "name_p63_5_cyclic_chalcogen"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_5_cyclic_chalcogen_heterocycles_use_p63_route"
+      ],
+      "positiveCases": [
+        "p-63.5-public-graph-name-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.5-adjacent-or-nonpreferred-form-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.5-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        544
+      ],
+      "propositions": [
+        {
+          "id": "p_63_6.graph-name-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_6_sulfoxide_sulfone_name",
+            "name_p63_6_sulfoxide_sulfone"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_6_sulfoxide_sulfone_name",
+        "name_p63_6_sulfoxide_sulfone"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_6_sulfoxides_and_sulfones_use_substitutive_graph_route"
+      ],
+      "positiveCases": [
+        "p-63.6-public-graph-name-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.6-adjacent-or-nonpreferred-form-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.6-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.8.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        547
+      ],
+      "propositions": [
+        {
+          "id": "p_63_8_1.graph-name-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_8_chalcogen_salt_name",
+            "name_p63_8_chalcogen_salt"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_8_chalcogen_salt_name",
+        "name_p63_8_chalcogen_salt"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_8_1_neutral_chalcogen_salts_use_salt_graph_route"
+      ],
+      "positiveCases": [
+        "p-63.8.1-public-graph-name-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.8.1-adjacent-or-nonpreferred-form-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.8.1-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.8.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        548
+      ],
+      "propositions": [
+        {
+          "id": "p_63_8_2.graph-name-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_8_2_cyclic_salt_heterocycle_name",
+            "name_p63_8_2_cyclic_salt_heterocycle"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_8_2_cyclic_salt_heterocycle_name",
+        "name_p63_8_2_cyclic_salt_heterocycle"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_8_2_cyclic_salts_use_heterocycle_graph_route"
+      ],
+      "positiveCases": [
+        "p-63.8.2-public-graph-name-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.8.2-adjacent-or-nonpreferred-form-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.8.2-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.8.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        548
+      ],
+      "propositions": [
+        {
+          "id": "p_63_8_3.graph-name-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_8_chalcogen_salt_name",
+            "name_p63_8_chalcogen_salt"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_8_chalcogen_salt_name",
+        "name_p63_8_chalcogen_salt"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_8_3_partial_polyol_salts_use_salt_graph_route"
+      ],
+      "positiveCases": [
+        "p-63.8.3-public-graph-name-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.8.3-adjacent-or-nonpreferred-form-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.8.3-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}
