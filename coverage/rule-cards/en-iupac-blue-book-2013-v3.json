@@ -6765,6 +6765,19 @@
       "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
+      "id": "en.iupac2013.p-63.2.5",
+      "section": "P-63.2.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Neutral acyclic R-E-R compounds where E is S, Se, or Te are generated and parsed as sulfide, selenide, and telluride ether analogues.",
+      "summaryZh": "P-63.2.5 已以专属图/名称 API 覆盖中性无环 R-E-R 硫醚、硒醚、碲醚类似物。",
+      "priorityNotes": "Oxygen ethers route to P-63.2.4; S/Se/Te single-chalcogen ether analogues stay in P-63.2.5; R-E-E-R chains route to P-63.3.",
+      "conflictNotes": "Strict record cites graph/name evidence-v2 tests and oxygen/double-chalcogen boundary rejection."
+    },
+    {
       "id": "en.iupac2013.p-63.3.1",
       "section": "P-63.3.1",
       "status": "strict-verified",

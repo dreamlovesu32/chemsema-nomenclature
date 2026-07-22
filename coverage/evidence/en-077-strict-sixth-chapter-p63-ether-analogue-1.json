@@ -1,0 +1,45 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-077-strict-sixth-chapter-p63-ether-analogue-1",
+  "records": [
+    {
+      "id": "P-63.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [19],
+      "propositions": [
+        {
+          "id": "p_63_2_5.chalcogen-ether-analogue-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_2_5_chalcogen_ether_analogue_name",
+            "name_p63_2_5_chalcogen_ether_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_2_5_chalcogen_ether_analogue_name",
+        "name_p63_2_5_chalcogen_ether_analogue"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route"
+      ],
+      "positiveCases": [
+        "p-63.2.5-s-se-te-ether-analogue-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.2.5-oxygen-ether-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.2.5-double-chalcogen-chain-routes-to-p63.3",
+        "p-63.2.5-noncanonical-alkyl-order-rejected"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

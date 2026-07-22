@@ -160,6 +160,53 @@ pub fn parse_p63_1_5_chalcogenol_analogue_name(
     })
 }
 
+pub fn name_p63_2_5_chalcogen_ether_analogue(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    let candidate = p63_2_5_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = graph_p63_2_5(candidate).ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature:
+                "graph is outside the bounded P-63.2.5 neutral acyclic sulfide/selenide/telluride ether-analogue domain"
+                    .into(),
+            rule_area: "P-63.2.5 chalcogen analogues of ethers".into(),
+        })?;
+    Ok(NamingResult {
+        name: render_p63_2_5(candidate),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_2_5_decisions(candidate.chalcogen),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_2_5_chalcogen_ether_analogue_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = parse_p63_2_5_candidate(name)?;
+    let canonical_name = render_p63_2_5(candidate);
+    if canonical_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!("noncanonical P-63.2.5 name; expected {canonical_name}"),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_2_5(candidate)
+            .map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name,
+        decisions: p63_2_5_decisions(candidate.chalcogen),
+    })
+}
+
 pub fn name_p63_3_chalcogen_peroxide_analogue(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -467,6 +514,20 @@ enum P63AlcoholAnalogueChalcogen {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct P63_2_5Candidate {
+    left_len: usize,
+    right_len: usize,
+    chalcogen: P63EtherAnalogueChalcogen,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum P63EtherAnalogueChalcogen {
+    Sulfur,
+    Selenium,
+    Tellurium,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct P63_3Candidate {
     left_len: usize,
     right_len: usize,
@@ -734,6 +795,113 @@ fn graph_p63_1_5(candidate: P63_1_5Candidate) -> Result<ChemicalGraphV1, String>
     atoms.push(atom("e1", p63_1_5_atomic_number(candidate.chalcogen), 0, 1));
     component_atoms.push("e1".into());
     bonds.push(bond("b_e1", &carbon, "e1", BondKind::Single));
+    graph(atoms, bonds, vec![component_atoms])
+}
+
+fn p63_2_5_candidates() -> Vec<P63_2_5Candidate> {
+    let mut candidates = Vec::new();
+    for chalcogen in [
+        P63EtherAnalogueChalcogen::Sulfur,
+        P63EtherAnalogueChalcogen::Selenium,
+        P63EtherAnalogueChalcogen::Tellurium,
+    ] {
+        for left_len in 1..=4 {
+            for right_len in left_len..=4 {
+                candidates.push(P63_2_5Candidate {
+                    left_len,
+                    right_len,
+                    chalcogen,
+                });
+            }
+        }
+    }
+    candidates
+}
+
+fn parse_p63_2_5_candidate(name: &str) -> Result<P63_2_5Candidate, NamingFailure> {
+    let invalid = || NamingFailure::InvalidInput {
+        message:
+            "name is not in the supported P-63.2.5 neutral acyclic chalcogen ether analogue grammar"
+                .into(),
+    };
+    let words = name.split_whitespace().collect::<Vec<_>>();
+    if words.len() != 3 {
+        return Err(invalid());
+    }
+    let left_len = alkyl_len(words[0]).ok_or_else(invalid)?;
+    let right_len = alkyl_len(words[1]).ok_or_else(invalid)?;
+    let chalcogen = parse_p63_2_5_suffix(words[2]).ok_or_else(invalid)?;
+    if left_len > right_len {
+        return Err(invalid());
+    }
+    Ok(P63_2_5Candidate {
+        left_len,
+        right_len,
+        chalcogen,
+    })
+}
+
+fn render_p63_2_5(candidate: P63_2_5Candidate) -> String {
+    format!(
+        "{} {} {}",
+        alkyl_name(candidate.left_len).expect("bounded left alkyl"),
+        alkyl_name(candidate.right_len).expect("bounded right alkyl"),
+        p63_2_5_suffix(candidate.chalcogen)
+    )
+}
+
+fn p63_2_5_suffix(chalcogen: P63EtherAnalogueChalcogen) -> &'static str {
+    match chalcogen {
+        P63EtherAnalogueChalcogen::Sulfur => "sulfide",
+        P63EtherAnalogueChalcogen::Selenium => "selenide",
+        P63EtherAnalogueChalcogen::Tellurium => "telluride",
+    }
+}
+
+fn parse_p63_2_5_suffix(suffix: &str) -> Option<P63EtherAnalogueChalcogen> {
+    match suffix {
+        "sulfide" => Some(P63EtherAnalogueChalcogen::Sulfur),
+        "selenide" => Some(P63EtherAnalogueChalcogen::Selenium),
+        "telluride" => Some(P63EtherAnalogueChalcogen::Tellurium),
+        _ => None,
+    }
+}
+
+fn p63_2_5_atomic_number(chalcogen: P63EtherAnalogueChalcogen) -> u8 {
+    match chalcogen {
+        P63EtherAnalogueChalcogen::Sulfur => 16,
+        P63EtherAnalogueChalcogen::Selenium => 34,
+        P63EtherAnalogueChalcogen::Tellurium => 52,
+    }
+}
+
+fn graph_p63_2_5(candidate: P63_2_5Candidate) -> Result<ChemicalGraphV1, String> {
+    if candidate.left_len == 0 || candidate.left_len > candidate.right_len {
+        return Err("P-63.2.5 requires canonical alkyl ordering".into());
+    }
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component_atoms = Vec::new();
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "l",
+        candidate.left_len,
+    );
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "r",
+        candidate.right_len,
+    );
+    decrement_hydrogen(&mut atoms, "l1")?;
+    decrement_hydrogen(&mut atoms, "r1")?;
+    atoms.push(atom("e1", p63_2_5_atomic_number(candidate.chalcogen), 0, 0));
+    component_atoms.push("e1".into());
+    bonds.push(bond("b_l_e1", "l1", "e1", BondKind::Single));
+    bonds.push(bond("b_e1_r", "e1", "r1", BondKind::Single));
     graph(atoms, bonds, vec![component_atoms])
 }
 
@@ -1630,6 +1798,25 @@ fn p63_1_5_decisions(chalcogen: P63AlcoholAnalogueChalcogen) -> Vec<RuleDecision
                     .into(),
         },
     ]
+}
+
+fn p63_2_5_decisions(chalcogen: P63EtherAnalogueChalcogen) -> Vec<RuleDecision> {
+    let summary = match chalcogen {
+        P63EtherAnalogueChalcogen::Sulfur => {
+            "formed a neutral acyclic sulfide as the sulfur analogue of an ether"
+        }
+        P63EtherAnalogueChalcogen::Selenium => {
+            "formed a neutral acyclic selenide as the selenium analogue of an ether"
+        }
+        P63EtherAnalogueChalcogen::Tellurium => {
+            "formed a neutral acyclic telluride as the tellurium analogue of an ether"
+        }
+    };
+    vec![RuleDecision {
+        rule_id: "en.iupac2013.p-63.2.5".into(),
+        source_section: "P-63.2.5".into(),
+        summary: summary.into(),
+    }]
 }
 
 fn p63_3_decisions(candidate: P63_3Candidate) -> Vec<RuleDecision> {

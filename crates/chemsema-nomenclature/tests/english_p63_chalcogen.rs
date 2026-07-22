@@ -1,11 +1,12 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    name_p63_1_5_chalcogenol_analogue, name_p63_3_chalcogen_peroxide_analogue,
-    name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
-    name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
-    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt,
-    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
+    name_p63_1_5_chalcogenol_analogue, name_p63_2_5_chalcogen_ether_analogue,
+    name_p63_3_chalcogen_peroxide_analogue, name_p63_4_chalcogen_hydroperoxide_analogue,
+    name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
+    name_p63_7_polyfunctional_chalcogenol, name_p63_8_2_cyclic_salt_heterocycle,
+    name_p63_8_chalcogen_salt, parse_p63_1_5_chalcogenol_analogue_name,
+    parse_p63_2_5_chalcogen_ether_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
     parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
     parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
@@ -70,6 +71,31 @@ fn evidence_v2_p_63_1_5_chalcogenol_analogues_use_suffix_route() {
         );
         assert_eq!(
             name_p63_1_5_chalcogenol_analogue(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route() {
+    let section = "P-63.2.5";
+    for name in [
+        "methyl ethyl sulfide",
+        "methyl propyl selenide",
+        "ethyl propyl telluride",
+    ] {
+        let parsed = parse_p63_2_5_chalcogen_ether_analogue_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_2_5_chalcogen_ether_analogue(&parsed.graph)
                 .unwrap()
                 .name,
             name
@@ -349,6 +375,22 @@ fn p63_1_5_rejects_oxygen_and_polyfunctional_boundaries() {
         "polyfunctional chalcogenols belong to P-63.7"
     );
     assert_public_roundtrip_cites("P-63.7", "ethane-1,2-dithiol");
+}
+
+#[test]
+fn p63_2_5_rejects_oxygen_ether_and_double_chalcogen_boundaries() {
+    assert!(
+        parse_p63_2_5_chalcogen_ether_analogue_name("methyl ethyl ether").is_err(),
+        "oxygen ethers belong to P-63.2.4, not P-63.2.5"
+    );
+    assert!(
+        parse_p63_2_5_chalcogen_ether_analogue_name("methyl ethyl disulfide").is_err(),
+        "R-E-E-R compounds belong to P-63.3, not P-63.2.5"
+    );
+    assert!(
+        parse_p63_2_5_chalcogen_ether_analogue_name("ethyl methyl sulfide").is_err(),
+        "P-63.2.5 parser rejects noncanonical alkyl ordering"
+    );
 }
 
 #[test]

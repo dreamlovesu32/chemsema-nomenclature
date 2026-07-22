@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 226,
-  "strictEvidenceV2Missing": 40,
-  "missingAttemptRecords": 40,
+  "strictEvidenceV2Complete": 227,
+  "strictEvidenceV2Missing": 39,
+  "missingAttemptRecords": 39,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -24,7 +24,7 @@
   "missingByFamily": {
     "P-61": 17,
     "P-62": 13,
-    "P-63": 10,
+    "P-63": 9,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -651,17 +651,21 @@
     {
       "id": "P-63.2.5",
       "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [
-        "Requires chalcogen ether analogue graph semantics and replacement-name priority."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-077-strict-sixth-chapter-p63-ether-analogue-1.json::P-63.2.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route",
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_2_5_rejects_oxygen_ether_and_double_chalcogen_boundaries"
+      ],
+      "completionNotes": "Neutral acyclic S/Se/Te ether analogues are implemented through section-specific P-63.2.5 graph/name APIs with public roundtrip and oxygen/double-chalcogen boundary tests."
     },
     {
       "id": "P-63.3.1",

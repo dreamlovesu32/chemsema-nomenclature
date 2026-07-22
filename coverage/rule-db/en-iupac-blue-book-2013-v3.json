@@ -1048,7 +1048,7 @@
       "section": "P-63.2.5",
       "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 537,
@@ -1057,9 +1057,17 @@
           "textHash": "sha256:6ce550366bfff0a2bb81a4de3fbc42f5f188c7a25db0d42bd41244f160e3542d"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_2_5_chalcogen_ether_analogue_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_5_chalcogen_ether_analogue"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route"
+      ],
+      "dependencies": [
+        "P-63.2.4",
+        "P-63.3.1"
+      ]
     },
     {
       "id": "P-63.3.1",
@@ -10328,6 +10336,20 @@
         "graph-order-invariant",
         "monofunctional-chalcogen-analogue-route",
         "oxygen-and-polyfunctional-boundaries"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "chalcogen-ether-analogue-route",
+        "oxygen-and-double-chalcogen-boundaries"
       ]
     },
     {
