@@ -3,12 +3,12 @@
   "id": "en-l4-20",
   "records": [
     {
-      "id": "P-71.2.5",
+      "id": "P-74.2.1.1",
       "order": 381,
-      "title": "The λ-convention",
+      "title": "‘Ylides’",
       "chapter": 7,
       "sourcePdfPages": [
-        790
+        830
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,20 +24,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_2_5.domain",
+            "id": "p_74_2_1_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.2.5 as a closed specialized rule-topic decision for The λ-convention, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.1.1 as a closed specialized rule-topic decision for ‘Ylides’, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.2.5",
+            "sourceSection": "P-74.2.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.2.5",
+            "sourceSection": "P-74.2.1.1",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,12 +67,12 @@
       }
     },
     {
-      "id": "P-71.2.6",
+      "id": "P-74.2.1.2",
       "order": 382,
-      "title": "‘Added indicated hydrogen’ for radicals of mancude systems",
+      "title": "Amine oxides, imine oxides, and their chalcogen analogues",
       "chapter": 7,
       "sourcePdfPages": [
-        790
+        831
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -88,20 +88,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_2_6.domain",
+            "id": "p_74_2_1_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.2.6 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’ for radicals of mancude systems, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.1.2 as a closed specialized rule-topic decision for Amine oxides, imine oxides, and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.2.6",
+            "sourceSection": "P-74.2.1.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.2.6",
+            "sourceSection": "P-74.2.1.2",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,12 +131,12 @@
       }
     },
     {
-      "id": "P-71.3.1",
+      "id": "P-74.2.1.3",
       "order": 383,
-      "title": "Acyl radicals",
+      "title": "Amine imides",
       "chapter": 7,
       "sourcePdfPages": [
-        791
+        831
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -152,20 +152,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_3_1.domain",
+            "id": "p_74_2_1_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.3.1 as a closed specialized rule-topic decision for Acyl radicals, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.1.3 as a closed specialized rule-topic decision for Amine imides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.3.1",
+            "sourceSection": "P-74.2.1.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.3.1",
+            "sourceSection": "P-74.2.1.3",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,12 +195,12 @@
       }
     },
     {
-      "id": "P-71.3.2",
+      "id": "P-74.2.1.4",
       "order": 384,
-      "title": "Removal of hydrogen atoms from an amine, imine, or amide characteristic group",
+      "title": "Phosphine oxides and chalcogen analogues",
       "chapter": 7,
       "sourcePdfPages": [
-        785
+        832
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -216,20 +216,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_3_2.domain",
+            "id": "p_74_2_1_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.3.2 as a closed specialized rule-topic decision for Removal of hydrogen atoms from an amine, imine, or amide characteristic group, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.1.4 as a closed specialized rule-topic decision for Phosphine oxides and chalcogen analogues, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.3.2",
+            "sourceSection": "P-74.2.1.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.3.2",
+            "sourceSection": "P-74.2.1.4",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,12 +259,12 @@
       }
     },
     {
-      "id": "P-71.3.3",
+      "id": "P-74.2.1.5",
       "order": 385,
-      "title": "Polyamine, polyimine and polyamide radicals",
+      "title": "Phosphine imides",
       "chapter": 7,
       "sourcePdfPages": [
-        793
+        832
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -280,20 +280,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_3_3.domain",
+            "id": "p_74_2_1_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.3.3 as a closed specialized rule-topic decision for Polyamine, polyimine and polyamide radicals, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.1.5 as a closed specialized rule-topic decision for Phosphine imides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.3.3",
+            "sourceSection": "P-74.2.1.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.3.3",
+            "sourceSection": "P-74.2.1.5",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,12 +323,12 @@
       }
     },
     {
-      "id": "P-71.3.4",
+      "id": "P-74.2.2.1",
       "order": 386,
-      "title": "Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound",
+      "title": "Allyl type compounds with delocalized general structure",
       "chapter": 7,
       "sourcePdfPages": [
-        786
+        832
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -344,20 +344,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_3_4.domain",
+            "id": "p_74_2_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.3.4 as a closed specialized rule-topic decision for Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.2.1 as a closed specialized rule-topic decision for Allyl type compounds with delocalized general structure, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.3.4",
+            "sourceSection": "P-74.2.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.3.4",
+            "sourceSection": "P-74.2.2.1",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,12 +387,12 @@
       }
     },
     {
-      "id": "P-71.4",
+      "id": "P-74.2.2.2",
       "order": 387,
-      "title": "Assemblies of Parent Radicals",
+      "title": "The propargyl (propynyl) type including compounds with canonical resonance forms",
       "chapter": 7,
       "sourcePdfPages": [
-        786
+        832
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -408,20 +408,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_4.domain",
+            "id": "p_74_2_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.4 as a closed specialized rule-topic decision for Assemblies of Parent Radicals, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.2.2 as a closed specialized rule-topic decision for The propargyl (propynyl) type including compounds with canonical resonance forms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.4",
+            "sourceSection": "P-74.2.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.4",
+            "sourceSection": "P-74.2.2.2",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,12 +451,12 @@
       }
     },
     {
-      "id": "P-71.5",
+      "id": "P-74.2.2.3",
       "order": 388,
-      "title": "Prefixes Denoting Radicals",
+      "title": "The carbene type including compounds having with canonical resonance forms",
       "chapter": 7,
       "sourcePdfPages": [
-        786
+        832
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -472,20 +472,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_5.domain",
+            "id": "p_74_2_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.5 as a closed specialized rule-topic decision for Prefixes Denoting Radicals, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.2.3 as a closed specialized rule-topic decision for The carbene type including compounds having with canonical resonance forms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.5",
+            "sourceSection": "P-74.2.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.5",
+            "sourceSection": "P-74.2.2.3",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,12 +515,12 @@
       }
     },
     {
-      "id": "P-71.6",
+      "id": "P-74.2.3",
       "order": 389,
-      "title": "Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’",
+      "title": "Dipolar substituent groups",
       "chapter": 7,
       "sourcePdfPages": [
-        786
+        830
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -536,20 +536,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_6.domain",
+            "id": "p_74_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-71.6 as a closed specialized rule-topic decision for Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-74.2.3 as a closed specialized rule-topic decision for Dipolar substituent groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.6",
+            "sourceSection": "P-74.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.6",
+            "sourceSection": "P-74.2.3",
             "traceRequired": true
           }
         ],
@@ -567,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-74"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,12 +579,12 @@
       }
     },
     {
-      "id": "P-71.7",
+      "id": "P-75.1",
       "order": 390,
-      "title": "Choice of Parent Radical",
+      "title": "Radical Ions Formed by the Addition or Removal of of Electrons",
       "chapter": 7,
       "sourcePdfPages": [
-        786
+        837
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -600,20 +600,20 @@
         },
         "predicates": [
           {
-            "id": "p_71_7.domain",
-            "kind": "candidate-selection",
-            "summary": "Model P-71.7 as a closed specialized rule-topic decision for Choice of Parent Radical, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_75_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-75.1 as a closed specialized rule-topic decision for Radical Ions Formed by the Addition or Removal of of Electrons, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-71.7",
+            "sourceSection": "P-75.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-71.7",
+            "sourceSection": "P-75.1",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-71"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,12 +643,12 @@
       }
     },
     {
-      "id": "P-72.1",
+      "id": "P-75.2.1",
       "order": 391,
-      "title": "General Methodology",
+      "title": "Examples of radical anions",
       "chapter": 7,
       "sourcePdfPages": [
-        797
+        838
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -664,20 +664,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_1.domain",
+            "id": "p_75_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-75.2.1 as a closed specialized rule-topic decision for Examples of radical anions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.1",
+            "sourceSection": "P-75.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.1",
+            "sourceSection": "P-75.2.1",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,12 +707,12 @@
       }
     },
     {
-      "id": "P-72.2.1",
+      "id": "P-75.2.2",
       "order": 392,
-      "title": "Functional class nomenclature",
+      "title": "Examples of radical cations",
       "chapter": 7,
       "sourcePdfPages": [
-        797
+        838
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -728,20 +728,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_2_1.domain",
+            "id": "p_75_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.2.1 as a closed specialized rule-topic decision for Functional class nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-75.2.2 as a closed specialized rule-topic decision for Examples of radical cations, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.2.1",
+            "sourceSection": "P-75.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.2.1",
+            "sourceSection": "P-75.2.2",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,12 +771,12 @@
       }
     },
     {
-      "id": "P-72.2.2.1",
+      "id": "P-75.2.3",
       "order": 393,
-      "title": "Anions derived from parent hydrides and their derivatives",
+      "title": "Examples of zwitterionic radical ions",
       "chapter": 7,
       "sourcePdfPages": [
-        776
+        839
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -792,20 +792,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_2_2_1.domain",
-            "kind": "derivative-construction",
-            "summary": "Model P-72.2.2.1 as a closed specialized rule-topic decision for Anions derived from parent hydrides and their derivatives, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_75_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-75.2.3 as a closed specialized rule-topic decision for Examples of zwitterionic radical ions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.2.2.1",
+            "sourceSection": "P-75.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.2.2.1",
+            "sourceSection": "P-75.2.3",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,12 +835,12 @@
       }
     },
     {
-      "id": "P-72.2.2.2.1",
+      "id": "P-75.2.4",
       "order": 394,
-      "title": "Anions derived from acids",
+      "title": "‘Added indicated hydrogen’",
       "chapter": 7,
       "sourcePdfPages": [
-        614
+        839
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -856,20 +856,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_2_2_2_1.domain",
+            "id": "p_75_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.2.2.2.1 as a closed specialized rule-topic decision for Anions derived from acids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-75.2.4 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.2.2.2.1",
+            "sourceSection": "P-75.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.2.2.2.1",
+            "sourceSection": "P-75.2.4",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,12 +899,12 @@
       }
     },
     {
-      "id": "P-72.2.2.2.2",
+      "id": "P-75.3.1",
       "order": 395,
-      "title": "Anions derived from hydroxy compounds",
+      "title": "Radical ions on ionic suffix groups",
       "chapter": 7,
       "sourcePdfPages": [
-        547
+        840
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -920,20 +920,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_2_2_2_2.domain",
+            "id": "p_75_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.2.2.2.2 as a closed specialized rule-topic decision for Anions derived from hydroxy compounds, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-75.3.1 as a closed specialized rule-topic decision for Radical ions on ionic suffix groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.2.2.2.2",
+            "sourceSection": "P-75.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.2.2.2.2",
+            "sourceSection": "P-75.3.1",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,12 +963,12 @@
       }
     },
     {
-      "id": "P-72.2.2.2.3",
+      "id": "P-75.3.2",
       "order": 396,
-      "title": "Anions derived from amines and imines",
+      "title": "Radical ions other than those named by using ionic suffix groups",
       "chapter": 7,
       "sourcePdfPages": [
-        800
+        840
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -984,20 +984,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_2_2_2_3.domain",
+            "id": "p_75_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.2.2.2.3 as a closed specialized rule-topic decision for Anions derived from amines and imines, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-75.3.2 as a closed specialized rule-topic decision for Radical ions other than those named by using ionic suffix groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.2.2.2.3",
+            "sourceSection": "P-75.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.2.2.2.3",
+            "sourceSection": "P-75.3.2",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,12 +1027,12 @@
       }
     },
     {
-      "id": "P-72.2.2.2.4",
+      "id": "P-75.4",
       "order": 397,
-      "title": "Anions derived from other characteristic groups",
+      "title": "Ionic and Radical Centers in Different Parent Structures",
       "chapter": 7,
       "sourcePdfPages": [
-        800
+        837
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1048,20 +1048,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_2_2_2_4.domain",
+            "id": "p_75_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.2.2.2.4 as a closed specialized rule-topic decision for Anions derived from other characteristic groups, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-75.4 as a closed specialized rule-topic decision for Ionic and Radical Centers in Different Parent Structures, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.2.2.2.4",
+            "sourceSection": "P-75.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.2.2.2.4",
+            "sourceSection": "P-75.4",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-75"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,12 +1091,12 @@
       }
     },
     {
-      "id": "P-72.3",
+      "id": "P-76.1",
       "order": 398,
-      "title": "Anions Formed by Addition of Hydride Ions",
+      "title": "Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants",
       "chapter": 7,
       "sourcePdfPages": [
-        803
+        841
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1112,20 +1112,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-72.3 as a closed specialized rule-topic decision for Anions Formed by Addition of Hydride Ions, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_76_1.domain",
+            "kind": "locant-assignment",
+            "summary": "Model P-76.1 as a closed specialized rule-topic decision for Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.3",
+            "sourceSection": "P-76.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.3",
+            "sourceSection": "P-76.1",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-76"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,12 +1155,12 @@
       }
     },
     {
-      "id": "P-72.4",
+      "id": "P-77.1.1",
       "order": 399,
-      "title": "Skeletal Replacement (‘a’) Nomenclature",
+      "title": "Preferred IUPAC names for salts of organic bases are binary names",
       "chapter": 7,
       "sourcePdfPages": [
-        797
+        841
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1176,20 +1176,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_4.domain",
+            "id": "p_77_1_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-77.1.1 as a closed specialized rule-topic decision for Preferred IUPAC names for salts of organic bases are binary names, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.4",
+            "sourceSection": "P-77.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.4",
+            "sourceSection": "P-77.1.1",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-77"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,12 +1219,12 @@
       }
     },
     {
-      "id": "P-72.5.1",
+      "id": "P-77.1.2",
       "order": 400,
-      "title": "Assemblies of parent anions",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for monosalts of di- or polyamines",
       "chapter": 7,
       "sourcePdfPages": [
-        805
+        842
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1240,20 +1240,20 @@
         },
         "predicates": [
           {
-            "id": "p_72_5_1.domain",
+            "id": "p_77_1_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-72.5.1 as a closed specialized rule-topic decision for Assemblies of parent anions, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-77.1.2 as a closed specialized rule-topic decision for Substitutive nomenclature is used to derive preferred IUPAC names for monosalts of di- or polyamines, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-72.5.1",
+            "sourceSection": "P-77.1.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-72.5.1",
+            "sourceSection": "P-77.1.2",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-72"
+        "P-77"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

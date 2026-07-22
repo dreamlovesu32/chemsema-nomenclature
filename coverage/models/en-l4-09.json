@@ -3,12 +3,12 @@
   "id": "en-l4-09",
   "records": [
     {
-      "id": "P-63.3.1",
+      "id": "P-65.5.2",
       "order": 161,
-      "title": "Peroxides, disulfides, diselenides, and ditellurides",
+      "title": "Acyl pseudohalides from suffix acids",
       "chapter": 6,
       "sourcePdfPages": [
-        19
+        608
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,25 +24,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_3_1.domain",
+            "id": "p_65_5_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-63.3.1 as a functional-class-and-replacement leaf concerning Peroxides, disulfides, diselenides, and ditellurides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Model P-65.5.2 as a closed specialized rule-topic decision for Acyl pseudohalides from suffix acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.3.1",
+            "sourceSection": "P-65.5.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-63.3.1",
+            "sourceSection": "P-65.5.2",
             "traceRequired": true
           }
         ],
@@ -60,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -72,12 +67,12 @@
       }
     },
     {
-      "id": "P-63.3.2",
+      "id": "P-65.5.3",
       "order": 162,
-      "title": "Mixed chalcogen analogues of peroxides",
+      "title": "Acyl halides and pseudohalides from carbonic, cyanic, and the polycarbonic acids",
       "chapter": 6,
       "sourcePdfPages": [
-        19
+        608
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -93,25 +88,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_3_2.domain",
+            "id": "p_65_5_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-63.3.2 as a functional-class-and-replacement leaf concerning Mixed chalcogen analogues of peroxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Model P-65.5.3 as a closed specialized rule-topic decision for Acyl halides and pseudohalides from carbonic, cyanic, and the polycarbonic acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.3.2",
+            "sourceSection": "P-65.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.3.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-63.3.2",
+            "sourceSection": "P-65.5.3",
             "traceRequired": true
           }
         ],
@@ -129,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -141,12 +131,12 @@
       }
     },
     {
-      "id": "P-63.4.1",
+      "id": "P-65.5.4",
       "order": 163,
-      "title": "Hydroperoxides",
+      "title": "Acyl halides and pseudohalides as substituent groups",
       "chapter": 6,
       "sourcePdfPages": [
-        19
+        608
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -162,25 +152,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_4_1.domain",
+            "id": "p_65_5_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-63.4.1 as a functional-class-and-replacement leaf concerning Hydroperoxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Model P-65.5.4 as a closed specialized rule-topic decision for Acyl halides and pseudohalides as substituent groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.4.1",
+            "sourceSection": "P-65.5.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.4.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-63.4.1",
+            "sourceSection": "P-65.5.4",
             "traceRequired": true
           }
         ],
@@ -198,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -210,12 +195,12 @@
       }
     },
     {
-      "id": "P-63.4.2",
+      "id": "P-65.6.1",
       "order": 164,
-      "title": "Chalcogen analogues of hydroperoxides",
+      "title": "General methodology",
       "chapter": 6,
       "sourcePdfPages": [
-        19
+        611
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -231,25 +216,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_4_2.domain",
+            "id": "p_65_6_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Treat P-63.4.2 as a functional-class-and-replacement leaf concerning Chalcogen analogues of hydroperoxides. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+            "summary": "Model P-65.6.1 as a closed specialized rule-topic decision for General methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.4.2",
+            "sourceSection": "P-65.6.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.4.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-63.4.2",
+            "sourceSection": "P-65.6.1",
             "traceRequired": true
           }
         ],
@@ -267,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -279,12 +259,12 @@
       }
     },
     {
-      "id": "P-63.5",
+      "id": "P-65.6.2",
       "order": 165,
-      "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
+      "title": "Salts",
       "chapter": 6,
       "sourcePdfPages": [
-        543
+        611
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -300,20 +280,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_5.domain",
+            "id": "p_65_6_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-63.5 as a closed specialized rule-topic decision for Cyclic Ethers, Sulfides, Selenides, and Tellurides, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available."
+            "summary": "Model P-65.6.2 as a closed specialized rule-topic decision for Salts, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.5",
+            "sourceSection": "P-65.6.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.5",
+            "sourceSection": "P-65.6.2",
             "traceRequired": true
           }
         ],
@@ -331,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -343,12 +323,12 @@
       }
     },
     {
-      "id": "P-63.6",
+      "id": "P-65.6.3.1",
       "order": 166,
-      "title": "Sulfoxides and Sulfones",
+      "title": "Definitions",
       "chapter": 6,
       "sourcePdfPages": [
-        544
+        613
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -364,20 +344,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_6.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-63.6 as a closed specialized rule-topic decision for Sulfoxides and Sulfones, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available."
+            "id": "p_65_6_3_1.domain",
+            "kind": "domain-definition",
+            "summary": "Model P-65.6.3.1 as a closed specialized rule-topic decision for Definitions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.6",
+            "sourceSection": "P-65.6.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.6",
+            "sourceSection": "P-65.6.3.1",
             "traceRequired": true
           }
         ],
@@ -395,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -407,12 +387,12 @@
       }
     },
     {
-      "id": "P-63.7",
+      "id": "P-65.6.3.2",
       "order": 167,
-      "title": "Polyfunctional Compounds",
+      "title": "General methodology",
       "chapter": 6,
       "sourcePdfPages": [
-        545
+        598
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -428,20 +408,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_7.domain",
+            "id": "p_65_6_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-63.7 as a closed specialized rule-topic decision for Polyfunctional Compounds, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available."
+            "summary": "Model P-65.6.3.2 as a closed specialized rule-topic decision for General methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.7",
+            "sourceSection": "P-65.6.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.7",
+            "sourceSection": "P-65.6.3.2",
             "traceRequired": true
           }
         ],
@@ -459,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -471,12 +451,12 @@
       }
     },
     {
-      "id": "P-63.8.1",
+      "id": "P-65.6.3.3.1",
       "order": 168,
-      "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
+      "title": "Monoesters",
       "chapter": 6,
       "sourcePdfPages": [
-        547
+        615
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -492,20 +472,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_8_1.domain",
+            "id": "p_65_6_3_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-63.8.1 as a closed specialized rule-topic decision for Neutral salts of hydroxy compounds and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available."
+            "summary": "Model P-65.6.3.3.1 as a closed specialized rule-topic decision for Monoesters, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.8.1",
+            "sourceSection": "P-65.6.3.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.8.1",
+            "sourceSection": "P-65.6.3.3.1",
             "traceRequired": true
           }
         ],
@@ -523,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -535,12 +515,12 @@
       }
     },
     {
-      "id": "P-63.8.2",
+      "id": "P-65.6.3.3.2",
       "order": 169,
-      "title": "Cyclic salts are named as heterocycles",
+      "title": "Polyesters derived from a single acid component",
       "chapter": 6,
       "sourcePdfPages": [
-        548
+        615
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -556,20 +536,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_8_2.domain",
+            "id": "p_65_6_3_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-63.8.2 as a closed specialized rule-topic decision for Cyclic salts are named as heterocycles, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available."
+            "summary": "Model P-65.6.3.3.2 as a closed specialized rule-topic decision for Polyesters derived from a single acid component, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.8.2",
+            "sourceSection": "P-65.6.3.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.8.2",
+            "sourceSection": "P-65.6.3.3.2",
             "traceRequired": true
           }
         ],
@@ -587,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -599,12 +579,12 @@
       }
     },
     {
-      "id": "P-63.8.3",
+      "id": "P-65.6.3.3.3",
       "order": 170,
-      "title": "Partial salts of polyols and their chalcogen",
+      "title": "Polyesters formed from a single ‘alcoholic’ component",
       "chapter": 6,
       "sourcePdfPages": [
-        548
+        615
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -620,20 +600,20 @@
         },
         "predicates": [
           {
-            "id": "p_63_8_3.domain",
+            "id": "p_65_6_3_3_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-63.8.3 as a closed specialized rule-topic decision for Partial salts of polyols and their chalcogen, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available."
+            "summary": "Model P-65.6.3.3.3 as a closed specialized rule-topic decision for Polyesters formed from a single ‘alcoholic’ component, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-63.8.3",
+            "sourceSection": "P-65.6.3.3.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-63.8.3",
+            "sourceSection": "P-65.6.3.3.3",
             "traceRequired": true
           }
         ],
@@ -651,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-63"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -663,12 +643,460 @@
       }
     },
     {
-      "id": "P-64.0",
+      "id": "P-65.6.3.3.4",
       "order": 171,
+      "title": "Polyesters derived from multiple acid components and multiple ‘alcoholic’ components",
+      "chapter": 6,
+      "sourcePdfPages": [
+        615
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_3_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.3.4 as a closed specialized rule-topic decision for Polyesters derived from multiple acid components and multiple ‘alcoholic’ components, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.3.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.3.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.6.3.3.5",
+      "order": 172,
+      "title": "Partial esters from polybasic acids and salts",
+      "chapter": 6,
+      "sourcePdfPages": [
+        615
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_3_5.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.3.5 as a closed specialized rule-topic decision for Partial esters from polybasic acids and salts, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.3.5",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.3.5",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.6.3.3.6",
+      "order": 173,
+      "title": "Substitutive nomenclature is senior to functional class nomenclature for preferred IUPAC names for esters",
+      "chapter": 6,
+      "sourcePdfPages": [
+        615
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_3_6.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.3.6 as a closed specialized rule-topic decision for Substitutive nomenclature is senior to functional class nomenclature for preferred IUPAC names for esters, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.3.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.3.6",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.6.3.3.7",
+      "order": 174,
+      "title": "Esters of acids modified by functional replacement",
+      "chapter": 6,
+      "sourcePdfPages": [
+        615
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_3_7.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.3.7 as a closed specialized rule-topic decision for Esters of acids modified by functional replacement, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.3.7",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.3.7",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.6.3.4",
+      "order": 175,
+      "title": "Pseudoesters",
+      "chapter": 6,
+      "sourcePdfPages": [
+        613
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.4 as a closed specialized rule-topic decision for Pseudoesters, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.6.3.5",
+      "order": 176,
+      "title": "Cyclic esters",
+      "chapter": 6,
+      "sourcePdfPages": [
+        613
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_5.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.5 as a closed specialized rule-topic decision for Cyclic esters, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.5",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.5",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.6.3.6",
+      "order": 177,
+      "title": "Acylals",
+      "chapter": 6,
+      "sourcePdfPages": [
+        613
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_65_6_3_6.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-65.6.3.6 as a closed specialized rule-topic decision for Acylals, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-65.6.3.6",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-65.6.3.6",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-65"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-65.7.0",
+      "order": 178,
       "title": "Introduction",
       "chapter": 6,
       "sourcePdfPages": [
-        548
+        627
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -684,20 +1112,20 @@
         },
         "predicates": [
           {
-            "id": "p_64_0.domain",
+            "id": "p_65_7_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-64.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-65.7.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.0",
+            "sourceSection": "P-65.7.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-64.0",
+            "sourceSection": "P-65.7.0",
             "traceRequired": true
           }
         ],
@@ -715,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-64"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -727,460 +1155,12 @@
       }
     },
     {
-      "id": "P-64.1.2",
-      "order": 172,
-      "title": "Pseudoketones and heterones",
-      "chapter": 6,
-      "sourcePdfPages": [
-        549
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_1_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-64.1.2 as a closed specialized rule-topic decision for Pseudoketones and heterones, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.1.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.1.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.2.2.2",
-      "order": 173,
-      "title": "Cyclic ketones",
-      "chapter": 6,
-      "sourcePdfPages": [
-        553
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_2_2_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-64.2.2.2 as a closed specialized rule-topic decision for Cyclic ketones, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.2.2.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.2.2.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.2.2.3",
-      "order": 174,
-      "title": "Seniority order for numbering",
-      "chapter": 6,
-      "sourcePdfPages": [
-        556
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_2_2_3.domain",
-            "kind": "locant-assignment",
-            "summary": "Model P-64.2.2.3 as a closed specialized rule-topic decision for Seniority order for numbering, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.2.2.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.2.2.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.2.2.4",
-      "order": 175,
-      "title": "Ketenes",
-      "chapter": 6,
-      "sourcePdfPages": [
-        558
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_2_2_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-64.2.2.4 as a closed specialized rule-topic decision for Ketenes, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.2.2.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.2.2.4",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.3.1",
-      "order": 176,
-      "title": "Cyclic anhydrides, esters and amides",
-      "chapter": 6,
-      "sourcePdfPages": [
-        558
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_3_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-64.3.1 as a closed specialized rule-topic decision for Cyclic anhydrides, esters and amides, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.3.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.3.2",
-      "order": 177,
-      "title": "Acyclic pseudoketones",
-      "chapter": 6,
-      "sourcePdfPages": [
-        560
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_3_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-64.3.2 as a closed specialized rule-topic decision for Acyclic pseudoketones, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.3.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.3.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.4.1",
-      "order": 178,
-      "title": "Acyclic heterones",
-      "chapter": 6,
-      "sourcePdfPages": [
-        561
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_64_4_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-64.4.1 as a closed specialized rule-topic decision for Acyclic heterones, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.4.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-64.4.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-64"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-64.4.2",
+      "id": "P-65.7.1",
       "order": 179,
-      "title": "Thioketone and thioaldehyde oxides",
+      "title": "Symmetric anhydrides",
       "chapter": 6,
       "sourcePdfPages": [
-        561
+        627
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1196,20 +1176,20 @@
         },
         "predicates": [
           {
-            "id": "p_64_4_2.domain",
+            "id": "p_65_7_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-64.4.2 as a closed specialized rule-topic decision for Thioketone and thioaldehyde oxides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-65.7.1 as a closed specialized rule-topic decision for Symmetric anhydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.4.2",
+            "sourceSection": "P-65.7.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-64.4.2",
+            "sourceSection": "P-65.7.1",
             "traceRequired": true
           }
         ],
@@ -1227,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-64"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1239,12 +1219,12 @@
       }
     },
     {
-      "id": "P-64.5.2",
+      "id": "P-65.7.2",
       "order": 180,
-      "title": "Pseudoketones",
+      "title": "Mixed anhydrides",
       "chapter": 6,
       "sourcePdfPages": [
-        563
+        598
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1260,20 +1240,20 @@
         },
         "predicates": [
           {
-            "id": "p_64_5_2.domain",
+            "id": "p_65_7_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-64.5.2 as a closed specialized rule-topic decision for Pseudoketones, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-65.7.2 as a closed specialized rule-topic decision for Mixed anhydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.5.2",
+            "sourceSection": "P-65.7.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-64.5.2",
+            "sourceSection": "P-65.7.2",
             "traceRequired": true
           }
         ],
@@ -1291,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-64"
+        "P-65"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

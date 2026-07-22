@@ -3,12 +3,12 @@
   "id": "en-l4-16",
   "records": [
     {
-      "id": "P-67.2.1",
+      "id": "P-68.5.0",
       "order": 301,
-      "title": "Preselected names",
+      "title": "Substitutive nomenclature",
       "chapter": 6,
       "sourcePdfPages": [
-        599
+        773
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,20 +24,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_1.domain",
+            "id": "p_68_5_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.1 as a closed specialized rule-topic decision for Preselected names, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-68.5.0 as a closed specialized rule-topic decision for Substitutive nomenclature, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.1",
+            "sourceSection": "P-68.5.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.1",
+            "sourceSection": "P-68.5.0",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-68"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,12 +67,12 @@
       }
     },
     {
-      "id": "P-67.2.2",
+      "id": "P-68.5.1",
       "order": 302,
-      "title": "Functional replacement derivatives of di- and polynuclear noncarbon oxoacids",
+      "title": "Nomenclature based on halogen parent hydrides",
       "chapter": 6,
       "sourcePdfPages": [
-        713
+        773
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -88,20 +88,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_2.domain",
-            "kind": "derivative-construction",
-            "summary": "Model P-67.2.2 as a closed specialized rule-topic decision for Functional replacement derivatives of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_68_5_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-68.5.1 as a closed specialized rule-topic decision for Nomenclature based on halogen parent hydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.2",
+            "sourceSection": "P-68.5.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.2",
+            "sourceSection": "P-68.5.1",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-68"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,12 +131,12 @@
       }
     },
     {
-      "id": "P-67.2.3",
+      "id": "P-68.5.2",
       "order": 303,
-      "title": "Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids",
+      "title": "Nomenclature of halogen acids",
       "chapter": 6,
       "sourcePdfPages": [
-        610
+        773
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -152,20 +152,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_3.domain",
+            "id": "p_68_5_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.3 as a closed specialized rule-topic decision for Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-68.5.2 as a closed specialized rule-topic decision for Nomenclature of halogen acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.3",
+            "sourceSection": "P-68.5.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.3",
+            "sourceSection": "P-68.5.2",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-68"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,12 +195,12 @@
       }
     },
     {
-      "id": "P-67.2.4",
+      "id": "P-68.5.3",
       "order": 304,
-      "title": "Amides and hydrazides of di- and polynuclear noncarbon oxoacids",
+      "title": "Amides of halogen acids",
       "chapter": 6,
       "sourcePdfPages": [
-        713
+        773
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -216,20 +216,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_4.domain",
+            "id": "p_68_5_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.4 as a closed specialized rule-topic decision for Amides and hydrazides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-68.5.3 as a closed specialized rule-topic decision for Amides of halogen acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.4",
+            "sourceSection": "P-68.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.4",
+            "sourceSection": "P-68.5.3",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-68"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,268 +259,12 @@
       }
     },
     {
-      "id": "P-67.2.5",
+      "id": "P-69.0",
       "order": 305,
-      "title": "Esters and anhydrides of di- and polynuclear noncarbon oxoacids",
-      "chapter": 6,
-      "sourcePdfPages": [
-        714
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_67_2_5.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-67.2.5 as a closed specialized rule-topic decision for Esters and anhydrides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.5",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-67.2.5",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-67"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-67.2.6",
-      "order": 306,
-      "title": "Substituent groups derived from polyacids",
-      "chapter": 6,
-      "sourcePdfPages": [
-        714
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_67_2_6.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-67.2.6 as a closed specialized rule-topic decision for Substituent groups derived from polyacids, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.6",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-67.2.6",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-67"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-67.3.1",
-      "order": 307,
-      "title": "Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids",
-      "chapter": 6,
-      "sourcePdfPages": [
-        694
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_67_3_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-67.3.1 as a closed specialized rule-topic decision for Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.3.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-67.3.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-67"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-67.3.2",
-      "order": 308,
-      "title": "The disulfurous acid name dilemma",
-      "chapter": 6,
-      "sourcePdfPages": [
-        721
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_67_3_2.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-67.3.2 as a closed specialized rule-topic decision for The disulfurous acid name dilemma, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.3.2",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-67.3.2",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-67"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-68.0",
-      "order": 309,
       "title": "Introduction",
       "chapter": 6,
       "sourcePdfPages": [
-        723
+        775
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -536,20 +280,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_0.domain",
+            "id": "p_69_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.0",
+            "sourceSection": "P-69.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.0",
+            "sourceSection": "P-69.0",
             "traceRequired": true
           }
         ],
@@ -567,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,12 +323,268 @@
       }
     },
     {
-      "id": "P-68.1.1",
+      "id": "P-69.1",
+      "order": 306,
+      "title": "Organometallic Compounds of Elements in Groups 13, 14, 15, and 16",
+      "chapter": 6,
+      "sourcePdfPages": [
+        775
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_69_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-69.1 as a closed specialized rule-topic decision for Organometallic Compounds of Elements in Groups 13, 14, 15, and 16, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-69.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-69.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-69"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-69.2.1",
+      "order": 307,
+      "title": "Coordination nomenclature",
+      "chapter": 6,
+      "sourcePdfPages": [
+        776
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_69_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-69.2.1 as a closed specialized rule-topic decision for Coordination nomenclature, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-69.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-69.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-69"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-69.2.2",
+      "order": 308,
+      "title": "Definitions of terms",
+      "chapter": 6,
+      "sourcePdfPages": [
+        776
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_69_2_2.domain",
+            "kind": "domain-definition",
+            "summary": "Model P-69.2.2 as a closed specialized rule-topic decision for Definitions of terms, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-69.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-69.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-69"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-69.2.3",
+      "order": 309,
+      "title": "Compounds with at least one metal-carbon single bond",
+      "chapter": 6,
+      "sourcePdfPages": [
+        777
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "functional-class-and-replacement",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "functional-class-and-replacement",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_69_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-69.2.3 as a closed specialized rule-topic decision for Compounds with at least one metal-carbon single bond, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-69.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-69.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-69"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-69.2.4",
       "order": 310,
-      "title": "Parent hydrides",
+      "title": "Organometallic groups with multicenter bonding to carbon atoms",
       "chapter": 6,
       "sourcePdfPages": [
-        724
+        777
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -600,20 +600,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_1.domain",
+            "id": "p_69_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.1 as a closed specialized rule-topic decision for Parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.4 as a closed specialized rule-topic decision for Organometallic groups with multicenter bonding to carbon atoms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.1",
+            "sourceSection": "P-69.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.1",
+            "sourceSection": "P-69.2.4",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,12 +643,12 @@
       }
     },
     {
-      "id": "P-68.1.2",
+      "id": "P-69.2.5",
       "order": 311,
-      "title": "Names for substituent groups derived from parent hydrides",
+      "title": "Bridging organometallic groups with multicenter bonding to carbon atoms",
       "chapter": 6,
       "sourcePdfPages": [
-        724
+        778
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -664,20 +664,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_2.domain",
+            "id": "p_69_2_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.2 as a closed specialized rule-topic decision for Names for substituent groups derived from parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.5 as a closed specialized rule-topic decision for Bridging organometallic groups with multicenter bonding to carbon atoms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.2",
+            "sourceSection": "P-69.2.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.2",
+            "sourceSection": "P-69.2.5",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,12 +707,12 @@
       }
     },
     {
-      "id": "P-68.1.3",
+      "id": "P-69.2.6",
       "order": 312,
-      "title": "Modification of the degree of hydrogenation",
+      "title": "Organometallic compounds with unsaturated molecules and substituent groups",
       "chapter": 6,
       "sourcePdfPages": [
-        724
+        778
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -728,20 +728,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_3.domain",
+            "id": "p_69_2_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.3 as a closed specialized rule-topic decision for Modification of the degree of hydrogenation, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.6 as a closed specialized rule-topic decision for Organometallic compounds with unsaturated molecules and substituent groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.3",
+            "sourceSection": "P-69.2.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.3",
+            "sourceSection": "P-69.2.6",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,12 +771,12 @@
       }
     },
     {
-      "id": "P-68.1.4",
+      "id": "P-69.2.7",
       "order": 313,
-      "title": "Functional parent compounds",
+      "title": "‘‘Ocenes’’",
       "chapter": 6,
       "sourcePdfPages": [
-        724
+        778
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -792,20 +792,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_4.domain",
+            "id": "p_69_2_7.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.4 as a closed specialized rule-topic decision for Functional parent compounds, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.7 as a closed specialized rule-topic decision for ‘‘Ocenes’’, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.4",
+            "sourceSection": "P-69.2.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.4",
+            "sourceSection": "P-69.2.7",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,12 +835,12 @@
       }
     },
     {
-      "id": "P-68.1.5.1",
+      "id": "P-69.3",
       "order": 314,
-      "title": "Suffix nomenclature",
+      "title": "Organometallic Compounds of Elements in Groups 1 and 2",
       "chapter": 6,
       "sourcePdfPages": [
-        731
+        775
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -856,20 +856,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_5_1.domain",
+            "id": "p_69_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.5.1 as a closed specialized rule-topic decision for Suffix nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.3 as a closed specialized rule-topic decision for Organometallic Compounds of Elements in Groups 1 and 2, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.5.1",
+            "sourceSection": "P-69.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.5.1",
+            "sourceSection": "P-69.3",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,12 +899,12 @@
       }
     },
     {
-      "id": "P-68.1.5.2",
+      "id": "P-69.4",
       "order": 315,
-      "title": "Prefix nomenclature",
+      "title": "Metallacycles",
       "chapter": 6,
       "sourcePdfPages": [
-        731
+        775
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -920,20 +920,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_5_2.domain",
+            "id": "p_69_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.5.2 as a closed specialized rule-topic decision for Prefix nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.4 as a closed specialized rule-topic decision for Metallacycles, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.5.2",
+            "sourceSection": "P-69.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.5.2",
+            "sourceSection": "P-69.4",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,12 +963,12 @@
       }
     },
     {
-      "id": "P-68.1.6.1",
+      "id": "P-69.5.1",
       "order": 316,
-      "title": "Structures for Lewis ‘adducts’",
+      "title": "Compounds having two identical or different metal atoms",
       "chapter": 6,
       "sourcePdfPages": [
-        735
+        782
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -984,20 +984,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_6_1.domain",
+            "id": "p_69_5_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.6.1 as a closed specialized rule-topic decision for Structures for Lewis ‘adducts’, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.5.1 as a closed specialized rule-topic decision for Compounds having two identical or different metal atoms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.6.1",
+            "sourceSection": "P-69.5.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.6.1",
+            "sourceSection": "P-69.5.1",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,12 +1027,12 @@
       }
     },
     {
-      "id": "P-68.1.6.2",
+      "id": "P-69.5.2",
       "order": 317,
-      "title": "General organic method for naming Lewis adducts",
+      "title": "Compounds having one metal atom of class (1) and another atom of class (2)",
       "chapter": 6,
       "sourcePdfPages": [
-        735
+        782
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1048,20 +1048,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_6_2.domain",
-            "kind": "name-construction",
-            "summary": "Model P-68.1.6.2 as a closed specialized rule-topic decision for General organic method for naming Lewis adducts, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_69_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-69.5.2 as a closed specialized rule-topic decision for Compounds having one metal atom of class (1) and another atom of class (2), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.6.2",
+            "sourceSection": "P-69.5.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.6.2",
+            "sourceSection": "P-69.5.2",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,12 +1091,12 @@
       }
     },
     {
-      "id": "P-68.1.6.3",
+      "id": "P-69.5.3",
       "order": 318,
-      "title": "Intramolecular adducts",
+      "title": "For organometallic compounds having two metal atoms belonging to class (2)",
       "chapter": 6,
       "sourcePdfPages": [
-        737
+        783
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1112,20 +1112,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_6_3.domain",
+            "id": "p_69_5_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.6.3 as a closed specialized rule-topic decision for Intramolecular adducts, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.5.3 as a closed specialized rule-topic decision for For organometallic compounds having two metal atoms belonging to class (2), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.6.3",
+            "sourceSection": "P-69.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.6.3",
+            "sourceSection": "P-69.5.3",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,41 +1155,41 @@
       }
     },
     {
-      "id": "P-68.2.0",
+      "id": "P-70.1",
       "order": 319,
-      "title": "Introducction",
-      "chapter": 6,
+      "title": "General Methodology",
+      "chapter": 7,
       "sourcePdfPages": [
-        738
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_0.domain",
+            "id": "p_70_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.2.0 as a closed specialized rule-topic decision for Introducction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.0",
+            "sourceSection": "P-70.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.0",
+            "sourceSection": "P-70.1",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,41 +1219,41 @@
       }
     },
     {
-      "id": "P-68.2.1",
+      "id": "P-70.2",
       "order": 320,
-      "title": "Silicon, germanium, tin, and lead parent hydrides",
-      "chapter": 6,
+      "title": "Seniority of Radicals and Ions",
+      "chapter": 7,
       "sourcePdfPages": [
-        739
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_1.domain",
+            "id": "p_70_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.2.1 as a closed specialized rule-topic decision for Silicon, germanium, tin, and lead parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.2 as a closed specialized rule-topic decision for Seniority of Radicals and Ions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.1",
+            "sourceSection": "P-70.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.1",
+            "sourceSection": "P-70.2",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

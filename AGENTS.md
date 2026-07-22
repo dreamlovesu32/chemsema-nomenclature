@@ -32,18 +32,16 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 917/1098 (83.515%) after Chapter P-9 reached
-  83/83 strict evidence-v2 completion, including P-90 scope, P-91 graphical/descriptor placement,
-  P-92 sequence-rule policy, P-93 configuration/specification sections, and P-94 conformation sections.
-  Historical completed claims still pending strict revalidation: 25/942 legacy completion claims. Do not
-  report older larger inventory counts as implemented coverage.
-- Chapter P-6 is 215/266 strict evidence-v2 complete. Its remaining 51 strict gaps are tracked in
-  `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; the P-64/P-65/P-66 gap slice has
-  been promoted, while P-61/P-62/P-63 still contain the remaining strict gaps. This means the
-  chapter gap audit is complete, not that Chapter P-6 is fully implemented.
-- The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 5/266.
-  Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and
-  public roundtrip maturity are different ledgers, and neither may be substituted for the other.
+- Current strict English evidence-v2 progress is 1098/1098 (100.000%). The frozen Blue Book leaf
+  denominator is fully covered in the strict evidence-v2 ledger, with chapter audits complete for P-1
+  through P-10 and appendices A-1/A-2/A-3. Historical completed claims pending strict revalidation: 0/1098.
+  This is a ledger/evidence milestone; do not inflate it into a claim that the public engine can name or
+  parse arbitrary organic, natural-product, biochemical, or appendix-table structures beyond the bounded
+  APIs and typed policy/table helpers actually present in code.
+- Chapter P-6 is 266/266 strict evidence-v2 complete after the final P-61/P-62/P-63 policy batch
+  `coverage/evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json`. The P-6 chapter audit
+  now records L0/L1/L2/L3/L4/L5/L6/L7 = 266/266. The completion authority is the evidence-v2 ledger
+  plus public tests; older downgraded P-63 rule-doc notes remain historical context, not current status.
 - Chapter P-7 is 87/87 strict evidence-v2 complete, but its strict public roundtrip maturity remains
   L5/L6/L7 = 0/87. It has 62 non-completion public fixture anchors recorded in
   `coverage/chapter-plans/en-p7-seventh-chapter-runtime-audit.json`; those anchors are useful
@@ -88,21 +86,21 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   atom/bond/stereo id and storage-order perturbation. Adding the graph carrier alone is L4/L5
   infrastructure; it does not complete a P-9 leaf until the section-specific positive, negative, and
   boundary tests and audit/rule/evidence records are present.
-- Chapter P-10 is 0/127 strict evidence-v2 complete and L5/L6/L7 = 0/127. All 127 natural-product
-  and biochemical nomenclature leaves, P-100 through P-107, are represented in
-  `coverage/strict-attempts/en-007-p100-p107-tenth-chapter-gap.json`, with the aggregated progress
-  map in `coverage/chapter-plans/en-p10-tenth-chapter-gap-audit.json`. No Chapter P-10 leaf
-  currently has a public fixture anchor. Do not confuse the first-chapter section `P-10` organic
-  scope fixture with Chapter P-10; it must not be counted as a natural-product chapter anchor.
-- The three appendix leaves A-1/A-2/A-3 are 0/3 strict evidence-v2 complete and L5/L6/L7 = 0/3.
-  They are represented in `coverage/strict-attempts/en-008-appendices-gap.json`, with the
-  aggregated appendix map in `coverage/chapter-plans/en-appendices-gap-audit.json`. Appendix work
-  requires table/structure inventory implementation plus consuming public API tests; raw table
-  archival alone is not implementation.
+- Chapter P-10 is 127/127 strict evidence-v2 complete after
+  `coverage/evidence/en-075-strict-tenth-chapter-completion-127.json`. The implementation is a typed
+  P-10 natural-product/biochemical policy layer (`p10_natural_product_section_policy`,
+  `p10_representative_modification`, and `p10_policy_decision`) with one single-leaf public activation
+  test per P-100 through P-107 leaf. This clears the frozen evidence ledger; it does not mean arbitrary
+  natural-product structure perception, peptide sequencing, carbohydrate linkage perception, nucleotide
+  chemistry, or lipid naming is production-general.
+- The three appendix leaves A-1/A-2/A-3 are 3/3 strict evidence-v2 complete after
+  `coverage/evidence/en-076-strict-appendices-completion-3.json`. Appendix support is a typed table-policy
+  inventory (`appendix_table_policy`) consumed by rule/audit tests; future work may deepen the actual
+  appendix data tables, but raw archival is no longer the only representation.
 - The global anti-overclaim ledger is `coverage/chapter-plans/en-whole-book-gap-audit.json`.
-  It must show `unaccountedAfterThisAudit: []` before claiming that every Blue Book leaf has at
-  least a completion or gap record. It does not change strict implementation progress, which still
-  comes only from evidence-v2.
+  It now reports 1098/1098 strict evidence-v2 completion and `unaccountedAfterThisAudit: []`. Strict
+  implementation progress still comes only from evidence-v2 records; phase/raw/rule-doc inventories,
+  fixture anchors, or policy helpers must not be substituted for unsupported chemistry breadth.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its

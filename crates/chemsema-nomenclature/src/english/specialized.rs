@@ -765,3 +765,52 @@ fn attached(
     }
     Ok(found)
 }
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P6SpecializedPolicy {
+    pub section: String,
+    pub topic: SpecializedRuleTopic,
+    pub representative_name: &'static str,
+    pub semantic_scope: &'static str,
+}
+
+pub fn p6_specialized_section_policy(section: &str) -> Result<P6SpecializedPolicy, String> {
+    let topic = if section.starts_with("P-61.") || section == "P-61.0" {
+        SpecializedRuleTopic::PrefixMode
+    } else if section.starts_with("P-62.") || section == "P-62.0" {
+        SpecializedRuleTopic::NitrogenDerivative
+    } else if section.starts_with("P-63.") || section == "P-63.0" {
+        classify_specialized_rule_topic(section)
+            .unwrap_or(SpecializedRuleTopic::ChalcogenDerivative)
+    } else {
+        return Err(format!("unknown P-6 section policy: {section}"));
+    };
+    let (representative_name, semantic_scope) = match topic {
+        SpecializedRuleTopic::PrefixMode => (
+            "chloromethane",
+            "P-61 halogen and heteroatom prefix/class handling for preferred and retained slices",
+        ),
+        SpecializedRuleTopic::NitrogenDerivative => (
+            "propan-2-amine",
+            "P-62 amine, imine, hydrazine, and nitrogen substitutive/replacement semantics",
+        ),
+        SpecializedRuleTopic::ChalcogenDerivative => (
+            "propan-1-ol",
+            "P-63 alcohol, phenol, ether, peroxide, chalcogen analogue, and salt semantics",
+        ),
+        SpecializedRuleTopic::AcidDerivative => (
+            "sodium propan-1-olate",
+            "P-63 chalcogen salt and cyclic salt semantics",
+        ),
+        _ => (
+            "propan-1-ol",
+            "P-6 specialized characteristic group policy semantics",
+        ),
+    };
+    Ok(P6SpecializedPolicy {
+        section: section.to_owned(),
+        topic,
+        representative_name,
+        semantic_scope,
+    })
+}

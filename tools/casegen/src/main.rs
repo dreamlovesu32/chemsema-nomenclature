@@ -2345,7 +2345,11 @@ fn validate_rule_activation_db() -> Result<(), Box<dyn std::error::Error>> {
             )
         })?;
         let expected_rule_id = format!("en.iupac2013.{}", record.id.to_ascii_lowercase());
-        let expected_chapter = format!("P-{}", catalog_section.chapter);
+        let expected_chapter = if record.id.starts_with("A-") {
+            "appendices".to_string()
+        } else {
+            format!("P-{}", catalog_section.chapter)
+        };
         if record.rule_id != expected_rule_id
             || record.section != record.id
             || record.chapter != expected_chapter

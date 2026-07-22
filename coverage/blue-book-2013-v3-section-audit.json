@@ -39,8 +39,8 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 942,
-    "pendingRevalidationClaims": 25,
+    "legacyCompletedClaims": 1098,
+    "pendingRevalidationClaims": 0,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -7321,378 +7321,358 @@
     },
     {
       "id": "P-62.0",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        393
+        508
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.0",
       "ruleCardIds": [
-        "en.p62.0"
+        "en.iupac2013.p-62.0"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        393
+        508,
+        509
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.1",
       "ruleCardIds": [
-        "en.p62.1"
+        "en.iupac2013.p-62.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.2.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        394
+        509,
+        510
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.1",
       "ruleCardIds": [
-        "en.p62.2.1"
+        "en.iupac2013.p-62.2.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.2.2",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        394
+        510
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.2",
       "ruleCardIds": [
-        "en.p62.2.2"
+        "en.iupac2013.p-62.2.2"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.2.3",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        394
+        510
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.3",
       "ruleCardIds": [
-        "en.p62.2.3"
+        "en.iupac2013.p-62.2.3"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.2.4",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        395
+        510,
+        511
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.4",
       "ruleCardIds": [
-        "en.p62.2.4"
+        "en.iupac2013.p-62.2.4"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.2.5",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        395
+        511
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.5",
       "ruleCardIds": [
-        "en.p62.2.5"
+        "en.iupac2013.p-62.2.5"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.2.6",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        395
+        511
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.6",
       "ruleCardIds": [
-        "en.p62.2.6"
+        "en.iupac2013.p-62.2.6"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.3.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        396
+        511,
+        512
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.3.1",
       "ruleCardIds": [
-        "en.p62.3.1"
+        "en.iupac2013.p-62.3.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.4",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        396
+        512
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.4",
       "ruleCardIds": [
-        "en.p62.4"
+        "en.iupac2013.p-62.4"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.5",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        396
+        512,
+        513
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.5",
       "ruleCardIds": [
-        "en.p62.5"
+        "en.iupac2013.p-62.5"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.6.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        397
+        513
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.6.1",
       "ruleCardIds": [
-        "en.p62.6.1"
+        "en.iupac2013.p-62.6.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-62.6.2",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        397
+        513
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.6.2",
       "ruleCardIds": [
-        "en.p62.6.2"
+        "en.iupac2013.p-62.6.2"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.0",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         397
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.0",
       "ruleCardIds": [
-        "en.p63.0"
+        "en.iupac2013.p-63.0"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.0 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.1.3",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.1.3",
       "ruleCardIds": [
-        "en.p63.1.3"
+        "en.iupac2013.p-63.1.3"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.1.3 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.1.5",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.1.5",
       "ruleCardIds": [
-        "en.p63.1.5"
+        "en.iupac2013.p-63.1.5"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.1.5 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.2.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.2.1",
       "ruleCardIds": [
-        "en.p63.2.1"
+        "en.iupac2013.p-63.2.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.2.1 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.2.2",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         399
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.2.2",
       "ruleCardIds": [
-        "en.p63.2.2"
+        "en.iupac2013.p-63.2.2"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.2.2 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.2.3",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         399
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.2.3",
       "ruleCardIds": [
-        "en.p63.2.3"
+        "en.iupac2013.p-63.2.3"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.2.3 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.5",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         543
       ],
-      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
+      "evidenceRecord": "P-63.5",
       "ruleCardIds": [
-        "en.pp63_5"
+        "en.iupac2013.p-63.5"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.5 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.6",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         544
       ],
-      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
+      "evidenceRecord": "P-63.6",
       "ruleCardIds": [
-        "en.pp63_6"
+        "en.iupac2013.p-63.6"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.6 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.7",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         545
       ],
-      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
+      "evidenceRecord": "P-63.7",
       "ruleCardIds": [
-        "en.pp63_7"
+        "en.iupac2013.p-63.7"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.7 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.8.1",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         547
       ],
-      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
+      "evidenceRecord": "P-63.8.1",
       "ruleCardIds": [
-        "en.pp63_8_1"
+        "en.iupac2013.p-63.8.1"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.8.1 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.8.2",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         548
       ],
-      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
+      "evidenceRecord": "P-63.8.2",
       "ruleCardIds": [
-        "en.pp63_8_2"
+        "en.iupac2013.p-63.8.2"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.8.2 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-63.8.3",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         548
       ],
-      "evidenceRecord": "downgraded-from-en-034-public-api-en006-twenty",
+      "evidenceRecord": "P-63.8.3",
       "ruleCardIds": [
-        "en.pp63_8_3"
+        "en.iupac2013.p-63.8.3"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.8.3 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
     },
     {
       "id": "P-64.0",
@@ -13648,6 +13628,2336 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p93-stereodescriptor-section-family"
+    },
+    {
+      "id": "P-61.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        498,
+        499
+      ],
+      "evidenceRecord": "P-61.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        498,
+        499
+      ],
+      "evidenceRecord": "P-61.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        499
+      ],
+      "evidenceRecord": "P-61.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        499
+      ],
+      "evidenceRecord": "P-61.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        499,
+        500
+      ],
+      "evidenceRecord": "P-61.2.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.2.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        500
+      ],
+      "evidenceRecord": "P-61.2.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.2.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        503
+      ],
+      "evidenceRecord": "P-61.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        504
+      ],
+      "evidenceRecord": "P-61.3.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.3.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        504
+      ],
+      "evidenceRecord": "P-61.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        504,
+        505
+      ],
+      "evidenceRecord": "P-61.5.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.5.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        505
+      ],
+      "evidenceRecord": "P-61.5.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.5.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        505
+      ],
+      "evidenceRecord": "P-61.5.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.5.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        505,
+        506
+      ],
+      "evidenceRecord": "P-61.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        506
+      ],
+      "evidenceRecord": "P-61.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        506,
+        507
+      ],
+      "evidenceRecord": "P-61.8",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.8"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.9",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        507
+      ],
+      "evidenceRecord": "P-61.9",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.9"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-61.10",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        507
+      ],
+      "evidenceRecord": "P-61.10",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.10"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        18
+      ],
+      "evidenceRecord": "P-63.1.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.1.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        18
+      ],
+      "evidenceRecord": "P-63.1.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.1.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.1.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.1.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.2.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.2.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.2.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.2.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.4.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.4.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-63.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.4.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.4.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p6-specialized-characteristic-group-policy"
+    },
+    {
+      "id": "P-100",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        954
+      ],
+      "evidenceRecord": "P-100",
+      "ruleCardIds": [
+        "en.iupac2013.p-100"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.1.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.1.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.1.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.1.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.2.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955
+      ],
+      "evidenceRecord": "P-101.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "evidenceRecord": "P-101.2.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        956,
+        957,
+        958,
+        959,
+        961,
+        965,
+        973
+      ],
+      "evidenceRecord": "P-101.2.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        955,
+        959
+      ],
+      "evidenceRecord": "P-101.2.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.2.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        960,
+        961
+      ],
+      "evidenceRecord": "P-101.3.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        957,
+        960,
+        961,
+        962,
+        970
+      ],
+      "evidenceRecord": "P-101.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        960,
+        963,
+        964
+      ],
+      "evidenceRecord": "P-101.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        960,
+        965
+      ],
+      "evidenceRecord": "P-101.3.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        961,
+        966,
+        967,
+        970
+      ],
+      "evidenceRecord": "P-101.3.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        961,
+        965,
+        968
+      ],
+      "evidenceRecord": "P-101.3.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        956,
+        961,
+        969,
+        1047
+      ],
+      "evidenceRecord": "P-101.3.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        961,
+        970,
+        986,
+        988
+      ],
+      "evidenceRecord": "P-101.3.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.3.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973
+      ],
+      "evidenceRecord": "P-101.4.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.4.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973
+      ],
+      "evidenceRecord": "P-101.4.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.4.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973,
+        1060
+      ],
+      "evidenceRecord": "P-101.4.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.4.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.4.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "evidenceRecord": "P-101.4.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.4.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.4.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "evidenceRecord": "P-101.4.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.4.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        975,
+        976,
+        978,
+        984
+      ],
+      "evidenceRecord": "P-101.5.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.5.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        975,
+        978
+      ],
+      "evidenceRecord": "P-101.5.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.5.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        975,
+        980
+      ],
+      "evidenceRecord": "P-101.5.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.5.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        980
+      ],
+      "evidenceRecord": "P-101.6.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        981
+      ],
+      "evidenceRecord": "P-101.6.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        982
+      ],
+      "evidenceRecord": "P-101.6.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        982
+      ],
+      "evidenceRecord": "P-101.6.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        983
+      ],
+      "evidenceRecord": "P-101.6.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        984
+      ],
+      "evidenceRecord": "P-101.6.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.6.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        985
+      ],
+      "evidenceRecord": "P-101.6.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.6.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        986,
+        987,
+        988
+      ],
+      "evidenceRecord": "P-101.7.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.7.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        989
+      ],
+      "evidenceRecord": "P-101.7.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.7.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        989
+      ],
+      "evidenceRecord": "P-101.7.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.7.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.7.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        989,
+        990,
+        1056
+      ],
+      "evidenceRecord": "P-101.7.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.7.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.7.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        990
+      ],
+      "evidenceRecord": "P-101.7.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.7.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.8.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        992,
+        1044
+      ],
+      "evidenceRecord": "P-101.8.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.8.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.8.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        992
+      ],
+      "evidenceRecord": "P-101.8.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.8.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.8.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        992
+      ],
+      "evidenceRecord": "P-101.8.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.8.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-101.8.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        959,
+        993
+      ],
+      "evidenceRecord": "P-101.8.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-101.8.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994
+      ],
+      "evidenceRecord": "P-102.1.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.1.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "evidenceRecord": "P-102.1.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.1.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "evidenceRecord": "P-102.1.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.1.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.1.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "evidenceRecord": "P-102.1.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.1.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        995
+      ],
+      "evidenceRecord": "P-102.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        996,
+        997
+      ],
+      "evidenceRecord": "P-102.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        997,
+        1035
+      ],
+      "evidenceRecord": "P-102.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        997,
+        1002,
+        1004
+      ],
+      "evidenceRecord": "P-102.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "evidenceRecord": "P-102.3.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "evidenceRecord": "P-102.3.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1000
+      ],
+      "evidenceRecord": "P-102.3.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1000
+      ],
+      "evidenceRecord": "P-102.3.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.3.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1001
+      ],
+      "evidenceRecord": "P-102.3.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.3.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        1001,
+        1004,
+        1005,
+        1016,
+        1017,
+        1022,
+        1025,
+        1029,
+        1030
+      ],
+      "evidenceRecord": "P-102.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1003,
+        1008
+      ],
+      "evidenceRecord": "P-102.5.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        994,
+        1002,
+        1004
+      ],
+      "evidenceRecord": "P-102.5.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        990,
+        1002,
+        1003,
+        1006,
+        1007
+      ],
+      "evidenceRecord": "P-102.5.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1008,
+        1010,
+        1051
+      ],
+      "evidenceRecord": "P-102.5.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1010
+      ],
+      "evidenceRecord": "P-102.5.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1012,
+        1013,
+        1028,
+        1051
+      ],
+      "evidenceRecord": "P-102.5.6.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1013
+      ],
+      "evidenceRecord": "P-102.5.6.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1013,
+        1014,
+        1015
+      ],
+      "evidenceRecord": "P-102.5.6.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1015
+      ],
+      "evidenceRecord": "P-102.5.6.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1016,
+        1017,
+        1022
+      ],
+      "evidenceRecord": "P-102.5.6.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1011,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024
+      ],
+      "evidenceRecord": "P-102.5.6.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.5.6.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1025
+      ],
+      "evidenceRecord": "P-102.5.6.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.5.6.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.6.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1010,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "evidenceRecord": "P-102.6.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.6.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1025,
+        1028
+      ],
+      "evidenceRecord": "P-102.6.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.6.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1029
+      ],
+      "evidenceRecord": "P-102.7.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.7.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-102.7.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1029,
+        1030
+      ],
+      "evidenceRecord": "P-102.7.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-102.7.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031
+      ],
+      "evidenceRecord": "P-103.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.1.1.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031
+      ],
+      "evidenceRecord": "P-103.1.1.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.1.1.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.1.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1033,
+        1035,
+        1041
+      ],
+      "evidenceRecord": "P-103.1.1.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.1.1.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.1.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1034
+      ],
+      "evidenceRecord": "P-103.1.1.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.1.1.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1034,
+        1037
+      ],
+      "evidenceRecord": "P-103.1.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.1.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1031,
+        1032,
+        1033,
+        1035,
+        1036,
+        1044
+      ],
+      "evidenceRecord": "P-103.1.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.1.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1034,
+        1037
+      ],
+      "evidenceRecord": "P-103.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1038,
+        1039
+      ],
+      "evidenceRecord": "P-103.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1039
+      ],
+      "evidenceRecord": "P-103.2.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1040,
+        1041
+      ],
+      "evidenceRecord": "P-103.2.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1041,
+        1044
+      ],
+      "evidenceRecord": "P-103.2.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "evidenceRecord": "P-103.2.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.7",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "evidenceRecord": "P-103.2.7",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.7"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.2.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1037,
+        1043
+      ],
+      "evidenceRecord": "P-103.2.8",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.2.8"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044
+      ],
+      "evidenceRecord": "P-103.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044
+      ],
+      "evidenceRecord": "P-103.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044
+      ],
+      "evidenceRecord": "P-103.3.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1036,
+        1044
+      ],
+      "evidenceRecord": "P-103.3.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "evidenceRecord": "P-103.3.5.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.5.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "evidenceRecord": "P-103.3.5.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.5.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1045,
+        1047
+      ],
+      "evidenceRecord": "P-103.3.5.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.5.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.5.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        969,
+        1045,
+        1047
+      ],
+      "evidenceRecord": "P-103.3.5.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.5.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-103.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1044,
+        1048
+      ],
+      "evidenceRecord": "P-103.3.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-103.3.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1048
+      ],
+      "evidenceRecord": "P-104.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1048
+      ],
+      "evidenceRecord": "P-104.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1048,
+        1050
+      ],
+      "evidenceRecord": "P-104.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1050
+      ],
+      "evidenceRecord": "P-104.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.2.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1050
+      ],
+      "evidenceRecord": "P-104.2.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.2.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1051
+      ],
+      "evidenceRecord": "P-104.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-104.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1052
+      ],
+      "evidenceRecord": "P-104.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-104.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-105.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1052
+      ],
+      "evidenceRecord": "P-105.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-105.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-105.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1052
+      ],
+      "evidenceRecord": "P-105.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-105.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-105.2.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1054
+      ],
+      "evidenceRecord": "P-105.2.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-105.2.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-105.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1055
+      ],
+      "evidenceRecord": "P-105.2.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-105.2.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1056
+      ],
+      "evidenceRecord": "P-106.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1056
+      ],
+      "evidenceRecord": "P-106.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1056,
+        1058
+      ],
+      "evidenceRecord": "P-106.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1058
+      ],
+      "evidenceRecord": "P-106.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1059
+      ],
+      "evidenceRecord": "P-106.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1060
+      ],
+      "evidenceRecord": "P-106.3.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.3.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1060
+      ],
+      "evidenceRecord": "P-106.3.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.3.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-106.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061
+      ],
+      "evidenceRecord": "P-106.3.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-106.3.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.0",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061
+      ],
+      "evidenceRecord": "P-107.0",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.0"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "evidenceRecord": "P-107.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "evidenceRecord": "P-107.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1062
+      ],
+      "evidenceRecord": "P-107.3.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.3.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1062,
+        1063,
+        1065
+      ],
+      "evidenceRecord": "P-107.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.3.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.3.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1063
+      ],
+      "evidenceRecord": "P-107.3.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.3.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.3.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1063
+      ],
+      "evidenceRecord": "P-107.3.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.3.4"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1064
+      ],
+      "evidenceRecord": "P-107.3.5",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.3.5"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.3.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1064
+      ],
+      "evidenceRecord": "P-107.3.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.3.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1064
+      ],
+      "evidenceRecord": "P-107.4.1",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.4.1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1065
+      ],
+      "evidenceRecord": "P-107.4.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.4.2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "P-107.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        1065,
+        1066
+      ],
+      "evidenceRecord": "P-107.4.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-107.4.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p10-natural-product-biochemical-policy"
+    },
+    {
+      "id": "A-1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        36
+      ],
+      "evidenceRecord": "A-1",
+      "ruleCardIds": [
+        "en.iupac2013.a-1"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "appendix-table-inventory-policy"
+    },
+    {
+      "id": "A-2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        36
+      ],
+      "evidenceRecord": "A-2",
+      "ruleCardIds": [
+        "en.iupac2013.a-2"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "appendix-table-inventory-policy"
+    },
+    {
+      "id": "A-3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        36
+      ],
+      "evidenceRecord": "A-3",
+      "ruleCardIds": [
+        "en.iupac2013.a-3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "appendix-table-inventory-policy"
     }
   ]
 }

@@ -1,5 +1,6 @@
 pub mod advanced;
 mod alkane;
+pub mod appendices;
 mod cyclic;
 mod functional;
 pub mod fundamentals;
@@ -9,6 +10,7 @@ pub mod hantzsch_widman;
 pub mod heteromonocycles;
 mod isotope;
 pub mod large_heterocycles;
+pub mod natural_products;
 pub mod orthography;
 mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;
@@ -26,6 +28,7 @@ pub mod specialized;
 mod stereo;
 
 pub use alkane::name_alkane;
+pub use appendices::{AppendixRuleFamily, AppendixTablePolicy, appendix_table_policy};
 pub use cyclic::name_hydrocarbon;
 pub use functional::{
     EnglishOxygenNameParseResult, OxygenFunctionClass, P6421RetainedKetoneStatus,
@@ -45,6 +48,10 @@ pub use halogen::{
 pub use isotope::{
     IsotopicNameParseResult, P8IsotopeRuleAnalysis, P8IsotopeSectionRule, name_isotopic_compound,
     p8_isotope_rule_analysis, p8_isotope_rule_for_section, parse_isotopic_name,
+};
+pub use natural_products::{
+    P10NaturalProductFamily, P10NaturalProductPolicy, p10_natural_product_section_policy,
+    p10_policy_decision, p10_representative_modification,
 };
 pub use p61_hetero_halogen::{
     P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
@@ -72,6 +79,10 @@ pub use parser::{
     parse_hydrocarbon_name,
 };
 pub use retained_hydrocarbons::{RetainedHydrocarbonParent, retained_hydrocarbon_name};
+pub use specialized::{
+    P6SpecializedPolicy, SpecializedRuleTopic, classify_specialized_rule_topic,
+    p6_specialized_section_policy,
+};
 pub use stereo::{
     P9StereoRuleAnalysis, P9StereoSectionRule, P93SectionSupportPolicy, P93SupportFamily,
     P913DescriptorPlacement, P913DescriptorTarget, P923AtomicMassRulePolicy,

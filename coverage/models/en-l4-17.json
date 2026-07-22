@@ -3,41 +3,41 @@
   "id": "en-l4-17",
   "records": [
     {
-      "id": "P-68.2.2",
+      "id": "P-70.3.1",
       "order": 321,
-      "title": "Substituent groups derived from parent hydrides",
-      "chapter": 6,
+      "title": "Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature",
+      "chapter": 7,
       "sourcePdfPages": [
-        739
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_2.domain",
+            "id": "p_70_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.2.2 as a closed specialized rule-topic decision for Substituent groups derived from parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.3.1 as a closed specialized rule-topic decision for Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.2",
+            "sourceSection": "P-70.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.2",
+            "sourceSection": "P-70.3.1",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,41 +67,41 @@
       }
     },
     {
-      "id": "P-68.2.3",
+      "id": "P-70.3.2",
       "order": 322,
-      "title": "Modification of the degree of hydrogenation",
-      "chapter": 6,
+      "title": "Basic multiplying prefixes",
+      "chapter": 7,
       "sourcePdfPages": [
-        739
+        785
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_3.domain",
+            "id": "p_70_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.2.3 as a closed specialized rule-topic decision for Modification of the degree of hydrogenation, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.3.2 as a closed specialized rule-topic decision for Basic multiplying prefixes, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.3",
+            "sourceSection": "P-70.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.3",
+            "sourceSection": "P-70.3.2",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,41 +131,41 @@
       }
     },
     {
-      "id": "P-68.2.4",
+      "id": "P-70.3.3",
       "order": 323,
-      "title": "Silicic acid as a functional parent compound",
-      "chapter": 6,
+      "title": "Order of citing suffixes and endings",
+      "chapter": 7,
       "sourcePdfPages": [
-        739
+        785
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_4.domain",
+            "id": "p_70_3_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.2.4 as a closed specialized rule-topic decision for Silicic acid as a functional parent compound, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.3.3 as a closed specialized rule-topic decision for Order of citing suffixes and endings, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.4",
+            "sourceSection": "P-70.3.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.4",
+            "sourceSection": "P-70.3.3",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,41 +195,41 @@
       }
     },
     {
-      "id": "P-68.2.5",
+      "id": "P-70.4",
       "order": 324,
-      "title": "Substitutive nomenclature: suffix mode",
-      "chapter": 6,
+      "title": "General Rules for the Selection of Preferred Names",
+      "chapter": 7,
       "sourcePdfPages": [
-        739
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_5.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-68.2.5 as a closed specialized rule-topic decision for Substitutive nomenclature: suffix mode, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_70_4.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-70.4 as a closed specialized rule-topic decision for General Rules for the Selection of Preferred Names, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.5",
+            "sourceSection": "P-70.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.5",
+            "sourceSection": "P-70.4",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,41 +259,41 @@
       }
     },
     {
-      "id": "P-68.2.6",
+      "id": "P-71.1",
       "order": 325,
-      "title": "Substitutive nomenclature: prefix mode",
-      "chapter": 6,
+      "title": "General Methodology",
+      "chapter": 7,
       "sourcePdfPages": [
-        739
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_2_6.domain",
+            "id": "p_71_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.2.6 as a closed specialized rule-topic decision for Substitutive nomenclature: prefix mode, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.2.6",
+            "sourceSection": "P-71.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.2.6",
+            "sourceSection": "P-71.1",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,41 +323,41 @@
       }
     },
     {
-      "id": "P-68.3.1.0",
+      "id": "P-71.2.1",
       "order": 326,
-      "title": "Introduction",
-      "chapter": 6,
+      "title": "Monovalent radicals",
+      "chapter": 7,
       "sourcePdfPages": [
-        745
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_0.domain",
+            "id": "p_71_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.1 as a closed specialized rule-topic decision for Monovalent radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.0",
+            "sourceSection": "P-71.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.0",
+            "sourceSection": "P-71.2.1",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,41 +387,41 @@
       }
     },
     {
-      "id": "P-68.3.1.1",
+      "id": "P-71.2.2",
       "order": 327,
-      "title": "Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids",
-      "chapter": 6,
+      "title": "Divalent and trivalent radicals",
+      "chapter": 7,
       "sourcePdfPages": [
-        744
+        787
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_1.domain",
+            "id": "p_71_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.1 as a closed specialized rule-topic decision for Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.2 as a closed specialized rule-topic decision for Divalent and trivalent radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.1",
+            "sourceSection": "P-71.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.1",
+            "sourceSection": "P-71.2.2",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,41 +451,41 @@
       }
     },
     {
-      "id": "P-68.3.1.2",
+      "id": "P-71.2.3",
       "order": 328,
-      "title": "Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides",
-      "chapter": 6,
+      "title": "Multiple radical centers (polyradicals)",
+      "chapter": 7,
       "sourcePdfPages": [
-        593
+        789
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_2.domain",
+            "id": "p_71_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.2 as a closed specialized rule-topic decision for Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.3 as a closed specialized rule-topic decision for Multiple radical centers (polyradicals), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.2",
+            "sourceSection": "P-71.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.2",
+            "sourceSection": "P-71.2.3",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,41 +515,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.1",
+      "id": "P-71.2.4",
       "order": 329,
-      "title": "Substitution of diazene",
-      "chapter": 6,
+      "title": "Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        790
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_1.domain",
-            "kind": "derivative-construction",
-            "summary": "Model P-68.3.1.3.1 as a closed specialized rule-topic decision for Substitution of diazene, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_71_2_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-71.2.4 as a closed specialized rule-topic decision for Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.1",
+            "sourceSection": "P-71.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.1",
+            "sourceSection": "P-71.2.4",
             "traceRequired": true
           }
         ],
@@ -567,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,41 +579,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.2",
+      "id": "P-71.2.5",
       "order": 330,
-      "title": "Azo compounds, R-N=N-R′",
-      "chapter": 6,
+      "title": "The λ-convention",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        790
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_2.domain",
+            "id": "p_71_2_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.3.2 as a closed specialized rule-topic decision for Azo compounds, R-N=N-R′, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.5 as a closed specialized rule-topic decision for The λ-convention, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.2",
+            "sourceSection": "P-71.2.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.2",
+            "sourceSection": "P-71.2.5",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,41 +643,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.3",
+      "id": "P-71.2.6",
       "order": 331,
-      "title": "Azoxy compounds, R-N=N(O)-R′",
-      "chapter": 6,
+      "title": "‘Added indicated hydrogen’ for radicals of mancude systems",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        790
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_3.domain",
+            "id": "p_71_2_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.3.3 as a closed specialized rule-topic decision for Azoxy compounds, R-N=N(O)-R′, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.6 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’ for radicals of mancude systems, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.3",
+            "sourceSection": "P-71.2.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.3",
+            "sourceSection": "P-71.2.6",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,41 +707,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.4",
+      "id": "P-71.3.1",
       "order": 332,
-      "title": "Diazenecarbohydrazide, HN=N-CO-NH-NH2",
-      "chapter": 6,
+      "title": "Acyl radicals",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        791
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_4.domain",
+            "id": "p_71_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.3.4 as a closed specialized rule-topic decision for Diazenecarbohydrazide, HN=N-CO-NH-NH2, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.3.1 as a closed specialized rule-topic decision for Acyl radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.4",
+            "sourceSection": "P-71.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.4",
+            "sourceSection": "P-71.3.1",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,41 +771,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.5",
+      "id": "P-71.3.2",
       "order": 333,
-      "title": "Formazan, H2N-N=CH-N=NH",
-      "chapter": 6,
+      "title": "Removal of hydrogen atoms from an amine, imine, or amide characteristic group",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        785
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_5.domain",
+            "id": "p_71_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.3.5 as a closed specialized rule-topic decision for Formazan, H2N-N=CH-N=NH, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.3.2 as a closed specialized rule-topic decision for Removal of hydrogen atoms from an amine, imine, or amide characteristic group, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.5",
+            "sourceSection": "P-71.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.5",
+            "sourceSection": "P-71.3.2",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,41 +835,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.6",
+      "id": "P-71.3.3",
       "order": 334,
-      "title": "Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH",
-      "chapter": 6,
+      "title": "Polyamine, polyimine and polyamide radicals",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        793
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_6.domain",
+            "id": "p_71_3_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.3.6 as a closed specialized rule-topic decision for Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.3.3 as a closed specialized rule-topic decision for Polyamine, polyimine and polyamide radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.6",
+            "sourceSection": "P-71.3.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.6",
+            "sourceSection": "P-71.3.3",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,41 +899,41 @@
       }
     },
     {
-      "id": "P-68.3.1.3.7",
+      "id": "P-71.3.4",
       "order": 335,
-      "title": "Isodiazene, R2N+=N–",
-      "chapter": 6,
+      "title": "Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound",
+      "chapter": 7,
       "sourcePdfPages": [
-        753
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_3_7.domain",
+            "id": "p_71_3_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.3.7 as a closed specialized rule-topic decision for Isodiazene, R2N+=N–, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.3.4 as a closed specialized rule-topic decision for Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.3.7",
+            "sourceSection": "P-71.3.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.3.7",
+            "sourceSection": "P-71.3.4",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,41 +963,41 @@
       }
     },
     {
-      "id": "P-68.3.1.4",
+      "id": "P-71.4",
       "order": 336,
-      "title": "Polyazanes",
-      "chapter": 6,
+      "title": "Assemblies of Parent Radicals",
+      "chapter": 7,
       "sourcePdfPages": [
-        745
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_1_4.domain",
+            "id": "p_71_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.1.4 as a closed specialized rule-topic decision for Polyazanes, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.4 as a closed specialized rule-topic decision for Assemblies of Parent Radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.1.4",
+            "sourceSection": "P-71.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.1.4",
+            "sourceSection": "P-71.4",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,41 +1027,41 @@
       }
     },
     {
-      "id": "P-68.3.2.1",
+      "id": "P-71.5",
       "order": 337,
-      "title": "General methodology",
-      "chapter": 6,
+      "title": "Prefixes Denoting Radicals",
+      "chapter": 7,
       "sourcePdfPages": [
-        761
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_2_1.domain",
+            "id": "p_71_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.2.1 as a closed specialized rule-topic decision for General methodology, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.5 as a closed specialized rule-topic decision for Prefixes Denoting Radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.2.1",
+            "sourceSection": "P-71.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.2.1",
+            "sourceSection": "P-71.5",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,41 +1091,41 @@
       }
     },
     {
-      "id": "P-68.3.2.2",
+      "id": "P-71.6",
       "order": 338,
-      "title": "Parent hydrides",
-      "chapter": 6,
+      "title": "Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’",
+      "chapter": 7,
       "sourcePdfPages": [
-        761
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_2_2.domain",
+            "id": "p_71_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.2.2 as a closed specialized rule-topic decision for Parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.6 as a closed specialized rule-topic decision for Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.2.2",
+            "sourceSection": "P-71.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.2.2",
+            "sourceSection": "P-71.6",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,41 +1155,41 @@
       }
     },
     {
-      "id": "P-68.3.2.3",
+      "id": "P-71.7",
       "order": 339,
-      "title": "Substitutive nomenclature",
-      "chapter": 6,
+      "title": "Choice of Parent Radical",
+      "chapter": 7,
       "sourcePdfPages": [
-        761
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_2_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-68.3.2.3 as a closed specialized rule-topic decision for Substitutive nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_71_7.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-71.7 as a closed specialized rule-topic decision for Choice of Parent Radical, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.2.3",
+            "sourceSection": "P-71.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.2.3",
+            "sourceSection": "P-71.7",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,41 +1219,41 @@
       }
     },
     {
-      "id": "P-68.3.3",
+      "id": "P-72.1",
       "order": 340,
-      "title": "Bismuth compounds",
-      "chapter": 6,
+      "title": "General Methodology",
+      "chapter": 7,
       "sourcePdfPages": [
-        744
+        797
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_3_3.domain",
+            "id": "p_72_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.3.3 as a closed specialized rule-topic decision for Bismuth compounds, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.3.3",
+            "sourceSection": "P-72.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.3.3",
+            "sourceSection": "P-72.1",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

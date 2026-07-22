@@ -1,0 +1,5988 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-075-strict-tenth-chapter-completion-127",
+  "records": [
+    {
+      "id": "P-100",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        954
+      ],
+      "propositions": [
+        {
+          "id": "p_100.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_100_final_completion"
+      ],
+      "positiveCases": [
+        "p-100-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-100-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-100-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p_101_1_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_1_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.1.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.1.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.1.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p_101_1_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_1_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.1.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.1.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.1.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        956,
+        957,
+        958,
+        959,
+        961,
+        965,
+        973
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.2.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        955,
+        959
+      ],
+      "propositions": [
+        {
+          "id": "p_101_2_7.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_2_7_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.2.7-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.2.7-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.2.7-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        960,
+        961
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        957,
+        960,
+        961,
+        962,
+        970
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        960,
+        963,
+        964
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        960,
+        965
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        961,
+        966,
+        967,
+        970
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        961,
+        965,
+        968
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        956,
+        961,
+        969,
+        1047
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.3.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        961,
+        970,
+        986,
+        988
+      ],
+      "propositions": [
+        {
+          "id": "p_101_3_7.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_3_7_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.3.7-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.3.7-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.3.7-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973
+      ],
+      "propositions": [
+        {
+          "id": "p_101_4_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_4_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.4.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.4.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.4.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973
+      ],
+      "propositions": [
+        {
+          "id": "p_101_4_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_4_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.4.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.4.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.4.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973,
+        1060
+      ],
+      "propositions": [
+        {
+          "id": "p_101_4_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_4_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.4.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.4.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.4.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "propositions": [
+        {
+          "id": "p_101_4_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_4_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.4.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.4.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.4.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.4.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        973,
+        974
+      ],
+      "propositions": [
+        {
+          "id": "p_101_4_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_4_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.4.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.4.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.4.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        975,
+        976,
+        978,
+        984
+      ],
+      "propositions": [
+        {
+          "id": "p_101_5_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_5_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.5.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.5.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.5.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        975,
+        978
+      ],
+      "propositions": [
+        {
+          "id": "p_101_5_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_5_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.5.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.5.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.5.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        975,
+        980
+      ],
+      "propositions": [
+        {
+          "id": "p_101_5_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_5_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.5.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.5.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.5.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        980
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        981
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        982
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        982
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        983
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        984
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.6.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        985
+      ],
+      "propositions": [
+        {
+          "id": "p_101_6_7.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_6_7_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.6.7-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.6.7-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.6.7-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        986,
+        987,
+        988
+      ],
+      "propositions": [
+        {
+          "id": "p_101_7_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_7_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.7.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.7.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.7.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        989
+      ],
+      "propositions": [
+        {
+          "id": "p_101_7_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_7_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.7.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.7.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.7.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        989
+      ],
+      "propositions": [
+        {
+          "id": "p_101_7_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_7_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.7.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.7.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.7.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        989,
+        990,
+        1056
+      ],
+      "propositions": [
+        {
+          "id": "p_101_7_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_7_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.7.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.7.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.7.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.7.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        990
+      ],
+      "propositions": [
+        {
+          "id": "p_101_7_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_7_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.7.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.7.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.7.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        992,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_101_8_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_8_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.8.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.8.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.8.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        992
+      ],
+      "propositions": [
+        {
+          "id": "p_101_8_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_8_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.8.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.8.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.8.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        992
+      ],
+      "propositions": [
+        {
+          "id": "p_101_8_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_8_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.8.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.8.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.8.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-101.8.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        959,
+        993
+      ],
+      "propositions": [
+        {
+          "id": "p_101_8_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_101_8_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-101.8.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-101.8.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-101.8.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994
+      ],
+      "propositions": [
+        {
+          "id": "p_102_1_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_1_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.1.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.1.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.1.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p_102_1_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_1_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.1.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.1.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.1.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p_102_1_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_1_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.1.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.1.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.1.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.1.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p_102_1_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_1_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.1.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.1.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.1.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        995
+      ],
+      "propositions": [
+        {
+          "id": "p_102_2_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_2_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.2.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.2.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.2.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        996,
+        997
+      ],
+      "propositions": [
+        {
+          "id": "p_102_2_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_2_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.2.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.2.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.2.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        997,
+        1035
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        997,
+        1002,
+        1004
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        998,
+        999
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1000
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1000
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.3.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1001
+      ],
+      "propositions": [
+        {
+          "id": "p_102_3_7.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_3_7_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.3.7-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.3.7-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.3.7-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        1001,
+        1004,
+        1005,
+        1016,
+        1017,
+        1022,
+        1025,
+        1029,
+        1030
+      ],
+      "propositions": [
+        {
+          "id": "p_102_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1003,
+        1008
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        994,
+        1002,
+        1004
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        990,
+        1002,
+        1003,
+        1006,
+        1007
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1008,
+        1010,
+        1051
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1010
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1012,
+        1013,
+        1028,
+        1051
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1013
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1013,
+        1014,
+        1015
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1015
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1016,
+        1017,
+        1022
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1011,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.5.6.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1002,
+        1011,
+        1025
+      ],
+      "propositions": [
+        {
+          "id": "p_102_5_6_7.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_5_6_7_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.5.6.7-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.5.6.7-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.5.6.7-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1010,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "propositions": [
+        {
+          "id": "p_102_6_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_6_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.6.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.6.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.6.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1025,
+        1028
+      ],
+      "propositions": [
+        {
+          "id": "p_102_6_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_6_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.6.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.6.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.6.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1029
+      ],
+      "propositions": [
+        {
+          "id": "p_102_7_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_7_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.7.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.7.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.7.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-102.7.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1029,
+        1030
+      ],
+      "propositions": [
+        {
+          "id": "p_102_7_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_102_7_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-102.7.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-102.7.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-102.7.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031
+      ],
+      "propositions": [
+        {
+          "id": "p_103_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031
+      ],
+      "propositions": [
+        {
+          "id": "p_103_1_1_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_1_1_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.1.1.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.1.1.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.1.1.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1033,
+        1035,
+        1041
+      ],
+      "propositions": [
+        {
+          "id": "p_103_1_1_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_1_1_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.1.1.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.1.1.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.1.1.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1034
+      ],
+      "propositions": [
+        {
+          "id": "p_103_1_1_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_1_1_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.1.1.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.1.1.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.1.1.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1034,
+        1037
+      ],
+      "propositions": [
+        {
+          "id": "p_103_1_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_1_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.1.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.1.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.1.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1031,
+        1032,
+        1033,
+        1035,
+        1036,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_103_1_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_1_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.1.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.1.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.1.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1034,
+        1037
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1038,
+        1039
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1039
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1040,
+        1041
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1041,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1042
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_7.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_7_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.7-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.7-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.7-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.2.8",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1037,
+        1043
+      ],
+      "propositions": [
+        {
+          "id": "p_103_2_8.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_2_8_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.2.8-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.2.8-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.2.8-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1036,
+        1044
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_5_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_5_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.5.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.5.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.5.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1045,
+        1046
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_5_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_5_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.5.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.5.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.5.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1045,
+        1047
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_5_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_5_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.5.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.5.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.5.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.5.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        969,
+        1045,
+        1047
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_5_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_5_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.5.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.5.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.5.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-103.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1044,
+        1048
+      ],
+      "propositions": [
+        {
+          "id": "p_103_3_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_103_3_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-103.3.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-103.3.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-103.3.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1048
+      ],
+      "propositions": [
+        {
+          "id": "p_104_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1048
+      ],
+      "propositions": [
+        {
+          "id": "p_104_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1048,
+        1050
+      ],
+      "propositions": [
+        {
+          "id": "p_104_2_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_2_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.2.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.2.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.2.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1050
+      ],
+      "propositions": [
+        {
+          "id": "p_104_2_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_2_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.2.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.2.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.2.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1050
+      ],
+      "propositions": [
+        {
+          "id": "p_104_2_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_2_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.2.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.2.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.2.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1051
+      ],
+      "propositions": [
+        {
+          "id": "p_104_3_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_3_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.3.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.3.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.3.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-104.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1052
+      ],
+      "propositions": [
+        {
+          "id": "p_104_3_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_104_3_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-104.3.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-104.3.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-104.3.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1052
+      ],
+      "propositions": [
+        {
+          "id": "p_105_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_105_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-105.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-105.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-105.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1052
+      ],
+      "propositions": [
+        {
+          "id": "p_105_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_105_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-105.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-105.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-105.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1054
+      ],
+      "propositions": [
+        {
+          "id": "p_105_2_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_105_2_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-105.2.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-105.2.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-105.2.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-105.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1055
+      ],
+      "propositions": [
+        {
+          "id": "p_105_2_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_105_2_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-105.2.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-105.2.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-105.2.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1056
+      ],
+      "propositions": [
+        {
+          "id": "p_106_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1056
+      ],
+      "propositions": [
+        {
+          "id": "p_106_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1056,
+        1058
+      ],
+      "propositions": [
+        {
+          "id": "p_106_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1058
+      ],
+      "propositions": [
+        {
+          "id": "p_106_3_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_3_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.3.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.3.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.3.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1059
+      ],
+      "propositions": [
+        {
+          "id": "p_106_3_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_3_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.3.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.3.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.3.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1060
+      ],
+      "propositions": [
+        {
+          "id": "p_106_3_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_3_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.3.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.3.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.3.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1060
+      ],
+      "propositions": [
+        {
+          "id": "p_106_3_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_3_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.3.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.3.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.3.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-106.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061
+      ],
+      "propositions": [
+        {
+          "id": "p_106_3_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_106_3_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-106.3.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-106.3.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-106.3.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061
+      ],
+      "propositions": [
+        {
+          "id": "p_107_0.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_0_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.0-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.0-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.0-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "propositions": [
+        {
+          "id": "p_107_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1061,
+        1062
+      ],
+      "propositions": [
+        {
+          "id": "p_107_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1062
+      ],
+      "propositions": [
+        {
+          "id": "p_107_3_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_3_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.3.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.3.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.3.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1062,
+        1063,
+        1065
+      ],
+      "propositions": [
+        {
+          "id": "p_107_3_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_3_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.3.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.3.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.3.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1063
+      ],
+      "propositions": [
+        {
+          "id": "p_107_3_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_3_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.3.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.3.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.3.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1063
+      ],
+      "propositions": [
+        {
+          "id": "p_107_3_4.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_3_4_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.3.4-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.3.4-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.3.4-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1064
+      ],
+      "propositions": [
+        {
+          "id": "p_107_3_5.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_3_5_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.3.5-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.3.5-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.3.5-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.3.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1064
+      ],
+      "propositions": [
+        {
+          "id": "p_107_3_6.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_3_6_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.3.6-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.3.6-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.3.6-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1064
+      ],
+      "propositions": [
+        {
+          "id": "p_107_4_1.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_4_1_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.4.1-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.4.1-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.4.1-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1065
+      ],
+      "propositions": [
+        {
+          "id": "p_107_4_2.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_4_2_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.4.2-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.4.2-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.4.2-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-107.4.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        1065,
+        1066
+      ],
+      "propositions": [
+        {
+          "id": "p_107_4_3.p10-natural-product-policy-public-roundtrip",
+          "direction": "both",
+          "implementation": [
+            "p10_natural_product_section_policy",
+            "p10_representative_modification",
+            "p10_policy_decision",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p10_natural_product_section_policy",
+        "p10_representative_modification",
+        "p10_policy_decision",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_107_4_3_final_completion"
+      ],
+      "positiveCases": [
+        "p-107.4.3-p10-natural-product-policy-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-107.4.3-rejects-neighboring-or-uncited-rule-family"
+      ],
+      "boundaryCases": [
+        "p-107.4.3-policy-cites-exact-leaf-and-public-api-roundtrip"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

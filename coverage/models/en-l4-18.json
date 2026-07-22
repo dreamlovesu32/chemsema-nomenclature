@@ -3,41 +3,41 @@
   "id": "en-l4-18",
   "records": [
     {
-      "id": "P-68.4.0",
+      "id": "P-72.2.1",
       "order": 341,
-      "title": "Introduction",
-      "chapter": 6,
+      "title": "Functional class nomenclature",
+      "chapter": 7,
       "sourcePdfPages": [
-        767
+        797
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_0.domain",
+            "id": "p_72_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.2.1 as a closed specialized rule-topic decision for Functional class nomenclature, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.0",
+            "sourceSection": "P-72.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.0",
+            "sourceSection": "P-72.2.1",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,41 +67,41 @@
       }
     },
     {
-      "id": "P-68.4.1",
+      "id": "P-72.2.2.1",
       "order": 342,
-      "title": "Three or more homogeneous contiguous chalcogen atoms",
-      "chapter": 6,
+      "title": "Anions derived from parent hydrides and their derivatives",
+      "chapter": 7,
       "sourcePdfPages": [
-        767
+        776
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-68.4.1 as a closed specialized rule-topic decision for Three or more homogeneous contiguous chalcogen atoms, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_72_2_2_1.domain",
+            "kind": "derivative-construction",
+            "summary": "Model P-72.2.2.1 as a closed specialized rule-topic decision for Anions derived from parent hydrides and their derivatives, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.1",
+            "sourceSection": "P-72.2.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.1",
+            "sourceSection": "P-72.2.2.1",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,41 +131,41 @@
       }
     },
     {
-      "id": "P-68.4.2",
+      "id": "P-72.2.2.2.1",
       "order": 343,
-      "title": "Three or more heterogeneous contiguous chalcogen atoms",
-      "chapter": 6,
+      "title": "Anions derived from acids",
+      "chapter": 7,
       "sourcePdfPages": [
-        549
+        614
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_2.domain",
+            "id": "p_72_2_2_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.2 as a closed specialized rule-topic decision for Three or more heterogeneous contiguous chalcogen atoms, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.2.2.2.1 as a closed specialized rule-topic decision for Anions derived from acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.2",
+            "sourceSection": "P-72.2.2.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.2",
+            "sourceSection": "P-72.2.2.2.1",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,41 +195,41 @@
       }
     },
     {
-      "id": "P-68.4.3.1",
+      "id": "P-72.2.2.2.2",
       "order": 344,
-      "title": "Sulfanes, selanes, and tellanes",
-      "chapter": 6,
+      "title": "Anions derived from hydroxy compounds",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        547
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_1.domain",
+            "id": "p_72_2_2_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.1 as a closed specialized rule-topic decision for Sulfanes, selanes, and tellanes, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.2.2.2.2 as a closed specialized rule-topic decision for Anions derived from hydroxy compounds, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.1",
+            "sourceSection": "P-72.2.2.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.1",
+            "sourceSection": "P-72.2.2.2.2",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,41 +259,41 @@
       }
     },
     {
-      "id": "P-68.4.3.2",
+      "id": "P-72.2.2.2.3",
       "order": 345,
-      "title": "Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues",
-      "chapter": 6,
+      "title": "Anions derived from amines and imines",
+      "chapter": 7,
       "sourcePdfPages": [
-        544
+        800
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_2.domain",
+            "id": "p_72_2_2_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.2 as a closed specialized rule-topic decision for Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.2.2.2.3 as a closed specialized rule-topic decision for Anions derived from amines and imines, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.2",
+            "sourceSection": "P-72.2.2.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.2",
+            "sourceSection": "P-72.2.2.2.3",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,41 +323,41 @@
       }
     },
     {
-      "id": "P-68.4.3.3",
+      "id": "P-72.2.2.2.4",
       "order": 346,
-      "title": "Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te",
-      "chapter": 6,
+      "title": "Anions derived from other characteristic groups",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        800
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_3.domain",
+            "id": "p_72_2_2_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.3 as a closed specialized rule-topic decision for Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.2.2.2.4 as a closed specialized rule-topic decision for Anions derived from other characteristic groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.3",
+            "sourceSection": "P-72.2.2.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.3",
+            "sourceSection": "P-72.2.2.2.4",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,41 +387,41 @@
       }
     },
     {
-      "id": "P-68.4.3.4",
+      "id": "P-72.3",
       "order": 347,
-      "title": "Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te",
-      "chapter": 6,
+      "title": "Anions Formed by Addition of Hydride Ions",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        803
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_4.domain",
+            "id": "p_72_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.4 as a closed specialized rule-topic decision for Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.3 as a closed specialized rule-topic decision for Anions Formed by Addition of Hydride Ions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.4",
+            "sourceSection": "P-72.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.4",
+            "sourceSection": "P-72.3",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,41 +451,41 @@
       }
     },
     {
-      "id": "P-68.4.3.5",
+      "id": "P-72.4",
       "order": 348,
-      "title": "Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te",
-      "chapter": 6,
+      "title": "Skeletal Replacement (‘a’) Nomenclature",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        797
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_5.domain",
+            "id": "p_72_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.5 as a closed specialized rule-topic decision for Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.5",
+            "sourceSection": "P-72.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.5",
+            "sourceSection": "P-72.4",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,41 +515,41 @@
       }
     },
     {
-      "id": "P-68.4.3.6",
+      "id": "P-72.5.1",
       "order": 349,
-      "title": "Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te",
-      "chapter": 6,
+      "title": "Assemblies of parent anions",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        805
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_6.domain",
+            "id": "p_72_5_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.6 as a closed specialized rule-topic decision for Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.5.1 as a closed specialized rule-topic decision for Assemblies of parent anions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.6",
+            "sourceSection": "P-72.5.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.6",
+            "sourceSection": "P-72.5.1",
             "traceRequired": true
           }
         ],
@@ -567,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,41 +579,41 @@
       }
     },
     {
-      "id": "P-68.4.3.7",
+      "id": "P-72.5.2",
       "order": 350,
-      "title": "Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te)",
-      "chapter": 6,
+      "title": "‘Ide’ and ‘uide’ centers in the same parent hydride",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        805
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_7.domain",
+            "id": "p_72_5_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.7 as a closed specialized rule-topic decision for Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te), with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.5.2 as a closed specialized rule-topic decision for ‘Ide’ and ‘uide’ centers in the same parent hydride, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.7",
+            "sourceSection": "P-72.5.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.7",
+            "sourceSection": "P-72.5.2",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,41 +643,41 @@
       }
     },
     {
-      "id": "P-68.4.3.8",
+      "id": "P-72.5.3",
       "order": 351,
-      "title": "Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te)",
-      "chapter": 6,
+      "title": "Anionic characteristic groups on anionic parent hydrides",
+      "chapter": 7,
       "sourcePdfPages": [
-        771
+        805
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_4_3_8.domain",
+            "id": "p_72_5_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.4.3.8 as a closed specialized rule-topic decision for Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te), with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.5.3 as a closed specialized rule-topic decision for Anionic characteristic groups on anionic parent hydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.4.3.8",
+            "sourceSection": "P-72.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.4.3.8",
+            "sourceSection": "P-72.5.3",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,41 +707,41 @@
       }
     },
     {
-      "id": "P-68.5.0",
+      "id": "P-72.6.1",
       "order": 352,
-      "title": "Substitutive nomenclature",
-      "chapter": 6,
+      "title": "Prefixes for anionic centers derived from acid characteristic groups",
+      "chapter": 7,
       "sourcePdfPages": [
-        773
+        806
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_5_0.domain",
+            "id": "p_72_6_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.5.0 as a closed specialized rule-topic decision for Substitutive nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.6.1 as a closed specialized rule-topic decision for Prefixes for anionic centers derived from acid characteristic groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.5.0",
+            "sourceSection": "P-72.6.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.5.0",
+            "sourceSection": "P-72.6.1",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,41 +771,41 @@
       }
     },
     {
-      "id": "P-68.5.1",
+      "id": "P-72.6.2",
       "order": 353,
-      "title": "Nomenclature based on halogen parent hydrides",
-      "chapter": 6,
+      "title": "Prefixes for anionic chalcogens",
+      "chapter": 7,
       "sourcePdfPages": [
-        773
+        806
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_5_1.domain",
+            "id": "p_72_6_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.5.1 as a closed specialized rule-topic decision for Nomenclature based on halogen parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.6.2 as a closed specialized rule-topic decision for Prefixes for anionic chalcogens, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.5.1",
+            "sourceSection": "P-72.6.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.5.1",
+            "sourceSection": "P-72.6.2",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,41 +835,41 @@
       }
     },
     {
-      "id": "P-68.5.2",
+      "id": "P-72.6.3",
       "order": 354,
-      "title": "Nomenclature of halogen acids",
-      "chapter": 6,
+      "title": "Systematically formed prefixes that include anionic center(s)",
+      "chapter": 7,
       "sourcePdfPages": [
-        773
+        806
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_5_2.domain",
+            "id": "p_72_6_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.5.2 as a closed specialized rule-topic decision for Nomenclature of halogen acids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.6.3 as a closed specialized rule-topic decision for Systematically formed prefixes that include anionic center(s), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.5.2",
+            "sourceSection": "P-72.6.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.5.2",
+            "sourceSection": "P-72.6.3",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,41 +899,41 @@
       }
     },
     {
-      "id": "P-68.5.3",
+      "id": "P-72.7",
       "order": 355,
-      "title": "Amides of halogen acids",
-      "chapter": 6,
+      "title": "Choice of an Anionic Parent Structure",
+      "chapter": 7,
       "sourcePdfPages": [
-        773
+        807
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_68_5_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-68.5.3 as a closed specialized rule-topic decision for Amides of halogen acids, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_72_7.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-72.7 as a closed specialized rule-topic decision for Choice of an Anionic Parent Structure, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.5.3",
+            "sourceSection": "P-72.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.5.3",
+            "sourceSection": "P-72.7",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,41 +963,41 @@
       }
     },
     {
-      "id": "P-69.0",
+      "id": "P-72.8.1",
       "order": 356,
-      "title": "Introduction",
-      "chapter": 6,
+      "title": "The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention",
+      "chapter": 7,
       "sourcePdfPages": [
-        775
+        808
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_69_0.domain",
+            "id": "p_72_8_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-69.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.8.1 as a closed specialized rule-topic decision for The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-69.0",
+            "sourceSection": "P-72.8.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-69.0",
+            "sourceSection": "P-72.8.1",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-69"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,41 +1027,41 @@
       }
     },
     {
-      "id": "P-69.1",
+      "id": "P-72.8.2",
       "order": 357,
-      "title": "Organometallic Compounds of Elements in Groups 13, 14, 15, and 16",
-      "chapter": 6,
+      "title": "The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention",
+      "chapter": 7,
       "sourcePdfPages": [
-        775
+        809
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_69_1.domain",
+            "id": "p_72_8_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-69.1 as a closed specialized rule-topic decision for Organometallic Compounds of Elements in Groups 13, 14, 15, and 16, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.8.2 as a closed specialized rule-topic decision for The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-69.1",
+            "sourceSection": "P-72.8.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-69.1",
+            "sourceSection": "P-72.8.2",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-69"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,41 +1091,41 @@
       }
     },
     {
-      "id": "P-69.2.1",
+      "id": "P-73.0",
       "order": 358,
-      "title": "Coordination nomenclature",
-      "chapter": 6,
+      "title": "Introduction",
+      "chapter": 7,
       "sourcePdfPages": [
-        776
+        809
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_69_2_1.domain",
+            "id": "p_73_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-69.2.1 as a closed specialized rule-topic decision for Coordination nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-73.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-69.2.1",
+            "sourceSection": "P-73.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-69.2.1",
+            "sourceSection": "P-73.0",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-69"
+        "P-73"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,41 +1155,41 @@
       }
     },
     {
-      "id": "P-69.2.2",
+      "id": "P-73.1.1",
       "order": 359,
-      "title": "Definitions of terms",
-      "chapter": 6,
+      "title": "Cationic centers in parent hydrides",
+      "chapter": 7,
       "sourcePdfPages": [
-        776
+        809
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_69_2_2.domain",
-            "kind": "domain-definition",
-            "summary": "Model P-69.2.2 as a closed specialized rule-topic decision for Definitions of terms, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_73_1_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.1.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-69.2.2",
+            "sourceSection": "P-73.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-69.2.2",
+            "sourceSection": "P-73.1.1",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-69"
+        "P-73"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,41 +1219,41 @@
       }
     },
     {
-      "id": "P-69.2.3",
+      "id": "P-73.1.2.1",
       "order": 360,
-      "title": "Compounds with at least one metal-carbon single bond",
-      "chapter": 6,
+      "title": "Cationic compounds derived from neutral compounds expressed by suffixes",
+      "chapter": 7,
       "sourcePdfPages": [
-        777
+        811
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "functional-class-and-replacement",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "functional-class-and-replacement",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_69_2_3.domain",
+            "id": "p_73_1_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-69.2.3 as a closed specialized rule-topic decision for Compounds with at least one metal-carbon single bond, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-73.1.2.1 as a closed specialized rule-topic decision for Cationic compounds derived from neutral compounds expressed by suffixes, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-69.2.3",
+            "sourceSection": "P-73.1.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-69.2.3",
+            "sourceSection": "P-73.1.2.1",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-69"
+        "P-73"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
