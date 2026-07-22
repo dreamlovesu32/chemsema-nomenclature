@@ -44,6 +44,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     }
 
     let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    if let Ok(result) = name_p62_imine(graph, &indexed) {
+        return Ok(result);
+    }
     if indexed
         .atoms
         .iter()
@@ -92,6 +95,9 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             canonical_name: named.name,
             decisions: named.decisions,
         });
+    }
+    if let Ok(result) = parse_p62_imine(name) {
+        return Ok(result);
     }
     if let Some((base_name, n_substituents)) = parse_n_substituted_prefix(name) {
         let (parent_name, placements) = parse_amine_name(base_name)?;
@@ -165,6 +171,315 @@ fn name_aniline_retained(
                 .into(),
         ],
     })
+}
+
+#[derive(Debug, Clone)]
+struct AttachedImine {
+    parent_atom_id: String,
+    nitrogen_atom_index: usize,
+    n_substituents: Vec<String>,
+}
+
+fn name_p62_imine(
+    graph: &ChemicalGraphV1,
+    indexed: &IndexedGraph,
+) -> Result<NamingResult, NamingFailure> {
+    let imines = find_imines(graph, indexed)?;
+    if imines.len() != 1 {
+        return Err(unsupported(
+            "P-62.3.1 imine slice currently supports one imine group",
+        ));
+    }
+    let imine = &imines[0];
+    let parent = parent_after_removing_imine(graph, imine)?;
+    let parent_name = name_hydrocarbon(&parent)?;
+    let locant = canonical_imine_locant(&parent, imine)?;
+    let mut name = render_imine_name(&parent_name.name, locant)?;
+    if !imine.n_substituents.is_empty() {
+        name = format!(
+            "{}{}",
+            render_n_substituent_names(&imine.n_substituents)?,
+            name
+        );
+    }
+    let mut decisions = parent_name.decisions;
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-62.3.1.imine-suffix".into(),
+        source_section: "P-62.3.1".into(),
+        summary: "used substitutive imine suffix nomenclature for a supported neutral acyclic imine slice".into(),
+    });
+    Ok(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.3.1 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+fn render_n_substituent_names(prefixes: &[String]) -> Result<String, NamingFailure> {
+    if prefixes.is_empty() {
+        return Ok(String::new());
+    }
+    if prefixes.len() == 1 {
+        return Ok(format!("N-{}", prefixes[0]));
+    }
+    if prefixes.len() == 2 && prefixes[0] == prefixes[1] {
+        return Ok(format!("N,N-di{}", prefixes[0]));
+    }
+    Err(unsupported("unsupported mixed N-substitution prefix set"))
+}
+
+fn parse_p62_imine(name: &str) -> Result<P62AmineParseResult, NamingFailure> {
+    let (base_name, n_substituents) = parse_n_substituted_prefix(name)
+        .map(|(base, substituents)| (base, substituents))
+        .unwrap_or((name, Vec::new()));
+    let (parent_name, locant) = parse_imine_name(base_name)?;
+    let parent = parse_hydrocarbon_name(&parent_name)?;
+    let mut graph = attach_imine_to_parent(parent.graph, locant)?;
+    if !n_substituents.is_empty() {
+        attach_n_substituents(&mut graph, &n_substituents)?;
+    }
+    let named = name_p62_amine(&graph)?;
+    if named.name != name {
+        return Err(invalid(format!(
+            "P-62 imine name is not canonical in the supported slice; canonical form is {}",
+            named.name
+        )));
+    }
+    Ok(P62AmineParseResult {
+        graph,
+        canonical_name: named.name,
+        decisions: named.decisions,
+    })
+}
+
+fn find_imines(
+    graph: &ChemicalGraphV1,
+    indexed: &IndexedGraph,
+) -> Result<Vec<AttachedImine>, NamingFailure> {
+    let mut output = Vec::new();
+    for (nitrogen, atom) in indexed.atoms.iter().enumerate() {
+        if atom.atomic_number != 7 {
+            continue;
+        }
+        let double_carbons = indexed.adjacency[nitrogen]
+            .iter()
+            .copied()
+            .filter(|neighbor| {
+                indexed.atoms[*neighbor].atomic_number == 6
+                    && indexed.bond_kind(nitrogen, *neighbor) == Some(BondKind::Double)
+            })
+            .collect::<Vec<_>>();
+        if double_carbons.is_empty() {
+            continue;
+        }
+        if double_carbons.len() != 1 {
+            return Err(unsupported(
+                "unsupported cumulated or multiple imine nitrogen",
+            ));
+        }
+        let mut n_substituents = Vec::new();
+        for &neighbor in &indexed.adjacency[nitrogen] {
+            if neighbor == double_carbons[0] {
+                continue;
+            }
+            let group = alkyl_group_from_n_neighbor(graph, indexed, nitrogen, neighbor)?;
+            n_substituents.push(group.prefix);
+        }
+        n_substituents.sort();
+        let expected_h = if n_substituents.is_empty() { 1 } else { 0 };
+        if atom.implicit_hydrogens != expected_h {
+            return Err(unsupported("unsupported imine nitrogen hydrogen count"));
+        }
+        output.push(AttachedImine {
+            parent_atom_id: indexed.atoms[double_carbons[0]].id.clone(),
+            nitrogen_atom_index: nitrogen,
+            n_substituents,
+        });
+    }
+    Ok(output)
+}
+
+fn parent_after_removing_imine(
+    graph: &ChemicalGraphV1,
+    imine: &AttachedImine,
+) -> Result<ChemicalGraphV1, NamingFailure> {
+    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    let nitrogen = imine.nitrogen_atom_index;
+    let mut remove = std::collections::HashSet::from([graph.atoms[nitrogen].id.as_str()]);
+    for &neighbor in &indexed.adjacency[nitrogen] {
+        if graph.atoms[neighbor].id == imine.parent_atom_id {
+            continue;
+        }
+        collect_substituent_ids(&indexed, nitrogen, neighbor, &mut remove);
+    }
+    let mut atoms = Vec::new();
+    for atom in &graph.atoms {
+        if remove.contains(atom.id.as_str()) {
+            continue;
+        }
+        let mut atom = atom.clone();
+        if atom.id == imine.parent_atom_id {
+            atom.implicit_hydrogens = atom
+                .implicit_hydrogens
+                .checked_add(2)
+                .ok_or_else(|| invalid("parent carbon hydrogen count overflow"))?;
+        }
+        atoms.push(atom);
+    }
+    let bonds = graph
+        .bonds
+        .iter()
+        .filter(|bond| {
+            !remove.contains(bond.atoms[0].as_str()) && !remove.contains(bond.atoms[1].as_str())
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    let atom_ids = atoms.iter().map(|atom| atom.id.clone()).collect::<Vec<_>>();
+    Ok(ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: atom_ids,
+            count: 1,
+        }],
+        assumptions: Vec::<GraphAssumptionV1>::new(),
+    })
+}
+
+fn collect_substituent_ids<'a>(
+    indexed: &'a IndexedGraph,
+    blocked: usize,
+    start: usize,
+    output: &mut std::collections::HashSet<&'a str>,
+) {
+    let mut stack = vec![start];
+    while let Some(node) = stack.pop() {
+        if !output.insert(indexed.atoms[node].id.as_str()) {
+            continue;
+        }
+        for &next in &indexed.adjacency[node] {
+            if next != blocked {
+                stack.push(next);
+            }
+        }
+    }
+}
+
+fn canonical_imine_locant(
+    parent: &ChemicalGraphV1,
+    imine: &AttachedImine,
+) -> Result<usize, NamingFailure> {
+    let indexed = IndexedGraph::from_chemical_graph(parent).map_err(invalid)?;
+    let carbons = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .collect::<Vec<_>>();
+    let mut candidates = acyclic_chain_numberings(&indexed, &carbons)?;
+    if candidates.is_empty() {
+        return Err(unsupported(
+            "P-62.3.1 imine slice currently requires an acyclic parent",
+        ));
+    }
+    candidates.sort_by_key(|order| {
+        let positions = order
+            .iter()
+            .enumerate()
+            .map(|(position, node)| (*node, position + 1))
+            .collect::<std::collections::HashMap<_, _>>();
+        order
+            .iter()
+            .find(|node| indexed.atoms[**node].id == imine.parent_atom_id)
+            .and_then(|node| positions.get(node).copied())
+            .unwrap_or(usize::MAX)
+    });
+    let order = &candidates[0];
+    order
+        .iter()
+        .position(|node| indexed.atoms[*node].id == imine.parent_atom_id)
+        .map(|position| position + 1)
+        .ok_or_else(|| unsupported("P-62 imine is not attached to selected parent"))
+}
+
+fn render_imine_name(parent_name: &str, locant: usize) -> Result<String, NamingFailure> {
+    let carbon_count = parent_size(parent_name)?;
+    if carbon_count == 1 {
+        return Ok("methanimine".into());
+    }
+    if carbon_count == 2 && locant == 1 {
+        return Ok("ethanimine".into());
+    }
+    Ok(format!(
+        "{}an-{locant}-imine",
+        ALKANE_ROOTS
+            .get(carbon_count)
+            .ok_or_else(|| unsupported("unsupported imine parent size"))?
+    ))
+}
+
+fn parse_imine_name(name: &str) -> Result<(String, usize), NamingFailure> {
+    if name == "methanimine" {
+        return Ok(("methane".into(), 1));
+    }
+    if name == "ethanimine" {
+        return Ok(("ethane".into(), 1));
+    }
+    if let Some((stem, locant_text)) = name.strip_suffix("-imine").and_then(|stem| {
+        stem.rsplit_once("-")
+            .filter(|(left, right)| !left.is_empty() && !right.is_empty())
+    }) {
+        let locant = locant_text
+            .parse::<usize>()
+            .map_err(|_| invalid("invalid P-62 imine suffix locant"))?;
+        let parent = parent_from_alkan_stem(stem)?;
+        return Ok((parent, locant));
+    }
+    Err(unsupported("unsupported P-62 imine suffix name"))
+}
+
+fn attach_imine_to_parent(
+    mut graph: ChemicalGraphV1,
+    locant: usize,
+) -> Result<ChemicalGraphV1, NamingFailure> {
+    if locant == 0 || locant > graph.atoms.len() {
+        return Err(invalid("P-62 imine locant is outside the parent"));
+    }
+    let attach_index = locant - 1;
+    if graph.atoms[attach_index].atomic_number != 6
+        || graph.atoms[attach_index].implicit_hydrogens < 2
+    {
+        return Err(invalid(
+            "parent locant has insufficient hydrogen for imine substitution",
+        ));
+    }
+    graph.atoms[attach_index].implicit_hydrogens -= 2;
+    let next = graph.atoms.len() + 1;
+    graph.atoms.push(AtomV1 {
+        id: format!("a{next}"),
+        atomic_number: 7,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: 1,
+    });
+    graph.bonds.push(BondV1 {
+        id: format!("b{}", graph.bonds.len() + 1),
+        atoms: [graph.atoms[attach_index].id.clone(), format!("a{next}")],
+        kind: BondKind::Double,
+        dative_direction: None,
+    });
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    Ok(graph)
 }
 
 fn find_primary_amines(

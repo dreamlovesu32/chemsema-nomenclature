@@ -1301,7 +1301,7 @@
         "ruleDocPresent": true,
         "ruleDocTrustedStatus": true,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -1311,13 +1311,12 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
       "ruleDocStatus": "draft-from-raw",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "public-tested",
       "sourceReviewStatus": "raw-auto",
       "reviewedPdfPages": [
         519,
@@ -1326,6 +1325,7 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_simple_imine_suffix_slice_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected"
       ],
       "missingTestSymbols": [],

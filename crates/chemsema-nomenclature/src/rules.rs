@@ -783,6 +783,11 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     rule("en.iupac2013.p-62.2.5", "P-62.2.5", RuleDirection::Both),
     rule("en.iupac2013.p-62.2.6", "P-62.2.6", RuleDirection::Both),
     rule("en.iupac2013.p-62.3.1", "P-62.3.1", RuleDirection::Both),
+    rule(
+        "en.iupac2013.p-62.3.1.imine-suffix",
+        "P-62.3.1",
+        RuleDirection::Both,
+    ),
     rule("en.iupac2013.p-62.4", "P-62.4", RuleDirection::Both),
     rule("en.iupac2013.p-62.5", "P-62.5", RuleDirection::Both),
     rule("en.iupac2013.p-62.6.1", "P-62.6.1", RuleDirection::Both),

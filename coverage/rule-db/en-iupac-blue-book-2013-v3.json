@@ -739,7 +739,7 @@
       "section": "P-62.3.1",
       "title": "Substitutive names for imines",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested",
       "sourceSpans": [
         {
           "page": 519,
@@ -748,9 +748,13 @@
           "textHash": "sha256:802b515393e018888decb4866b531b1e571d1f67e46831a063518ae85f855da2"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_simple_imine_suffix_slice_is_bidirectional"
       ],
       "dependencies": []
     },
@@ -10438,6 +10442,20 @@
         "public-structure-to-name",
         "graph-order-invariant",
         "non-completion-boundary-warning"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_imine.rs::p62_3_1_simple_imine_suffix_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_imine.rs",
+      "activates": [
+        "P-62.3.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "negative-boundary",
+        "graph-order-invariance",
+        "counts-for-evidence-v2-false"
       ]
     },
     {
