@@ -6708,6 +6708,95 @@
       ]
     },
     {
+      "id": "P-92.1.2",
+      "ruleId": "en.iupac2013.p-92.1.2",
+      "chapter": "P-9",
+      "section": "P-92.1.2",
+      "title": "Rules for the assignment of configuration",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 864,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 867,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 868,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 869,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 870,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 871,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 895,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 896,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 917,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 940,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 945,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.2-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_2_configuration_assignment_policy",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_2_configuration_assignment_policy_and_public_absolute_descriptor"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
       "id": "P-92.1.3",
       "ruleId": "en.iupac2013.p-92.1.3",
       "chapter": "P-9",
@@ -6742,6 +6831,177 @@
         "P-92.5.2",
         "P-92.5.3",
         "P-92.6"
+      ]
+    },
+    {
+      "id": "P-92.1.4.1",
+      "ruleId": "en.iupac2013.p-92.1.4.1",
+      "chapter": "P-9",
+      "section": "P-92.1.4.1",
+      "title": "Acyclic molecules",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 872,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.1-cip-policy-public-semantics"
+        },
+        {
+          "page": 888,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.1-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_4_digraph_construction_policy",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_1_acyclic_digraph_construction_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.1.4.2",
+      "ruleId": "en.iupac2013.p-92.1.4.2",
+      "chapter": "P-9",
+      "section": "P-92.1.4.2",
+      "title": "Double and triple bonds",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 872,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 873,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 880,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.2-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_4_digraph_construction_policy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_2_1_2_multiple_bond_duplicate_policy"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_2_multiple_bond_digraph_construction_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.1.4.3",
+      "ruleId": "en.iupac2013.p-92.1.4.3",
+      "chapter": "P-9",
+      "section": "P-92.1.4.3",
+      "title": "Saturated rings and ring systems",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 873,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.3-cip-policy-public-semantics"
+        },
+        {
+          "page": 881,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.3-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_4_digraph_construction_policy",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_2_1_3_saturated_ring_duplicate_policy"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_3_saturated_ring_digraph_construction_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.1.4.4",
+      "ruleId": "en.iupac2013.p-92.1.4.4",
+      "chapter": "P-9",
+      "section": "P-92.1.4.4",
+      "title": "Mancude rings and ring systems",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 874,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.4.4-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_4_digraph_construction_policy"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_4_mancude_ring_digraph_construction_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.1.5",
+      "ruleId": "en.iupac2013.p-92.1.5",
+      "chapter": "P-9",
+      "section": "P-92.1.5",
+      "title": "Exploration of a hierarchical digraph",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 867,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.5-cip-policy-public-semantics"
+        },
+        {
+          "page": 875,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.1.5-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_1_5_hierarchical_digraph_exploration_policy",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_5_hierarchical_digraph_exploration_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
       ]
     },
     {
@@ -6829,6 +7089,414 @@
       ],
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_1_saturated_rule_1a_digraph_spheres"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.2.1.2",
+      "ruleId": "en.iupac2013.p-92.2.1.2",
+      "chapter": "P-9",
+      "section": "P-92.2.1.2",
+      "title": "Double and triple bonds",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 866,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 880,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.2-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_2_1_2_multiple_bond_duplicate_policy",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_2_multiple_bond_duplicate_atoms"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.2.1.3",
+      "ruleId": "en.iupac2013.p-92.2.1.3",
+      "chapter": "P-9",
+      "section": "P-92.2.1.3",
+      "title": "Saturated rings and ring systems",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 871,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.3-cip-policy-public-semantics"
+        },
+        {
+          "page": 881,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.3-cip-policy-public-semantics"
+        },
+        {
+          "page": 887,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.1.3-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_2_1_3_saturated_ring_duplicate_policy"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_3_saturated_ring_sequence_rule_1a_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.2.2",
+      "ruleId": "en.iupac2013.p-92.2.2",
+      "chapter": "P-9",
+      "section": "P-92.2.2",
+      "title": "Sequence Subrule 1b: Priority due to duplicate atoms",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 884,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.2.2-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_2_2_duplicate_atom_priority_policy"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_2_duplicate_atom_priority_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.3",
+      "ruleId": "en.iupac2013.p-92.3",
+      "chapter": "P-9",
+      "section": "P-92.3",
+      "title": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 867,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.3-cip-policy-public-semantics"
+        },
+        {
+          "page": 885,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.3-cip-policy-public-semantics"
+        },
+        {
+          "page": 912,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.3-cip-policy-public-semantics"
+        },
+        {
+          "page": 943,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.3-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_3_atomic_mass_rule_policy",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_3_atomic_mass_rule_and_isotope_stereo_order"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.4.1",
+      "ruleId": "en.iupac2013.p-92.4.1",
+      "chapter": "P-9",
+      "section": "P-92.4.1",
+      "title": "seqCis = Z and seqTrans = E",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 885,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.4.1-cip-policy-public-semantics"
+        },
+        {
+          "page": 896,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.4.1-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_4_geometrical_descriptor_priority",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_4_1_seqcis_seqtrans_equivalence_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.4.2",
+      "ruleId": "en.iupac2013.p-92.4.2",
+      "chapter": "P-9",
+      "section": "P-92.4.2",
+      "title": "Sequence Rule 3 geometrical descriptor priority",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 886,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.4.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 887,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.4.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 918,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.4.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 926,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.4.2-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_4_geometrical_descriptor_priority"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_4_2_geometrical_descriptor_priority_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.5.1",
+      "ruleId": "en.iupac2013.p-92.5.1",
+      "chapter": "P-9",
+      "section": "P-92.5.1",
+      "title": "Sequence Rule 4a stereogenic unit class priority",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 888,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.1-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_5_1_stereogenic_unit_class_priority"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_1_stereogenic_unit_class_priority_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.5.2",
+      "ruleId": "en.iupac2013.p-92.5.2",
+      "chapter": "P-9",
+      "section": "P-92.5.2",
+      "title": "Sequence Rule 4b like descriptor pairs",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 872,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 889,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 890,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 892,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 894,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 897,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        },
+        {
+          "page": 924,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.2-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_5_2_descriptor_pair_priority"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_2_like_unlike_descriptor_pair_priority_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.5.3",
+      "ruleId": "en.iupac2013.p-92.5.3",
+      "chapter": "P-9",
+      "section": "P-92.5.3",
+      "title": "Sequence rule 4c r precedes s",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 894,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.5.3-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_5_3_pseudoasymmetric_descriptor_priority"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_3_pseudoasymmetric_descriptor_priority_policy"
+      ],
+      "dependencies": [
+        "P-92.1.3",
+        "P-92.1.6"
+      ]
+    },
+    {
+      "id": "P-92.6",
+      "ruleId": "en.iupac2013.p-92.6",
+      "chapter": "P-9",
+      "section": "P-92.6",
+      "title": "Sequence Rule 5 enantiomorphic descriptor priority",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 867,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        },
+        {
+          "page": 888,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        },
+        {
+          "page": 890,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        },
+        {
+          "page": 895,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        },
+        {
+          "page": 920,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        },
+        {
+          "page": 921,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        },
+        {
+          "page": 935,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-92.6-cip-policy-public-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p_92_6_enantiomorphic_descriptor_priority"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_6_enantiomorphic_descriptor_priority_policy"
       ],
       "dependencies": [
         "P-92.1.3",
@@ -9122,6 +9790,198 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_2_configuration_assignment_policy_and_public_absolute_descriptor",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_1_acyclic_digraph_construction_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.4.1"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_2_multiple_bond_digraph_construction_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.4.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_3_saturated_ring_digraph_construction_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.4.3"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_4_mancude_ring_digraph_construction_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.4.4"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_5_hierarchical_digraph_exploration_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.1.5"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_2_multiple_bond_duplicate_atoms",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.2.1.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_3_saturated_ring_sequence_rule_1a_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.2.1.3"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_2_duplicate_atom_priority_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.2.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_3_atomic_mass_rule_and_isotope_stereo_order",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.3"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_4_1_seqcis_seqtrans_equivalence_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.4.1"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_4_2_geometrical_descriptor_priority_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.4.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_1_stereogenic_unit_class_priority_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.5.1"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_2_like_unlike_descriptor_pair_priority_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.5.2"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_3_pseudoasymmetric_descriptor_priority_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.5.3"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_6_enantiomorphic_descriptor_priority_policy",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-92.6"
+      ],
+      "assertionKinds": [
+        "public-policy-api",
+        "public-name-to-structure-or-structure-to-name-where-applicable",
         "evidence-v2"
       ]
     }

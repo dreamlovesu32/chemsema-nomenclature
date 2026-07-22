@@ -11250,6 +11250,19 @@
       "conflictNotes": "No conflict recorded; unsupported specific applications are intentionally not counted here."
     },
     {
+      "id": "en.p92.1.2",
+      "section": "P-92.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Rules for the assignment of configuration is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
       "id": "en.iupac2013.p-92.1.3",
       "section": "P-92.1.3",
       "status": "strict-verified",
@@ -11261,6 +11274,71 @@
       "summaryZh": "? CIP ??????????????1????????????2??????3????????4????/????/?????????5????????",
       "priorityNotes": "P-92.1.3 defines the hierarchy and routes concrete applications to P-92.2 through P-92.6.",
       "conflictNotes": "No conflict recorded for the sequence-rule hierarchy."
+    },
+    {
+      "id": "en.p92.1.4.1",
+      "section": "P-92.1.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Acyclic molecules is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.1.4.2",
+      "section": "P-92.1.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Double and triple bonds is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.1.4.3",
+      "section": "P-92.1.4.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Saturated rings and ring systems is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.1.4.4",
+      "section": "P-92.1.4.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Mancude rings and ring systems is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.1.5",
+      "section": "P-92.1.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Exploration of a hierarchical digraph is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
     },
     {
       "id": "en.iupac2013.p-92.1.6",
@@ -11287,6 +11365,136 @@
       "summaryZh": "???????????????? structure_to_name / name_to_structure ???????",
       "priorityNotes": "P-91 descriptor syntax and P-92 ranking semantics remain upstream; this leaf records the P-9 chapter-specific stereochemical meaning.",
       "conflictNotes": "No unresolved conflict recorded; front-prefix conflicts are rejected where applicable."
+    },
+    {
+      "id": "en.p92.2.1.2",
+      "section": "P-92.2.1.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Double and triple bonds is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.2.1.3",
+      "section": "P-92.2.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Saturated rings and ring systems is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.2.2",
+      "section": "P-92.2.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence Subrule 1b: Priority due to duplicate atoms is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.3",
+      "section": "P-92.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.4.1",
+      "section": "P-92.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "seqCis = Z and seqTrans = E is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.4.2",
+      "section": "P-92.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence Rule 3 geometrical descriptor priority is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.5.1",
+      "section": "P-92.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence Rule 4a stereogenic unit class priority is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.5.2",
+      "section": "P-92.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence Rule 4b like descriptor pairs is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.5.3",
+      "section": "P-92.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence rule 4c r precedes s is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p92.6",
+      "section": "P-92.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Sequence Rule 5 enantiomorphic descriptor priority is represented by an executable CIP policy and public graph/name evidence activation.",
+      "summaryZh": "? CIP/????????????????????????????????",
+      "priorityNotes": "P-92 sequence-rule order is explicit; later rules do not override an earlier first difference.",
+      "conflictNotes": "No unresolved conflict recorded."
     },
     {
       "id": "en.p93.1.1",

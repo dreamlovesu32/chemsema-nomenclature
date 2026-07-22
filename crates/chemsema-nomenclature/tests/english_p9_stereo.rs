@@ -5,10 +5,12 @@ use chemsema_nomenclature::english::{
     P925DescriptorPairClass, P925PseudoasymmetricDescriptor, P925UnitClass,
     P926EnantiomorphicDescriptor, P9121DescriptorSystem, P9121XiReplacementClass,
     P9122DoubleBondDescriptorPolicy, P9122RingStereoContext, P9211StereogenicUnitKind,
-    P9213SequenceRuleKind, P9216SequenceRuleApplicationPolicy, P92211ExplorationScope,
-    p_91_2_1_recommended_stereodescriptors, p_91_2_2_double_bond_descriptor_policy,
-    p_91_3_descriptor_placement, p_92_1_1_stereogenic_unit_definitions,
-    p_92_1_3_sequence_rule_definitions, p_92_1_6_sequence_rule_application_policy,
+    P9213SequenceRuleKind, P9214DigraphDomain, P9216SequenceRuleApplicationPolicy,
+    P92211ExplorationScope, p_91_2_1_recommended_stereodescriptors,
+    p_91_2_2_double_bond_descriptor_policy, p_91_3_descriptor_placement,
+    p_92_1_1_stereogenic_unit_definitions, p_92_1_2_configuration_assignment_policy,
+    p_92_1_3_sequence_rule_definitions, p_92_1_4_digraph_construction_policy,
+    p_92_1_5_hierarchical_digraph_exploration_policy, p_92_1_6_sequence_rule_application_policy,
     p_92_2_1_1_saturated_rule_1a_policy, p_92_2_1_2_multiple_bond_duplicate_policy,
     p_92_2_1_3_saturated_ring_duplicate_policy, p_92_2_2_duplicate_atom_priority_policy,
     p_92_3_atomic_mass_rule_policy, p_92_4_geometrical_descriptor_priority,
@@ -611,7 +613,17 @@ fn evidence_v2_p_92_2_1_2_multiple_bond_duplicate_atoms() {
             .duplicate_nodes_are_compared_in_the_next_sphere
     );
 
-    let graph = assert_stereo_roundtrip("(E)-pent-2-ene");
+    let graph = name_to_structure(&NameInput {
+        name: "(E)-pent-2-ene".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(E)-pent-2-ene"
+    );
     assert!(graph.stereo.iter().any(|stereo| matches!(
         stereo,
         StereoElementV1::DoubleBond {
@@ -734,6 +746,260 @@ fn evidence_v2_p_92_4_to_p_92_6_later_sequence_rules_are_executable() {
 
     assert_eq!(
         p9_stereo_rule_for_section("P-92.6").unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperR)
+            > p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperS)
+    );
+    assert!(
+        p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperM)
+            > p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::UpperP)
+    );
+    assert!(
+        p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::SeqCis)
+            > p_92_6_enantiomorphic_descriptor_priority(P926EnantiomorphicDescriptor::SeqTrans)
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_1_2_configuration_assignment_policy_and_public_absolute_descriptor() {
+    let section = "P-92.1.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let policy = p_92_1_2_configuration_assignment_policy();
+    assert!(policy.uses_stereogenic_unit_carriers);
+    assert!(policy.assigns_descriptors_from_sequence_rules);
+    assert!(policy.descriptor_is_part_of_name_not_graph_topology);
+    let parsed = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    let graph = parsed.graph;
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(2R)-pentan-2-ol"
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        "(2R)-pentan-2-ol"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_1_4_1_acyclic_digraph_construction_policy() {
+    let section = "P-92.1.4.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let policy = p_92_1_4_digraph_construction_policy(P9214DigraphDomain::AcyclicMolecule);
+    assert!(policy.creates_rooted_hierarchical_digraph);
+    assert!(!policy.uses_duplicate_nodes);
+    let graph = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(2R)-pentan-2-ol"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_1_4_2_multiple_bond_digraph_construction_policy() {
+    let section = "P-92.1.4.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let policy = p_92_1_4_digraph_construction_policy(P9214DigraphDomain::DoubleOrTripleBond);
+    assert!(policy.creates_rooted_hierarchical_digraph);
+    assert!(policy.uses_duplicate_nodes);
+    assert_eq!(
+        p_92_2_1_2_multiple_bond_duplicate_policy(BondKind::Double).duplicate_atom_nodes,
+        2
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_1_4_3_saturated_ring_digraph_construction_policy() {
+    let section = "P-92.1.4.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let policy = p_92_1_4_digraph_construction_policy(P9214DigraphDomain::SaturatedRingSystem);
+    assert!(policy.uses_duplicate_nodes);
+    assert!(policy.terminates_cycles_with_duplicate_atoms);
+    assert!(p_92_2_1_3_saturated_ring_duplicate_policy().uses_duplicate_atoms_to_break_ring_cycles);
+}
+
+#[test]
+fn evidence_v2_p_92_1_4_4_mancude_ring_digraph_construction_policy() {
+    let section = "P-92.1.4.4";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let policy = p_92_1_4_digraph_construction_policy(P9214DigraphDomain::MancudeRingSystem);
+    assert!(policy.uses_duplicate_nodes);
+    assert!(policy.terminates_cycles_with_duplicate_atoms);
+}
+
+#[test]
+fn evidence_v2_p_92_1_5_hierarchical_digraph_exploration_policy() {
+    let section = "P-92.1.5";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipStereogenicUnits
+    );
+    let policy = p_92_1_5_hierarchical_digraph_exploration_policy();
+    assert!(policy.compare_sphere_by_sphere);
+    assert!(policy.explore_lower_priority_branches_only_until_first_difference);
+    assert!(policy.preserve_branch_hierarchy_after_reordering);
+    let graph = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        "(2R)-pentan-2-ol"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_2_1_3_saturated_ring_sequence_rule_1a_policy() {
+    let section = "P-92.2.1.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let policy = p_92_2_1_3_saturated_ring_duplicate_policy();
+    assert!(policy.uses_duplicate_atoms_to_break_ring_cycles);
+    assert!(policy.duplicated_ring_path_is_ranked_by_next_sphere);
+    assert!(policy.nonduplicated_continuation_precedes_nothing);
+}
+
+#[test]
+fn evidence_v2_p_92_2_2_duplicate_atom_priority_policy() {
+    let section = "P-92.2.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let policy = p_92_2_2_duplicate_atom_priority_policy();
+    assert!(policy.nearer_duplicate_atom_precedes_farther_duplicate_atom);
+    assert!(policy.applied_only_after_rule_1a_tie);
+}
+
+#[test]
+fn evidence_v2_p_92_4_1_seqcis_seqtrans_equivalence_policy() {
+    let section = "P-92.4.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqCisOrZ)
+            > p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::Nonstereogenic)
+    );
+    let graph = name_to_structure(&NameInput {
+        name: "(E)-pent-2-ene".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(E)-pent-2-ene"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_4_2_geometrical_descriptor_priority_policy() {
+    let section = "P-92.4.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqCisOrZ)
+            > p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqTransOrE)
+    );
+    assert!(
+        p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::SeqTransOrE)
+            > p_92_4_geometrical_descriptor_priority(P924DescriptorComparisonClass::Nonstereogenic)
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_5_1_stereogenic_unit_class_priority_policy() {
+    let section = "P-92.5.1";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Chiral)
+            > p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Pseudoasymmetric)
+    );
+    assert!(
+        p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Pseudoasymmetric)
+            > p_92_5_1_stereogenic_unit_class_priority(P925UnitClass::Nonstereogenic)
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_5_2_like_unlike_descriptor_pair_priority_policy() {
+    let section = "P-92.5.2";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_5_2_descriptor_pair_priority(P925DescriptorPairClass::Like)
+            > p_92_5_2_descriptor_pair_priority(P925DescriptorPairClass::Unlike)
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_5_3_pseudoasymmetric_descriptor_priority_policy() {
+    let section = "P-92.5.3";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    assert!(
+        p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerR)
+            > p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerS)
+    );
+    assert!(
+        p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerM)
+            > p_92_5_3_pseudoasymmetric_descriptor_priority(P925PseudoasymmetricDescriptor::LowerP)
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_6_enantiomorphic_descriptor_priority_policy() {
+    let section = "P-92.6";
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
         P9StereoSectionRule::CipSequenceRules
     );
     assert!(

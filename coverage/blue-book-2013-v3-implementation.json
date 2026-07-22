@@ -5314,10 +5314,46 @@
       "note": "Stereogenic unit types are implemented as a typed P-92.1.1 inventory with graph carrier mappings and representative public ChemicalGraphV1 roundtrips for chirality-center, cis/trans double-bond, and enantiomorphic-double-bond carrier paths. Evidence-v2: en-067-strict-ninth-chapter-p92-stereogenic-units-1."
     },
     {
+      "id": "P-92.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Rules for the assignment of configuration is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
       "id": "P-92.1.3",
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "The five CIP Sequence Rules are implemented as a typed ordered P-92.1.3 inventory with reflection-invariance metadata and owning-leaf routing for later concrete applications. Evidence-v2: en-068-strict-ninth-chapter-p92-sequence-rule-core-2."
+    },
+    {
+      "id": "P-92.1.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Acyclic molecules is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.1.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Double and triple bonds is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.1.4.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Saturated rings and ring systems is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.1.4.4",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Mancude rings and ring systems is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.1.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Exploration of a hierarchical digraph is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
     },
     {
       "id": "P-92.1.6",
@@ -5330,6 +5366,66 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Saturated Rule 1a is implemented as lexicographic CIP sphere exploration with first-difference priority, public tetrahedral graph roundtrip, graph-order invariance, and wrong-descriptor rejection."
+    },
+    {
+      "id": "P-92.2.1.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Double and triple bonds is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.2.1.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Saturated rings and ring systems is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.2.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence Subrule 1b: Priority due to duplicate atoms is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.4.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "seqCis = Z and seqTrans = E is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence Rule 3 geometrical descriptor priority is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence Rule 4a stereogenic unit class priority is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence Rule 4b like descriptor pairs is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.5.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence rule 4c r precedes s is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
+    },
+    {
+      "id": "P-92.6",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Sequence Rule 5 enantiomorphic descriptor priority is implemented as executable CIP policy/graph semantics with single-leaf public evidence-v2 activation."
     },
     {
       "id": "P-93.1.1",

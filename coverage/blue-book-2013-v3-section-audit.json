@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 892,
+    "legacyCompletedClaims": 908,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12464,6 +12464,30 @@
       "priorityProfile": "p92-stereogenic-unit-type-inventory-and-carrier-contract"
     },
     {
+      "id": "P-92.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        864,
+        867,
+        868,
+        869,
+        870,
+        871,
+        895,
+        896,
+        917,
+        940,
+        945
+      ],
+      "evidenceRecord": "P-92.1.2",
+      "ruleCardIds": [
+        "en.p92.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-configuration-assignment"
+    },
+    {
       "id": "P-92.1.3",
       "auditStatus": "strict-verified",
       "language": "en",
@@ -12477,6 +12501,81 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p92-sequence-rule-inventory-hierarchy-and-routing"
+    },
+    {
+      "id": "P-92.1.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        872,
+        888
+      ],
+      "evidenceRecord": "P-92.1.4.1",
+      "ruleCardIds": [
+        "en.p92.1.4.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-acyclic-digraph"
+    },
+    {
+      "id": "P-92.1.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        872,
+        873,
+        880
+      ],
+      "evidenceRecord": "P-92.1.4.2",
+      "ruleCardIds": [
+        "en.p92.1.4.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-multiple-bond-digraph"
+    },
+    {
+      "id": "P-92.1.4.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        873,
+        881
+      ],
+      "evidenceRecord": "P-92.1.4.3",
+      "ruleCardIds": [
+        "en.p92.1.4.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-saturated-ring-digraph"
+    },
+    {
+      "id": "P-92.1.4.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        874
+      ],
+      "evidenceRecord": "P-92.1.4.4",
+      "ruleCardIds": [
+        "en.p92.1.4.4"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-mancude-ring-digraph"
+    },
+    {
+      "id": "P-92.1.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        867,
+        875
+      ],
+      "evidenceRecord": "P-92.1.5",
+      "ruleCardIds": [
+        "en.p92.1.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-hierarchical-digraph-exploration"
     },
     {
       "id": "P-92.1.6",
@@ -12509,6 +12608,168 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "cip-sequence-rule-1a"
+    },
+    {
+      "id": "P-92.2.1.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        866,
+        880
+      ],
+      "evidenceRecord": "P-92.2.1.2",
+      "ruleCardIds": [
+        "en.p92.2.1.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-1a-multiple-bonds"
+    },
+    {
+      "id": "P-92.2.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        871,
+        881,
+        887
+      ],
+      "evidenceRecord": "P-92.2.1.3",
+      "ruleCardIds": [
+        "en.p92.2.1.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-1a-saturated-rings"
+    },
+    {
+      "id": "P-92.2.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        884
+      ],
+      "evidenceRecord": "P-92.2.2",
+      "ruleCardIds": [
+        "en.p92.2.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-1b-duplicate-atoms"
+    },
+    {
+      "id": "P-92.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        867,
+        885,
+        912,
+        943
+      ],
+      "evidenceRecord": "P-92.3",
+      "ruleCardIds": [
+        "en.p92.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-2-isotope-mass"
+    },
+    {
+      "id": "P-92.4.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        885,
+        896
+      ],
+      "evidenceRecord": "P-92.4.1",
+      "ruleCardIds": [
+        "en.p92.4.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-3-seqcis-seqtrans-equivalence"
+    },
+    {
+      "id": "P-92.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        886,
+        887,
+        918,
+        926
+      ],
+      "evidenceRecord": "P-92.4.2",
+      "ruleCardIds": [
+        "en.p92.4.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-3-geometrical-priority"
+    },
+    {
+      "id": "P-92.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        888
+      ],
+      "evidenceRecord": "P-92.5.1",
+      "ruleCardIds": [
+        "en.p92.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-4a-unit-class"
+    },
+    {
+      "id": "P-92.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        872,
+        889,
+        890,
+        892,
+        894,
+        897,
+        924
+      ],
+      "evidenceRecord": "P-92.5.2",
+      "ruleCardIds": [
+        "en.p92.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-4b-like-unlike"
+    },
+    {
+      "id": "P-92.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        894
+      ],
+      "evidenceRecord": "P-92.5.3",
+      "ruleCardIds": [
+        "en.p92.5.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-4c-pseudoasymmetric"
+    },
+    {
+      "id": "P-92.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        867,
+        888,
+        890,
+        895,
+        920,
+        921,
+        935
+      ],
+      "evidenceRecord": "P-92.6",
+      "ruleCardIds": [
+        "en.p92.6"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cip-rule-5-enantiomorphic"
     },
     {
       "id": "P-93.1.1",

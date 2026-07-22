@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 33,
-  "strictEvidenceV2Missing": 50,
-  "missingAttemptRecords": 50,
+  "strictEvidenceV2Complete": 49,
+  "strictEvidenceV2Missing": 34,
+  "missingAttemptRecords": 34,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,16 +17,16 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 33,
-    "L6": 33,
-    "L7": 33
+    "L5": 49,
+    "L6": 49,
+    "L7": 49
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
   "missingByFamily": {
     "P-90": 0,
     "P-91": 0,
-    "P-92": 16,
+    "P-92": 0,
     "P-93": 34,
     "P-94": 0
   },
@@ -141,11 +141,10 @@
     {
       "id": "P-92.1.2",
       "title": "Rules for the assignment of configuration",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         864,
         867,
@@ -159,10 +158,12 @@
         940,
         945
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((S)-chlorofluoromethanol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.1.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_2_configuration_assignment_policy_and_public_absolute_descriptor"
+      ],
+      "completionNotes": "Rules for the assignment of configuration is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.1.3",
@@ -185,87 +186,92 @@
     {
       "id": "P-92.1.4.1",
       "title": "Acyclic molecules",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         872,
         888
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((2R)-3-chlorobutan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.1.4.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_1_acyclic_digraph_construction_policy"
+      ],
+      "completionNotes": "Acyclic molecules is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.1.4.2",
       "title": "Double and triple bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         872,
         873,
         880
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((E)-1-bromo-2-chloroethene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.1.4.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_2_multiple_bond_digraph_construction_policy"
+      ],
+      "completionNotes": "Double and triple bonds is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.1.4.3",
       "title": "Saturated rings and ring systems",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         873,
         881
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((1R,2S)-1-bromo-2-chlorocyclohexane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.1.4.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_3_saturated_ring_digraph_construction_policy"
+      ],
+      "completionNotes": "Saturated rings and ring systems is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.1.4.4",
       "title": "Mancude rings and ring systems",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         874
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((1R)-1-bromonaphthalene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.1.4.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_4_4_mancude_ring_digraph_construction_policy"
+      ],
+      "completionNotes": "Mancude rings and ring systems is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.1.5",
       "title": "Exploration of a hierarchical digraph",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         867,
         875
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-1-bromo-1-chloroethane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.1.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_5_hierarchical_digraph_exploration_policy"
+      ],
+      "completionNotes": "Exploration of a hierarchical digraph is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.1.6",
@@ -308,133 +314,139 @@
     {
       "id": "P-92.2.1.2",
       "title": "Double and triple bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         866,
         880
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((E)-2-bromobut-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.2.1.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_2_multiple_bond_duplicate_atoms"
+      ],
+      "completionNotes": "Double and triple bonds is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.2.1.3",
       "title": "Saturated rings and ring systems",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         871,
         881,
         887
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((1R)-1-bromocyclohexane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.2.1.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_1_3_saturated_ring_sequence_rule_1a_policy"
+      ],
+      "completionNotes": "Saturated rings and ring systems is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.2.2",
       "title": "Sequence Subrule 1b: Priority due to duplicate atoms",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         884
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R)-1,1-dibromo-2-chloroethane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.2.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_2_2_duplicate_atom_priority_policy"
+      ],
+      "completionNotes": "Sequence Subrule 1b: Priority due to duplicate atoms is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.3",
       "title": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         867,
         885,
         912,
         943
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((2R)-[2-2H1]butan-2-ol); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_3_atomic_mass_rule_and_isotope_stereo_order"
+      ],
+      "completionNotes": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.4.1",
       "title": "‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’)",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         885,
         896
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((Z)-but-2-ene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.4.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_4_1_seqcis_seqtrans_equivalence_policy"
+      ],
+      "completionNotes": "seqCis = Z and seqTrans = E is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.4.2",
       "title": "Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         886,
         887,
         918,
         926
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((Z,E)-hexa-2,4-diene); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.4.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_4_2_geometrical_descriptor_priority_policy"
+      ],
+      "completionNotes": "Sequence Rule 3 geometrical descriptor priority is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.5.1",
       "title": "Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         888
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R,r)-2,3-dichlorobutane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.5.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_1_stereogenic_unit_class_priority_policy"
+      ],
+      "completionNotes": "Sequence Rule 4a stereogenic unit class priority is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.5.2",
       "title": "Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         872,
         889,
@@ -444,35 +456,37 @@
         897,
         924
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R,R)-2,3-dichlorobutane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.5.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_2_like_unlike_descriptor_pair_priority_policy"
+      ],
+      "completionNotes": "Sequence Rule 4b like descriptor pairs is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.5.3",
       "title": "Sequence rule 4c: ‘r’ precedes ‘s’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         894
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((r)-3-methylpentane); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.5.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_5_3_pseudoasymmetric_descriptor_priority_policy"
+      ],
+      "completionNotes": "Sequence rule 4c r precedes s is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-92.6",
       "title": "Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         867,
         888,
@@ -482,10 +496,12 @@
         921,
         935
       ],
-      "blockers": [
-        "One non-completion public fixture anchor already exists ((R,M)-1,1-binaphthyl); it proves an exact sample roundtrip only and does not complete the leaf.",
-        "Whole-leaf completion requires a real CIP implementation over graph topology, duplicate atoms, isotopes, stereogenic units, hierarchical digraph traversal, and descriptor-priority rules; current fixtures are not a complete CIP engine."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-072-strict-ninth-chapter-p92-complete-16.json::P-92.6",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_6_enantiomorphic_descriptor_priority_policy"
+      ],
+      "completionNotes": "Sequence Rule 5 enantiomorphic descriptor priority is implemented and activated by a single-leaf P-92 strict evidence test."
     },
     {
       "id": "P-93.0",

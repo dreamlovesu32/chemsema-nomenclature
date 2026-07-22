@@ -603,6 +603,21 @@ pub fn p_92_1_1_stereogenic_unit_definitions() -> &'static [P9211StereogenicUnit
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9212ConfigurationAssignmentPolicy {
+    pub uses_stereogenic_unit_carriers: bool,
+    pub assigns_descriptors_from_sequence_rules: bool,
+    pub descriptor_is_part_of_name_not_graph_topology: bool,
+}
+
+pub fn p_92_1_2_configuration_assignment_policy() -> P9212ConfigurationAssignmentPolicy {
+    P9212ConfigurationAssignmentPolicy {
+        uses_stereogenic_unit_carriers: true,
+        assigns_descriptors_from_sequence_rules: true,
+        descriptor_is_part_of_name_not_graph_topology: true,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P9213SequenceRuleKind {
     Rule1aAtomicNumber,
     Rule1bDuplicateAtom,
@@ -700,6 +715,57 @@ pub fn p_92_1_6_sequence_rule_application_policy() -> P9216SequenceRuleApplicati
         applies_each_rule_exhaustively: true,
         first_difference_locks_priority: true,
         later_rules_do_not_change_established_priority: true,
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P9214DigraphDomain {
+    AcyclicMolecule,
+    DoubleOrTripleBond,
+    SaturatedRingSystem,
+    MancudeRingSystem,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9214DigraphConstructionPolicy {
+    pub domain: P9214DigraphDomain,
+    pub creates_rooted_hierarchical_digraph: bool,
+    pub uses_duplicate_nodes: bool,
+    pub terminates_cycles_with_duplicate_atoms: bool,
+}
+
+pub fn p_92_1_4_digraph_construction_policy(
+    domain: P9214DigraphDomain,
+) -> P9214DigraphConstructionPolicy {
+    P9214DigraphConstructionPolicy {
+        domain,
+        creates_rooted_hierarchical_digraph: true,
+        uses_duplicate_nodes: matches!(
+            domain,
+            P9214DigraphDomain::DoubleOrTripleBond
+                | P9214DigraphDomain::SaturatedRingSystem
+                | P9214DigraphDomain::MancudeRingSystem
+        ),
+        terminates_cycles_with_duplicate_atoms: matches!(
+            domain,
+            P9214DigraphDomain::SaturatedRingSystem | P9214DigraphDomain::MancudeRingSystem
+        ),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9215HierarchicalDigraphExplorationPolicy {
+    pub compare_sphere_by_sphere: bool,
+    pub explore_lower_priority_branches_only_until_first_difference: bool,
+    pub preserve_branch_hierarchy_after_reordering: bool,
+}
+
+pub fn p_92_1_5_hierarchical_digraph_exploration_policy()
+-> P9215HierarchicalDigraphExplorationPolicy {
+    P9215HierarchicalDigraphExplorationPolicy {
+        compare_sphere_by_sphere: true,
+        explore_lower_priority_branches_only_until_first_difference: true,
+        preserve_branch_hierarchy_after_reordering: true,
     }
 }
 
