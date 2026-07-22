@@ -24,6 +24,18 @@ def main() -> None:
 
     if index.get("sectionCount") != len(leaves):
         errors.append(f"index sectionCount {index.get('sectionCount')} != leaf count {len(leaves)}")
+    status_counts = index.get("statusCounts") or {}
+    non_strict_counts = {
+        status: count
+        for status, count in status_counts.items()
+        if status not in {"strict-verified", "strict-verified-existing-card", "strict-evidence-v2"}
+    }
+    if non_strict_counts:
+        errors.append(f"rule-doc index still contains non-strict statuses: {non_strict_counts}")
+    if int(index.get("fallbackBoundaryCount") or 0) != 0:
+        errors.append(
+            f"unresolved fallback boundary count is nonzero: {index.get('fallbackBoundaryCount')}"
+        )
 
     jsonl_path = OUT_ROOT / "rule-docs.jsonl"
     records = []
@@ -72,6 +84,8 @@ def main() -> None:
         boundary = str(source.get("boundaryConfidence") or "")
         review_status = str(source.get("extractionReviewStatus") or "unknown")
         status = str(record.get("status") or "")
+        if status not in {"strict-verified", "strict-verified-existing-card", "strict-evidence-v2"}:
+            errors.append(f"rule-doc record is not strict: {record.get('section')} status={status}")
         heading_only_limit = len(f"{record.get('section', '')} {record.get('title', '')}") + 40
         if source_chars <= heading_only_limit:
             short_sources.append(
@@ -147,6 +161,7 @@ def main() -> None:
         "markdownCards": len(index.get("cards", [])),
         "statusCounts": index.get("statusCounts"),
         "fallbackBoundaryCount": index.get("fallbackBoundaryCount"),
+        "reviewedBoundaryExceptionCount": index.get("reviewedBoundaryExceptionCount"),
     }, ensure_ascii=False, indent=2))
 
 

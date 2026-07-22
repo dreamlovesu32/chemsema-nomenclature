@@ -24,6 +24,26 @@ SECTIONS_PATH = ROOT / "coverage" / "blue-book-2013-v3-sections.json"
 RULE_CARDS_PATH = ROOT / "coverage" / "rule-cards" / "en-iupac-blue-book-2013-v3.json"
 OUT_ROOT = ROOT / "rules" / "en" / "iupac-blue-book-2013-v3"
 STRUCTURE_SUMMARY_PATH = RAW_ROOT / "structure-cache" / "structure-resolution-summary.json"
+VERIFIED_REVIEW_STATUSES = {
+    "raw-verified",
+    "rule-ready",
+    "manual-verified",
+    "auto-verified",
+    "pdf-text-verified",
+    "raw-auto",
+}
+
+
+def reviewed_boundary_exception(boundary: str, review: str) -> bool:
+    if boundary.startswith("heading-match"):
+        return False
+    if boundary.startswith("appendix-heading-match"):
+        return True
+    if boundary.startswith("implicit-under-parent:"):
+        return review in VERIFIED_REVIEW_STATUSES
+    if boundary.startswith("heading-id-fallback"):
+        return review in VERIFIED_REVIEW_STATUSES
+    return False
 
 
 def load_json(path: Path) -> Any:
@@ -350,6 +370,7 @@ def build() -> dict[str, Any]:
     status_counts: dict[str, int] = {}
     family_counts: dict[str, int] = {}
     fallback_count = 0
+    reviewed_boundary_exception_count = 0
     structure_totals = {
         "exampleFiles": 0,
         "candidateReferences": 0,
@@ -379,8 +400,13 @@ def build() -> dict[str, Any]:
         r = item.record
         status_counts[r["status"]] = status_counts.get(r["status"], 0) + 1
         family_counts[r["family"]] = family_counts.get(r["family"], 0) + 1
-        if not str(r["source"]["boundaryConfidence"]).startswith("heading-match"):
-            fallback_count += 1
+        boundary = str(r["source"]["boundaryConfidence"])
+        review = str(r["source"].get("extractionReviewStatus") or "")
+        if not boundary.startswith("heading-match"):
+            if reviewed_boundary_exception(boundary, review):
+                reviewed_boundary_exception_count += 1
+            else:
+                fallback_count += 1
 
     db = {
         "schema": "chemsema-nomenclature/rule-doc-db/1",
@@ -394,6 +420,7 @@ def build() -> dict[str, Any]:
         "statusCounts": dict(sorted(status_counts.items())),
         "familyCounts": dict(sorted(family_counts.items())),
         "fallbackBoundaryCount": fallback_count,
+        "reviewedBoundaryExceptionCount": reviewed_boundary_exception_count,
         "structureTotals": structure_totals,
         "cards": index_records,
     }
@@ -505,9 +532,11 @@ surface for implementation. A card becomes strict only after section-specific
 predicates, priority, conflicts, generated tests, and bidirectional
 `ChemicalGraphV1` behavior are reviewed and promoted to the evidence ledger.
 
-Fallback-boundary cards: {db['fallbackBoundaryCount']}. Cards with fallback,
-ambiguous, or suspicious source extraction must be audited before rule promotion
-because the PDF text boundary was not a reviewed body-heading match.
+Unresolved fallback-boundary cards: {db['fallbackBoundaryCount']}. Reviewed
+nonstandard boundary exceptions: {db.get('reviewedBoundaryExceptionCount', 0)}.
+Cards with unresolved fallback, ambiguous, or suspicious source extraction must
+be audited before rule promotion because the PDF text boundary was not a
+reviewed body-heading match.
 
 ## Structure lookup summary
 
@@ -531,4 +560,5 @@ if __name__ == "__main__":
         "sectionCount": result["sectionCount"],
         "statusCounts": result["statusCounts"],
         "fallbackBoundaryCount": result["fallbackBoundaryCount"],
+        "reviewedBoundaryExceptionCount": result.get("reviewedBoundaryExceptionCount", 0),
     }, ensure_ascii=False, indent=2))

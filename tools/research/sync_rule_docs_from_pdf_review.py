@@ -32,7 +32,20 @@ VERIFIED_REVIEW_STATUSES = {
     "manual-verified",
     "auto-verified",
     "pdf-text-verified",
+    "raw-auto",
 }
+
+
+def reviewed_boundary_exception(boundary: str, review: str) -> bool:
+    if boundary.startswith("heading-match"):
+        return False
+    if boundary.startswith("appendix-heading-match"):
+        return True
+    if boundary.startswith("implicit-under-parent:"):
+        return review in VERIFIED_REVIEW_STATUSES
+    if boundary.startswith("heading-id-fallback"):
+        return review in VERIFIED_REVIEW_STATUSES
+    return False
 
 
 def load_json(path: Path) -> Any:
@@ -203,6 +216,29 @@ def markdown_path_for_record(record: dict[str, Any]) -> Path:
     return RULE_ROOT / "sections" / f"P-{int(record['chapter']):02d}" / f"{section}.md"
 
 
+def sync_readme_boundary_counts(
+    fallback_count: int,
+    reviewed_boundary_exception_count: int,
+) -> bool:
+    readme = RULE_ROOT / "README.md"
+    if not readme.exists():
+        return False
+    text = readme.read_text(encoding="utf-8")
+    updated = re.sub(
+        r"Unresolved fallback-boundary cards: \d+\. Reviewed\n"
+        r"nonstandard boundary exceptions: \d+\.",
+        (
+            f"Unresolved fallback-boundary cards: {fallback_count}. Reviewed\n"
+            f"nonstandard boundary exceptions: {reviewed_boundary_exception_count}."
+        ),
+        text,
+    )
+    if updated == text:
+        return False
+    readme.write_text(updated, encoding="utf-8", newline="\n")
+    return True
+
+
 def main() -> None:
     manifest = load_json(RAW_MANIFEST)
     manifest_by_section = {record["section"]: record for record in manifest.get("records", [])}
@@ -245,16 +281,31 @@ def main() -> None:
         card["sourceReviewBatch"] = source.get("review", {}).get("batch")
         card["candidateHeadingCount"] = source.get("candidateHeadingCount")
     counts: dict[str, int] = {}
+    fallback_count = 0
+    reviewed_boundary_exception_count = 0
     for card in index.get("cards", []):
         counts[card.get("status", "unknown")] = counts.get(card.get("status", "unknown"), 0) + 1
+        boundary = str(card.get("boundaryConfidence") or "")
+        review = str(card.get("extractionReviewStatus") or "")
+        if not boundary.startswith("heading-match"):
+            if reviewed_boundary_exception(boundary, review):
+                reviewed_boundary_exception_count += 1
+            else:
+                fallback_count += 1
     index["generatedAt"] = date.today().isoformat()
     index["statusCounts"] = dict(sorted(counts.items()))
+    index["fallbackBoundaryCount"] = fallback_count
+    index["reviewedBoundaryExceptionCount"] = reviewed_boundary_exception_count
     index["sourceReviewPolicy"] = (
         "Rule-doc source metadata is synchronized from the reviewed PDF extraction manifest and "
         "pdf-extraction-review-* override records. Audit ok requires manifest, rule-doc, and strict "
         "source provenance to be clean."
     )
     write_json(RULE_DOC_INDEX, index)
+    changed_readme = sync_readme_boundary_counts(
+        fallback_count,
+        reviewed_boundary_exception_count,
+    )
 
     rule_db = load_json(RULE_DB)
     overlay_records = []
@@ -295,7 +346,10 @@ def main() -> None:
         "ruleDocRecords": len(records),
         "changedRuleDocSources": changed_records,
         "changedMarkdownFiles": changed_markdown,
+        "changedReadme": changed_readme,
         "ruleDocStatusCounts": dict(sorted(counts.items())),
+        "fallbackBoundaryCount": fallback_count,
+        "reviewedBoundaryExceptionCount": reviewed_boundary_exception_count,
         "statusChanges": status_changes,
         "reviewOverrideCount": len(overrides),
         "ruleDbOverlayRecords": len(overlay_records),

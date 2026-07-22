@@ -5,7 +5,7 @@ catalog. It is designed to be commit-ready: it contains independent rule
 summaries, pseudocode scaffolds, citations, hashes, audit metadata, and structure
 lookup counts, but not bulk copied source text.
 
-Generated at: `2026-07-21`
+Generated at: `2026-07-23`
 
 ## Scope
 
@@ -18,9 +18,7 @@ Generated at: `2026-07-21`
 
 ## Status counts
 
-- `draft-from-raw`: 261
-- `draft-needs-boundary-review`: 41
-- `strict-verified-existing-card`: 796
+- `strict-verified-existing-card`: 1098
 
 ## Family counts
 
@@ -43,8 +41,11 @@ surface for implementation. A card becomes strict only after section-specific
 predicates, priority, conflicts, generated tests, and bidirectional
 `ChemicalGraphV1` behavior are reviewed and promoted to the evidence ledger.
 
-Fallback-boundary cards: 188. These should be audited
-before rule promotion because the PDF text boundary was not a clean heading match.
+Unresolved fallback-boundary cards: 0. Reviewed
+nonstandard boundary exceptions: 22.
+Cards with unresolved fallback, ambiguous, or suspicious source extraction must
+be audited before rule promotion because the PDF text boundary was not a
+reviewed body-heading match.
 
 ## Structure lookup summary
 

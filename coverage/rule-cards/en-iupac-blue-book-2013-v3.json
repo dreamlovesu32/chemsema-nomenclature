@@ -7319,19 +7319,6 @@
       "conflictNotes": "Strict record resolves the prior classifier-only overclaim by requiring child-rule public roundtrip traces and a P-63.3 boundary test."
     },
     {
-      "id": "en.p63.2.1",
-      "section": "P-63.2.1",
-      "status": "pending-revalidation",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Model P-63.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.2.1 ??????????????????????? ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
-    },
-    {
       "id": "en.p63.2.2",
       "section": "P-63.2.2",
       "status": "strict-verified",

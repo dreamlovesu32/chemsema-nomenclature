@@ -1990,6 +1990,7 @@ fn validate_section_audit_database(
         return Err("invalid rule-card database metadata".into());
     }
     let mut card_ids = HashSet::new();
+    let mut card_sections = BTreeMap::<&str, &RuleCard>::new();
     let mut cards_by_id = BTreeMap::<&str, &RuleCard>::new();
     for card in &cards.cards {
         if card.id.is_empty()
@@ -2002,6 +2003,20 @@ fn validate_section_audit_database(
             || card.directions.is_empty()
         {
             return Err(format!("invalid rule card: {}", card.id).into());
+        }
+        if let Some(previous) = card_sections.insert(card.section.as_str(), card) {
+            return Err(format!(
+                "duplicate rule cards for section {}: {} and {}",
+                card.section, previous.id, card.id
+            )
+            .into());
+        }
+        if strict_ids.contains(card.section.as_str()) && card.status != "strict-verified" {
+            return Err(format!(
+                "strict evidence-v2 section has stale non-strict rule card: {} status={}",
+                card.id, card.status
+            )
+            .into());
         }
         if card.status == "strict-verified" && !strict_ids.contains(card.section.as_str()) {
             return Err(

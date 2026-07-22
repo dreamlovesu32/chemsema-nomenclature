@@ -35,6 +35,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Current strict English evidence-v2 progress is 1098/1098 (100.000%) after Chapter P-10 and the
   three appendix leaves were promoted through evidence-v2. `chemsema-casegen validate-coverage`
   is the authority for this count.
+- The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
+  has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
+  and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`
+  is the authority for this gate and must fail on any non-strict rule-doc status.
 - Chapter P-6 is 266/266 strict evidence-v2 complete. Its accepted completion evidence includes the
   P-63 chalcogen batches, P-61/P-62 focused batches, and
   `coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json`.
@@ -165,6 +169,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `python tools/research/sync_rule_docs_from_pdf_review.py`, then validate rule docs. Do not report
   `ok=true` unless manifest suspicious records, rule-doc suspicious records, and strict suspicious
   records are all zero.
+- Rule-doc generation and source-review synchronization must preserve the strict-clean rule-doc
+  ledger: 1098 leaf markdown cards and JSONL records, all strict statuses, `fallbackBoundaryCount =
+  0`, and reviewed nonstandard boundary exceptions recorded separately. Do not treat a reviewed
+  `heading-id-fallback`, `implicit-under-parent`, or appendix heading as an unresolved fallback; do
+  not treat an unresolved fallback as promotable evidence.
 - Rule-doc source review is not implementation. A card with `draft-from-reviewed-source` has trusted
   PDF pages and boundary evidence, but still needs independent rule distillation, a rule database
   entry or explicit non-executable rationale, generated positive/negative/boundary cases, and public

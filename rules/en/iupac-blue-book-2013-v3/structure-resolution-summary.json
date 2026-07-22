@@ -1,7 +1,7 @@
 {
   "schema": "chemsema-nomenclature/rule-doc-structure-summary/1",
   "ruleSet": "en-iupac-blue-book-2013-v3",
-  "generatedAt": "2026-07-21",
+  "generatedAt": "2026-07-23",
   "copyrightPolicy": "Summary only; concrete source example names remain in the ignored research cache.",
   "exampleFiles": 1098,
   "candidateReferences": 3936,

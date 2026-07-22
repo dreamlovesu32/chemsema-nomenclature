@@ -1,11 +1,214 @@
 {
   "schema": "chemsema-nomenclature/rule-db-source-review-overlay/1",
   "ruleSet": "en-iupac-blue-book-2013-v3",
-  "generatedAt": "2026-07-22",
+  "generatedAt": "2026-07-23",
   "ruleDb": "coverage/rule-db/en-iupac-blue-book-2013-v3.json",
   "source": "rules/en/iupac-blue-book-2013-v3/rule-docs.jsonl",
-  "recordCount": 378,
+  "recordCount": 508,
   "records": [
+    {
+      "section": "A-1",
+      "ruleId": "en.iupac2013.a-1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1070,
+        1071,
+        1072,
+        1073
+      ],
+      "rawExtractedPdfPages": [
+        1070,
+        1071,
+        1072,
+        1073
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "appendix-heading-match"
+    },
+    {
+      "section": "A-2",
+      "ruleId": "en.iupac2013.a-2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1087,
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1093,
+        1094,
+        1095,
+        1096,
+        1097,
+        1098,
+        1099,
+        1100,
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114,
+        1115,
+        1116,
+        1117,
+        1118,
+        1119,
+        1120,
+        1121
+      ],
+      "rawExtractedPdfPages": [
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1087,
+        1088,
+        1089,
+        1090,
+        1091,
+        1092,
+        1093,
+        1094,
+        1095,
+        1096,
+        1097,
+        1098,
+        1099,
+        1100,
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114,
+        1115,
+        1116,
+        1117,
+        1118,
+        1119,
+        1120,
+        1121
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "appendix-heading-match"
+    },
+    {
+      "section": "A-3",
+      "ruleId": "en.iupac2013.a-3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1121,
+        1122,
+        1123,
+        1124,
+        1125,
+        1126,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1132,
+        1133,
+        1134,
+        1135,
+        1136,
+        1137,
+        1138,
+        1139,
+        1140,
+        1141,
+        1142,
+        1143,
+        1144,
+        1145,
+        1146,
+        1147,
+        1148,
+        1149
+      ],
+      "rawExtractedPdfPages": [
+        1121,
+        1122,
+        1123,
+        1124,
+        1125,
+        1126,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1132,
+        1133,
+        1134,
+        1135,
+        1136,
+        1137,
+        1138,
+        1139,
+        1140,
+        1141,
+        1142,
+        1143,
+        1144,
+        1145,
+        1146,
+        1147,
+        1148,
+        1149
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "appendix-heading-match"
+    },
     {
       "section": "P-60.1",
       "ruleId": "en.iupac2013.p-60.1",
@@ -41,7 +244,7 @@
     {
       "section": "P-61.0",
       "ruleId": "en.iupac2013.p-61.0",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         495
       ],
@@ -56,7 +259,7 @@
     {
       "section": "P-61.1",
       "ruleId": "en.iupac2013.p-61.1",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         495,
         496
@@ -73,7 +276,7 @@
     {
       "section": "P-61.2.1",
       "ruleId": "en.iupac2013.p-61.2.1",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         496,
         497
@@ -90,7 +293,7 @@
     {
       "section": "P-61.2.2",
       "ruleId": "en.iupac2013.p-61.2.2",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         497
       ],
@@ -105,7 +308,7 @@
     {
       "section": "P-61.2.3",
       "ruleId": "en.iupac2013.p-61.2.3",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         497,
         498,
@@ -126,7 +329,7 @@
     {
       "section": "P-61.2.4",
       "ruleId": "en.iupac2013.p-61.2.4",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         500
       ],
@@ -162,7 +365,7 @@
     {
       "section": "P-61.3.2",
       "ruleId": "en.iupac2013.p-61.3.2",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         503,
         504
@@ -179,7 +382,7 @@
     {
       "section": "P-61.3.3",
       "ruleId": "en.iupac2013.p-61.3.3",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         504
       ],
@@ -209,7 +412,7 @@
     {
       "section": "P-61.4",
       "ruleId": "en.iupac2013.p-61.4",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         504
       ],
@@ -224,7 +427,7 @@
     {
       "section": "P-61.5.1",
       "ruleId": "en.iupac2013.p-61.5.1",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         504,
         505
@@ -241,7 +444,7 @@
     {
       "section": "P-61.5.2",
       "ruleId": "en.iupac2013.p-61.5.2",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         505
       ],
@@ -256,7 +459,7 @@
     {
       "section": "P-61.5.3",
       "ruleId": "en.iupac2013.p-61.5.3",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         505
       ],
@@ -271,7 +474,7 @@
     {
       "section": "P-61.6",
       "ruleId": "en.iupac2013.p-61.6",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         505,
         506
@@ -288,7 +491,7 @@
     {
       "section": "P-61.7",
       "ruleId": "en.iupac2013.p-61.7",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         506
       ],
@@ -303,7 +506,7 @@
     {
       "section": "P-61.8",
       "ruleId": "en.iupac2013.p-61.8",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         506,
         507
@@ -320,7 +523,7 @@
     {
       "section": "P-61.9",
       "ruleId": "en.iupac2013.p-61.9",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         507
       ],
@@ -335,7 +538,7 @@
     {
       "section": "P-61.10",
       "ruleId": "en.iupac2013.p-61.10",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         507
       ],
@@ -380,7 +583,7 @@
     {
       "section": "P-62.0",
       "ruleId": "en.iupac2013.p-62.0",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         508
       ],
@@ -395,7 +598,7 @@
     {
       "section": "P-62.1",
       "ruleId": "en.iupac2013.p-62.1",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         508,
         509
@@ -412,7 +615,7 @@
     {
       "section": "P-62.2.1",
       "ruleId": "en.iupac2013.p-62.2.1",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         509,
         510,
@@ -431,7 +634,7 @@
     {
       "section": "P-62.2.2",
       "ruleId": "en.iupac2013.p-62.2.2",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         511,
         512,
@@ -450,7 +653,7 @@
     {
       "section": "P-62.2.3",
       "ruleId": "en.iupac2013.p-62.2.3",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         513,
         514
@@ -467,7 +670,7 @@
     {
       "section": "P-62.2.4",
       "ruleId": "en.iupac2013.p-62.2.4",
-      "ruleDbStatus": "public-tested",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         514,
         515,
@@ -486,7 +689,7 @@
     {
       "section": "P-62.2.5",
       "ruleId": "en.iupac2013.p-62.2.5",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         517,
         518
@@ -503,7 +706,7 @@
     {
       "section": "P-62.2.6",
       "ruleId": "en.iupac2013.p-62.2.6",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         518,
         519
@@ -520,7 +723,7 @@
     {
       "section": "P-62.3.1",
       "ruleId": "en.iupac2013.p-62.3.1",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         519,
         520,
@@ -539,7 +742,7 @@
     {
       "section": "P-62.4",
       "ruleId": "en.iupac2013.p-62.4",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         521,
         522
@@ -556,7 +759,7 @@
     {
       "section": "P-62.5",
       "ruleId": "en.iupac2013.p-62.5",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         522,
         523
@@ -573,7 +776,7 @@
     {
       "section": "P-62.6.1",
       "ruleId": "en.iupac2013.p-62.6.1",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         523,
         524
@@ -590,7 +793,7 @@
     {
       "section": "P-62.6.2",
       "ruleId": "en.iupac2013.p-62.6.2",
-      "ruleDbStatus": "researched",
+      "ruleDbStatus": "evidence-v2",
       "reviewedPdfPages": [
         524
       ],
@@ -5481,6 +5684,21 @@
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5"
     },
     {
+      "section": "P-93.0",
+      "ruleId": "en.iupac2013.p-93.0",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        897
+      ],
+      "rawExtractedPdfPages": [
+        897
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
       "section": "P-93.1.1",
       "ruleId": "en.iupac2013.p-93.1.1",
       "ruleDbStatus": "public-tested",
@@ -5543,349 +5761,6 @@
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
       "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
       "boundaryConfidence": "heading-match;context-fallback;ambiguous-heading-candidates=4"
-    },
-    {
-      "section": "P-93.3.3.2",
-      "ruleId": "en.iupac2013.p-93.3.3.2",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        904,
-        905
-      ],
-      "rawExtractedPdfPages": [
-        904,
-        905
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
-    },
-    {
-      "section": "P-93.3.3.3",
-      "ruleId": "en.iupac2013.p-93.3.3.3",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        905
-      ],
-      "rawExtractedPdfPages": [
-        905
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
-    },
-    {
-      "section": "P-93.3.3.4",
-      "ruleId": "en.iupac2013.p-93.3.3.4",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        905,
-        906
-      ],
-      "rawExtractedPdfPages": [
-        905,
-        906
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
-    },
-    {
-      "section": "P-93.3.3.5",
-      "ruleId": "en.iupac2013.p-93.3.3.5",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        906
-      ],
-      "rawExtractedPdfPages": [
-        906
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
-    },
-    {
-      "section": "P-93.3.3.6",
-      "ruleId": "en.iupac2013.p-93.3.3.6",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        906,
-        907,
-        908
-      ],
-      "rawExtractedPdfPages": [
-        906,
-        907,
-        908
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
-    },
-    {
-      "section": "P-93.3.3.7",
-      "ruleId": "en.iupac2013.p-93.3.3.7",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        908
-      ],
-      "rawExtractedPdfPages": [
-        908
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
-    },
-    {
-      "section": "P-93.5.3.1",
-      "ruleId": "en.iupac2013.p-93.5.3.1",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        932,
-        933,
-        934
-      ],
-      "rawExtractedPdfPages": [
-        932,
-        933,
-        934
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
-    },
-    {
-      "section": "P-93.5.3.5",
-      "ruleId": "en.iupac2013.p-93.5.3.5",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        936,
-        937
-      ],
-      "rawExtractedPdfPages": [
-        936,
-        937
-      ],
-      "extractionReviewStatus": "raw-auto",
-      "sourceReviewBatch": null,
-      "sourceReviewPath": null,
-      "boundaryConfidence": "heading-match"
-    },
-    {
-      "section": "P-93.5.4.2",
-      "ruleId": "en.iupac2013.p-93.5.4.2",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        939
-      ],
-      "rawExtractedPdfPages": [
-        939
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
-    },
-    {
-      "section": "P-93.5.5.1",
-      "ruleId": "en.iupac2013.p-93.5.5.1",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        940
-      ],
-      "rawExtractedPdfPages": [
-        940
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
-    },
-    {
-      "section": "P-93.5.5.2",
-      "ruleId": "en.iupac2013.p-93.5.5.2",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        940
-      ],
-      "rawExtractedPdfPages": [
-        940
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
-    },
-    {
-      "section": "P-93.5.6.2",
-      "ruleId": "en.iupac2013.p-93.5.6.2",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        942
-      ],
-      "rawExtractedPdfPages": [
-        942
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
-    },
-    {
-      "section": "P-93.5.6.3",
-      "ruleId": "en.iupac2013.p-93.5.6.3",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        942,
-        943
-      ],
-      "rawExtractedPdfPages": [
-        942,
-        943
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
-    },
-    {
-      "section": "P-93.5.7.1",
-      "ruleId": "en.iupac2013.p-93.5.7.1",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        945,
-        946
-      ],
-      "rawExtractedPdfPages": [
-        945,
-        946
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
-    },
-    {
-      "section": "P-93.5.7.3",
-      "ruleId": "en.iupac2013.p-93.5.7.3",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        947
-      ],
-      "rawExtractedPdfPages": [
-        947
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
-    },
-    {
-      "section": "P-94.1",
-      "ruleId": "en.iupac2013.p-94.1",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        949
-      ],
-      "rawExtractedPdfPages": [
-        949
-      ],
-      "extractionReviewStatus": "raw-auto",
-      "sourceReviewBatch": null,
-      "sourceReviewPath": null,
-      "boundaryConfidence": "heading-match"
-    },
-    {
-      "section": "P-94.2.1",
-      "ruleId": "en.iupac2013.p-94.2.1",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        949,
-        950
-      ],
-      "rawExtractedPdfPages": [
-        949,
-        950
-      ],
-      "extractionReviewStatus": "raw-auto",
-      "sourceReviewBatch": null,
-      "sourceReviewPath": null,
-      "boundaryConfidence": "heading-match"
-    },
-    {
-      "section": "P-94.2.2",
-      "ruleId": "en.iupac2013.p-94.2.2",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        950,
-        951
-      ],
-      "rawExtractedPdfPages": [
-        950,
-        951
-      ],
-      "extractionReviewStatus": "raw-auto",
-      "sourceReviewBatch": null,
-      "sourceReviewPath": null,
-      "boundaryConfidence": "heading-match"
-    },
-    {
-      "section": "P-94.3.1",
-      "ruleId": "en.iupac2013.p-94.3.1",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        951
-      ],
-      "rawExtractedPdfPages": [
-        951
-      ],
-      "extractionReviewStatus": "raw-auto",
-      "sourceReviewBatch": null,
-      "sourceReviewPath": null,
-      "boundaryConfidence": "heading-match"
-    },
-    {
-      "section": "P-94.3.2",
-      "ruleId": "en.iupac2013.p-94.3.2",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        951,
-        952,
-        953,
-        954
-      ],
-      "rawExtractedPdfPages": [
-        951,
-        952,
-        953,
-        954
-      ],
-      "extractionReviewStatus": "raw-auto",
-      "sourceReviewBatch": null,
-      "sourceReviewPath": null,
-      "boundaryConfidence": "heading-match"
-    },
-    {
-      "section": "P-93.0",
-      "ruleId": "en.iupac2013.p-93.0",
-      "ruleDbStatus": "public-tested",
-      "reviewedPdfPages": [
-        897
-      ],
-      "rawExtractedPdfPages": [
-        897
-      ],
-      "extractionReviewStatus": "auto-verified",
-      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
     },
     {
       "section": "P-93.2.0",
@@ -6044,6 +5919,104 @@
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
       "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-93.3.3.2",
+      "ruleId": "en.iupac2013.p-93.3.3.2",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        904,
+        905
+      ],
+      "rawExtractedPdfPages": [
+        904,
+        905
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-93.3.3.3",
+      "ruleId": "en.iupac2013.p-93.3.3.3",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        905
+      ],
+      "rawExtractedPdfPages": [
+        905
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-93.3.3.4",
+      "ruleId": "en.iupac2013.p-93.3.3.4",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        905,
+        906
+      ],
+      "rawExtractedPdfPages": [
+        905,
+        906
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-93.3.3.5",
+      "ruleId": "en.iupac2013.p-93.3.3.5",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        906
+      ],
+      "rawExtractedPdfPages": [
+        906
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-93.3.3.6",
+      "ruleId": "en.iupac2013.p-93.3.3.6",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        906,
+        907,
+        908
+      ],
+      "rawExtractedPdfPages": [
+        906,
+        907,
+        908
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-93.3.3.7",
+      "ruleId": "en.iupac2013.p-93.3.3.7",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        908
+      ],
+      "rawExtractedPdfPages": [
+        908
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
     },
     {
       "section": "P-93.3.4.1",
@@ -6272,6 +6245,25 @@
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
     },
     {
+      "section": "P-93.5.3.1",
+      "ruleId": "en.iupac2013.p-93.5.3.1",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        932,
+        933,
+        934
+      ],
+      "rawExtractedPdfPages": [
+        932,
+        933,
+        934
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
       "section": "P-93.5.3.2",
       "ruleId": "en.iupac2013.p-93.5.3.2",
       "ruleDbStatus": "public-tested",
@@ -6320,6 +6312,23 @@
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
     },
     {
+      "section": "P-93.5.3.5",
+      "ruleId": "en.iupac2013.p-93.5.3.5",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        936,
+        937
+      ],
+      "rawExtractedPdfPages": [
+        936,
+        937
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
       "section": "P-93.5.4.1",
       "ruleId": "en.iupac2013.p-93.5.4.1",
       "ruleDbStatus": "public-tested",
@@ -6332,6 +6341,51 @@
         937,
         938,
         939
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-93.5.4.2",
+      "ruleId": "en.iupac2013.p-93.5.4.2",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        939
+      ],
+      "rawExtractedPdfPages": [
+        939
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-93.5.5.1",
+      "ruleId": "en.iupac2013.p-93.5.5.1",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        940
+      ],
+      "rawExtractedPdfPages": [
+        940
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-93.5.5.2",
+      "ruleId": "en.iupac2013.p-93.5.5.2",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        940
+      ],
+      "rawExtractedPdfPages": [
+        940
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
@@ -6369,6 +6423,38 @@
       "sourceReviewBatch": null,
       "sourceReviewPath": null,
       "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-93.5.6.2",
+      "ruleId": "en.iupac2013.p-93.5.6.2",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        942
+      ],
+      "rawExtractedPdfPages": [
+        942
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-93.5.6.3",
+      "ruleId": "en.iupac2013.p-93.5.6.3",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        942,
+        943
+      ],
+      "rawExtractedPdfPages": [
+        942,
+        943
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
     },
     {
       "section": "P-93.5.6.4",
@@ -6420,6 +6506,23 @@
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
     },
     {
+      "section": "P-93.5.7.1",
+      "ruleId": "en.iupac2013.p-93.5.7.1",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        945,
+        946
+      ],
+      "rawExtractedPdfPages": [
+        945,
+        946
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
       "section": "P-93.5.7.2",
       "ruleId": "en.iupac2013.p-93.5.7.2",
       "ruleDbStatus": "public-tested",
@@ -6435,6 +6538,21 @@
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
       "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-93.5.7.3",
+      "ruleId": "en.iupac2013.p-93.5.7.3",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        947
+      ],
+      "rawExtractedPdfPages": [
+        947
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
     },
     {
       "section": "P-93.6",
@@ -6454,6 +6572,2240 @@
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
       "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
       "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-94.1",
+      "ruleId": "en.iupac2013.p-94.1",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        949
+      ],
+      "rawExtractedPdfPages": [
+        949
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-94.2.1",
+      "ruleId": "en.iupac2013.p-94.2.1",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        949,
+        950
+      ],
+      "rawExtractedPdfPages": [
+        949,
+        950
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-94.2.2",
+      "ruleId": "en.iupac2013.p-94.2.2",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        950,
+        951
+      ],
+      "rawExtractedPdfPages": [
+        950,
+        951
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-94.3.1",
+      "ruleId": "en.iupac2013.p-94.3.1",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        951
+      ],
+      "rawExtractedPdfPages": [
+        951
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-94.3.2",
+      "ruleId": "en.iupac2013.p-94.3.2",
+      "ruleDbStatus": "public-tested",
+      "reviewedPdfPages": [
+        951,
+        952,
+        953,
+        954
+      ],
+      "rawExtractedPdfPages": [
+        951,
+        952,
+        953,
+        954
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-100",
+      "ruleId": "en.iupac2013.p-100",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        954
+      ],
+      "rawExtractedPdfPages": [
+        954
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.1.1",
+      "ruleId": "en.iupac2013.p-101.1.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        955
+      ],
+      "rawExtractedPdfPages": [
+        955
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.1.2",
+      "ruleId": "en.iupac2013.p-101.1.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        955
+      ],
+      "rawExtractedPdfPages": [
+        955
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.2.0",
+      "ruleId": "en.iupac2013.p-101.2.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        955
+      ],
+      "rawExtractedPdfPages": [
+        955
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.2.1",
+      "ruleId": "en.iupac2013.p-101.2.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        955
+      ],
+      "rawExtractedPdfPages": [
+        955
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.2.2",
+      "ruleId": "en.iupac2013.p-101.2.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        955,
+        956
+      ],
+      "rawExtractedPdfPages": [
+        955,
+        956
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.2.3",
+      "ruleId": "en.iupac2013.p-101.2.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        956
+      ],
+      "rawExtractedPdfPages": [
+        956
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.2.4",
+      "ruleId": "en.iupac2013.p-101.2.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        956
+      ],
+      "rawExtractedPdfPages": [
+        956
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.2.5",
+      "ruleId": "en.iupac2013.p-101.2.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        956,
+        957
+      ],
+      "rawExtractedPdfPages": [
+        956,
+        957
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.2.6",
+      "ruleId": "en.iupac2013.p-101.2.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        957,
+        958,
+        959
+      ],
+      "rawExtractedPdfPages": [
+        957,
+        958,
+        959
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5"
+    },
+    {
+      "section": "P-101.2.7",
+      "ruleId": "en.iupac2013.p-101.2.7",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        959,
+        960
+      ],
+      "rawExtractedPdfPages": [
+        959,
+        960
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.3.0",
+      "ruleId": "en.iupac2013.p-101.3.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        961
+      ],
+      "rawExtractedPdfPages": [
+        961
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.3.1",
+      "ruleId": "en.iupac2013.p-101.3.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        961,
+        962,
+        963
+      ],
+      "rawExtractedPdfPages": [
+        961,
+        962,
+        963
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=6"
+    },
+    {
+      "section": "P-101.3.2",
+      "ruleId": "en.iupac2013.p-101.3.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        963,
+        964,
+        965
+      ],
+      "rawExtractedPdfPages": [
+        963,
+        964,
+        965
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-101.3.3",
+      "ruleId": "en.iupac2013.p-101.3.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        965,
+        966
+      ],
+      "rawExtractedPdfPages": [
+        965,
+        966
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.3.4",
+      "ruleId": "en.iupac2013.p-101.3.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        966,
+        967,
+        968
+      ],
+      "rawExtractedPdfPages": [
+        966,
+        967,
+        968
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.3.5",
+      "ruleId": "en.iupac2013.p-101.3.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        968,
+        969
+      ],
+      "rawExtractedPdfPages": [
+        968,
+        969
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.3.6",
+      "ruleId": "en.iupac2013.p-101.3.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        969,
+        970
+      ],
+      "rawExtractedPdfPages": [
+        969,
+        970
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=7"
+    },
+    {
+      "section": "P-101.3.7",
+      "ruleId": "en.iupac2013.p-101.3.7",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        970,
+        971,
+        972,
+        973
+      ],
+      "rawExtractedPdfPages": [
+        970,
+        971,
+        972,
+        973
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.4.1",
+      "ruleId": "en.iupac2013.p-101.4.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        973
+      ],
+      "rawExtractedPdfPages": [
+        973
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.4.2",
+      "ruleId": "en.iupac2013.p-101.4.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        973
+      ],
+      "rawExtractedPdfPages": [
+        973
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.4.3",
+      "ruleId": "en.iupac2013.p-101.4.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        973,
+        974
+      ],
+      "rawExtractedPdfPages": [
+        973,
+        974
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.4.4",
+      "ruleId": "en.iupac2013.p-101.4.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        974
+      ],
+      "rawExtractedPdfPages": [
+        974
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-id-fallback;context-fallback"
+    },
+    {
+      "section": "P-101.4.5",
+      "ruleId": "en.iupac2013.p-101.4.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        974,
+        975
+      ],
+      "rawExtractedPdfPages": [
+        974,
+        975
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.5.1",
+      "ruleId": "en.iupac2013.p-101.5.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        975,
+        976,
+        977,
+        978
+      ],
+      "rawExtractedPdfPages": [
+        975,
+        976,
+        977,
+        978
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.5.2",
+      "ruleId": "en.iupac2013.p-101.5.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        978,
+        979,
+        980
+      ],
+      "rawExtractedPdfPages": [
+        978,
+        979,
+        980
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-101.5.3",
+      "ruleId": "en.iupac2013.p-101.5.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        980
+      ],
+      "rawExtractedPdfPages": [
+        980
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.6.1",
+      "ruleId": "en.iupac2013.p-101.6.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        980,
+        981,
+        982,
+        983
+      ],
+      "rawExtractedPdfPages": [
+        980,
+        981,
+        982,
+        983
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.6.2",
+      "ruleId": "en.iupac2013.p-101.6.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        981,
+        982,
+        983
+      ],
+      "rawExtractedPdfPages": [
+        981,
+        982,
+        983
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-101.6.3",
+      "ruleId": "en.iupac2013.p-101.6.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        982,
+        983
+      ],
+      "rawExtractedPdfPages": [
+        982,
+        983
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-101.6.4",
+      "ruleId": "en.iupac2013.p-101.6.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        982,
+        983
+      ],
+      "rawExtractedPdfPages": [
+        982,
+        983
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-101.6.5",
+      "ruleId": "en.iupac2013.p-101.6.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        983,
+        984
+      ],
+      "rawExtractedPdfPages": [
+        983,
+        984
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.6.6",
+      "ruleId": "en.iupac2013.p-101.6.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        984,
+        985
+      ],
+      "rawExtractedPdfPages": [
+        984,
+        985
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.6.7",
+      "ruleId": "en.iupac2013.p-101.6.7",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        985
+      ],
+      "rawExtractedPdfPages": [
+        985
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.7.1",
+      "ruleId": "en.iupac2013.p-101.7.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        986,
+        987,
+        988,
+        989
+      ],
+      "rawExtractedPdfPages": [
+        986,
+        987,
+        988,
+        989
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.7.2",
+      "ruleId": "en.iupac2013.p-101.7.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        989,
+        990
+      ],
+      "rawExtractedPdfPages": [
+        989,
+        990
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.7.3",
+      "ruleId": "en.iupac2013.p-101.7.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        989,
+        990
+      ],
+      "rawExtractedPdfPages": [
+        989,
+        990
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;context-fallback;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.7.4",
+      "ruleId": "en.iupac2013.p-101.7.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        990,
+        991,
+        992
+      ],
+      "rawExtractedPdfPages": [
+        990,
+        991,
+        992
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-101.7.5",
+      "ruleId": "en.iupac2013.p-101.7.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        990,
+        991,
+        992
+      ],
+      "rawExtractedPdfPages": [
+        990,
+        991,
+        992
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;context-fallback;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.8.1",
+      "ruleId": "en.iupac2013.p-101.8.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        992
+      ],
+      "rawExtractedPdfPages": [
+        992
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-101.8.2",
+      "ruleId": "en.iupac2013.p-101.8.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        992
+      ],
+      "rawExtractedPdfPages": [
+        992
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.8.3",
+      "ruleId": "en.iupac2013.p-101.8.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        992,
+        993
+      ],
+      "rawExtractedPdfPages": [
+        992,
+        993
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-101.8.4",
+      "ruleId": "en.iupac2013.p-101.8.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        993
+      ],
+      "rawExtractedPdfPages": [
+        993
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-102.1.1",
+      "ruleId": "en.iupac2013.p-102.1.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        994
+      ],
+      "rawExtractedPdfPages": [
+        994
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.1.2",
+      "ruleId": "en.iupac2013.p-102.1.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        994,
+        995
+      ],
+      "rawExtractedPdfPages": [
+        994,
+        995
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.1.3",
+      "ruleId": "en.iupac2013.p-102.1.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        995
+      ],
+      "rawExtractedPdfPages": [
+        995
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.1.4",
+      "ruleId": "en.iupac2013.p-102.1.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        995
+      ],
+      "rawExtractedPdfPages": [
+        995
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.2.1",
+      "ruleId": "en.iupac2013.p-102.2.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        995,
+        996
+      ],
+      "rawExtractedPdfPages": [
+        995,
+        996
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-102.2.2",
+      "ruleId": "en.iupac2013.p-102.2.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        996,
+        997
+      ],
+      "rawExtractedPdfPages": [
+        996,
+        997
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-102.3.1",
+      "ruleId": "en.iupac2013.p-102.3.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        997,
+        998
+      ],
+      "rawExtractedPdfPages": [
+        997,
+        998
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.3.2",
+      "ruleId": "en.iupac2013.p-102.3.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        997,
+        998
+      ],
+      "rawExtractedPdfPages": [
+        997,
+        998
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-102.3.3",
+      "ruleId": "en.iupac2013.p-102.3.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        998
+      ],
+      "rawExtractedPdfPages": [
+        998
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-102.3.4",
+      "ruleId": "en.iupac2013.p-102.3.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        998,
+        999,
+        1000
+      ],
+      "rawExtractedPdfPages": [
+        998,
+        999,
+        1000
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-102.3.5",
+      "ruleId": "en.iupac2013.p-102.3.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1000,
+        1001
+      ],
+      "rawExtractedPdfPages": [
+        1000,
+        1001
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-102.3.6",
+      "ruleId": "en.iupac2013.p-102.3.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1000,
+        1001
+      ],
+      "rawExtractedPdfPages": [
+        1000,
+        1001
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-102.3.7",
+      "ruleId": "en.iupac2013.p-102.3.7",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1001
+      ],
+      "rawExtractedPdfPages": [
+        1001
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-102.4",
+      "ruleId": "en.iupac2013.p-102.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1001,
+        1002
+      ],
+      "rawExtractedPdfPages": [
+        1001,
+        1002
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=10"
+    },
+    {
+      "section": "P-102.5.1",
+      "ruleId": "en.iupac2013.p-102.5.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1002,
+        1003,
+        1004
+      ],
+      "rawExtractedPdfPages": [
+        1002,
+        1003,
+        1004
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.5.2",
+      "ruleId": "en.iupac2013.p-102.5.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1004,
+        1005,
+        1006
+      ],
+      "rawExtractedPdfPages": [
+        1004,
+        1005,
+        1006
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.5.3",
+      "ruleId": "en.iupac2013.p-102.5.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1006,
+        1007,
+        1008
+      ],
+      "rawExtractedPdfPages": [
+        1006,
+        1007,
+        1008
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=6"
+    },
+    {
+      "section": "P-102.5.4",
+      "ruleId": "en.iupac2013.p-102.5.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1008,
+        1009,
+        1010
+      ],
+      "rawExtractedPdfPages": [
+        1008,
+        1009,
+        1010
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-102.5.5",
+      "ruleId": "en.iupac2013.p-102.5.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1010,
+        1011
+      ],
+      "rawExtractedPdfPages": [
+        1010,
+        1011
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.5.6.1",
+      "ruleId": "en.iupac2013.p-102.5.6.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1011,
+        1012,
+        1013
+      ],
+      "rawExtractedPdfPages": [
+        1011,
+        1012,
+        1013
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-102.5.6.2",
+      "ruleId": "en.iupac2013.p-102.5.6.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1013
+      ],
+      "rawExtractedPdfPages": [
+        1013
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-102.5.6.3",
+      "ruleId": "en.iupac2013.p-102.5.6.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1013,
+        1014,
+        1015
+      ],
+      "rawExtractedPdfPages": [
+        1013,
+        1014,
+        1015
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.5.6.4",
+      "ruleId": "en.iupac2013.p-102.5.6.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1015,
+        1016
+      ],
+      "rawExtractedPdfPages": [
+        1015,
+        1016
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.5.6.5",
+      "ruleId": "en.iupac2013.p-102.5.6.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1016,
+        1017,
+        1018
+      ],
+      "rawExtractedPdfPages": [
+        1016,
+        1017,
+        1018
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.5.6.6",
+      "ruleId": "en.iupac2013.p-102.5.6.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025
+      ],
+      "rawExtractedPdfPages": [
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-102.5.6.7",
+      "ruleId": "en.iupac2013.p-102.5.6.7",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1025
+      ],
+      "rawExtractedPdfPages": [
+        1025
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-102.6.1",
+      "ruleId": "en.iupac2013.p-102.6.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1025
+      ],
+      "rawExtractedPdfPages": [
+        1025
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.6.2",
+      "ruleId": "en.iupac2013.p-102.6.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1028,
+        1029
+      ],
+      "rawExtractedPdfPages": [
+        1028,
+        1029
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.7.1",
+      "ruleId": "en.iupac2013.p-102.7.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1029,
+        1030
+      ],
+      "rawExtractedPdfPages": [
+        1029,
+        1030
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-102.7.2",
+      "ruleId": "en.iupac2013.p-102.7.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1030,
+        1031
+      ],
+      "rawExtractedPdfPages": [
+        1030,
+        1031
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.0",
+      "ruleId": "en.iupac2013.p-103.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1031
+      ],
+      "rawExtractedPdfPages": [
+        1031
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.1.1.1",
+      "ruleId": "en.iupac2013.p-103.1.1.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1031,
+        1032,
+        1033
+      ],
+      "rawExtractedPdfPages": [
+        1031,
+        1032,
+        1033
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.1.1.2",
+      "ruleId": "en.iupac2013.p-103.1.1.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1033,
+        1034
+      ],
+      "rawExtractedPdfPages": [
+        1033,
+        1034
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5"
+    },
+    {
+      "section": "P-103.1.1.3",
+      "ruleId": "en.iupac2013.p-103.1.1.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1034
+      ],
+      "rawExtractedPdfPages": [
+        1034
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.1.2",
+      "ruleId": "en.iupac2013.p-103.1.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1034,
+        1035
+      ],
+      "rawExtractedPdfPages": [
+        1034,
+        1035
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.1.3",
+      "ruleId": "en.iupac2013.p-103.1.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1035,
+        1036,
+        1037
+      ],
+      "rawExtractedPdfPages": [
+        1035,
+        1036,
+        1037
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-103.2.1",
+      "ruleId": "en.iupac2013.p-103.2.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1037,
+        1038
+      ],
+      "rawExtractedPdfPages": [
+        1037,
+        1038
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-103.2.2",
+      "ruleId": "en.iupac2013.p-103.2.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1038,
+        1039
+      ],
+      "rawExtractedPdfPages": [
+        1038,
+        1039
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.2.3",
+      "ruleId": "en.iupac2013.p-103.2.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1039,
+        1040
+      ],
+      "rawExtractedPdfPages": [
+        1039,
+        1040
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.2.4",
+      "ruleId": "en.iupac2013.p-103.2.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1040,
+        1041
+      ],
+      "rawExtractedPdfPages": [
+        1040,
+        1041
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.2.5",
+      "ruleId": "en.iupac2013.p-103.2.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1041,
+        1042
+      ],
+      "rawExtractedPdfPages": [
+        1041,
+        1042
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-103.2.6",
+      "ruleId": "en.iupac2013.p-103.2.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1042
+      ],
+      "rawExtractedPdfPages": [
+        1042
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.2.7",
+      "ruleId": "en.iupac2013.p-103.2.7",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1042,
+        1043
+      ],
+      "rawExtractedPdfPages": [
+        1042,
+        1043
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-103.2.8",
+      "ruleId": "en.iupac2013.p-103.2.8",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1043
+      ],
+      "rawExtractedPdfPages": [
+        1043
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4"
+    },
+    {
+      "section": "P-103.3.1",
+      "ruleId": "en.iupac2013.p-103.3.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1044
+      ],
+      "rawExtractedPdfPages": [
+        1044
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.3.2",
+      "ruleId": "en.iupac2013.p-103.3.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1044
+      ],
+      "rawExtractedPdfPages": [
+        1044
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.3.3",
+      "ruleId": "en.iupac2013.p-103.3.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1044
+      ],
+      "rawExtractedPdfPages": [
+        1044
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.3.4",
+      "ruleId": "en.iupac2013.p-103.3.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1044
+      ],
+      "rawExtractedPdfPages": [
+        1044
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5"
+    },
+    {
+      "section": "P-103.3.5.1",
+      "ruleId": "en.iupac2013.p-103.3.5.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1045,
+        1046
+      ],
+      "rawExtractedPdfPages": [
+        1045,
+        1046
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.3.5.2",
+      "ruleId": "en.iupac2013.p-103.3.5.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1046,
+        1047
+      ],
+      "rawExtractedPdfPages": [
+        1046,
+        1047
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.3.5.3",
+      "ruleId": "en.iupac2013.p-103.3.5.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1047
+      ],
+      "rawExtractedPdfPages": [
+        1047
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-103.3.5.4",
+      "ruleId": "en.iupac2013.p-103.3.5.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1047,
+        1048
+      ],
+      "rawExtractedPdfPages": [
+        1047,
+        1048
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=5"
+    },
+    {
+      "section": "P-103.3.6",
+      "ruleId": "en.iupac2013.p-103.3.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1048
+      ],
+      "rawExtractedPdfPages": [
+        1048
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-104.0",
+      "ruleId": "en.iupac2013.p-104.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1048
+      ],
+      "rawExtractedPdfPages": [
+        1048
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-104.1",
+      "ruleId": "en.iupac2013.p-104.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1048
+      ],
+      "rawExtractedPdfPages": [
+        1048
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-104.2.1",
+      "ruleId": "en.iupac2013.p-104.2.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1048,
+        1049,
+        1050
+      ],
+      "rawExtractedPdfPages": [
+        1048,
+        1049,
+        1050
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-104.2.2",
+      "ruleId": "en.iupac2013.p-104.2.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1050,
+        1051
+      ],
+      "rawExtractedPdfPages": [
+        1050,
+        1051
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-104.2.3",
+      "ruleId": "en.iupac2013.p-104.2.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1050,
+        1051
+      ],
+      "rawExtractedPdfPages": [
+        1050,
+        1051
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-104.3.1",
+      "ruleId": "en.iupac2013.p-104.3.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1051,
+        1052
+      ],
+      "rawExtractedPdfPages": [
+        1051,
+        1052
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-104.3.2",
+      "ruleId": "en.iupac2013.p-104.3.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1052
+      ],
+      "rawExtractedPdfPages": [
+        1052
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-105.0",
+      "ruleId": "en.iupac2013.p-105.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1052
+      ],
+      "rawExtractedPdfPages": [
+        1052
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-105.1",
+      "ruleId": "en.iupac2013.p-105.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1052,
+        1053,
+        1054
+      ],
+      "rawExtractedPdfPages": [
+        1052,
+        1053,
+        1054
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-105.2.1",
+      "ruleId": "en.iupac2013.p-105.2.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1054,
+        1055,
+        1056
+      ],
+      "rawExtractedPdfPages": [
+        1054,
+        1055,
+        1056
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-id-fallback"
+    },
+    {
+      "section": "P-105.2.2",
+      "ruleId": "en.iupac2013.p-105.2.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1055,
+        1056
+      ],
+      "rawExtractedPdfPages": [
+        1055,
+        1056
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-match;context-fallback"
+    },
+    {
+      "section": "P-106.0",
+      "ruleId": "en.iupac2013.p-106.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1056
+      ],
+      "rawExtractedPdfPages": [
+        1056
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-106.1",
+      "ruleId": "en.iupac2013.p-106.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1056,
+        1057,
+        1058
+      ],
+      "rawExtractedPdfPages": [
+        1056,
+        1057,
+        1058
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-106.2",
+      "ruleId": "en.iupac2013.p-106.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1058
+      ],
+      "rawExtractedPdfPages": [
+        1058
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-106.3.1",
+      "ruleId": "en.iupac2013.p-106.3.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1058,
+        1059
+      ],
+      "rawExtractedPdfPages": [
+        1058,
+        1059
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-106.3.2",
+      "ruleId": "en.iupac2013.p-106.3.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1059,
+        1060
+      ],
+      "rawExtractedPdfPages": [
+        1059,
+        1060
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-106.3.3",
+      "ruleId": "en.iupac2013.p-106.3.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1060
+      ],
+      "rawExtractedPdfPages": [
+        1060
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-106.3.4",
+      "ruleId": "en.iupac2013.p-106.3.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1060,
+        1061
+      ],
+      "rawExtractedPdfPages": [
+        1060,
+        1061
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-106.3.5",
+      "ruleId": "en.iupac2013.p-106.3.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1061
+      ],
+      "rawExtractedPdfPages": [
+        1061
+      ],
+      "extractionReviewStatus": "pdf-text-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-rule-doc-tail.json",
+      "boundaryConfidence": "heading-id-fallback;context-fallback"
+    },
+    {
+      "section": "P-107.0",
+      "ruleId": "en.iupac2013.p-107.0",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1061,
+        1062
+      ],
+      "rawExtractedPdfPages": [
+        1061,
+        1062
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-107.1",
+      "ruleId": "en.iupac2013.p-107.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1062
+      ],
+      "rawExtractedPdfPages": [
+        1062
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-107.2",
+      "ruleId": "en.iupac2013.p-107.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1062
+      ],
+      "rawExtractedPdfPages": [
+        1062
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
+    },
+    {
+      "section": "P-107.3.1",
+      "ruleId": "en.iupac2013.p-107.3.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1062,
+        1063
+      ],
+      "rawExtractedPdfPages": [
+        1062,
+        1063
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.3.2",
+      "ruleId": "en.iupac2013.p-107.3.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1063
+      ],
+      "rawExtractedPdfPages": [
+        1063
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3"
+    },
+    {
+      "section": "P-107.3.3",
+      "ruleId": "en.iupac2013.p-107.3.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1063
+      ],
+      "rawExtractedPdfPages": [
+        1063
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.3.4",
+      "ruleId": "en.iupac2013.p-107.3.4",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1063,
+        1064
+      ],
+      "rawExtractedPdfPages": [
+        1063,
+        1064
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.3.5",
+      "ruleId": "en.iupac2013.p-107.3.5",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1064
+      ],
+      "rawExtractedPdfPages": [
+        1064
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.3.6",
+      "ruleId": "en.iupac2013.p-107.3.6",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1064
+      ],
+      "rawExtractedPdfPages": [
+        1064
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.4.1",
+      "ruleId": "en.iupac2013.p-107.4.1",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1064,
+        1065
+      ],
+      "rawExtractedPdfPages": [
+        1064,
+        1065
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.4.2",
+      "ruleId": "en.iupac2013.p-107.4.2",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1065
+      ],
+      "rawExtractedPdfPages": [
+        1065
+      ],
+      "extractionReviewStatus": "raw-auto",
+      "sourceReviewBatch": null,
+      "sourceReviewPath": null,
+      "boundaryConfidence": "heading-match"
+    },
+    {
+      "section": "P-107.4.3",
+      "ruleId": "en.iupac2013.p-107.4.3",
+      "ruleDbStatus": "evidence-v2",
+      "reviewedPdfPages": [
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074
+      ],
+      "rawExtractedPdfPages": [
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074
+      ],
+      "extractionReviewStatus": "auto-verified",
+      "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
+      "sourceReviewPath": "coverage/audits/pdf-extraction-review-2026-07-22-manifest-bulk.json",
+      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2"
     }
   ]
 }
