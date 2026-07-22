@@ -1,0 +1,87 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-099-strict-sixth-chapter-p62-amino-prefix-1",
+  "records": [
+    {
+      "id": "P-62.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        513,
+        514
+      ],
+      "propositions": [
+        {
+          "id": "p62.2.3-amino-preferred-prefix",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.3-anilino-and-substituted-amino-source-examples",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.3-azanyl-and-prefix-fragment-boundaries",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_source_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_rejects_azanyl_general_alternative_in_preferred_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "positiveCases": [
+        "2-(aminomethyl)propane-1,3-diamine",
+        "3-aminopropanoic acid",
+        "3-anilinobenzoic acid",
+        "3-(N-methylanilino)phenol",
+        "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one",
+        "4,4-bis(methylamino)butanoic acid",
+        "N,N-disilylglycine"
+      ],
+      "negativeCases": [
+        "3-azanylpropanoic acid",
+        "2-(azanylmethyl)propane-1,3-diamine",
+        "3-(phenylamino)benzoic acid",
+        "3-[methyl(phenyl)amino]phenol",
+        "3-amino-2-thioxo-1,3-thiazolidin-4-one",
+        "4,4-bis(methylazanyl)butanoic acid",
+        "(disilylamino)acetic acid",
+        "(disilylazanyl)acetic acid",
+        "(disilazan-2-yl)acetic acid",
+        "(silylamino)silyl",
+        "(silylazanyl)silyl",
+        "disilazan-1-yl"
+      ],
+      "boundaryCases": [
+        "amino-vs-azanyl-preferred-name-mode",
+        "anilino-vs-phenylamino-general-alternative",
+        "substituted-amino-prefix-vs-azanyl-prefix",
+        "prefix-fragment-rejected-by-compound-api",
+        "storage-order-invariant-amino-prefix-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

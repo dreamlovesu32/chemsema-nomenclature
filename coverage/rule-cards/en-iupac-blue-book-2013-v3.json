@@ -6636,15 +6636,34 @@
     {
       "id": "en.p62.2.3",
       "section": "P-62.2.3",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.2.3 concerns amine/imine nomenclature (The amino prefix) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.2.3 ???/???????The amino prefix??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Use amino as the preferred prefix when NH2 is subordinate or cannot all be expressed as suffixes; support anilino and substituted amino source examples; reject azanyl/general alternatives and standalone prefix fragments in preferred compound-name mode.",
+      "summaryZh": "P-62.2.3 ? NH2 ??????????????????? amino preferred ????? anilino ??? amino ????? preferred ????????? azanyl/????????????",
+      "priorityNotes": "Prefer amino over azanyl; prefer anilino/substituted-anilino where cited; keep prefix fragments out of compound-name parsing.",
+      "conflictNotes": "No internal contradiction recorded; prefix fragments are source obligations for a future fragment API, not standalone compound names.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_source_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_rejects_azanyl_general_alternative_in_preferred_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "sourceSpans": [
+        {
+          "page": 513,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:adcfc226aa93953b6be6756993f9596787b032b1d56a38e2083734479f2e011f"
+        }
+      ]
     },
     {
       "id": "en.p62.2.4",

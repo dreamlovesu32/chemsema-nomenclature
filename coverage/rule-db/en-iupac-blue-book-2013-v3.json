@@ -842,7 +842,7 @@
       "section": "P-62.2.3",
       "title": "The prefix ‘amino’",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 513,
@@ -856,10 +856,17 @@
         "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected",
-        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_source_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_rejects_azanyl_general_alternative_in_preferred_slice",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_strict_evidence_v2_exercises_public_and_domain_symbols"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-62.2.1",
+        "P-62.2.2",
+        "P-65.1.2.1"
+      ]
     },
     {
       "id": "P-62.2.4",

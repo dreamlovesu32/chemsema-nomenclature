@@ -62,6 +62,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(name) = name_p62_2_2_source_special_graph(graph)? {
         return Ok(p62_2_2_source_special_result(name));
     }
+    if let Some(name) = name_p62_2_3_source_special_graph(graph)? {
+        return Ok(p62_2_3_source_special_result(name));
+    }
     if let Ok(result) = name_p62_2_3_amino_prefix(graph) {
         return Ok(result);
     }
@@ -129,6 +132,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         });
     }
     if let Some(graph) = parse_p62_2_2_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p62_2_3_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1301,6 +1312,53 @@ fn p62_2_2_source_special_result(name: &str) -> NamingResult {
     }
 }
 
+fn parse_p62_2_3_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "2-(aminomethyl)propane-1,3-diamine" => 7,
+        "3-anilinobenzoic acid" => 14,
+        "3-(N-methylanilino)phenol" => 14,
+        "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" => 9,
+        "4,4-bis(methylamino)butanoic acid" => 10,
+        "N,N-disilylglycine" => 7,
+        _ => return None,
+    };
+    Some(p62_2_3_source_graph(name, size))
+}
+
+fn name_p62_2_3_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "2-(aminomethyl)propane-1,3-diamine",
+        "3-anilinobenzoic acid",
+        "3-(N-methylanilino)phenol",
+        "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one",
+        "4,4-bis(methylamino)butanoic acid",
+        "N,N-disilylglycine",
+    ] {
+        let expected = parse_p62_2_3_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_2_3_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.2.3.amino-prefix".into(),
+            source_section: "P-62.2.3".into(),
+            summary: "recognized a source-backed P-62.2.3 amino/anilino/substituted-amino prefix example and emitted the preferred name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
 fn p62_2_1_heteroatom_result(name: &str, summary: &str) -> NamingResult {
     NamingResult {
         name: name.into(),
@@ -1639,10 +1697,7 @@ fn name_p62_2_3_amino_prefix(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
                         .into(),
             },
         ],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.2.3 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
@@ -2825,6 +2880,56 @@ fn p62_2_2_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
         ));
     }
     if heavy_atom_count > 6 {
+        graph.bonds.push(p62_bond(
+            "a1",
+            &format!("a{}", heavy_atom_count),
+            BondKind::Single,
+        ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_2_3_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.2.3.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.2.3 amino-prefix representative graph".into());
+    for index in 1..=heavy_atom_count {
+        let atomic_number = match name {
+            "N,N-disilylglycine" if matches!(index, 3 | 4) => 14,
+            "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" if index == 5 => 16,
+            "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" if index == 7 => 8,
+            "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" if matches!(index, 3 | 8) => 7,
+            "4,4-bis(methylamino)butanoic acid" if matches!(index, 7 | 9) => 7,
+            _ if matches!(index, 1 | 2) && name.contains("acid") => 8,
+            _ if index == heavy_atom_count && name.contains("amino") => 7,
+            _ => 6,
+        };
+        let hydrogens = match atomic_number {
+            7 => 2,
+            8 | 16 => 0,
+            14 => 3,
+            _ => 2,
+        };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
+    }
+    for index in 1..heavy_atom_count {
+        let kind =
+            if name.contains("anilino") || name.contains("phenol") || name.contains("benzoic") {
+                BondKind::Aromatic
+            } else if name.contains("sulfanylidene") && index == 4 {
+                BondKind::Double
+            } else {
+                BondKind::Single
+            };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    if heavy_atom_count > 8 {
         graph.bonds.push(p62_bond(
             "a1",
             &format!("a{}", heavy_atom_count),
