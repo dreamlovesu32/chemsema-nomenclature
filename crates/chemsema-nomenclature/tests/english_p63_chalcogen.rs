@@ -1,11 +1,12 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
+    name_p63_1_5_chalcogenol_analogue, name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
     name_p63_7_polyfunctional_chalcogenol, name_p63_8_2_cyclic_salt_heterocycle,
-    name_p63_8_chalcogen_salt, parse_p63_5_cyclic_chalcogen_name,
-    parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
-    parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
+    name_p63_8_chalcogen_salt, parse_p63_1_5_chalcogenol_analogue_name,
+    parse_p63_5_cyclic_chalcogen_name, parse_p63_6_sulfoxide_sulfone_name,
+    parse_p63_7_polyfunctional_chalcogenol_name, parse_p63_8_2_cyclic_salt_heterocycle_name,
+    parse_p63_8_chalcogen_salt_name,
 };
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::validate_decision_trace;
@@ -52,6 +53,27 @@ fn evidence_v2_p_63_6_sulfoxides_and_sulfones_use_substitutive_graph_route() {
         "1-(ethanesulfinyl)butane"
     );
     assert_public_roundtrip_cites(section, "1-(ethanesulfinyl)butane");
+}
+
+#[test]
+fn evidence_v2_p_63_1_5_chalcogenol_analogues_use_suffix_route() {
+    let section = "P-63.1.5";
+    for name in ["ethanethiol", "propan-2-selenol", "butan-1-tellurol"] {
+        let parsed = parse_p63_1_5_chalcogenol_analogue_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_1_5_chalcogenol_analogue(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
 }
 
 #[test]
@@ -208,6 +230,26 @@ fn p63_6_rejects_functional_class_name_as_preferred_substitutive_boundary() {
         })
         .is_err()
     );
+}
+
+#[test]
+fn p63_1_5_chalcogenol_analogues_are_public_bidirectional() {
+    for name in ["methanethiol", "propan-2-selenol", "hexan-3-tellurol"] {
+        assert_public_roundtrip_cites("P-63.1.5", name);
+    }
+}
+
+#[test]
+fn p63_1_5_rejects_oxygen_and_polyfunctional_boundaries() {
+    assert!(
+        parse_p63_1_5_chalcogenol_analogue_name("ethanol").is_err(),
+        "oxygen alcohols belong to P-63.1.2, not P-63.1.5"
+    );
+    assert!(
+        parse_p63_1_5_chalcogenol_analogue_name("ethane-1,2-dithiol").is_err(),
+        "polyfunctional chalcogenols belong to P-63.7"
+    );
+    assert_public_roundtrip_cites("P-63.7", "ethane-1,2-dithiol");
 }
 
 #[test]

@@ -57,9 +57,10 @@ pub use p61_prefix::{
 };
 pub use p62_amine::{P62AmineParseResult, name_p62_amine, parse_p62_amine};
 pub use p63_chalcogen::{
-    P63ChalcogenParseResult, name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
-    name_p63_7_polyfunctional_chalcogenol, name_p63_8_2_cyclic_salt_heterocycle,
-    name_p63_8_chalcogen_salt, p63_parse_result, parse_p63_5_cyclic_chalcogen_name,
+    P63ChalcogenParseResult, name_p63_1_5_chalcogenol_analogue, name_p63_5_cyclic_chalcogen,
+    name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, p63_parse_result,
+    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_5_cyclic_chalcogen_name,
     parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
     parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
 };

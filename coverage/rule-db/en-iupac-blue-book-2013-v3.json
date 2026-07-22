@@ -926,7 +926,7 @@
       "section": "P-63.1.5",
       "title": "Sulfur, selenium and tellurium analogues of hydroxy compounds",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 123,
@@ -935,9 +935,17 @@
           "textHash": "sha256:34f1dc652baf98da8e2894f2014af93d5ee8fd4ac1d4d97f089ac6f1c02a947a"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_1_5_chalcogenol_analogue_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_1_5_chalcogenol_analogue"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_1_5_chalcogenol_analogues_are_public_bidirectional"
+      ],
+      "dependencies": [
+        "P-63.1.2",
+        "P-63.7"
+      ]
     },
     {
       "id": "P-63.2.1",
@@ -10279,6 +10287,20 @@
         "public-structure-to-name",
         "graph-order-invariant",
         "adjacent-rule-negative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_1_5_chalcogenol_analogues_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.1.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "monofunctional-chalcogen-analogue-route",
+        "oxygen-and-polyfunctional-boundaries"
       ]
     },
     {

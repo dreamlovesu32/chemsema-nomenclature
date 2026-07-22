@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 948,
-    "pendingRevalidationClaims": 25,
+    "pendingRevalidationClaims": 24,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -7546,18 +7546,17 @@
     },
     {
       "id": "P-63.1.5",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
         398
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.1.5",
       "ruleCardIds": [
-        "en.p63.1.5"
+        "en.iupac2013.p-63.1.5"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.1.5 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "overclaim-resolved",
+      "priorityProfile": "p63-monofunctional-chalcogenol-analogue-route"
     },
     {
       "id": "P-63.2.1",

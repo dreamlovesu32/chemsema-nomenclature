@@ -1,0 +1,47 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-075-strict-sixth-chapter-p63-analogue-1",
+  "records": [
+    {
+      "id": "P-63.1.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        398
+      ],
+      "propositions": [
+        {
+          "id": "p_63_1_5.chalcogenol-analogue-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_1_5_chalcogenol_analogue_name",
+            "name_p63_1_5_chalcogenol_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_1_5_chalcogenol_analogue_name",
+        "name_p63_1_5_chalcogenol_analogue"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_5_chalcogenol_analogues_use_suffix_route"
+      ],
+      "positiveCases": [
+        "p-63.1.5-public-graph-name-roundtrip-for-s-se-te-monofunctional-suffixes"
+      ],
+      "negativeCases": [
+        "p-63.1.5-oxygen-alcohol-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.1.5-polyfunctional-chalcogenol-routes-to-p-63.7",
+        "p-63.1.5-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

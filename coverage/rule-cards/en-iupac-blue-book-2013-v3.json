@@ -6713,17 +6713,17 @@
       "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.p63.1.5",
+      "id": "en.iupac2013.p-63.1.5",
       "section": "P-63.1.5",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.1.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryEn": "Neutral acyclic sulfur, selenium, and tellurium alcohol analogues are generated and parsed as thiol, selenol, and tellurol suffix names through P-63.1.5 graph/name APIs.",
       "summaryZh": "P-63.1.5 ??????????????????????? ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "priorityNotes": "Oxygen alcohols route to P-63.1.2; polyfunctional chalcogenols route to P-63.7; monofunctional S/Se/Te analogues stay in P-63.1.5.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests and explicit oxygen/polyfunctional boundary tests."
     },
     {
       "id": "en.p63.2.1",

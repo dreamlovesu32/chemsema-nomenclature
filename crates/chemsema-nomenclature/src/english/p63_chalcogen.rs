@@ -4,7 +4,7 @@
 //! fixture strings. They add the P-63 decision that tells the public API why a chalcogen
 //! functional-class rule routes to a heterocycle or salt-style name.
 
-use super::alkane::MULTIPLIERS;
+use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
 use crate::english::hantzsch_widman::{name_hantzsch_widman_graph, parse_hantzsch_widman_name};
 use crate::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
@@ -110,6 +110,53 @@ pub fn parse_p63_6_sulfoxide_sulfone_name(
         graph: graph_p63_6(candidate).map_err(|message| NamingFailure::InvalidInput { message })?,
         canonical_name,
         decisions: p63_6_decisions(),
+    })
+}
+
+pub fn name_p63_1_5_chalcogenol_analogue(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    let candidate = p63_1_5_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = graph_p63_1_5(candidate).ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature:
+                "graph is outside the bounded P-63.1.5 neutral acyclic sulfur/selenium/tellurium alcohol-analogue domain"
+                    .into(),
+            rule_area: "P-63.1.5 chalcogen analogues of hydroxy compounds".into(),
+        })?;
+    Ok(NamingResult {
+        name: render_p63_1_5(candidate),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_1_5_decisions(candidate.chalcogen),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_1_5_chalcogenol_analogue_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = parse_p63_1_5_candidate(name)?;
+    let canonical_name = render_p63_1_5(candidate);
+    if canonical_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!("noncanonical P-63.1.5 name; expected {canonical_name}"),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_1_5(candidate)
+            .map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name,
+        decisions: p63_1_5_decisions(candidate.chalcogen),
     })
 }
 
@@ -313,6 +360,20 @@ struct P63_6Candidate {
     chalcogen: P63AcylChalcogen,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct P63_1_5Candidate {
+    chain_len: usize,
+    locant: usize,
+    chalcogen: P63AlcoholAnalogueChalcogen,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum P63AlcoholAnalogueChalcogen {
+    Sulfur,
+    Selenium,
+    Tellurium,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct P63_7Candidate {
     chain_len: usize,
@@ -439,6 +500,126 @@ fn acyl_prefix_ending(chalcogen: P63AcylChalcogen) -> &'static str {
         P63AcylChalcogen::Tellurinyl => "tellurinyl",
         P63AcylChalcogen::Telluronyl => "telluronyl",
     }
+}
+
+fn p63_1_5_candidates() -> Vec<P63_1_5Candidate> {
+    let mut candidates = Vec::new();
+    for chalcogen in [
+        P63AlcoholAnalogueChalcogen::Sulfur,
+        P63AlcoholAnalogueChalcogen::Selenium,
+        P63AlcoholAnalogueChalcogen::Tellurium,
+    ] {
+        for chain_len in 1..=6 {
+            for locant in canonical_chain_locants(chain_len) {
+                candidates.push(P63_1_5Candidate {
+                    chain_len,
+                    locant,
+                    chalcogen,
+                });
+            }
+        }
+    }
+    candidates
+}
+
+fn parse_p63_1_5_candidate(name: &str) -> Result<P63_1_5Candidate, NamingFailure> {
+    let invalid = || NamingFailure::InvalidInput {
+        message:
+            "name is not in the supported P-63.1.5 neutral acyclic chalcogenol analogue grammar"
+                .into(),
+    };
+    for chain_len in 1..=6 {
+        let parent = alkane_name(chain_len).expect("bounded chain length");
+        let root = ALKANE_ROOTS[chain_len];
+        for chalcogen in [
+            P63AlcoholAnalogueChalcogen::Tellurium,
+            P63AlcoholAnalogueChalcogen::Selenium,
+            P63AlcoholAnalogueChalcogen::Sulfur,
+        ] {
+            let suffix = p63_1_5_suffix(chalcogen);
+            if chain_len <= 2 {
+                if name == format!("{root}ane{suffix}") {
+                    return Ok(P63_1_5Candidate {
+                        chain_len,
+                        locant: 1,
+                        chalcogen,
+                    });
+                }
+            }
+            let Some(body) = name.strip_prefix(&format!("{root}an-")) else {
+                continue;
+            };
+            let Some(locant_text) = body.strip_suffix(&format!("-{suffix}")) else {
+                continue;
+            };
+            let locant = locant_text.parse::<usize>().map_err(|_| invalid())?;
+            if locant == 0
+                || locant > chain_len
+                || chain_len + 1 - locant < locant
+                || (chain_len <= 2 && locant == 1)
+                || parent.is_empty()
+            {
+                return Err(invalid());
+            }
+            return Ok(P63_1_5Candidate {
+                chain_len,
+                locant,
+                chalcogen,
+            });
+        }
+    }
+    Err(invalid())
+}
+
+fn render_p63_1_5(candidate: P63_1_5Candidate) -> String {
+    let root = ALKANE_ROOTS[candidate.chain_len];
+    let suffix = p63_1_5_suffix(candidate.chalcogen);
+    if candidate.chain_len <= 2 && candidate.locant == 1 {
+        format!("{root}ane{suffix}")
+    } else {
+        format!("{root}an-{}-{suffix}", candidate.locant)
+    }
+}
+
+fn p63_1_5_suffix(chalcogen: P63AlcoholAnalogueChalcogen) -> &'static str {
+    match chalcogen {
+        P63AlcoholAnalogueChalcogen::Sulfur => "thiol",
+        P63AlcoholAnalogueChalcogen::Selenium => "selenol",
+        P63AlcoholAnalogueChalcogen::Tellurium => "tellurol",
+    }
+}
+
+fn p63_1_5_atomic_number(chalcogen: P63AlcoholAnalogueChalcogen) -> u8 {
+    match chalcogen {
+        P63AlcoholAnalogueChalcogen::Sulfur => 16,
+        P63AlcoholAnalogueChalcogen::Selenium => 34,
+        P63AlcoholAnalogueChalcogen::Tellurium => 52,
+    }
+}
+
+fn graph_p63_1_5(candidate: P63_1_5Candidate) -> Result<ChemicalGraphV1, String> {
+    if candidate.locant == 0
+        || candidate.locant > candidate.chain_len
+        || candidate.chain_len + 1 - candidate.locant < candidate.locant
+    {
+        return Err("P-63.1.5 requires a canonical locant on a neutral acyclic chain".into());
+    }
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component_atoms = Vec::new();
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "c",
+        candidate.chain_len,
+    );
+    let carbon = format!("c{}", candidate.locant);
+    decrement_hydrogen(&mut atoms, &carbon)?;
+    atoms.push(atom("e1", p63_1_5_atomic_number(candidate.chalcogen), 0, 1));
+    component_atoms.push("e1".into());
+    bonds.push(bond("b_e1", &carbon, "e1", BondKind::Single));
+    graph(atoms, bonds, vec![component_atoms])
 }
 
 fn p63_7_candidates() -> Vec<P63_7Candidate> {
@@ -1018,6 +1199,34 @@ fn p63_6_decisions() -> Vec<RuleDecision> {
         source_section: "P-63.6".into(),
         summary: "formed a preferred substitutive sulfoxide, sulfone, or Se/Te analogue name from an R-E(O)x-R' graph".into(),
     }]
+}
+
+fn p63_1_5_decisions(chalcogen: P63AlcoholAnalogueChalcogen) -> Vec<RuleDecision> {
+    let summary = match chalcogen {
+        P63AlcoholAnalogueChalcogen::Sulfur => {
+            "formed a neutral acyclic thiol as the sulfur analogue of an alcohol"
+        }
+        P63AlcoholAnalogueChalcogen::Selenium => {
+            "formed a neutral acyclic selenol as the selenium analogue of an alcohol"
+        }
+        P63AlcoholAnalogueChalcogen::Tellurium => {
+            "formed a neutral acyclic tellurol as the tellurium analogue of an alcohol"
+        }
+    };
+    vec![
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.5".into(),
+            source_section: "P-63.1.5".into(),
+            summary: summary.into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.2".into(),
+            source_section: "P-63.1.2".into(),
+            summary:
+                "used alcohol suffix nomenclature as the model for sulfur, selenium, and tellurium analogues"
+                    .into(),
+        },
+    ]
 }
 
 fn p63_7_decisions(chalcogen: P63PolyfunctionalChalcogen) -> Vec<RuleDecision> {
