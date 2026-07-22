@@ -99,9 +99,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -111,20 +111,21 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested-partial",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         495
       ],
       "evidenceRecordFile": null,
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_0_constructed_representatives_activate_prefix_only_scope"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
@@ -141,9 +142,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -153,13 +154,13 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested-partial",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         495,
@@ -167,7 +168,8 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_1_source_and_constructed_representatives_activate_methodology"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
@@ -990,9 +992,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -1002,20 +1004,21 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested-partial",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         508
       ],
       "evidenceRecordFile": null,
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_0_constructed_representatives_activate_scope_rationalization"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
@@ -1032,9 +1035,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -1044,13 +1047,13 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested-partial",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         508,
@@ -1058,7 +1061,8 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_1_constructed_representatives_activate_amine_imine_methodology"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [

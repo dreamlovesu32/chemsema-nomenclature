@@ -21,6 +21,7 @@ mod p61_parent_selection;
 mod p61_prefix;
 mod p62_amine;
 mod p63_chalcogen;
+mod p6_methodology;
 pub mod parent_graph;
 pub mod parent_hydrides;
 mod parser;
@@ -51,6 +52,11 @@ pub use halogen::{
 pub use isotope::{
     IsotopicNameParseResult, P8IsotopeRuleAnalysis, P8IsotopeSectionRule, name_isotopic_compound,
     p8_isotope_rule_analysis, p8_isotope_rule_for_section, parse_isotopic_name,
+};
+pub use p6_methodology::{
+    P610PrefixOnlyScope, P611GeneralMethodology, P620AmineImineScope, P621AmineImineMethodology,
+    p61_0_prefix_only_scope, p61_1_general_methodology, p62_0_amine_imine_scope,
+    p62_1_amine_imine_methodology,
 };
 pub use p61_aci_nitro::{
     P6153AciNitroParseResult, name_p61_5_3_aci_nitro, parse_p61_5_3_aci_nitro,

@@ -156,6 +156,12 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.3.2",
         RuleDirection::Both,
     ),
+    rule("en.iupac2013.p61.0.scope", "P-61.0", RuleDirection::Both),
+    rule(
+        "en.iupac2013.p61.1.general-methodology",
+        "P-61.1",
+        RuleDirection::Both,
+    ),
     rule(
         "en.iupac2013.p61.2.1.acyclic-parent-selection",
         "P-61.2.1",
@@ -212,6 +218,12 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     rule(
         "en.iupac2013.p61.10.formonitrile-oxide",
         "P-61.10",
+        RuleDirection::Both,
+    ),
+    rule("en.iupac2013.p62.0.scope", "P-62.0", RuleDirection::Both),
+    rule(
+        "en.iupac2013.p62.1.general-methodology",
+        "P-62.1",
         RuleDirection::Both,
     ),
     rule(

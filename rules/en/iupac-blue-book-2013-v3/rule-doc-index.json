@@ -5,9 +5,9 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "draft-from-raw": 239,
+    "draft-from-raw": 235,
     "draft-from-reviewed-source": 36,
-    "public-tested-partial": 20,
+    "public-tested-partial": 24,
     "strict-verified": 7,
     "strict-verified-existing-card": 796
   },
@@ -11314,44 +11314,46 @@
       "title": "Introduction",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.0.md",
       "pdfPages": [
         495
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 5,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 5,
       "rawExtractedPdfPages": [
         495
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 2
+      "candidateHeadingCount": 2,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.1",
       "title": "General Methodology",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.1.md",
       "pdfPages": [
         495,
         496
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 5,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 5,
       "rawExtractedPdfPages": [
         495,
         496
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 2
+      "candidateHeadingCount": 2,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.2.1",
@@ -11781,44 +11783,46 @@
       "title": "Introduction",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.0.md",
       "pdfPages": [
         508
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2",
-      "exampleCandidates": 4,
-      "resolvedStructureCandidates": 4,
-      "unresolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 7,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 7,
       "rawExtractedPdfPages": [
         508
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 2
+      "candidateHeadingCount": 2,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-62.1",
       "title": "General Methodology",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.1.md",
       "pdfPages": [
         508,
         509
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3",
-      "exampleCandidates": 4,
-      "resolvedStructureCandidates": 4,
-      "unresolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 6,
+      "resolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 6,
       "rawExtractedPdfPages": [
         508,
         509
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 3
+      "candidateHeadingCount": 3,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-62.2.1",

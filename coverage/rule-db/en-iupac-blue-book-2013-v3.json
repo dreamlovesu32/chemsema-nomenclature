@@ -52,7 +52,7 @@
       "section": "P-61.0",
       "title": "Introduction",
       "ruleKind": "definition",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 495,
@@ -61,11 +61,18 @@
           "textHash": "sha256:585d8562b861b0866a0e6aa01b051b2bdf03be92df157bb2e372992a7bc4f690"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_0_intro_scope_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p61_0_prefix_only_scope"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_0_constructed_representatives_activate_prefix_only_scope"
+      ],
+      "dependencies": [
+        "P-41",
+        "P-63.2",
+        "P-63.3",
+        "P-66.6.5"
+      ]
     },
     {
       "id": "P-61.1",
@@ -74,20 +81,31 @@
       "section": "P-61.1",
       "title": "General Methodology",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 495,
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:569b19ef87b9f62b41fa3df0a8a20809b48eaf4129ea43e1f66f7f2962061e83"
+        },
+        {
+          "page": 496,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:569b19ef87b9f62b41fa3df0a8a20809b48eaf4129ea43e1f66f7f2962061e83"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_1_general_methodology_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p61_1_general_methodology"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p61_1_source_and_constructed_representatives_activate_methodology"
+      ],
+      "dependencies": [
+        "P-14.4",
+        "P-44"
+      ]
     },
     {
       "id": "P-61.2.1",
@@ -642,7 +660,7 @@
       "section": "P-62.0",
       "title": "Introduction",
       "ruleKind": "definition",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 508,
@@ -651,11 +669,16 @@
           "textHash": "sha256:17eee048e0fbc34fe05b71d9fa3d2923bcf965429751d55b4595b067a1a75124"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_0_intro_scope_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_0_amine_imine_scope"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_0_constructed_representatives_activate_scope_rationalization"
+      ],
+      "dependencies": [
+        "P-62.2",
+        "P-62.3"
+      ]
     },
     {
       "id": "P-62.1",
@@ -664,20 +687,32 @@
       "section": "P-62.1",
       "title": "General Methodology",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 508,
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:8b4028adcb296253c6673ffc39187fd71b5f0d522df2c8462e46e9d28aaf8d81"
+        },
+        {
+          "page": 509,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:8b4028adcb296253c6673ffc39187fd71b5f0d522df2c8462e46e9d28aaf8d81"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_1_general_methodology_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_1_amine_imine_methodology"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_1_constructed_representatives_activate_amine_imine_methodology"
+      ],
+      "dependencies": [
+        "P-41",
+        "P-62.2",
+        "P-62.3"
+      ]
     },
     {
       "id": "P-62.2.1",
