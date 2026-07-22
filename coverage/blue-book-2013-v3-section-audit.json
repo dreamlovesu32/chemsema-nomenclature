@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 883,
+    "legacyCompletedClaims": 892,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12655,6 +12655,134 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "nontetrahedral-octahedral"
+    },
+    {
+      "id": "P-93.5.3.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        933,
+        934
+      ],
+      "evidenceRecord": "P-93.5.3.1",
+      "ruleCardIds": [
+        "en.p93.5.3.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-stereogenic-atom"
+    },
+    {
+      "id": "P-93.5.3.5",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        936,
+        937
+      ],
+      "evidenceRecord": "P-93.5.3.5",
+      "ruleCardIds": [
+        "en.p93.5.3.5"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "spiro-axial-chirality"
+    },
+    {
+      "id": "P-93.5.4.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        938
+      ],
+      "evidenceRecord": "P-93.5.4.2",
+      "ruleCardIds": [
+        "en.p93.5.4.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fused-cisoid-transoid"
+    },
+    {
+      "id": "P-93.5.5.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        939
+      ],
+      "evidenceRecord": "P-93.5.5.1",
+      "ruleCardIds": [
+        "en.p93.5.5.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cyclophane-plane"
+    },
+    {
+      "id": "P-93.5.5.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        940
+      ],
+      "evidenceRecord": "P-93.5.5.2",
+      "ruleCardIds": [
+        "en.p93.5.5.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "cyclophane-chirality-center"
+    },
+    {
+      "id": "P-93.5.6.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        942
+      ],
+      "evidenceRecord": "P-93.5.6.2",
+      "ruleCardIds": [
+        "en.p93.5.6.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-inherent-chirality"
+    },
+    {
+      "id": "P-93.5.6.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        943
+      ],
+      "evidenceRecord": "P-93.5.6.3",
+      "ruleCardIds": [
+        "en.p93.5.6.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "fullerene-substitution-chirality"
+    },
+    {
+      "id": "P-93.5.7.1",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        946
+      ],
+      "evidenceRecord": "P-93.5.7.1",
+      "ruleCardIds": [
+        "en.p93.5.7.1"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-axis"
+    },
+    {
+      "id": "P-93.5.7.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        947
+      ],
+      "evidenceRecord": "P-93.5.7.3",
+      "ruleCardIds": [
+        "en.p93.5.7.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "ring-assembly-double-bond"
     },
     {
       "id": "P-94.1",

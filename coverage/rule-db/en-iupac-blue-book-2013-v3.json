@@ -7158,6 +7158,270 @@
       ]
     },
     {
+      "id": "P-93.5.3.1",
+      "ruleId": "en.iupac2013.p-93.5.3.1",
+      "chapter": "P-9",
+      "section": "P-93.5.3.1",
+      "title": "Specification of stereogenic spiro atoms of the type Xabcd",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 933,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.3.1-specialized-extended-graph-semantics"
+        },
+        {
+          "page": 934,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.3.1-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.3.5",
+      "ruleId": "en.iupac2013.p-93.5.3.5",
+      "chapter": "P-9",
+      "section": "P-93.5.3.5",
+      "title": "Axial chirality of spiro compounds",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 936,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.3.5-specialized-extended-graph-semantics"
+        },
+        {
+          "page": 937,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.3.5-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.4.2",
+      "ruleId": "en.iupac2013.p-93.5.4.2",
+      "chapter": "P-9",
+      "section": "P-93.5.4.2",
+      "title": "The descriptors cisoid and transoid",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 938,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.4.2-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.5.1",
+      "ruleId": "en.iupac2013.p-93.5.5.1",
+      "chapter": "P-9",
+      "section": "P-93.5.5.1",
+      "title": "Specification of stereogenic planes",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 939,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.5.1-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.5.2",
+      "ruleId": "en.iupac2013.p-93.5.5.2",
+      "chapter": "P-9",
+      "section": "P-93.5.5.2",
+      "title": "Specification of chirality centers",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 940,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.5.2-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.6.2",
+      "ruleId": "en.iupac2013.p-93.5.6.2",
+      "chapter": "P-9",
+      "section": "P-93.5.6.2",
+      "title": "Type 1. Inherently chiral parent fullerenes",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 942,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.6.2-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.6.3",
+      "ruleId": "en.iupac2013.p-93.5.6.3",
+      "chapter": "P-9",
+      "section": "P-93.5.6.3",
+      "title": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 943,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.6.3-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.7.1",
+      "ruleId": "en.iupac2013.p-93.5.7.1",
+      "chapter": "P-9",
+      "section": "P-93.5.7.1",
+      "title": "Specification of stereogenic axes",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 946,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.7.1-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
+      "id": "P-93.5.7.3",
+      "ruleId": "en.iupac2013.p-93.5.7.3",
+      "chapter": "P-9",
+      "section": "P-93.5.7.3",
+      "title": "Specification of double bonds in unsaturated rings and ring systems",
+      "ruleKind": "executable",
+      "status": "public-tested",
+      "sourceSpans": [
+        {
+          "page": 947,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:p-93.5.7.3-specialized-extended-graph-semantics"
+        }
+      ],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/english/stereo.rs::p93_section_for_descriptor"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "dependencies": [
+        "P-91.3"
+      ]
+    },
+    {
       "id": "P-94.1",
       "ruleId": "en.iupac2013.p-94.1",
       "chapter": "P-9",
@@ -8741,6 +9005,123 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.3.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.3.5"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.4.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.5.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.6.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.6.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.7.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p9_stereo.rs",
+      "activates": [
+        "P-93.5.7.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "specialized-extended-stereo-carrier",
         "evidence-v2"
       ]
     }

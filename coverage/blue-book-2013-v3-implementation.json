@@ -5392,6 +5392,60 @@
       "note": "Octahedron stereodescriptor is implemented as ExtendedStereoClassV1::NontetrahedralCenter, with public parse/name roundtrip and exact P-93.3.3 trace citation."
     },
     {
+      "id": "P-93.5.3.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic spiro atoms of the type Xabcd is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.3.5",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Axial chirality of spiro compounds is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.4.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "The descriptors cisoid and transoid is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.5.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic planes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.5.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of chirality centers is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.6.2",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Type 1. Inherently chiral parent fullerenes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.6.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.7.1",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of stereogenic axes is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
+      "id": "P-93.5.7.3",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Specification of double bonds in unsaturated rings and ring systems is implemented as a typed ExtendedStereoClassV1 descriptor carrier with public name/structure roundtrip and exact P-93.5 trace citation."
+    },
+    {
       "id": "P-94.1",
       "structureToName": "verified",
       "nameToStructure": "verified",

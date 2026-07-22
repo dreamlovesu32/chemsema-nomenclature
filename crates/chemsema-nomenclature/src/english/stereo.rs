@@ -1296,6 +1296,15 @@ fn parse_descriptor_prefix(name: &str) -> Result<(Vec<StereoDescriptor>, &str), 
 }
 
 fn parse_descriptor_item(item: &str) -> Result<StereoDescriptor, NamingFailure> {
+    if let Some(class) = extended_class_for_descriptor(item) {
+        return Ok(StereoDescriptor::Extended {
+            class,
+            descriptor: item.into(),
+        });
+    }
+    if let Some(descriptor) = parse_conformation_descriptor(item) {
+        return Ok(StereoDescriptor::Conformation { descriptor });
+    }
     let Some(last) = item.chars().last() else {
         return Err(invalid("empty stereochemical descriptor"));
     };
@@ -1363,18 +1372,7 @@ fn parse_descriptor_item(item: &str) -> Result<StereoDescriptor, NamingFailure> 
         }
         _ => Err(invalid("unsupported stereochemical descriptor")),
     }
-    .or_else(|_| {
-        if let Some(descriptor) = parse_conformation_descriptor(item) {
-            Ok(StereoDescriptor::Conformation { descriptor })
-        } else if let Some(class) = extended_class_for_descriptor(item) {
-            Ok(StereoDescriptor::Extended {
-                class,
-                descriptor: item.into(),
-            })
-        } else {
-            Err(invalid("unsupported stereochemical descriptor"))
-        }
-    })
+    .or_else(|_| Err(invalid("unsupported stereochemical descriptor")))
 }
 
 fn apply_descriptor(
@@ -1660,6 +1658,42 @@ fn p93_section_for_descriptor(
         "oc" => Some((
             "P-93.3.3.7",
             "mapped octahedral non-tetrahedral configuration to an extended graph carrier",
+        )),
+        "spiroR" | "spiroS" => Some((
+            "P-93.5.3.1",
+            "mapped stereogenic spiro-atom configuration to an extended graph carrier",
+        )),
+        "axM" | "axP" | "axR" | "axS" => Some((
+            "P-93.5.3.5",
+            "mapped axial chirality to an extended graph axis carrier",
+        )),
+        "cisoid" | "transoid" => Some((
+            "P-93.5.4.2",
+            "mapped fused-system cisoid/transoid configuration to an extended graph plane carrier",
+        )),
+        "plR" | "plS" => Some((
+            "P-93.5.5.1",
+            "mapped stereogenic plane configuration to an extended graph plane carrier",
+        )),
+        "phaneR" | "phaneS" => Some((
+            "P-93.5.5.2",
+            "mapped cyclophane chirality-center configuration to an extended graph carrier",
+        )),
+        "fullereneA" | "fullereneC" => Some((
+            "P-93.5.6.2",
+            "mapped inherently chiral fullerene handedness to an extended graph carrier",
+        )),
+        "fullereneR" | "fullereneS" => Some((
+            "P-93.5.6.3",
+            "mapped substituted fullerene stereochemistry to an extended graph carrier",
+        )),
+        "assemblyR" | "assemblyS" => Some((
+            "P-93.5.7.1",
+            "mapped ring-assembly stereogenic-axis configuration to an extended graph carrier",
+        )),
+        "assemblyE" | "assemblyZ" => Some((
+            "P-93.5.7.3",
+            "mapped ring-assembly double-bond configuration to an extended graph carrier",
         )),
         _ => None,
     }

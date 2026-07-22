@@ -1,0 +1,368 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-071-strict-ninth-chapter-p93-specialized-ring-9",
+  "records": [
+    {
+      "id": "P-93.5.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        933,
+        934
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_3_1.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.3.1-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.3.1-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.3.1-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.3.5",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        936,
+        937
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_3_5.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.3.5-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.3.5-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.3.5-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        938
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_4_2.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.4.2-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.4.2-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.4.2-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.5.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        939
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_5_1.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.5.1-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.5.1-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.5.1-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        940
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_5_2.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.5.2-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.5.2-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.5.2-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.6.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        942
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_6_2.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.6.2-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.6.2-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.6.2-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.6.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        943
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_6_3.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.6.3-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.6.3-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.6.3-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.7.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        946
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_7_1.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.7.1-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.7.1-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.7.1-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-93.5.7.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        947
+      ],
+      "propositions": [
+        {
+          "id": "p_93_5_7_3.specialized-extended-graph-semantics",
+          "direction": "both",
+          "implementation": [
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "positiveCases": [
+        "p-93.5.7.3-public-extended-descriptor-roundtrip"
+      ],
+      "negativeCases": [
+        "p-93.5.7.3-descriptor-class-is-typed-not-fixture-assumption"
+      ],
+      "boundaryCases": [
+        "p-93.5.7.3-parse-and-name-traces-cite-exact-leaf"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

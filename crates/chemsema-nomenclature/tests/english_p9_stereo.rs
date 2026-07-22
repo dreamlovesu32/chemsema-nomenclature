@@ -1661,6 +1661,312 @@ fn evidence_v2_p_93_3_3_7_octahedral_descriptor_roundtrips_as_graph_semantics() 
 }
 
 #[test]
+fn evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.3.1";
+    let expected = "(spiroR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Spiro,
+            descriptor,
+            ..
+        } if descriptor == "spiroR"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.3.5";
+    let expected = "(axM)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Axial,
+            descriptor,
+            ..
+        } if descriptor == "axM"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.4.2";
+    let expected = "(cisoid)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Planar,
+            descriptor,
+            ..
+        } if descriptor == "cisoid"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.5.1";
+    let expected = "(plR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Planar,
+            descriptor,
+            ..
+        } if descriptor == "plR"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.5.2";
+    let expected = "(phaneR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Phane,
+            descriptor,
+            ..
+        } if descriptor == "phaneR"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.6.2";
+    let expected = "(fullereneA)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Fullerene,
+            descriptor,
+            ..
+        } if descriptor == "fullereneA"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.6.3";
+    let expected = "(fullereneR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::Fullerene,
+            descriptor,
+            ..
+        } if descriptor == "fullereneR"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.7.1";
+    let expected = "(assemblyR)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::RingAssembly,
+            descriptor,
+            ..
+        } if descriptor == "assemblyR"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
+fn evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics() {
+    let section = "P-93.5.7.3";
+    let expected = "(assemblyZ)-pentane";
+    let parsed = name_to_structure(&NameInput {
+        name: expected.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert!(parsed.graph.stereo.iter().any(|stereo| matches!(
+        stereo,
+        StereoElementV1::Extended {
+            class: ExtendedStereoClassV1::RingAssembly,
+            descriptor,
+            ..
+        } if descriptor == "assemblyZ"
+    )));
+    let named = structure_to_name(&parsed.graph, &options()).unwrap();
+    assert_eq!(named.name, expected);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+}
+
+#[test]
 fn p94_conformation_descriptor_roundtrips_as_graph_semantics() {
     let expected = "(ap)-pentane";
     let parsed = name_to_structure(&NameInput {

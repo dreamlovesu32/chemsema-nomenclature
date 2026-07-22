@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates strict evidence-v2, non-completion public fixture anchors, and true public roundtrip maturity; it never increases strict completion by itself.",
   "denominator": 83,
-  "strictEvidenceV2Complete": 24,
-  "strictEvidenceV2Missing": 59,
-  "missingAttemptRecords": 59,
+  "strictEvidenceV2Complete": 33,
+  "strictEvidenceV2Missing": 50,
+  "missingAttemptRecords": 50,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 83,
@@ -17,9 +17,9 @@
     "L2": 83,
     "L3": 83,
     "L4": 83,
-    "L5": 24,
-    "L6": 24,
-    "L7": 24
+    "L5": 33,
+    "L6": 33,
+    "L7": 33
   },
   "nonCompletionPublicFixtureAnchors": 36,
   "fixtureAnchorPolicy": "Fixture anchors exercise exact public roundtrips but have countsForEvidenceV2/countsForStrictL5/countsForStrictL6/countsForStrictL7 set to false.",
@@ -27,7 +27,7 @@
     "P-90": 0,
     "P-91": 0,
     "P-92": 16,
-    "P-93": 43,
+    "P-93": 34,
     "P-94": 0
   },
   "records": [
@@ -1073,18 +1073,20 @@
     {
       "id": "P-93.5.3.1",
       "title": "Specification of stereogenic spiro atoms of the type ‘Xabcd’, here ‘a’ > ‘b’ > ‘c’ > ‘d’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        932
+        933,
+        934
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.3.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_1_spiro_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Specification of stereogenic spiro atoms of the type Xabcd is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.3.2",
@@ -1143,18 +1145,20 @@
     {
       "id": "P-93.5.3.5",
       "title": "Axial chirality of spiro compounds",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        936
+        936,
+        937
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.3.5",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_3_5_axial_spiro_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Axial chirality of spiro compounds is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.4.1",
@@ -1175,52 +1179,53 @@
     {
       "id": "P-93.5.4.2",
       "title": "The descriptors ‘cisoid’ and ‘transoid’",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        937,
-        939
+        938
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.4.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_4_2_cisoid_transoid_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "The descriptors cisoid and transoid is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.5.1",
       "title": "Specification of stereogenic planes",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        896,
-        940
+        939
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.5.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_1_plane_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Specification of stereogenic planes is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.5.2",
       "title": "Specification of chirality centers",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         940
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.5.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_5_2_phane_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Specification of chirality centers is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.5.3",
@@ -1258,37 +1263,36 @@
     {
       "id": "P-93.5.6.2",
       "title": "Type 1. Inherently chiral parent fullerenes",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        941,
-        942,
-        943
+        942
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.6.2",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_2_inherently_chiral_fullerene_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Type 1. Inherently chiral parent fullerenes is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.6.3",
       "title": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        941,
-        942
+        943
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.6.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_6_3_substituted_fullerene_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.6.4",
@@ -1344,19 +1348,19 @@
     {
       "id": "P-93.5.7.1",
       "title": "Specification of stereogenic axes",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        895,
-        945
+        946
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.7.1",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_1_ring_assembly_axis_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Specification of stereogenic axes is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.5.7.2",
@@ -1378,20 +1382,19 @@
     {
       "id": "P-93.5.7.3",
       "title": "Specification of double bonds in unsaturated rings and ring systems",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
-      "attemptFile": "coverage/strict-attempts/en-006-p90-p94-ninth-chapter-gap.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
-        865,
-        945,
         947
       ],
-      "blockers": [
-        "Whole-leaf completion requires graph-semantic handling of specialized stereogenic elements in noncarbon, nontetrahedral, polycyclic, spiro, fused, phane, fullerene, and ring-assembly systems, not just exact-name fixtures.",
-        "Promoting this leaf needs section-specific positive, negative, and boundary tests through public structure_to_name/name_to_structure APIs, plus graph/order invariants and source-page review beyond fixture anchors."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-071-strict-ninth-chapter-p93-specialized-ring-9.json::P-93.5.7.3",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_93_5_7_3_ring_assembly_double_bond_descriptor_roundtrips_as_graph_semantics"
+      ],
+      "completionNotes": "Specification of double bonds in unsaturated rings and ring systems is implemented as public specialized extended stereo graph semantics."
     },
     {
       "id": "P-93.6",

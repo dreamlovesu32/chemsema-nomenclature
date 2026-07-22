@@ -11419,6 +11419,123 @@
       "conflictNotes": "No unresolved conflict recorded."
     },
     {
+      "id": "en.p93.5.3.1",
+      "section": "P-93.5.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic spiro atoms of the type Xabcd is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.3.5",
+      "section": "P-93.5.3.5",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Axial chirality of spiro compounds is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.4.2",
+      "section": "P-93.5.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "The descriptors cisoid and transoid is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.5.1",
+      "section": "P-93.5.5.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic planes is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.5.2",
+      "section": "P-93.5.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of chirality centers is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.6.2",
+      "section": "P-93.5.6.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Type 1. Inherently chiral parent fullerenes is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.6.3",
+      "section": "P-93.5.6.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.7.1",
+      "section": "P-93.5.7.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of stereogenic axes is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
+      "id": "en.p93.5.7.3",
+      "section": "P-93.5.7.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Specification of double bonds in unsaturated rings and ring systems is represented by typed extended stereo graph semantics and exact descriptor trace.",
+      "summaryZh": "?????/???/????????? typed extended stereo ????????????????",
+      "priorityNotes": "Descriptor class is selected after P-91 parsing and routed to the specific P-93.5 leaf.",
+      "conflictNotes": "No unresolved conflict recorded."
+    },
+    {
       "id": "en.iupac2013.p-94.1",
       "section": "P-94.1",
       "status": "strict-verified",
