@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 870,
+    "legacyCompletedClaims": 872,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12537,6 +12537,35 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p92-stereogenic-unit-type-inventory-and-carrier-contract"
+    },
+    {
+      "id": "P-92.1.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        871,
+        872
+      ],
+      "evidenceRecord": "P-92.1.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-92.1.3"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p92-sequence-rule-inventory-hierarchy-and-routing"
+    },
+    {
+      "id": "P-92.1.6",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        876
+      ],
+      "evidenceRecord": "P-92.1.6",
+      "ruleCardIds": [
+        "en.iupac2013.p-92.1.6"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p92-sequence-rule-application-policy"
     }
   ]
 }

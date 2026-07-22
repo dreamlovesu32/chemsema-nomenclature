@@ -29901,78 +29901,8 @@
       }
     },
     {
-      "id": "P-92.1.3",
-      "order": 466,
-      "title": "The Sequence Rules",
-      "chapter": 9,
-      "sourcePdfPages": [
-        30
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_92_1_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-92.1.3 as a stereochemical-specification leaf concerning The Sequence Rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-92.1.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-92.1.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-92.1.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-92",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-92.1.4.1",
-      "order": 467,
+      "order": 466,
       "title": "Acyclic molecules",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30042,7 +29972,7 @@
     },
     {
       "id": "P-92.1.4.2",
-      "order": 468,
+      "order": 467,
       "title": "Double and triple bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30112,7 +30042,7 @@
     },
     {
       "id": "P-92.1.4.3",
-      "order": 469,
+      "order": 468,
       "title": "Saturated rings and ring systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30182,7 +30112,7 @@
     },
     {
       "id": "P-92.1.4.4",
-      "order": 470,
+      "order": 469,
       "title": "Mancude rings and ring systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30252,7 +30182,7 @@
     },
     {
       "id": "P-92.1.5",
-      "order": 471,
+      "order": 470,
       "title": "Exploration of a hierarchical digraph",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30321,78 +30251,8 @@
       }
     },
     {
-      "id": "P-92.1.6",
-      "order": 472,
-      "title": "Ligand ranking: application of the five Sequence Rules",
-      "chapter": 9,
-      "sourcePdfPages": [
-        30
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "stereochemical-specification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "stereochemical-specification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_92_1_6.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-92.1.6 as a stereochemical-specification leaf concerning Ligand ranking: application of the five Sequence Rules. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-92.1.6",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-92.1.6",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-92.1.6",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-92",
-        "base-organic-name-generated-before-modification"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-92.2.1.1",
-      "order": 473,
+      "order": 471,
       "title": "Saturated compounds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30462,7 +30322,7 @@
     },
     {
       "id": "P-92.2.1.2",
-      "order": 474,
+      "order": 472,
       "title": "Double and triple bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30532,7 +30392,7 @@
     },
     {
       "id": "P-92.2.1.3",
-      "order": 475,
+      "order": 473,
       "title": "Saturated rings and ring systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30602,7 +30462,7 @@
     },
     {
       "id": "P-92.2.2",
-      "order": 476,
+      "order": 474,
       "title": "Sequence Subrule 1b: Priority due to duplicate atoms",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30672,7 +30532,7 @@
     },
     {
       "id": "P-92.3",
-      "order": 477,
+      "order": 475,
       "title": "Sequence Rule 2: Higher atomic mass number precedes lower atomic mass number",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30742,7 +30602,7 @@
     },
     {
       "id": "P-92.4.1",
-      "order": 478,
+      "order": 476,
       "title": "‘seqcis’ = (‘Z’) and ‘seqtrans’ = (‘E’)",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30812,7 +30672,7 @@
     },
     {
       "id": "P-92.4.2",
-      "order": 479,
+      "order": 477,
       "title": "Sequence Rule 3: ‘seqcis’ (‘Z’) precedes ‘seqtrans’ (‘E’) and this order precedes nonstereogenic double bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30882,7 +30742,7 @@
     },
     {
       "id": "P-92.5.1",
-      "order": 480,
+      "order": 478,
       "title": "Sequence Rule 4a: Chiral stereogenic units precede pseudoasymmetric and these precede nonstereogenic units",
       "chapter": 9,
       "sourcePdfPages": [
@@ -30952,7 +30812,7 @@
     },
     {
       "id": "P-92.5.2",
-      "order": 481,
+      "order": 479,
       "title": "Sequence Rule 4b: Like descriptor pairs have priority over unlike descriptor pairs",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31022,7 +30882,7 @@
     },
     {
       "id": "P-92.5.3",
-      "order": 482,
+      "order": 480,
       "title": "Sequence rule 4c: ‘r’ precedes ‘s’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31092,7 +30952,7 @@
     },
     {
       "id": "P-92.6",
-      "order": 483,
+      "order": 481,
       "title": "Sequence Rule 5: ‘R’ precedes ‘S’, ‘M’ precedes ‘P’, and ‘seqCis’ precedes ‘seqTrans’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31162,7 +31022,7 @@
     },
     {
       "id": "P-93.0",
-      "order": 484,
+      "order": 482,
       "title": "Introduction",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31232,7 +31092,7 @@
     },
     {
       "id": "P-93.1.1",
-      "order": 485,
+      "order": 483,
       "title": "Absolute configuration",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31302,7 +31162,7 @@
     },
     {
       "id": "P-93.1.2",
-      "order": 486,
+      "order": 484,
       "title": "Relative configuration",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31372,7 +31232,7 @@
     },
     {
       "id": "P-93.1.3",
-      "order": 487,
+      "order": 485,
       "title": "Racemates",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31442,7 +31302,7 @@
     },
     {
       "id": "P-93.1.4",
-      "order": 488,
+      "order": 486,
       "title": "The descriptor ‘ambo’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31512,7 +31372,7 @@
     },
     {
       "id": "P-93.2.0",
-      "order": 489,
+      "order": 487,
       "title": "Introduction",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31582,7 +31442,7 @@
     },
     {
       "id": "P-93.2.1",
-      "order": 490,
+      "order": 488,
       "title": "General methodogy",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31652,7 +31512,7 @@
     },
     {
       "id": "P-93.2.2",
-      "order": 491,
+      "order": 489,
       "title": "Azanium (ammonium) and phosphanium (phosphonium) salts",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31722,7 +31582,7 @@
     },
     {
       "id": "P-93.2.3",
-      "order": 492,
+      "order": 490,
       "title": "Amine oxides and phosphane oxides",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31792,7 +31652,7 @@
     },
     {
       "id": "P-93.2.4",
-      "order": 493,
+      "order": 491,
       "title": "Phosphates, phosphonates, and related compounds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31862,7 +31722,7 @@
     },
     {
       "id": "P-93.2.5",
-      "order": 494,
+      "order": 492,
       "title": "Sulfates, sulfonates, and related compounds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -31932,7 +31792,7 @@
     },
     {
       "id": "P-93.2.6",
-      "order": 495,
+      "order": 493,
       "title": "Compounds of Group 14 (other than carbon compounds)",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32002,7 +31862,7 @@
     },
     {
       "id": "P-93.3.1",
-      "order": 496,
+      "order": 494,
       "title": "General methodology",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32072,7 +31932,7 @@
     },
     {
       "id": "P-93.3.2",
-      "order": 497,
+      "order": 495,
       "title": "Polyhedral symbols",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32142,7 +32002,7 @@
     },
     {
       "id": "P-93.3.3.1",
-      "order": 498,
+      "order": 496,
       "title": "General methodology",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32212,7 +32072,7 @@
     },
     {
       "id": "P-93.3.3.2",
-      "order": 499,
+      "order": 497,
       "title": "Trigonal pyramid",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32282,7 +32142,7 @@
     },
     {
       "id": "P-93.3.3.3",
-      "order": 500,
+      "order": 498,
       "title": "T-shape systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32352,7 +32212,7 @@
     },
     {
       "id": "P-93.3.3.4",
-      "order": 501,
+      "order": 499,
       "title": "See-saw systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32422,7 +32282,7 @@
     },
     {
       "id": "P-93.3.3.5",
-      "order": 502,
+      "order": 500,
       "title": "Trigonal bipyramid",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32492,7 +32352,7 @@
     },
     {
       "id": "P-93.3.3.6",
-      "order": 503,
+      "order": 501,
       "title": "Square pyramid",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32562,7 +32422,7 @@
     },
     {
       "id": "P-93.3.3.7",
-      "order": 504,
+      "order": 502,
       "title": "Octahedron",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32632,7 +32492,7 @@
     },
     {
       "id": "P-93.3.4.1",
-      "order": 505,
+      "order": 503,
       "title": "The chirality symbols ‘R/S’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32702,7 +32562,7 @@
     },
     {
       "id": "P-93.3.4.2",
-      "order": 506,
+      "order": 504,
       "title": "The chirality symbols ‘A’ and ‘C’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32772,7 +32632,7 @@
     },
     {
       "id": "P-93.4.1",
-      "order": 507,
+      "order": 505,
       "title": "Specification of stereogenic centers",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32842,7 +32702,7 @@
     },
     {
       "id": "P-93.4.2",
-      "order": 508,
+      "order": 506,
       "title": "Specification of configuration for double bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32912,7 +32772,7 @@
     },
     {
       "id": "P-93.5.0",
-      "order": 509,
+      "order": 507,
       "title": "Introduction",
       "chapter": 9,
       "sourcePdfPages": [
@@ -32982,7 +32842,7 @@
     },
     {
       "id": "P-93.5.1.1",
-      "order": 510,
+      "order": 508,
       "title": "Specification of stereogenic centers: stereodescriptors ‘R’, ‘S’, ‘r’, and ‘s’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33052,7 +32912,7 @@
     },
     {
       "id": "P-93.5.1.2",
-      "order": 511,
+      "order": 509,
       "title": "Relative configuration: stereodescriptors ‘cis’ and ‘trans’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33122,7 +32982,7 @@
     },
     {
       "id": "P-93.5.1.3",
-      "order": 512,
+      "order": 510,
       "title": "Relative configuration: stereodescriptors ‘r’, ‘c’, and ‘t’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33192,7 +33052,7 @@
     },
     {
       "id": "P-93.5.1.4",
-      "order": 513,
+      "order": 511,
       "title": "Unsaturated alicyclic compounds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33262,7 +33122,7 @@
     },
     {
       "id": "P-93.5.2.1",
-      "order": 514,
+      "order": 512,
       "title": "Specification of stereogenic centers by CIP stereodescriptors",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33332,7 +33192,7 @@
     },
     {
       "id": "P-93.5.2.2",
-      "order": 515,
+      "order": 513,
       "title": "Relative configuration (‘endo’, ‘exo’, ‘syn’, ‘anti’, ‘cis’, ‘trans’)",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33402,7 +33262,7 @@
     },
     {
       "id": "P-93.5.2.3",
-      "order": 516,
+      "order": 514,
       "title": "Specification of double bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33472,7 +33332,7 @@
     },
     {
       "id": "P-93.5.3.1",
-      "order": 517,
+      "order": 515,
       "title": "Specification of stereogenic spiro atoms of the type ‘Xabcd’, here ‘a’ > ‘b’ > ‘c’ > ‘d’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33542,7 +33402,7 @@
     },
     {
       "id": "P-93.5.3.2",
-      "order": 518,
+      "order": 516,
       "title": "Specification of stereogenic spiro atoms of the type ‘Xabab’, where ‘a’ > ‘b’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33612,7 +33472,7 @@
     },
     {
       "id": "P-93.5.3.3",
-      "order": 519,
+      "order": 517,
       "title": "Specification of double bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33682,7 +33542,7 @@
     },
     {
       "id": "P-93.5.3.4",
-      "order": 520,
+      "order": 518,
       "title": "Specification of nontetrahedral stereogenic centers",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33752,7 +33612,7 @@
     },
     {
       "id": "P-93.5.3.5",
-      "order": 521,
+      "order": 519,
       "title": "Axial chirality of spiro compounds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33822,7 +33682,7 @@
     },
     {
       "id": "P-93.5.4.1",
-      "order": 522,
+      "order": 520,
       "title": "Specification of configuration by CIP stereodescriptors",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33892,7 +33752,7 @@
     },
     {
       "id": "P-93.5.4.2",
-      "order": 523,
+      "order": 521,
       "title": "The descriptors ‘cisoid’ and ‘transoid’",
       "chapter": 9,
       "sourcePdfPages": [
@@ -33962,7 +33822,7 @@
     },
     {
       "id": "P-93.5.5.1",
-      "order": 524,
+      "order": 522,
       "title": "Specification of stereogenic planes",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34032,7 +33892,7 @@
     },
     {
       "id": "P-93.5.5.2",
-      "order": 525,
+      "order": 523,
       "title": "Specification of chirality centers",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34102,7 +33962,7 @@
     },
     {
       "id": "P-93.5.5.3",
-      "order": 526,
+      "order": 524,
       "title": "Specification of double bonds",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34172,7 +34032,7 @@
     },
     {
       "id": "P-93.5.6.1",
-      "order": 527,
+      "order": 525,
       "title": "Definitions and general methodology",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34242,7 +34102,7 @@
     },
     {
       "id": "P-93.5.6.2",
-      "order": 528,
+      "order": 526,
       "title": "Type 1. Inherently chiral parent fullerenes",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34312,7 +34172,7 @@
     },
     {
       "id": "P-93.5.6.3",
-      "order": 529,
+      "order": 527,
       "title": "Type 2. Substituted fullerenes inherently chiral because of their substitution pattern",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34382,7 +34242,7 @@
     },
     {
       "id": "P-93.5.6.4",
-      "order": 530,
+      "order": 528,
       "title": "Type 3. Substituted fullerenes noninherently chiral because of their substitution pattern",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34452,7 +34312,7 @@
     },
     {
       "id": "P-93.5.6.5",
-      "order": 531,
+      "order": 529,
       "title": "Type 4. Chirality due to chiral substituents",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34522,7 +34382,7 @@
     },
     {
       "id": "P-93.5.6.6",
-      "order": 532,
+      "order": 530,
       "title": "Superimposition of stereogenic elements in a fullerene molecule",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34592,7 +34452,7 @@
     },
     {
       "id": "P-93.5.7.1",
-      "order": 533,
+      "order": 531,
       "title": "Specification of stereogenic axes",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34662,7 +34522,7 @@
     },
     {
       "id": "P-93.5.7.2",
-      "order": 534,
+      "order": 532,
       "title": "Specification of stereogenic centers",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34732,7 +34592,7 @@
     },
     {
       "id": "P-93.5.7.3",
-      "order": 535,
+      "order": 533,
       "title": "Specification of double bonds in unsaturated rings and ring systems",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34802,7 +34662,7 @@
     },
     {
       "id": "P-93.6",
-      "order": 536,
+      "order": 534,
       "title": "Compounds Composed of Rings and Chains",
       "chapter": 9,
       "sourcePdfPages": [
@@ -34872,7 +34732,7 @@
     },
     {
       "id": "P-100",
-      "order": 537,
+      "order": 535,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -34943,7 +34803,7 @@
     },
     {
       "id": "P-101.1.1",
-      "order": 538,
+      "order": 536,
       "title": "Trivial name of a compound isolated from a natural source",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35014,7 +34874,7 @@
     },
     {
       "id": "P-101.1.2",
-      "order": 539,
+      "order": 537,
       "title": "The ending ‘une’ or ‘iune’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35085,7 +34945,7 @@
     },
     {
       "id": "P-101.2.0",
-      "order": 540,
+      "order": 538,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35156,7 +35016,7 @@
     },
     {
       "id": "P-101.2.1",
-      "order": 541,
+      "order": 539,
       "title": "General guidelines for choosing a parent structure",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35227,7 +35087,7 @@
     },
     {
       "id": "P-101.2.2",
-      "order": 542,
+      "order": 540,
       "title": "Structural features allowed for parent structures",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35298,7 +35158,7 @@
     },
     {
       "id": "P-101.2.3",
-      "order": 543,
+      "order": 541,
       "title": "Numbering of parent structures",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35369,7 +35229,7 @@
     },
     {
       "id": "P-101.2.4",
-      "order": 544,
+      "order": 542,
       "title": "Identification of individual rings",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35440,7 +35300,7 @@
     },
     {
       "id": "P-101.2.5",
-      "order": 545,
+      "order": 543,
       "title": "Atomic connector, terminal segment and bond connector",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35511,7 +35371,7 @@
     },
     {
       "id": "P-101.2.6",
-      "order": 546,
+      "order": 544,
       "title": "Stereochemical configuration of parent structures",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35582,7 +35442,7 @@
     },
     {
       "id": "P-101.2.7",
-      "order": 547,
+      "order": 545,
       "title": "Semisystematic names of recommended fundamental parent structures",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35653,7 +35513,7 @@
     },
     {
       "id": "P-101.3.0",
-      "order": 548,
+      "order": 546,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35724,7 +35584,7 @@
     },
     {
       "id": "P-101.3.1",
-      "order": 549,
+      "order": 547,
       "title": "Removal of skeletal atoms without affecting the number of rings",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35795,7 +35655,7 @@
     },
     {
       "id": "P-101.3.2",
-      "order": 550,
+      "order": 548,
       "title": "Addition of skeletal atoms without affecting the number of rings",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35866,7 +35726,7 @@
     },
     {
       "id": "P-101.3.3",
-      "order": 551,
+      "order": 549,
       "title": "Bond formation",
       "chapter": 10,
       "sourcePdfPages": [
@@ -35937,7 +35797,7 @@
     },
     {
       "id": "P-101.3.4",
-      "order": 552,
+      "order": 550,
       "title": "Bond cleavage",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36008,7 +35868,7 @@
     },
     {
       "id": "P-101.3.5",
-      "order": 553,
+      "order": 551,
       "title": "Bond migration",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36079,7 +35939,7 @@
     },
     {
       "id": "P-101.3.6",
-      "order": 554,
+      "order": 552,
       "title": "Removal of a terminal ring",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36150,7 +36010,7 @@
     },
     {
       "id": "P-101.3.7",
-      "order": 555,
+      "order": 553,
       "title": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36221,7 +36081,7 @@
     },
     {
       "id": "P-101.4.1",
-      "order": 556,
+      "order": 554,
       "title": "General methodology",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36292,7 +36152,7 @@
     },
     {
       "id": "P-101.4.2",
-      "order": 557,
+      "order": 555,
       "title": "Skeletal replacement of carbon atoms by heteroatoms",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36363,7 +36223,7 @@
     },
     {
       "id": "P-101.4.3",
-      "order": 558,
+      "order": 556,
       "title": "Skeletal replacement of heteroatoms by carbon atoms",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36434,7 +36294,7 @@
     },
     {
       "id": "P-101.4.4",
-      "order": 559,
+      "order": 557,
       "title": "Skeketal replacement of heteroatoms by other heteroatoms",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36505,7 +36365,7 @@
     },
     {
       "id": "P-101.4.5",
-      "order": 560,
+      "order": 558,
       "title": "Indicated hydrogen",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36576,7 +36436,7 @@
     },
     {
       "id": "P-101.5.1",
-      "order": 561,
+      "order": 559,
       "title": "Mancude rings and ring systems incorporated by fusion nomenclature",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36647,7 +36507,7 @@
     },
     {
       "id": "P-101.5.2",
-      "order": 562,
+      "order": 560,
       "title": "Rings and ring systems incorporated by bridged fused ring nomenclature",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36718,7 +36578,7 @@
     },
     {
       "id": "P-101.5.3",
-      "order": 563,
+      "order": 561,
       "title": "Rings and ring systems incorporated by spiro nomenclature",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36789,7 +36649,7 @@
     },
     {
       "id": "P-101.6.1",
-      "order": 564,
+      "order": 562,
       "title": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36860,7 +36720,7 @@
     },
     {
       "id": "P-101.6.2",
-      "order": 565,
+      "order": 563,
       "title": "The descriptors ‘E’ and ‘Z’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -36931,7 +36791,7 @@
     },
     {
       "id": "P-101.6.3",
-      "order": 566,
+      "order": 564,
       "title": "The prefix ‘all’ is used in front of stereodescriptors",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37002,7 +36862,7 @@
     },
     {
       "id": "P-101.6.4",
-      "order": 567,
+      "order": 565,
       "title": "Double bonds in a parent structure modified by the prefix ‘hydro’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37073,7 +36933,7 @@
     },
     {
       "id": "P-101.6.5",
-      "order": 568,
+      "order": 566,
       "title": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37144,7 +37004,7 @@
     },
     {
       "id": "P-101.6.6",
-      "order": 569,
+      "order": 567,
       "title": "Additional unsaturation in a parent structure by the prefix ‘dehydro’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37215,7 +37075,7 @@
     },
     {
       "id": "P-101.6.7",
-      "order": 570,
+      "order": 568,
       "title": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37286,7 +37146,7 @@
     },
     {
       "id": "P-101.7.1",
-      "order": 571,
+      "order": 569,
       "title": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37357,7 +37217,7 @@
     },
     {
       "id": "P-101.7.2",
-      "order": 572,
+      "order": 570,
       "title": "Modifications of principal characteristic groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37428,7 +37288,7 @@
     },
     {
       "id": "P-101.7.3",
-      "order": 573,
+      "order": 571,
       "title": "Substituent groups derived from parent structures by the suffixes ‘yl’,",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37499,7 +37359,7 @@
     },
     {
       "id": "P-101.7.4",
-      "order": 574,
+      "order": 572,
       "title": "Addition of rings denoting functional groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37570,7 +37430,7 @@
     },
     {
       "id": "P-101.7.5",
-      "order": 575,
+      "order": 573,
       "title": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37641,7 +37501,7 @@
     },
     {
       "id": "P-101.8.1",
-      "order": 576,
+      "order": 574,
       "title": "Inversion of configuration",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37712,7 +37572,7 @@
     },
     {
       "id": "P-101.8.2",
-      "order": 577,
+      "order": 575,
       "title": "Racemates",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37783,7 +37643,7 @@
     },
     {
       "id": "P-101.8.3",
-      "order": 578,
+      "order": 576,
       "title": "Relative configuration",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37854,7 +37714,7 @@
     },
     {
       "id": "P-101.8.4",
-      "order": 579,
+      "order": 577,
       "title": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37925,7 +37785,7 @@
     },
     {
       "id": "P-102.1.1",
-      "order": 580,
+      "order": 578,
       "title": "Carbohydrates",
       "chapter": 10,
       "sourcePdfPages": [
@@ -37996,7 +37856,7 @@
     },
     {
       "id": "P-102.1.2",
-      "order": 581,
+      "order": 579,
       "title": "Monosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38067,7 +37927,7 @@
     },
     {
       "id": "P-102.1.3",
-      "order": 582,
+      "order": 580,
       "title": "Oligosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38138,7 +37998,7 @@
     },
     {
       "id": "P-102.1.4",
-      "order": 583,
+      "order": 581,
       "title": "Polysaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38209,7 +38069,7 @@
     },
     {
       "id": "P-102.2.1",
-      "order": 584,
+      "order": 582,
       "title": "Parent aldoses and ketoses with up to six carbon atoms",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38280,7 +38140,7 @@
     },
     {
       "id": "P-102.2.2",
-      "order": 585,
+      "order": 583,
       "title": "Numbering parent structures",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38351,7 +38211,7 @@
     },
     {
       "id": "P-102.3.1",
-      "order": 586,
+      "order": 584,
       "title": "The Fischer projection of the acyclic form",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38422,7 +38282,7 @@
     },
     {
       "id": "P-102.3.2",
-      "order": 587,
+      "order": 585,
       "title": "The stereodescriptors ‘D’ and ‘L’",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38493,7 +38353,7 @@
     },
     {
       "id": "P-102.3.3",
-      "order": 588,
+      "order": 586,
       "title": "The configurational atom",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38564,7 +38424,7 @@
     },
     {
       "id": "P-102.3.4",
-      "order": 589,
+      "order": 587,
       "title": "Cyclic forms of monosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38635,7 +38495,7 @@
     },
     {
       "id": "P-102.3.5",
-      "order": 590,
+      "order": 588,
       "title": "Conformation of monosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38706,7 +38566,7 @@
     },
     {
       "id": "P-102.3.6",
-      "order": 591,
+      "order": 589,
       "title": "The Mills depiction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38777,7 +38637,7 @@
     },
     {
       "id": "P-102.3.7",
-      "order": 592,
+      "order": 590,
       "title": "Stereodescriptors for denoting racemates and uncertain configurations",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38848,7 +38708,7 @@
     },
     {
       "id": "P-102.4",
-      "order": 593,
+      "order": 591,
       "title": "Choice of a Parent Structure",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38919,7 +38779,7 @@
     },
     {
       "id": "P-102.5.1",
-      "order": 594,
+      "order": 592,
       "title": "Aldoses",
       "chapter": 10,
       "sourcePdfPages": [
@@ -38990,7 +38850,7 @@
     },
     {
       "id": "P-102.5.2",
-      "order": 595,
+      "order": 593,
       "title": "Ketoses",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39061,7 +38921,7 @@
     },
     {
       "id": "P-102.5.3",
-      "order": 596,
+      "order": 594,
       "title": "Deoxy sugars",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39132,7 +38992,7 @@
     },
     {
       "id": "P-102.5.4",
-      "order": 597,
+      "order": 595,
       "title": "Amino sugars",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39203,7 +39063,7 @@
     },
     {
       "id": "P-102.5.5",
-      "order": 598,
+      "order": 596,
       "title": "Thio sugars",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39274,7 +39134,7 @@
     },
     {
       "id": "P-102.5.6.1",
-      "order": 599,
+      "order": 597,
       "title": "O-Substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39345,7 +39205,7 @@
     },
     {
       "id": "P-102.5.6.2",
-      "order": 600,
+      "order": 598,
       "title": "Glycosides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39416,7 +39276,7 @@
     },
     {
       "id": "P-102.5.6.3",
-      "order": 601,
+      "order": 599,
       "title": "C-Substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39487,7 +39347,7 @@
     },
     {
       "id": "P-102.5.6.4",
-      "order": 602,
+      "order": 600,
       "title": "N-Substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39558,7 +39418,7 @@
     },
     {
       "id": "P-102.5.6.5",
-      "order": 603,
+      "order": 601,
       "title": "Alditols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39629,7 +39489,7 @@
     },
     {
       "id": "P-102.5.6.6",
-      "order": 604,
+      "order": 602,
       "title": "Monosaccharide carboxylic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39700,7 +39560,7 @@
     },
     {
       "id": "P-102.5.6.7",
-      "order": 605,
+      "order": 603,
       "title": "Anhydrides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39771,7 +39631,7 @@
     },
     {
       "id": "P-102.6.1",
-      "order": 606,
+      "order": 604,
       "title": "Glycosyl groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39842,7 +39702,7 @@
     },
     {
       "id": "P-102.6.2",
-      "order": 607,
+      "order": 605,
       "title": "Substituent groups other than glycosyl groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39913,7 +39773,7 @@
     },
     {
       "id": "P-102.7.1",
-      "order": 608,
+      "order": 606,
       "title": "Disaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -39984,7 +39844,7 @@
     },
     {
       "id": "P-102.7.2",
-      "order": 609,
+      "order": 607,
       "title": "Oligosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40055,7 +39915,7 @@
     },
     {
       "id": "P-103.0",
-      "order": 610,
+      "order": 608,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40126,7 +39986,7 @@
     },
     {
       "id": "P-103.1.1.1",
-      "order": 611,
+      "order": 609,
       "title": "Retained names of the ‘common’ amino acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40197,7 +40057,7 @@
     },
     {
       "id": "P-103.1.1.2",
-      "order": 612,
+      "order": 610,
       "title": "Retained names of ‘less common’ amino acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40268,7 +40128,7 @@
     },
     {
       "id": "P-103.1.1.3",
-      "order": 613,
+      "order": 611,
       "title": "Systematic substitutive names",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40339,7 +40199,7 @@
     },
     {
       "id": "P-103.1.2",
-      "order": 614,
+      "order": 612,
       "title": "Numbering of α-amino carboxylic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40410,7 +40270,7 @@
     },
     {
       "id": "P-103.1.3",
-      "order": 615,
+      "order": 613,
       "title": "Configuration of α-amino carboxylic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40481,7 +40341,7 @@
     },
     {
       "id": "P-103.2.1",
-      "order": 616,
+      "order": 614,
       "title": "System for denoting locants",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40552,7 +40412,7 @@
     },
     {
       "id": "P-103.2.2",
-      "order": 617,
+      "order": 615,
       "title": "Names of substituent groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40623,7 +40483,7 @@
     },
     {
       "id": "P-103.2.3",
-      "order": 618,
+      "order": 616,
       "title": "Derivatives formed by substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40694,7 +40554,7 @@
     },
     {
       "id": "P-103.2.4",
-      "order": 619,
+      "order": 617,
       "title": "Ionization of characteristic groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40765,7 +40625,7 @@
     },
     {
       "id": "P-103.2.5",
-      "order": 620,
+      "order": 618,
       "title": "Acyl groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40836,7 +40696,7 @@
     },
     {
       "id": "P-103.2.6",
-      "order": 621,
+      "order": 619,
       "title": "Esters",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40907,7 +40767,7 @@
     },
     {
       "id": "P-103.2.7",
-      "order": 622,
+      "order": 620,
       "title": "Amides and other nitrogenous derivatives",
       "chapter": 10,
       "sourcePdfPages": [
@@ -40978,7 +40838,7 @@
     },
     {
       "id": "P-103.2.8",
-      "order": 623,
+      "order": 621,
       "title": "Alcohol, aldehydes, ketones and nitriles",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41049,7 +40909,7 @@
     },
     {
       "id": "P-103.3.1",
-      "order": 624,
+      "order": 622,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41120,7 +40980,7 @@
     },
     {
       "id": "P-103.3.2",
-      "order": 625,
+      "order": 623,
       "title": "Names of peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41191,7 +41051,7 @@
     },
     {
       "id": "P-103.3.3",
-      "order": 626,
+      "order": 624,
       "title": "Symbols of peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41262,7 +41122,7 @@
     },
     {
       "id": "P-103.3.4",
-      "order": 627,
+      "order": 625,
       "title": "Indication of configuration in peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41333,7 +41193,7 @@
     },
     {
       "id": "P-103.3.5.1",
-      "order": 628,
+      "order": 626,
       "title": "Replacement of residues",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41404,7 +41264,7 @@
     },
     {
       "id": "P-103.3.5.2",
-      "order": 629,
+      "order": 627,
       "title": "Extension of the peptide chain",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41475,7 +41335,7 @@
     },
     {
       "id": "P-103.3.5.3",
-      "order": 630,
+      "order": 628,
       "title": "Insertion of residues",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41546,7 +41406,7 @@
     },
     {
       "id": "P-103.3.5.4",
-      "order": 631,
+      "order": 629,
       "title": "Removal of residues",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41617,7 +41477,7 @@
     },
     {
       "id": "P-103.3.6",
-      "order": 632,
+      "order": 630,
       "title": "Cyclic peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41688,7 +41548,7 @@
     },
     {
       "id": "P-104.0",
-      "order": 633,
+      "order": 631,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41759,7 +41619,7 @@
     },
     {
       "id": "P-104.1",
-      "order": 634,
+      "order": 632,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41830,7 +41690,7 @@
     },
     {
       "id": "P-104.2.1",
-      "order": 635,
+      "order": 633,
       "title": "Stereoisomeric inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41901,7 +41761,7 @@
     },
     {
       "id": "P-104.2.2",
-      "order": 636,
+      "order": 634,
       "title": "Cyclitols other than inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -41972,7 +41832,7 @@
     },
     {
       "id": "P-104.2.3",
-      "order": 637,
+      "order": 635,
       "title": "Numbering on cyclitols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42043,7 +41903,7 @@
     },
     {
       "id": "P-104.3.1",
-      "order": 638,
+      "order": 636,
       "title": "Derivatives of inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42114,7 +41974,7 @@
     },
     {
       "id": "P-104.3.2",
-      "order": 639,
+      "order": 637,
       "title": "Derivatives of cyclitols other than inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42185,7 +42045,7 @@
     },
     {
       "id": "P-105.0",
-      "order": 640,
+      "order": 638,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42256,7 +42116,7 @@
     },
     {
       "id": "P-105.1",
-      "order": 641,
+      "order": 639,
       "title": "Retained Names of Nucleosides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42327,7 +42187,7 @@
     },
     {
       "id": "P-105.2.1",
-      "order": 642,
+      "order": 640,
       "title": "Substitution of nucleosides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42398,7 +42258,7 @@
     },
     {
       "id": "P-105.2.2",
-      "order": 643,
+      "order": 641,
       "title": "Nomenclature when a higher priority characteristic group is present",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42469,7 +42329,7 @@
     },
     {
       "id": "P-106.0",
-      "order": 644,
+      "order": 642,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42540,7 +42400,7 @@
     },
     {
       "id": "P-106.1",
-      "order": 645,
+      "order": 643,
       "title": "Retained Names",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42611,7 +42471,7 @@
     },
     {
       "id": "P-106.2",
-      "order": 646,
+      "order": 644,
       "title": "Nucleoside Diphosphates and Triphosphates",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42682,7 +42542,7 @@
     },
     {
       "id": "P-106.3.1",
-      "order": 647,
+      "order": 645,
       "title": "Nucleotides having retained names",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42753,7 +42613,7 @@
     },
     {
       "id": "P-106.3.2",
-      "order": 648,
+      "order": 646,
       "title": "Analogues of nucleoside di- and polyphosphates",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42824,7 +42684,7 @@
     },
     {
       "id": "P-106.3.3",
-      "order": 649,
+      "order": 647,
       "title": "Nomenclature when a higher priority characteristic group is present",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42895,7 +42755,7 @@
     },
     {
       "id": "P-106.3.4",
-      "order": 650,
+      "order": 648,
       "title": "Oligonucleotides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -42966,7 +42826,7 @@
     },
     {
       "id": "P-106.3.5",
-      "order": 651,
+      "order": 649,
       "title": "Nucleotides with phosphorothioic acid",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43037,7 +42897,7 @@
     },
     {
       "id": "P-107.0",
-      "order": 652,
+      "order": 650,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43108,7 +42968,7 @@
     },
     {
       "id": "P-107.1",
-      "order": 653,
+      "order": 651,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43179,7 +43039,7 @@
     },
     {
       "id": "P-107.2",
-      "order": 654,
+      "order": 652,
       "title": "Glycerides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43250,7 +43110,7 @@
     },
     {
       "id": "P-107.3.1",
-      "order": 655,
+      "order": 653,
       "title": "Phosphatidic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43321,7 +43181,7 @@
     },
     {
       "id": "P-107.3.2",
-      "order": 656,
+      "order": 654,
       "title": "Configuration of phosphatidic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43392,7 +43252,7 @@
     },
     {
       "id": "P-107.3.3",
-      "order": 657,
+      "order": 655,
       "title": "Phosphatidylserines",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43463,7 +43323,7 @@
     },
     {
       "id": "P-107.3.4",
-      "order": 658,
+      "order": 656,
       "title": "Phosphatidylcholines",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43534,7 +43394,7 @@
     },
     {
       "id": "P-107.3.5",
-      "order": 659,
+      "order": 657,
       "title": "Phosphatidylethanolamine",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43605,7 +43465,7 @@
     },
     {
       "id": "P-107.3.6",
-      "order": 660,
+      "order": 658,
       "title": "Phosphatidylinositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43676,7 +43536,7 @@
     },
     {
       "id": "P-107.4.1",
-      "order": 661,
+      "order": 659,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43747,7 +43607,7 @@
     },
     {
       "id": "P-107.4.2",
-      "order": 662,
+      "order": 660,
       "title": "Glycoglycerolipids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43818,7 +43678,7 @@
     },
     {
       "id": "P-107.4.3",
-      "order": 663,
+      "order": 661,
       "title": "Glycosphingolipids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -43889,7 +43749,7 @@
     },
     {
       "id": "A-1",
-      "order": 664,
+      "order": 662,
       "title": "Seniority list of elements and a terms used in skeletal replacement nomenclature",
       "chapter": 0,
       "sourcePdfPages": [
@@ -43959,7 +43819,7 @@
     },
     {
       "id": "A-2",
-      "order": 665,
+      "order": 663,
       "title": "Detachable prefixes",
       "chapter": 0,
       "sourcePdfPages": [
@@ -44029,7 +43889,7 @@
     },
     {
       "id": "A-3",
-      "order": 666,
+      "order": 664,
       "title": "Structures for alkaloids, steroids, terpenoids, and related parent structures",
       "chapter": 0,
       "sourcePdfPages": [

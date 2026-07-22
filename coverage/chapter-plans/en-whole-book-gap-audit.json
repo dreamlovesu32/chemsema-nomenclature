@@ -16,8 +16,8 @@
     "emptyExampleJson": []
   },
   "phase1SourceLocation": 1098,
-  "strictEvidenceV2Complete": 845,
-  "strictEvidenceV2Missing": 253,
+  "strictEvidenceV2Complete": 847,
+  "strictEvidenceV2Missing": 251,
   "strictAttemptRecords": 302,
   "nonCompletionPublicFixtureAnchors": 237,
   "unaccountedAfterThisAudit": [],
@@ -242,9 +242,9 @@
       "phase1": 83,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 11,
-      "strictEvidenceV2Missing": 72,
-      "strictAttemptRecords": 72,
+      "strictEvidenceV2Complete": 13,
+      "strictEvidenceV2Missing": 70,
+      "strictAttemptRecords": 70,
       "nonCompletionPublicFixtureAnchors": 36,
       "unaccountedAfterThisAudit": 0,
       "maturity": {
@@ -253,11 +253,11 @@
         "L2": 83,
         "L3": 83,
         "L4": 83,
-        "L5": 11,
-        "L6": 11,
-        "L7": 11
+        "L5": 13,
+        "L6": 13,
+        "L7": 13
       },
-      "nextAction": "continue strict P-9 completion with remaining P-92 sequence-rule and P-93 application leaves"
+      "nextAction": "continue strict P-9 completion with concrete P-92.2-P-92.6 sequence-rule applications and P-93 configuration leaves"
     },
     {
       "chapter": "P-10",

@@ -1,0 +1,94 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-068-strict-ninth-chapter-p92-sequence-rule-core-2",
+  "records": [
+    {
+      "id": "P-92.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        871,
+        872
+      ],
+      "propositions": [
+        {
+          "id": "p92_1_3.sequence-rule-inventory-hierarchy-and-reflection-profile",
+          "direction": "both",
+          "implementation": [
+            "P9213SequenceRuleKind",
+            "p_92_1_3_sequence_rule_definitions",
+            "p9_stereo_rule_for_section"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p_92_1_3_sequence_rule_definitions",
+        "p9_stereo_rule_for_section"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_3_sequence_rule_inventory_and_hierarchy"
+      ],
+      "positiveCases": [
+        "p-92.1.3-eight-sequence-rule-parts-registered",
+        "p-92.1.3-sequence-rule-order-1-1-2-3-4-4-4-5",
+        "p-92.1.3-rules-1-through-4-reflection-invariant-and-rule-5-reflection-variant"
+      ],
+      "negativeCases": [
+        "p-92.1.3-concrete-rule-1a-through-rule-5-applications-remain-owned-by-p92.2-p92.6"
+      ],
+      "boundaryCases": [
+        "p-92.1.3-owning-leaf-routing-covers-duplicate-atoms-mass-geometrical-like-unlike-pseudoasymmetric-and-enantiomorphic-rules"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-92.1.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        876
+      ],
+      "propositions": [
+        {
+          "id": "p92_1_6.sequence-rule-application-policy-and-first-difference-lock",
+          "direction": "both",
+          "implementation": [
+            "P9216SequenceRuleApplicationPolicy",
+            "p_92_1_6_sequence_rule_application_policy",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p_92_1_6_sequence_rule_application_policy",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking"
+      ],
+      "positiveCases": [
+        "p-92.1.6-policy-uses-hierarchical-digraph-exhaustive-rule-application-first-difference-lock",
+        "p-92.1.6-(2r)-pentan-2-ol-ranking-is-reference-order-independent"
+      ],
+      "negativeCases": [
+        "p-92.1.6-later-rule-cannot-overturn-priority-established-by-an-earlier-rule"
+      ],
+      "boundaryCases": [
+        "p-92.1.6-relabel-and-reverse-graph-storage-order-keeps-canonical-r-descriptor"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

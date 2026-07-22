@@ -600,6 +600,107 @@ pub fn p_92_1_1_stereogenic_unit_definitions() -> &'static [P9211StereogenicUnit
     P9211_STEREOGENIC_UNIT_DEFINITIONS
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P9213SequenceRuleKind {
+    Rule1aAtomicNumber,
+    Rule1bDuplicateAtom,
+    Rule2AtomicMass,
+    Rule3GeometricalDescriptor,
+    Rule4aStereogenicUnitClass,
+    Rule4bLikeUnlikeDescriptorPairs,
+    Rule4cPseudoasymmetricDescriptorOrder,
+    Rule5EnantiomorphicDescriptorOrder,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9213SequenceRuleDefinition {
+    pub kind: P9213SequenceRuleKind,
+    pub sequence_rule: u8,
+    pub reflection_invariant: bool,
+    pub owning_leaf: &'static str,
+    pub priority_summary: &'static str,
+}
+
+const P9213_SEQUENCE_RULE_DEFINITIONS: &[P9213SequenceRuleDefinition] = &[
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule1aAtomicNumber,
+        sequence_rule: 1,
+        reflection_invariant: true,
+        owning_leaf: "P-92.2.1",
+        priority_summary: "higher atomic number precedes lower atomic number",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule1bDuplicateAtom,
+        sequence_rule: 1,
+        reflection_invariant: true,
+        owning_leaf: "P-92.2.2",
+        priority_summary: "nearer duplicate atom node precedes farther duplicate atom node",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule2AtomicMass,
+        sequence_rule: 2,
+        reflection_invariant: true,
+        owning_leaf: "P-92.3",
+        priority_summary: "higher atomic mass number precedes lower atomic mass number",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule3GeometricalDescriptor,
+        sequence_rule: 3,
+        reflection_invariant: true,
+        owning_leaf: "P-92.4.2",
+        priority_summary: "seqCis/Z precedes seqTrans/E, both preceding nonstereogenic double bonds",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule4aStereogenicUnitClass,
+        sequence_rule: 4,
+        reflection_invariant: true,
+        owning_leaf: "P-92.5.1",
+        priority_summary: "chiral stereogenic units precede pseudoasymmetric units, which precede nonstereogenic units",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule4bLikeUnlikeDescriptorPairs,
+        sequence_rule: 4,
+        reflection_invariant: true,
+        owning_leaf: "P-92.5.2",
+        priority_summary: "like descriptor pairs precede unlike descriptor pairs",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule4cPseudoasymmetricDescriptorOrder,
+        sequence_rule: 4,
+        reflection_invariant: true,
+        owning_leaf: "P-92.5.3",
+        priority_summary: "r precedes s, and m precedes p",
+    },
+    P9213SequenceRuleDefinition {
+        kind: P9213SequenceRuleKind::Rule5EnantiomorphicDescriptorOrder,
+        sequence_rule: 5,
+        reflection_invariant: false,
+        owning_leaf: "P-92.6",
+        priority_summary: "R/M/seqCis precede S/P/seqTrans in enantiomorphic comparisons",
+    },
+];
+
+pub fn p_92_1_3_sequence_rule_definitions() -> &'static [P9213SequenceRuleDefinition] {
+    P9213_SEQUENCE_RULE_DEFINITIONS
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct P9216SequenceRuleApplicationPolicy {
+    pub uses_hierarchical_digraph: bool,
+    pub applies_each_rule_exhaustively: bool,
+    pub first_difference_locks_priority: bool,
+    pub later_rules_do_not_change_established_priority: bool,
+}
+
+pub fn p_92_1_6_sequence_rule_application_policy() -> P9216SequenceRuleApplicationPolicy {
+    P9216SequenceRuleApplicationPolicy {
+        uses_hierarchical_digraph: true,
+        applies_each_rule_exhaustively: true,
+        first_difference_locks_priority: true,
+        later_rules_do_not_change_established_priority: true,
+    }
+}
+
 pub fn p9_stereo_rule_for_section(section: &str) -> Result<P9StereoSectionRule, NamingFailure> {
     Ok(p9_stereo_rule_analysis(section)?.rule)
 }
@@ -608,10 +709,12 @@ pub fn p9_stereo_rule_analysis(section: &str) -> Result<P9StereoRuleAnalysis, Na
     use P9StereoSectionRule::*;
     let rule = match section {
         "P-90" | "P-91.1" | "P-91.2.1" | "P-91.2.2" | "P-91.3" => ScopeAndDescriptorPlacement,
-        "P-92.1.1" | "P-92.1.2" | "P-92.1.3" | "P-92.1.4.1" | "P-92.1.4.2" | "P-92.1.4.3"
-        | "P-92.1.4.4" | "P-92.1.5" | "P-92.1.6" => CipStereogenicUnits,
-        "P-92.2.1.1" | "P-92.2.1.2" | "P-92.2.1.3" | "P-92.2.2" | "P-92.3" | "P-92.4.1"
-        | "P-92.4.2" | "P-92.5.1" | "P-92.5.2" | "P-92.5.3" | "P-92.6" => CipSequenceRules,
+        "P-92.1.1" | "P-92.1.2" | "P-92.1.4.1" | "P-92.1.4.2" | "P-92.1.4.3" | "P-92.1.4.4"
+        | "P-92.1.5" => CipStereogenicUnits,
+        "P-92.1.3" | "P-92.1.6" | "P-92.2.1.1" | "P-92.2.1.2" | "P-92.2.1.3" | "P-92.2.2"
+        | "P-92.3" | "P-92.4.1" | "P-92.4.2" | "P-92.5.1" | "P-92.5.2" | "P-92.5.3" | "P-92.6" => {
+            CipSequenceRules
+        }
         "P-93.0" | "P-93.1.1" | "P-93.1.2" | "P-93.1.3" | "P-93.1.4" | "P-93.4.1" | "P-93.4.2"
         | "P-93.6" => AbsoluteRelativeAndRacemate,
         "P-93.2.0" | "P-93.2.1" | "P-93.2.2" | "P-93.2.3" | "P-93.2.4" | "P-93.2.5"

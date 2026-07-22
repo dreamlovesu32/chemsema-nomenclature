@@ -11313,6 +11313,32 @@
       "summaryZh": "?? P-92.1.1 ??????????????????????????cis/trans ???????????? ChemicalGraphV1 ??????",
       "priorityNotes": "This leaf defines unit categories and carrier contracts; descriptor assignment and specialized applications remain in P-92.1.2+ and P-93.",
       "conflictNotes": "No conflict recorded; unsupported specific applications are intentionally not counted here."
+    },
+    {
+      "id": "en.iupac2013.p-92.1.3",
+      "section": "P-92.1.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Record the CIP Sequence Rules as an ordered hierarchy: Rule 1 atomic number and duplicate atoms, Rule 2 mass, Rule 3 geometrical descriptors, Rule 4 stereogenic-unit/like-unlike/pseudoasymmetric criteria, and Rule 5 enantiomorphic descriptor order.",
+      "summaryZh": "? CIP ??????????????1????????????2??????3????????4????/????/?????????5????????",
+      "priorityNotes": "P-92.1.3 defines the hierarchy and routes concrete applications to P-92.2 through P-92.6.",
+      "conflictNotes": "No conflict recorded for the sequence-rule hierarchy."
+    },
+    {
+      "id": "en.iupac2013.p-92.1.6",
+      "section": "P-92.1.6",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Apply Sequence Rules on a hierarchical digraph, exhaust each rule for all compared ligands, lock priority at the first difference, and never let later rules change already established priority.",
+      "summaryZh": "??? digraph ????????????????????????????????????????????????????",
+      "priorityNotes": "This is the application contract consumed by concrete P-92.2-P-92.6 rule implementations.",
+      "conflictNotes": "No conflict recorded for the application policy."
     }
   ]
 }

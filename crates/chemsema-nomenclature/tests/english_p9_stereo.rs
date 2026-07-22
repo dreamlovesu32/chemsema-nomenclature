@@ -3,9 +3,11 @@ use std::collections::BTreeMap;
 use chemsema_nomenclature::english::{
     P9StereoSectionRule, P913DescriptorTarget, P9121DescriptorSystem, P9121XiReplacementClass,
     P9122DoubleBondDescriptorPolicy, P9122RingStereoContext, P9211StereogenicUnitKind,
+    P9213SequenceRuleKind, P9216SequenceRuleApplicationPolicy,
     p_91_2_1_recommended_stereodescriptors, p_91_2_2_double_bond_descriptor_policy,
-    p_91_3_descriptor_placement, p_92_1_1_stereogenic_unit_definitions, p9_stereo_rule_analysis,
-    p9_stereo_rule_for_section,
+    p_91_3_descriptor_placement, p_92_1_1_stereogenic_unit_definitions,
+    p_92_1_3_sequence_rule_definitions, p_92_1_6_sequence_rule_application_policy,
+    p9_stereo_rule_analysis, p9_stereo_rule_for_section,
 };
 use chemsema_nomenclature::graph::{
     ChemicalGraphV1, ConformationDescriptorV1, DoubleBondRelationV1, ExtendedStereoClassV1,
@@ -307,8 +309,8 @@ fn p9_all_leaf_sections_route_to_explicit_graph_semantic_families() {
             .or_default() += 1;
     }
     assert_eq!(counts[&P9StereoSectionRule::ScopeAndDescriptorPlacement], 5);
-    assert_eq!(counts[&P9StereoSectionRule::CipStereogenicUnits], 9);
-    assert_eq!(counts[&P9StereoSectionRule::CipSequenceRules], 11);
+    assert_eq!(counts[&P9StereoSectionRule::CipStereogenicUnits], 7);
+    assert_eq!(counts[&P9StereoSectionRule::CipSequenceRules], 13);
     assert_eq!(counts[&P9StereoSectionRule::AbsoluteRelativeAndRacemate], 8);
     assert_eq!(
         counts[&P9StereoSectionRule::NoncarbonAndNontetrahedralCenters],
@@ -455,6 +457,91 @@ fn evidence_v2_p_92_1_1_stereogenic_unit_definitions_and_graph_carriers() {
             .unwrap()
             .name,
         "(seqCis)-pentane"
+    );
+}
+
+#[test]
+fn evidence_v2_p_92_1_3_sequence_rule_inventory_and_hierarchy() {
+    let section = "P-92.1.3";
+    assert_eq!(section, "P-92.1.3");
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let rules = p_92_1_3_sequence_rule_definitions();
+    assert_eq!(rules.len(), 8);
+    for required in [
+        P9213SequenceRuleKind::Rule1aAtomicNumber,
+        P9213SequenceRuleKind::Rule1bDuplicateAtom,
+        P9213SequenceRuleKind::Rule2AtomicMass,
+        P9213SequenceRuleKind::Rule3GeometricalDescriptor,
+        P9213SequenceRuleKind::Rule4aStereogenicUnitClass,
+        P9213SequenceRuleKind::Rule4bLikeUnlikeDescriptorPairs,
+        P9213SequenceRuleKind::Rule4cPseudoasymmetricDescriptorOrder,
+        P9213SequenceRuleKind::Rule5EnantiomorphicDescriptorOrder,
+    ] {
+        assert!(
+            rules.iter().any(|rule| rule.kind == required),
+            "missing P-92.1.3 sequence-rule part {required:?}"
+        );
+    }
+    let sequence_numbers = rules
+        .iter()
+        .map(|rule| rule.sequence_rule)
+        .collect::<Vec<_>>();
+    assert_eq!(sequence_numbers, vec![1, 1, 2, 3, 4, 4, 4, 5]);
+    assert!(
+        rules
+            .iter()
+            .filter(|rule| rule.sequence_rule <= 4)
+            .all(|rule| rule.reflection_invariant)
+    );
+    assert!(rules.iter().any(|rule| rule.kind
+        == P9213SequenceRuleKind::Rule5EnantiomorphicDescriptorOrder
+        && !rule.reflection_invariant
+        && rule.owning_leaf == "P-92.6"));
+    assert!(rules.iter().any(|rule| rule.owning_leaf == "P-92.2.1"));
+    assert!(rules.iter().any(|rule| rule.owning_leaf == "P-92.5.2"));
+}
+
+#[test]
+fn evidence_v2_p_92_1_6_sequence_rule_application_policy_and_public_ranking() {
+    let section = "P-92.1.6";
+    assert_eq!(section, "P-92.1.6");
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::CipSequenceRules
+    );
+    let policy: P9216SequenceRuleApplicationPolicy = p_92_1_6_sequence_rule_application_policy();
+    assert!(policy.uses_hierarchical_digraph);
+    assert!(policy.applies_each_rule_exhaustively);
+    assert!(policy.first_difference_locks_priority);
+    assert!(policy.later_rules_do_not_change_established_priority);
+
+    let mut graph = name_to_structure(&NameInput {
+        name: "(2R)-pentan-2-ol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    let StereoElementV1::Tetrahedral {
+        references, parity, ..
+    } = &mut graph.stereo[0]
+    else {
+        panic!("expected tetrahedral stereo element");
+    };
+    references.swap(0, 1);
+    *parity = TetrahedralParityV1::Anticlockwise;
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        "(2R)-pentan-2-ol"
+    );
+    assert_eq!(
+        structure_to_name(&relabel_and_reverse(&graph), &options())
+            .unwrap()
+            .name,
+        "(2R)-pentan-2-ol"
     );
 }
 
