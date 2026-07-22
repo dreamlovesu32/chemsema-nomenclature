@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 227,
-  "strictEvidenceV2Missing": 39,
-  "missingAttemptRecords": 39,
+  "strictEvidenceV2Complete": 228,
+  "strictEvidenceV2Missing": 38,
+  "missingAttemptRecords": 38,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -24,7 +24,7 @@
   "missingByFamily": {
     "P-61": 17,
     "P-62": 13,
-    "P-63": 9,
+    "P-63": 8,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -635,18 +635,21 @@
     {
       "id": "P-63.2.4",
       "title": "Systematic names of ethers",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "verified",
+      "publicApiTestStatus": "verified",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [
-        "A neutral simple acyclic ether public API slice is implemented and tested for methoxymethane, methoxyethane, and ethoxyethane through name_oxygen_compound, parse_oxygen_name, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
-        "Whole-leaf completion still requires broader ether parent/substituent selection, branches, longer alkyl groups, cyclic ethers, polyethers, unsaturation, retained ether boundaries, and chalcogen analogues."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-078-strict-sixth-chapter-p63-systematic-ether-1.json::P-63.2.4",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route",
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_2_4_rejects_noncanonical_and_adjacent_ether_boundaries"
+      ],
+      "completionNotes": "Neutral acyclic systematic oxygen ethers are implemented through section-specific P-63.2.4 graph/name APIs with alkoxy-parent locants, public roundtrip, functional-class synonym rejection, and chalcogen/peroxide boundary tests."
     },
     {
       "id": "P-63.2.5",

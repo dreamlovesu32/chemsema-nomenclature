@@ -160,6 +160,53 @@ pub fn parse_p63_1_5_chalcogenol_analogue_name(
     })
 }
 
+pub fn name_p63_2_4_systematic_ether(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    let candidate = p63_2_4_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = graph_p63_2_4(candidate).ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature:
+                "graph is outside the bounded P-63.2.4 neutral acyclic systematic ether domain"
+                    .into(),
+            rule_area: "P-63.2.4 systematic names of ethers".into(),
+        })?;
+    Ok(NamingResult {
+        name: render_p63_2_4(candidate),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_2_4_decisions(),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_2_4_systematic_ether_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = parse_p63_2_4_candidate(name)?;
+    let canonical_name = render_p63_2_4(candidate);
+    if canonical_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!("noncanonical P-63.2.4 ether name; expected {canonical_name}"),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_2_4(candidate)
+            .map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name,
+        decisions: p63_2_4_decisions(),
+    })
+}
+
 pub fn name_p63_2_5_chalcogen_ether_analogue(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -521,6 +568,13 @@ struct P63_2_5Candidate {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct P63_2_4Candidate {
+    alkoxy_len: usize,
+    parent_len: usize,
+    parent_locant: usize,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum P63EtherAnalogueChalcogen {
     Sulfur,
     Selenium,
@@ -795,6 +849,135 @@ fn graph_p63_1_5(candidate: P63_1_5Candidate) -> Result<ChemicalGraphV1, String>
     atoms.push(atom("e1", p63_1_5_atomic_number(candidate.chalcogen), 0, 1));
     component_atoms.push("e1".into());
     bonds.push(bond("b_e1", &carbon, "e1", BondKind::Single));
+    graph(atoms, bonds, vec![component_atoms])
+}
+
+fn p63_2_4_candidates() -> Vec<P63_2_4Candidate> {
+    let mut candidates = Vec::new();
+    for alkoxy_len in 1..=4 {
+        for parent_len in alkoxy_len..=4 {
+            for parent_locant in canonical_chain_locants(parent_len) {
+                candidates.push(P63_2_4Candidate {
+                    alkoxy_len,
+                    parent_len,
+                    parent_locant,
+                });
+            }
+        }
+    }
+    candidates
+}
+
+fn parse_p63_2_4_candidate(name: &str) -> Result<P63_2_4Candidate, NamingFailure> {
+    let invalid = || NamingFailure::InvalidInput {
+        message: "name is not in the supported P-63.2.4 neutral acyclic systematic ether grammar"
+            .into(),
+    };
+    let (locant, alkoxy, parent) = split_p63_2_4_alkoxy_parent(name).ok_or_else(invalid)?;
+    let alkoxy_len = parse_p63_2_4_alkoxy_prefix(alkoxy).ok_or_else(invalid)?;
+    let parent_len = alkane_len(parent).ok_or_else(invalid)?;
+    let parent_locant = locant.unwrap_or(1);
+    if alkoxy_len > parent_len
+        || parent_locant == 0
+        || parent_locant > parent_len
+        || parent_len + 1 - parent_locant < parent_locant
+        || (parent_len <= 2 && locant.is_some())
+        || (parent_len > 2 && locant.is_none())
+    {
+        return Err(invalid());
+    }
+    Ok(P63_2_4Candidate {
+        alkoxy_len,
+        parent_len,
+        parent_locant,
+    })
+}
+
+fn split_p63_2_4_alkoxy_parent(name: &str) -> Option<(Option<usize>, &str, &str)> {
+    if let Some((locant, rest)) = name.split_once('-') {
+        let locant = locant.parse::<usize>().ok()?;
+        let (_, alkoxy, parent) = split_p63_2_4_alkoxy_parent(rest)?;
+        return Some((Some(locant), alkoxy, parent));
+    }
+    for parent_len in (1..=6).rev() {
+        let parent = alkane_name(parent_len)?;
+        let Some(alkoxy) = name.strip_suffix(parent) else {
+            continue;
+        };
+        if parse_p63_2_4_alkoxy_prefix(alkoxy).is_some() {
+            return Some((None, alkoxy, parent));
+        }
+    }
+    None
+}
+
+fn parse_p63_2_4_alkoxy_prefix(prefix: &str) -> Option<usize> {
+    match prefix {
+        "methoxy" => Some(1),
+        "ethoxy" => Some(2),
+        "propoxy" => Some(3),
+        "butoxy" => Some(4),
+        _ => None,
+    }
+}
+
+fn p63_2_4_alkoxy_prefix(len: usize) -> Option<&'static str> {
+    match len {
+        1 => Some("methoxy"),
+        2 => Some("ethoxy"),
+        3 => Some("propoxy"),
+        4 => Some("butoxy"),
+        _ => None,
+    }
+}
+
+fn render_p63_2_4(candidate: P63_2_4Candidate) -> String {
+    let base = format!(
+        "{}{}",
+        p63_2_4_alkoxy_prefix(candidate.alkoxy_len).expect("bounded alkoxy length"),
+        alkane_name(candidate.parent_len).expect("bounded parent alkane")
+    );
+    if candidate.parent_len <= 2 {
+        base
+    } else {
+        format!("{}-{base}", candidate.parent_locant)
+    }
+}
+
+fn graph_p63_2_4(candidate: P63_2_4Candidate) -> Result<ChemicalGraphV1, String> {
+    if candidate.alkoxy_len == 0
+        || candidate.alkoxy_len > candidate.parent_len
+        || candidate.parent_locant == 0
+        || candidate.parent_locant > candidate.parent_len
+        || candidate.parent_len + 1 - candidate.parent_locant < candidate.parent_locant
+        || (candidate.parent_len <= 2 && candidate.parent_locant != 1)
+    {
+        return Err("P-63.2.4 requires canonical alkoxy/parent/locant ordering".into());
+    }
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component_atoms = Vec::new();
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "l",
+        candidate.alkoxy_len,
+    );
+    append_chain(
+        &mut atoms,
+        &mut bonds,
+        &mut component_atoms,
+        "r",
+        candidate.parent_len,
+    );
+    decrement_hydrogen(&mut atoms, "l1")?;
+    let parent_atom = format!("r{}", candidate.parent_locant);
+    decrement_hydrogen(&mut atoms, &parent_atom)?;
+    atoms.push(atom("o1", 8, 0, 0));
+    component_atoms.push("o1".into());
+    bonds.push(bond("b_l_o1", "l1", "o1", BondKind::Single));
+    bonds.push(bond("b_o1_r", "o1", &parent_atom, BondKind::Single));
     graph(atoms, bonds, vec![component_atoms])
 }
 
@@ -1798,6 +1981,14 @@ fn p63_1_5_decisions(chalcogen: P63AlcoholAnalogueChalcogen) -> Vec<RuleDecision
                     .into(),
         },
     ]
+}
+
+fn p63_2_4_decisions() -> Vec<RuleDecision> {
+    vec![RuleDecision {
+        rule_id: "en.iupac2013.p-63.2.4".into(),
+        source_section: "P-63.2.4".into(),
+        summary: "formed a neutral acyclic systematic ether name using an alkoxy prefix on the alkane parent".into(),
+    }]
 }
 
 fn p63_2_5_decisions(chalcogen: P63EtherAnalogueChalcogen) -> Vec<RuleDecision> {

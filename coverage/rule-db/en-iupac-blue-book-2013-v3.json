@@ -1021,24 +1021,27 @@
       "section": "P-63.2.4",
       "title": "Systematic names of ethers",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
-          "page": 19,
+          "page": 537,
           "paragraph": 1,
-          "kind": "rule-body",
+          "kind": "rule-card-source",
           "textHash": "sha256:db593909d4758e3333bea10f4ae15573203d378a99489f022c66b76d9ec94746"
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_2_4_systematic_ether_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_4_systematic_ether"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_2_4_simple_systematic_ethers"
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route"
       ],
       "dependencies": [
-        "P-63.2.1"
+        "P-63.2.1",
+        "P-63.2.2",
+        "P-63.2.5",
+        "P-63.3.1"
       ]
     },
     {
@@ -11972,6 +11975,20 @@
       "assertionKinds": [
         "public-policy-api",
         "public-name-to-structure-or-structure-to-name-where-applicable",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.4"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "negative-boundary",
+        "graph-order-invariance",
         "evidence-v2"
       ]
     }

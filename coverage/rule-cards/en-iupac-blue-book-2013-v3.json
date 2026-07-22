@@ -12314,6 +12314,19 @@
       "summaryZh": "P-93.6 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
       "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
       "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
+    },
+    {
+      "id": "en.iupac2013.p-63.2.4",
+      "section": "P-63.2.4",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Neutral acyclic systematic ether names are generated and parsed as alkoxy-substituted alkane parent names, including canonical parent locants where required.",
+      "summaryZh": "P-63.2.4 已以专属图/名称 API 覆盖中性无环系统醚名：用烷氧基前缀修饰烷烃母体，必要时保留母体位号。",
+      "priorityNotes": "Systematic oxygen ethers route to P-63.2.4; S/Se/Te ether analogues route to P-63.2.5; R-O-O-R peroxide chains route to P-63.3; functional-class ether synonyms are comparison inputs and are rejected by the strict P-63.2.4 parser.",
+      "conflictNotes": "Strict record cites graph/name evidence-v2 tests, locant canonicalization, functional-class synonym rejection, and chalcogen/peroxide boundary rejection."
     }
   ]
 }

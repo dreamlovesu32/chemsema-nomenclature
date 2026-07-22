@@ -1,11 +1,12 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    name_p63_1_5_chalcogenol_analogue, name_p63_2_5_chalcogen_ether_analogue,
-    name_p63_3_chalcogen_peroxide_analogue, name_p63_4_chalcogen_hydroperoxide_analogue,
-    name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
-    name_p63_7_polyfunctional_chalcogenol, name_p63_8_2_cyclic_salt_heterocycle,
-    name_p63_8_chalcogen_salt, parse_p63_1_5_chalcogenol_analogue_name,
+    name_p63_1_5_chalcogenol_analogue, name_p63_2_4_systematic_ether,
+    name_p63_2_5_chalcogen_ether_analogue, name_p63_3_chalcogen_peroxide_analogue,
+    name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
+    name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt,
+    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_4_systematic_ether_name,
     parse_p63_2_5_chalcogen_ether_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
     parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
@@ -73,6 +74,33 @@ fn evidence_v2_p_63_1_5_chalcogenol_analogues_use_suffix_route() {
             name_p63_1_5_chalcogenol_analogue(&parsed.graph)
                 .unwrap()
                 .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route() {
+    let section = "P-63.2.4";
+    for name in [
+        "methoxymethane",
+        "methoxyethane",
+        "ethoxyethane",
+        "1-methoxypropane",
+        "2-methoxypropane",
+        "1-ethoxypropane",
+        "1-propoxybutane",
+    ] {
+        let parsed = parse_p63_2_4_systematic_ether_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_2_4_systematic_ether(&parsed.graph).unwrap().name,
             name
         );
         assert_public_roundtrip_cites(section, name);
@@ -354,6 +382,30 @@ fn p63_6_rejects_functional_class_name_as_preferred_substitutive_boundary() {
             kind: Some(NameKind::Preferred),
         })
         .is_err()
+    );
+}
+
+#[test]
+fn p63_2_4_rejects_noncanonical_and_adjacent_ether_boundaries() {
+    assert!(
+        parse_p63_2_4_systematic_ether_name("methoxypropane").is_err(),
+        "propane and longer parent ethers require an explicit parent locant in this systematic slice"
+    );
+    assert!(
+        parse_p63_2_4_systematic_ether_name("1-methoxyethane").is_err(),
+        "ethane parent locant is omitted in the canonical bounded systematic slice"
+    );
+    assert!(
+        parse_p63_2_4_systematic_ether_name("ethyl methyl ether").is_err(),
+        "functional-class ether synonyms are comparison inputs, not P-63.2.4 systematic names"
+    );
+    assert!(
+        parse_p63_2_4_systematic_ether_name("methyl ethyl sulfide").is_err(),
+        "sulfides belong to P-63.2.5, not oxygen ether systematic nomenclature"
+    );
+    assert!(
+        parse_p63_2_4_systematic_ether_name("methyl ethyl peroxide").is_err(),
+        "R-O-O-R compounds belong to P-63.3, not P-63.2.4"
     );
 }
 

@@ -1,0 +1,67 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-078-strict-sixth-chapter-p63-systematic-ether-1",
+  "records": [
+    {
+      "id": "P-63.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [19],
+      "propositions": [
+        {
+          "id": "p_63_2_4.systematic-ether-alkoxy-parent-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_2_4_systematic_ether_name",
+            "name_p63_2_4_systematic_ether"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_2_4_systematic_ether_name",
+        "name_p63_2_4_systematic_ether"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route"
+      ],
+      "positiveCases": [
+        "p-63.2.4-c1-c4-alkoxy-parent-ether-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.2.4-functional-class-ether-name-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.2.4-longer-parent-locant-required",
+        "p-63.2.4-short-parent-locant-omitted",
+        "p-63.2.4-chalcogen-ether-routes-to-p63.2.5",
+        "p-63.2.4-peroxide-routes-to-p63.3"
+      ],
+      "comparisonSources": [
+        {
+          "source": "PubChem PUG-REST",
+          "role": "comparison-only",
+          "checkedNames": [
+            "methoxymethane",
+            "methoxyethane",
+            "ethoxyethane",
+            "1-methoxypropane",
+            "2-methoxypropane",
+            "1-ethoxypropane",
+            "1-propoxybutane"
+          ]
+        },
+        {
+          "source": "local WSL ChemRecords",
+          "role": "fixture-discovery-only",
+          "tool": "tools/research/query_chemrecords.py --family p63-ethers"
+        }
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

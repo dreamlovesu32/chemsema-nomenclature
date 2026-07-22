@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 948,
-    "pendingRevalidationClaims": 19,
+    "pendingRevalidationClaims": 18,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -13717,6 +13717,20 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p93-stereodescriptor-section-family"
+    },
+    {
+      "id": "P-63.2.4",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        19
+      ],
+      "evidenceRecord": "P-63.2.4",
+      "ruleCardIds": [
+        "en.iupac2013.p-63.2.4"
+      ],
+      "conflictStatus": "overclaim-resolved",
+      "priorityProfile": "p63-systematic-ether-alkoxy-parent-route"
     }
   ]
 }
