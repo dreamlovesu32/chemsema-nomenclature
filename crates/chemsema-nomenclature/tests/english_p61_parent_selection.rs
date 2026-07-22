@@ -1,6 +1,7 @@
 use chemsema_nomenclature::english::{
-    P6121AcyclicParentSelection, P6122CyclicParentSelection, p61_2_1_acyclic_parent_selection,
-    p61_2_2_cyclic_parent_selection,
+    P6121AcyclicParentSelection, P6122CyclicParentSelection, P6123RingChainParentSelection,
+    p61_2_1_acyclic_parent_selection, p61_2_2_cyclic_parent_selection,
+    p61_2_3_ring_chain_parent_selection,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -100,6 +101,67 @@ fn p61_2_2_rejects_reversed_cyclic_parent_choices() {
         assert_eq!(
             class,
             P6122CyclicParentSelection::NonpreferredReversedParent
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+}
+
+#[test]
+fn p61_2_3_ring_chain_source_examples_are_rule_activated() {
+    for (name, expected) in [
+        (
+            "1,2-xylene",
+            P6123RingChainParentSelection::RetainedXylenePreferredButUnsubstitutable,
+        ),
+        (
+            "1,2-dimethylbenzene",
+            P6123RingChainParentSelection::RetainedXylenePreferredButUnsubstitutable,
+        ),
+        (
+            "1,4-diethenylbenzene",
+            P6123RingChainParentSelection::RetainedXylenePreferredButUnsubstitutable,
+        ),
+        (
+            "decylcyclohexane",
+            P6123RingChainParentSelection::RingPreferredToChain,
+        ),
+        (
+            "(prop-2-en-1-yl)cyclohexane",
+            P6123RingChainParentSelection::RingSubstitutedByUnsaturatedChain,
+        ),
+        (
+            "1,3,5-tri(decyl)cyclohexane",
+            P6123RingChainParentSelection::MultiplicativePrefixBoundary,
+        ),
+    ] {
+        let (class, decisions) = p61_2_3_ring_chain_parent_selection(name).unwrap();
+        assert_eq!(class, expected);
+        assert!(
+            decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.2.3")
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+}
+
+#[test]
+fn p61_2_3_rejects_retained_or_reversed_ring_chain_names() {
+    for name in [
+        "o-methyltoluene",
+        "1-cyclohexyldecane",
+        "3-cyclohexylprop-1-ene",
+        "allylcyclohexane",
+        "1,3,5-tris(decyl)cyclohexane",
+        "styrene",
+        "stilbene",
+        "fulvene",
+        "mesitylene",
+    ] {
+        let (class, decisions) = p61_2_3_ring_chain_parent_selection(name).unwrap();
+        assert_eq!(
+            class,
+            P6123RingChainParentSelection::DeprecatedRetainedOrReversedName
         );
         validate_decision_trace(&decisions).unwrap();
     }

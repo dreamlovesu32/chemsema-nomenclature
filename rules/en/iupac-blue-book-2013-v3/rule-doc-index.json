@@ -5,11 +5,11 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "strict-verified-existing-card": 796,
-    "draft-from-raw": 240,
-    "public-tested-partial": 18,
+    "draft-from-raw": 239,
     "draft-from-reviewed-source": 37,
-    "strict-verified": 7
+    "public-tested-partial": 19,
+    "strict-verified": 7,
+    "strict-verified-existing-card": 796
   },
   "familyCounts": {
     "appendix-reference-data": 3,
@@ -11402,7 +11402,7 @@
       "title": "Hydrocarbons consisting of rings and chains",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.2.3.md",
       "pdfPages": [
         497,
@@ -11410,10 +11410,10 @@
         499,
         500
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=8",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 15,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 15,
       "rawExtractedPdfPages": [
         497,
         498,
@@ -11422,7 +11422,8 @@
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 8
+      "candidateHeadingCount": 8,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.2.4",

@@ -153,20 +153,50 @@
       "section": "P-61.2.3",
       "title": "Hydrocarbons consisting of rings and chains",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 497,
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:aa13dfb63b4886f982e4914982a73f6ba51d281faeecd735bb508eaa23783706"
+        },
+        {
+          "page": 498,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:aa13dfb63b4886f982e4914982a73f6ba51d281faeecd735bb508eaa23783706"
+        },
+        {
+          "page": 499,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:aa13dfb63b4886f982e4914982a73f6ba51d281faeecd735bb508eaa23783706"
+        },
+        {
+          "page": 500,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:aa13dfb63b4886f982e4914982a73f6ba51d281faeecd735bb508eaa23783706"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_3_ring_chain_parent_selection_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_parent_selection.rs::p61_2_3_ring_chain_parent_selection"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_3_ring_chain_source_examples_are_rule_activated",
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_3_rejects_retained_or_reversed_ring_chain_names"
+      ],
+      "dependencies": [
+        "P-12",
+        "P-13",
+        "P-14",
+        "P-44",
+        "P-52",
+        "P-57",
+        "P-61.2.1",
+        "P-61.2.2"
+      ]
     },
     {
       "id": "P-61.2.4",

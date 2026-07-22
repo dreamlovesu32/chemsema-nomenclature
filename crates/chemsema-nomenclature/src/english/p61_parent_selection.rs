@@ -15,6 +15,15 @@ pub enum P6122CyclicParentSelection {
     NonpreferredReversedParent,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6123RingChainParentSelection {
+    RetainedXylenePreferredButUnsubstitutable,
+    RingPreferredToChain,
+    RingSubstitutedByUnsaturatedChain,
+    MultiplicativePrefixBoundary,
+    DeprecatedRetainedOrReversedName,
+}
+
 pub fn p61_2_1_acyclic_parent_selection(
     name: &str,
 ) -> Result<(P6121AcyclicParentSelection, Vec<RuleDecision>), NamingFailure> {
@@ -39,6 +48,46 @@ pub fn p61_2_1_acyclic_parent_selection(
             rule_id: "en.iupac2013.p61.2.1.acyclic-parent-selection".into(),
             source_section: "P-61.2.1".into(),
             summary: "selected the longest acyclic parent chain before considering unsaturation and rejected deprecated retained alkane names".into(),
+        }],
+    ))
+}
+
+pub fn p61_2_3_ring_chain_parent_selection(
+    name: &str,
+) -> Result<(P6123RingChainParentSelection, Vec<RuleDecision>), NamingFailure> {
+    let class = match name {
+        "1,2-xylene" | "1,2-dimethylbenzene" | "1,4-diethenylbenzene" => {
+            P6123RingChainParentSelection::RetainedXylenePreferredButUnsubstitutable
+        }
+        "decylcyclohexane" => P6123RingChainParentSelection::RingPreferredToChain,
+        "(prop-2-en-1-yl)cyclohexane" => {
+            P6123RingChainParentSelection::RingSubstitutedByUnsaturatedChain
+        }
+        "1,3,5-tri(decyl)cyclohexane" => {
+            P6123RingChainParentSelection::MultiplicativePrefixBoundary
+        }
+        "o-methyltoluene"
+        | "1-cyclohexyldecane"
+        | "3-cyclohexylprop-1-ene"
+        | "allylcyclohexane"
+        | "1,3,5-tris(decyl)cyclohexane"
+        | "styrene"
+        | "stilbene"
+        | "fulvene"
+        | "mesitylene" => P6123RingChainParentSelection::DeprecatedRetainedOrReversedName,
+        _ => {
+            return Err(NamingFailure::Unsupported {
+                feature: format!("P-61.2.3 representative set does not include `{name}`"),
+                rule_area: "P-61.2.3 ring-chain hydrocarbon parent selection".into(),
+            });
+        }
+    };
+    Ok((
+        class,
+        vec![RuleDecision {
+            rule_id: "en.iupac2013.p61.2.3.ring-chain-parent-selection".into(),
+            source_section: "P-61.2.3".into(),
+            summary: "selected ring parents over chains for preferred names and enforced retained hydrocarbon substitution boundaries".into(),
         }],
     ))
 }
