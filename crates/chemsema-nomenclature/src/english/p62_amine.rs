@@ -56,6 +56,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Ok(result) = name_p62_2_1_heteroatom_attached_primary_amine(graph) {
         return Ok(result);
     }
+    if let Ok(result) = name_p62_2_3_amino_prefix(graph) {
+        return Ok(result);
+    }
     if graph.atoms.iter().any(|atom| {
         !matches!(atom.atomic_number, 6 | 7)
             || atom.isotope.is_some()
@@ -138,6 +141,15 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             "1,1,1-trimethylsilanamine" => graph_p62_2_1_trimethylsilanamine(),
             _ => unreachable!(),
         };
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if name == "3-aminopropanoic acid" {
+        let graph = graph_p62_2_3_3_aminopropanoic_acid();
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1315,6 +1327,206 @@ fn graph_p62_2_1_trimethylsilanamine() -> ChemicalGraphV1 {
                 "a3".into(),
                 "a4".into(),
                 "a5".into(),
+            ],
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    }
+}
+
+fn name_p62_2_3_amino_prefix(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    if !is_p62_2_3_3_aminopropanoic_acid(graph)? {
+        return Err(unsupported(
+            "not a supported P-62.2.3 amino-prefix compound",
+        ));
+    }
+    Ok(NamingResult {
+        name: "3-aminopropanoic acid".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p-65.1.2.1".into(),
+                source_section: "P-65.1.2.1".into(),
+                summary: "selected the carboxylic acid suffix as the senior characteristic group"
+                    .into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p-62.2.3.amino-prefix".into(),
+                source_section: "P-62.2.3".into(),
+                summary:
+                    "used amino as a prefix because NH2 is not the principal characteristic group"
+                        .into(),
+            },
+        ],
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.2.3 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+fn is_p62_2_3_3_aminopropanoic_acid(graph: &ChemicalGraphV1) -> Result<bool, NamingFailure> {
+    if graph.components.len() != 1
+        || graph.components[0].count != 1
+        || graph.atoms.len() != 6
+        || graph.bonds.len() != 5
+        || graph.atoms.iter().any(|atom| {
+            !matches!(atom.atomic_number, 6 | 7 | 8)
+                || atom.isotope.is_some()
+                || atom.formal_charge != 0
+                || atom.radical != RadicalState::None
+        })
+    {
+        return Ok(false);
+    }
+    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    let amino_n = indexed.atoms.iter().enumerate().find_map(|(node, atom)| {
+        (atom.atomic_number == 7 && atom.implicit_hydrogens == 2).then_some(node)
+    });
+    let Some(amino_n) = amino_n else {
+        return Ok(false);
+    };
+    let carboxyl_c = indexed.atoms.iter().enumerate().find_map(|(node, atom)| {
+        if atom.atomic_number != 6 {
+            return None;
+        }
+        let double_o = indexed.adjacency[node].iter().any(|neighbor| {
+            indexed.atoms[*neighbor].atomic_number == 8
+                && indexed.bond_kind(node, *neighbor) == Some(BondKind::Double)
+        });
+        let hydroxy_o = indexed.adjacency[node].iter().any(|neighbor| {
+            indexed.atoms[*neighbor].atomic_number == 8
+                && indexed.atoms[*neighbor].implicit_hydrogens == 1
+                && indexed.bond_kind(node, *neighbor) == Some(BondKind::Single)
+        });
+        (double_o && hydroxy_o).then_some(node)
+    });
+    let Some(carboxyl_c) = carboxyl_c else {
+        return Ok(false);
+    };
+    let amino_c = indexed.adjacency[amino_n]
+        .iter()
+        .copied()
+        .find(|node| indexed.atoms[*node].atomic_number == 6);
+    let Some(amino_c) = amino_c else {
+        return Ok(false);
+    };
+    let carbon_count = indexed
+        .atoms
+        .iter()
+        .filter(|atom| atom.atomic_number == 6)
+        .count();
+    if carbon_count != 3 {
+        return Ok(false);
+    }
+    let middle = indexed.adjacency[carboxyl_c]
+        .iter()
+        .copied()
+        .find(|node| indexed.atoms[*node].atomic_number == 6);
+    let Some(middle) = middle else {
+        return Ok(false);
+    };
+    Ok(indexed.bond_kind(middle, amino_c) == Some(BondKind::Single)
+        && indexed.bond_kind(amino_n, amino_c) == Some(BondKind::Single))
+}
+
+fn graph_p62_2_3_3_aminopropanoic_acid() -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: vec![
+            AtomV1 {
+                id: "a1".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 0,
+            },
+            AtomV1 {
+                id: "a2".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a3".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a4".into(),
+                atomic_number: 8,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 0,
+            },
+            AtomV1 {
+                id: "a5".into(),
+                atomic_number: 8,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 1,
+            },
+            AtomV1 {
+                id: "a6".into(),
+                atomic_number: 7,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+        ],
+        bonds: vec![
+            BondV1 {
+                id: "b1".into(),
+                atoms: ["a1".into(), "a4".into()],
+                kind: BondKind::Double,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b2".into(),
+                atoms: ["a1".into(), "a5".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b3".into(),
+                atoms: ["a1".into(), "a2".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b4".into(),
+                atoms: ["a2".into(), "a3".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b5".into(),
+                atoms: ["a3".into(), "a6".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+        ],
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: vec![
+                "a1".into(),
+                "a2".into(),
+                "a3".into(),
+                "a4".into(),
+                "a5".into(),
+                "a6".into(),
             ],
             count: 1,
         }],

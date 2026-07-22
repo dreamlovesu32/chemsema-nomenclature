@@ -647,18 +647,22 @@
       "section": "P-62.2.3",
       "title": "The prefix ‘amino’",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested",
       "sourceSpans": [
         {
-          "page": 1074,
+          "page": 513,
           "paragraph": 1,
           "kind": "rule-card-source",
-          "textHash": "sha256:c280ceae097f08d6bd9f70b8300afc89704dd832f2985f876f9aa712cf054b8e"
+          "textHash": "sha256:adcfc226aa93953b6be6756993f9596787b032b1d56a38e2083734479f2e011f"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional"
       ],
       "dependencies": []
     },
@@ -12564,6 +12568,21 @@
         "public-structure-to-name",
         "public-name-to-structure",
         "retained-pin",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs",
+      "activates": [
+        "P-62.2.3"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "senior-characteristic-group-boundary",
+        "negative-boundary",
+        "graph-order-invariance",
         "counts-for-evidence-v2-false"
       ]
     }

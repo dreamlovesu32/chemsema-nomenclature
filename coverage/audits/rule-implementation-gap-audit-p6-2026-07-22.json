@@ -1132,9 +1132,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -1144,13 +1144,13 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-reviewed-source",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         513,
@@ -1158,6 +1158,7 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_amino_prefix.rs::p62_2_3_amino_prefix_carboxylic_acid_slice_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_3_amino_prefix_gap_is_publicly_rejected"
       ],
       "missingTestSymbols": [],
