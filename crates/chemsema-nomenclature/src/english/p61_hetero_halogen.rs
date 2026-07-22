@@ -11,6 +11,12 @@ use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision,
 
 use super::alkane::MULTIPLIERS;
 
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+struct P6132Substituents {
+    halogens: BTreeMap<HeteroHalogen, usize>,
+    methyl_count: usize,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum HeteroHalogen {
     Bromo,
@@ -60,7 +66,7 @@ pub fn name_p61_3_2_hetero_halogen(graph: &ChemicalGraphV1) -> Result<NamingResu
             || atom.radical != RadicalState::None
             || !matches!(
                 atom.atomic_number,
-                5 | 13 | 14 | 31 | 32 | 49 | 50 | 53 | 81 | 82 | 83 | 9 | 17 | 35
+                5 | 6 | 13 | 14 | 31 | 32 | 49 | 50 | 53 | 81 | 82 | 83 | 9 | 17 | 35
             )
     }) {
         return Err(unsupported(
@@ -82,7 +88,7 @@ pub fn name_p61_3_2_hetero_halogen(graph: &ChemicalGraphV1) -> Result<NamingResu
         ));
     }
     let (center, hydride) = centers[0];
-    let mut groups = BTreeMap::<HeteroHalogen, usize>::new();
+    let mut substituents = P6132Substituents::default();
     let mut bond_order = 0usize;
     for &neighbor in &indexed.adjacency[center] {
         if indexed.bond_kind(center, neighbor) != Some(BondKind::Single) {
@@ -90,16 +96,23 @@ pub fn name_p61_3_2_hetero_halogen(graph: &ChemicalGraphV1) -> Result<NamingResu
                 "heteroatom-halogen slice accepts only single bonds",
             ));
         }
-        let halogen = halogen_from_atomic_number(indexed.atoms[neighbor].atomic_number)
-            .ok_or_else(|| unsupported("nonhalogen substituent attached to heteroatom parent"))?;
-        if indexed.atoms[neighbor].implicit_hydrogens != 0 || indexed.adjacency[neighbor].len() != 1
-        {
-            return Err(invalid("standard-valence halogen must be terminal"));
+        if let Some(halogen) = halogen_from_atomic_number(indexed.atoms[neighbor].atomic_number) {
+            if indexed.atoms[neighbor].implicit_hydrogens != 0
+                || indexed.adjacency[neighbor].len() != 1
+            {
+                return Err(invalid("standard-valence halogen must be terminal"));
+            }
+            *substituents.halogens.entry(halogen).or_default() += 1;
+        } else if is_terminal_methyl(&indexed, center, neighbor) {
+            substituents.methyl_count += 1;
+        } else {
+            return Err(unsupported(
+                "nonhalogen substituent attached to heteroatom parent",
+            ));
         }
-        *groups.entry(halogen).or_default() += 1;
         bond_order += 1;
     }
-    if groups.is_empty() {
+    if substituents.halogens.is_empty() {
         return Err(unsupported("no heteroatom-attached halogen prefix"));
     }
     if usize::from(indexed.atoms[center].implicit_hydrogens) + bond_order
@@ -109,7 +122,11 @@ pub fn name_p61_3_2_hetero_halogen(graph: &ChemicalGraphV1) -> Result<NamingResu
             "parent hydride center does not have its standard bonding number",
         ));
     }
-    let name = format!("{}{}", render_prefix_groups(&groups)?, hydride.name);
+    let name = format!(
+        "{}{}",
+        render_substituent_prefixes(&substituents)?,
+        hydride.name
+    );
     Ok(result(&name))
 }
 
@@ -122,8 +139,8 @@ pub fn parse_p61_3_2_hetero_halogen(
         ));
     }
     let (prefix_text, hydride) = split_parent(name)?;
-    let groups = parse_prefix_groups(prefix_text)?;
-    let graph = graph_for(hydride, &groups)?;
+    let substituents = parse_prefix_groups(prefix_text)?;
+    let graph = graph_for(hydride, &substituents)?;
     let named = name_p61_3_2_hetero_halogen(&graph)?;
     if named.name != name {
         return Err(invalid(format!(
@@ -151,18 +168,23 @@ fn split_parent(name: &str) -> Result<(&str, MononuclearHydride), NamingFailure>
         .ok_or_else(|| unsupported("name does not end in a supported P-61.3.2 parent hydride"))
 }
 
-fn parse_prefix_groups(prefix_text: &str) -> Result<BTreeMap<HeteroHalogen, usize>, NamingFailure> {
-    let mut output = BTreeMap::new();
+fn parse_prefix_groups(prefix_text: &str) -> Result<P6132Substituents, NamingFailure> {
+    let mut output = P6132Substituents::default();
     let mut text = prefix_text;
     while !text.is_empty() {
-        let (halogen, count, consumed) = parse_prefix_token(text)?;
-        *output.entry(halogen).or_default() += count;
+        if let Some((count, consumed)) = parse_methyl_prefix_token(text) {
+            output.methyl_count += count;
+            text = &text[consumed..];
+            continue;
+        }
+        let (halogen, count, consumed) = parse_halogen_prefix_token(text)?;
+        *output.halogens.entry(halogen).or_default() += count;
         text = &text[consumed..];
     }
     Ok(output)
 }
 
-fn parse_prefix_token(text: &str) -> Result<(HeteroHalogen, usize, usize), NamingFailure> {
+fn parse_halogen_prefix_token(text: &str) -> Result<(HeteroHalogen, usize, usize), NamingFailure> {
     for halogen in [
         HeteroHalogen::Bromo,
         HeteroHalogen::Chloro,
@@ -183,14 +205,28 @@ fn parse_prefix_token(text: &str) -> Result<(HeteroHalogen, usize, usize), Namin
     Err(unsupported("unsupported P-61.3.2 halogen prefix token"))
 }
 
+fn parse_methyl_prefix_token(text: &str) -> Option<(usize, usize)> {
+    if text.starts_with("methyl") {
+        return Some((1, "methyl".len()));
+    }
+    for count in (2..=4).rev() {
+        let token = format!("{}(methyl)", MULTIPLIERS[count]);
+        if text.starts_with(&token) {
+            return Some((count, token.len()));
+        }
+    }
+    None
+}
+
 fn graph_for(
     hydride: MononuclearHydride,
-    groups: &BTreeMap<HeteroHalogen, usize>,
+    substituents: &P6132Substituents,
 ) -> Result<ChemicalGraphV1, NamingFailure> {
-    let halogen_count = groups.values().sum::<usize>();
-    if halogen_count == 0 || halogen_count > usize::from(hydride.hydrogen_count) {
+    let halogen_count = substituents.halogens.values().sum::<usize>();
+    let substituent_count = halogen_count + substituents.methyl_count;
+    if halogen_count == 0 || substituent_count > usize::from(hydride.hydrogen_count) {
         return Err(invalid(
-            "halogen substitution count exceeds the mononuclear parent hydride valence",
+            "substitution count exceeds the mononuclear parent hydride valence",
         ));
     }
     let mut atoms = vec![AtomV1 {
@@ -199,11 +235,11 @@ fn graph_for(
         isotope: None,
         formal_charge: 0,
         radical: RadicalState::None,
-        implicit_hydrogens: hydride.hydrogen_count - halogen_count as u8,
+        implicit_hydrogens: hydride.hydrogen_count - substituent_count as u8,
     }];
     let mut bonds = Vec::new();
     let mut next = 2usize;
-    for (&halogen, count) in groups {
+    for (&halogen, count) in &substituents.halogens {
         for _ in 0..*count {
             atoms.push(AtomV1 {
                 id: format!("a{next}"),
@@ -222,6 +258,23 @@ fn graph_for(
             next += 1;
         }
     }
+    for _ in 0..substituents.methyl_count {
+        atoms.push(AtomV1 {
+            id: format!("a{next}"),
+            atomic_number: 6,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: 3,
+        });
+        bonds.push(BondV1 {
+            id: format!("b{}", bonds.len() + 1),
+            atoms: ["a1".into(), format!("a{next}")],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+        next += 1;
+    }
     Ok(ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms,
@@ -236,9 +289,9 @@ fn graph_for(
     })
 }
 
-fn render_prefix_groups(groups: &BTreeMap<HeteroHalogen, usize>) -> Result<String, NamingFailure> {
+fn render_substituent_prefixes(substituents: &P6132Substituents) -> Result<String, NamingFailure> {
     let mut rendered = Vec::new();
-    for (&halogen, &count) in groups {
+    for (&halogen, &count) in &substituents.halogens {
         if count >= MULTIPLIERS.len() {
             return Err(unsupported("too many repeated P-61.3.2 halogen prefixes"));
         }
@@ -248,7 +301,24 @@ fn render_prefix_groups(groups: &BTreeMap<HeteroHalogen, usize>) -> Result<Strin
             format!("{}{}", MULTIPLIERS[count], halogen.prefix())
         });
     }
+    if substituents.methyl_count > 0 {
+        if substituents.methyl_count >= MULTIPLIERS.len() {
+            return Err(unsupported("too many repeated P-61.3.2 methyl prefixes"));
+        }
+        rendered.push(if substituents.methyl_count == 1 {
+            "methyl".into()
+        } else {
+            format!("{}(methyl)", MULTIPLIERS[substituents.methyl_count])
+        });
+    }
     Ok(rendered.join(""))
+}
+
+fn is_terminal_methyl(indexed: &IndexedGraph, center: usize, carbon: usize) -> bool {
+    indexed.atoms[carbon].atomic_number == 6
+        && indexed.atoms[carbon].implicit_hydrogens == 3
+        && indexed.adjacency[carbon].len() == 1
+        && indexed.adjacency[carbon][0] == center
 }
 
 fn supported_parent_hydride(atomic_number_value: u8) -> Option<MononuclearHydride> {

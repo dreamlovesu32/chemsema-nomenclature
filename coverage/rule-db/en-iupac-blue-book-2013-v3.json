@@ -204,13 +204,19 @@
       "section": "P-61.3.2",
       "title": "Halogen atoms attached to heteroatoms",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
-          "page": 18,
+          "page": 503,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:e4d1ceb05b3372be581e656e1693461ed897b5b18378e13869a1faf14ccbdabf"
+          "kind": "rule-card-source",
+          "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
+        },
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
         }
       ],
       "implementationSymbols": [
@@ -218,7 +224,9 @@
         "crates/chemsema-nomenclature/src/english/p61_hetero_halogen.rs::name_p61_3_2_hetero_halogen"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_rejects_seniority_exceptions_and_noncanonical_order",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_structure_to_name_is_storage_order_invariant"
       ],
       "dependencies": []
     },
@@ -393,7 +401,7 @@
       "section": "P-61.7",
       "title": "Azides",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 18,
@@ -418,7 +426,7 @@
       "section": "P-61.8",
       "title": "Isocyanates",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 18,
@@ -446,7 +454,7 @@
       "section": "P-61.9",
       "title": "Isocyanides",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 18,
@@ -596,7 +604,7 @@
       "section": "P-62.2.1",
       "title": "Primary amines",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 509,
@@ -625,7 +633,7 @@
       "section": "P-62.2.2",
       "title": "Secondary and tertiary amines",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 511,
@@ -653,7 +661,7 @@
       "section": "P-62.2.3",
       "title": "The prefix ‘amino’",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 513,
@@ -679,7 +687,7 @@
       "section": "P-62.2.4",
       "title": "Polyamines",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 514,
@@ -751,7 +759,7 @@
       "section": "P-62.3.1",
       "title": "Substitutive names for imines",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 519,
@@ -777,7 +785,7 @@
       "section": "P-62.4",
       "title": "N-Substitution of Amines and Imines by Heteroatoms",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 521,
@@ -803,7 +811,7 @@
       "section": "P-62.5",
       "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 522,
@@ -829,7 +837,7 @@
       "section": "P-62.6.1",
       "title": "Cation and anion names",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 523,

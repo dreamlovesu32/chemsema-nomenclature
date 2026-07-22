@@ -11,6 +11,7 @@ fn p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional() {
         "chlorosilane",
         "dichlorosilane",
         "bromochlorosilane",
+        "chlorodi(methyl)borane",
         "trichloroborane",
         "fluorogermane",
         "iodostannane",
@@ -24,6 +25,7 @@ fn p61_3_2_rejects_seniority_exceptions_and_noncanonical_order() {
     assert!(parse_p61_3_2_hetero_halogen("chlorophosphane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("chloromethane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("chlorobromosilane").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("di(methyl)chloroborane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("tetrachloroborane").is_err());
 }
 

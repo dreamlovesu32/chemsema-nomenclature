@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 247,
+    "draft-from-raw": 246,
     "draft-from-reviewed-source": 38,
-    "public-tested-partial": 10,
+    "public-tested-partial": 11,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11477,7 +11477,7 @@
       "title": "Halogen atoms attached to heteroatoms",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.3.2.md",
       "pdfPages": [
         503,
