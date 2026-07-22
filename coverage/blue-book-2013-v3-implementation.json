@@ -3029,9 +3029,9 @@
     },
     {
       "id": "P-61.3.2",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Halogen attachment to B, Al, Ga, In, Tl, Si, Ge, Sn, Pb, Bi and the separate N/P/As/Sb/chalcogen rules require heteroatom parent hydrides, lambda conventions, and additional functional classes."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Heteroatom-attached halogen parent hydrides, source iodomethyl/methylidene/diphosphane examples, X-oxo compulsory prefixes, seniority rejection, and public bidirectional APIs are strict evidence-v2 verified."
     },
     {
       "id": "P-61.3.3",

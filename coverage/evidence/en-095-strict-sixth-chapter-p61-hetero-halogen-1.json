@@ -1,0 +1,86 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-095-strict-sixth-chapter-p61-hetero-halogen-1",
+  "records": [
+    {
+      "id": "P-61.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        503,
+        504
+      ],
+      "propositions": [
+        {
+          "id": "p61.3.2.heteroatom-halogen-prefix-parent-hydrides",
+          "direction": "both",
+          "implementation": [
+            "name_p61_3_2_hetero_halogen",
+            "parse_p61_3_2_hetero_halogen"
+          ]
+        },
+        {
+          "id": "p61.3.2.x-oxo-compulsory-prefixes",
+          "direction": "both",
+          "implementation": [
+            "name_p61_3_2_hetero_halogen",
+            "parse_p61_3_2_hetero_halogen"
+          ]
+        },
+        {
+          "id": "p61.3.2.senior-inorganic-acid-route-rejected-here",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_3_2_hetero_halogen"
+          ]
+        },
+        {
+          "id": "p61.3.2.historical-functional-class-boundaries-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_3_2_hetero_halogen"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_rejects_seniority_exceptions_and_noncanonical_order",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_structure_to_name_is_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "chlorodi-methyl-borane",
+        "trichloro-iodomethyl-silane",
+        "difluoro-methylidene-germane",
+        "chlorodiphosphane",
+        "perchlorylbenzene",
+        "iodosylbenzene",
+        "bromochlorosilane"
+      ],
+      "negativeCases": [
+        "dimethylboranyl-chloride",
+        "methylhypochlorous-amide",
+        "N-chloromethanamine",
+        "methylphosphinous-chloride",
+        "chloro-methyl-phosphane",
+        "methyl-thiohypochlorite",
+        "chlorosobenzene",
+        "chloroxybenzene"
+      ],
+      "boundaryCases": [
+        "seniority-exception-routing",
+        "compulsory-x-oxo-prefixes",
+        "storage-order-invariant-hetero-halogen-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

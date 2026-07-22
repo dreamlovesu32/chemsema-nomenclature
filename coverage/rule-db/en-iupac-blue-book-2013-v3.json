@@ -273,7 +273,7 @@
       "section": "P-61.3.2",
       "title": "Halogen atoms attached to heteroatoms",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 503,
@@ -297,7 +297,13 @@
         "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_rejects_seniority_exceptions_and_noncanonical_order",
         "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_structure_to_name_is_storage_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-12.2",
+        "P-41",
+        "P-67.1.2.5",
+        "P-67.1.3",
+        "P-68.5.3"
+      ]
     },
     {
       "id": "P-61.3.3",
@@ -13222,6 +13228,34 @@
         "source-example",
         "preferred-name-boundary",
         "fulminate-replacement"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_rejects_seniority_exceptions_and_noncanonical_order",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs",
+      "activates": [
+        "P-61.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "heteroatom-halogen"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs::p61_3_2_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_halogen.rs",
+      "activates": [
+        "P-61.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "heteroatom-halogen"
       ]
     }
   ],

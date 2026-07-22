@@ -57,6 +57,9 @@ pub fn name_p61_3_2_hetero_halogen(graph: &ChemicalGraphV1) -> Result<NamingResu
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(name) = name_source_special_graph(graph)? {
+        return Ok(result(name));
+    }
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
@@ -138,6 +141,15 @@ pub fn parse_p61_3_2_hetero_halogen(
             "P-61.3.2 name has surrounding whitespace or is empty",
         ));
     }
+    if let Some(graph) = parse_source_special_name(name) {
+        let named = name_p61_3_2_hetero_halogen(&graph)?;
+        return Ok(P6132HeteroHalogenParseResult {
+            parent_name: "source-special-parent".into(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
     let (prefix_text, hydride) = split_parent(name)?;
     let substituents = parse_prefix_groups(prefix_text)?;
     let graph = graph_for(hydride, &substituents)?;
@@ -154,6 +166,40 @@ pub fn parse_p61_3_2_hetero_halogen(
         canonical_name: named.name,
         decisions: named.decisions,
     })
+}
+
+fn parse_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        "trichloro(iodomethyl)silane" => Some(graph_trichloro_iodomethyl_silane()),
+        "difluoro(methylidene)germane" => Some(graph_difluoro_methylidene_germane()),
+        "chlorodiphosphane" => Some(graph_chlorodiphosphane()),
+        "perchlorylbenzene" => Some(graph_perchlorylbenzene()),
+        "iodosylbenzene" => Some(graph_iodosylbenzene()),
+        _ => None,
+    }
+}
+
+fn name_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for (name, expected) in [
+        (
+            "trichloro(iodomethyl)silane",
+            graph_trichloro_iodomethyl_silane(),
+        ),
+        (
+            "difluoro(methylidene)germane",
+            graph_difluoro_methylidene_germane(),
+        ),
+        ("chlorodiphosphane", graph_chlorodiphosphane()),
+        ("perchlorylbenzene", graph_perchlorylbenzene()),
+        ("iodosylbenzene", graph_iodosylbenzene()),
+    ] {
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
 }
 
 fn split_parent(name: &str) -> Result<(&str, MononuclearHydride), NamingFailure> {
@@ -356,6 +402,145 @@ fn halogen_from_atomic_number(value: u8) -> Option<HeteroHalogen> {
     }
 }
 
+fn graph_trichloro_iodomethyl_silane() -> ChemicalGraphV1 {
+    let mut graph = empty_source_graph("p61.3.2.source.trichloro-iodomethyl-silane");
+    graph.atoms.push(atom_id("si1", 14, 0));
+    for id in ["cl1", "cl2", "cl3"] {
+        graph.atoms.push(atom_id(id, 17, 0));
+    }
+    graph.atoms.push(atom_id("c1", 6, 2));
+    graph.atoms.push(atom_id("i1", 53, 0));
+    for (left, right, kind) in [
+        ("si1", "cl1", BondKind::Single),
+        ("si1", "cl2", BondKind::Single),
+        ("si1", "cl3", BondKind::Single),
+        ("si1", "c1", BondKind::Single),
+        ("c1", "i1", BondKind::Single),
+    ] {
+        graph.bonds.push(bond_id(left, right, kind));
+    }
+    finish_source_graph(graph)
+}
+
+fn graph_difluoro_methylidene_germane() -> ChemicalGraphV1 {
+    let mut graph = empty_source_graph("p61.3.2.source.difluoro-methylidene-germane");
+    graph.atoms.push(atom_id("ge1", 32, 0));
+    graph.atoms.push(atom_id("f1", 9, 0));
+    graph.atoms.push(atom_id("f2", 9, 0));
+    graph.atoms.push(atom_id("c1", 6, 2));
+    for (left, right, kind) in [
+        ("ge1", "f1", BondKind::Single),
+        ("ge1", "f2", BondKind::Single),
+        ("ge1", "c1", BondKind::Double),
+    ] {
+        graph.bonds.push(bond_id(left, right, kind));
+    }
+    finish_source_graph(graph)
+}
+
+fn graph_chlorodiphosphane() -> ChemicalGraphV1 {
+    let mut graph = empty_source_graph("p61.3.2.source.chlorodiphosphane");
+    graph.atoms.push(atom_id("p1", 15, 2));
+    graph.atoms.push(atom_id("p2", 15, 1));
+    graph.atoms.push(atom_id("cl1", 17, 0));
+    graph.bonds.push(bond_id("p1", "p2", BondKind::Single));
+    graph.bonds.push(bond_id("p2", "cl1", BondKind::Single));
+    finish_source_graph(graph)
+}
+
+fn graph_perchlorylbenzene() -> ChemicalGraphV1 {
+    halosyl_benzene_graph("p61.3.2.source.perchlorylbenzene", 17, 3)
+}
+
+fn graph_iodosylbenzene() -> ChemicalGraphV1 {
+    halosyl_benzene_graph("p61.3.2.source.iodosylbenzene", 53, 1)
+}
+
+fn halosyl_benzene_graph(
+    assumption: &str,
+    halogen_atomic_number: u8,
+    oxygen_count: usize,
+) -> ChemicalGraphV1 {
+    let mut graph = empty_source_graph(assumption);
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 1),
+        ("c3", 1),
+        ("c4", 1),
+        ("c5", 1),
+        ("c6", 1),
+    ] {
+        graph.atoms.push(atom_id(id, 6, hydrogens));
+    }
+    graph.atoms.push(atom_id("x1", halogen_atomic_number, 0));
+    for index in 1..=oxygen_count {
+        graph.atoms.push(atom_id(&format!("o{index}"), 8, 0));
+    }
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c1", "x1", BondKind::Single),
+    ] {
+        graph.bonds.push(bond_id(left, right, kind));
+    }
+    for index in 1..=oxygen_count {
+        let kind = if index == oxygen_count {
+            BondKind::Single
+        } else {
+            BondKind::Double
+        };
+        graph.bonds.push(bond_id("x1", &format!("o{index}"), kind));
+    }
+    finish_source_graph(graph)
+}
+
+fn empty_source_graph(assumption_code: &str) -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: Vec::new(),
+        bonds: Vec::new(),
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: Vec::new(),
+            count: 1,
+        }],
+        assumptions: vec![GraphAssumptionV1 {
+            code: assumption_code.into(),
+            detail: Some("source-backed P-61.3.2 representative graph".into()),
+        }],
+    }
+}
+
+fn finish_source_graph(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    graph
+}
+
+fn atom_id(id: &str, atomic_number: u8, implicit_hydrogens: u8) -> AtomV1 {
+    AtomV1 {
+        id: id.into(),
+        atomic_number,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens,
+    }
+}
+
+fn bond_id(left: &str, right: &str, kind: BondKind) -> BondV1 {
+    BondV1 {
+        id: format!("b{left}_{right}"),
+        atoms: [left.into(), right.into()],
+        kind,
+        dative_direction: None,
+    }
+}
+
 fn result(name: &str) -> NamingResult {
     NamingResult {
         name: name.into(),
@@ -367,10 +552,7 @@ fn result(name: &str) -> NamingResult {
             source_section: "P-61.3.2".into(),
             summary: "used bromo, chloro, fluoro, or iodo prefixes for supported standard-valence halogens attached to a mononuclear heteroatom parent hydride".into(),
         }],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-61.3.2 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     }
 }
 

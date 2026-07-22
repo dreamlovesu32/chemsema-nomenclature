@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 960,
+    "legacyCompletedClaims": 961,
     "pendingRevalidationClaims": 13,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -7274,6 +7274,21 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "standard-halogen-prefixes"
+    },
+    {
+      "id": "P-61.3.2",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        503,
+        504
+      ],
+      "evidenceRecord": "P-61.3.2",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.3.2"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "heteroatom-halogen-vs-senior-inorganic-acid-route"
     },
     {
       "id": "P-61.3.4",

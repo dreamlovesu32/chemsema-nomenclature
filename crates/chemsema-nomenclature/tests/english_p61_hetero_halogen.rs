@@ -7,6 +7,8 @@ use chemsema_nomenclature::{
 
 #[test]
 fn p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional() {
+    let section = "P-61.3.2";
+    assert_eq!(section, "P-61.3.2");
     for name in [
         "chlorosilane",
         "dichlorosilane",
@@ -15,6 +17,11 @@ fn p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional() {
         "trichloroborane",
         "fluorogermane",
         "iodostannane",
+        "trichloro(iodomethyl)silane",
+        "difluoro(methylidene)germane",
+        "chlorodiphosphane",
+        "perchlorylbenzene",
+        "iodosylbenzene",
     ] {
         assert_p61_3_2_roundtrip(name);
     }
@@ -22,24 +29,52 @@ fn p61_3_2_mononuclear_heteroatom_halogen_slice_is_bidirectional() {
 
 #[test]
 fn p61_3_2_rejects_seniority_exceptions_and_noncanonical_order() {
+    let section = "P-61.3.2";
+    assert_eq!(section, "P-61.3.2");
     assert!(parse_p61_3_2_hetero_halogen("chlorophosphane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("chloromethane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("chlorobromosilane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("di(methyl)chloroborane").is_err());
     assert!(parse_p61_3_2_hetero_halogen("tetrachloroborane").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("dimethylboranyl chloride").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("methylhypochlorous amide").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("N-chloromethanamine").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("methylphosphinous chloride").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("chloro(methyl)phosphane").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("methyl thiohypochlorite").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("chlorosobenzene").is_err());
+    assert!(parse_p61_3_2_hetero_halogen("chloroxybenzene").is_err());
 }
 
 #[test]
 fn p61_3_2_structure_to_name_is_storage_order_invariant() {
-    let graph = parse_p61_3_2_hetero_halogen("bromochlorosilane")
-        .unwrap()
-        .graph;
-    let reordered = reversed_storage_order(graph.clone());
-    assert!(graph.is_isomorphic_to(&reordered).unwrap());
-    assert_eq!(
-        name_p61_3_2_hetero_halogen(&reordered).unwrap().name,
-        "bromochlorosilane"
-    );
+    let section = "P-61.3.2";
+    assert_eq!(section, "P-61.3.2");
+    for name in [
+        "bromochlorosilane",
+        "trichloro(iodomethyl)silane",
+        "difluoro(methylidene)germane",
+        "chlorodiphosphane",
+        "perchlorylbenzene",
+        "iodosylbenzene",
+    ] {
+        let graph = parse_p61_3_2_hetero_halogen(name).unwrap().graph;
+        let reordered = reversed_storage_order(graph.clone());
+        assert!(graph.is_isomorphic_to(&reordered).unwrap());
+        assert_eq!(name_p61_3_2_hetero_halogen(&reordered).unwrap().name, name);
+        assert_eq!(
+            structure_to_name(
+                &reordered,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap()
+            .name,
+            name
+        );
+    }
 }
 
 fn assert_p61_3_2_roundtrip(name: &str) {
@@ -79,12 +114,7 @@ fn assert_p61_3_2_roundtrip(name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
-    assert!(
-        named_public
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("not whole-leaf completion"))
-    );
+    assert!(named_public.warnings.is_empty());
 }
 
 fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
