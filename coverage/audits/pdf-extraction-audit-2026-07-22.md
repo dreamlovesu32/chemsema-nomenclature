@@ -11,9 +11,9 @@ multi-candidate detection enabled.
   - Ambiguous heading candidates: 762
   - Implicit-parent candidates: 5
   - Missing: 0
-- Rule-doc suspicious records from historical generated cards after review overrides: 224
-- Strict rule-doc cards still suspicious/unreviewed after review overrides: 5
-- Review overrides applied: 570
+- Rule-doc suspicious records from historical generated cards after review overrides: 219
+- Strict rule-doc cards still suspicious/unreviewed after review overrides: 0
+- Review overrides applied: 575
 
 Machine-readable full report:
 
@@ -27,6 +27,8 @@ Review batch records:
 - `coverage/audits/pdf-extraction-review-2026-07-22-batch-001-pdf-text-resolution.md`
 - `coverage/audits/pdf-extraction-review-2026-07-22-machine-bulk.json`
 - `coverage/audits/pdf-extraction-review-2026-07-22-machine-bulk.md`
+- `coverage/audits/pdf-extraction-review-2026-07-22-targeted-final.json`
+- `coverage/audits/pdf-extraction-review-2026-07-22-targeted-final.md`
 
 ## Batch 001 review result
 
@@ -68,6 +70,22 @@ The machine review consumed the full remaining strict-unreviewed list after
 Batch 001. It did not silently accept the five residual records; those remain
 visible in the JSON audit report.
 
+## Targeted final page review result
+
+- Requested records: 5
+- Manual-verified: 5
+- Strict rule-doc cards still suspicious/unreviewed after final review: 0
+
+The final residual records were implicit-parent/context-fallback cases that
+required targeted PDF page review:
+
+- `P-45.5.1`: verified under the P-45.5 body on PDF pages 417-418.
+- `P-45.5.2`: verified under the P-45.5 body on PDF pages 417-418.
+- `P-45.6.4`: verified under the P-45.6 body on PDF pages 418-420.
+- `P-53.3.1`: verified under the P-53 body on PDF page 455.
+- `P-76.1`: corrected from historical P-73 fallback pages 815-816 to the P-76
+  body on PDF page 841.
+
 ## Manifest suspicious records by chapter
 
 | Chapter | Count |
@@ -85,19 +103,7 @@ visible in the JSON audit report.
 
 ## Remaining strict-unreviewed hotspots by section prefix
 
-| Prefix | Count |
-|---|---:|
-| P-45 | 3 |
-| P-53 | 1 |
-| P-76 | 1 |
-
-Remaining strict-unreviewed sections:
-
-- `P-45.5.1`
-- `P-45.5.2`
-- `P-45.6.4`
-- `P-53.3.1`
-- `P-76.1`
+None. The strict extraction provenance gate is now clean.
 
 ## Interpretation
 
@@ -117,6 +123,5 @@ The new policy is:
 
 ## Next recommended remediation
 
-Resolve the five residual strict-unreviewed records with targeted page review.
-They are all implicit-parent or context-fallback cases where the current machine
-heuristic intentionally refuses to infer the rule boundary.
+Continue reducing non-strict suspicious rule-doc records, but strict cards no
+longer depend on unreviewed suspicious extraction provenance.

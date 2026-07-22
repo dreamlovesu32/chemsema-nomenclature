@@ -1,0 +1,81 @@
+{
+  "schema": "chemsema-nomenclature/pdf-extraction-review-batch/1",
+  "id": "pdf-extraction-review-2026-07-22-targeted-final",
+  "generatedAt": "2026-07-22",
+  "method": "targeted PDF page review of residual implicit-parent/context-fallback records",
+  "requestedCount": 5,
+  "statusCounts": {
+    "manual-verified": 5
+  },
+  "records": [
+    {
+      "section": "P-45.5.1",
+      "title": "Earlier in alphanumerical order",
+      "reviewStatus": "manual-verified",
+      "reviewReason": "PDF pages 417-418 contain the P-45.5 parent rule body; this residual item is an implicit child rule under the verified P-45.5 alphanumerical-order section.",
+      "oldPages": [
+        417,
+        418
+      ],
+      "selectedPages": [
+        417,
+        418
+      ]
+    },
+    {
+      "section": "P-45.5.2",
+      "title": "When names based on alphanumerical order are the same",
+      "reviewStatus": "manual-verified",
+      "reviewReason": "PDF pages 417-418 contain the P-45.5 parent rule body; this residual item is an implicit child rule under the verified P-45.5 alphanumerical-order section.",
+      "oldPages": [
+        417,
+        418
+      ],
+      "selectedPages": [
+        417,
+        418
+      ]
+    },
+    {
+      "section": "P-45.6.4",
+      "title": "Application of CIP sequence rules 4 and 5",
+      "reviewStatus": "manual-verified",
+      "reviewReason": "PDF pages 418-420 contain the P-45.6 configuration-only rule body, including the CIP stereodescriptor ordering examples; this residual item is an implicit child rule under the verified P-45.6 section.",
+      "oldPages": [
+        418,
+        419,
+        420
+      ],
+      "selectedPages": [
+        418,
+        419,
+        420
+      ]
+    },
+    {
+      "section": "P-53.3.1",
+      "title": "are not met",
+      "reviewStatus": "manual-verified",
+      "reviewReason": "PDF page 455 contains the P-53 retained-parent-hydride rule body; this residual item is an implicit child rule under the verified P-53 section.",
+      "oldPages": [
+        455
+      ],
+      "selectedPages": [
+        455
+      ]
+    },
+    {
+      "section": "P-76.1",
+      "title": "Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants",
+      "reviewStatus": "manual-verified",
+      "reviewReason": "PDF page 841 contains the P-76 delocalized radicals and ions rule body; the historical page fallback to P-73 examples on pages 815-816 was rejected.",
+      "oldPages": [
+        815,
+        816
+      ],
+      "selectedPages": [
+        841
+      ]
+    }
+  ]
+}

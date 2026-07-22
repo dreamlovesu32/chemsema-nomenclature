@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "manifestStatusCounts": {
     "complete-candidate": 331,
     "implicit-parent-candidate": 5,
@@ -9,9 +9,9 @@
     "missing": 0
   },
   "manifestSuspiciousCount": 767,
-  "ruleDocSuspiciousCount": 224,
-  "strictUnreviewedCount": 5,
-  "reviewOverrideCount": 570,
+  "ruleDocSuspiciousCount": 219,
+  "strictUnreviewedCount": 0,
+  "reviewOverrideCount": 575,
   "manifestSuspicious": [
     {
       "section": "P-10",
@@ -56374,50 +56374,6 @@
   ],
   "ruleDocSuspicious": [
     {
-      "section": "P-45.5.1",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-45.5;heading-match;selected-longest-of-5",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        417,
-        418
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-45.5.2",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-45.5;heading-match;selected-longest-of-5",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        417,
-        418
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-45.6.4",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-45.6;heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        418,
-        419,
-        420
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-53.3.1",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-53;heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        455
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
       "section": "P-61.0",
       "status": "draft-from-raw",
       "boundaryConfidence": "heading-match;selected-longest-of-2",
@@ -56909,17 +56865,6 @@
       "pdfPages": [
         687,
         688
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-76.1",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-76;heading-id-fallback;context-fallback;selected-longest-of-6",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        815,
-        816
       ],
       "candidateHeadingCount": 0
     },
@@ -58864,62 +58809,6 @@
       "candidateHeadingCount": 0
     }
   ],
-  "strictUnreviewed": [
-    {
-      "section": "P-45.5.1",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-45.5;heading-match;selected-longest-of-5",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        417,
-        418
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-45.5.2",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-45.5;heading-match;selected-longest-of-5",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        417,
-        418
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-45.6.4",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-45.6;heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        418,
-        419,
-        420
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-53.3.1",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-53;heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        455
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-76.1",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "implicit-under-parent:P-76;heading-id-fallback;context-fallback;selected-longest-of-6",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        815,
-        816
-      ],
-      "candidateHeadingCount": 0
-    }
-  ],
+  "strictUnreviewed": [],
   "truncated": false
 }
