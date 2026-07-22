@@ -12502,6 +12502,37 @@
           "textHash": "sha256:0f6c83f0b61f5a84886ec7416b59b76ca232e5e603a413927386f9abdf79857e"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.5.3",
+      "section": "P-61.5.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Name aci-nitro patterns as azinic-acid derivatives, or as hydroxy(oxo)-?5-azanylidene prefixes when a senior suffix controls the parent; reject general aci-nitro names as preferred.",
+      "summaryZh": "aci-nitro ??????? azinic acid ????? senior suffix ?? hydroxy(oxo)-?5-azanylidene ???general aci-nitro ???? preferred ???",
+      "priorityNotes": "Preselected azinic-acid route unless senior suffix requires prefix mode.",
+      "conflictNotes": "No internal conflict recorded; general nomenclature allowance is a nonpreferred boundary.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::parse_p61_5_3_aci_nitro",
+        "crates/chemsema-nomenclature/src/english/p61_aci_nitro.rs::name_p61_5_3_aci_nitro"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_constructed_senior_suffix_prefix_route_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:2492488dd0cfa1d8eaea5bdcc924756df8fc26bd0265d6e318b823df8af5a34d"
+        }
+      ]
     }
   ]
 }

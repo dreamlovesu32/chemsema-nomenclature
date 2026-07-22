@@ -3065,9 +3065,9 @@
     },
     {
       "id": "P-61.5.3",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Azinic-acid parent names, hydroxy(oxo)-lambda5-azanylidene prefixes, and general aci-nitro names are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Azinic-acid derivative route, constructed senior-suffix hydroxy(oxo)-lambda5-azanylidene prefix route, general aci-nitro rejection, and public bidirectional APIs are strict evidence-v2 verified."
     },
     {
       "id": "P-61.6",

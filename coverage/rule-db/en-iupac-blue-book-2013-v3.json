@@ -445,7 +445,7 @@
       "section": "P-61.5.3",
       "title": "aci-Nitro compounds",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 505,
@@ -460,10 +460,13 @@
       ],
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_constructed_senior_suffix_prefix_route_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
         "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-67.1.6"
+      ]
     },
     {
       "id": "P-61.6",
@@ -12946,6 +12949,66 @@
         "source-example",
         "preferred-name-boundary",
         "heteroatom-attached-nitro-nitroso"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs",
+      "activates": [
+        "P-61.5.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "aci-nitro"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_constructed_senior_suffix_prefix_route_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs",
+      "activates": [
+        "P-61.5.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "aci-nitro"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs",
+      "activates": [
+        "P-61.5.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "aci-nitro"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs",
+      "activates": [
+        "P-61.5.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "constructed-example",
+        "preferred-name-boundary",
+        "aci-nitro"
       ]
     }
   ],

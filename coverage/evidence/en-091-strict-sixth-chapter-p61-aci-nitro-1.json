@@ -1,0 +1,68 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-091-strict-sixth-chapter-p61-aci-nitro-1",
+  "records": [
+    {
+      "id": "P-61.5.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        505
+      ],
+      "propositions": [
+        {
+          "id": "p61.5.3.azinic-acid-preselected-parent",
+          "direction": "both",
+          "implementation": [
+            "name_p61_5_3_aci_nitro",
+            "parse_p61_5_3_aci_nitro"
+          ]
+        },
+        {
+          "id": "p61.5.3.hydroxy-oxo-lambda5-azanylidene-prefix-under-senior-suffix",
+          "direction": "both",
+          "implementation": [
+            "name_p61_5_3_aci_nitro",
+            "parse_p61_5_3_aci_nitro"
+          ]
+        },
+        {
+          "id": "p61.5.3.general-aci-nitro-names-rejected-as-preferred",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_5_3_aci_nitro"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_azinic_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_constructed_senior_suffix_prefix_route_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_rejects_general_aci_nitro_name_as_preferred",
+        "crates/chemsema-nomenclature/tests/english_p61_aci_nitro.rs::p61_5_3_structure_to_name_is_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "ethylideneazinic-acid",
+        "2-hydroxy-oxo-lambda5-azanylidene-propanoic-acid-constructed"
+      ],
+      "negativeCases": [
+        "aci-nitroethane-general-name",
+        "aci-nitromethane-general-name",
+        "2-aci-nitro-propanoic-acid-general-prefix-name"
+      ],
+      "boundaryCases": [
+        "senior-suffix-prefix-route-constructed",
+        "storage-order-invariant-aci-nitro-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

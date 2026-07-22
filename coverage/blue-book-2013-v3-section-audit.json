@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 956,
+    "legacyCompletedClaims": 957,
     "pendingRevalidationClaims": 13,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -7331,6 +7331,20 @@
       ],
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "heteroatom-nitro-under-senior-parent"
+    },
+    {
+      "id": "P-61.5.3",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        505
+      ],
+      "evidenceRecord": "P-61.5.3",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.5.3"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "azinic-acid-vs-senior-suffix-prefix"
     },
     {
       "id": "P-61.7",

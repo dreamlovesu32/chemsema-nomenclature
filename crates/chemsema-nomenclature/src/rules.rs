@@ -209,7 +209,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.5.2",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.5.3.azinic-acid",
         "P-61.5.3",
         RuleDirection::Both,

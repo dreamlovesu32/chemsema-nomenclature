@@ -6,8 +6,8 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "public-tested-partial": 25,
-    "strict-verified": 12,
+    "public-tested-partial": 24,
+    "strict-verified": 13,
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34
   },
@@ -39,9 +39,9 @@
       "NCI/Cactus CIR"
     ],
     "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)",
-    "resolvedStructureCandidates": 1722,
+    "resolvedStructureCandidates": 1724,
     "unresolvedStructureCandidates": 2030,
-    "exampleCandidates": 5447
+    "exampleCandidates": 5449
   },
   "cards": [
     {
@@ -11616,21 +11616,22 @@
       "title": "aci-Nitro compounds",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.5.3.md",
       "pdfPages": [
         505
       ],
       "boundaryConfidence": "review-verified-heading-match",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "exampleCandidates": 2,
+      "resolvedStructureCandidates": 2,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         505
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 3
+      "candidateHeadingCount": 3,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.6",
