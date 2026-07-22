@@ -335,7 +335,7 @@
       "section": "P-61.5.2",
       "title": "Nitro attached to heteroatoms",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 505,
@@ -344,9 +344,14 @@
           "textHash": "sha256:0f6c83f0b61f5a84886ec7416b59b76ca232e5e603a413927386f9abdf79857e"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::parse_p61_5_2_hetero_nitro",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::name_p61_5_2_hetero_nitro"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_5_2_heteroatom_attached_nitro_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant"
       ],
       "dependencies": []
     },

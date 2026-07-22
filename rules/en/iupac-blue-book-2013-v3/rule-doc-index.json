@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 246,
+    "draft-from-raw": 245,
     "draft-from-reviewed-source": 38,
-    "public-tested-partial": 11,
+    "public-tested-partial": 12,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11586,7 +11586,7 @@
       "title": "Nitro attached to heteroatoms",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.5.2.md",
       "pdfPages": [
         505

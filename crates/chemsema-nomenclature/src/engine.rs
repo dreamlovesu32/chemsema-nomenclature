@@ -16,19 +16,20 @@ use crate::english::{
     AcyclicParentFamily, AcyclicParentHydrideResult, ParentHydrideDesignation,
     RetainedHydrocarbonParent, name_acyclic_parent_hydride, name_haloform_retained,
     name_isotopic_compound, name_organic, name_oxygen_compound, name_p61_3_2_hetero_halogen,
-    name_p61_8_hetero_isocyanato, name_p61_prefix_compound, name_p62_amine, name_p63_1_3_heterol,
-    name_p63_1_4_hydroxy_prefix_mode, name_p63_1_5_chalcogenol_analogue,
-    name_p63_2_3_retained_ether, name_p63_2_4_systematic_ether,
+    name_p61_5_2_hetero_nitro, name_p61_8_hetero_isocyanato, name_p61_prefix_compound,
+    name_p62_amine, name_p63_1_3_heterol, name_p63_1_4_hydroxy_prefix_mode,
+    name_p63_1_5_chalcogenol_analogue, name_p63_2_3_retained_ether, name_p63_2_4_systematic_ether,
     name_p63_2_5_chalcogen_ether_analogue, name_p63_3_chalcogen_peroxide_analogue,
     name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
     name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
     name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, name_stereochemical_compound,
     parse_acyclic_parent_hydride, parse_halogen_name, parse_hydrocarbon_name, parse_isotopic_name,
-    parse_oxygen_name, parse_p61_3_2_hetero_halogen, parse_p61_8_hetero_isocyanato,
-    parse_p61_prefix_name, parse_p62_amine, parse_p63_1_3_heterol_name,
-    parse_p63_1_4_hydroxy_prefix_mode_name, parse_p63_1_5_chalcogenol_analogue_name,
-    parse_p63_2_3_retained_ether_name, parse_p63_2_4_systematic_ether_name,
-    parse_p63_2_5_chalcogen_ether_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
+    parse_oxygen_name, parse_p61_3_2_hetero_halogen, parse_p61_5_2_hetero_nitro,
+    parse_p61_8_hetero_isocyanato, parse_p61_prefix_name, parse_p62_amine,
+    parse_p63_1_3_heterol_name, parse_p63_1_4_hydroxy_prefix_mode_name,
+    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_3_retained_ether_name,
+    parse_p63_2_4_systematic_ether_name, parse_p63_2_5_chalcogen_ether_analogue_name,
+    parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
     parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
     parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
@@ -264,36 +265,39 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                     Ok(result) => result,
                     Err(_) => match name_p61_3_2_hetero_halogen(graph) {
                         Ok(result) => result,
-                        Err(_) => match name_p61_8_hetero_isocyanato(graph) {
+                        Err(_) => match name_p61_5_2_hetero_nitro(graph) {
                             Ok(result) => result,
-                            Err(_) => match name_p62_amine(graph)
-                                .or_else(|_| name_parent_hydride_graph(graph, options.kind))
-                            {
+                            Err(_) => match name_p61_8_hetero_isocyanato(graph) {
                                 Ok(result) => result,
-                                Err(_) => match name_p22_ring_graph(graph, options.kind) {
+                                Err(_) => match name_p62_amine(graph)
+                                    .or_else(|_| name_parent_hydride_graph(graph, options.kind))
+                                {
                                     Ok(result) => result,
-                                    Err(_) => {
-                                        match name_p23_von_baeyer_graph(graph, options.kind) {
-                                            Ok(result) => result,
-                                            Err(_) => {
-                                                match name_simple_suffix_public_graph(
-                                                    graph,
-                                                    options.kind,
-                                                ) {
-                                                    Ok(result) => result,
-                                                    Err(_) => {
-                                                        match name_high_ion_salt_public_graph(
-                                                            graph,
-                                                            options.kind,
-                                                        ) {
-                                                            Ok(result) => result,
-                                                            Err(_) => return Err(error),
+                                    Err(_) => match name_p22_ring_graph(graph, options.kind) {
+                                        Ok(result) => result,
+                                        Err(_) => {
+                                            match name_p23_von_baeyer_graph(graph, options.kind) {
+                                                Ok(result) => result,
+                                                Err(_) => {
+                                                    match name_simple_suffix_public_graph(
+                                                        graph,
+                                                        options.kind,
+                                                    ) {
+                                                        Ok(result) => result,
+                                                        Err(_) => {
+                                                            match name_high_ion_salt_public_graph(
+                                                                graph,
+                                                                options.kind,
+                                                            ) {
+                                                                Ok(result) => result,
+                                                                Err(_) => return Err(error),
+                                                            }
                                                         }
                                                     }
                                                 }
                                             }
                                         }
-                                    }
+                                    },
                                 },
                             },
                         },
@@ -393,6 +397,15 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             Err(error) => failures.push(error),
         }
         match parse_p61_3_2_hetero_halogen(&input.name) {
+            Ok(result) => parsed.push((
+                result.graph,
+                result.canonical_name,
+                result.decisions,
+                NameKind::Preferred,
+            )),
+            Err(error) => failures.push(error),
+        }
+        match parse_p61_5_2_hetero_nitro(&input.name) {
             Ok(result) => parsed.push((
                 result.graph,
                 result.canonical_name,
