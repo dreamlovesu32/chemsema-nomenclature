@@ -6,8 +6,8 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "public-tested-partial": 26,
-    "strict-verified": 11,
+    "public-tested-partial": 25,
+    "strict-verified": 12,
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34
   },
@@ -39,9 +39,9 @@
       "NCI/Cactus CIR"
     ],
     "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)",
-    "resolvedStructureCandidates": 1720,
+    "resolvedStructureCandidates": 1722,
     "unresolvedStructureCandidates": 2030,
-    "exampleCandidates": 5445
+    "exampleCandidates": 5447
   },
   "cards": [
     {
@@ -11595,14 +11595,14 @@
       "title": "Nitro attached to heteroatoms",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.5.2.md",
       "pdfPages": [
         505
       ],
       "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "exampleCandidates": 2,
+      "resolvedStructureCandidates": 2,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         505

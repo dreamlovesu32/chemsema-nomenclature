@@ -3059,9 +3059,9 @@
     },
     {
       "id": "P-61.5.2",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Nitro/nitroso attachment to heteroatoms, senior suffix interaction, and nitrogen-chain nonextension are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Both source examples for heteroatom-attached nitro/nitroso prefix naming, senior-parent control, nitrogen-chain nonextension, and parser boundaries are strict evidence-v2 verified through public APIs."
     },
     {
       "id": "P-61.5.3",

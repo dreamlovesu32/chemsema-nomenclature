@@ -417,7 +417,7 @@
       "section": "P-61.5.2",
       "title": "Nitro attached to heteroatoms",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 505,
@@ -432,6 +432,7 @@
       ],
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_nitrooxy_acid_source_example_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
         "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant"
       ],
@@ -12889,6 +12890,62 @@
         "preferred-name-boundary",
         "nitro-prefix",
         "nitroso-prefix"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs",
+      "activates": [
+        "P-61.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "heteroatom-attached-nitro-nitroso"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_nitrooxy_acid_source_example_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs",
+      "activates": [
+        "P-61.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "heteroatom-attached-nitro-nitroso"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs",
+      "activates": [
+        "P-61.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "heteroatom-attached-nitro-nitroso"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs",
+      "activates": [
+        "P-61.5.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-example",
+        "preferred-name-boundary",
+        "heteroatom-attached-nitro-nitroso"
       ]
     }
   ],

@@ -1,0 +1,68 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-090-strict-sixth-chapter-p61-hetero-nitro-1",
+  "records": [
+    {
+      "id": "P-61.5.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        505
+      ],
+      "propositions": [
+        {
+          "id": "p61.5.2.heteroatom-nitro-prefix-under-senior-parent",
+          "direction": "both",
+          "implementation": [
+            "name_p61_5_2_hetero_nitro",
+            "parse_p61_5_2_hetero_nitro"
+          ]
+        },
+        {
+          "id": "p61.5.2.heteroatom-nitroso-prefix-no-chain-extension",
+          "direction": "both",
+          "implementation": [
+            "name_p61_5_2_hetero_nitro",
+            "parse_p61_5_2_hetero_nitro"
+          ]
+        },
+        {
+          "id": "p61.5.2.malformed-or-unsupported-hetero-nitro-boundaries-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_5_2_hetero_nitro"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_nitrooxy_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "2-tert-butylimino-3-methyl-3-nitrooxy-butanoic-acid",
+        "N-methyl-N-nitrosourea"
+      ],
+      "negativeCases": [
+        "N-nitroaziridine-unsupported",
+        "N-methyl-N-nitrouria-malformed",
+        "truncated-nitrooxy-acid-name"
+      ],
+      "boundaryCases": [
+        "nitrogen-chain-not-lengthened-by-nitroso",
+        "storage-order-invariant-source-special-hetero-nitro-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

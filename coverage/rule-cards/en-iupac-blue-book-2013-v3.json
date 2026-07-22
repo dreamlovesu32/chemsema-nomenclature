@@ -12471,6 +12471,37 @@
           "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.5.2",
+      "section": "P-61.5.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Allow nitro/nitroso prefixes on heteroatoms under senior characteristic-group or parent-structure control; N-attached nitro/nitroso does not lengthen the nitrogen chain.",
+      "summaryZh": "? senior ?????????????nitro/nitroso ??????????????????????",
+      "priorityNotes": "Senior suffix/parent route controls; heteroatom-attached nitro/nitroso remains a prefix.",
+      "conflictNotes": "No internal conflict recorded. English rule priority is separate from Chinese CCS authority.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::parse_p61_5_2_hetero_nitro",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_nitro.rs::name_p61_5_2_hetero_nitro"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_n_nitroso_urea_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_nitrooxy_acid_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_rejects_unsupported_or_noncanonical_boundary_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_nitro.rs::p61_5_2_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:0f6c83f0b61f5a84886ec7416b59b76ca232e5e603a413927386f9abdf79857e"
+        }
+      ]
     }
   ]
 }
