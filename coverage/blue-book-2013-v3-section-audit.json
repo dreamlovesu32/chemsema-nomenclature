@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 958,
+    "legacyCompletedClaims": 959,
     "pendingRevalidationClaims": 13,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -7375,6 +7375,21 @@
       "conflictStatus": "reviewed-no-conflict",
       "priorityProfile": "azido-prefix-vs-functional-class-azide",
       "completionNotes": "Source PIN examples and functional-class azide rejection boundaries are covered by public bidirectional tests and storage-order invariants."
+    },
+    {
+      "id": "P-61.8",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        506,
+        507
+      ],
+      "evidenceRecord": "P-61.8",
+      "ruleCardIds": [
+        "en.iupac2013.p-61.8"
+      ],
+      "conflictStatus": "reviewed-no-conflict",
+      "priorityProfile": "isocyanato-prefix-vs-functional-class-and-p67-pseudohalide"
     },
     {
       "id": "P-61.9",

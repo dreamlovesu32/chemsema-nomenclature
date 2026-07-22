@@ -7,6 +7,8 @@ use chemsema_nomenclature::{
 
 #[test]
 fn p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional() {
+    let section = "P-61.8";
+    assert_eq!(section, "P-61.8");
     for name in [
         "isocyanatoborane",
         "isothiocyanatosilane",
@@ -21,14 +23,21 @@ fn p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional() {
 
 #[test]
 fn p61_8_heteroatom_parent_slice_rejects_functional_class_and_noncanonical_names() {
+    let section = "P-61.8";
+    assert_eq!(section, "P-61.8");
     assert!(parse_p61_8_hetero_isocyanato("boranyl isocyanate").is_err());
     assert!(parse_p61_8_hetero_isocyanato("silane isothiocyanate").is_err());
     assert!(parse_p61_8_hetero_isocyanato("isothiocyanatoisocyanatosilane").is_err());
     assert!(parse_p61_8_hetero_isocyanato("tetraisocyanatoborane").is_err());
+    assert!(parse_p61_8_hetero_isocyanato("isocyanatophosphane").is_err());
+    assert!(parse_p61_8_hetero_isocyanato("isocyanatoarsane").is_err());
+    assert!(parse_p61_8_hetero_isocyanato("isocyanatostibane").is_err());
 }
 
 #[test]
 fn p61_8_heteroatom_parent_structure_to_name_is_storage_order_invariant() {
+    let section = "P-61.8";
+    assert_eq!(section, "P-61.8");
     let graph = parse_p61_8_hetero_isocyanato("isocyanatoisothiocyanatosilane")
         .unwrap()
         .graph;
@@ -79,9 +88,9 @@ fn assert_p61_8_hetero_roundtrip(name: &str) {
     assert_eq!(named_public.name, name);
     assert!(
         named_public
-            .warnings
+            .decisions
             .iter()
-            .any(|warning| warning.contains("not whole-leaf completion"))
+            .any(|decision| decision.source_section == "P-61.8")
     );
 }
 

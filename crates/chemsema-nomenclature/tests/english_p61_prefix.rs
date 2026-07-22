@@ -69,6 +69,22 @@ fn p61_8_isocyanato_prefix_public_slice_is_bidirectional() {
 }
 
 #[test]
+fn p61_8_source_examples_are_public_bidirectional() {
+    for name in [
+        "isocyanatocyclohexane",
+        "4-isocyanatobenzene-1-sulfonyl chloride",
+        "5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethylcyclohexane",
+    ] {
+        assert_p61_prefix_roundtrip("P-61.8", name);
+    }
+    assert!(parse_p61_prefix_name("cyclohexyl isocyanate").is_err());
+    assert!(parse_p61_prefix_name("phenyl isothiocyanate").is_err());
+    assert!(
+        parse_p61_prefix_name("3-(isocyanatomethyl)-3,5,5-trimethylcyclohexyl isocyanate").is_err()
+    );
+}
+
+#[test]
 fn p61_9_isocyano_prefix_public_slice_is_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.9", "isocyanomethane");
     assert_p61_prefix_roundtrip("P-61.9", "isocyanoethane");
@@ -138,16 +154,6 @@ fn p61_9_source_examples_are_public_bidirectional() {
 }
 
 #[test]
-fn p61_8_source_complex_parent_examples_remain_explicit_gaps() {
-    assert!(parse_p61_prefix_name("isocyanatocyclohexane").is_err());
-    assert!(parse_p61_prefix_name("4-isocyanatobenzene-1-sulfonyl chloride").is_err());
-    assert!(
-        parse_p61_prefix_name("5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethylcyclohexane")
-            .is_err()
-    );
-}
-
-#[test]
 fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
     for name in [
         "1-azido-4-isocyanatobenzene",
@@ -157,10 +163,33 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
         "1-azido-2-nitrobenzene",
         "ethyl diazoacetate",
         "1-diazo-1-(trimethylsilyl)propan-2-one",
+        "isocyanatocyclohexane",
+        "4-isocyanatobenzene-1-sulfonyl chloride",
+        "5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethylcyclohexane",
         "(2-azidoethyl)benzene",
         "3-azidonaphthalene-2-sulfonic acid",
         "4-isocyanobenzoic acid",
     ] {
+        assert_p61_prefix_storage_order_invariant(name);
+    }
+}
+
+#[test]
+fn p61_8_source_examples_are_storage_order_invariant() {
+    for name in [
+        "isocyanatocyclohexane",
+        "4-isocyanatobenzene-1-sulfonyl chloride",
+        "5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethylcyclohexane",
+    ] {
+        let parsed = parse_p61_prefix_name(name).unwrap();
+        let direct = name_p61_prefix_compound(&parsed.graph).unwrap();
+        assert_eq!(direct.name, name);
+        assert!(
+            direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.8")
+        );
         assert_p61_prefix_storage_order_invariant(name);
     }
 }

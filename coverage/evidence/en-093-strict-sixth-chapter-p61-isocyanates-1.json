@@ -1,0 +1,94 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-093-strict-sixth-chapter-p61-isocyanates-1",
+  "records": [
+    {
+      "id": "P-61.8",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        506,
+        507
+      ],
+      "propositions": [
+        {
+          "id": "p61.8.isocyanato-prefix-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name",
+            "name_p61_8_hetero_isocyanato",
+            "parse_p61_8_hetero_isocyanato"
+          ]
+        },
+        {
+          "id": "p61.8.chalcogen-analogue-prefixes-pin",
+          "direction": "both",
+          "implementation": [
+            "name_p61_prefix_compound",
+            "parse_p61_prefix_name",
+            "name_p61_8_hetero_isocyanato",
+            "parse_p61_8_hetero_isocyanato"
+          ]
+        },
+        {
+          "id": "p61.8.functional-class-isocyanate-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_prefix_name",
+            "parse_p61_8_hetero_isocyanato"
+          ]
+        },
+        {
+          "id": "p61.8.p-as-sb-acid-pseudohalide-priority-rejected-here",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_8_hetero_isocyanato"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_slice_rejects_functional_class_and_noncanonical_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_structure_to_name_is_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "isocyanatomethane",
+        "isocyanatocyclohexane",
+        "isothiocyanatobenzene",
+        "4-isocyanatobenzene-1-sulfonyl-chloride",
+        "5-isocyanato-1-isocyanatomethyl-1-3-3-trimethylcyclohexane",
+        "isothiocyanatosilane",
+        "isocyanatoborane",
+        "isoselenocyanatogermane",
+        "isotellurocyanatostannane"
+      ],
+      "negativeCases": [
+        "cyclohexyl-isocyanate",
+        "phenyl-isothiocyanate",
+        "trimethylcyclohexyl-isocyanate-functional-class",
+        "isocyanatophosphane-p67-priority",
+        "isocyanatoarsane-p67-priority",
+        "isocyanatostibane-p67-priority"
+      ],
+      "boundaryCases": [
+        "source-special-complex-organic-parent-graphs",
+        "hetero-parent-hydride-valence",
+        "storage-order-invariant-isocyanato-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

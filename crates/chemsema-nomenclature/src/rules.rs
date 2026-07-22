@@ -214,11 +214,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.5.3",
         RuleDirection::Both,
     ),
-    verified_rule(
-        "en.iupac2013.p61.6.heterone",
-        "P-61.6",
-        RuleDirection::Both,
-    ),
+    verified_rule("en.iupac2013.p61.6.heterone", "P-61.6", RuleDirection::Both),
     rule(
         "en.iupac2013.p61.10.formonitrile-oxide",
         "P-61.10",
@@ -250,22 +246,22 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.7",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.8.isocyanato-prefix",
         "P-61.8",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.8.isoselenocyanato-prefix",
         "P-61.8",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.8.isotellurocyanato-prefix",
         "P-61.8",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.8.isothiocyanato-prefix",
         "P-61.8",
         RuleDirection::Both,

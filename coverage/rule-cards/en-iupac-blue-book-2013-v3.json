@@ -12571,6 +12571,47 @@
           "textHash": "sha256:1e47d9b7aacd8347695ca295d3054885caf81201aff4321a8447e78ed708d3bf"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.8",
+      "section": "P-61.8",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use substitutive isocyanato and chalcogen-analogue prefixes as preferred names; reject functional-class isocyanate alternatives and P/As/Sb acid-pseudohalide cases at this entry.",
+      "summaryZh": "?? isocyanato ??/?/??????? preferred?functional-class isocyanate ? P/As/Sb acid pseudohalide ???????",
+      "priorityNotes": "Substitutive prefix route is preferred; P-67 acid pseudohalide priority overrides P/As/Sb inorganic acid centers.",
+      "conflictNotes": "No internal conflict recorded; older functional-class names are historical/general alternatives.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::parse_p61_prefix_name",
+        "crates/chemsema-nomenclature/src/english/p61_prefix.rs::name_p61_prefix_compound",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::parse_p61_8_hetero_isocyanato",
+        "crates/chemsema-nomenclature/src/english/p61_hetero_isocyanato.rs::name_p61_8_hetero_isocyanato"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_examples_are_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_slice_rejects_functional_class_and_noncanonical_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 506,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
+        },
+        {
+          "page": 507,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:e391873c56e3b4cf49e8b1b54a2d89355174a3f151856e75875c9a87d0edee4d"
+        }
+      ]
     }
   ]
 }

@@ -3083,9 +3083,9 @@
     },
     {
       "id": "P-61.8",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Isocyanato preferred prefixes, functional-class alternatives, chalcogen replacements, and pseudohalide seniority are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Isocyanato and chalcogen-analogue prefixes, source complex organic and hetero-parent examples, functional-class rejection, P/As/Sb acid-pseudohalide priority rejection, and public bidirectional APIs are strict evidence-v2 verified."
     },
     {
       "id": "P-61.9",

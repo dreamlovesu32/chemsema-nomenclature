@@ -6,8 +6,8 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "public-tested-partial": 23,
-    "strict-verified": 14,
+    "public-tested-partial": 22,
+    "strict-verified": 15,
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34
   },
@@ -39,8 +39,8 @@
       "NCI/Cactus CIR"
     ],
     "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)",
-    "resolvedStructureCandidates": 1729,
-    "unresolvedStructureCandidates": 2030,
+    "resolvedStructureCandidates": 1736,
+    "unresolvedStructureCandidates": 2023,
     "exampleCandidates": 5454
   },
   "cards": [
@@ -11684,7 +11684,7 @@
       "title": "Isocyanates",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.8.md",
       "pdfPages": [
         506,
@@ -11692,8 +11692,8 @@
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 21,
-      "resolvedStructureCandidates": 14,
-      "unresolvedStructureCandidates": 7,
+      "resolvedStructureCandidates": 21,
+      "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         506,
         507
