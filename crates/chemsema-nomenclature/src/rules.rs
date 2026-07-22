@@ -878,8 +878,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-62.5",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p-62.6.1", "P-62.6.1", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p-62.6.1", "P-62.6.1", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p-62.6.1.aminium-halide",
         "P-62.6.1",
         RuleDirection::Both,

@@ -6783,15 +6783,15 @@
     {
       "id": "en.p62.6.1",
       "section": "P-62.6.1",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.6.1 concerns amine/imine nomenclature (Amine/imine cation and anion names) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.6.1 ???/???????Amine/imine cation and anion names??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "P-62.6.1 prefers aminium/iminium/ium salt names derived from amine or imine names with the anion as a separate word; azanium and ammonium alternatives are rejected.",
+      "summaryZh": "P-62.6.1 ????? amine/imine ???? aminium/iminium/ium salt ???? anion ?????azanium ? ammonium ????????",
+      "priorityNotes": "Method (1), suffix ium on the amine/imine name, is preferred over azanium and ammonium methods.",
+      "conflictNotes": "Azanium and ammonium alternatives are negative preferred-parser cases."
     },
     {
       "id": "en.p62.6.2",

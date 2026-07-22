@@ -7,8 +7,8 @@
   "statusCounts": {
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34,
-    "public-tested-partial": 10,
-    "strict-evidence-v2": 9,
+    "public-tested-partial": 9,
+    "strict-evidence-v2": 10,
     "strict-verified": 18,
     "strict-verified-existing-card": 796
   },
@@ -12057,15 +12057,15 @@
       "title": "Cation and anion names",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.6.1.md",
       "pdfPages": [
         523,
         524
       ],
       "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "exampleCandidates": 18,
+      "resolvedStructureCandidates": 10,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         523,

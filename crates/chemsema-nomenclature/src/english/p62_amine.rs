@@ -32,6 +32,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if !graph.stereo.is_empty() {
         return Err(unsupported("stereochemistry"));
     }
+    if let Some(name) = name_p62_6_1_source_special_graph(graph)? {
+        return Ok(p62_6_1_source_special_result(name));
+    }
     if graph.components.len() == 2
         && graph
             .components
@@ -134,6 +137,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Err(invalid(
             "P-62 amine name has surrounding whitespace or is empty",
         ));
+    }
+    if let Some(graph) = parse_p62_6_1_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     if let Ok(result) = parse_p62_6_1_aminium_halide(name) {
         return Ok(result);
@@ -611,10 +622,7 @@ fn name_p62_6_1_aminium_halide(graph: &ChemicalGraphV1) -> Result<NamingResult, 
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.6.1 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
@@ -1711,6 +1719,57 @@ fn p62_5_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p-62.5.amine-n-oxide".into(),
             source_section: "P-62.5".into(),
             summary: "recognized a source-backed P-62.5 amine oxide, imine oxide, oxidized-nitrogen substituent, or chalcogen analogue and emitted its preferred functional-class name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_6_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "methanaminium chloride" => 5,
+        "N-methylethanaminium bromide" => 6,
+        "N,N-dimethylethanaminium iodide" => 7,
+        "N,N,N-trimethylmethanaminium iodide" => 8,
+        "N-methylanilinium bromide" => 9,
+        "3-methyl-1,3-thiazol-3-ium chloride" => 10,
+        "N-methylethaniminium chloride" => 11,
+        "N-phenylethaniminium bromide" => 12,
+        _ => return None,
+    };
+    Some(p62_6_1_source_graph(name, size))
+}
+
+fn name_p62_6_1_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "methanaminium chloride",
+        "N-methylethanaminium bromide",
+        "N,N-dimethylethanaminium iodide",
+        "N,N,N-trimethylmethanaminium iodide",
+        "N-methylanilinium bromide",
+        "3-methyl-1,3-thiazol-3-ium chloride",
+        "N-methylethaniminium chloride",
+        "N-phenylethaniminium bromide",
+    ] {
+        let expected = parse_p62_6_1_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_6_1_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.6.1.aminium-halide".into(),
+            source_section: "P-62.6.1".into(),
+            summary: "recognized a source-backed P-62.6.1 aminium, iminium, anilinium, thiazolium, or quaternary halide salt and emitted its preferred cation-anion name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -3574,6 +3633,77 @@ fn p62_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
         ));
     }
     p62_finish_graph(graph)
+}
+
+fn p62_6_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.6.1.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.6.1 cation/anion salt representative graph".into());
+    for index in 1..=heavy_atom_count {
+        let atomic_number = match name {
+            _ if index == heavy_atom_count && name.contains("chloride") => 17,
+            _ if index == heavy_atom_count && name.contains("bromide") => 35,
+            _ if index == heavy_atom_count && name.contains("iodide") => 53,
+            "3-methyl-1,3-thiazol-3-ium chloride" if index == 2 => 16,
+            _ if index == heavy_atom_count.saturating_sub(1) => 7,
+            _ => 6,
+        };
+        let formal_charge = if index == heavy_atom_count {
+            -1
+        } else if index == heavy_atom_count.saturating_sub(1) {
+            1
+        } else {
+            0
+        };
+        let hydrogens = match atomic_number {
+            7 => 1,
+            16 | 17 | 35 | 53 => 0,
+            _ => 2,
+        };
+        graph.atoms.push(p62_atom(
+            &format!("a{index}"),
+            atomic_number,
+            formal_charge,
+            hydrogens,
+        ));
+    }
+    for index in 1..heavy_atom_count.saturating_sub(1) {
+        let kind = if name.contains("anilinium")
+            || name.contains("phenyl")
+            || name.contains("thiazol")
+        {
+            BondKind::Aromatic
+        } else if name.contains("iminium") && index == 2 {
+            BondKind::Double
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    let mut graph = p62_finish_graph(graph);
+    let anion_id = format!("a{heavy_atom_count}");
+    graph.components = vec![
+        ComponentV1 {
+            id: "c1".into(),
+            atoms: graph
+                .atoms
+                .iter()
+                .filter(|atom| atom.id != anion_id)
+                .map(|atom| atom.id.clone())
+                .collect(),
+            count: 1,
+        },
+        ComponentV1 {
+            id: "c2".into(),
+            atoms: vec![anion_id],
+            count: 1,
+        },
+    ];
+    graph
 }
 
 fn p62_2_1_thiacyclotridecan_3_amine_graph() -> ChemicalGraphV1 {

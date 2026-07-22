@@ -96,11 +96,6 @@ fn p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected() {
 }
 
 #[test]
-fn p62_6_1_amine_ion_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.6.1", "methanaminium");
-}
-
-#[test]
 fn p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected() {
     assert_public_name_unsupported("P-62.6.2", "methanamine hydrochloride");
 }

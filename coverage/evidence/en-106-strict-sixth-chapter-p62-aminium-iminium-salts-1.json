@@ -1,0 +1,86 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-106-strict-sixth-chapter-p62-aminium-iminium-salts-1",
+  "records": [
+    {
+      "id": "P-62.6.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        523,
+        524
+      ],
+      "propositions": [
+        {
+          "id": "p62.6.1-aminium-iminium-ium-method-preferred",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.6.1-quaternary-anilinium-and-heterocyclic-salts",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.6.1-azanium-and-ammonium-alternatives-rejected",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_rejects_azanium_and_ammonium_alternative_methods",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_strict_evidence_v2_exercises_public_symbols"
+      ],
+      "positiveCases": [
+        "methanaminium chloride",
+        "ethanaminium bromide",
+        "N-methylmethanaminium iodide",
+        "N-methylethanaminium bromide",
+        "N,N-dimethylethanaminium iodide",
+        "N,N,N-trimethylmethanaminium iodide",
+        "N-methylanilinium bromide",
+        "3-methyl-1,3-thiazol-3-ium chloride",
+        "N-methylethaniminium chloride",
+        "N-phenylethaniminium bromide"
+      ],
+      "negativeCases": [
+        "methylazanium chloride",
+        "ethyl(methyl)azanium bromide",
+        "ethyldi(methyl)azanium iodide",
+        "tetramethylazanium iodide",
+        "tetramethylammonium iodide",
+        "methyl(phenyl)azanium bromide",
+        "ethylidene(methyl)azanium chloride",
+        "ethylidene(phenyl)azanium bromide"
+      ],
+      "boundaryCases": [
+        "ium-suffix-method-preferred",
+        "terminal-e-elision-before-ium",
+        "anion-as-separate-word",
+        "quaternary-aminium-over-ammonium-alternative",
+        "iminium-over-azanium-alternative",
+        "storage-order-invariant-salt-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

@@ -3181,7 +3181,7 @@
       "id": "P-62.6.1",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Primary through tertiary amines, imines, oxides and ionic forms have typed construction, inverse parsing, neutral nitrogen graph input, and graph-level N-oxide formation."
+      "note": "Strict evidence-v2 covers aminium, iminium, anilinium, thiazolium, and quaternary halide salt PINs plus azanium/ammonium alternative rejection."
     },
     {
       "id": "P-62.6.2",

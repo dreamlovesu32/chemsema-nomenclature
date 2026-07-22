@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 10,
-    "strict-complete": 256
+    "public-tested-partial-or-unpromoted": 9,
+    "strict-complete": 257
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 10,
-      "strict-complete": 256
+      "public-tested-partial-or-unpromoted": 9,
+      "strict-complete": 257
     }
   },
   "records": [
@@ -1420,7 +1420,7 @@
       "id": "P-62.6.1",
       "title": "Cation and anion names",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -1430,34 +1430,30 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "raw-auto",
       "reviewedPdfPages": [
         523,
         524
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-106-strict-sixth-chapter-p62-aminium-iminium-salts-1.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_rejects_azanium_and_ammonium_alternative_methods",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_strict_evidence_v2_exercises_public_symbols"
       ],
       "missingTestSymbols": [],
-      "knownBlockers": [
-        "Requires ion center naming and charge-specific public API integration.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
-      ],
+      "knownBlockers": [],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
     {

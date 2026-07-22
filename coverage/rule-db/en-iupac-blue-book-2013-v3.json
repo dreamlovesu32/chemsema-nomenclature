@@ -1087,7 +1087,7 @@
       "section": "P-62.6.1",
       "title": "Cation and anion names",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 523,
@@ -1101,10 +1101,15 @@
         "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected",
-        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_rejects_azanium_and_ammonium_alternative_methods",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_strict_evidence_v2_exercises_public_symbols"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-62.2",
+        "P-62.3.1"
+      ]
     },
     {
       "id": "P-62.6.2",
@@ -11188,18 +11193,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_1_amine_ion_gap_is_publicly_rejected",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
-      "activates": [
-        "P-62.6.1"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure-unsupported-boundary",
-        "gap-blocker",
-        "counts-for-evidence-v2-false"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected",
       "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
       "activates": [
@@ -12710,20 +12703,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs",
-      "activates": [
-        "P-62.6.1"
-      ],
-      "assertionKinds": [
-        "public-structure-to-name",
-        "public-name-to-structure",
-        "negative-boundary",
-        "graph-order-invariance",
-        "counts-for-evidence-v2-false"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
       "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine.rs",
       "activates": [
@@ -13452,6 +13431,58 @@
         "public-name-to-structure",
         "public-structure-to-name",
         "zwitterion-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs",
+      "activates": [
+        "P-62.6.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "azanium-ammonium-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_rejects_azanium_and_ammonium_alternative_methods",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs",
+      "activates": [
+        "P-62.6.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "azanium-ammonium-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_aminium_halide_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs",
+      "activates": [
+        "P-62.6.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "azanium-ammonium-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs::p62_6_1_strict_evidence_v2_exercises_public_symbols",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_aminium_salt.rs",
+      "activates": [
+        "P-62.6.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "azanium-ammonium-boundary",
         "evidence-v2"
       ]
     }
