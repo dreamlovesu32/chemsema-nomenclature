@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 231,
-  "strictEvidenceV2Missing": 35,
-  "missingAttemptRecords": 35,
+  "strictEvidenceV2Complete": 236,
+  "strictEvidenceV2Missing": 30,
+  "missingAttemptRecords": 30,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -17,14 +17,14 @@
     "L2": 266,
     "L3": 266,
     "L4": 266,
-    "L5": 14,
-    "L6": 14,
-    "L7": 14
+    "L5": 17,
+    "L6": 17,
+    "L7": 17
   },
   "missingByFamily": {
     "P-61": 17,
     "P-62": 13,
-    "P-63": 5,
+    "P-63": 0,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -495,77 +495,79 @@
     {
       "id": "P-63.0",
       "title": "Introduction",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "implemented",
+      "publicApiTestStatus": "passed",
       "sourcePdfPages": [
-        397
+        524,
+        525
       ],
-      "blockers": [
-        "Family introduction depends on downstream P-63 subfamily closure."
-      ]
+      "blockers": [],
+      "evidenceRecord": "coverage/evidence/en-085-strict-sixth-chapter-p63-introduction-scope-1.json::P-63.0",
+      "completionNotes": "P-63 scope is verified through downstream public graph/name routes for hydroxy compounds, heterols, retained heteroacids, hydroxy-prefix mode, hydroperoxides, and chalcogen analogues."
     },
     {
       "id": "P-63.1.1",
       "title": "Retained names",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "implemented",
+      "publicApiTestStatus": "passed",
       "sourcePdfPages": [
         18
       ],
-      "blockers": [
-        "Requires retained hydroxy/phenol-family eligibility and name-kind priority."
-      ]
+      "blockers": [],
+      "evidenceRecord": "coverage/evidence/en-082-strict-sixth-chapter-p63-hydroxy-names-2.json::P-63.1.1",
+      "completionNotes": "Phenol retained-name kind and public graph/name roundtrip are implemented with P-63.1.1 trace."
     },
     {
       "id": "P-63.1.2",
       "title": "Systematic names of alcohols, phenols, enols, and ynols",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "implemented",
+      "publicApiTestStatus": "passed",
       "sourcePdfPages": [
         18
       ],
-      "blockers": [
-        "Current public API covers simple acyclic alcohol/diol cases only; phenol, enol, ynol, ring, broader unsaturation, and retained-name boundaries remain."
-      ]
+      "blockers": [],
+      "evidenceRecord": "coverage/evidence/en-082-strict-sixth-chapter-p63-hydroxy-names-2.json::P-63.1.2",
+      "completionNotes": "Alcohol, phenol, enol, and ynol hydroxy-compound routes are implemented with public graph/name roundtrip and synonym boundary rejection."
     },
     {
       "id": "P-63.1.3",
       "title": "Heterols",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "implemented",
+      "publicApiTestStatus": "passed",
       "sourcePdfPages": [
-        398
+        530
       ],
-      "blockers": [
-        "Previous classifier evidence was downgraded; requires heteroatom parent integration and public graph/name tests."
-      ]
+      "blockers": [],
+      "evidenceRecord": "coverage/evidence/en-083-strict-sixth-chapter-p63-heterols-1.json::P-63.1.3",
+      "completionNotes": "Heterol suffix names, hydroxy-prefix negative boundaries, and retained acid exceptions are implemented with public graph/name roundtrip evidence."
     },
     {
       "id": "P-63.1.4",
       "title": "Substitutive nomenclature, prefix mode",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "partial",
-      "publicApiTestStatus": "partial",
+      "implementationStatus": "implemented",
+      "publicApiTestStatus": "passed",
       "sourcePdfPages": [
-        19
+        530,
+        531
       ],
-      "blockers": [
-        "Current public API covers a simple senior oxygen-function context only; broader seniority, rings, multiple prefixes, and chalcogen analogues remain."
-      ]
+      "blockers": [],
+      "evidenceRecord": "coverage/evidence/en-084-strict-sixth-chapter-p63-hydroxy-prefix-mode-1.json::P-63.1.4",
+      "completionNotes": "Five source examples are implemented through public graph/name roundtrips, covering senior characteristic-group suffix priority and hydroxy groups that cannot be denoted by suffix."
     },
     {
       "id": "P-63.1.5",

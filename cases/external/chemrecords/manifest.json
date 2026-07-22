@@ -1,0 +1,28 @@
+{
+  "schema": "chemsema-nomenclature/external-fixture-manifest/1",
+  "source": "local-wsl-chemrecords",
+  "mode": "comparison-only-fixture-discovery",
+  "generatedAtUtc": "2026-07-22T10:15:14.707878+00:00",
+  "families": [
+    "p61-prefixes",
+    "p62-amines",
+    "p63-hydroxy",
+    "p63-ethers"
+  ],
+  "limitPerBucket": 4,
+  "recordCount": 52,
+  "familyRecordCounts": {
+    "p61-prefixes": 12,
+    "p62-amines": 12,
+    "p63-hydroxy": 12,
+    "p63-ethers": 16
+  },
+  "files": [
+    {
+      "path": "cases/external/chemrecords/p6-comparison-samples.jsonl",
+      "sha256": "71804b434ad27f90f2e55940c9063122c7c3c28f211c9a8c53fe93403713b407",
+      "recordCount": 52
+    }
+  ],
+  "policy": "Do not use ChemRecords names as normative expected names. Promote an item only after the corresponding rule section is reviewed and independently tested."
+}

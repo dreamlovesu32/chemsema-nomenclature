@@ -1,0 +1,67 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-083-strict-sixth-chapter-p63-heterols-1",
+  "records": [
+    {
+      "id": "P-63.1.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [530],
+      "propositions": [
+        {
+          "id": "p_63_1_3.heterol-suffix-preferred-over-hydroxy-prefix",
+          "direction": "both",
+          "implementation": [
+            "name_p63_1_3_heterol",
+            "parse_p63_1_3_heterol_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        },
+        {
+          "id": "p_63_1_3.retained-acid-exception",
+          "direction": "both",
+          "implementation": [
+            "name_p63_1_3_heterol",
+            "parse_p63_1_3_heterol_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_p63_1_3_heterol",
+        "parse_p63_1_3_heterol_name",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_3_heterols_use_suffix_or_retained_acid_route"
+      ],
+      "positiveCases": [
+        "p-63.1.3-trimethylsilanol-suffix-public-roundtrip",
+        "p-63.1.3-diethylalumanol-suffix-public-roundtrip",
+        "p-63.1.3-piperidin-1-ol-suffix-public-roundtrip",
+        "p-63.1.3-pyrrolidine-1,2-diol-suffix-public-roundtrip",
+        "p-63.1.3-phosphorous-acid-retained-public-roundtrip",
+        "p-63.1.3-arsinous-acid-retained-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.1.3-hydroxytri-methyl-silane-prefix-rejected",
+        "p-63.1.3-diethyl-hydroxy-alumane-prefix-rejected",
+        "p-63.1.3-1-hydroxypiperidine-prefix-rejected",
+        "p-63.1.3-n-hydroxypiperidine-prefix-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.1.3-phosphanetriol-acid-retained-name-boundary",
+        "p-63.1.3-arsanol-acid-retained-name-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

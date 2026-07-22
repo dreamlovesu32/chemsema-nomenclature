@@ -125,6 +125,80 @@ fn public_roundtrip_cites_p_63_1_2_alcohol_systematic_names() {
 }
 
 #[test]
+fn evidence_v2_p_63_1_1_retained_phenol_is_preferred_hydroxy_parent() {
+    let parsed = parse_oxygen_name("phenol").unwrap();
+    let named = name_oxygen_compound(&parsed.graph).unwrap();
+    assert_eq!(named.name, "phenol");
+    assert_eq!(named.kind, NameKind::Retained);
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-63.1.1")
+    );
+    let public_named = structure_to_name(
+        &parsed.graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Retained,
+        },
+    )
+    .unwrap();
+    assert_eq!(public_named.name, "phenol");
+    assert!(
+        public_named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-63.1.1")
+    );
+    let public_parsed = name_to_structure(&NameInput {
+        name: "phenol".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Retained),
+    })
+    .unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&public_parsed.graph).unwrap());
+}
+
+#[test]
+fn evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public() {
+    assert_public_oxygen_roundtrip_cites("P-63.1.2", "CCCO", "propan-1-ol");
+    for name in ["phenol", "ethenol", "ethynol"] {
+        let parsed = parse_oxygen_name(name).unwrap();
+        let named = name_oxygen_compound(&parsed.graph).unwrap();
+        assert_eq!(named.name, name);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-63.1.2")
+        );
+        let kind = if name == "phenol" {
+            NameKind::Retained
+        } else {
+            NameKind::Preferred
+        };
+        let public_named = structure_to_name(
+            &parsed.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind,
+            },
+        )
+        .unwrap();
+        assert_eq!(public_named.name, name);
+        let public_parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(kind),
+        })
+        .unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&public_parsed.graph).unwrap());
+    }
+    assert!(parse_oxygen_name("vinyl alcohol").is_err());
+}
+
+#[test]
 fn public_roundtrip_cites_p_64_2_2_1_acyclic_ketones() {
     assert_public_oxygen_roundtrip_cites("P-64.2.2.1", "CCC(=O)CCCC", "heptan-3-one");
 }

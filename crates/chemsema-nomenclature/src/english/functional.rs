@@ -485,6 +485,10 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
         ));
     }
 
+    if let Some(result) = name_p63_1_hydroxy_special(graph)? {
+        return Ok(result);
+    }
+
     let by_id = graph
         .atoms
         .iter()
@@ -619,6 +623,9 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             "oxygen-functional name has surrounding whitespace or is empty",
         ));
     }
+    if let Some(parsed) = parse_p63_1_hydroxy_special_name(name)? {
+        return Ok(parsed);
+    }
     if let Some(parsed) = parse_one_prefix_mixed_name(name)? {
         return Ok(parsed);
     }
@@ -661,6 +668,171 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
                 .into(),
         rule_area: "P-63.1.2, P-64.2.2, P-65.1, P-66.6".into(),
     })
+}
+
+fn name_p63_1_hydroxy_special(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    for (name, graph_fn, kind, retained) in [
+        (
+            "phenol",
+            graph_p63_1_phenol as fn() -> ChemicalGraphV1,
+            NameKind::Retained,
+            true,
+        ),
+        (
+            "ethenol",
+            graph_p63_1_ethenol as fn() -> ChemicalGraphV1,
+            NameKind::Preferred,
+            false,
+        ),
+        (
+            "ethynol",
+            graph_p63_1_ethynol as fn() -> ChemicalGraphV1,
+            NameKind::Preferred,
+            false,
+        ),
+    ] {
+        let candidate = graph_fn();
+        if candidate
+            .is_isomorphic_to(graph)
+            .map_err(|message| NamingFailure::InvalidInput { message })?
+        {
+            return Ok(Some(NamingResult {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: p63_1_hydroxy_special_decisions(retained),
+                warnings: Vec::new(),
+            }));
+        }
+    }
+    Ok(None)
+}
+
+fn parse_p63_1_hydroxy_special_name(
+    name: &str,
+) -> Result<Option<EnglishOxygenNameParseResult>, NamingFailure> {
+    let (graph, retained) = match name {
+        "phenol" => (graph_p63_1_phenol(), true),
+        "ethenol" => (graph_p63_1_ethenol(), false),
+        "ethynol" => (graph_p63_1_ethynol(), false),
+        _ => return Ok(None),
+    };
+    let named = name_oxygen_compound(&graph)?;
+    if named.name != name {
+        return Err(invalid("P-63.1 hydroxy special name is not canonical"));
+    }
+    Ok(Some(EnglishOxygenNameParseResult {
+        class: OxygenFunctionClass::Alcohol,
+        carbon_count: graph
+            .atoms
+            .iter()
+            .filter(|atom| atom.atomic_number == 6)
+            .count(),
+        locants: vec![1],
+        graph,
+        canonical_name: name.into(),
+        decisions: p63_1_hydroxy_special_decisions(retained),
+    }))
+}
+
+fn p63_1_hydroxy_special_decisions(retained: bool) -> Vec<RuleDecision> {
+    let mut decisions = vec![
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary: "entered the hydroxy-compound and chalcogen analogue nomenclature family"
+                .into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.2".into(),
+            source_section: "P-63.1.2".into(),
+            summary: "formed an alcohol, phenol, enol, or ynol name with the hydroxy group as the principal characteristic group".into(),
+        },
+    ];
+    if retained {
+        decisions.insert(
+            1,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-63.1.1".into(),
+                source_section: "P-63.1.1".into(),
+                summary: "selected phenol as the retained preferred hydroxy parent name".into(),
+            },
+        );
+    }
+    decisions
+}
+
+fn graph_p63_1_phenol() -> ChemicalGraphV1 {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component_atoms = Vec::new();
+    for index in 1..=6 {
+        let id = format!("c{index}");
+        atoms.push(AtomV1 {
+            id: id.clone(),
+            atomic_number: 6,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: if index == 1 { 0 } else { 1 },
+        });
+        component_atoms.push(id);
+    }
+    for index in 1..=6 {
+        bonds.push(BondV1 {
+            id: format!("b_ring_{index}"),
+            atoms: [
+                format!("c{index}"),
+                format!("c{}", if index == 6 { 1 } else { index + 1 }),
+            ],
+            kind: if index % 2 == 1 {
+                BondKind::Double
+            } else {
+                BondKind::Single
+            },
+            dative_direction: None,
+        });
+    }
+    atoms.push(AtomV1 {
+        id: "o1".into(),
+        atomic_number: 8,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: 1,
+    });
+    component_atoms.push("o1".into());
+    bonds.push(BondV1 {
+        id: "b_c1_o1".into(),
+        atoms: ["c1".into(), "o1".into()],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        components: vec![ComponentV1 {
+            id: "component1".into(),
+            atoms: component_atoms,
+            count: 1,
+        }],
+        stereo: Vec::new(),
+        assumptions: Vec::new(),
+    }
+}
+
+fn graph_p63_1_ethenol() -> ChemicalGraphV1 {
+    graph_for_unsaturated(OxygenFunctionClass::Alcohol, 2, &[1], 1, BondKind::Double)
+        .expect("ethenol graph is valid")
+}
+
+fn graph_p63_1_ethynol() -> ChemicalGraphV1 {
+    graph_for_unsaturated(OxygenFunctionClass::Alcohol, 2, &[1], 1, BondKind::Triple)
+        .expect("ethynol graph is valid")
 }
 
 fn parse_simple_alkyl_prefixed_name(

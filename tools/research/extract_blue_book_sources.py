@@ -52,6 +52,16 @@ class Heading:
     context_ok: bool
 
 
+@dataclass(frozen=True)
+class SpanCandidate:
+    heading: Heading
+    start: int
+    end: int
+    length: int
+    pages: tuple[int, ...]
+    risk_flags: tuple[str, ...]
+
+
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -212,34 +222,77 @@ def next_boundary(headings: list[Heading], start_index: int, section_id: str, te
     return text_len
 
 
-def choose_section_span(
+def candidate_risk_flags(heading: Heading, pages: list[int], length: int) -> tuple[str, ...]:
+    flags: list[str] = []
+    if not heading.context_ok:
+        flags.append("context-fallback")
+    if heading.title_score <= 0:
+        flags.append("heading-id-fallback")
+    if pages and min(pages) >= 1070:
+        flags.append("appendix-or-prefix-table-region")
+    if length <= 0:
+        flags.append("empty-span")
+    return tuple(flags)
+
+
+def section_span_candidates(
     section_id: str,
     headings: list[Heading],
+    lines: list[Line],
     full_text_len: int,
-) -> tuple[Heading | None, int, int, str]:
+) -> list[SpanCandidate]:
     all_candidates = [index for index, heading in enumerate(headings) if heading.section_id == section_id]
-    candidates = all_candidates
-    if not candidates:
-        return None, 0, 0, "missing-heading"
-
-    scored: list[tuple[int, int, int, int]] = []
-    for index in candidates:
+    candidates: list[SpanCandidate] = []
+    for index in all_candidates:
         start = headings[index].start
         end = next_boundary(headings, index, section_id, full_text_len)
         length = max(0, end - start)
-        # Real body spans are longer than local table-of-contents entries.  Prefer the longest
-        # candidate, then the later candidate to escape page-local outlines that repeat headings.
-        scored.append((length, start, end, index))
-    scored.sort(reverse=True)
-    length, start, end, index = scored[0]
+        pages = page_span(lines, start, end) if end > start else []
+        candidates.append(
+            SpanCandidate(
+                heading=headings[index],
+                start=start,
+                end=end,
+                length=length,
+                pages=tuple(pages),
+                risk_flags=candidate_risk_flags(headings[index], pages, length),
+            )
+        )
+    return candidates
+
+
+def choose_section_span(
+    section_id: str,
+    headings: list[Heading],
+    lines: list[Line],
+    full_text_len: int,
+) -> tuple[Heading | None, int, int, str, list[SpanCandidate]]:
+    candidates = section_span_candidates(section_id, headings, lines, full_text_len)
+    if not candidates:
+        return None, 0, 0, "missing-heading", []
+
+    def score(candidate: SpanCandidate) -> tuple[int, int, int, int]:
+        appendix_penalty = 1 if "appendix-or-prefix-table-region" in candidate.risk_flags else 0
+        title_score = candidate.heading.title_score
+        context_score = 1 if candidate.heading.context_ok else 0
+        # This is only a machine recommendation.  Multiple candidates still become an
+        # ambiguous extraction that must be reviewed before implementation.
+        return (-appendix_penalty, context_score, title_score, candidate.length)
+
+    selected = sorted(candidates, key=score, reverse=True)[0]
+    heading = selected.heading
+    start = selected.start
+    end = selected.end
+    length = selected.length
+    index = headings.index(heading)
     confidence = "heading-match" if headings[index].title_score > 0 else "heading-id-fallback"
     if not headings[index].context_ok:
         confidence += ";context-fallback"
     if length <= 0:
         confidence = "empty-heading-span"
     if len(candidates) > 1:
-        confidence += f";selected-longest-of-{len(candidates)}"
-    return headings[index], start, end, confidence
+        confidence += f";ambiguous-heading-candidates={len(candidates)}"
+    return headings[index], start, end, confidence, candidates
 
 
 def page_span(lines: list[Line], start: int, end: int) -> list[int]:
@@ -281,6 +334,8 @@ def render_source(
     pages: list[int],
     body: str,
     confidence: str,
+    review_status: str,
+    candidates: list[dict[str, Any]],
 ) -> str:
     sid = section["id"]
     title = section["title"]
@@ -292,10 +347,12 @@ def render_source(
 - Local PDF: `reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf`
 - Recognition: embedded PDF text, not OCR
 - Boundary confidence: {confidence}
+- Extraction review status: {review_status}
 - PDF pages: {page_text}
 - Source text SHA-256: `{digest}`
 - Source text characters: {len(body.strip())}
 - Status: local research source transcription cache; not committed; requires review before normative implementation use.
+- Candidate headings: `{json.dumps(candidates, ensure_ascii=False)}`
 
 ```text
 {body.strip()}
@@ -325,14 +382,26 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                 start, end, confidence = 0, 0, "missing-appendix-heading"
                 heading = None
         else:
-            heading, start, end, confidence = choose_section_span(sid, headings, len(full_text))
+            heading, start, end, confidence, span_candidates = choose_section_span(
+                sid,
+                headings,
+                lines,
+                len(full_text),
+            )
             if heading is None:
                 for parent_id in ancestors(sid):
                     if parent_id not in catalog_titles:
                         continue
-                    parent_heading, parent_start, parent_end, parent_confidence = choose_section_span(
+                    (
+                        parent_heading,
+                        parent_start,
+                        parent_end,
+                        parent_confidence,
+                        parent_candidates,
+                    ) = choose_section_span(
                         parent_id,
                         headings,
+                        lines,
                         len(full_text),
                     )
                     if parent_heading is not None and parent_end > parent_start:
@@ -340,13 +409,28 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                         start = parent_start
                         end = parent_end
                         confidence = f"implicit-under-parent:{parent_id};{parent_confidence}"
+                        span_candidates = parent_candidates
                         break
+        if sid.startswith("A-"):
+            span_candidates = []
 
         body = full_text[start:end].strip() if end > start else ""
         pages = page_span(lines, start, end) if body else []
+        candidate_records = [
+            {
+                "page": candidate.heading.page,
+                "pages": list(candidate.pages),
+                "charCount": candidate.length,
+                "titleScore": candidate.heading.title_score,
+                "contextOk": candidate.heading.context_ok,
+                "riskFlags": list(candidate.risk_flags),
+                "line": candidate.heading.line,
+                "selected": candidate.start == start and candidate.end == end,
+            }
+            for candidate in span_candidates
+        ]
         rel = Path(chapter_dir(sid, chapter)) / f"{sid}.source.md"
         out_path = RAW_ROOT / rel
-        write_text(out_path, render_source(section, pages, body, confidence))
 
         heading_only_limit = len(f"{sid} {section['title']}") + 40
         status = "complete-candidate"
@@ -354,8 +438,21 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             status = "missing"
         elif confidence.startswith("implicit-under-parent:"):
             status = "implicit-parent-candidate"
+        elif len(candidate_records) > 1:
+            status = "ambiguous-heading-candidates"
+        elif any("appendix-or-prefix-table-region" in c.get("riskFlags", []) for c in candidate_records):
+            status = "suspicious-page-region"
         elif len(body) <= heading_only_limit:
             status = "suspicious-heading-only"
+        review_status = {
+            "complete-candidate": "raw-auto",
+            "implicit-parent-candidate": "raw-suspicious",
+            "ambiguous-heading-candidates": "raw-suspicious",
+            "suspicious-page-region": "raw-suspicious",
+            "suspicious-heading-only": "raw-suspicious",
+            "missing": "missing",
+        }[status]
+        write_text(out_path, render_source(section, pages, body, confidence, review_status, candidate_records))
         records.append(
             {
                 "section": sid,
@@ -365,6 +462,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                 "pdfPages": pages,
                 "charCount": len(body),
                 "boundaryConfidence": confidence,
+                "extractionReviewStatus": review_status,
+                "candidateHeadings": candidate_records,
                 "status": status,
                 "selectedHeadingPage": heading.page if heading else (pages[0] if pages else None),
             }
@@ -379,6 +478,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                 "records": 0,
                 "completeCandidate": 0,
                 "implicitParentCandidate": 0,
+                "ambiguousHeadingCandidates": 0,
+                "suspiciousPageRegion": 0,
                 "suspiciousHeadingOnly": 0,
                 "missing": 0,
             },
@@ -388,6 +489,10 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             stats["completeCandidate"] += 1
         elif record["status"] == "implicit-parent-candidate":
             stats["implicitParentCandidate"] += 1
+        elif record["status"] == "ambiguous-heading-candidates":
+            stats["ambiguousHeadingCandidates"] += 1
+        elif record["status"] == "suspicious-page-region":
+            stats["suspiciousPageRegion"] += 1
         elif record["status"] == "suspicious-heading-only":
             stats["suspiciousHeadingOnly"] += 1
         elif record["status"] == "missing":
@@ -404,6 +509,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             for status in [
                 "complete-candidate",
                 "implicit-parent-candidate",
+                "ambiguous-heading-candidates",
+                "suspicious-page-region",
                 "suspicious-heading-only",
                 "missing",
             ]

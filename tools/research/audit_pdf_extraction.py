@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Audit Blue Book PDF extraction provenance before rule implementation.
+
+This script is intentionally read-only.  It does not decide chemistry; it
+detects source-extraction situations that must be reviewed before a rule can be
+promoted to strict evidence.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW_ROOT = ROOT / "research" / "raw" / "en-bluebook-2013-v3"
+RULE_DOCS_JSONL = ROOT / "rules" / "en" / "iupac-blue-book-2013-v3" / "rule-docs.jsonl"
+
+SUSPICIOUS_BOUNDARY_MARKERS = (
+    "selected-longest-of",
+    "ambiguous-heading-candidates",
+    "context-fallback",
+)
+VERIFIED_REVIEW_STATUSES = {"raw-verified", "rule-ready", "manual-verified"}
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            records.append(json.loads(line))
+    return records
+
+
+def is_suspicious_boundary(boundary: str) -> bool:
+    return (
+        boundary.startswith("heading-id-fallback")
+        or any(marker in boundary for marker in SUSPICIOUS_BOUNDARY_MARKERS)
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="exit non-zero if strict rule docs cite unreviewed suspicious extraction",
+    )
+    args = parser.parse_args()
+
+    manifest_path = RAW_ROOT / "source-extraction-manifest.json"
+    manifest = load_json(manifest_path) if manifest_path.exists() else {"records": [], "statusCounts": {}}
+    manifest_records = manifest.get("records", [])
+    suspicious_manifest = [
+        record
+        for record in manifest_records
+        if record.get("status")
+        in {
+            "ambiguous-heading-candidates",
+            "suspicious-page-region",
+            "suspicious-heading-only",
+            "implicit-parent-candidate",
+        }
+    ]
+
+    rule_records = load_jsonl(RULE_DOCS_JSONL)
+    suspicious_rule_docs = []
+    strict_unreviewed = []
+    for record in rule_records:
+        source = record.get("source", {})
+        boundary = str(source.get("boundaryConfidence") or "")
+        review = str(source.get("extractionReviewStatus") or "unknown")
+        if is_suspicious_boundary(boundary) and review not in VERIFIED_REVIEW_STATUSES:
+            item = {
+                "section": record.get("section"),
+                "status": record.get("status"),
+                "boundaryConfidence": boundary,
+                "extractionReviewStatus": review,
+                "pdfPages": source.get("pdfPages", []),
+                "candidateHeadingCount": len(source.get("candidateHeadings", [])),
+            }
+            suspicious_rule_docs.append(item)
+            if record.get("status") == "strict-verified-existing-card":
+                strict_unreviewed.append(item)
+
+    report = {
+        "ok": not strict_unreviewed,
+        "manifestStatusCounts": manifest.get("statusCounts", {}),
+        "manifestSuspiciousCount": len(suspicious_manifest),
+        "ruleDocSuspiciousCount": len(suspicious_rule_docs),
+        "strictUnreviewedCount": len(strict_unreviewed),
+        "manifestSuspiciousExamples": suspicious_manifest[:20],
+        "ruleDocSuspiciousExamples": suspicious_rule_docs[:20],
+        "strictUnreviewed": strict_unreviewed[:50],
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.strict and strict_unreviewed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

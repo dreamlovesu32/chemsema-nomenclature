@@ -4,13 +4,14 @@ use chemsema_nomenclature::english::preferred::{
     SubstituentGroupName, SubstituentPrefixOperationClass, classify_substituent_prefix_operation,
 };
 use chemsema_nomenclature::english::{
-    P6322SubstituentChalcogen, name_p63_1_5_chalcogenol_analogue,
-    name_p63_2_2_chalcogen_ether_substituent_from_r_prime,
+    P6322SubstituentChalcogen, name_p63_1_3_heterol, name_p63_1_4_hydroxy_prefix_mode,
+    name_p63_1_5_chalcogenol_analogue, name_p63_2_2_chalcogen_ether_substituent_from_r_prime,
     name_p63_2_2_chalcogen_ether_substituent_group, name_p63_2_4_systematic_ether,
     name_p63_2_5_chalcogen_ether_analogue, name_p63_3_chalcogen_peroxide_analogue,
     name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
     name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
     name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, p63_2_1_decision,
+    parse_p63_1_3_heterol_name, parse_p63_1_4_hydroxy_prefix_mode_name,
     parse_p63_1_5_chalcogenol_analogue_name,
     parse_p63_2_2_chalcogen_ether_substituent_from_r_prime,
     parse_p63_2_2_chalcogen_ether_substituent_group, parse_p63_2_3_retained_ether_name,
@@ -65,6 +66,251 @@ fn evidence_v2_p_63_6_sulfoxides_and_sulfones_use_substitutive_graph_route() {
         "1-(ethanesulfinyl)butane"
     );
     assert_public_roundtrip_cites(section, "1-(ethanesulfinyl)butane");
+}
+
+#[test]
+fn evidence_v2_p_63_1_3_heterols_use_suffix_or_retained_acid_route() {
+    let section = "P-63.1.3";
+    for name in [
+        "trimethylsilanol",
+        "diethylalumanol",
+        "piperidin-1-ol",
+        "pyrrolidine-1,2-diol",
+        "phosphorous acid",
+        "arsinous acid",
+    ] {
+        let parsed = parse_p63_1_3_heterol_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from P-63.1.3 parser trace for {name}: {:?}",
+            parsed.decisions
+        );
+        assert_eq!(parsed.canonical_name, name);
+        assert_eq!(name_p63_1_3_heterol(&parsed.graph).unwrap().name, name);
+        let public_parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert_eq!(public_parsed.canonical_name, name);
+        assert!(
+            public_parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from public parse trace for {name}: {:?}",
+            public_parsed.decisions
+        );
+        let public_named = structure_to_name(&public_parsed.graph, &options()).unwrap();
+        assert_eq!(public_named.name, name);
+        assert!(
+            public_named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from public naming trace for {name}: {:?}",
+            public_named.decisions
+        );
+        assert!(
+            parsed.graph.is_isomorphic_to(&public_parsed.graph).unwrap(),
+            "P-63.1.3 parser and public API produced different graphs for {name}"
+        );
+    }
+
+    for name in [
+        "hydroxytri(methyl)silane",
+        "diethyl(hydroxy)alumane",
+        "1-hydroxypiperidine",
+        "N-hydroxypiperidine",
+        "phosphanetriol",
+        "arsanol",
+    ] {
+        assert!(
+            parse_p63_1_3_heterol_name(name).is_err(),
+            "{name} must not be accepted as a strict P-63.1.3 preferred heterol name"
+        );
+        assert!(
+            name_to_structure(&NameInput {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            })
+            .is_err(),
+            "{name} must not be accepted by the public preferred-name parser"
+        );
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope() {
+    let section = "P-63.0";
+    for (name, family) in [
+        ("trimethylsilanol", "heterol"),
+        ("phosphorous acid", "retained heteroacid"),
+        ("6-hydroxyheptan-2-one", "hydroxy-prefix"),
+        ("ethanethiol", "chalcogenol analogue"),
+        ("methyl hydroperoxide", "hydroperoxide"),
+        (
+            "methyl hydrothiosulfide",
+            "chalcogen hydroperoxide analogue",
+        ),
+    ] {
+        let public_parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert_eq!(public_parsed.canonical_name, name);
+        assert!(
+            public_parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from public parse trace for {family} {name}: {:?}",
+            public_parsed.decisions
+        );
+        let public_named = structure_to_name(&public_parsed.graph, &options()).unwrap();
+        assert_eq!(public_named.name, name);
+        assert!(
+            public_named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from public naming trace for {family} {name}: {:?}",
+            public_named.decisions
+        );
+    }
+
+    assert!(
+        name_p63_1_3_heterol(
+            &parse_p63_1_3_heterol_name("trimethylsilanol")
+                .unwrap()
+                .graph
+        )
+        .unwrap()
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == section)
+    );
+    assert!(
+        name_p63_1_4_hydroxy_prefix_mode(
+            &parse_p63_1_4_hydroxy_prefix_mode_name("6-hydroxyheptan-2-one")
+                .unwrap()
+                .graph,
+        )
+        .unwrap()
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == section)
+    );
+    assert!(
+        name_p63_1_5_chalcogenol_analogue(
+            &parse_p63_1_5_chalcogenol_analogue_name("ethanethiol")
+                .unwrap()
+                .graph,
+        )
+        .unwrap()
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == section)
+    );
+    assert!(
+        name_p63_4_chalcogen_hydroperoxide_analogue(
+            &parse_p63_4_chalcogen_hydroperoxide_analogue_name("methyl hydroperoxide")
+                .unwrap()
+                .graph,
+        )
+        .unwrap()
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == section)
+    );
+
+    let out_of_scope = name_to_structure(&NameInput {
+        name: "ethane".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        !out_of_scope
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "non-hydroxy hydrocarbon names must not activate P-63.0"
+    );
+}
+
+#[test]
+fn evidence_v2_p_63_1_4_hydroxy_prefix_mode_uses_original_examples() {
+    let section = "P-63.1.4";
+    for name in [
+        "6-hydroxyheptan-2-one",
+        "3-(hydroxymethyl)hexane-1,6-diol",
+        "3-(1-hydroxycyclohexyl)propane-1,2-diol",
+        "1-hydroxypiperidine-3-carbonitrile",
+        "3-(hydroxyphosphanyl)propanoic acid",
+    ] {
+        let parsed = parse_p63_1_4_hydroxy_prefix_mode_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from P-63.1.4 parser trace for {name}: {:?}",
+            parsed.decisions
+        );
+        assert_eq!(parsed.canonical_name, name);
+        assert_eq!(
+            name_p63_1_4_hydroxy_prefix_mode(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+
+        let public_parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert_eq!(public_parsed.canonical_name, name);
+        assert!(
+            public_parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from public parse trace for {name}: {:?}",
+            public_parsed.decisions
+        );
+        let public_named = structure_to_name(&public_parsed.graph, &options()).unwrap();
+        assert_eq!(public_named.name, name);
+        assert!(
+            public_named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section),
+            "{section} missing from public naming trace for {name}: {:?}",
+            public_named.decisions
+        );
+    }
+
+    for name in [
+        "heptane-2-one-6-ol",
+        "hexane-1,3,6-triol",
+        "1-hydroxypiperidine",
+        "3-phosphanylpropanoic acid",
+    ] {
+        assert!(
+            parse_p63_1_4_hydroxy_prefix_mode_name(name).is_err(),
+            "{name} must not be accepted as a strict P-63.1.4 preferred hydroxy-prefix name"
+        );
+    }
 }
 
 #[test]

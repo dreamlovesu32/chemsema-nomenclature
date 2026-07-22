@@ -1,0 +1,66 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-084-strict-sixth-chapter-p63-hydroxy-prefix-mode-1",
+  "records": [
+    {
+      "id": "P-63.1.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [530, 531],
+      "propositions": [
+        {
+          "id": "p_63_1_4.hydroxy-prefix-when-senior-characteristic-group-present",
+          "direction": "both",
+          "implementation": [
+            "name_p63_1_4_hydroxy_prefix_mode",
+            "parse_p63_1_4_hydroxy_prefix_mode_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        },
+        {
+          "id": "p_63_1_4.hydroxy-prefix-when-suffix-not-available",
+          "direction": "both",
+          "implementation": [
+            "name_p63_1_4_hydroxy_prefix_mode",
+            "parse_p63_1_4_hydroxy_prefix_mode_name",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_p63_1_4_hydroxy_prefix_mode",
+        "parse_p63_1_4_hydroxy_prefix_mode_name",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_4_hydroxy_prefix_mode_uses_original_examples"
+      ],
+      "positiveCases": [
+        "p-63.1.4-6-hydroxyheptan-2-one-public-roundtrip",
+        "p-63.1.4-3-hydroxymethyl-hexane-1-6-diol-public-roundtrip",
+        "p-63.1.4-3-1-hydroxycyclohexyl-propane-1-2-diol-public-roundtrip",
+        "p-63.1.4-1-hydroxypiperidine-3-carbonitrile-public-roundtrip",
+        "p-63.1.4-3-hydroxyphosphanyl-propanoic-acid-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.1.4-heptane-2-one-6-ol-rejected",
+        "p-63.1.4-hexane-1-3-6-triol-rejected",
+        "p-63.1.4-1-hydroxypiperidine-without-senior-group-rejected",
+        "p-63.1.4-3-phosphanylpropanoic-acid-missing-hydroxy-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.1.4-senior-characteristic-group-trigger",
+        "p-63.1.4-hydroxy-group-not-denotable-by-suffix-trigger"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

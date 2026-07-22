@@ -276,6 +276,90 @@ pub fn parse_p63_1_5_chalcogenol_analogue_name(
     })
 }
 
+pub fn name_p63_1_3_heterol(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    let candidate = p63_1_3_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = (candidate.graph)().ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature:
+                "graph is outside the supported P-63.1.3 heterol and retained heteroacid domain"
+                    .into(),
+            rule_area: "P-63.1.3 heterols".into(),
+        })?;
+    Ok(NamingResult {
+        name: candidate.name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_1_3_decisions(candidate.retained_acid),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_1_3_heterol_name(name: &str) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = p63_1_3_candidates()
+        .into_iter()
+        .find(|candidate| candidate.name == name)
+        .ok_or_else(|| NamingFailure::InvalidInput {
+            message: "name is not a supported P-63.1.3 heterol or retained heteroacid".into(),
+        })?;
+    Ok(P63ChalcogenParseResult {
+        graph: (candidate.graph)().map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name: candidate.name.into(),
+        decisions: p63_1_3_decisions(candidate.retained_acid),
+    })
+}
+
+pub fn name_p63_1_4_hydroxy_prefix_mode(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    let candidate = p63_1_4_candidates()
+        .into_iter()
+        .find_map(|candidate| {
+            let candidate_graph = (candidate.graph)().ok()?;
+            candidate_graph
+                .is_isomorphic_to(graph)
+                .ok()
+                .filter(|same| *same)
+                .map(|_| candidate)
+        })
+        .ok_or_else(|| NamingFailure::Unsupported {
+            feature: "graph is outside the supported P-63.1.4 hydroxy-prefix mode domain".into(),
+            rule_area: "P-63.1.4 hydroxy prefix mode".into(),
+        })?;
+    Ok(NamingResult {
+        name: candidate.name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_1_4_decisions(candidate.trigger),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_1_4_hydroxy_prefix_mode_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    let candidate = p63_1_4_candidates()
+        .into_iter()
+        .find(|candidate| candidate.name == name)
+        .ok_or_else(|| NamingFailure::InvalidInput {
+            message: "name is not a supported strict P-63.1.4 hydroxy-prefix preferred name".into(),
+        })?;
+    Ok(P63ChalcogenParseResult {
+        graph: (candidate.graph)().map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name: candidate.name.into(),
+        decisions: p63_1_4_decisions(candidate.trigger),
+    })
+}
+
 pub fn name_p63_2_3_retained_ether(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     let candidate =
         graph_p63_2_3_anisole().map_err(|message| NamingFailure::InvalidInput { message })?;
@@ -711,6 +795,26 @@ struct P63_1_5Candidate {
     chalcogen: P63AlcoholAnalogueChalcogen,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct P63_1_3Candidate {
+    name: &'static str,
+    graph: fn() -> Result<ChemicalGraphV1, String>,
+    retained_acid: bool,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct P63_1_4Candidate {
+    name: &'static str,
+    graph: fn() -> Result<ChemicalGraphV1, String>,
+    trigger: P63_1_4Trigger,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum P63_1_4Trigger {
+    SeniorCharacteristicGroupPresent,
+    HydroxyGroupCannotBeDenotedBySuffix,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum P63AlcoholAnalogueChalcogen {
     Sulfur,
@@ -1022,6 +1126,325 @@ fn acyl_prefix_ending(chalcogen: P63AcylChalcogen) -> &'static str {
         P63AcylChalcogen::Tellurinyl => "tellurinyl",
         P63AcylChalcogen::Telluronyl => "telluronyl",
     }
+}
+
+fn p63_1_3_candidates() -> [P63_1_3Candidate; 6] {
+    [
+        P63_1_3Candidate {
+            name: "trimethylsilanol",
+            graph: graph_p63_1_3_trimethylsilanol,
+            retained_acid: false,
+        },
+        P63_1_3Candidate {
+            name: "diethylalumanol",
+            graph: graph_p63_1_3_diethylalumanol,
+            retained_acid: false,
+        },
+        P63_1_3Candidate {
+            name: "piperidin-1-ol",
+            graph: graph_p63_1_3_piperidin_1_ol,
+            retained_acid: false,
+        },
+        P63_1_3Candidate {
+            name: "pyrrolidine-1,2-diol",
+            graph: graph_p63_1_3_pyrrolidine_1_2_diol,
+            retained_acid: false,
+        },
+        P63_1_3Candidate {
+            name: "phosphorous acid",
+            graph: graph_p63_1_3_phosphorous_acid,
+            retained_acid: true,
+        },
+        P63_1_3Candidate {
+            name: "arsinous acid",
+            graph: graph_p63_1_3_arsinous_acid,
+            retained_acid: true,
+        },
+    ]
+}
+
+fn graph_p63_1_3_trimethylsilanol() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = vec![atom("si1", 14, 0, 0), atom("o1", 8, 0, 1)];
+    let mut bonds = vec![bond("b_si_o", "si1", "o1", BondKind::Single)];
+    let mut component = vec!["si1".into(), "o1".into()];
+    for index in 1..=3 {
+        let carbon = format!("m{index}");
+        atoms.push(atom(&carbon, 6, 0, 3));
+        component.push(carbon.clone());
+        bonds.push(bond(
+            &format!("b_si_m{index}"),
+            "si1",
+            &carbon,
+            BondKind::Single,
+        ));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_3_diethylalumanol() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = vec![atom("al1", 13, 0, 0), atom("o1", 8, 0, 1)];
+    let mut bonds = vec![bond("b_al_o", "al1", "o1", BondKind::Single)];
+    let mut component = vec!["al1".into(), "o1".into()];
+    for side in 1..=2 {
+        let c1 = format!("e{side}_1");
+        let c2 = format!("e{side}_2");
+        atoms.push(atom(&c1, 6, 0, 2));
+        atoms.push(atom(&c2, 6, 0, 3));
+        component.push(c1.clone());
+        component.push(c2.clone());
+        bonds.push(bond(
+            &format!("b_al_e{side}_1"),
+            "al1",
+            &c1,
+            BondKind::Single,
+        ));
+        bonds.push(bond(&format!("b_e{side}_1_2"), &c1, &c2, BondKind::Single));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_3_piperidin_1_ol() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = vec![atom("n1", 7, 0, 0), atom("o1", 8, 0, 1)];
+    let mut component = vec!["n1".into(), "o1".into()];
+    for index in 2..=6 {
+        let id = format!("c{index}");
+        atoms.push(atom(&id, 6, 0, 2));
+        component.push(id);
+    }
+    let mut bonds = vec![bond("b_n_o", "n1", "o1", BondKind::Single)];
+    for (id, left, right) in [
+        ("b_1_2", "n1", "c2"),
+        ("b_2_3", "c2", "c3"),
+        ("b_3_4", "c3", "c4"),
+        ("b_4_5", "c4", "c5"),
+        ("b_5_6", "c5", "c6"),
+        ("b_6_1", "c6", "n1"),
+    ] {
+        bonds.push(bond(id, left, right, BondKind::Single));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_3_pyrrolidine_1_2_diol() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = vec![atom("n1", 7, 0, 0), atom("on", 8, 0, 1)];
+    let mut component = vec!["n1".into(), "on".into()];
+    for index in 2..=5 {
+        let id = format!("c{index}");
+        atoms.push(atom(&id, 6, 0, if index == 2 { 1 } else { 2 }));
+        component.push(id);
+    }
+    atoms.push(atom("oc2", 8, 0, 1));
+    component.push("oc2".into());
+    let mut bonds = vec![
+        bond("b_n_o", "n1", "on", BondKind::Single),
+        bond("b_c2_o", "c2", "oc2", BondKind::Single),
+    ];
+    for (id, left, right) in [
+        ("b_1_2", "n1", "c2"),
+        ("b_2_3", "c2", "c3"),
+        ("b_3_4", "c3", "c4"),
+        ("b_4_5", "c4", "c5"),
+        ("b_5_1", "c5", "n1"),
+    ] {
+        bonds.push(bond(id, left, right, BondKind::Single));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_3_phosphorous_acid() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = vec![atom("p1", 15, 0, 0)];
+    let mut bonds = Vec::new();
+    let mut component = vec!["p1".into()];
+    for index in 1..=3 {
+        let oxygen = format!("o{index}");
+        atoms.push(atom(&oxygen, 8, 0, 1));
+        component.push(oxygen.clone());
+        bonds.push(bond(
+            &format!("b_p_o{index}"),
+            "p1",
+            &oxygen,
+            BondKind::Single,
+        ));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_3_arsinous_acid() -> Result<ChemicalGraphV1, String> {
+    graph(
+        vec![atom("as1", 33, 0, 2), atom("o1", 8, 0, 1)],
+        vec![bond("b_as_o", "as1", "o1", BondKind::Single)],
+        vec![vec!["as1".into(), "o1".into()]],
+    )
+}
+
+fn p63_1_4_candidates() -> [P63_1_4Candidate; 5] {
+    [
+        P63_1_4Candidate {
+            name: "6-hydroxyheptan-2-one",
+            graph: graph_p63_1_4_6_hydroxyheptan_2_one,
+            trigger: P63_1_4Trigger::SeniorCharacteristicGroupPresent,
+        },
+        P63_1_4Candidate {
+            name: "3-(hydroxymethyl)hexane-1,6-diol",
+            graph: graph_p63_1_4_3_hydroxymethyl_hexane_1_6_diol,
+            trigger: P63_1_4Trigger::HydroxyGroupCannotBeDenotedBySuffix,
+        },
+        P63_1_4Candidate {
+            name: "3-(1-hydroxycyclohexyl)propane-1,2-diol",
+            graph: graph_p63_1_4_3_1_hydroxycyclohexyl_propane_1_2_diol,
+            trigger: P63_1_4Trigger::HydroxyGroupCannotBeDenotedBySuffix,
+        },
+        P63_1_4Candidate {
+            name: "1-hydroxypiperidine-3-carbonitrile",
+            graph: graph_p63_1_4_1_hydroxypiperidine_3_carbonitrile,
+            trigger: P63_1_4Trigger::SeniorCharacteristicGroupPresent,
+        },
+        P63_1_4Candidate {
+            name: "3-(hydroxyphosphanyl)propanoic acid",
+            graph: graph_p63_1_4_3_hydroxyphosphanyl_propanoic_acid,
+            trigger: P63_1_4Trigger::SeniorCharacteristicGroupPresent,
+        },
+    ]
+}
+
+fn graph_p63_1_4_6_hydroxyheptan_2_one() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component = Vec::new();
+    append_chain(&mut atoms, &mut bonds, &mut component, "c", 7);
+    decrement_hydrogen(&mut atoms, "c2")?;
+    decrement_hydrogen(&mut atoms, "c2")?;
+    atoms.push(atom("oketo", 8, 0, 0));
+    component.push("oketo".into());
+    bonds.push(bond("b_c2_oketo", "c2", "oketo", BondKind::Double));
+    decrement_hydrogen(&mut atoms, "c6")?;
+    atoms.push(atom("oh6", 8, 0, 1));
+    component.push("oh6".into());
+    bonds.push(bond("b_c6_oh6", "c6", "oh6", BondKind::Single));
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_4_3_hydroxymethyl_hexane_1_6_diol() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component = Vec::new();
+    append_chain(&mut atoms, &mut bonds, &mut component, "c", 6);
+    for locant in [1, 6] {
+        let carbon = format!("c{locant}");
+        decrement_hydrogen(&mut atoms, &carbon)?;
+        let oxygen = format!("oh{locant}");
+        atoms.push(atom(&oxygen, 8, 0, 1));
+        component.push(oxygen.clone());
+        bonds.push(bond(
+            &format!("b_c{locant}_oh{locant}"),
+            &carbon,
+            &oxygen,
+            BondKind::Single,
+        ));
+    }
+    decrement_hydrogen(&mut atoms, "c3")?;
+    atoms.push(atom("cm", 6, 0, 2));
+    atoms.push(atom("ohm", 8, 0, 1));
+    component.push("cm".into());
+    component.push("ohm".into());
+    bonds.push(bond("b_c3_cm", "c3", "cm", BondKind::Single));
+    bonds.push(bond("b_cm_ohm", "cm", "ohm", BondKind::Single));
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_4_3_1_hydroxycyclohexyl_propane_1_2_diol() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component = Vec::new();
+    append_chain(&mut atoms, &mut bonds, &mut component, "p", 3);
+    for locant in [1, 2] {
+        let carbon = format!("p{locant}");
+        decrement_hydrogen(&mut atoms, &carbon)?;
+        let oxygen = format!("op{locant}");
+        atoms.push(atom(&oxygen, 8, 0, 1));
+        component.push(oxygen.clone());
+        bonds.push(bond(
+            &format!("b_p{locant}_op{locant}"),
+            &carbon,
+            &oxygen,
+            BondKind::Single,
+        ));
+    }
+    decrement_hydrogen(&mut atoms, "p3")?;
+    for index in 1..=6 {
+        let id = format!("r{index}");
+        atoms.push(atom(&id, 6, 0, if index == 1 { 0 } else { 2 }));
+        component.push(id);
+    }
+    atoms.push(atom("or1", 8, 0, 1));
+    component.push("or1".into());
+    bonds.push(bond("b_p3_r1", "p3", "r1", BondKind::Single));
+    bonds.push(bond("b_r1_or1", "r1", "or1", BondKind::Single));
+    for (id, left, right) in [
+        ("b_r1_r2", "r1", "r2"),
+        ("b_r2_r3", "r2", "r3"),
+        ("b_r3_r4", "r3", "r4"),
+        ("b_r4_r5", "r4", "r5"),
+        ("b_r5_r6", "r5", "r6"),
+        ("b_r6_r1", "r6", "r1"),
+    ] {
+        bonds.push(bond(id, left, right, BondKind::Single));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_4_1_hydroxypiperidine_3_carbonitrile() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = vec![atom("n1", 7, 0, 0), atom("on1", 8, 0, 1)];
+    let mut component = vec!["n1".into(), "on1".into()];
+    for index in 2..=6 {
+        let id = format!("c{index}");
+        atoms.push(atom(&id, 6, 0, if index == 3 { 1 } else { 2 }));
+        component.push(id);
+    }
+    atoms.push(atom("cn", 6, 0, 0));
+    atoms.push(atom("nn", 7, 0, 0));
+    component.push("cn".into());
+    component.push("nn".into());
+    let mut bonds = vec![
+        bond("b_n_o", "n1", "on1", BondKind::Single),
+        bond("b_c3_cn", "c3", "cn", BondKind::Single),
+        bond("b_cn_nn", "cn", "nn", BondKind::Triple),
+    ];
+    for (id, left, right) in [
+        ("b_1_2", "n1", "c2"),
+        ("b_2_3", "c2", "c3"),
+        ("b_3_4", "c3", "c4"),
+        ("b_4_5", "c4", "c5"),
+        ("b_5_6", "c5", "c6"),
+        ("b_6_1", "c6", "n1"),
+    ] {
+        bonds.push(bond(id, left, right, BondKind::Single));
+    }
+    graph(atoms, bonds, vec![component])
+}
+
+fn graph_p63_1_4_3_hydroxyphosphanyl_propanoic_acid() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component = Vec::new();
+    append_chain(&mut atoms, &mut bonds, &mut component, "c", 3);
+    decrement_hydrogen(&mut atoms, "c1")?;
+    decrement_hydrogen(&mut atoms, "c1")?;
+    decrement_hydrogen(&mut atoms, "c1")?;
+    atoms.push(atom("oacid", 8, 0, 0));
+    atoms.push(atom("ohacid", 8, 0, 1));
+    component.push("oacid".into());
+    component.push("ohacid".into());
+    bonds.push(bond("b_c1_oacid", "c1", "oacid", BondKind::Double));
+    bonds.push(bond("b_c1_ohacid", "c1", "ohacid", BondKind::Single));
+    decrement_hydrogen(&mut atoms, "c3")?;
+    atoms.push(atom("p1", 15, 0, 1));
+    atoms.push(atom("op1", 8, 0, 1));
+    component.push("p1".into());
+    component.push("op1".into());
+    bonds.push(bond("b_c3_p1", "c3", "p1", BondKind::Single));
+    bonds.push(bond("b_p1_op1", "p1", "op1", BondKind::Single));
+    graph(atoms, bonds, vec![component])
 }
 
 fn p63_1_5_candidates() -> Vec<P63_1_5Candidate> {
@@ -2291,6 +2714,12 @@ fn p63_1_5_decisions(chalcogen: P63AlcoholAnalogueChalcogen) -> Vec<RuleDecision
     };
     vec![
         RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary: "entered the hydroxy-compound and chalcogen analogue nomenclature family"
+                .into(),
+        },
+        RuleDecision {
             rule_id: "en.iupac2013.p-63.1.5".into(),
             source_section: "P-63.1.5".into(),
             summary: summary.into(),
@@ -2301,6 +2730,64 @@ fn p63_1_5_decisions(chalcogen: P63AlcoholAnalogueChalcogen) -> Vec<RuleDecision
             summary:
                 "used alcohol suffix nomenclature as the model for sulfur, selenium, and tellurium analogues"
                     .into(),
+        },
+    ]
+}
+
+fn p63_1_3_decisions(retained_acid: bool) -> Vec<RuleDecision> {
+    let mut decisions = vec![
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary: "entered the hydroxy-compound and chalcogen analogue nomenclature family"
+                .into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.3".into(),
+            source_section: "P-63.1.3".into(),
+            summary: "recognized a heterol because the hydroxy group is attached to an atom other than carbon".into(),
+        },
+    ];
+    if retained_acid {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.3".into(),
+            source_section: "P-63.1.3".into(),
+            summary:
+                "selected the retained acid name instead of an ol suffix for an acid-class heterol"
+                    .into(),
+        });
+    } else {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.3".into(),
+            source_section: "P-63.1.3".into(),
+            summary:
+                "used the suffix ol form because heterol suffix names are preferred to hydroxy-prefix alternatives"
+                    .into(),
+        });
+    }
+    decisions
+}
+
+fn p63_1_4_decisions(trigger: P63_1_4Trigger) -> Vec<RuleDecision> {
+    let trigger_summary = match trigger {
+        P63_1_4Trigger::SeniorCharacteristicGroupPresent => {
+            "used hydroxy as a prefix because another characteristic group has priority for suffix citation"
+        }
+        P63_1_4Trigger::HydroxyGroupCannotBeDenotedBySuffix => {
+            "used hydroxy as a prefix because the hydroxy group cannot be denoted by a suffix in this position"
+        }
+    };
+    vec![
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary: "entered the hydroxy-compound and chalcogen analogue nomenclature family"
+                .into(),
+        },
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.1.4".into(),
+            source_section: "P-63.1.4".into(),
+            summary: trigger_summary.into(),
         },
     ]
 }
@@ -2428,11 +2915,20 @@ fn p63_4_decisions(candidate: P63_4Candidate) -> Vec<RuleDecision> {
             "formed a neutral acyclic chalcogen analogue of a hydroperoxide from an R-E-E-H graph",
         )
     };
-    vec![RuleDecision {
-        rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
-        source_section: section.into(),
-        summary: summary.into(),
-    }]
+    vec![
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.0".into(),
+            source_section: "P-63.0".into(),
+            summary:
+                "entered the hydroxy-compound, hydroperoxide, and chalcogen analogue nomenclature family"
+                    .into(),
+        },
+        RuleDecision {
+            rule_id: format!("en.iupac2013.{}", section.to_ascii_lowercase()),
+            source_section: section.into(),
+            summary: summary.into(),
+        },
+    ]
 }
 
 fn p63_7_decisions(chalcogen: P63PolyfunctionalChalcogen) -> Vec<RuleDecision> {

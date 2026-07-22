@@ -58,24 +58,36 @@ def extract_source_meta(source_path: Path) -> dict[str, Any]:
     if not source_path.exists():
         return {
             "rawSourceStatus": "missing",
+            "extractionReviewStatus": "missing",
             "sourceTextSha256": None,
             "pdfPages": [],
             "boundaryConfidence": "missing",
             "sourceTextChars": 0,
+            "candidateHeadings": [],
         }
     text = source_path.read_text(encoding="utf-8")
     meta: dict[str, Any] = {
         "rawSourceStatus": "present",
+        "extractionReviewStatus": "unknown",
         "sourceTextSha256": None,
         "pdfPages": [],
         "boundaryConfidence": None,
         "sourceTextChars": 0,
+        "candidateHeadings": [],
     }
     for line in text.splitlines():
         if line.startswith("- Source text SHA-256:"):
             meta["sourceTextSha256"] = line.split("`")[1] if "`" in line else line.split(":", 1)[1].strip()
         elif line.startswith("- Boundary confidence:"):
             meta["boundaryConfidence"] = line.split(":", 1)[1].strip()
+        elif line.startswith("- Extraction review status:"):
+            meta["extractionReviewStatus"] = line.split(":", 1)[1].strip()
+        elif line.startswith("- Candidate headings:"):
+            raw = line.split(":", 1)[1].strip().strip("`")
+            try:
+                meta["candidateHeadings"] = json.loads(raw)
+            except json.JSONDecodeError:
+                meta["candidateHeadings"] = []
         elif line.startswith("- PDF pages:"):
             raw_pages = line.split(":", 1)[1].strip()
             pages: list[int] = []
@@ -95,6 +107,17 @@ def extract_source_meta(source_path: Path) -> dict[str, Any]:
         meta["sourceTextChars"] = len(text.strip())
     if not meta["boundaryConfidence"]:
         meta["boundaryConfidence"] = "unknown"
+    if meta["extractionReviewStatus"] == "unknown":
+        boundary = str(meta["boundaryConfidence"])
+        if (
+            "selected-longest-of" in boundary
+            or "ambiguous-heading-candidates" in boundary
+            or "context-fallback" in boundary
+            or boundary.startswith("heading-id-fallback")
+        ):
+            meta["extractionReviewStatus"] = "raw-suspicious"
+        else:
+            meta["extractionReviewStatus"] = "raw-auto"
     return meta
 
 
@@ -174,6 +197,15 @@ def status_from_meta(card: dict[str, Any] | None, source_meta: dict[str, Any], e
     if source_meta["rawSourceStatus"] == "missing":
         return "missing-raw-source"
     boundary = str(source_meta.get("boundaryConfidence") or "")
+    review = str(source_meta.get("extractionReviewStatus") or "")
+    if review in {"raw-suspicious", "missing"}:
+        return "draft-needs-source-review"
+    if (
+        "selected-longest-of" in boundary
+        or "ambiguous-heading-candidates" in boundary
+        or "context-fallback" in boundary
+    ):
+        return "draft-needs-source-review"
     if not boundary.startswith("heading-match"):
         return "draft-needs-boundary-review"
     if source_meta.get("sourceTextChars", 0) < 120 and examples["exampleCandidates"] == 0:
@@ -262,6 +294,8 @@ def build() -> dict[str, Any]:
                 "pdfPages": source_meta["pdfPages"],
                 "rawSourceSha256": source_meta["sourceTextSha256"],
                 "boundaryConfidence": source_meta["boundaryConfidence"],
+                "extractionReviewStatus": source_meta["extractionReviewStatus"],
+                "candidateHeadings": source_meta["candidateHeadings"],
                 "rawSourceTextChars": source_meta["sourceTextChars"],
             },
             "summaryEn": summary_en,
@@ -305,6 +339,8 @@ def build() -> dict[str, Any]:
                 "markdown": item.markdown_path,
                 "pdfPages": r["source"]["pdfPages"],
                 "boundaryConfidence": r["source"]["boundaryConfidence"],
+                "extractionReviewStatus": r["source"]["extractionReviewStatus"],
+                "candidateHeadingCount": len(r["source"].get("candidateHeadings", [])),
                 "exampleCandidates": r["examples"]["candidateCount"],
                 "resolvedStructureCandidates": r["examples"]["resolvedStructureCandidateCount"],
                 "unresolvedStructureCandidates": r["examples"]["unresolvedStructureCandidateCount"],
@@ -394,6 +430,8 @@ def render_markdown(record: dict[str, Any]) -> str:
 - Source PDF pages: {pages}
 - Raw source SHA-256: `{src['rawSourceSha256'] or 'missing'}`
 - Boundary confidence: `{src['boundaryConfidence']}`
+- Extraction review status: `{src.get('extractionReviewStatus', 'unknown')}`
+- Candidate heading count: {len(src.get('candidateHeadings', []))}
 - Raw source character count: {src['rawSourceTextChars']}
 
 ## Independent rule summary
@@ -467,8 +505,9 @@ surface for implementation. A card becomes strict only after section-specific
 predicates, priority, conflicts, generated tests, and bidirectional
 `ChemicalGraphV1` behavior are reviewed and promoted to the evidence ledger.
 
-Fallback-boundary cards: {db['fallbackBoundaryCount']}. These should be audited
-before rule promotion because the PDF text boundary was not a clean heading match.
+Fallback-boundary cards: {db['fallbackBoundaryCount']}. Cards with fallback,
+ambiguous, or suspicious source extraction must be audited before rule promotion
+because the PDF text boundary was not a reviewed body-heading match.
 
 ## Structure lookup summary
 

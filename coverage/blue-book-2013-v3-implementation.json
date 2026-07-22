@@ -3193,31 +3193,31 @@
       "id": "P-63.0",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."
+      "note": "P-63 introduction scope is verified through downstream hydroxy, heterol, hydroxy-prefix, hydroperoxide, and chalcogen analogue public routes."
     },
     {
       "id": "P-63.1.1",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Only retained alcohol names required by the current slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Phenol retained hydroxy parent is covered in both directions with explicit Retained name kind."
     },
     {
       "id": "P-63.1.2",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "Acyclic neutral mono/di alcohols in the current C1-C20 slice are covered."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Alcohol, phenol, enol, and ynol hydroxy-compound names are covered in both directions through the oxygen-functional public APIs."
     },
     {
       "id": "P-63.1.3",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Alcohol/chalcogenol, ether, peroxide and hydroperoxide analogues have typed construction, inverse parsing, element identity, and graph-level chain attachment."
+      "note": "Heterols whose hydroxy group is attached to non-carbon atoms are implemented with suffix ol priority over hydroxy-prefix alternatives plus retained acid exceptions for phosphorous acid and arsinous acid."
     },
     {
       "id": "P-63.1.4",
-      "structureToName": "partial",
-      "nameToStructure": "partial",
-      "note": "hydroxy- prefix mode is implemented only for current mixed-functional cases."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Hydroxy-prefix mode is implemented for source examples where a senior characteristic group is cited by suffix or the hydroxy group cannot be denoted by suffix."
     },
     {
       "id": "P-63.1.5",

@@ -192,6 +192,16 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `research/raw/` contains only TOC text, heading-only text, or a suspiciously short slice, repair
   the ignored raw cache from the PDF body before promoting the rule. Use rendered page inspection
   when page layout, tables, symbols, or duplicated TOC/body headings could affect interpretation.
+- PDF extraction is an evidence source, not an authority by itself. If the extractor reports
+  multiple heading candidates, `selected-longest-of-*`, `ambiguous-heading-candidates`, a
+  `context-fallback`, a `heading-id-fallback`, or a page in an appendix/prefix-table region, mark the
+  section `raw-suspicious`/`draft-needs-source-review`. Do not implement or promote the leaf until a
+  reviewer visually checks the body page, records all candidate pages, rejects the false candidates,
+  and updates the source status to `raw-verified` or `rule-ready`.
+- Never use "longest extracted span" as the deciding rule for source boundaries. Long spans often
+  come from later appendices, indexes, prefix tables, or duplicated section references; the true body
+  rule may be shorter. The extractor may recommend a candidate, but multi-candidate extraction is
+  always review-blocked until manually resolved.
 - A promoted leaf must have at least one reviewer-generated positive case, negative case, and
   boundary case. Generated examples may be inspired by the section and external structure oracles,
   but PubChem, OPSIN, Cactus, commercial engines, or AI guesses are never normative authority.
@@ -203,6 +213,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   are regenerated. If `cargo test --workspace` fails on pre-existing unrelated sections, report the
   exact failing sections separately rather than hiding the failure or treating it as proof that the
   current chapter failed.
+- Before promoting any PDF-derived rule batch, run `python tools/research/audit_pdf_extraction.py
+  --strict` after rule docs are regenerated, or run it without `--strict` as a discovery report when
+  the repository still contains historical generated cards. Fix strict unreviewed source findings
+  before claiming chapter completion.
 - After a coherent chapter or strict-evidence batch passes its focused gates, commit the completed
   batch without asking for separate permission. The commit message must name the chapter/section
   range and the evidence count. Do not commit failing, half-promoted, or unrelated dirty work.
@@ -298,6 +312,9 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   page review. Store concise executable summaries and citations, not raw OCR dumps or bulk
   translations. A rule card is valid only when the reviewer can trace it back to exact pages and the
   corresponding tests.
+- Rule docs generated from unreviewed or ambiguous raw text are planning artifacts only. A strict
+  card may not cite unreviewed raw extraction unless the evidence record separately documents the
+  reviewed source page and the rule doc source metadata has been corrected.
 
 ## Engineering expectations
 
@@ -479,6 +496,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   JSONL files; regenerate them and update their manifest hash.
 - Large external corpora stay in ignored `datasets/cache/`. Commit only their official source,
   version, license, retrieval time, byte length, record count, SHA-256, and deterministic sample ids.
+- ChemRecords stays in WSL as a read-only sample mine. Do not vendor or require the full database in
+  the Windows repository. Use `tools/research/export_chemrecords_fixtures.py` to export small
+  `comparison-only` samples under `cases/external/chemrecords/`; these samples may discover test
+  ideas but must not become gold expected names without independent rule review.
 - `gold-name`, `gold-status`, `invariant-only`, and `comparison-only` are distinct assertions. Tests
   must not silently strengthen one category into another.
 - Run `cargo run -p chemsema-casegen -- validate` before committing case changes. When the external

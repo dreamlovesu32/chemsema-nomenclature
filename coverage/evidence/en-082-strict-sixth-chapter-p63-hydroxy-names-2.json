@@ -1,0 +1,94 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-082-strict-sixth-chapter-p63-hydroxy-names-2",
+  "records": [
+    {
+      "id": "P-63.1.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [18],
+      "propositions": [
+        {
+          "id": "p_63_1_1.retained-phenol-name-kind-priority",
+          "direction": "both",
+          "implementation": [
+            "parse_oxygen_name",
+            "name_oxygen_compound",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_oxygen_name",
+        "name_oxygen_compound",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_1_retained_phenol_is_preferred_hydroxy_parent"
+      ],
+      "positiveCases": [
+        "p-63.1.1-phenol-retained-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.1.1-phenol-preferred-kind-boundary"
+      ],
+      "boundaryCases": [
+        "p-63.1.1-retained-kind-is-not-silent-preferred-kind"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.1.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [18],
+      "propositions": [
+        {
+          "id": "p_63_1_2.alcohol-phenol-enol-ynol-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_oxygen_name",
+            "name_oxygen_compound",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_oxygen_name",
+        "name_oxygen_compound",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public"
+      ],
+      "positiveCases": [
+        "p-63.1.2-propan-1-ol-public-roundtrip",
+        "p-63.1.2-phenol-public-roundtrip",
+        "p-63.1.2-ethenol-public-roundtrip",
+        "p-63.1.2-ethynol-public-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.1.2-vinyl-alcohol-common-name-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.1.2-retained-phenol-kind-boundary",
+        "p-63.1.2-unsaturated-parent-enol-ynol-boundary"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

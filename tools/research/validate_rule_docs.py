@@ -51,6 +51,8 @@ def main() -> None:
     short_sources = []
     bad_source_status = []
     bad_extract_manifest = []
+    bad_review_status = []
+    bad_strict_source = []
     for card in index.get("cards", []):
         md = OUT_ROOT / card["markdown"]
         if not md.exists():
@@ -67,6 +69,9 @@ def main() -> None:
     for record in records:
         source = record.get("source", {})
         source_chars = int(source.get("rawSourceTextChars") or 0)
+        boundary = str(source.get("boundaryConfidence") or "")
+        review_status = str(source.get("extractionReviewStatus") or "unknown")
+        status = str(record.get("status") or "")
         heading_only_limit = len(f"{record.get('section', '')} {record.get('title', '')}") + 40
         if source_chars <= heading_only_limit:
             short_sources.append(
@@ -74,10 +79,36 @@ def main() -> None:
             )
         if record.get("status") in {"missing-raw-source", "draft-heading-only"}:
             bad_source_status.append(f"{record.get('section')} status={record.get('status')}")
+        has_suspicious_boundary = (
+            "selected-longest-of" in boundary
+            or "ambiguous-heading-candidates" in boundary
+            or "context-fallback" in boundary
+            or boundary.startswith("heading-id-fallback")
+        )
+        if has_suspicious_boundary and status not in {
+            "draft-needs-source-review",
+            "draft-needs-boundary-review",
+            "strict-verified-existing-card",
+        }:
+            bad_review_status.append(
+                f"{record.get('section')} status={status} boundary={boundary}"
+            )
+        if status == "strict-verified-existing-card" and has_suspicious_boundary and review_status not in {
+            "raw-verified",
+            "rule-ready",
+            "manual-verified",
+        }:
+            bad_strict_source.append(
+                f"{record.get('section')} strict card uses unreviewed source boundary={boundary} review={review_status}"
+            )
     if short_sources:
         errors.append(f"heading-only or empty source extracts: {short_sources[:20]}")
     if bad_source_status:
         errors.append(f"bad source statuses: {bad_source_status[:20]}")
+    if bad_review_status:
+        errors.append(f"suspicious PDF extraction not downgraded: {bad_review_status[:20]}")
+    if bad_strict_source:
+        errors.append(f"strict cards with unreviewed PDF extraction: {bad_strict_source[:20]}")
 
     raw_manifest = ROOT / "research" / "raw" / "en-bluebook-2013-v3" / "source-extraction-manifest.json"
     if raw_manifest.exists():
@@ -88,6 +119,10 @@ def main() -> None:
         if counts.get("suspicious-heading-only", 0):
             bad_extract_manifest.append(
                 f"suspicious-heading-only={counts.get('suspicious-heading-only')}"
+            )
+        if counts.get("suspicious-page-region", 0):
+            bad_extract_manifest.append(
+                f"suspicious-page-region={counts.get('suspicious-page-region')}"
             )
         if manifest.get("sectionCount") != len(leaves):
             bad_extract_manifest.append(

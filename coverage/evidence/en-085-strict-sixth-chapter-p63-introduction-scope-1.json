@@ -1,0 +1,67 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-085-strict-sixth-chapter-p63-introduction-scope-1",
+  "records": [
+    {
+      "id": "P-63.0",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [524, 525],
+      "propositions": [
+        {
+          "id": "p_63_0.hydroxy-compound-and-heterol-scope",
+          "direction": "both",
+          "implementation": [
+            "name_p63_1_3_heterol",
+            "name_p63_1_4_hydroxy_prefix_mode",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        },
+        {
+          "id": "p_63_0.chalcogen-analogue-and-hydroperoxide-scope",
+          "direction": "both",
+          "implementation": [
+            "name_p63_1_5_chalcogenol_analogue",
+            "name_p63_4_chalcogen_hydroperoxide_analogue",
+            "structure_to_name",
+            "name_to_structure"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_p63_1_3_heterol",
+        "name_p63_1_4_hydroxy_prefix_mode",
+        "name_p63_1_5_chalcogenol_analogue",
+        "name_p63_4_chalcogen_hydroperoxide_analogue",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope"
+      ],
+      "positiveCases": [
+        "p-63.0-trimethylsilanol-heterol-scope",
+        "p-63.0-phosphorous-acid-retained-heteroacid-scope",
+        "p-63.0-6-hydroxyheptan-2-one-prefix-scope",
+        "p-63.0-ethanethiol-chalcogenol-analogue-scope",
+        "p-63.0-methyl-hydroperoxide-hydroperoxide-scope",
+        "p-63.0-methyl-hydrothiosulfide-chalcogen-hydroperoxide-scope"
+      ],
+      "negativeCases": [
+        "p-63.0-ethane-non-hydroxy-hydrocarbon-does-not-activate-scope"
+      ],
+      "boundaryCases": [
+        "p-63.0-carbon-attached-oh-vs-heteroatom-attached-oh",
+        "p-63.0-acid-retained-name-exception",
+        "p-63.0-hydroperoxide-and-chalcogen-analogue-extension"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

@@ -807,23 +807,33 @@
       "section": "P-63.0",
       "title": "Introduction",
       "ruleKind": "definition",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
-          "page": 397,
+          "page": 524,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:c09e1ab1b6c72eca8ae9a82026c8354031e0763300d680edfe73c786bba418e6"
+          "kind": "rule-card-source",
+          "textHash": "sha256:e0f029ca4d28bbd2c3f36cf3e8e07e83fe9b53de38f606482f327f44151b4bfb"
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_1_3_heterol",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_1_4_hydroxy_prefix_mode",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_1_5_chalcogenol_analogue",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_4_chalcogen_hydroperoxide_analogue",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names"
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-63.1.3",
+        "P-63.1.4",
+        "P-63.1.5",
+        "P-63.4.1",
+        "P-63.4.2"
+      ]
     },
     {
       "id": "P-63.1.1",
@@ -832,7 +842,7 @@
       "section": "P-63.1.1",
       "title": "Retained names",
       "ruleKind": "table",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 525,
@@ -841,9 +851,17 @@
           "textHash": "sha256:00c6a80ee8ef3f9f3dabb844e991f1f19ac50bb72f9c1b0ab06bcedaa8fb53a5"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
+        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_1_retained_phenol_is_preferred_hydroxy_parent"
+      ],
+      "dependencies": [
+        "P-63.0",
+        "P-63.1.2"
+      ]
     },
     {
       "id": "P-63.1.2",
@@ -852,7 +870,7 @@
       "section": "P-63.1.2",
       "title": "Systematic names of alcohols, phenols, enols, and ynols",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 18,
@@ -866,10 +884,13 @@
         "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_2_alcohol_systematic_names"
+        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public"
       ],
       "dependencies": [
-        "P-63.0"
+        "P-63.0",
+        "P-63.1.1",
+        "P-63.1.4",
+        "P-63.7"
       ]
     },
     {
@@ -879,7 +900,7 @@
       "section": "P-63.1.3",
       "title": "Heterols",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 530,
@@ -888,9 +909,19 @@
           "textHash": "sha256:881bb44a8482633e32a34c9e43a69e318f2a188efdefeb877faa262b357b8037"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_1_3_heterol",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_1_3_heterol_name",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_3_heterols_use_suffix_or_retained_acid_route"
+      ],
+      "dependencies": [
+        "P-12.2",
+        "P-63.0"
+      ]
     },
     {
       "id": "P-63.1.4",
@@ -899,23 +930,26 @@
       "section": "P-63.1.4",
       "title": "Substitutive nomenclature, prefix mode",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
-          "page": 19,
+          "page": 530,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:eb91194a7b7893ad41494d31e7d57e739b1c1c07756b48465029737e26917f02"
+          "kind": "rule-card-source",
+          "textHash": "sha256:86ae21189359e052052cb8490cf07e8494afa1f289b604aa390daa6e260ddb51"
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_1_4_hydroxy_prefix_mode",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_1_4_hydroxy_prefix_mode_name",
+        "crates/chemsema-nomenclature/src/lib.rs::structure_to_name",
+        "crates/chemsema-nomenclature/src/lib.rs::name_to_structure"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_1_4_hydroxy_prefix_mode"
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_4_hydroxy_prefix_mode_uses_original_examples"
       ],
       "dependencies": [
+        "P-41",
         "P-63.1.2"
       ]
     },
@@ -12055,6 +12089,79 @@
         "free-valence-prefix-semantics",
         "generic-r-prime-substituent-prefix",
         "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_1_retained_phenol_is_preferred_hydroxy_parent",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.1.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "retained-name-kind",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::evidence_v2_p_63_1_2_alcohols_phenols_enols_and_ynols_are_public",
+      "testFile": "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs",
+      "activates": [
+        "P-63.1.2"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "alcohol-phenol-enol-ynol",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_3_heterols_use_suffix_or_retained_acid_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.1.3"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "suffix-preferred-over-prefix",
+        "retained-acid-boundary",
+        "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_1_4_hydroxy_prefix_mode_uses_original_examples",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.1.4"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "hydroxy-prefix-mode",
+        "senior-characteristic-group",
+        "suffix-not-available-boundary",
+        "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.0"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "hydroxy-compound-scope",
+        "heterol-scope",
+        "chalcogen-analogue-scope",
+        "hydroperoxide-scope",
         "evidence-v2"
       ]
     }
