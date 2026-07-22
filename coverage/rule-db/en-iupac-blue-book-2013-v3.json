@@ -765,18 +765,22 @@
       "section": "P-62.4",
       "title": "N-Substitution of Amines and Imines by Heteroatoms",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested",
       "sourceSpans": [
         {
-          "page": 43,
+          "page": 521,
           "paragraph": 1,
           "kind": "rule-card-source",
-          "textHash": "sha256:72a5155515b9a59d61eb611d888802af7d189446c8e7a03771bf047fa7578d23"
+          "textHash": "sha256:706e715e5b952b74d756f86f1bdc53e42d66b33272d57914f30e99048a45d8b3"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional"
       ],
       "dependencies": []
     },
@@ -12510,6 +12514,21 @@
         "public-name-to-structure",
         "negative-boundary",
         "graph-order-invariance",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs",
+      "activates": [
+        "P-62.4"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "negative-boundary",
+        "graph-order-invariance",
+        "senior-class-boundary",
         "counts-for-evidence-v2-false"
       ]
     }

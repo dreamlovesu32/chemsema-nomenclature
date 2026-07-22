@@ -1343,9 +1343,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -1355,13 +1355,13 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         521,
@@ -1369,6 +1369,7 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_n_heteroatom_substitution.rs::p62_4_n_oxygen_substituted_amine_slice_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_4_n_heteroatom_substitution_gap_is_publicly_rejected"
       ],
       "missingTestSymbols": [],

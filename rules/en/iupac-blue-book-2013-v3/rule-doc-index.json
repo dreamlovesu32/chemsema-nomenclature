@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 252,
+    "draft-from-raw": 251,
     "draft-from-reviewed-source": 41,
-    "public-tested-partial": 2,
+    "public-tested-partial": 3,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11992,7 +11992,7 @@
       "title": "N-Substitution of Amines and Imines by Heteroatoms",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.4.md",
       "pdfPages": [
         521,
