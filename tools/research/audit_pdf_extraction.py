@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -48,11 +49,23 @@ def is_suspicious_boundary(boundary: str) -> bool:
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--strict",
         action="store_true",
         help="exit non-zero if strict rule docs cite unreviewed suspicious extraction",
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="include complete suspicious lists instead of short examples",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="optional path to write the JSON report using UTF-8",
     )
     args = parser.parse_args()
 
@@ -97,11 +110,17 @@ def main() -> None:
         "manifestSuspiciousCount": len(suspicious_manifest),
         "ruleDocSuspiciousCount": len(suspicious_rule_docs),
         "strictUnreviewedCount": len(strict_unreviewed),
-        "manifestSuspiciousExamples": suspicious_manifest[:20],
-        "ruleDocSuspiciousExamples": suspicious_rule_docs[:20],
-        "strictUnreviewed": strict_unreviewed[:50],
+        "manifestSuspicious": suspicious_manifest if args.full else suspicious_manifest[:20],
+        "ruleDocSuspicious": suspicious_rule_docs if args.full else suspicious_rule_docs[:20],
+        "strictUnreviewed": strict_unreviewed if args.full else strict_unreviewed[:50],
+        "truncated": not args.full,
     }
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    report_text = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(report_text, encoding="utf-8", newline="\n")
+    else:
+        print(report_text, end="")
     if args.strict and strict_unreviewed:
         raise SystemExit(1)
 
