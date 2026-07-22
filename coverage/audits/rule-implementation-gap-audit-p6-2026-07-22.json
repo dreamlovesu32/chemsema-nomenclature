@@ -128,7 +128,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below."
+        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -170,7 +171,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set."
+        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -212,7 +214,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf."
+        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -253,7 +256,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf."
+        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -297,7 +301,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "The rule depends on parent/seniority machinery beyond current simple graph naming slices."
+        "The rule depends on parent/seniority machinery beyond current simple graph naming slices.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -338,7 +343,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4."
+        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -460,7 +466,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine."
+        "Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -619,7 +626,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented."
+        "Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -660,7 +668,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented."
+        "Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -702,7 +711,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires P/As oxo valence and seniority modeling beyond current public graph naming."
+        "Requires P/As oxo valence and seniority modeling beyond current public graph naming.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -865,7 +875,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology."
+        "Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -976,7 +987,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below."
+        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1018,7 +1030,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API."
+        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1145,7 +1158,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires characteristic-group seniority integration and N-locant prefix grammar."
+        "Requires characteristic-group seniority integration and N-locant prefix grammar.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1229,7 +1243,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires multi-parent assembly and multiplicative nomenclature infrastructure."
+        "Requires multi-parent assembly and multiplicative nomenclature infrastructure.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1271,7 +1286,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules."
+        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1314,7 +1330,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy."
+        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1356,7 +1373,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires heteroatom N-substituent grammar and valence validation."
+        "Requires heteroatom N-substituent grammar and valence validation.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1398,7 +1416,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires charged N-oxide graph handling and chalcogen replacement integration."
+        "Requires charged N-oxide graph handling and chalcogen replacement integration.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1440,7 +1459,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires ion center naming and charge-specific public API integration."
+        "Requires ion center naming and charge-specific public API integration.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
@@ -1481,7 +1501,8 @@
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
-        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming."
+        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming.",
+        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
       ],
       "chapterGapFile": "coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json"
     },
