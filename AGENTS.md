@@ -32,14 +32,14 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 922/1098 (83.971%) after Chapter P-9 reached
+- Current strict English evidence-v2 progress is 923/1098 (84.062%) after Chapter P-9 reached
   83/83 strict evidence-v2 completion, including P-90 scope, P-91 graphical/descriptor placement,
   P-92 sequence-rule policy, P-93 configuration/specification sections, and P-94 conformation sections.
-  Historical completed claims still pending strict revalidation: 25/947 legacy completion claims. Do not
+  Historical completed claims still pending strict revalidation: 25/948 legacy completion claims. Do not
   report older larger inventory counts as implemented coverage.
-- Chapter P-6 is 220/266 strict evidence-v2 complete. Its remaining 46 strict gaps are tracked in
+- Chapter P-6 is 221/266 strict evidence-v2 complete. Its remaining 45 strict gaps are tracked in
   `coverage/chapter-plans/en-p6-sixth-chapter-gap-audit.json`; the P-64/P-65/P-66 gap slice has
-  been promoted, while P-61/P-62/P-63 still contain the remaining strict gaps; P-63.5, P-63.6, P-63.8.1, P-63.8.2, and P-63.8.3 have been re-promoted with graph/name evidence, and P-63.7 remains a strict gap. This means the
+  been promoted, while P-61/P-62 still contain the remaining strict gaps; P-63.5, P-63.6, P-63.7, P-63.8.1, P-63.8.2, and P-63.8.3 have been re-promoted with graph/name evidence. This means the
   chapter gap audit is complete, not that Chapter P-6 is fully implemented.
 - The current maturity report says P-6 has L0/L1/L2/L3/L4 = 266/266, but only L5/L6/L7 = 19/266.
   Report this distinction whenever discussing whether Chapter P-6 is "done": evidence-v2 and

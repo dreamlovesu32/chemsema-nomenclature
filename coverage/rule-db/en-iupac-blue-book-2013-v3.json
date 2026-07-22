@@ -1194,7 +1194,7 @@
       "section": "P-63.7",
       "title": "Polyfunctional Compounds",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 545,
@@ -1204,14 +1204,15 @@
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/functional.rs::parse_oxygen_name",
-        "crates/chemsema-nomenclature/src/english/functional.rs::name_oxygen_compound"
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_7_polyfunctional_chalcogenol_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_7_polyfunctional_chalcogenol"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_oxygen_functional.rs::public_roundtrip_cites_p_63_7_polyfunctional_alcohols"
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_7_polyfunctional_chalcogenols_are_public_bidirectional"
       ],
       "dependencies": [
-        "P-63.1.2"
+        "P-63.1.2",
+        "P-63.8.3"
       ]
     },
     {
@@ -10292,6 +10293,20 @@
         "graph-order-invariant",
         "preferred-substitutive-route",
         "selenium-analogue-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::p63_7_polyfunctional_chalcogenols_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.7"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "neutral-polyfunctional-suffix-route",
+        "o-s-se-te-analogue-representatives"
       ]
     },
     {

@@ -5788,6 +5788,12 @@
       "note": "Sulfoxides and Sulfones is verified through P-63 chalcogen graph/name APIs and public roundtrip. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
     },
     {
+      "id": "P-63.7",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Polyfunctional Compounds is verified for neutral acyclic O/S/Se/Te polyfunctional chalcogenol suffix names through P-63.7 graph/name APIs and public roundtrip, with partial salts routed to P-63.8.3. Evidence-v2: en-074-strict-sixth-chapter-p63-chalcogen-5."
+    },
+    {
       "id": "P-63.8.1",
       "structureToName": "verified",
       "nameToStructure": "verified",

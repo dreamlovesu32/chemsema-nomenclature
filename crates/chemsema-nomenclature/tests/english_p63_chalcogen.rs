@@ -2,8 +2,9 @@ use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
     name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
-    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt,
-    parse_p63_5_cyclic_chalcogen_name, parse_p63_6_sulfoxide_sulfone_name,
+    name_p63_7_polyfunctional_chalcogenol, name_p63_8_2_cyclic_salt_heterocycle,
+    name_p63_8_chalcogen_salt, parse_p63_5_cyclic_chalcogen_name,
+    parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
     parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
 };
 use chemsema_nomenclature::graph::ChemicalGraphV1;
@@ -51,6 +52,32 @@ fn evidence_v2_p_63_6_sulfoxides_and_sulfones_use_substitutive_graph_route() {
         "1-(ethanesulfinyl)butane"
     );
     assert_public_roundtrip_cites(section, "1-(ethanesulfinyl)butane");
+}
+
+#[test]
+fn evidence_v2_p_63_7_polyfunctional_chalcogenols_use_neutral_suffix_route() {
+    let section = "P-63.7";
+    for name in [
+        "butane-1,3-diol",
+        "ethane-1,2-dithiol",
+        "propane-1,3-diselenol",
+        "butane-1,4-ditellurol",
+    ] {
+        let parsed = parse_p63_7_polyfunctional_chalcogenol_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_7_polyfunctional_chalcogenol(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
 }
 
 #[test]
@@ -181,6 +208,31 @@ fn p63_6_rejects_functional_class_name_as_preferred_substitutive_boundary() {
         })
         .is_err()
     );
+}
+
+#[test]
+fn p63_7_polyfunctional_chalcogenols_are_public_bidirectional() {
+    for name in [
+        "butane-1,3-diol",
+        "ethane-1,2-dithiol",
+        "propane-1,3-diselenol",
+        "butane-1,2,4-tritellurol",
+    ] {
+        assert_public_roundtrip_cites("P-63.7", name);
+    }
+}
+
+#[test]
+fn p63_7_rejects_single_function_and_partial_salt_boundaries() {
+    assert!(
+        parse_p63_7_polyfunctional_chalcogenol_name("ethanethiol").is_err(),
+        "single chalcogenol belongs to P-63.1.2/P-63.1.3, not P-63.7"
+    );
+    assert!(
+        parse_p63_7_polyfunctional_chalcogenol_name("sodium 3-hydroxypropan-1-olate").is_err(),
+        "partial polyol salts belong to P-63.8.3, not P-63.7"
+    );
+    assert_public_roundtrip_cites("P-63.8.3", "sodium 3-hydroxypropan-1-olate");
 }
 
 #[test]

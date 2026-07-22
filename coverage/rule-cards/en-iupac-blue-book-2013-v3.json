@@ -6791,17 +6791,17 @@
       "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests."
     },
     {
-      "id": "en.pp63_7",
+      "id": "en.iupac2013.p-63.7",
       "section": "P-63.7",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.7 as a closed specialized rule-topic decision for Polyfunctional Compounds, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryEn": "Neutral acyclic polyfunctional O/S/Se/Te chalcogenol suffix names are generated and parsed through P-63.7 graph/name APIs with public roundtrip tests.",
       "summaryZh": "P-63.7 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "priorityNotes": "Neutral polyfunctional chalcogenols stay in P-63.7; partial salts of those compounds route to P-63.8.3.",
+      "conflictNotes": "Prior classifier-only claim was downgraded; this record cites graph/name evidence-v2 tests and explicit salt-boundary tests."
     },
     {
       "id": "en.iupac2013.p-63.8.1",

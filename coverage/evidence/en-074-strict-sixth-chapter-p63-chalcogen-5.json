@@ -83,6 +83,49 @@
       }
     },
     {
+      "id": "P-63.7",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        545,
+        546,
+        547
+      ],
+      "propositions": [
+        {
+          "id": "p_63_7.neutral-polyfunctional-chalcogenol-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_7_polyfunctional_chalcogenol_name",
+            "name_p63_7_polyfunctional_chalcogenol"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_7_polyfunctional_chalcogenol_name",
+        "name_p63_7_polyfunctional_chalcogenol"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_7_polyfunctional_chalcogenols_use_neutral_suffix_route"
+      ],
+      "positiveCases": [
+        "p-63.7-public-graph-name-roundtrip-for-o-s-se-te-polyfunctional-suffixes"
+      ],
+      "negativeCases": [
+        "p-63.7-single-function-name-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.7-partial-polyol-salt-routes-to-p-63.8.3",
+        "p-63.7-trace-cites-exact-leaf-and-storage-order-invariant"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
       "id": "P-63.8.1",
       "coverageScope": "whole-leaf",
       "excludedSubdomains": [],
