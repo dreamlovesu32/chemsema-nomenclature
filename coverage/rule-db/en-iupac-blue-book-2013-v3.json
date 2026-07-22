@@ -672,10 +672,10 @@
       "status": "public-tested",
       "sourceSpans": [
         {
-          "page": 395,
+          "page": 514,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:aaf13a73-p62.2.4-public-rule-locator"
+          "kind": "rule-card-source",
+          "textHash": "sha256:850e8609fc58d78911126db0e0ada107dc2cd3e48cff0cc3fee3c6e4949cf329"
         }
       ],
       "implementationSymbols": [
@@ -10455,10 +10455,13 @@
         "P-62.2.4"
       ],
       "assertionKinds": [
-        "public-name-to-structure",
         "public-structure-to-name",
-        "graph-order-invariant",
-        "non-completion-boundary-warning"
+        "public-name-to-structure",
+        "diamine",
+        "triamine",
+        "retained-general-name-boundary",
+        "graph-order-invariance",
+        "counts-for-evidence-v2-false"
       ]
     },
     {

@@ -34,7 +34,11 @@ fn p62_2_1_retained_aniline_is_bidirectional() {
 
 #[test]
 fn p62_2_4_primary_alkane_diamine_slice_is_bidirectional() {
-    for name in ["ethane-1,2-diamine", "propane-1,3-diamine"] {
+    for name in [
+        "ethane-1,2-diamine",
+        "propane-1,3-diamine",
+        "pentane-1,2,5-triamine",
+    ] {
         assert_p62_amine_roundtrip("P-62.2.4", name);
     }
 }
@@ -70,6 +74,7 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("p-toluidine").is_err());
     assert!(parse_p62_amine("o-anisidine").is_err());
     assert!(parse_p62_amine("2,3-xylidine").is_err());
+    assert!(parse_p62_amine("benzidine").is_err());
     assert!(parse_p62_amine("2,1-ethanediamine").is_err());
 }
 
