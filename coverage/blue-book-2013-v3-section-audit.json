@@ -39,7 +39,7 @@
   },
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
-    "legacyCompletedClaims": 868,
+    "legacyCompletedClaims": 869,
     "pendingRevalidationClaims": 25,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
@@ -12508,6 +12508,20 @@
       ],
       "conflictStatus": "none-recorded",
       "priorityProfile": "p91-stereodescriptor-placement-and-increasing-locant-order"
+    },
+    {
+      "id": "P-90",
+      "auditStatus": "strict-verified",
+      "language": "en",
+      "sourcePdfPages": [
+        863
+      ],
+      "evidenceRecord": "P-90",
+      "ruleCardIds": [
+        "en.iupac2013.p-90"
+      ],
+      "conflictStatus": "none-recorded",
+      "priorityProfile": "p90-stereodescriptor-affix-scope-and-p9-routing"
     }
   ]
 }

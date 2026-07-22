@@ -5330,6 +5330,12 @@
       "structureToName": "verified",
       "nameToStructure": "verified",
       "note": "Stereodescriptor placement and increasing-locant citation order are implemented for the public P-9 stereo graph layer, with canonical rendering and parser rejection of nonincreasing descriptor order. Evidence-v2: en-065-strict-ninth-chapter-p91-omission-placement-2."
+    },
+    {
+      "id": "P-90",
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Chapter P-9 scope/introduction is implemented as explicit P-9 stereodescriptor routing plus public stereodescriptor-affixed name parsing and canonical rendering. Evidence-v2: en-066-strict-ninth-chapter-p90-scope-1."
     }
   ]
 }

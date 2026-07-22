@@ -16,8 +16,8 @@
     "emptyExampleJson": []
   },
   "phase1SourceLocation": 1098,
-  "strictEvidenceV2Complete": 843,
-  "strictEvidenceV2Missing": 255,
+  "strictEvidenceV2Complete": 844,
+  "strictEvidenceV2Missing": 254,
   "strictAttemptRecords": 302,
   "nonCompletionPublicFixtureAnchors": 237,
   "unaccountedAfterThisAudit": [],
@@ -242,9 +242,9 @@
       "phase1": 83,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 9,
-      "strictEvidenceV2Missing": 74,
-      "strictAttemptRecords": 74,
+      "strictEvidenceV2Complete": 10,
+      "strictEvidenceV2Missing": 73,
+      "strictAttemptRecords": 73,
       "nonCompletionPublicFixtureAnchors": 36,
       "unaccountedAfterThisAudit": 0,
       "maturity": {
@@ -253,11 +253,11 @@
         "L2": 83,
         "L3": 83,
         "L4": 83,
-        "L5": 9,
-        "L6": 9,
-        "L7": 9
+        "L5": 10,
+        "L6": 10,
+        "L7": 10
       },
-      "nextAction": "continue strict P-9 completion with P-90, P-92, and P-93 leaves"
+      "nextAction": "continue strict P-9 completion with P-92 and P-93 leaves"
     },
     {
       "chapter": "P-10",

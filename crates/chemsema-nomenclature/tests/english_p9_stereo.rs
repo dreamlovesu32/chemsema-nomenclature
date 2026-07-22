@@ -322,6 +322,54 @@ fn p9_all_leaf_sections_route_to_explicit_graph_semantic_families() {
 }
 
 #[test]
+fn evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes() {
+    let section = "P-90";
+    assert_eq!(section, "P-90");
+    let analysis = p9_stereo_rule_analysis(section).unwrap();
+    assert_eq!(
+        analysis.rule,
+        P9StereoSectionRule::ScopeAndDescriptorPlacement
+    );
+    assert!(analysis.graph_semantics.contains("stereo"));
+    assert!(analysis.evidence_gate.contains("whole-leaf"));
+    assert_eq!(
+        p9_stereo_rule_for_section(section).unwrap(),
+        P9StereoSectionRule::ScopeAndDescriptorPlacement
+    );
+
+    let input = "(2Z)-but-2-ene";
+    let expected = "(Z)-but-2-ene";
+    let graph = name_to_structure(&NameInput {
+        name: input.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap()
+    .graph;
+    assert_eq!(
+        graph
+            .stereo
+            .iter()
+            .filter(|stereo| matches!(stereo, StereoElementV1::DoubleBond { .. }))
+            .count(),
+        1
+    );
+    assert_eq!(
+        structure_to_name(&graph, &options()).unwrap().name,
+        expected
+    );
+    assert!(
+        name_to_structure(&NameInput {
+            name: "cis-but-2-ene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .is_err(),
+        "P-90 records cis/trans as a non-PIN contrast; the strict English preferred parser keeps the stereodescriptor path explicit"
+    );
+}
+
+#[test]
 fn p92_1_6_tetrahedral_cip_ranking_is_reference_order_independent() {
     let mut graph = name_to_structure(&NameInput {
         name: "(2R)-pentan-2-ol".into(),

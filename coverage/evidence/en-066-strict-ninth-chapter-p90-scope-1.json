@@ -1,0 +1,50 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-066-strict-ninth-chapter-p90-scope-1",
+  "records": [
+    {
+      "id": "P-90",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        863
+      ],
+      "propositions": [
+        {
+          "id": "p90.chapter-scope-stereodescriptor-affix-model",
+          "direction": "both",
+          "implementation": [
+            "p9_stereo_rule_analysis",
+            "p9_stereo_rule_for_section",
+            "name_to_structure",
+            "structure_to_name"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "p9_stereo_rule_analysis",
+        "p9_stereo_rule_for_section",
+        "name_to_structure",
+        "structure_to_name"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p9_stereo.rs::evidence_v2_p_90_chapter_scope_routes_stereodescriptor_affixes"
+      ],
+      "positiveCases": [
+        "p-90-(2z)-but-2-ene-parses-as-stereodescriptor-affixed-name-and-canonicalizes"
+      ],
+      "negativeCases": [
+        "p-90-cis-but-2-ene-is-not-accepted-as-preferred-stereodescriptor-path-in-current-parser"
+      ],
+      "boundaryCases": [
+        "p-90-routes-configuration-and-conformation-leaves-to-explicit-p9-rule-families"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

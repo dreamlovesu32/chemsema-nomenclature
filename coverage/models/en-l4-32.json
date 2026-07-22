@@ -3,79 +3,8 @@
   "id": "en-l4-32",
   "records": [
     {
-      "id": "P-103.2.4",
-      "order": 621,
-      "title": "Ionization of characteristic groups",
-      "chapter": 10,
-      "sourcePdfPages": [
-        35
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_103_2_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Treat P-103.2.4 as a natural-product-or-biochemical-class leaf concerning Ionization of characteristic groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-103.2.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-103.2.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-103.2.4",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-103",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-103.2.5",
-      "order": 622,
+      "order": 621,
       "title": "Acyl groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -146,7 +75,7 @@
     },
     {
       "id": "P-103.2.6",
-      "order": 623,
+      "order": 622,
       "title": "Esters",
       "chapter": 10,
       "sourcePdfPages": [
@@ -217,7 +146,7 @@
     },
     {
       "id": "P-103.2.7",
-      "order": 624,
+      "order": 623,
       "title": "Amides and other nitrogenous derivatives",
       "chapter": 10,
       "sourcePdfPages": [
@@ -288,7 +217,7 @@
     },
     {
       "id": "P-103.2.8",
-      "order": 625,
+      "order": 624,
       "title": "Alcohol, aldehydes, ketones and nitriles",
       "chapter": 10,
       "sourcePdfPages": [
@@ -359,7 +288,7 @@
     },
     {
       "id": "P-103.3.1",
-      "order": 626,
+      "order": 625,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -430,7 +359,7 @@
     },
     {
       "id": "P-103.3.2",
-      "order": 627,
+      "order": 626,
       "title": "Names of peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -501,7 +430,7 @@
     },
     {
       "id": "P-103.3.3",
-      "order": 628,
+      "order": 627,
       "title": "Symbols of peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -572,7 +501,7 @@
     },
     {
       "id": "P-103.3.4",
-      "order": 629,
+      "order": 628,
       "title": "Indication of configuration in peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -643,7 +572,7 @@
     },
     {
       "id": "P-103.3.5.1",
-      "order": 630,
+      "order": 629,
       "title": "Replacement of residues",
       "chapter": 10,
       "sourcePdfPages": [
@@ -714,7 +643,7 @@
     },
     {
       "id": "P-103.3.5.2",
-      "order": 631,
+      "order": 630,
       "title": "Extension of the peptide chain",
       "chapter": 10,
       "sourcePdfPages": [
@@ -785,7 +714,7 @@
     },
     {
       "id": "P-103.3.5.3",
-      "order": 632,
+      "order": 631,
       "title": "Insertion of residues",
       "chapter": 10,
       "sourcePdfPages": [
@@ -856,7 +785,7 @@
     },
     {
       "id": "P-103.3.5.4",
-      "order": 633,
+      "order": 632,
       "title": "Removal of residues",
       "chapter": 10,
       "sourcePdfPages": [
@@ -927,7 +856,7 @@
     },
     {
       "id": "P-103.3.6",
-      "order": 634,
+      "order": 633,
       "title": "Cyclic peptides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -998,7 +927,7 @@
     },
     {
       "id": "P-104.0",
-      "order": 635,
+      "order": 634,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1069,7 +998,7 @@
     },
     {
       "id": "P-104.1",
-      "order": 636,
+      "order": 635,
       "title": "Definitions",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1140,7 +1069,7 @@
     },
     {
       "id": "P-104.2.1",
-      "order": 637,
+      "order": 636,
       "title": "Stereoisomeric inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1211,7 +1140,7 @@
     },
     {
       "id": "P-104.2.2",
-      "order": 638,
+      "order": 637,
       "title": "Cyclitols other than inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1282,7 +1211,7 @@
     },
     {
       "id": "P-104.2.3",
-      "order": 639,
+      "order": 638,
       "title": "Numbering on cyclitols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1353,7 +1282,7 @@
     },
     {
       "id": "P-104.3.1",
-      "order": 640,
+      "order": 639,
       "title": "Derivatives of inositols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1392,6 +1321,77 @@
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
             "sourceSection": "P-104.3.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-104",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-104.3.2",
+      "order": 640,
+      "title": "Derivatives of cyclitols other than inositols",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "carbohydrate-or-cyclitol",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "carbohydrate-or-cyclitol",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_104_3_2.domain",
+            "kind": "derivative-construction",
+            "summary": "Treat P-104.3.2 as a carbohydrate-or-cyclitol leaf concerning Derivatives of cyclitols other than inositols. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "derive-substituted-name",
+            "sourceSection": "P-104.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-104.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-104.3.2",
             "traceRequired": true
           }
         ],

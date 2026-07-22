@@ -3,79 +3,8 @@
   "id": "en-l4-31",
   "records": [
     {
-      "id": "P-102.5.6.1",
-      "order": 601,
-      "title": "O-Substitution",
-      "chapter": 10,
-      "sourcePdfPages": [
-        34
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "natural-product-or-biochemical-class",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "natural-product-or-biochemical-class",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_102_5_6_1.domain",
-            "kind": "derivative-construction",
-            "summary": "Treat P-102.5.6.1 as a natural-product-or-biochemical-class leaf concerning O-Substitution. The executable rule must derive substituted name within the section scope and reject adjacent-section or out-of-domain forms."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "derive-substituted-name",
-            "sourceSection": "P-102.5.6.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-102.5.6.1",
-            "traceRequired": true
-          },
-          {
-            "kind": "return-unsupported-until-public-api-implementation-exists",
-            "sourceSection": "P-102.5.6.1",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-102",
-        "base-organic-name-generated-before-modification",
-        "retained-parent-or-biochemical-class-domain"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
       "id": "P-102.5.6.2",
-      "order": 602,
+      "order": 601,
       "title": "Glycosides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -146,7 +75,7 @@
     },
     {
       "id": "P-102.5.6.3",
-      "order": 603,
+      "order": 602,
       "title": "C-Substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -217,7 +146,7 @@
     },
     {
       "id": "P-102.5.6.4",
-      "order": 604,
+      "order": 603,
       "title": "N-Substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -288,7 +217,7 @@
     },
     {
       "id": "P-102.5.6.5",
-      "order": 605,
+      "order": 604,
       "title": "Alditols",
       "chapter": 10,
       "sourcePdfPages": [
@@ -359,7 +288,7 @@
     },
     {
       "id": "P-102.5.6.6",
-      "order": 606,
+      "order": 605,
       "title": "Monosaccharide carboxylic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -430,7 +359,7 @@
     },
     {
       "id": "P-102.5.6.7",
-      "order": 607,
+      "order": 606,
       "title": "Anhydrides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -501,7 +430,7 @@
     },
     {
       "id": "P-102.6.1",
-      "order": 608,
+      "order": 607,
       "title": "Glycosyl groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -572,7 +501,7 @@
     },
     {
       "id": "P-102.6.2",
-      "order": 609,
+      "order": 608,
       "title": "Substituent groups other than glycosyl groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -643,7 +572,7 @@
     },
     {
       "id": "P-102.7.1",
-      "order": 610,
+      "order": 609,
       "title": "Disaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -714,7 +643,7 @@
     },
     {
       "id": "P-102.7.2",
-      "order": 611,
+      "order": 610,
       "title": "Oligosaccharides",
       "chapter": 10,
       "sourcePdfPages": [
@@ -785,7 +714,7 @@
     },
     {
       "id": "P-103.0",
-      "order": 612,
+      "order": 611,
       "title": "Introduction",
       "chapter": 10,
       "sourcePdfPages": [
@@ -856,7 +785,7 @@
     },
     {
       "id": "P-103.1.1.1",
-      "order": 613,
+      "order": 612,
       "title": "Retained names of the ‘common’ amino acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -927,7 +856,7 @@
     },
     {
       "id": "P-103.1.1.2",
-      "order": 614,
+      "order": 613,
       "title": "Retained names of ‘less common’ amino acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -998,7 +927,7 @@
     },
     {
       "id": "P-103.1.1.3",
-      "order": 615,
+      "order": 614,
       "title": "Systematic substitutive names",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1069,7 +998,7 @@
     },
     {
       "id": "P-103.1.2",
-      "order": 616,
+      "order": 615,
       "title": "Numbering of α-amino carboxylic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1140,7 +1069,7 @@
     },
     {
       "id": "P-103.1.3",
-      "order": 617,
+      "order": 616,
       "title": "Configuration of α-amino carboxylic acids",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1211,7 +1140,7 @@
     },
     {
       "id": "P-103.2.1",
-      "order": 618,
+      "order": 617,
       "title": "System for denoting locants",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1282,7 +1211,7 @@
     },
     {
       "id": "P-103.2.2",
-      "order": 619,
+      "order": 618,
       "title": "Names of substituent groups",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1353,7 +1282,7 @@
     },
     {
       "id": "P-103.2.3",
-      "order": 620,
+      "order": 619,
       "title": "Derivatives formed by substitution",
       "chapter": 10,
       "sourcePdfPages": [
@@ -1392,6 +1321,77 @@
           {
             "kind": "return-unsupported-until-public-api-implementation-exists",
             "sourceSection": "P-103.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-103",
+        "base-organic-name-generated-before-modification",
+        "retained-parent-or-biochemical-class-domain"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-103.2.4",
+      "order": 620,
+      "title": "Ionization of characteristic groups",
+      "chapter": 10,
+      "sourcePdfPages": [
+        35
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "natural-product-or-biochemical-class",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "natural-product-or-biochemical-class",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_103_2_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Treat P-103.2.4 as a natural-product-or-biochemical-class leaf concerning Ionization of characteristic groups. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-103.2.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-103.2.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-103.2.4",
             "traceRequired": true
           }
         ],

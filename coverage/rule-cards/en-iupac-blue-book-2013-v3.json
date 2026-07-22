@@ -11287,6 +11287,19 @@
       "summaryZh": "?????????????????????????????????????????????????",
       "priorityNotes": "Orders descriptor citation only; stereogenic-unit detection and descriptor assignment remain owned by P-92/P-93.",
       "conflictNotes": "No conflict recorded for placement and increasing-locant ordering."
+    },
+    {
+      "id": "en.iupac2013.p-90",
+      "section": "P-90",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Treat Chapter P-9 as the stereochemical affix layer: configuration and conformation are specified by stereodescriptors added to a non-stereochemical base name, with P-92 sequence rules and P-93/P-94 applications routed explicitly.",
+      "summaryZh": "??9?????????????????????????????????P-92?P-93?P-94 ????????????",
+      "priorityNotes": "P-90 is the chapter scope gate; it does not assign CIP descriptors itself.",
+      "conflictNotes": "No conflict recorded; retained names and natural products are kept out of this P-90 completion and remain owned by their specific sections."
     }
   ]
 }
