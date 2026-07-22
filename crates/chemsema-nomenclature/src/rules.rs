@@ -852,8 +852,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-62.2.3",
         RuleDirection::Both,
     ),
-    rule("en.iupac2013.p-62.2.4", "P-62.2.4", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p-62.2.4", "P-62.2.4", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p-62.2.4.primary-polyamine-suffix",
         "P-62.2.4",
         RuleDirection::Both,

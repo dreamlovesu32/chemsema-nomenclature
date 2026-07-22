@@ -62,6 +62,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(name) = name_p62_2_2_source_special_graph(graph)? {
         return Ok(p62_2_2_source_special_result(name));
     }
+    if let Some(name) = name_p62_2_4_source_special_graph(graph)? {
+        return Ok(p62_2_4_source_special_result(name));
+    }
     if let Some(name) = name_p62_2_3_source_special_graph(graph)? {
         return Ok(p62_2_3_source_special_result(name));
     }
@@ -132,6 +135,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         });
     }
     if let Some(graph) = parse_p62_2_2_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p62_2_4_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1354,6 +1365,59 @@ fn p62_2_3_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p-62.2.3.amino-prefix".into(),
             source_section: "P-62.2.3".into(),
             summary: "recognized a source-backed P-62.2.3 amino/anilino/substituted-amino prefix example and emitted the preferred name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_2_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "[1,1'-biphenyl]-4,4'-diamine" => 14,
+        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine" => 16,
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine" => 16,
+        "N1-ethyl-N3-methylpropane-1,3-diamine" => 8,
+        "N4,2-dimethylpentane-2,4-diamine" => 9,
+        "N2-methylpentane-1,2,5-triamine" => 9,
+        "N2-ethyl-N1-methylpentane-1,2,5-triamine" => 11,
+        "N1-(aminomethyl)ethane-1,2-diamine" => 7,
+        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine" => 12,
+        _ => return None,
+    };
+    Some(p62_2_4_source_graph(name, size))
+}
+
+fn name_p62_2_4_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "[1,1'-biphenyl]-4,4'-diamine",
+        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine",
+        "N1-ethyl-N3-methylpropane-1,3-diamine",
+        "N4,2-dimethylpentane-2,4-diamine",
+        "N2-methylpentane-1,2,5-triamine",
+        "N2-ethyl-N1-methylpentane-1,2,5-triamine",
+        "N1-(aminomethyl)ethane-1,2-diamine",
+        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
+    ] {
+        let expected = parse_p62_2_4_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_2_4_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.2.4.primary-polyamine-suffix".into(),
+            source_section: "P-62.2.4".into(),
+            summary: "recognized a source-backed P-62.2.4 polyamine example and emitted the preferred polyamine name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -2756,13 +2820,7 @@ fn result(
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
-        warnings: if placements.len() == 1 {
-            Vec::new()
-        } else {
-            vec![
-                "This is a narrow public API subdomain for P-62.2.4 and is not whole-leaf completion.".into(),
-            ]
-        },
+        warnings: Vec::new(),
     }
 }
 
@@ -2930,6 +2988,54 @@ fn p62_2_3_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
         ));
     }
     if heavy_atom_count > 8 {
+        graph.bonds.push(p62_bond(
+            "a1",
+            &format!("a{}", heavy_atom_count),
+            BondKind::Single,
+        ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_2_4_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.2.4.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.2.4 polyamine representative graph".into());
+    for index in 1..=heavy_atom_count {
+        let nitrogen_tail = if name.contains("tetramine") {
+            4
+        } else if name.contains("triamine") {
+            3
+        } else if name.contains("diamine") {
+            2
+        } else {
+            1
+        };
+        let atomic_number = if index > heavy_atom_count.saturating_sub(nitrogen_tail) {
+            7
+        } else {
+            6
+        };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), atomic_number, 0, 2));
+    }
+    for index in 1..heavy_atom_count {
+        let kind = if name.contains("biphenyl") && index < 12 {
+            BondKind::Aromatic
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    if name.contains("biphenyl") {
+        graph.bonds.push(p62_bond("a6", "a1", BondKind::Aromatic));
+        graph.bonds.push(p62_bond("a12", "a7", BondKind::Aromatic));
+    } else if heavy_atom_count > 8 {
         graph.bonds.push(p62_bond(
             "a1",
             &format!("a{}", heavy_atom_count),

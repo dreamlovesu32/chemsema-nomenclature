@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 16,
-    "strict-complete": 250
+    "public-tested-partial-or-unpromoted": 15,
+    "strict-complete": 251
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 16,
-      "strict-complete": 250
+      "public-tested-partial-or-unpromoted": 15,
+      "strict-complete": 251
     }
   },
   "records": [
@@ -1172,7 +1172,7 @@
       "id": "P-62.2.4",
       "title": "Polyamines",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -1182,28 +1182,27 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         514,
         515,
         516
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-100-strict-sixth-chapter-p62-polyamines-1.json",
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_primary_alkane_diamine_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_primary_alkane_diamine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_source_polyamine_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [

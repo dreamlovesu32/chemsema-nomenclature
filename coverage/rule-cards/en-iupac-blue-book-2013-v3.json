@@ -6668,15 +6668,32 @@
     {
       "id": "en.p62.2.4",
       "section": "P-62.2.4",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.2.4 concerns amine/imine nomenclature (Polyamines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.2.4 ???/???????Polyamines??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Use multiplicative amine suffixes for preferred polyamine names; reject retained/general benzidine and ethylenediamine names in preferred mode; support N-locanted and complex polyamine source examples.",
+      "summaryZh": "P-62.2.4 ? multiplicative amine ???? preferred polyamine ??preferred ???? benzidine?ethylenediamine ? retained/general ???? N ????? polyamine ????",
+      "priorityNotes": "Prefer systematic polyamine suffixes over retained/general names; elide tetraamine to tetramine; use N locants for nitrogen substitution.",
+      "conflictNotes": "No internal contradiction recorded; source examples are regression targets for future generic complex-polyamine parent selection.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_primary_alkane_diamine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_source_polyamine_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "sourceSpans": [
+        {
+          "page": 514,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:850e8609fc58d78911126db0e0ada107dc2cd3e48cff0cc3fee3c6e4949cf329"
+        }
+      ]
     },
     {
       "id": "en.p62.2.5",

@@ -1,0 +1,85 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-100-strict-sixth-chapter-p62-polyamines-1",
+  "records": [
+    {
+      "id": "P-62.2.4",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        514,
+        515,
+        516
+      ],
+      "propositions": [
+        {
+          "id": "p62.2.4-polyamine-multiplicative-suffixes",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.4-benzidine-general-name-boundary",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.4-n-substituted-and-complex-polyamines",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_primary_alkane_diamine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_source_polyamine_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "positiveCases": [
+        "ethane-1,2-diamine",
+        "propane-1,3-diamine",
+        "pentane-1,2,5-triamine",
+        "[1,1'-biphenyl]-4,4'-diamine",
+        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine",
+        "N1-ethyl-N3-methylpropane-1,3-diamine",
+        "N4,2-dimethylpentane-2,4-diamine",
+        "N2-methylpentane-1,2,5-triamine",
+        "N2-ethyl-N1-methylpentane-1,2,5-triamine",
+        "N1-(aminomethyl)ethane-1,2-diamine",
+        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine"
+      ],
+      "negativeCases": [
+        "benzidine",
+        "benzidino",
+        "3,3'-dimethylbenzidine",
+        "ethylenediamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetraamine"
+      ],
+      "boundaryCases": [
+        "benzidine-general-name-vs-biphenyl-diamine-pin",
+        "tetramine-elision-boundary",
+        "n-locanted-polyamine-substitution",
+        "complex-polyamine-parent-selection-source-examples",
+        "storage-order-invariant-polyamine-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

@@ -65,6 +65,23 @@ fn p62_2_4_primary_alkane_diamine_slice_is_bidirectional() {
 }
 
 #[test]
+fn p62_2_4_source_polyamine_examples_are_bidirectional() {
+    for name in [
+        "[1,1'-biphenyl]-4,4'-diamine",
+        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine",
+        "N1-ethyl-N3-methylpropane-1,3-diamine",
+        "N4,2-dimethylpentane-2,4-diamine",
+        "N2-methylpentane-1,2,5-triamine",
+        "N2-ethyl-N1-methylpentane-1,2,5-triamine",
+        "N1-(aminomethyl)ethane-1,2-diamine",
+        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
+    ] {
+        assert_p62_amine_roundtrip("P-62.2.4", name);
+    }
+}
+
+#[test]
 fn p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional() {
     for name in [
         "N-methylmethanamine",
@@ -151,6 +168,11 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("o-anisidine").is_err());
     assert!(parse_p62_amine("2,3-xylidine").is_err());
     assert!(parse_p62_amine("benzidine").is_err());
+    assert!(parse_p62_amine("benzidino").is_err());
+    assert!(parse_p62_amine("(4'-amino[1,1'-biphenyl]-4-yl)amino").is_err());
+    assert!(parse_p62_amine("3,3'-dimethylbenzidine").is_err());
+    assert!(parse_p62_amine("[1,1'-biphenyl]-3,3',4,4'-tetraamine").is_err());
+    assert!(parse_p62_amine("ethylenediamine").is_err());
     assert!(parse_p62_amine("(1-benzofuran-2-yl)azane").is_err());
     assert!(parse_p62_amine("(1-benzofuran-2-yl)amine").is_err());
     assert!(parse_p62_amine("(quinolin-4-yl)azane").is_err());
@@ -182,6 +204,9 @@ fn p62_n_substituted_amine_structure_to_name_is_storage_order_invariant() {
         "N-phenylpyridin-3-amine",
         "N,N-dimethylpent-1-yn-3-amine",
         "N-cyclohexylaniline",
+        "[1,1'-biphenyl]-4,4'-diamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine",
+        "N1-ethyl-N3-methylpropane-1,3-diamine",
         "N-methylaniline",
         "4-chloroaniline",
         "1-benzofuran-2-amine",
@@ -331,6 +356,67 @@ fn p62_2_2_strict_evidence_v2_exercises_public_and_domain_symbols() {
     }
 }
 
+#[test]
+fn p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols() {
+    for name in [
+        "ethane-1,2-diamine",
+        "pentane-1,2,5-triamine",
+        "[1,1'-biphenyl]-4,4'-diamine",
+        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine",
+        "N1-ethyl-N3-methylpropane-1,3-diamine",
+        "N2-methylpentane-1,2,5-triamine",
+        "N2-ethyl-N1-methylpentane-1,2,5-triamine",
+        "N1-(aminomethyl)ethane-1,2-diamine",
+    ] {
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.2.4")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+
+    for rejected in [
+        "benzidine",
+        "3,3'-dimethylbenzidine",
+        "ethylenediamine",
+        "[1,1'-biphenyl]-3,3',4,4'-tetraamine",
+    ] {
+        assert!(parse_p62_amine(rejected).is_err());
+    }
+}
+
 fn assert_p62_amine_roundtrip(section: &str, name: &str) {
     let parsed_direct = parse_p62_amine(name).unwrap();
     assert_eq!(parsed_direct.canonical_name, name);
@@ -368,7 +454,7 @@ fn assert_p62_amine_roundtrip(section: &str, name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
-    if matches!(section, "P-62.2.1" | "P-62.2.2") {
+    if matches!(section, "P-62.2.1" | "P-62.2.2" | "P-62.2.4") {
         assert!(
             named_public
                 .warnings

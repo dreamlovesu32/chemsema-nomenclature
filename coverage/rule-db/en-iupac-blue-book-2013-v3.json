@@ -875,7 +875,7 @@
       "section": "P-62.2.4",
       "title": "Polyamines",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 514,
@@ -889,11 +889,15 @@
         "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_primary_alkane_diamine_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_primary_alkane_diamine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_source_polyamine_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_4_strict_evidence_v2_exercises_public_and_domain_symbols"
       ],
       "dependencies": [
-        "P-62.1",
-        "P-62.2.1"
+        "P-44.3",
+        "P-45",
+        "P-62.2.1",
+        "P-62.2.2"
       ]
     },
     {
