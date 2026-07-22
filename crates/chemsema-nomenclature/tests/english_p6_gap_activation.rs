@@ -77,7 +77,7 @@ fn p61_10_fulminate_gap_is_publicly_rejected() {
 
 #[test]
 fn p62_0_intro_scope_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.0", "quinolin-4-amine");
+    assert_public_name_unsupported("P-62.0", "N-phenylaniline");
 }
 
 #[test]

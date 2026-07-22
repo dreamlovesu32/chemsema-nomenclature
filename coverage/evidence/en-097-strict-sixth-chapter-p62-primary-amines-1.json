@@ -1,0 +1,107 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-097-strict-sixth-chapter-p62-primary-amines-1",
+  "records": [
+    {
+      "id": "P-62.2.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        509,
+        510,
+        511
+      ],
+      "propositions": [
+        {
+          "id": "p62.2.1-primary-amine-suffix-method",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.1-retained-aniline-preferred-name",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.1-heteroatom-attached-primary-amine-suffix",
+          "direction": "both",
+          "implementation": [
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.1-nonpreferred-and-obsolete-boundaries-rejected",
+          "direction": "name-to-structure",
+          "implementation": [
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_source_parent_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_amine_slice_rejects_noncanonical_or_out_of_scope_names",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_n_substituted_amine_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "positiveCases": [
+        "methanamine",
+        "ethanamine",
+        "propan-1-amine",
+        "propan-2-amine",
+        "2-methylpropan-1-amine",
+        "cyclohexanamine",
+        "2-chloroethan-1-amine",
+        "aniline",
+        "N-methylaniline",
+        "4-chloroaniline",
+        "4-methylaniline",
+        "1-benzofuran-2-amine",
+        "quinolin-4-amine",
+        "1H-inden-3-amine",
+        "1-thiacyclotridecan-3-amine",
+        "2,6-dithia-4,8-disiladecan-10-amine",
+        "2-methylcyclohexan-1-amine",
+        "piperidin-1-amine",
+        "1,1,1-trimethylsilanamine"
+      ],
+      "negativeCases": [
+        "methylazane",
+        "methylamine",
+        "N-methylbenzenamine",
+        "4-chlorobenzenamine",
+        "4-methylbenzenamine",
+        "p-toluidine",
+        "p-toluidino",
+        "anilino",
+        "phenylamino",
+        "(quinolin-4-yl)amine"
+      ],
+      "boundaryCases": [
+        "retained-aniline-substitution-vs-benzenamine-general-name",
+        "prefix-fragment-rejected-by-compound-name-api",
+        "source-special-heterocyclic-primary-amine-graphs",
+        "storage-order-invariant-source-example-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

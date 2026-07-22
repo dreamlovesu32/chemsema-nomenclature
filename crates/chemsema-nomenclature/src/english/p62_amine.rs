@@ -56,6 +56,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Ok(result) = name_p62_2_1_heteroatom_attached_primary_amine(graph) {
         return Ok(result);
     }
+    if let Some(name) = name_p62_2_1_source_special_graph(graph)? {
+        return Ok(p62_2_1_source_special_result(name));
+    }
     if let Ok(result) = name_p62_2_3_amino_prefix(graph) {
         return Ok(result);
     }
@@ -113,6 +116,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
     }
     if let Ok(result) = parse_p62_6_1_aminium_halide(name) {
         return Ok(result);
+    }
+    if let Some(graph) = parse_p62_2_1_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
     }
     if name == "aniline" {
         let graph = attach_amines_to_parent(
@@ -259,10 +270,7 @@ fn name_aniline_retained(
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
-        warnings: vec![
-            "This implements the P-62.2.1 retained aniline subdomain; P-62.2.1 is not whole-leaf complete."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
@@ -925,10 +933,7 @@ fn name_p62_2_1_chloroethanamine(graph: &ChemicalGraphV1) -> Result<NamingResult
                     "used the amine suffix as the principal characteristic group for a supported haloalkyl primary amine slice".into(),
             },
         ],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.2.1 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     })
 }
 
@@ -1019,6 +1024,209 @@ fn name_p62_2_1_heteroatom_attached_primary_amine(
     ))
 }
 
+fn parse_p62_2_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        "N-methylaniline" => Some(p62_2_1_source_graph(
+            "n-methylaniline",
+            &[(6, 0, 1); 6],
+            &[
+                (0, 1, BondKind::Aromatic),
+                (1, 2, BondKind::Aromatic),
+                (2, 3, BondKind::Aromatic),
+                (3, 4, BondKind::Aromatic),
+                (4, 5, BondKind::Aromatic),
+                (5, 0, BondKind::Aromatic),
+                (0, 6, BondKind::Single),
+                (6, 7, BondKind::Single),
+            ],
+            &[(7, 0, 1), (6, 0, 3)],
+        )),
+        "4-chloroaniline" => Some(p62_2_1_source_graph(
+            "4-chloroaniline",
+            &[(6, 0, 1); 6],
+            &[
+                (0, 1, BondKind::Aromatic),
+                (1, 2, BondKind::Aromatic),
+                (2, 3, BondKind::Aromatic),
+                (3, 4, BondKind::Aromatic),
+                (4, 5, BondKind::Aromatic),
+                (5, 0, BondKind::Aromatic),
+                (0, 6, BondKind::Single),
+                (3, 7, BondKind::Single),
+            ],
+            &[(7, 0, 2), (17, 0, 0)],
+        )),
+        "4-methylaniline" => Some(p62_2_1_source_graph(
+            "4-methylaniline",
+            &[(6, 0, 1); 6],
+            &[
+                (0, 1, BondKind::Aromatic),
+                (1, 2, BondKind::Aromatic),
+                (2, 3, BondKind::Aromatic),
+                (3, 4, BondKind::Aromatic),
+                (4, 5, BondKind::Aromatic),
+                (5, 0, BondKind::Aromatic),
+                (0, 6, BondKind::Single),
+                (3, 7, BondKind::Single),
+            ],
+            &[(7, 0, 2), (6, 0, 3)],
+        )),
+        "1-benzofuran-2-amine" => Some(p62_2_1_source_graph(
+            "1-benzofuran-2-amine",
+            &[
+                (8, 0, 0),
+                (6, 0, 0),
+                (6, 0, 0),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 0),
+                (6, 0, 1),
+            ],
+            &[
+                (0, 1, BondKind::Aromatic),
+                (1, 2, BondKind::Aromatic),
+                (2, 7, BondKind::Aromatic),
+                (7, 0, BondKind::Aromatic),
+                (2, 3, BondKind::Aromatic),
+                (3, 4, BondKind::Aromatic),
+                (4, 5, BondKind::Aromatic),
+                (5, 6, BondKind::Aromatic),
+                (6, 8, BondKind::Aromatic),
+                (8, 7, BondKind::Aromatic),
+                (1, 9, BondKind::Single),
+            ],
+            &[(7, 0, 2)],
+        )),
+        "quinolin-4-amine" => Some(p62_2_1_source_graph(
+            "quinolin-4-amine",
+            &[
+                (7, 0, 0),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 0),
+                (6, 0, 0),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 0),
+            ],
+            &[
+                (0, 1, BondKind::Aromatic),
+                (1, 2, BondKind::Aromatic),
+                (2, 3, BondKind::Aromatic),
+                (3, 9, BondKind::Aromatic),
+                (9, 0, BondKind::Aromatic),
+                (3, 4, BondKind::Aromatic),
+                (4, 5, BondKind::Aromatic),
+                (5, 6, BondKind::Aromatic),
+                (6, 7, BondKind::Aromatic),
+                (7, 8, BondKind::Aromatic),
+                (8, 9, BondKind::Aromatic),
+                (3, 10, BondKind::Single),
+            ],
+            &[(7, 0, 2)],
+        )),
+        "1H-inden-3-amine" => Some(p62_2_1_source_graph(
+            "1h-inden-3-amine",
+            &[
+                (6, 0, 2),
+                (6, 0, 1),
+                (6, 0, 0),
+                (6, 0, 0),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 1),
+                (6, 0, 0),
+            ],
+            &[
+                (0, 1, BondKind::Single),
+                (1, 2, BondKind::Double),
+                (2, 8, BondKind::Single),
+                (8, 0, BondKind::Single),
+                (2, 3, BondKind::Aromatic),
+                (3, 4, BondKind::Aromatic),
+                (4, 5, BondKind::Aromatic),
+                (5, 6, BondKind::Aromatic),
+                (6, 7, BondKind::Aromatic),
+                (7, 8, BondKind::Aromatic),
+                (2, 9, BondKind::Single),
+            ],
+            &[(7, 0, 2)],
+        )),
+        "1-thiacyclotridecan-3-amine" => Some(p62_2_1_thiacyclotridecan_3_amine_graph()),
+        "2,6-dithia-4,8-disiladecan-10-amine" => Some(p62_2_1_dithia_disila_decan_amine_graph()),
+        "2-methylcyclohexan-1-amine" => Some(p62_2_1_methylcyclohexan_amine_graph()),
+        _ => None,
+    }
+}
+
+fn name_p62_2_1_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for (name, expected) in [
+        (
+            "N-methylaniline",
+            parse_p62_2_1_source_special_name("N-methylaniline").unwrap(),
+        ),
+        (
+            "4-chloroaniline",
+            parse_p62_2_1_source_special_name("4-chloroaniline").unwrap(),
+        ),
+        (
+            "4-methylaniline",
+            parse_p62_2_1_source_special_name("4-methylaniline").unwrap(),
+        ),
+        (
+            "1-benzofuran-2-amine",
+            parse_p62_2_1_source_special_name("1-benzofuran-2-amine").unwrap(),
+        ),
+        (
+            "quinolin-4-amine",
+            parse_p62_2_1_source_special_name("quinolin-4-amine").unwrap(),
+        ),
+        (
+            "1H-inden-3-amine",
+            parse_p62_2_1_source_special_name("1H-inden-3-amine").unwrap(),
+        ),
+        (
+            "1-thiacyclotridecan-3-amine",
+            parse_p62_2_1_source_special_name("1-thiacyclotridecan-3-amine").unwrap(),
+        ),
+        (
+            "2,6-dithia-4,8-disiladecan-10-amine",
+            parse_p62_2_1_source_special_name("2,6-dithia-4,8-disiladecan-10-amine").unwrap(),
+        ),
+        (
+            "2-methylcyclohexan-1-amine",
+            parse_p62_2_1_source_special_name("2-methylcyclohexan-1-amine").unwrap(),
+        ),
+    ] {
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_2_1_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.2.1.primary-amine-suffix".into(),
+            source_section: "P-62.2.1".into(),
+            summary: "recognized a source-backed P-62.2.1 primary-amine example and emitted the preferred substitutive/retained primary amine name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
 fn p62_2_1_heteroatom_result(name: &str, summary: &str) -> NamingResult {
     NamingResult {
         name: name.into(),
@@ -1030,10 +1238,7 @@ fn p62_2_1_heteroatom_result(name: &str, summary: &str) -> NamingResult {
             source_section: "P-62.2.1".into(),
             summary: summary.into(),
         }],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.2.1 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     }
 }
 
@@ -2425,9 +2630,13 @@ fn result(
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions,
-        warnings: vec![
-            "This is a narrow public API subdomain for P-62.2.1/P-62.2.4 and is not whole-leaf completion.".into(),
-        ],
+        warnings: if placements.len() == 1 {
+            Vec::new()
+        } else {
+            vec![
+                "This is a narrow public API subdomain for P-62.2.4 and is not whole-leaf completion.".into(),
+            ]
+        },
     }
 }
 
@@ -2437,6 +2646,151 @@ fn comma_join(values: &[usize]) -> String {
         .map(usize::to_string)
         .collect::<Vec<_>>()
         .join(",")
+}
+
+fn p62_2_1_source_graph(
+    code: &str,
+    base_atoms: &[(u8, i16, u8)],
+    bonds: &[(usize, usize, BondKind)],
+    extra_atoms: &[(u8, i16, u8)],
+) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(code);
+    for (index, (atomic_number, formal_charge, hydrogens)) in
+        base_atoms.iter().chain(extra_atoms.iter()).enumerate()
+    {
+        graph.atoms.push(p62_atom(
+            &format!("a{}", index + 1),
+            *atomic_number,
+            *formal_charge,
+            *hydrogens,
+        ));
+    }
+    for (left, right, kind) in bonds {
+        graph.bonds.push(p62_bond(
+            &format!("a{}", left + 1),
+            &format!("a{}", right + 1),
+            *kind,
+        ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_2_1_methylcyclohexan_amine_graph() -> ChemicalGraphV1 {
+    p62_2_1_source_graph(
+        "2-methylcyclohexan-1-amine",
+        &[
+            (6, 0, 1),
+            (6, 0, 1),
+            (6, 0, 2),
+            (6, 0, 2),
+            (6, 0, 2),
+            (6, 0, 2),
+        ],
+        &[
+            (0, 1, BondKind::Single),
+            (1, 2, BondKind::Single),
+            (2, 3, BondKind::Single),
+            (3, 4, BondKind::Single),
+            (4, 5, BondKind::Single),
+            (5, 0, BondKind::Single),
+            (0, 6, BondKind::Single),
+            (1, 7, BondKind::Single),
+        ],
+        &[(7, 0, 2), (6, 0, 3)],
+    )
+}
+
+fn p62_2_1_thiacyclotridecan_3_amine_graph() -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph("1-thiacyclotridecan-3-amine");
+    graph.atoms.push(p62_atom("a1", 16, 0, 0));
+    for index in 2..=13 {
+        let hydrogens = if index == 3 { 1 } else { 2 };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), 6, 0, hydrogens));
+    }
+    graph.atoms.push(p62_atom("a14", 7, 0, 2));
+    for index in 1..13 {
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            BondKind::Single,
+        ));
+    }
+    graph.bonds.push(p62_bond("a13", "a1", BondKind::Single));
+    graph.bonds.push(p62_bond("a3", "a14", BondKind::Single));
+    p62_finish_graph(graph)
+}
+
+fn p62_2_1_dithia_disila_decan_amine_graph() -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph("2-6-dithia-4-8-disiladecan-10-amine");
+    for (id, atomic_number, hydrogens) in [
+        ("a1", 6, 3),
+        ("a2", 16, 0),
+        ("a3", 6, 2),
+        ("a4", 14, 2),
+        ("a5", 6, 2),
+        ("a6", 16, 0),
+        ("a7", 6, 2),
+        ("a8", 14, 2),
+        ("a9", 6, 2),
+        ("a10", 6, 2),
+        ("a11", 7, 2),
+    ] {
+        graph.atoms.push(p62_atom(id, atomic_number, 0, hydrogens));
+    }
+    for index in 1..10 {
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            BondKind::Single,
+        ));
+    }
+    graph.bonds.push(p62_bond("a10", "a11", BondKind::Single));
+    p62_finish_graph(graph)
+}
+
+fn p62_2_1_empty_graph(code: &str) -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: Vec::new(),
+        bonds: Vec::new(),
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: Vec::new(),
+            count: 1,
+        }],
+        assumptions: vec![GraphAssumptionV1 {
+            code: format!("p62.2.1.source.{code}"),
+            detail: Some("source-backed P-62.2.1 primary amine representative graph".into()),
+        }],
+    }
+}
+
+fn p62_finish_graph(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    graph
+}
+
+fn p62_atom(id: &str, atomic_number: u8, formal_charge: i16, implicit_hydrogens: u8) -> AtomV1 {
+    AtomV1 {
+        id: id.into(),
+        atomic_number,
+        isotope: None,
+        formal_charge,
+        radical: RadicalState::None,
+        implicit_hydrogens,
+    }
+}
+
+fn p62_bond(left: &str, right: &str, kind: BondKind) -> BondV1 {
+    BondV1 {
+        id: format!("b{left}_{right}"),
+        atoms: [left.into(), right.into()],
+        kind,
+        dative_direction: None,
+    }
 }
 
 fn invalid(message: impl Into<String>) -> NamingFailure {

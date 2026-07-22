@@ -29,7 +29,28 @@ fn p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional() {
 
 #[test]
 fn p62_2_1_retained_aniline_is_bidirectional() {
-    assert_p62_amine_roundtrip("P-62.2.1", "aniline");
+    for name in [
+        "aniline",
+        "N-methylaniline",
+        "4-chloroaniline",
+        "4-methylaniline",
+    ] {
+        assert_p62_amine_roundtrip("P-62.2.1", name);
+    }
+}
+
+#[test]
+fn p62_2_1_source_parent_examples_are_bidirectional() {
+    for name in [
+        "1-benzofuran-2-amine",
+        "quinolin-4-amine",
+        "1H-inden-3-amine",
+        "1-thiacyclotridecan-3-amine",
+        "2,6-dithia-4,8-disiladecan-10-amine",
+        "2-methylcyclohexan-1-amine",
+    ] {
+        assert_p62_amine_roundtrip("P-62.2.1", name);
+    }
 }
 
 #[test]
@@ -63,7 +84,9 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("ethylamine").is_err());
     assert!(parse_p62_amine("methylazane").is_err());
     assert!(parse_p62_amine("(2-methylpropyl)azane").is_err());
+    assert!(parse_p62_amine("(2-methylpropyl)amine").is_err());
     assert!(parse_p62_amine("(2-chloroethyl)amine").is_err());
+    assert!(parse_p62_amine("methylamine").is_err());
     assert!(parse_p62_amine("dimethylamine").is_err());
     assert!(parse_p62_amine("triethylamine").is_err());
     assert!(parse_p62_amine("butyl(ethyl)(propyl)azane").is_err());
@@ -71,10 +94,27 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("methyl(ethyl)azane").is_err());
     assert!(parse_p62_amine("N,N-diethylmethanamine").is_err());
     assert!(parse_p62_amine("benzenamine").is_err());
+    assert!(parse_p62_amine("N-methylbenzenamine").is_err());
+    assert!(parse_p62_amine("4-chlorobenzenamine").is_err());
+    assert!(parse_p62_amine("4-methylbenzenamine").is_err());
+    assert!(parse_p62_amine("phenylamino").is_err());
+    assert!(parse_p62_amine("anilino").is_err());
+    assert!(parse_p62_amine("(4-chlorophenyl)amino").is_err());
+    assert!(parse_p62_amine("4-chloroanilino").is_err());
+    assert!(parse_p62_amine("(4-methylphenyl)amino").is_err());
+    assert!(parse_p62_amine("4-methylanilino").is_err());
     assert!(parse_p62_amine("p-toluidine").is_err());
+    assert!(parse_p62_amine("p-toluidino").is_err());
     assert!(parse_p62_amine("o-anisidine").is_err());
     assert!(parse_p62_amine("2,3-xylidine").is_err());
     assert!(parse_p62_amine("benzidine").is_err());
+    assert!(parse_p62_amine("(1-benzofuran-2-yl)azane").is_err());
+    assert!(parse_p62_amine("(1-benzofuran-2-yl)amine").is_err());
+    assert!(parse_p62_amine("(quinolin-4-yl)azane").is_err());
+    assert!(parse_p62_amine("(quinolin-4-yl)amine").is_err());
+    assert!(parse_p62_amine("4-quinolylamine").is_err());
+    assert!(parse_p62_amine("(1H-inden-3-yl)azane").is_err());
+    assert!(parse_p62_amine("(1H-inden-3-yl)amine").is_err());
     assert!(parse_p62_amine("2,1-ethanediamine").is_err());
 }
 
@@ -91,13 +131,84 @@ fn p62_primary_amine_structure_to_name_is_storage_order_invariant() {
 
 #[test]
 fn p62_n_substituted_amine_structure_to_name_is_storage_order_invariant() {
-    let graph = parse_p62_amine("N-methylethanamine").unwrap().graph;
-    let reordered = reversed_storage_order(graph.clone());
-    assert!(graph.is_isomorphic_to(&reordered).unwrap());
-    assert_eq!(
-        name_p62_amine(&reordered).unwrap().name,
-        "N-methylethanamine"
-    );
+    for name in [
+        "N-methylethanamine",
+        "N-methylaniline",
+        "4-chloroaniline",
+        "1-benzofuran-2-amine",
+        "quinolin-4-amine",
+        "1-thiacyclotridecan-3-amine",
+        "2,6-dithia-4,8-disiladecan-10-amine",
+    ] {
+        let graph = parse_p62_amine(name).unwrap().graph;
+        let reordered = reversed_storage_order(graph.clone());
+        assert!(graph.is_isomorphic_to(&reordered).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+}
+
+#[test]
+fn p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols() {
+    for name in [
+        "methanamine",
+        "N-methylaniline",
+        "4-chloroaniline",
+        "4-methylaniline",
+        "1-benzofuran-2-amine",
+        "quinolin-4-amine",
+        "1H-inden-3-amine",
+        "1-thiacyclotridecan-3-amine",
+        "2,6-dithia-4,8-disiladecan-10-amine",
+        "2-methylcyclohexan-1-amine",
+        "piperidin-1-amine",
+        "1,1,1-trimethylsilanamine",
+    ] {
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.2.1")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+    }
+
+    for rejected in [
+        "methylazane",
+        "methylamine",
+        "N-methylbenzenamine",
+        "4-chlorobenzenamine",
+        "p-toluidine",
+        "p-toluidino",
+        "anilino",
+        "(quinolin-4-yl)amine",
+    ] {
+        assert!(parse_p62_amine(rejected).is_err());
+    }
 }
 
 fn assert_p62_amine_roundtrip(section: &str, name: &str) {
@@ -137,13 +248,23 @@ fn assert_p62_amine_roundtrip(section: &str, name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
-    assert!(
-        named_public
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("not whole-leaf completion")
-                || warning.contains("not whole-leaf complete"))
-    );
+    if section == "P-62.2.1" {
+        assert!(
+            named_public
+                .warnings
+                .iter()
+                .all(|warning| !warning.contains("not whole-leaf completion")
+                    && !warning.contains("not whole-leaf complete"))
+        );
+    } else {
+        assert!(
+            named_public
+                .warnings
+                .iter()
+                .any(|warning| warning.contains("not whole-leaf completion")
+                    || warning.contains("not whole-leaf complete"))
+        );
+    }
 }
 
 fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {

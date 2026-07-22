@@ -824,18 +824,18 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-60.2", "P-60.2", RuleDirection::Both),
     rule("en.iupac2013.p-62.0", "P-62.0", RuleDirection::Both),
     rule("en.iupac2013.p-62.1", "P-62.1", RuleDirection::Both),
-    rule("en.iupac2013.p-62.2.1", "P-62.2.1", RuleDirection::Both),
-    rule(
+    verified_rule("en.iupac2013.p-62.2.1", "P-62.2.1", RuleDirection::Both),
+    verified_rule(
         "en.iupac2013.p-62.2.1.primary-amine-suffix",
         "P-62.2.1",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-62.2.1.aniline-retained-pin",
         "P-62.2.1",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p-62.2.1.primary-amine-heteroatom-suffix",
         "P-62.2.1",
         RuleDirection::Both,

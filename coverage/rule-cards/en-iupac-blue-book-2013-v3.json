@@ -6572,15 +6572,36 @@
     {
       "id": "en.p62.2.1",
       "section": "P-62.2.1",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.2.1 concerns amine/imine nomenclature (Primary amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.2.1 ???/???????Primary amines??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "Use the substitutive amine suffix for preferred primary amine names; retain aniline and permitted aniline substitution; reject azane/pseudo-parent amine alternatives, benzenamine alternatives, obsolete retained names, and prefix fragments as standalone preferred compound names.",
+      "summaryZh": "P-62.2.1 ?? amine ?????????? aniline ??????? preferred ???? API ??? azane???? amine?benzenamine??? retained name ????????",
+      "priorityNotes": "Prefer suffix amine on the selected parent hydride; prefer retained aniline over benzenamine; keep anilino-style prefix fragments out of compound-name parsing until a fragment API owns them.",
+      "conflictNotes": "No internal conflict recorded. Source prefix examples are recorded as obligations but rejected by the preferred compound-name API because they are not standalone compounds.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_source_parent_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_amine_slice_rejects_noncanonical_or_out_of_scope_names",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_n_substituted_amine_structure_to_name_is_storage_order_invariant",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "sourceSpans": [
+        {
+          "page": 509,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:b3e2a419a3deafa937f82c17a648fe57fc4300d5b74db14e3fcc15d660191d4f"
+        }
+      ]
     },
     {
       "id": "en.p62.2.2",

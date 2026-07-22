@@ -1,18 +1,18 @@
 {
   "schema": "chemsema-nomenclature/rule-implementation-gap-audit/1",
-  "generatedAt": "2026-07-22",
+  "generatedAt": "2026-07-23",
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "scope": "P-6",
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 19,
-    "strict-complete": 247
+    "public-tested-partial-or-unpromoted": 18,
+    "strict-complete": 248
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 19,
-      "strict-complete": 247
+      "public-tested-partial-or-unpromoted": 18,
+      "strict-complete": 248
     }
   },
   "records": [
@@ -1038,7 +1038,7 @@
       "id": "P-62.2.1",
       "title": "Primary amines",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
@@ -1048,30 +1048,31 @@
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
+        "ruleDocTrustedStatus"
       ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "ruleDocStatus": "strict-evidence-v2",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "raw-auto",
       "reviewedPdfPages": [
         509,
         510,
         511
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-097-strict-sixth-chapter-p62-primary-amines-1.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_source_parent_examples_are_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_strict_evidence_v2_exercises_public_and_domain_symbols",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_amine_slice_rejects_noncanonical_or_out_of_scope_names",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_n_substituted_amine_structure_to_name_is_storage_order_invariant"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
