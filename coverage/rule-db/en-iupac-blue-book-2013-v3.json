@@ -984,7 +984,7 @@
       "section": "P-63.2.2",
       "title": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te–",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 533,
@@ -993,9 +993,22 @@
           "textHash": "sha256:ee8070b2732cf5c370d9b4657c646374ac7dae75364e8eb63e7a439e84cec964"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_2_chalcogen_ether_substituent_group",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_2_2_chalcogen_ether_substituent_group",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_2_chalcogen_ether_substituent_from_r_prime",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_2_2_chalcogen_ether_substituent_from_r_prime",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_4_systematic_ether",
+        "crates/chemsema-nomenclature/src/english/preferred.rs::SubstituentGroupName"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_2_substituent_groups_have_free_valence_prefix_semantics"
+      ],
+      "dependencies": [
+        "P-63.2.1",
+        "P-63.2.4",
+        "P-63.3.1"
+      ]
     },
     {
       "id": "P-63.2.3",
@@ -12027,6 +12040,21 @@
         "public-structure-to-name",
         "public-name-to-structure",
         "retained-name-priority",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_2_substituent_groups_have_free_valence_prefix_semantics",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.2"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "free-valence-prefix-semantics",
+        "generic-r-prime-substituent-prefix",
+        "negative-boundary",
         "evidence-v2"
       ]
     }

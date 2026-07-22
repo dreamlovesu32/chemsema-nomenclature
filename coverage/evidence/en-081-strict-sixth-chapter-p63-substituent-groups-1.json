@@ -1,0 +1,58 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-081-strict-sixth-chapter-p63-substituent-groups-1",
+  "records": [
+    {
+      "id": "P-63.2.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [18, 19],
+      "propositions": [
+        {
+          "id": "p_63_2_2.alkyl-oxy-sulfanyl-selanyl-tellanyl-free-valence-prefixes",
+          "direction": "both",
+          "implementation": [
+            "name_p63_2_2_chalcogen_ether_substituent_group",
+            "parse_p63_2_2_chalcogen_ether_substituent_group",
+            "name_p63_2_2_chalcogen_ether_substituent_from_r_prime",
+            "parse_p63_2_2_chalcogen_ether_substituent_from_r_prime",
+            "SubstituentGroupName",
+            "classify_substituent_prefix_operation",
+            "name_p63_2_4_systematic_ether"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "name_p63_2_2_chalcogen_ether_substituent_group",
+        "parse_p63_2_2_chalcogen_ether_substituent_group",
+        "name_p63_2_2_chalcogen_ether_substituent_from_r_prime",
+        "parse_p63_2_2_chalcogen_ether_substituent_from_r_prime",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_2_substituent_groups_have_free_valence_prefix_semantics"
+      ],
+      "positiveCases": [
+        "p-63.2.2-c1-c4-alkoxy-sulfanyl-selanyl-tellanyl-prefix-table",
+        "p-63.2.2-generic-r-prime-phenoxy-phenylsulfanyl-cyclohexylselanyl-naphthalenyl-tellanyl",
+        "p-63.2.2-methoxyethane-public-route-cites-substituent-group-rule"
+      ],
+      "negativeCases": [
+        "p-63.2.2-methylthio-nonpreferred-comparison-prefix-rejected",
+        "p-63.2.2-hydroxy-is-not-r-prime-ether-substituent-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.2.2-methylperoxy-r-o-o-boundary-rejected-as-p63-3-scope"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true,
+        "freeValenceOrder": "single",
+        "freeValenceLocant": 1
+      }
+    }
+  ]
+}

@@ -6,6 +6,10 @@
 
 use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
 use crate::english::hantzsch_widman::{name_hantzsch_widman_graph, parse_hantzsch_widman_name};
+use crate::english::preferred::{
+    FreeValence, FreeValenceOrder, SubstituentGroupName, SubstituentPrefixOperationClass,
+    classify_substituent_prefix_operation,
+};
 use crate::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
     GraphAssumptionV1, RadicalState,
@@ -19,6 +23,118 @@ pub struct P63ChalcogenParseResult {
     pub graph: ChemicalGraphV1,
     pub canonical_name: String,
     pub decisions: Vec<RuleDecision>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6322SubstituentChalcogen {
+    Oxygen,
+    Sulfur,
+    Selenium,
+    Tellurium,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P6322SubstituentGroupResult {
+    pub substituent_name: String,
+    pub alkyl_len: usize,
+    pub chalcogen: P6322SubstituentChalcogen,
+    pub free_valence_group: SubstituentGroupName,
+    pub operation: SubstituentPrefixOperationClass,
+    pub decisions: Vec<RuleDecision>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct P6322GenericSubstituentGroupResult {
+    pub substituent_name: String,
+    pub r_prime_prefix: String,
+    pub chalcogen: P6322SubstituentChalcogen,
+    pub free_valence_group: SubstituentGroupName,
+    pub operation: SubstituentPrefixOperationClass,
+    pub decisions: Vec<RuleDecision>,
+}
+
+pub fn name_p63_2_2_chalcogen_ether_substituent_from_r_prime(
+    r_prime_prefix: &str,
+    chalcogen: P6322SubstituentChalcogen,
+) -> Result<P6322GenericSubstituentGroupResult, NamingFailure> {
+    validate_p63_2_2_r_prime_prefix(r_prime_prefix)?;
+    let substituent_name = render_p63_2_2_generic_substituent(r_prime_prefix, chalcogen)?;
+    let free_valence_group = p63_2_2_generic_free_valence_group(&substituent_name)?;
+    let operation = classify_substituent_prefix_operation(&free_valence_group);
+    Ok(P6322GenericSubstituentGroupResult {
+        substituent_name,
+        r_prime_prefix: r_prime_prefix.into(),
+        chalcogen,
+        free_valence_group,
+        operation,
+        decisions: p63_2_2_decisions(chalcogen),
+    })
+}
+
+pub fn parse_p63_2_2_chalcogen_ether_substituent_from_r_prime(
+    name: &str,
+) -> Result<P6322GenericSubstituentGroupResult, NamingFailure> {
+    let (r_prime_prefix, chalcogen) =
+        parse_p63_2_2_generic_substituent(name).ok_or_else(|| NamingFailure::InvalidInput {
+            message: "name is not a supported P-63.2.2 R′-E– substituent group".into(),
+        })?;
+    let result = name_p63_2_2_chalcogen_ether_substituent_from_r_prime(&r_prime_prefix, chalcogen)?;
+    if result.substituent_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!(
+                "noncanonical P-63.2.2 substituent group; expected {}",
+                result.substituent_name
+            ),
+        });
+    }
+    Ok(result)
+}
+
+pub fn name_p63_2_2_chalcogen_ether_substituent_group(
+    alkyl_len: usize,
+    chalcogen: P6322SubstituentChalcogen,
+) -> Result<P6322SubstituentGroupResult, NamingFailure> {
+    if !(1..=4).contains(&alkyl_len) {
+        return Err(NamingFailure::Unsupported {
+            feature:
+                "P-63.2.2 bounded substituent group support currently covers C1-C4 alkyl groups"
+                    .into(),
+            rule_area: "P-63.2.2 ether and chalcogen-ether substituent groups".into(),
+        });
+    }
+    let r_prime_prefix = alkyl_name(alkyl_len).ok_or_else(|| NamingFailure::InvalidInput {
+        message: "unsupported P-63.2.2 alkyl length".into(),
+    })?;
+    let generic = name_p63_2_2_chalcogen_ether_substituent_from_r_prime(r_prime_prefix, chalcogen)?;
+    Ok(P6322SubstituentGroupResult {
+        substituent_name: generic.substituent_name,
+        alkyl_len,
+        chalcogen,
+        free_valence_group: generic.free_valence_group,
+        operation: generic.operation,
+        decisions: generic.decisions,
+    })
+}
+
+pub fn parse_p63_2_2_chalcogen_ether_substituent_group(
+    name: &str,
+) -> Result<P6322SubstituentGroupResult, NamingFailure> {
+    let (alkyl_len, chalcogen) =
+        parse_p63_2_2_substituent(name).ok_or_else(|| NamingFailure::InvalidInput {
+            message:
+                "name is not a supported P-63.2.2 R′-O–, R′-S–, R′-Se–, or R′-Te– substituent group"
+                    .into(),
+        })?;
+    let result = name_p63_2_2_chalcogen_ether_substituent_group(alkyl_len, chalcogen)?;
+    if result.substituent_name != name {
+        return Err(NamingFailure::InvalidInput {
+            message: format!(
+                "noncanonical P-63.2.2 substituent group; expected {}",
+                result.substituent_name
+            ),
+        });
+    }
+    Ok(result)
 }
 
 pub fn name_p63_5_cyclic_chalcogen(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
@@ -621,6 +737,140 @@ enum P63EtherAnalogueChalcogen {
     Sulfur,
     Selenium,
     Tellurium,
+}
+
+fn render_p63_2_2_substituent(
+    alkyl_len: usize,
+    chalcogen: P6322SubstituentChalcogen,
+) -> Option<&'static str> {
+    match chalcogen {
+        P6322SubstituentChalcogen::Oxygen => p63_2_4_alkoxy_prefix(alkyl_len),
+        P6322SubstituentChalcogen::Sulfur => Some(match alkyl_len {
+            1 => "methylsulfanyl",
+            2 => "ethylsulfanyl",
+            3 => "propylsulfanyl",
+            4 => "butylsulfanyl",
+            _ => return None,
+        }),
+        P6322SubstituentChalcogen::Selenium => Some(match alkyl_len {
+            1 => "methylselanyl",
+            2 => "ethylselanyl",
+            3 => "propylselanyl",
+            4 => "butylselanyl",
+            _ => return None,
+        }),
+        P6322SubstituentChalcogen::Tellurium => Some(match alkyl_len {
+            1 => "methyltellanyl",
+            2 => "ethyltellanyl",
+            3 => "propyltellanyl",
+            4 => "butyltellanyl",
+            _ => return None,
+        }),
+    }
+}
+
+fn render_p63_2_2_generic_substituent(
+    r_prime_prefix: &str,
+    chalcogen: P6322SubstituentChalcogen,
+) -> Result<String, NamingFailure> {
+    let name = match chalcogen {
+        P6322SubstituentChalcogen::Oxygen => {
+            if let Some(alkyl_len) = alkyl_len(r_prime_prefix) {
+                p63_2_4_alkoxy_prefix(alkyl_len)
+                    .ok_or_else(|| NamingFailure::InvalidInput {
+                        message: "unsupported P-63.2.2 alkoxy length".into(),
+                    })?
+                    .to_string()
+            } else if r_prime_prefix == "phenyl" {
+                "phenoxy".into()
+            } else {
+                format!("{r_prime_prefix}oxy")
+            }
+        }
+        P6322SubstituentChalcogen::Sulfur => format!("{r_prime_prefix}sulfanyl"),
+        P6322SubstituentChalcogen::Selenium => format!("{r_prime_prefix}selanyl"),
+        P6322SubstituentChalcogen::Tellurium => format!("{r_prime_prefix}tellanyl"),
+    };
+    Ok(name)
+}
+
+fn parse_p63_2_2_generic_substituent(name: &str) -> Option<(String, P6322SubstituentChalcogen)> {
+    if name == "phenoxy" {
+        return Some(("phenyl".into(), P6322SubstituentChalcogen::Oxygen));
+    }
+    for alkyl_len in 1..=4 {
+        if p63_2_4_alkoxy_prefix(alkyl_len) == Some(name) {
+            return Some((
+                alkyl_name(alkyl_len)?.into(),
+                P6322SubstituentChalcogen::Oxygen,
+            ));
+        }
+    }
+    for (suffix, chalcogen) in [
+        ("tellanyl", P6322SubstituentChalcogen::Tellurium),
+        ("selanyl", P6322SubstituentChalcogen::Selenium),
+        ("sulfanyl", P6322SubstituentChalcogen::Sulfur),
+        ("oxy", P6322SubstituentChalcogen::Oxygen),
+    ] {
+        let Some(r_prime_prefix) = name.strip_suffix(suffix) else {
+            continue;
+        };
+        if validate_p63_2_2_r_prime_prefix(r_prime_prefix).is_ok() {
+            return Some((r_prime_prefix.into(), chalcogen));
+        }
+    }
+    None
+}
+
+fn validate_p63_2_2_r_prime_prefix(r_prime_prefix: &str) -> Result<(), NamingFailure> {
+    if r_prime_prefix.trim().is_empty()
+        || r_prime_prefix.contains(char::is_whitespace)
+        || r_prime_prefix.ends_with("oxy")
+        || r_prime_prefix.ends_with("peroxy")
+        || r_prime_prefix.ends_with("thio")
+        || r_prime_prefix == "hydrogen"
+        || r_prime_prefix == "hydro"
+    {
+        return Err(NamingFailure::InvalidInput {
+            message:
+                "P-63.2.2 requires a nonempty organic R′ prefix, not hydroxy/peroxy/synonym text"
+                    .into(),
+        });
+    }
+    Ok(())
+}
+
+fn parse_p63_2_2_substituent(name: &str) -> Option<(usize, P6322SubstituentChalcogen)> {
+    for chalcogen in [
+        P6322SubstituentChalcogen::Tellurium,
+        P6322SubstituentChalcogen::Selenium,
+        P6322SubstituentChalcogen::Sulfur,
+        P6322SubstituentChalcogen::Oxygen,
+    ] {
+        for alkyl_len in 1..=4 {
+            if render_p63_2_2_substituent(alkyl_len, chalcogen) == Some(name) {
+                return Some((alkyl_len, chalcogen));
+            }
+        }
+    }
+    None
+}
+
+fn p63_2_2_generic_free_valence_group(
+    substituent_name: &str,
+) -> Result<SubstituentGroupName, NamingFailure> {
+    let group = SubstituentGroupName {
+        parent: substituent_name.into(),
+        free_valences: vec![FreeValence {
+            locant: 1,
+            order: FreeValenceOrder::Single,
+        }],
+        nondetachable_hydro: Vec::new(),
+    };
+    group
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    Ok(group)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -2061,6 +2311,11 @@ fn p63_2_4_decisions() -> Vec<RuleDecision> {
             "recognized the graph/name as an ether governed by P-63.2 definitions and methodology",
         ),
         RuleDecision {
+            rule_id: "en.iupac2013.p-63.2.2".into(),
+            source_section: "P-63.2.2".into(),
+            summary: "used an R′-O– alkoxy substituent-group prefix with an explicit single free valence for attachment to the parent hydride".into(),
+        },
+        RuleDecision {
             rule_id: "en.iupac2013.p-63.2.4".into(),
             source_section: "P-63.2.4".into(),
             summary: "formed a neutral acyclic systematic ether name using an alkoxy prefix on the alkane parent".into(),
@@ -2100,6 +2355,33 @@ fn p63_2_5_decisions(chalcogen: P63EtherAnalogueChalcogen) -> Vec<RuleDecision> 
         RuleDecision {
             rule_id: "en.iupac2013.p-63.2.5".into(),
             source_section: "P-63.2.5".into(),
+            summary: summary.into(),
+        },
+    ]
+}
+
+fn p63_2_2_decisions(chalcogen: P6322SubstituentChalcogen) -> Vec<RuleDecision> {
+    let summary = match chalcogen {
+        P6322SubstituentChalcogen::Oxygen => {
+            "formed an R′-O– alkoxy substituent group with a single free valence on oxygen"
+        }
+        P6322SubstituentChalcogen::Sulfur => {
+            "formed an R′-S– sulfanyl substituent group with a single free valence on sulfur"
+        }
+        P6322SubstituentChalcogen::Selenium => {
+            "formed an R′-Se– selanyl substituent group with a single free valence on selenium"
+        }
+        P6322SubstituentChalcogen::Tellurium => {
+            "formed an R′-Te– tellanyl substituent group with a single free valence on tellurium"
+        }
+    };
+    vec![
+        p63_2_1_decision(
+            "recognized an ether or chalcogen-ether substituent-group operation governed by P-63.2",
+        ),
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.2.2".into(),
+            source_section: "P-63.2.2".into(),
             summary: summary.into(),
         },
     ]

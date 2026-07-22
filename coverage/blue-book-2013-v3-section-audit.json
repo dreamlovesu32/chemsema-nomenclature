@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 948,
-    "pendingRevalidationClaims": 16,
+    "pendingRevalidationClaims": 15,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -7575,18 +7575,19 @@
     },
     {
       "id": "P-63.2.2",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        399
+        18,
+        19
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-63.2.2",
       "ruleCardIds": [
         "en.p63.2.2"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p63-hydroxy-chalcogen-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record P-63.2.2 used classifier-only or non-constructive chalcogen/specialized topic evidence. It did not exercise the complete P-63 leaf through public structure_to_name/name_to_structure APIs with graph roundtrip, subdomain boundaries, and generated positive/negative/boundary cases."
+      "conflictStatus": "overclaim-resolved",
+      "priorityProfile": "p63-ether-substituent-free-valence-prefix",
+      "completionNotes": "Generic R? O/S/Se/Te substituent groups are implemented as monovalent free-valence prefixes with C1-C4 alkyl enumeration, non-alkyl R? examples, and a public methoxyethane route through P-63.2.4."
     },
     {
       "id": "P-63.2.3",

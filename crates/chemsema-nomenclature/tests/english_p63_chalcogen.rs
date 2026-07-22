@@ -1,12 +1,19 @@
 use std::collections::BTreeMap;
 
+use chemsema_nomenclature::english::preferred::{
+    SubstituentGroupName, SubstituentPrefixOperationClass, classify_substituent_prefix_operation,
+};
 use chemsema_nomenclature::english::{
-    name_p63_1_5_chalcogenol_analogue, name_p63_2_4_systematic_ether,
+    P6322SubstituentChalcogen, name_p63_1_5_chalcogenol_analogue,
+    name_p63_2_2_chalcogen_ether_substituent_from_r_prime,
+    name_p63_2_2_chalcogen_ether_substituent_group, name_p63_2_4_systematic_ether,
     name_p63_2_5_chalcogen_ether_analogue, name_p63_3_chalcogen_peroxide_analogue,
     name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
     name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
     name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, p63_2_1_decision,
-    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_3_retained_ether_name,
+    parse_p63_1_5_chalcogenol_analogue_name,
+    parse_p63_2_2_chalcogen_ether_substituent_from_r_prime,
+    parse_p63_2_2_chalcogen_ether_substituent_group, parse_p63_2_3_retained_ether_name,
     parse_p63_2_4_systematic_ether_name, parse_p63_2_5_chalcogen_ether_analogue_name,
     parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
@@ -122,6 +129,136 @@ fn evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families() 
     assert!(
         parse_p63_2_4_systematic_ether_name("ethyl methyl ether").is_err(),
         "functional-class ether synonyms do not satisfy the strict systematic-name parser"
+    );
+}
+
+#[test]
+fn evidence_v2_p_63_2_2_substituent_groups_have_free_valence_prefix_semantics() {
+    let section = "P-63.2.2";
+    let expected = [
+        (
+            P6322SubstituentChalcogen::Oxygen,
+            ["methoxy", "ethoxy", "propoxy", "butoxy"],
+        ),
+        (
+            P6322SubstituentChalcogen::Sulfur,
+            [
+                "methylsulfanyl",
+                "ethylsulfanyl",
+                "propylsulfanyl",
+                "butylsulfanyl",
+            ],
+        ),
+        (
+            P6322SubstituentChalcogen::Selenium,
+            [
+                "methylselanyl",
+                "ethylselanyl",
+                "propylselanyl",
+                "butylselanyl",
+            ],
+        ),
+        (
+            P6322SubstituentChalcogen::Tellurium,
+            [
+                "methyltellanyl",
+                "ethyltellanyl",
+                "propyltellanyl",
+                "butyltellanyl",
+            ],
+        ),
+    ];
+    for (chalcogen, names) in expected {
+        for (index, name) in names.into_iter().enumerate() {
+            let generated =
+                name_p63_2_2_chalcogen_ether_substituent_group(index + 1, chalcogen).unwrap();
+            assert_eq!(generated.substituent_name, name);
+            assert_eq!(
+                generated.operation,
+                SubstituentPrefixOperationClass::MonovalentPrefix
+            );
+            let carrier: &SubstituentGroupName = &generated.free_valence_group;
+            assert_eq!(
+                classify_substituent_prefix_operation(carrier),
+                SubstituentPrefixOperationClass::MonovalentPrefix
+            );
+            assert_eq!(generated.free_valence_group.free_valences.len(), 1);
+            assert_eq!(generated.free_valence_group.free_valences[0].locant, 1);
+            assert!(
+                generated
+                    .decisions
+                    .iter()
+                    .any(|decision| decision.source_section == section),
+                "{name} did not cite P-63.2.2: {:?}",
+                generated.decisions
+            );
+            validate_decision_trace(&generated.decisions).unwrap();
+
+            let parsed = parse_p63_2_2_chalcogen_ether_substituent_group(name).unwrap();
+            assert_eq!(parsed.alkyl_len, index + 1);
+            assert_eq!(parsed.chalcogen, chalcogen);
+        }
+    }
+
+    for (r_prime_prefix, chalcogen, expected_name) in [
+        ("phenyl", P6322SubstituentChalcogen::Oxygen, "phenoxy"),
+        (
+            "phenyl",
+            P6322SubstituentChalcogen::Sulfur,
+            "phenylsulfanyl",
+        ),
+        (
+            "cyclohexyl",
+            P6322SubstituentChalcogen::Selenium,
+            "cyclohexylselanyl",
+        ),
+        (
+            "naphthalen-1-yl",
+            P6322SubstituentChalcogen::Tellurium,
+            "naphthalen-1-yltellanyl",
+        ),
+    ] {
+        let generated =
+            name_p63_2_2_chalcogen_ether_substituent_from_r_prime(r_prime_prefix, chalcogen)
+                .unwrap();
+        assert_eq!(generated.substituent_name, expected_name);
+        assert_eq!(
+            generated.operation,
+            SubstituentPrefixOperationClass::MonovalentPrefix
+        );
+        assert!(
+            generated
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+
+        let parsed = parse_p63_2_2_chalcogen_ether_substituent_from_r_prime(expected_name).unwrap();
+        assert_eq!(parsed.r_prime_prefix, r_prime_prefix);
+        assert_eq!(parsed.chalcogen, chalcogen);
+    }
+
+    assert_public_roundtrip_cites(section, "methoxyethane");
+    let complete_ether = parse_p63_2_4_systematic_ether_name("methoxyethane").unwrap();
+    assert!(
+        name_p63_2_4_systematic_ether(&complete_ether.graph)
+            .unwrap()
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section),
+        "P-63.2.4 complete ether route must cite the P-63.2.2 alkoxy substituent-group rule"
+    );
+    assert!(
+        parse_p63_2_2_chalcogen_ether_substituent_group("methylthio").is_err(),
+        "legacy/comparison thio prefixes are not the preferred P-63.2.2 sulfanyl form"
+    );
+    assert!(
+        parse_p63_2_2_chalcogen_ether_substituent_group("hydroxy").is_err(),
+        "hydroxy is H-O- and belongs to alcohol prefix rules, not R′-O- ether substituent groups"
+    );
+    assert!(
+        parse_p63_2_2_chalcogen_ether_substituent_group("methylperoxy").is_err(),
+        "R-O-O- peroxide substituent groups are outside P-63.2.2 ether substituent scope"
     );
 }
 

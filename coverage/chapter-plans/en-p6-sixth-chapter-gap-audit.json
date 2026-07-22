@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 230,
-  "strictEvidenceV2Missing": 36,
-  "missingAttemptRecords": 36,
+  "strictEvidenceV2Complete": 231,
+  "strictEvidenceV2Missing": 35,
+  "missingAttemptRecords": 35,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -24,7 +24,7 @@
   "missingByFamily": {
     "P-61": 17,
     "P-62": 13,
-    "P-63": 6,
+    "P-63": 5,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -608,17 +608,17 @@
     {
       "id": "P-63.2.2",
       "title": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te–",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2-complete",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "not-started",
+      "implementationStatus": "implemented",
+      "publicApiTestStatus": "passed",
       "sourcePdfPages": [
         399
       ],
-      "blockers": [
-        "Requires free-valence substituent group representation and prefix semantics."
-      ]
+      "blockers": [],
+      "evidenceRecord": "evidence/en-081-strict-sixth-chapter-p63-substituent-groups-1.json::P-63.2.2",
+      "completionNotes": "Generic R? O/S/Se/Te substituent groups are generated and parsed as monovalent free-valence carriers, with C1-C4 alkyl enumeration, non-alkyl R? examples, public P-63.2.4 methoxyethane roundtrip activation, and synonym/alcohol/peroxide boundary rejection."
     },
     {
       "id": "P-63.2.3",

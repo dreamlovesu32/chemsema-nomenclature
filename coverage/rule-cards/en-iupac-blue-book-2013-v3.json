@@ -6741,15 +6741,15 @@
     {
       "id": "en.p63.2.2",
       "section": "P-63.2.2",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.2.2 ??????????????????????? ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Forms bounded C1-C4 alkyl R?-O?, R?-S?, R?-Se?, and R?-Te? substituent-group prefixes as monovalent free-valence carriers; P-63.2.4 cites the alkoxy carrier when constructing systematic ether names.",
+      "summaryZh": "???? C1-C4 ???/??/??/???????????????????????????P-63.2.4 ?????????????",
+      "priorityNotes": "Substituent-group formation precedes attachment to the selected parent hydride.",
+      "conflictNotes": "External synonym recognizers may accept methylthio-like names, but strict preferred output uses sulfanyl/selanyl/tellanyl forms in this slice."
     },
     {
       "id": "en.p63.2.3",
