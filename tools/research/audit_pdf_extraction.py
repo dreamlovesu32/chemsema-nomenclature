@@ -25,7 +25,13 @@ SUSPICIOUS_BOUNDARY_MARKERS = (
     "ambiguous-heading-candidates",
     "context-fallback",
 )
-VERIFIED_REVIEW_STATUSES = {"raw-verified", "rule-ready", "manual-verified", "auto-verified"}
+VERIFIED_REVIEW_STATUSES = {
+    "raw-verified",
+    "rule-ready",
+    "manual-verified",
+    "auto-verified",
+    "pdf-text-verified",
+}
 
 
 def load_json(path: Path) -> Any:

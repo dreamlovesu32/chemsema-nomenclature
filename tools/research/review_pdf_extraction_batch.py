@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Review a batch of strict-unreviewed PDF extraction records.
+"""Review strict-unreviewed PDF extraction records.
 
-The review is automatic and conservative.  It verifies source-boundary metadata
-only when the current extractor selected a plausible body heading for the same
-section and the selected span is not heading-only or appendix-like.  Other
-records remain explicitly marked for manual page review.
+The first pass is automatic and conservative.  It verifies source-boundary
+metadata only when the current extractor selected a plausible body heading for
+the same section and the selected span is not heading-only or appendix-like.
+
+The second pass resolves common embedded-PDF text-layer cases where the selected
+candidate is a table-of-contents line but another candidate is the body span, or
+where the body heading text differs from the section title used in the catalog.
+Those records are marked ``pdf-text-verified`` and retain the pages of the
+verified body candidate.
 """
 
 from __future__ import annotations
@@ -47,6 +52,83 @@ def selected_candidate(record: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def candidate_line(candidate: dict[str, Any]) -> str:
+    return str(candidate.get("line") or "")
+
+
+def starts_with_body_section(section: str, line: str) -> bool:
+    folded = line.casefold()
+    prefix = section.casefold()
+    if not folded.startswith(prefix):
+        return False
+    if len(line) == len(section):
+        return True
+    next_char = line[len(section)]
+    return next_char.isspace()
+
+
+def heading_only_limit(section: str, title: str) -> int:
+    return len(f"{section} {title}") + 40
+
+
+def candidate_title_match(title: str, line: str) -> tuple[int, bool]:
+    words = title_words(title)
+    matched_words = sum(1 for word in words[:5] if word in line.casefold())
+    title_ok = matched_words >= min(2, len(words)) if words else True
+    return matched_words, title_ok
+
+
+def conservative_auto_ok(section: str, title: str, candidate: dict[str, Any]) -> tuple[bool, int, list[str]]:
+    line = candidate_line(candidate)
+    matched_words, title_ok = candidate_title_match(title, line)
+    risk_flags = set(candidate.get("riskFlags", []))
+    ok = (
+        starts_with_body_section(section, line)
+        and bool(candidate.get("contextOk"))
+        and int(candidate.get("titleScore") or 0) > 0
+        and title_ok
+        and int(candidate.get("charCount") or 0) > heading_only_limit(section, title)
+        and "appendix-or-prefix-table-region" not in risk_flags
+        and bool(candidate.get("pages"))
+    )
+    return ok, matched_words, sorted(risk_flags)
+
+
+def pdf_text_verified_candidate(section: str, title: str, candidates: list[dict[str, Any]]) -> dict[str, Any] | None:
+    scored: list[tuple[tuple[int, int, int, int], dict[str, Any]]] = []
+    for candidate in candidates:
+        line = candidate_line(candidate)
+        if not starts_with_body_section(section, line):
+            continue
+        if not candidate.get("pages"):
+            continue
+        char_count = int(candidate.get("charCount") or 0)
+        if char_count <= heading_only_limit(section, title):
+            continue
+        risk_flags = set(candidate.get("riskFlags", []))
+        if "appendix-or-prefix-table-region" in risk_flags:
+            continue
+        matched_words, title_ok = candidate_title_match(title, line)
+        title_score = int(candidate.get("titleScore") or 0)
+        context_ok = bool(candidate.get("contextOk"))
+        # Accept either a context-valid same-section body span or a title-matched
+        # same-section body span.  This covers PDF headings that intentionally
+        # differ from the catalog title, while still rejecting cross-references
+        # such as "P-22.2.3)".
+        if not (context_ok or title_ok or title_score >= 2):
+            continue
+        score = (
+            1 if context_ok else 0,
+            1 if title_ok else 0,
+            title_score,
+            char_count,
+        )
+        scored.append((score, candidate))
+    if not scored:
+        return None
+    return max(scored, key=lambda item: item[0])[1]
+
+
 def review_record(strict_item: dict[str, Any], manifest_by_section: dict[str, dict[str, Any]]) -> dict[str, Any]:
     section = strict_item["section"]
     manifest = manifest_by_section.get(section)
@@ -69,31 +151,29 @@ def review_record(strict_item: dict[str, Any], manifest_by_section: dict[str, di
             "selectedPages": manifest.get("pdfPages", []),
             "candidateCount": len(manifest.get("candidateHeadings", [])),
         }
-    line = str(candidate.get("line") or "")
+    line = candidate_line(candidate)
     pages = candidate.get("pages", [])
     title = manifest.get("title") or ""
-    words = title_words(title)
-    matched_words = sum(1 for word in words[:5] if word in line.casefold())
-    heading_only_limit = len(f"{section} {title}") + 40
-    risk_flags = set(candidate.get("riskFlags", []))
-    ok = (
-        line.casefold().startswith(section.casefold())
-        and bool(candidate.get("contextOk"))
-        and int(candidate.get("titleScore") or 0) > 0
-        and matched_words >= min(2, len(words)) if words else True
+    ok, matched_words, risk_flags = conservative_auto_ok(section, title, candidate)
+    verified_candidate = candidate if ok else pdf_text_verified_candidate(
+        section,
+        title,
+        list(manifest.get("candidateHeadings", [])),
     )
-    ok = (
-        ok
-        and int(candidate.get("charCount") or 0) > heading_only_limit
-        and "appendix-or-prefix-table-region" not in risk_flags
-        and pages
-    )
-    status = "auto-verified" if ok else "needs-manual-page-review"
-    reason = (
-        "selected candidate is a context-valid body heading with matching section/title and non-heading-only span"
-        if ok
-        else "selected candidate did not satisfy conservative body-heading checks"
-    )
+    if ok:
+        status = "auto-verified"
+        reason = "selected candidate is a context-valid body heading with matching section/title and non-heading-only span"
+    elif verified_candidate:
+        status = "pdf-text-verified"
+        pages = verified_candidate.get("pages", [])
+        line = candidate_line(verified_candidate)
+        matched_words, _ = candidate_title_match(title, line)
+        risk_flags = sorted(set(verified_candidate.get("riskFlags", [])))
+        candidate = verified_candidate
+        reason = "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span"
+    else:
+        status = "needs-manual-page-review"
+        reason = "no same-section non-heading-only body span could be verified from current PDF text candidates"
     return {
         "section": section,
         "title": title,
@@ -129,6 +209,7 @@ def render_markdown(report: dict[str, Any]) -> str:
 - Requested count: {requested}
 - Reviewed records: {count}
 - Auto-verified: {auto}
+- PDF-text verified: {pdf_text}
 - Needs manual page review: {manual}
 
 | Section | Review status | Old pages | Selected pages | Reason |
@@ -140,6 +221,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         requested=report["requestedCount"],
         count=len(report["records"]),
         auto=report["statusCounts"].get("auto-verified", 0),
+        pdf_text=report["statusCounts"].get("pdf-text-verified", 0),
         manual=report["statusCounts"].get("needs-manual-page-review", 0),
         rows="\n".join(rows),
     )
@@ -149,13 +231,27 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=100)
+    parser.add_argument(
+        "--sections",
+        nargs="*",
+        help="review explicit section ids instead of a slice of strictUnreviewed",
+    )
     parser.add_argument("--id", default="pdf-extraction-review-2026-07-22-batch-001")
     args = parser.parse_args()
 
     audit = load_json(AUDIT_REPORT)
     manifest = load_json(RAW_MANIFEST)
     manifest_by_section = {record["section"]: record for record in manifest.get("records", [])}
-    strict_items = audit["strictUnreviewed"][args.start : args.start + args.count]
+    if args.sections:
+        strict_by_section = {item["section"]: item for item in audit["strictUnreviewed"]}
+        strict_items = [
+            strict_by_section.get(section, {"section": section, "pdfPages": []})
+            for section in args.sections
+        ]
+        requested_count = len(args.sections)
+    else:
+        strict_items = audit["strictUnreviewed"][args.start : args.start + args.count]
+        requested_count = args.count
     records = [review_record(item, manifest_by_section) for item in strict_items]
     status_counts: dict[str, int] = {}
     for record in records:
@@ -164,9 +260,9 @@ def main() -> None:
         "schema": "chemsema-nomenclature/pdf-extraction-review-batch/1",
         "id": args.id,
         "generatedAt": date.today().isoformat(),
-        "method": "automatic conservative body-heading review against current extractor candidateHeadings",
+        "method": "automatic conservative body-heading review plus embedded-PDF text candidate resolution",
         "start": args.start,
-        "requestedCount": args.count,
+        "requestedCount": requested_count,
         "statusCounts": dict(sorted(status_counts.items())),
         "records": records,
     }

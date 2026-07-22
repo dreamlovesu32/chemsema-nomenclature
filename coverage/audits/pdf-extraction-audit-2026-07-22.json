@@ -9,9 +9,9 @@
     "missing": 0
   },
   "manifestSuspiciousCount": 767,
-  "ruleDocSuspiciousCount": 700,
-  "strictUnreviewedCount": 481,
-  "reviewOverrideCount": 94,
+  "ruleDocSuspiciousCount": 694,
+  "strictUnreviewedCount": 475,
+  "reviewOverrideCount": 100,
   "manifestSuspicious": [
     {
       "section": "P-10",
@@ -56374,70 +56374,6 @@
   ],
   "ruleDocSuspicious": [
     {
-      "section": "P-15.3.3",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        105,
-        106
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-16.9.5",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-id-fallback",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        138
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-21.2.3",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-id-fallback;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        142,
-        143
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-22.2.3",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-id-fallback;context-fallback;selected-longest-of-12",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        436,
-        437
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-22.2.7",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        157,
-        158
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-23.5.2",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-match;context-fallback",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        167
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
       "section": "P-24.1",
       "status": "strict-verified-existing-card",
       "boundaryConfidence": "heading-id-fallback;context-fallback;selected-longest-of-3",
@@ -64274,70 +64210,6 @@
     }
   ],
   "strictUnreviewed": [
-    {
-      "section": "P-15.3.3",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        105,
-        106
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-16.9.5",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-id-fallback",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        138
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-21.2.3",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-id-fallback;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        142,
-        143
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-22.2.3",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-id-fallback;context-fallback;selected-longest-of-12",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        436,
-        437
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-22.2.7",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-match;selected-longest-of-2",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        157,
-        158
-      ],
-      "candidateHeadingCount": 0
-    },
-    {
-      "section": "P-23.5.2",
-      "status": "strict-verified-existing-card",
-      "boundaryConfidence": "heading-match;context-fallback",
-      "extractionReviewStatus": "unknown",
-      "pdfPages": [
-        167
-      ],
-      "candidateHeadingCount": 0
-    },
     {
       "section": "P-24.1",
       "status": "strict-verified-existing-card",

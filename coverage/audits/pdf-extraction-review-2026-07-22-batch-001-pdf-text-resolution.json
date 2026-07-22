@@ -1,0 +1,126 @@
+{
+  "schema": "chemsema-nomenclature/pdf-extraction-review-batch/1",
+  "id": "pdf-extraction-review-2026-07-22-batch-001-pdf-text-resolution",
+  "generatedAt": "2026-07-22",
+  "method": "automatic conservative body-heading review plus embedded-PDF text candidate resolution",
+  "start": 0,
+  "requestedCount": 6,
+  "statusCounts": {
+    "pdf-text-verified": 6
+  },
+  "records": [
+    {
+      "section": "P-15.3.3",
+      "title": "Identical structural units linked by unsymmetrical multiplicative groups",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [],
+      "selectedPages": [
+        105,
+        106
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-15.3.3 Identical units linked by unsymmetrical multiplicative groups P-15.3.3.1 Unsymmetrical central multiplicative substituent groups are allowed if they are formed from a multivalent substituent group to which subsequent groups are att",
+      "selectedCharCount": 1837,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-16.9.5",
+      "title": "Other uses of primes",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [],
+      "selectedPages": [
+        138
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-16.9.5\tPrimes\talso\toccur: (a)\tin\tfusion\tnomenclature,\tto\tidentify\tfirst\tand\thigher\tattached\tcomponents,\tidentical\tattached\tcomponents,\tand\tmultiparent\tnames;\tExamples:\t\t pyrido[1′′,2′′:1′,2′]imidazo[4′,5′:5,6]pyrazino[2,3-b]phenazine\t(PIN",
+      "selectedCharCount": 544,
+      "titleScore": 0,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": [
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-21.2.3",
+      "title": "Heterogenous acyclic parent hydrides",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [],
+      "selectedPages": [
+        142,
+        143
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-21.2.3 Heterogeneous acyclic parent hydrides. There are two types to be considered. P-21.2.3.1 Heterogeneous parent hydrides composed of alternating atoms  P-21.2.3.2 Heterogeneous parent hydrides formed by skeletal replacement (‘a’) nome",
+      "selectedCharCount": 2427,
+      "titleScore": 0,
+      "contextOk": true,
+      "matchedTitleWords": 3,
+      "riskFlags": [
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-22.2.3",
+      "title": "Heteromonocyclic parent hydrides named by skeletal replacement (‘a’) nomenclature",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [],
+      "selectedPages": [
+        153,
+        154,
+        155
+      ],
+      "candidateCount": 12,
+      "selectedHeadingLine": "P-22.2.3 Heteromonocyclic hydrides named by skeletal replacement (‘a’) nomenclature Mancude and saturated heteromonocyclic compounds with up to and including ten ring members are named by the extended Hantzsch-Widman system (see P-22.2.2).",
+      "selectedCharCount": 2876,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-22.2.7",
+      "title": "Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [],
+      "selectedPages": [
+        157,
+        158
+      ],
+      "candidateCount": 2,
+      "selectedHeadingLine": "P-22.2.7 Heteromonocyclic hydrides having heteroatoms with nonstandard bonding numbers. P-22.2.7.1 The λ-convention is used to denote heteroatoms with nonstandard bonding numbers in heteromonocycles (see P-14.1). The symbol λn, where n is t",
+      "selectedCharCount": 1425,
+      "titleScore": 1,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": []
+    },
+    {
+      "section": "P-23.5.2",
+      "title": "The prefixes ‘Si-’ or ‘N-’ preceded by the italic number ‘1’",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [],
+      "selectedPages": [
+        167
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-23.5.2 The prefixes ‘Si-’ or ‘N-’ preceded by the italic number ‘1’ are used when necessary to specify the atom at the bridgehead that is to have the locant ‘1’. Names are identified as (a) and (b) according to the two methods described i",
+      "selectedCharCount": 553,
+      "titleScore": 5,
+      "contextOk": false,
+      "matchedTitleWords": 5,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    }
+  ]
+}
