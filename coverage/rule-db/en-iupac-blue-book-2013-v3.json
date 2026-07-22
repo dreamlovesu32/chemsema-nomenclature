@@ -593,10 +593,10 @@
       "status": "public-tested",
       "sourceSpans": [
         {
-          "page": 394,
+          "page": 509,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:7a22a5e1-p62.2.1-public-rule-locator"
+          "kind": "rule-card-source",
+          "textHash": "sha256:b3e2a419a3deafa937f82c17a648fe57fc4300d5b74db14e3fcc15d660191d4f"
         }
       ],
       "implementationSymbols": [
@@ -604,7 +604,9 @@
         "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional"
       ],
       "dependencies": [
         "P-62.1"
@@ -12529,6 +12531,33 @@
         "negative-boundary",
         "graph-order-invariance",
         "senior-class-boundary",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine.rs",
+      "activates": [
+        "P-62.2.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "heteroatom-attached-primary-amine",
+        "graph-order-invariance",
+        "counts-for-evidence-v2-false"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine.rs",
+      "activates": [
+        "P-62.2.1"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "retained-pin",
         "counts-for-evidence-v2-false"
       ]
     }

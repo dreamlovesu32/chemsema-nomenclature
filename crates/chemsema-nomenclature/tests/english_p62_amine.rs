@@ -12,8 +12,17 @@ fn p62_2_1_primary_alkane_amine_slice_is_bidirectional() {
         "ethanamine",
         "propan-1-amine",
         "propan-2-amine",
+        "2-methylpropan-1-amine",
         "cyclohexanamine",
+        "2-chloroethan-1-amine",
     ] {
+        assert_p62_amine_roundtrip("P-62.2.1", name);
+    }
+}
+
+#[test]
+fn p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional() {
+    for name in ["piperidin-1-amine", "1,1,1-trimethylsilanamine"] {
         assert_p62_amine_roundtrip("P-62.2.1", name);
     }
 }
@@ -47,11 +56,17 @@ fn p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional() {
 fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("ethan-1-amine").is_err());
     assert!(parse_p62_amine("ethylamine").is_err());
+    assert!(parse_p62_amine("methylazane").is_err());
+    assert!(parse_p62_amine("(2-methylpropyl)azane").is_err());
+    assert!(parse_p62_amine("(2-chloroethyl)amine").is_err());
     assert!(parse_p62_amine("dimethylamine").is_err());
     assert!(parse_p62_amine("triethylamine").is_err());
     assert!(parse_p62_amine("methyl(ethyl)azane").is_err());
     assert!(parse_p62_amine("N,N-diethylmethanamine").is_err());
     assert!(parse_p62_amine("benzenamine").is_err());
+    assert!(parse_p62_amine("p-toluidine").is_err());
+    assert!(parse_p62_amine("o-anisidine").is_err());
+    assert!(parse_p62_amine("2,3-xylidine").is_err());
     assert!(parse_p62_amine("2,1-ethanediamine").is_err());
 }
 

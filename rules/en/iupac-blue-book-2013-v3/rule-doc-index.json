@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 251,
+    "draft-from-raw": 250,
     "draft-from-reviewed-source": 41,
-    "public-tested-partial": 3,
+    "public-tested-partial": 4,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11823,7 +11823,7 @@
       "title": "Primary amines",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.2.1.md",
       "pdfPages": [
         509,

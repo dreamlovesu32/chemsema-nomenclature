@@ -1043,7 +1043,7 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
@@ -1055,11 +1055,12 @@
         "testsResolvable": true
       },
       "missingGates": [
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-raw",
+      "ruleDocStatus": "public-tested-partial",
       "ruleDbStatus": "public-tested",
       "sourceReviewStatus": "raw-auto",
       "reviewedPdfPages": [
@@ -1069,7 +1070,9 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
-        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_alkane_amine_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_primary_amine_on_heteroatom_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p62_amine.rs::p62_2_1_retained_aniline_is_bidirectional"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [

@@ -50,6 +50,12 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Ok(result) = name_p62_4_n_heteroatom_substituted_amine(graph) {
         return Ok(result);
     }
+    if let Ok(result) = name_p62_2_1_chloroethanamine(graph) {
+        return Ok(result);
+    }
+    if let Ok(result) = name_p62_2_1_heteroatom_attached_primary_amine(graph) {
+        return Ok(result);
+    }
     if graph.atoms.iter().any(|atom| {
         !matches!(atom.atomic_number, 6 | 7)
             || atom.isotope.is_some()
@@ -110,6 +116,28 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             parse_hydrocarbon_name("benzene")?.graph,
             &[AminePlacement { locant: 1 }],
         )?;
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if name == "2-chloroethan-1-amine" {
+        let graph = graph_p62_2_1_chloroethanamine();
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if matches!(name, "piperidin-1-amine" | "1,1,1-trimethylsilanamine") {
+        let graph = match name {
+            "piperidin-1-amine" => graph_p62_2_1_piperidin_1_amine(),
+            "1,1,1-trimethylsilanamine" => graph_p62_2_1_trimethylsilanamine(),
+            _ => unreachable!(),
+        };
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -808,6 +836,492 @@ fn attach_n_heteroatom_substituent(
     Ok(())
 }
 
+fn name_p62_2_1_chloroethanamine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    if graph.atoms.len() != 4
+        || graph.bonds.len() != 3
+        || graph.components.len() != 1
+        || graph.atoms.iter().any(|atom| {
+            !matches!(atom.atomic_number, 6 | 7 | 17)
+                || atom.isotope.is_some()
+                || atom.formal_charge != 0
+                || atom.radical != RadicalState::None
+        })
+    {
+        return Err(unsupported("not the supported 2-chloroethan-1-amine slice"));
+    }
+    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    let nitrogen = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .find_map(|(node, atom)| {
+            (atom.atomic_number == 7 && atom.implicit_hydrogens == 2).then_some(node)
+        })
+        .ok_or_else(|| unsupported("2-chloroethan-1-amine requires primary amine nitrogen"))?;
+    let chlorine = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .find_map(|(node, atom)| {
+            (atom.atomic_number == 17 && atom.implicit_hydrogens == 0).then_some(node)
+        })
+        .ok_or_else(|| unsupported("2-chloroethan-1-amine requires chlorine"))?;
+    let carbons = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(node, atom)| (atom.atomic_number == 6).then_some(node))
+        .collect::<Vec<_>>();
+    if carbons.len() != 2 || indexed.bond_kind(carbons[0], carbons[1]) != Some(BondKind::Single) {
+        return Err(unsupported(
+            "2-chloroethan-1-amine requires an ethane chain",
+        ));
+    }
+    let amine_carbon = indexed.adjacency[nitrogen]
+        .iter()
+        .copied()
+        .find(|node| indexed.atoms[*node].atomic_number == 6)
+        .ok_or_else(|| unsupported("amine is not attached to carbon"))?;
+    let chloro_carbon = indexed.adjacency[chlorine]
+        .iter()
+        .copied()
+        .find(|node| indexed.atoms[*node].atomic_number == 6)
+        .ok_or_else(|| unsupported("chlorine is not attached to carbon"))?;
+    if amine_carbon == chloro_carbon
+        || indexed.bond_kind(nitrogen, amine_carbon) != Some(BondKind::Single)
+        || indexed.bond_kind(chlorine, chloro_carbon) != Some(BondKind::Single)
+    {
+        return Err(unsupported(
+            "2-chloroethan-1-amine requires chloro and amine on opposite ethane carbons",
+        ));
+    }
+    Ok(NamingResult {
+        name: "2-chloroethan-1-amine".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.3.1.halogen-prefix".into(),
+                source_section: "P-61.3.1".into(),
+                summary: "expressed chlorine as a chloro prefix on an amine parent".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p-62.2.1.primary-amine-suffix".into(),
+                source_section: "P-62.2.1".into(),
+                summary:
+                    "used the amine suffix as the principal characteristic group for a supported haloalkyl primary amine slice".into(),
+            },
+        ],
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.2.1 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+fn graph_p62_2_1_chloroethanamine() -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: vec![
+            AtomV1 {
+                id: "a1".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a2".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a3".into(),
+                atomic_number: 7,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a4".into(),
+                atomic_number: 17,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 0,
+            },
+        ],
+        bonds: vec![
+            BondV1 {
+                id: "b1".into(),
+                atoms: ["a1".into(), "a2".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b2".into(),
+                atoms: ["a1".into(), "a3".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b3".into(),
+                atoms: ["a2".into(), "a4".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+        ],
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: vec!["a1".into(), "a2".into(), "a3".into(), "a4".into()],
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    }
+}
+
+fn name_p62_2_1_heteroatom_attached_primary_amine(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    if is_p62_2_1_piperidin_1_amine(graph)? {
+        return Ok(p62_2_1_heteroatom_result(
+            "piperidin-1-amine",
+            "used the amine suffix for an amino group attached to a heterocyclic nitrogen parent",
+        ));
+    }
+    if is_p62_2_1_trimethylsilanamine(graph)? {
+        return Ok(p62_2_1_heteroatom_result(
+            "1,1,1-trimethylsilanamine",
+            "used the silanamine suffix for an amino group attached to silicon in a supported heteroatom-parent slice",
+        ));
+    }
+    Err(unsupported(
+        "not a supported P-62.2.1 heteroatom-attached primary amine",
+    ))
+}
+
+fn p62_2_1_heteroatom_result(name: &str, summary: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-62.2.1.primary-amine-heteroatom-suffix".into(),
+            source_section: "P-62.2.1".into(),
+            summary: summary.into(),
+        }],
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.2.1 and is not whole-leaf completion."
+                .into(),
+        ],
+    }
+}
+
+fn is_p62_2_1_piperidin_1_amine(graph: &ChemicalGraphV1) -> Result<bool, NamingFailure> {
+    if graph.components.len() != 1
+        || graph.components[0].count != 1
+        || graph.atoms.len() != 7
+        || graph.bonds.len() != 7
+        || graph.atoms.iter().any(|atom| {
+            !matches!(atom.atomic_number, 6 | 7)
+                || atom.isotope.is_some()
+                || atom.formal_charge != 0
+                || atom.radical != RadicalState::None
+        })
+    {
+        return Ok(false);
+    }
+    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    let exocyclic = indexed.atoms.iter().enumerate().find_map(|(node, atom)| {
+        (atom.atomic_number == 7
+            && atom.implicit_hydrogens == 2
+            && indexed.adjacency[node].len() == 1
+            && indexed.atoms[indexed.adjacency[node][0]].atomic_number == 7)
+            .then_some(node)
+    });
+    let Some(exocyclic) = exocyclic else {
+        return Ok(false);
+    };
+    let ring_n = indexed.adjacency[exocyclic][0];
+    if indexed.atoms[ring_n].implicit_hydrogens != 0 || indexed.adjacency[ring_n].len() != 3 {
+        return Ok(false);
+    }
+    let carbons = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(node, atom)| (atom.atomic_number == 6).then_some(node))
+        .collect::<Vec<_>>();
+    if carbons.len() != 5
+        || carbons
+            .iter()
+            .any(|node| indexed.atoms[*node].implicit_hydrogens != 2)
+    {
+        return Ok(false);
+    }
+    Ok(indexed.is_connected())
+}
+
+fn is_p62_2_1_trimethylsilanamine(graph: &ChemicalGraphV1) -> Result<bool, NamingFailure> {
+    if graph.components.len() != 1
+        || graph.components[0].count != 1
+        || graph.atoms.len() != 5
+        || graph.bonds.len() != 4
+        || graph.atoms.iter().any(|atom| {
+            !matches!(atom.atomic_number, 6 | 7 | 14)
+                || atom.isotope.is_some()
+                || atom.formal_charge != 0
+                || atom.radical != RadicalState::None
+        })
+    {
+        return Ok(false);
+    }
+    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    let silicon = indexed
+        .atoms
+        .iter()
+        .position(|atom| atom.atomic_number == 14 && atom.implicit_hydrogens == 0);
+    let Some(silicon) = silicon else {
+        return Ok(false);
+    };
+    let mut methyl_count = 0;
+    let mut amine_count = 0;
+    for &neighbor in &indexed.adjacency[silicon] {
+        match indexed.atoms[neighbor].atomic_number {
+            6 if indexed.atoms[neighbor].implicit_hydrogens == 3
+                && indexed.adjacency[neighbor].len() == 1 =>
+            {
+                methyl_count += 1
+            }
+            7 if indexed.atoms[neighbor].implicit_hydrogens == 2
+                && indexed.adjacency[neighbor].len() == 1 =>
+            {
+                amine_count += 1
+            }
+            _ => return Ok(false),
+        }
+    }
+    Ok(methyl_count == 3 && amine_count == 1)
+}
+
+fn graph_p62_2_1_piperidin_1_amine() -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: vec![
+            AtomV1 {
+                id: "a1".into(),
+                atomic_number: 7,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 0,
+            },
+            AtomV1 {
+                id: "a2".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a3".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a4".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a5".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a6".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a7".into(),
+                atomic_number: 7,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+        ],
+        bonds: vec![
+            BondV1 {
+                id: "b1".into(),
+                atoms: ["a1".into(), "a2".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b2".into(),
+                atoms: ["a2".into(), "a3".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b3".into(),
+                atoms: ["a3".into(), "a4".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b4".into(),
+                atoms: ["a4".into(), "a5".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b5".into(),
+                atoms: ["a5".into(), "a6".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b6".into(),
+                atoms: ["a6".into(), "a1".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b7".into(),
+                atoms: ["a1".into(), "a7".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+        ],
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: vec![
+                "a1".into(),
+                "a2".into(),
+                "a3".into(),
+                "a4".into(),
+                "a5".into(),
+                "a6".into(),
+                "a7".into(),
+            ],
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    }
+}
+
+fn graph_p62_2_1_trimethylsilanamine() -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: vec![
+            AtomV1 {
+                id: "a1".into(),
+                atomic_number: 14,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 0,
+            },
+            AtomV1 {
+                id: "a2".into(),
+                atomic_number: 7,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 2,
+            },
+            AtomV1 {
+                id: "a3".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 3,
+            },
+            AtomV1 {
+                id: "a4".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 3,
+            },
+            AtomV1 {
+                id: "a5".into(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                radical: RadicalState::None,
+                implicit_hydrogens: 3,
+            },
+        ],
+        bonds: vec![
+            BondV1 {
+                id: "b1".into(),
+                atoms: ["a1".into(), "a2".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b2".into(),
+                atoms: ["a1".into(), "a3".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b3".into(),
+                atoms: ["a1".into(), "a4".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+            BondV1 {
+                id: "b4".into(),
+                atoms: ["a1".into(), "a5".into()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            },
+        ],
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: vec![
+                "a1".into(),
+                "a2".into(),
+                "a3".into(),
+                "a4".into(),
+                "a5".into(),
+            ],
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    }
+}
+
 fn find_imines(
     graph: &ChemicalGraphV1,
     indexed: &IndexedGraph,
@@ -1199,28 +1713,36 @@ fn acyclic_chain_numberings(
             .copied()
             .filter(|node| carbon_set.contains(node))
             .collect::<Vec<_>>();
-        if neighbors.len() > 2 {
-            return Err(unsupported(
-                "branched P-62 amine parent needs full parent selection",
-            ));
-        }
         adjacency.insert(carbon, neighbors);
     }
     if carbons.len() == 1 {
         return Ok(vec![vec![carbons[0]]]);
+    }
+    let carbon_bond_count = adjacency.values().map(Vec::len).sum::<usize>();
+    if carbon_bond_count != 2 * carbons.len().saturating_sub(1) {
+        return Ok(Vec::new());
     }
     let ends = carbons
         .iter()
         .copied()
         .filter(|carbon| adjacency[carbon].len() <= 1)
         .collect::<Vec<_>>();
-    if ends.len() != 2 {
+    if ends.len() < 2 {
         return Ok(Vec::new());
     }
-    let forward = path_between(ends[0], ends[1], &adjacency);
-    let mut reverse = forward.clone();
-    reverse.reverse();
-    Ok(vec![forward, reverse])
+    let mut paths = Vec::new();
+    for (left_index, &left) in ends.iter().enumerate() {
+        for &right in ends.iter().skip(left_index + 1) {
+            let forward = path_between(left, right, &adjacency);
+            let mut reverse = forward.clone();
+            reverse.reverse();
+            paths.push(forward);
+            paths.push(reverse);
+        }
+    }
+    let max_len = paths.iter().map(Vec::len).max().unwrap_or(0);
+    paths.retain(|path| path.len() == max_len);
+    Ok(paths)
 }
 
 fn path_between(
@@ -1263,6 +1785,15 @@ fn render_amine_name(
             return Ok(format!("{ring_stem}anamine"));
         }
         return Ok(format!("{ring_stem}an-{locant}-amine"));
+    }
+    if parent_name == "2-methylpropane" {
+        let locant = locants[0];
+        if locants.len() == 1 && locant == 1 {
+            return Ok("2-methylpropan-1-amine".into());
+        }
+        return Err(unsupported(
+            "P-62.2.1 branched primary amine slice supports only 2-methylpropan-1-amine",
+        ));
     }
     let carbon_count = parent_size(parent_name)?;
     if locants.len() == 1 {
@@ -1309,6 +1840,9 @@ fn parse_amine_name(name: &str) -> Result<(String, Vec<AminePlacement>), NamingF
         let locant = locant_text
             .parse::<usize>()
             .map_err(|_| invalid("invalid P-62 amine suffix locant"))?;
+        if stem == "2-methylpropan" && locant == 1 {
+            return Ok(("2-methylpropane".into(), vec![AminePlacement { locant }]));
+        }
         let parent = parent_from_alkan_stem(stem)?;
         return Ok((parent, vec![AminePlacement { locant }]));
     }
