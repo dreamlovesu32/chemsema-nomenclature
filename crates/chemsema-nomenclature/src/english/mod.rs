@@ -11,6 +11,7 @@ mod isotope;
 pub mod large_heterocycles;
 pub mod orthography;
 mod p61_aci_nitro;
+mod p61_fulminate;
 mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;
 mod p61_hetero_nitro;
@@ -52,6 +53,7 @@ pub use isotope::{
 pub use p61_aci_nitro::{
     P6153AciNitroParseResult, name_p61_5_3_aci_nitro, parse_p61_5_3_aci_nitro,
 };
+pub use p61_fulminate::{P6110FulminateParseResult, name_p61_10_fulminate, parse_p61_10_fulminate};
 pub use p61_hetero_halogen::{
     P6132HeteroHalogenParseResult, name_p61_3_2_hetero_halogen, parse_p61_3_2_hetero_halogen,
 };

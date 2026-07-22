@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 244,
+    "draft-from-raw": 243,
     "draft-from-reviewed-source": 37,
-    "public-tested-partial": 14,
+    "public-tested-partial": 15,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11716,12 +11716,12 @@
       "title": "Fulminates and Isofulminates",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.10.md",
       "pdfPages": [
         507
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=4",
+      "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 0,
       "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0,

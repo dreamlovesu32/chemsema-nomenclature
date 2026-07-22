@@ -185,6 +185,11 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     ),
     rule("en.iupac2013.p61.6.heterone", "P-61.6", RuleDirection::Both),
     rule(
+        "en.iupac2013.p61.10.formonitrile-oxide",
+        "P-61.10",
+        RuleDirection::Both,
+    ),
+    rule(
         "en.iupac2013.p61.7.azido-prefix",
         "P-61.7",
         RuleDirection::Both,
