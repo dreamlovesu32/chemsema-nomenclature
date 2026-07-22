@@ -1,5 +1,6 @@
 use chemsema_nomenclature::english::{
-    P6121AcyclicParentSelection, p61_2_1_acyclic_parent_selection,
+    P6121AcyclicParentSelection, P6122CyclicParentSelection, p61_2_1_acyclic_parent_selection,
+    p61_2_2_cyclic_parent_selection,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -54,4 +55,52 @@ fn p61_2_1_representative_structures_are_computable_graphs() {
     let neopentane = parse_smiles("CC(C)(C)C").unwrap();
     let alternate_neopentane = parse_smiles("C(C)(C)(C)C").unwrap();
     assert!(neopentane.is_isomorphic_to(&alternate_neopentane).unwrap());
+}
+
+#[test]
+fn p61_2_2_cyclic_parent_source_examples_are_rule_activated() {
+    for (name, expected) in [
+        (
+            "2-phenylnaphthalene",
+            P6122CyclicParentSelection::RingCountSeniority,
+        ),
+        (
+            "cyclobutylcyclohexane",
+            P6122CyclicParentSelection::RingAtomCountSeniority,
+        ),
+        (
+            "phenylcycloheptane",
+            P6122CyclicParentSelection::RingAtomCountSeniority,
+        ),
+        (
+            "cyclohexylbenzene",
+            P6122CyclicParentSelection::MultipleBondSeniority,
+        ),
+    ] {
+        let (class, decisions) = p61_2_2_cyclic_parent_selection(name).unwrap();
+        assert_eq!(class, expected);
+        assert!(
+            decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.2.2")
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+}
+
+#[test]
+fn p61_2_2_rejects_reversed_cyclic_parent_choices() {
+    for name in [
+        "naphthalen-2-ylbenzene",
+        "cyclohexylcyclobutane",
+        "cycloheptylbenzene",
+        "phenylcyclohexane",
+    ] {
+        let (class, decisions) = p61_2_2_cyclic_parent_selection(name).unwrap();
+        assert_eq!(
+            class,
+            P6122CyclicParentSelection::NonpreferredReversedParent
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
 }

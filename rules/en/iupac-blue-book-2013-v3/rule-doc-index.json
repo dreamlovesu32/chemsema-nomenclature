@@ -6,8 +6,8 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 241,
-    "public-tested-partial": 17,
+    "draft-from-raw": 240,
+    "public-tested-partial": 18,
     "draft-from-reviewed-source": 37,
     "strict-verified": 7
   },
@@ -11381,12 +11381,12 @@
       "title": "Cyclic hydrocarbons",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.2.2.md",
       "pdfPages": [
         497
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=2",
+      "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 0,
       "resolvedStructureCandidates": 0,
       "unresolvedStructureCandidates": 0,

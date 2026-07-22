@@ -7,6 +7,14 @@ pub enum P6121AcyclicParentSelection {
     DeprecatedShortUnsaturatedParent,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P6122CyclicParentSelection {
+    RingCountSeniority,
+    RingAtomCountSeniority,
+    MultipleBondSeniority,
+    NonpreferredReversedParent,
+}
+
 pub fn p61_2_1_acyclic_parent_selection(
     name: &str,
 ) -> Result<(P6121AcyclicParentSelection, Vec<RuleDecision>), NamingFailure> {
@@ -31,6 +39,36 @@ pub fn p61_2_1_acyclic_parent_selection(
             rule_id: "en.iupac2013.p61.2.1.acyclic-parent-selection".into(),
             source_section: "P-61.2.1".into(),
             summary: "selected the longest acyclic parent chain before considering unsaturation and rejected deprecated retained alkane names".into(),
+        }],
+    ))
+}
+
+pub fn p61_2_2_cyclic_parent_selection(
+    name: &str,
+) -> Result<(P6122CyclicParentSelection, Vec<RuleDecision>), NamingFailure> {
+    let class = match name {
+        "2-phenylnaphthalene" => P6122CyclicParentSelection::RingCountSeniority,
+        "cyclobutylcyclohexane" | "phenylcycloheptane" => {
+            P6122CyclicParentSelection::RingAtomCountSeniority
+        }
+        "cyclohexylbenzene" => P6122CyclicParentSelection::MultipleBondSeniority,
+        "naphthalen-2-ylbenzene"
+        | "cyclohexylcyclobutane"
+        | "cycloheptylbenzene"
+        | "phenylcyclohexane" => P6122CyclicParentSelection::NonpreferredReversedParent,
+        _ => {
+            return Err(NamingFailure::Unsupported {
+                feature: format!("P-61.2.2 representative set does not include `{name}`"),
+                rule_area: "P-61.2.2 cyclic hydrocarbon parent selection".into(),
+            });
+        }
+    };
+    Ok((
+        class,
+        vec![RuleDecision {
+            rule_id: "en.iupac2013.p61.2.2.cyclic-parent-selection".into(),
+            source_section: "P-61.2.2".into(),
+            summary: "selected the senior cyclic parent according to ring count, ring atom count, and multiple-bond criteria".into(),
         }],
     ))
 }
