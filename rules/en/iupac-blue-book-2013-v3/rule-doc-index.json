@@ -5,9 +5,9 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "draft-from-raw": 233,
+    "draft-from-raw": 232,
     "draft-from-reviewed-source": 35,
-    "public-tested-partial": 27,
+    "public-tested-partial": 28,
     "strict-verified": 7,
     "strict-verified-existing-card": 796
   },
@@ -11974,17 +11974,17 @@
       "title": "Substitutive names for imines",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.3.1.md",
       "pdfPages": [
         519,
         520,
         521
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 10,
+      "resolvedStructureCandidates": 4,
+      "unresolvedStructureCandidates": 6,
       "rawExtractedPdfPages": [
         519,
         520,

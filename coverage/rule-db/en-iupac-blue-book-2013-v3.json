@@ -907,6 +907,18 @@
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:802b515393e018888decb4866b531b1e571d1f67e46831a063518ae85f855da2"
+        },
+        {
+          "page": 520,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:802b515393e018888decb4866b531b1e571d1f67e46831a063518ae85f855da2"
+        },
+        {
+          "page": 521,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:802b515393e018888decb4866b531b1e571d1f67e46831a063518ae85f855da2"
         }
       ],
       "implementationSymbols": [
