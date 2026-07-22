@@ -14,6 +14,7 @@ mod p61_aci_nitro;
 mod p61_hetero_halogen;
 mod p61_hetero_isocyanato;
 mod p61_hetero_nitro;
+mod p61_heterone;
 mod p61_prefix;
 mod p62_amine;
 mod p63_chalcogen;
@@ -60,6 +61,7 @@ pub use p61_hetero_isocyanato::{
 pub use p61_hetero_nitro::{
     P6152HeteroNitroParseResult, name_p61_5_2_hetero_nitro, parse_p61_5_2_hetero_nitro,
 };
+pub use p61_heterone::{P616HeteroneParseResult, name_p61_6_heterone, parse_p61_6_heterone};
 pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,
 };

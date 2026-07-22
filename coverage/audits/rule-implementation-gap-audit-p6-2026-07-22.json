@@ -692,9 +692,9 @@
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": true,
+        "ruleDocTrustedStatus": false,
         "ruleDbPresent": true,
-        "ruleDbHasImplementationSymbols": false,
+        "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
@@ -704,13 +704,13 @@
         "testsResolvable": true
       },
       "missingGates": [
-        "ruleDbHasImplementationSymbols",
+        "ruleDocTrustedStatus",
         "evidenceV2Present",
         "evidenceWholeLeaf",
         "evidenceBothDirections"
       ],
-      "ruleDocStatus": "draft-from-reviewed-source",
-      "ruleDbStatus": "researched",
+      "ruleDocStatus": "public-tested-partial",
+      "ruleDbStatus": "public-tested-partial",
       "sourceReviewStatus": "auto-verified",
       "reviewedPdfPages": [
         505,
@@ -718,6 +718,9 @@
       ],
       "evidenceRecordFile": null,
       "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_phenyl_lambda5_phosphanedione_source_example_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_rejects_obsolete_or_unsupported_heterone_names",
+        "crates/chemsema-nomenclature/tests/english_p61_heterone.rs::p61_6_structure_to_name_is_storage_order_invariant",
         "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_6_heterone_gap_is_publicly_rejected"
       ],
       "missingTestSymbols": [],
