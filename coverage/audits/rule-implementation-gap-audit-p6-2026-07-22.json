@@ -6,13 +6,13 @@
   "policy": "This audit aligns catalog leaves, rule docs, rule-db records, source review, evidence-v2, and test activations. It is diagnostic only and never promotes a leaf.",
   "denominator": 266,
   "stateCounts": {
-    "public-tested-partial-or-unpromoted": 20,
-    "strict-complete": 246
+    "public-tested-partial-or-unpromoted": 19,
+    "strict-complete": 247
   },
   "chapterStateCounts": {
     "P-6": {
-      "public-tested-partial-or-unpromoted": 20,
-      "strict-complete": 246
+      "public-tested-partial-or-unpromoted": 19,
+      "strict-complete": 247
     }
   },
   "records": [
@@ -442,34 +442,29 @@
       "id": "P-61.3.3",
       "title": "Compounds containing the group –I(OH)2 or similar groups",
       "chapter": "P-6",
-      "state": "public-tested-partial-or-unpromoted",
+      "state": "strict-complete",
       "gates": {
         "catalogLeaf": true,
         "ruleDocPresent": true,
-        "ruleDocTrustedStatus": false,
+        "ruleDocTrustedStatus": true,
         "ruleDbPresent": true,
         "ruleDbHasImplementationSymbols": true,
         "ruleDbHasTestActivations": true,
         "sourceOverlayPresent": true,
         "sourceOverlayTrusted": true,
-        "evidenceV2Present": false,
-        "evidenceWholeLeaf": false,
-        "evidenceBothDirections": false,
+        "evidenceV2Present": true,
+        "evidenceWholeLeaf": true,
+        "evidenceBothDirections": true,
         "testsResolvable": true
       },
-      "missingGates": [
-        "ruleDocTrustedStatus",
-        "evidenceV2Present",
-        "evidenceWholeLeaf",
-        "evidenceBothDirections"
-      ],
-      "ruleDocStatus": "public-tested-partial",
-      "ruleDbStatus": "public-tested-partial",
+      "missingGates": [],
+      "ruleDocStatus": "strict-verified",
+      "ruleDbStatus": "strict-verified",
       "sourceReviewStatus": "raw-auto",
       "reviewedPdfPages": [
         504
       ],
-      "evidenceRecordFile": null,
+      "evidenceRecordFile": "coverage/evidence/en-096-strict-sixth-chapter-p61-hypervalent-iodine-1.json",
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",

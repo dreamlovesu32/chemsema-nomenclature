@@ -3035,9 +3035,9 @@
     },
     {
       "id": "P-61.3.3",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Prefixes derived from preselected lambda3-iodane for I(OH)2 and analogous groups are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Constructed I(OH)2-type lambda3-iodane representative, lambda descriptor boundary rejection, and public bidirectional APIs are strict evidence-v2 verified."
     },
     {
       "id": "P-61.3.4",

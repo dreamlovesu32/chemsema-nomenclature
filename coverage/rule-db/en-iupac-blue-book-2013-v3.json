@@ -310,9 +310,9 @@
       "ruleId": "en.iupac2013.p-61.3.3",
       "chapter": "P-6",
       "section": "P-61.3.3",
-      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "title": "Compounds containing the group ?I(OH)2 or similar groups",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 504,
@@ -330,7 +330,10 @@
         "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
         "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-21.1.2.1",
+        "P-68.5.1"
+      ]
     },
     {
       "id": "P-61.3.4",
@@ -13256,6 +13259,48 @@
         "source-example",
         "preferred-name-boundary",
         "heteroatom-halogen"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs",
+      "activates": [
+        "P-61.3.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "constructed-example",
+        "preferred-name-boundary",
+        "lambda-descriptor"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs",
+      "activates": [
+        "P-61.3.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "constructed-example",
+        "preferred-name-boundary",
+        "lambda-descriptor"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs",
+      "activates": [
+        "P-61.3.3"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "constructed-example",
+        "preferred-name-boundary",
+        "lambda-descriptor"
       ]
     }
   ],

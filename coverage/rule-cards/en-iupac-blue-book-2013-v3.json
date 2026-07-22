@@ -12679,6 +12679,36 @@
           "textHash": "sha256:fd9f3fdd1dd56c21262b1fef46981f0e482ad69f9d6d37bcaf6ef76c8370b188"
         }
       ]
+    },
+    {
+      "id": "en.iupac2013.p-61.3.3",
+      "section": "P-61.3.3",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Use the preselected ?3-iodane route for I(OH)2-type hypervalent iodine groups; reject ordinary nonlambda iodine-prefix alternatives.",
+      "summaryZh": "I(OH)? ?????????? ?3-iodane ?????? ? iodine-prefix ??????????",
+      "priorityNotes": "Preselected lambda3-iodane route rather than ordinary halo-prefix nomenclature.",
+      "conflictNotes": "No internal conflict recorded. Source has no molecule example, so strict evidence uses a constructed representative.",
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::parse_p61_3_3_hypervalent_iodine",
+        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::name_p61_3_3_hypervalent_iodine"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant"
+      ],
+      "sourceSpans": [
+        {
+          "page": 504,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:26f02bc2f63192ecc84e60f9cb9766041b2fa33d89bfdd527dd8d67927e300d5"
+        }
+      ]
     }
   ]
 }

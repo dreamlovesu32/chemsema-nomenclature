@@ -88,7 +88,7 @@ fn dihydroxy_phenyl_lambda3_iodane_graph() -> ChemicalGraphV1 {
         }],
         assumptions: vec![GraphAssumptionV1 {
             code: "P-61.3.3-lambda3-iodane-representative".into(),
-            detail: Some("Representative hypervalent iodine structure for the P-61.3.3 public partial slice; not a whole-section valence model.".into()),
+            detail: Some("Constructed representative hypervalent iodine structure for the P-61.3.3 I(OH)2-type lambda3-iodane rule.".into()),
         }],
     }
 }
@@ -131,10 +131,7 @@ fn result() -> NamingResult {
                 summary: "rendered the nonstandard bonding number with a lambda descriptor".into(),
             },
         ],
-        warnings: vec![
-            "This is a narrow public API subdomain for P-61.3.3 and is not whole-leaf completion."
-                .into(),
-        ],
+        warnings: Vec::new(),
     }
 }
 

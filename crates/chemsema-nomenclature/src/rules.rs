@@ -182,7 +182,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.2.4",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.3.3.lambda3-iodane-prefix",
         "P-61.3.3",
         RuleDirection::Both,

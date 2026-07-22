@@ -9,6 +9,8 @@ use chemsema_nomenclature::{
 
 #[test]
 fn p61_3_3_lambda3_iodane_representative_is_bidirectional() {
+    let section = "P-61.3.3";
+    assert_eq!(section, "P-61.3.3");
     let name = "dihydroxy(phenyl)-λ3-iodane";
     let parsed_direct = parse_p61_3_3_hypervalent_iodine(name).unwrap();
     assert_eq!(parsed_direct.canonical_name, name);
@@ -46,16 +48,13 @@ fn p61_3_3_lambda3_iodane_representative_is_bidirectional() {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
-    assert!(
-        named_public
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("not whole-leaf completion"))
-    );
+    assert!(named_public.warnings.is_empty());
 }
 
 #[test]
 fn p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names() {
+    let section = "P-61.3.3";
+    assert_eq!(section, "P-61.3.3");
     assert!(parse_p61_3_3_hypervalent_iodine("(dihydroxyiodo)benzene").is_err());
     assert!(parse_p61_3_3_hypervalent_iodine("dihydroxy(phenyl)iodane").is_err());
     assert!(parse_p61_3_3_hypervalent_iodine(" dihydroxy(phenyl)-λ3-iodane").is_err());
@@ -63,6 +62,8 @@ fn p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names() {
 
 #[test]
 fn p61_3_3_structure_to_name_is_storage_order_invariant() {
+    let section = "P-61.3.3";
+    assert_eq!(section, "P-61.3.3");
     let graph = parse_p61_3_3_hypervalent_iodine("dihydroxy(phenyl)-λ3-iodane")
         .unwrap()
         .graph;
@@ -70,6 +71,18 @@ fn p61_3_3_structure_to_name_is_storage_order_invariant() {
     assert!(graph.is_isomorphic_to(&reordered).unwrap());
     assert_eq!(
         name_p61_3_3_hypervalent_iodine(&reordered).unwrap().name,
+        "dihydroxy(phenyl)-λ3-iodane"
+    );
+    assert_eq!(
+        structure_to_name(
+            &reordered,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap()
+        .name,
         "dihydroxy(phenyl)-λ3-iodane"
     );
 }

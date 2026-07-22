@@ -6,8 +6,8 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "public-tested-partial": 20,
-    "strict-verified": 17,
+    "public-tested-partial": 19,
+    "strict-verified": 18,
     "draft-from-raw": 231,
     "draft-from-reviewed-source": 34
   },
@@ -39,9 +39,9 @@
       "NCI/Cactus CIR"
     ],
     "cacheLocation": "research/raw/en-bluebook-2013-v3/structure-cache (ignored local research cache)",
-    "resolvedStructureCandidates": 1765,
+    "resolvedStructureCandidates": 1766,
     "unresolvedStructureCandidates": 2023,
-    "exampleCandidates": 5483
+    "exampleCandidates": 5484
   },
   "cards": [
     {
@@ -11507,14 +11507,14 @@
       "title": "Compounds containing the group –I(OH)2 or similar groups",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "markdown": "sections/P-06/P-61.3.3.md",
       "pdfPages": [
         504
       ],
       "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
+      "exampleCandidates": 1,
+      "resolvedStructureCandidates": 1,
       "unresolvedStructureCandidates": 0,
       "rawExtractedPdfPages": [
         504

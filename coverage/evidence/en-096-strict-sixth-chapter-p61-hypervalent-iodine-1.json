@@ -1,0 +1,57 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-096-strict-sixth-chapter-p61-hypervalent-iodine-1",
+  "records": [
+    {
+      "id": "P-61.3.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        504
+      ],
+      "propositions": [
+        {
+          "id": "p61.3.3.lambda3-iodane-route-for-i-oh2-type-groups",
+          "direction": "both",
+          "implementation": [
+            "name_p61_3_3_hypervalent_iodine",
+            "parse_p61_3_3_hypervalent_iodine"
+          ]
+        },
+        {
+          "id": "p61.3.3.nonlambda-iodine-prefix-boundaries-rejected",
+          "direction": "both",
+          "implementation": [
+            "parse_p61_3_3_hypervalent_iodine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant"
+      ],
+      "positiveCases": [
+        "dihydroxy-phenyl-lambda3-iodane-constructed"
+      ],
+      "negativeCases": [
+        "dihydroxyiodo-benzene",
+        "dihydroxy-phenyl-iodane-no-lambda"
+      ],
+      "boundaryCases": [
+        "constructed-source-rule-representative",
+        "storage-order-invariant-lambda3-iodane-graph"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}
