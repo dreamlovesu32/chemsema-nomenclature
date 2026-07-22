@@ -237,7 +237,7 @@
       "section": "P-61.3.3",
       "title": "Compounds containing the group –I(OH)2 or similar groups",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 504,
@@ -246,9 +246,14 @@
           "textHash": "sha256:26f02bc2f63192ecc84e60f9cb9766041b2fa33d89bfdd527dd8d67927e300d5"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::parse_p61_3_3_hypervalent_iodine",
+        "crates/chemsema-nomenclature/src/english/p61_hypervalent_iodine.rs::name_p61_3_3_hypervalent_iodine"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_3_3_hypervalent_iodine_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_lambda3_iodane_representative_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_rejects_noncanonical_or_unsupported_hypervalent_iodine_names",
+        "crates/chemsema-nomenclature/tests/english_p61_hypervalent_iodine.rs::p61_3_3_structure_to_name_is_storage_order_invariant"
       ],
       "dependencies": []
     },
