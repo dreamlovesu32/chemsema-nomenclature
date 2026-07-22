@@ -271,13 +271,13 @@
       "section": "P-61.4",
       "title": "Diazo Compounds",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
-          "page": 18,
+          "page": 504,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:aba537ab8cda2ae993516bbf12976baacbb8fd619b80c20f416fb5e7fa5649a9"
+          "kind": "rule-card-source",
+          "textHash": "sha256:8f8cefa4b70c5181c60bd503d6569f9a5a23e11058baa07b0985604f5c7144e2"
         }
       ],
       "implementationSymbols": [
@@ -296,13 +296,19 @@
       "section": "P-61.5.1",
       "title": "Nitro and nitroso compounds",
       "ruleKind": "executable",
-      "status": "public-tested",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
-          "page": 18,
+          "page": 504,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:632e96f0f87133f96ba845fe36ac1d6751b75d46b4475e57ef848b7db062d7d4"
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
+        },
+        {
+          "page": 505,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:fa61b8c8b25f900fa4036c8cf705c62a432d0cb004bc010720f926a680618f22"
         }
       ],
       "implementationSymbols": [
