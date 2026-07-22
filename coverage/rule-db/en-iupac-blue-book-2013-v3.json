@@ -1004,18 +1004,26 @@
       "section": "P-63.2.3",
       "title": "Retained names of ethers",
       "ruleKind": "table",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
-          "page": 534,
+          "page": 535,
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:54556c96e1e015acaf16cfb736281416707edf62ef493e05ff67c6e1c2ebc788"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_2_3_retained_ether_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_2_3_retained_ether"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_3_retained_ether_anisole_is_preferred_without_substitution"
+      ],
+      "dependencies": [
+        "P-63.2.1",
+        "P-63.2.4"
+      ]
     },
     {
       "id": "P-63.2.4",
@@ -12006,6 +12014,19 @@
         "public-name-to-structure",
         "methodology-trace",
         "negative-boundary",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_3_retained_ether_anisole_is_preferred_without_substitution",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.2.3"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "retained-name-priority",
         "evidence-v2"
       ]
     }

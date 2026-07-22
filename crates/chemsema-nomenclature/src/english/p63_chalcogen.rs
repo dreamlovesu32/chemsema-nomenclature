@@ -160,6 +160,48 @@ pub fn parse_p63_1_5_chalcogenol_analogue_name(
     })
 }
 
+pub fn name_p63_2_3_retained_ether(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    let candidate =
+        graph_p63_2_3_anisole().map_err(|message| NamingFailure::InvalidInput { message })?;
+    if !candidate
+        .is_isomorphic_to(graph)
+        .map_err(|message| NamingFailure::InvalidInput {
+            message: format!("P-63.2.3 anisole graph comparison failed: {message}"),
+        })?
+    {
+        return Err(NamingFailure::Unsupported {
+            feature: "graph is not the retained ether anisole".into(),
+            rule_area: "P-63.2.3 retained names of ethers".into(),
+        });
+    }
+    Ok(NamingResult {
+        name: "anisole".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: p63_2_3_decisions(),
+        warnings: Vec::new(),
+    })
+}
+
+pub fn parse_p63_2_3_retained_ether_name(
+    name: &str,
+) -> Result<P63ChalcogenParseResult, NamingFailure> {
+    if name != "anisole" {
+        return Err(NamingFailure::InvalidInput {
+            message:
+                "P-63.2.3 retains anisole only; substituted anisoles and functional-class ether names are not preferred forms"
+                    .into(),
+        });
+    }
+    Ok(P63ChalcogenParseResult {
+        graph: graph_p63_2_3_anisole()
+            .map_err(|message| NamingFailure::InvalidInput { message })?,
+        canonical_name: "anisole".into(),
+        decisions: p63_2_3_decisions(),
+    })
+}
+
 pub fn name_p63_2_4_systematic_ether(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
@@ -849,6 +891,36 @@ fn graph_p63_1_5(candidate: P63_1_5Candidate) -> Result<ChemicalGraphV1, String>
     atoms.push(atom("e1", p63_1_5_atomic_number(candidate.chalcogen), 0, 1));
     component_atoms.push("e1".into());
     bonds.push(bond("b_e1", &carbon, "e1", BondKind::Single));
+    graph(atoms, bonds, vec![component_atoms])
+}
+
+fn graph_p63_2_3_anisole() -> Result<ChemicalGraphV1, String> {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut component_atoms = Vec::new();
+    for index in 1..=6 {
+        let id = format!("c{index}");
+        atoms.push(atom(&id, 6, 0, if index == 1 { 0 } else { 1 }));
+        component_atoms.push(id);
+    }
+    for index in 1..=6 {
+        bonds.push(bond(
+            &format!("b_ring_{index}"),
+            &format!("c{index}"),
+            &format!("c{}", if index == 6 { 1 } else { index + 1 }),
+            if index % 2 == 1 {
+                BondKind::Double
+            } else {
+                BondKind::Single
+            },
+        ));
+    }
+    atoms.push(atom("o1", 8, 0, 0));
+    atoms.push(atom("m1", 6, 0, 3));
+    component_atoms.push("o1".into());
+    component_atoms.push("m1".into());
+    bonds.push(bond("b_c1_o1", "c1", "o1", BondKind::Single));
+    bonds.push(bond("b_o1_m1", "o1", "m1", BondKind::Single));
     graph(atoms, bonds, vec![component_atoms])
 }
 
@@ -1992,6 +2064,19 @@ fn p63_2_4_decisions() -> Vec<RuleDecision> {
             rule_id: "en.iupac2013.p-63.2.4".into(),
             source_section: "P-63.2.4".into(),
             summary: "formed a neutral acyclic systematic ether name using an alkoxy prefix on the alkane parent".into(),
+        },
+    ]
+}
+
+fn p63_2_3_decisions() -> Vec<RuleDecision> {
+    vec![
+        p63_2_1_decision(
+            "recognized anisole as the retained ether name admitted by P-63.2 methodology",
+        ),
+        RuleDecision {
+            rule_id: "en.iupac2013.p-63.2.3".into(),
+            source_section: "P-63.2.3".into(),
+            summary: "accepted anisole as the only retained ether name that is also preferred, without allowing substituted anisole preferred-name forms".into(),
         },
     ]
 }

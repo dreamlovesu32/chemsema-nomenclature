@@ -1,0 +1,47 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-080-strict-sixth-chapter-p63-retained-ether-1",
+  "records": [
+    {
+      "id": "P-63.2.3",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [18, 19],
+      "propositions": [
+        {
+          "id": "p_63_2_3.retained-anisole-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_2_3_retained_ether_name",
+            "name_p63_2_3_retained_ether"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_2_3_retained_ether_name",
+        "name_p63_2_3_retained_ether",
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_2_3_retained_ether_anisole_is_preferred_without_substitution"
+      ],
+      "positiveCases": [
+        "p-63.2.3-anisole-retained-preferred-roundtrip"
+      ],
+      "negativeCases": [
+        "p-63.2.3-methoxybenzene-systematic-alternative-rejected",
+        "p-63.2.3-methyl-phenyl-ether-functional-class-rejected"
+      ],
+      "boundaryCases": [
+        "p-63.2.3-substituted-anisole-not-pin"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

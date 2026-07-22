@@ -6,8 +6,9 @@ use chemsema_nomenclature::english::{
     name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
     name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
     name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt, p63_2_1_decision,
-    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_4_systematic_ether_name,
-    parse_p63_2_5_chalcogen_ether_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
+    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_2_3_retained_ether_name,
+    parse_p63_2_4_systematic_ether_name, parse_p63_2_5_chalcogen_ether_analogue_name,
+    parse_p63_3_chalcogen_peroxide_analogue_name,
     parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
     parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
     parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
@@ -122,6 +123,26 @@ fn evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families() 
         parse_p63_2_4_systematic_ether_name("ethyl methyl ether").is_err(),
         "functional-class ether synonyms do not satisfy the strict systematic-name parser"
     );
+}
+
+#[test]
+fn evidence_v2_p_63_2_3_retained_ether_anisole_is_preferred_without_substitution() {
+    let section = "P-63.2.3";
+    let parsed = parse_p63_2_3_retained_ether_name("anisole").unwrap();
+    assert!(
+        parsed
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == section)
+    );
+    assert_eq!(
+        chemsema_nomenclature::english::name_p63_2_3_retained_ether(&parsed.graph)
+            .unwrap()
+            .name,
+        "anisole"
+    );
+    assert_public_roundtrip_cites(section, "anisole");
+    assert_public_roundtrip_cites("P-63.2.1", "anisole");
 }
 
 #[test]
@@ -451,6 +472,30 @@ fn p63_2_4_rejects_noncanonical_and_adjacent_ether_boundaries() {
         parse_p63_2_4_systematic_ether_name("methyl ethyl peroxide").is_err(),
         "R-O-O-R compounds belong to P-63.3, not P-63.2.4"
     );
+}
+
+#[test]
+fn p63_2_3_rejects_substituted_anisole_and_nonretained_ether_boundaries() {
+    for name in [
+        "methoxybenzene",
+        "methyl phenyl ether",
+        "4-chloroanisole",
+        "2-methoxyanisole",
+    ] {
+        assert!(
+            parse_p63_2_3_retained_ether_name(name).is_err(),
+            "{name} must not be accepted as a preferred P-63.2.3 retained ether"
+        );
+        assert!(
+            name_to_structure(&NameInput {
+                name: name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            })
+            .is_err(),
+            "{name} is outside the supported preferred retained anisole domain"
+        );
+    }
 }
 
 #[test]

@@ -6754,15 +6754,15 @@
     {
       "id": "en.p63.2.3",
       "section": "P-63.2.3",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Model P-63.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
-      "summaryZh": "P-63.2.3 ??????????????????????? ?? strict ????? whole-leaf public API ???",
-      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
-      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
+      "summaryEn": "Anisole is implemented as the only retained ether name that is also a preferred IUPAC name; substituted anisole preferred-name forms and functional-class alternatives are rejected.",
+      "summaryZh": "P-63.2.3 已实现 anisole 作为唯一同时保留且可作 PIN 的醚名；取代 anisole preferred 形式和 functional-class 替代名均被拒绝。",
+      "priorityNotes": "Retained anisole is tried before systematic ether construction; methoxybenzene and methyl phenyl ether are nonpreferred comparison forms, and substituted anisoles are not accepted as preferred names.",
+      "conflictNotes": "Strict record resolves classifier-only overclaim by constructing the anisole graph, parsing the retained name, and testing substituted/nonretained rejection boundaries."
     },
     {
       "id": "en.iupac2013.p-63.2.5",
