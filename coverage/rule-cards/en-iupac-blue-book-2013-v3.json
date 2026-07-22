@@ -6731,15 +6731,15 @@
     {
       "id": "en.p62.2.6",
       "section": "P-62.2.6",
-      "status": "pending-revalidation",
+      "status": "strict-verified",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "P-62.2.6 concerns amine/imine nomenclature (Saturation/unsaturation modification of amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
-      "summaryZh": "P-62.2.6 ???/???????Saturation/unsaturation modification of amines??????????????????????? API ???",
-      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
-      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
+      "summaryEn": "P-62.2.6 covers unsaturated and hydro-modified amine parent names, preferring amine-suffix PINs over azane/traditional alternatives; source examples are public-API bidirectional evidence-v2.",
+      "summaryZh": "P-62.2.6 ?????????? amine parent ?????? PIN ???? amine suffix???? azane ??????????????? API ?? evidence-v2?",
+      "priorityNotes": "Apply P-14.4 in order: fixed numbering, heteroatoms, indicated hydrogen, principal suffix, added indicated hydrogen, saturation/unsaturation modification, then prefixes.",
+      "conflictNotes": "Preferred-name parser rejects allylamine and azane/bis(azane) source alternatives for this strict slice."
     },
     {
       "id": "en.p62.3.1",

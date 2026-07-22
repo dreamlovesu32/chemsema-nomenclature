@@ -307,6 +307,101 @@ fn p62_2_6_source_examples_activate_unsaturation_modification() {
 }
 
 #[test]
+fn p62_2_6_source_examples_are_public_bidirectional() {
+    for name in [
+        "prop-2-en-1-amine",
+        "1,2,3,4-tetrahydronaphthalen-1-amine",
+        "5,6,7,8-tetrahydronaphthalen-2-amine",
+        "naphthalen-4a(2H)-amine",
+        "naphthalene-2,4a(2H)-diamine",
+    ] {
+        assert_p62_2_6_roundtrip(name);
+    }
+}
+
+#[test]
+fn p62_2_6_rejects_source_alternatives_in_public_api() {
+    for name in [
+        "(prop-2-en-1-yl)azane",
+        "allylamine",
+        "(1,2,3,4-tetrahydronaphthalen-1-yl)azane",
+        "(1,2,3,4-tetrahydronaphthalen-1-yl)amine",
+        "(5,6,7,8-tetrahydronaphthalen-2-yl)azane",
+        "(5,6,7,8-tetrahydronaphthalen-2-yl)amine",
+        "(naphthalen-4a(2H)-yl)azane",
+        "(naphthalen-4a(2H)-yl)amine",
+        "2,4a-dihydronaphthalene-2,4a-bis(azane)",
+        "2,4a-dihydronaphthalene-2,4a-diamine",
+        "naphthalene-2,4a(2H)-bis(azane)",
+    ] {
+        assert!(parse_p62_amine(name).is_err());
+    }
+}
+
+#[test]
+fn p62_2_6_strict_evidence_v2_exercises_public_and_domain_symbols() {
+    for name in [
+        "prop-2-en-1-amine",
+        "1,2,3,4-tetrahydronaphthalen-1-amine",
+        "5,6,7,8-tetrahydronaphthalen-2-amine",
+        "naphthalen-4a(2H)-amine",
+        "naphthalene-2,4a(2H)-diamine",
+    ] {
+        let (class, decisions) = p62_2_6_amine_unsaturation_modification(name).unwrap();
+        assert_eq!(
+            class,
+            P6226AmineUnsaturationModification::PreferredUnsaturatedOrHydroParentAmine
+        );
+        validate_decision_trace(&decisions).unwrap();
+
+        let parsed_direct = parse_p62_amine(name).unwrap();
+        let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+        assert_eq!(named_direct.name, name);
+        assert!(
+            named_direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-62.2.6")
+        );
+
+        let parsed_public = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert!(
+            parsed_public
+                .graph
+                .is_isomorphic_to(&parsed_direct.graph)
+                .unwrap()
+        );
+
+        let named_public = structure_to_name(
+            &parsed_public.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named_public.name, name);
+
+        let reordered = reversed_storage_order(parsed_direct.graph.clone());
+        assert!(reordered.is_isomorphic_to(&parsed_direct.graph).unwrap());
+        assert_eq!(name_p62_amine(&reordered).unwrap().name, name);
+    }
+
+    for name in [
+        "(prop-2-en-1-yl)azane",
+        "allylamine",
+        "2,4a-dihydronaphthalene-2,4a-diamine",
+    ] {
+        assert!(parse_p62_amine(name).is_err());
+    }
+}
+
+#[test]
 fn p62_6_2_source_examples_activate_indefinite_salt_adducts() {
     for (name, expected) in [
         (
@@ -342,6 +437,43 @@ fn assert_p62_2_5_roundtrip(name: &str) {
             .decisions
             .iter()
             .any(|decision| decision.source_section == "P-62.2.5")
+    );
+    validate_decision_trace(&named_direct.decisions).unwrap();
+
+    let parsed_public = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(
+        parsed_public
+            .graph
+            .is_isomorphic_to(&parsed_direct.graph)
+            .unwrap()
+    );
+
+    let named_public = structure_to_name(
+        &parsed_public.graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(named_public.name, name);
+}
+
+fn assert_p62_2_6_roundtrip(name: &str) {
+    let parsed_direct = parse_p62_amine(name).unwrap();
+    assert_eq!(parsed_direct.canonical_name, name);
+    let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+    assert_eq!(named_direct.name, name);
+    assert!(
+        named_direct
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-62.2.6")
     );
     validate_decision_trace(&named_direct.decisions).unwrap();
 

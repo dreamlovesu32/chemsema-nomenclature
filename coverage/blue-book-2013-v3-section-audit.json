@@ -40,7 +40,7 @@
   "historicalInventory": {
     "implementationOverlay": "blue-book-2013-v3-implementation.json",
     "legacyCompletedClaims": 962,
-    "pendingRevalidationClaims": 8,
+    "pendingRevalidationClaims": 7,
     "policy": "Historical verified/not-applicable pairs are inventory only until promoted to evidence-v2 and registered here."
   },
   "knownConflicts": [],
@@ -7594,18 +7594,19 @@
     },
     {
       "id": "P-62.2.6",
-      "auditStatus": "pending-revalidation",
+      "auditStatus": "strict-verified",
       "language": "en",
       "sourcePdfPages": [
-        395
+        518,
+        519
       ],
-      "evidenceRecord": "downgraded-from-en-033-public-api-p60-p63-twenty",
+      "evidenceRecord": "P-62.2.6",
       "ruleCardIds": [
         "en.p62.2.6"
       ],
-      "conflictStatus": "overclaimed-evidence-downgraded",
-      "priorityProfile": "p62-nitrogen-functional-revalidation-required",
-      "downgradeReason": "Previous evidence-v2 record and rule card modeled P-62 as chalcogen-functional rules instead of amine/imine rules; removed from strict coverage pending real public API evidence."
+      "conflictStatus": "source-alternatives-rejected",
+      "priorityProfile": "p14-4-amine-unsaturation-modification",
+      "notes": "Strict public API evidence covers source PINs, rejects source azane/traditional alternatives, and calls the domain classifier plus parser/namer symbols."
     },
     {
       "id": "P-62.3.1",

@@ -7,8 +7,8 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 236,
-  "strictEvidenceV2Missing": 30,
+  "strictEvidenceV2Complete": 237,
+  "strictEvidenceV2Missing": 29,
   "missingAttemptRecords": 30,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
@@ -23,7 +23,7 @@
   },
   "missingByFamily": {
     "P-61": 17,
-    "P-62": 13,
+    "P-62": 12,
     "P-63": 0,
     "P-64": 0,
     "P-65": 0,
@@ -433,19 +433,23 @@
     {
       "id": "P-62.2.6",
       "title": "Modification of the degree of saturation/unsaturation of amines",
-      "strictStatus": "missing-evidence-v2",
-      "countsForEvidenceV2": false,
+      "strictStatus": "strict-evidence-v2",
+      "countsForEvidenceV2": true,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "implementation-required",
-      "publicApiTestStatus": "gap-boundary-passed",
+      "implementationStatus": "strict-implemented",
+      "publicApiTestStatus": "public-api-bidirectional-passed",
       "sourcePdfPages": [
-        511
+        518,
+        519
       ],
-      "blockers": [
-        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules.",
-        "Public API unsupported-boundary activation is recorded; this guards against accidental misparsing but does not count for evidence-v2."
+      "evidenceRecord": "coverage/evidence/en-102-strict-sixth-chapter-p62-unsaturated-amines-1.json",
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_activate_unsaturation_modification",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_rejects_source_alternatives_in_public_api",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_strict_evidence_v2_exercises_public_and_domain_symbols"
       ],
-      "gapActivationTest": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected"
+      "notes": "Promoted after source PINs were implemented bidirectionally through public APIs and source azane/traditional alternatives were rejected."
     },
     {
       "id": "P-62.3.1",

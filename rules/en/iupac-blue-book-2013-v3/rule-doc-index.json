@@ -5,11 +5,12 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "strict-verified-existing-card": 796,
-    "public-tested-partial": 19,
-    "strict-verified": 18,
     "draft-from-raw": 231,
-    "draft-from-reviewed-source": 34
+    "draft-from-reviewed-source": 34,
+    "public-tested-partial": 13,
+    "strict-evidence-v2": 6,
+    "strict-verified": 18,
+    "strict-verified-existing-card": 796
   },
   "familyCounts": {
     "appendix-reference-data": 3,
@@ -11962,7 +11963,7 @@
       "title": "Modification of the degree of saturation/unsaturation of amines",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "public-tested-partial",
+      "status": "strict-evidence-v2",
       "markdown": "sections/P-06/P-62.2.6.md",
       "pdfPages": [
         518,
@@ -11970,8 +11971,8 @@
       ],
       "boundaryConfidence": "review-verified-heading-match",
       "exampleCandidates": 11,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 11,
+      "resolvedStructureCandidates": 5,
+      "unresolvedStructureCandidates": 6,
       "rawExtractedPdfPages": [
         518,
         519

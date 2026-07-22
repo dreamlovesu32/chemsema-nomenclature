@@ -231,7 +231,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-62.2.5",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p62.2.6.unsaturation-modification",
         "P-62.2.6",
         RuleDirection::Both,
@@ -859,7 +859,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::Both,
     ),
     verified_rule("en.iupac2013.p-62.2.5", "P-62.2.5", RuleDirection::Both),
-    rule("en.iupac2013.p-62.2.6", "P-62.2.6", RuleDirection::Both),
+    verified_rule("en.iupac2013.p-62.2.6", "P-62.2.6", RuleDirection::Both),
     rule("en.iupac2013.p-62.3.1", "P-62.3.1", RuleDirection::Both),
     rule(
         "en.iupac2013.p-62.3.1.imine-suffix",

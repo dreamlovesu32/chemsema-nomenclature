@@ -941,7 +941,7 @@
       "section": "P-62.2.6",
       "title": "Modification of the degree of saturation/unsaturation of amines",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
           "page": 518,
@@ -957,10 +957,15 @@
         }
       ],
       "implementationSymbols": [
-        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_2_6_amine_unsaturation_modification"
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_2_6_amine_unsaturation_modification",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
       ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_activate_unsaturation_modification"
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_activate_unsaturation_modification",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_rejects_source_alternatives_in_public_api",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_strict_evidence_v2_exercises_public_and_domain_symbols"
       ],
       "dependencies": [
         "P-14.4",
@@ -11179,18 +11184,6 @@
       ]
     },
     {
-      "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected",
-      "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
-      "activates": [
-        "P-62.2.6"
-      ],
-      "assertionKinds": [
-        "public-name-to-structure-unsupported-boundary",
-        "gap-blocker",
-        "counts-for-evidence-v2-false"
-      ]
-    },
-    {
       "testId": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_3_1_imine_gap_is_publicly_rejected",
       "testFile": "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs",
       "activates": [
@@ -13319,6 +13312,52 @@
         "constructed-example",
         "preferred-name-boundary",
         "lambda-descriptor"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_activate_unsaturation_modification",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs",
+      "activates": [
+        "P-62.2.6"
+      ],
+      "assertionKinds": [
+        "domain-classifier",
+        "source-pin-vs-nonpreferred-distinction"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs",
+      "activates": [
+        "P-62.2.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "source-pin-roundtrip"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_rejects_source_alternatives_in_public_api",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs",
+      "activates": [
+        "P-62.2.6"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure-rejection",
+        "preferred-name-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_strict_evidence_v2_exercises_public_and_domain_symbols",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p6_methodology.rs",
+      "activates": [
+        "P-62.2.6"
+      ],
+      "assertionKinds": [
+        "evidence-v2-symbol-activation",
+        "public-entrypoints",
+        "storage-order-invariance"
       ]
     }
   ],

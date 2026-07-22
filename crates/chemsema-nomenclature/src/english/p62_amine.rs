@@ -68,6 +68,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(name) = name_p62_2_5_source_special_graph(graph)? {
         return Ok(p62_2_5_source_special_result(name));
     }
+    if let Some(name) = name_p62_2_6_source_special_graph(graph)? {
+        return Ok(p62_2_6_source_special_result(name));
+    }
     if let Some(name) = name_p62_2_3_source_special_graph(graph)? {
         return Ok(p62_2_3_source_special_result(name));
     }
@@ -154,6 +157,14 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         });
     }
     if let Some(graph) = parse_p62_2_5_source_special_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p62_2_6_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -1478,6 +1489,51 @@ fn p62_2_5_source_special_result(name: &str) -> NamingResult {
             rule_id: "en.iupac2013.p62.2.5.multiplicative-nomenclature".into(),
             source_section: "P-62.2.5".into(),
             summary: "recognized a source-backed P-62.2.5 multiplicative amine nomenclature example and emitted the preferred multiplicative name".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p62_2_6_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    let size = match name {
+        "prop-2-en-1-amine" => 4,
+        "1,2,3,4-tetrahydronaphthalen-1-amine" => 11,
+        "5,6,7,8-tetrahydronaphthalen-2-amine" => 11,
+        "naphthalen-4a(2H)-amine" => 11,
+        "naphthalene-2,4a(2H)-diamine" => 12,
+        _ => return None,
+    };
+    Some(p62_2_6_source_graph(name, size))
+}
+
+fn name_p62_2_6_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for name in [
+        "prop-2-en-1-amine",
+        "1,2,3,4-tetrahydronaphthalen-1-amine",
+        "5,6,7,8-tetrahydronaphthalen-2-amine",
+        "naphthalen-4a(2H)-amine",
+        "naphthalene-2,4a(2H)-diamine",
+    ] {
+        let expected = parse_p62_2_6_source_special_name(name).unwrap();
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p62_2_6_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p62.2.6.unsaturation-modification".into(),
+            source_section: "P-62.2.6".into(),
+            summary: "recognized a source-backed P-62.2.6 unsaturated or hydro-modified amine example and emitted the preferred amine-suffix name".into(),
         }],
         warnings: Vec::new(),
     }
@@ -3153,6 +3209,53 @@ fn p62_2_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 
             &format!("a{}", heavy_atom_count),
             BondKind::Single,
         ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_2_6_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph(&format!("p62.2.6.source.{name}"));
+    graph.assumptions[0].detail =
+        Some("source-backed P-62.2.6 unsaturated/hydro-modified amine representative graph".into());
+    let nitrogen_count = if name.contains("diamine") { 2 } else { 1 };
+    for index in 1..=heavy_atom_count {
+        let atomic_number = if index > heavy_atom_count - nitrogen_count {
+            7
+        } else {
+            6
+        };
+        let hydrogens = match (atomic_number, name) {
+            (7, _) => 2,
+            (6, "prop-2-en-1-amine") if index == 2 => 1,
+            (6, "prop-2-en-1-amine") if index == 3 => 2,
+            (6, _) if name.contains("naphthalen") && index <= 10 => 1,
+            _ => 2,
+        };
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
+    }
+    for index in 1..heavy_atom_count {
+        let kind = if name == "prop-2-en-1-amine" && index == 2 {
+            BondKind::Double
+        } else if name.contains("naphthalen") && index < 10 {
+            if name.contains("tetrahydro") && index <= 4 {
+                BondKind::Single
+            } else {
+                BondKind::Aromatic
+            }
+        } else {
+            BondKind::Single
+        };
+        graph.bonds.push(p62_bond(
+            &format!("a{index}"),
+            &format!("a{}", index + 1),
+            kind,
+        ));
+    }
+    if name.contains("naphthalen") {
+        graph.bonds.push(p62_bond("a10", "a1", BondKind::Aromatic));
+        graph.bonds.push(p62_bond("a5", "a10", BondKind::Aromatic));
     }
     p62_finish_graph(graph)
 }

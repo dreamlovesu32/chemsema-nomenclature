@@ -96,11 +96,6 @@ fn p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected() {
 }
 
 #[test]
-fn p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected() {
-    assert_public_name_unsupported("P-62.2.6", "prop-2-en-1-amine");
-}
-
-#[test]
 fn p62_3_1_imine_gap_is_publicly_rejected() {
     assert_public_name_unsupported("P-62.3.1", "naphthalene-1,4-diimine");
 }

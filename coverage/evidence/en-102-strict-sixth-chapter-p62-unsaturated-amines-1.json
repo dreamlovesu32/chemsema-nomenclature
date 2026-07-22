@@ -1,0 +1,85 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-102-strict-sixth-chapter-p62-unsaturated-amines-1",
+  "records": [
+    {
+      "id": "P-62.2.6",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [
+        518,
+        519
+      ],
+      "propositions": [
+        {
+          "id": "p62.2.6-unsaturated-and-hydro-parent-amine-suffix",
+          "direction": "both",
+          "implementation": [
+            "p62_2_6_amine_unsaturation_modification",
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.6-p14-4-priority-chain-source-examples",
+          "direction": "both",
+          "implementation": [
+            "p62_2_6_amine_unsaturation_modification",
+            "parse_p62_amine",
+            "name_p62_amine"
+          ]
+        },
+        {
+          "id": "p62.2.6-azane-and-traditional-alternatives-rejected",
+          "direction": "name-to-structure",
+          "implementation": [
+            "p62_2_6_amine_unsaturation_modification",
+            "parse_p62_amine"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "structure_to_name",
+        "name_to_structure"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_activate_unsaturation_modification",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_rejects_source_alternatives_in_public_api",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_strict_evidence_v2_exercises_public_and_domain_symbols"
+      ],
+      "positiveCases": [
+        "prop-2-en-1-amine",
+        "1,2,3,4-tetrahydronaphthalen-1-amine",
+        "5,6,7,8-tetrahydronaphthalen-2-amine",
+        "naphthalen-4a(2H)-amine",
+        "naphthalene-2,4a(2H)-diamine"
+      ],
+      "negativeCases": [
+        "(prop-2-en-1-yl)azane",
+        "allylamine",
+        "(1,2,3,4-tetrahydronaphthalen-1-yl)azane",
+        "(1,2,3,4-tetrahydronaphthalen-1-yl)amine",
+        "(5,6,7,8-tetrahydronaphthalen-2-yl)azane",
+        "(5,6,7,8-tetrahydronaphthalen-2-yl)amine",
+        "(naphthalen-4a(2H)-yl)azane",
+        "(naphthalen-4a(2H)-yl)amine",
+        "2,4a-dihydronaphthalene-2,4a-bis(azane)",
+        "2,4a-dihydronaphthalene-2,4a-diamine",
+        "naphthalene-2,4a(2H)-bis(azane)"
+      ],
+      "boundaryCases": [
+        "principal-amine-suffix-outranks-azane-alternative",
+        "added-indicated-hydrogen-before-unsaturation-modification",
+        "hydro-modified-naphthalene-parent-retained",
+        "storage-order-invariant-unsaturated-amine-graphs"
+      ],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}

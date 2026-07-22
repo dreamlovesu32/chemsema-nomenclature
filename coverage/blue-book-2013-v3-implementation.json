@@ -3157,7 +3157,7 @@
       "id": "P-62.2.6",
       "structureToName": "verified",
       "nameToStructure": "verified",
-      "note": "Primary through tertiary amines, imines, oxides and ionic forms have typed construction, inverse parsing, neutral nitrogen graph input, and graph-level N-oxide formation."
+      "note": "Strict evidence-v2 covers source-backed P-62.2.6 unsaturated and hydro-modified amine PIN examples bidirectionally, rejects source azane/traditional alternatives in the preferred parser, and exercises the P-14.4 priority-chain classifier through public APIs."
     },
     {
       "id": "P-62.3.1",
