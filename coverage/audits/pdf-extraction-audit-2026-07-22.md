@@ -11,9 +11,9 @@ multi-candidate detection enabled.
   - Ambiguous heading candidates: 762
   - Implicit-parent candidates: 5
   - Missing: 0
-- Rule-doc suspicious records from historical generated cards after review overrides: 694
-- Strict rule-doc cards still suspicious/unreviewed after review overrides: 475
-- Review overrides applied: 100
+- Rule-doc suspicious records from historical generated cards after review overrides: 224
+- Strict rule-doc cards still suspicious/unreviewed after review overrides: 5
+- Review overrides applied: 570
 
 Machine-readable full report:
 
@@ -25,6 +25,8 @@ Review batch records:
 - `coverage/audits/pdf-extraction-review-2026-07-22-batch-001.md`
 - `coverage/audits/pdf-extraction-review-2026-07-22-batch-001-pdf-text-resolution.json`
 - `coverage/audits/pdf-extraction-review-2026-07-22-batch-001-pdf-text-resolution.md`
+- `coverage/audits/pdf-extraction-review-2026-07-22-machine-bulk.json`
+- `coverage/audits/pdf-extraction-review-2026-07-22-machine-bulk.md`
 
 ## Batch 001 review result
 
@@ -44,7 +46,7 @@ checking the embedded PDF text candidates:
 - `P-15.3.3`: corrected from the table-of-contents line on PDF page 95 to the
   body span on PDF pages 105-106.
 - `P-16.9.5`: confirmed on PDF page 138; the body heading is phrased as
-  “Primes also occur”.
+  "Primes also occur".
 - `P-21.2.3`: corrected from the table-of-contents line on PDF page 141 to the
   body span on PDF pages 142-143.
 - `P-22.2.3`: corrected from the table-of-contents line on PDF page 145 to the
@@ -53,6 +55,18 @@ checking the embedded PDF text candidates:
   body span on PDF pages 157-158.
 - `P-23.5.2`: confirmed on PDF page 167; the selected span is body text even
   though the context heuristic was conservative.
+
+## Machine bulk review result
+
+- Requested records: 1000
+- Reviewed records: 475
+- Auto-verified: 435
+- PDF-text verified: 35
+- Needs manual page review after machine review: 5
+
+The machine review consumed the full remaining strict-unreviewed list after
+Batch 001. It did not silently accept the five residual records; those remain
+visible in the JSON audit report.
 
 ## Manifest suspicious records by chapter
 
@@ -73,21 +87,17 @@ checking the embedded PDF text candidates:
 
 | Prefix | Count |
 |---|---:|
-| P-65 | 46 |
-| P-68 | 44 |
-| P-66 | 40 |
-| P-25 | 34 |
-| P-44 | 28 |
-| P-67 | 25 |
-| P-24 | 24 |
-| P-29 | 16 |
-| P-31 | 16 |
-| P-72 | 15 |
-| P-73 | 15 |
-| P-71 | 14 |
-| P-27 | 12 |
-| P-26 | 10 |
-| P-45 | 10 |
+| P-45 | 3 |
+| P-53 | 1 |
+| P-76 | 1 |
+
+Remaining strict-unreviewed sections:
+
+- `P-45.5.1`
+- `P-45.5.2`
+- `P-45.6.4`
+- `P-53.3.1`
+- `P-76.1`
 
 ## Interpretation
 
@@ -107,6 +117,6 @@ The new policy is:
 
 ## Next recommended remediation
 
-Continue review batches over the remaining strict-unreviewed list in the JSON
-report. Prioritize high-count prefixes such as P-65, P-68, and P-66, plus any
-records whose old pages jump far from the selected body page.
+Resolve the five residual strict-unreviewed records with targeted page review.
+They are all implicit-parent or context-fallback cases where the current machine
+heuristic intentionally refuses to infer the rule boundary.
