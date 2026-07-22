@@ -55,8 +55,10 @@ pub use isotope::{
 };
 pub use p6_methodology::{
     P610PrefixOnlyScope, P611GeneralMethodology, P620AmineImineScope, P621AmineImineMethodology,
-    p61_0_prefix_only_scope, p61_1_general_methodology, p62_0_amine_imine_scope,
-    p62_1_amine_imine_methodology,
+    P6225AmineMultiplicativeNomenclature, P6226AmineUnsaturationModification,
+    P6262IndefiniteSaltAdduct, p61_0_prefix_only_scope, p61_1_general_methodology,
+    p62_0_amine_imine_scope, p62_1_amine_imine_methodology, p62_2_5_multiplicative_nomenclature,
+    p62_2_6_amine_unsaturation_modification, p62_6_2_indefinite_salt_adduct,
 };
 pub use p61_aci_nitro::{
     P6153AciNitroParseResult, name_p61_5_3_aci_nitro, parse_p61_5_3_aci_nitro,

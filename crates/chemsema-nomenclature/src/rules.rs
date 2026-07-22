@@ -227,6 +227,21 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         RuleDirection::Both,
     ),
     rule(
+        "en.iupac2013.p62.2.5.multiplicative-nomenclature",
+        "P-62.2.5",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p62.2.6.unsaturation-modification",
+        "P-62.2.6",
+        RuleDirection::Both,
+    ),
+    rule(
+        "en.iupac2013.p62.6.2.indefinite-salt-adduct",
+        "P-62.6.2",
+        RuleDirection::Both,
+    ),
+    rule(
         "en.iupac2013.p61.7.azido-prefix",
         "P-61.7",
         RuleDirection::Both,

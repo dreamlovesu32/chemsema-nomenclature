@@ -5,9 +5,9 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "draft-from-raw": 235,
-    "draft-from-reviewed-source": 36,
-    "public-tested-partial": 24,
+    "draft-from-raw": 233,
+    "draft-from-reviewed-source": 35,
+    "public-tested-partial": 27,
     "strict-verified": 7,
     "strict-verified-existing-card": 796
   },
@@ -11927,39 +11927,40 @@
       "title": "Multiplicative nomenclature",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-reviewed-source",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.2.5.md",
       "pdfPages": [
         517,
         518
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=3",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 10,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 10,
       "rawExtractedPdfPages": [
         517,
         518
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 3
+      "candidateHeadingCount": 3,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-62.2.6",
       "title": "Modification of the degree of saturation/unsaturation of amines",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.2.6.md",
       "pdfPages": [
         518,
         519
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 11,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 11,
       "rawExtractedPdfPages": [
         518,
         519
@@ -12067,15 +12068,15 @@
       "title": "Salts of indefinite structure (adducts)",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.6.2.md",
       "pdfPages": [
         524
       ],
-      "boundaryConfidence": "heading-match",
-      "exampleCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 4,
       "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "unresolvedStructureCandidates": 4,
       "rawExtractedPdfPages": [
         524
       ],

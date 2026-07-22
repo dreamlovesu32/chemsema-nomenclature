@@ -832,20 +832,33 @@
       "section": "P-62.2.5",
       "title": "Multiplicative nomenclature",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
-          "page": 516,
+          "page": 517,
           "paragraph": 1,
           "kind": "rule-card-source",
-          "textHash": "sha256:e45296844a4fdbe6fea04e6ffa0402cb122346412f48b93e69d30f9aa52d7e8c"
+          "textHash": "sha256:828735cc519f96b8ab9d0f2e83a9b5e4098b9063bb80225420d32abc68163556"
+        },
+        {
+          "page": 518,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:828735cc519f96b8ab9d0f2e83a9b5e4098b9063bb80225420d32abc68163556"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_5_multiplicative_nomenclature_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_2_5_multiplicative_nomenclature"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_source_examples_activate_multiplicative_nomenclature",
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_5_rejects_source_substitutive_alternatives_when_multiplicative_applies"
+      ],
+      "dependencies": [
+        "P-15.3",
+        "P-16.9.3",
+        "P-51.3"
+      ]
     },
     {
       "id": "P-62.2.6",
@@ -854,20 +867,31 @@
       "section": "P-62.2.6",
       "title": "Modification of the degree of saturation/unsaturation of amines",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 518,
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:1a74a447430c2c324bfb2290da6a9ffcdb288933be32d3a303bafcd0e07fa355"
+        },
+        {
+          "page": 519,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:1a74a447430c2c324bfb2290da6a9ffcdb288933be32d3a303bafcd0e07fa355"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_2_6_amine_unsaturation_modification_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_2_6_amine_unsaturation_modification"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_2_6_source_examples_activate_unsaturation_modification"
+      ],
+      "dependencies": [
+        "P-14.4",
+        "P-62.2.1"
+      ]
     },
     {
       "id": "P-62.3.1",
@@ -980,7 +1004,7 @@
       "section": "P-62.6.2",
       "title": "Salts of indefinite structure (adducts)",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 524,
@@ -989,11 +1013,17 @@
           "textHash": "sha256:77172e52ad8d21fc98e8b04f50b1ccc6d52670e9e91624ae46e682187a4a9020"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_6_2_indefinite_salt_adduct_gap_is_publicly_rejected"
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p6_methodology.rs::p62_6_2_indefinite_salt_adduct"
       ],
-      "dependencies": []
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p6_methodology.rs::p62_6_2_source_examples_activate_indefinite_salt_adducts"
+      ],
+      "dependencies": [
+        "P-14.8",
+        "P-14.8.2",
+        "P-62.6.1"
+      ]
     },
     {
       "id": "P-63.0",
