@@ -1,0 +1,339 @@
+{
+  "schema": "chemsema-nomenclature/pdf-extraction-review-batch/1",
+  "id": "pdf-extraction-review-2026-07-22-rule-doc-tail",
+  "generatedAt": "2026-07-22",
+  "method": "automatic conservative body-heading review plus embedded-PDF text candidate resolution",
+  "start": 0,
+  "requestedCount": 14,
+  "statusCounts": {
+    "needs-manual-page-review": 1,
+    "pdf-text-verified": 13
+  },
+  "records": [
+    {
+      "section": "P-65.1.2.1",
+      "title": "Carboxylic acid groups",
+      "reviewStatus": "needs-manual-page-review",
+      "reviewReason": "no same-section non-heading-only body span could be verified from current PDF text candidates",
+      "oldPages": [
+        572,
+        573,
+        574
+      ],
+      "selectedPages": [
+        572,
+        573,
+        574
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-65.1.2.1, except for benzoic acid, a retained name (see P-65.1.1.1). The carboxy group can be attached to any atom, carbon or heteroatom, of any",
+      "selectedCharCount": 2143,
+      "titleScore": 0,
+      "contextOk": false,
+      "matchedTitleWords": 1,
+      "riskFlags": [
+        "context-fallback",
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-82.2.5",
+      "title": "Location of isotopic descriptor in a one word name",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        849,
+        850
+      ],
+      "selectedPages": [
+        849,
+        850
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-82.2.5 In a name consisting of one word, the isotopic descriptor is placed before the name, with an appropriate locant. This method is preferred to that of placing the descriptor before the implied name of the characteristic group. Exampl",
+      "selectedCharCount": 326,
+      "titleScore": 0,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": [
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-82.4.1",
+      "title": "When stereoisomerism results from isotopic substitution",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        850,
+        851
+      ],
+      "selectedPages": [
+        850,
+        851
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-82.4.1 Examples in which stereoisomerism results from isotopic substitution",
+      "selectedCharCount": 869,
+      "titleScore": 0,
+      "contextOk": true,
+      "matchedTitleWords": 4,
+      "riskFlags": [
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-101.4.4",
+      "title": "Skeketal replacement of heteroatoms by other heteroatoms",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        974
+      ],
+      "selectedPages": [
+        974
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-101.4.4 Skeletal replacement of heteroatoms by other heteroatoms Replacement of a heteroatom in a stereoparent hydride by another heteroatom is denoted by the appropriate skeletal replacement (‘a’) prefix and locant.  Example:",
+      "selectedCharCount": 288,
+      "titleScore": 0,
+      "contextOk": false,
+      "matchedTitleWords": 4,
+      "riskFlags": [
+        "context-fallback",
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-101.6.2",
+      "title": "The descriptors ‘E’ and ‘Z’",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        981,
+        982,
+        983
+      ],
+      "selectedPages": [
+        981,
+        982,
+        983
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-101.6.2 The descriptors ‘E’ and ‘Z’, preceded by appropriate locants, are used to describe modified or additional stereochemical configurations for double bonds. The stereodescriptors ‘cis’ and ‘trans’ are used in carotenoid nomenclature ",
+      "selectedCharCount": 1477,
+      "titleScore": 3,
+      "contextOk": false,
+      "matchedTitleWords": 3,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-101.6.3",
+      "title": "The prefix ‘all’ is used in front of stereodescriptors",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        982,
+        983
+      ],
+      "selectedPages": [
+        982,
+        983
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-101.6.3 The prefix ‘all’ is used in front of stereodescriptors to indicate that all configurations are identical. This prefix is used only in the nomenclature of natural products, for example, ‘all-trans’ to denote the fact that in retina",
+      "selectedCharCount": 902,
+      "titleScore": 5,
+      "contextOk": false,
+      "matchedTitleWords": 5,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-101.6.4",
+      "title": "Double bonds in a parent structure modified by the prefix ‘hydro’",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        982,
+        983
+      ],
+      "selectedPages": [
+        982,
+        983
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-101.6.4 Saturation of double bonds in a parent structure whose name implies the presence of isolated double bonds and/or systems of conjugated double bonds is described by the prefix ‘hydro’, itself preceded by the locants of the",
+      "selectedCharCount": 600,
+      "titleScore": 5,
+      "contextOk": false,
+      "matchedTitleWords": 4,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-102.3.2",
+      "title": "The stereodescriptors ‘D’ and ‘L’",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        997,
+        998
+      ],
+      "selectedPages": [
+        997,
+        998
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-102.3.2 The stereodescriptors ‘D’ and ‘L’ The simplest aldose is glyceraldehyde. It contains one center of chirality and occurs therefore in two enantiomeric forms, called D-glyceraldehyde and L-glyceraldehyde; these are represented by th",
+      "selectedCharCount": 1148,
+      "titleScore": 3,
+      "contextOk": false,
+      "matchedTitleWords": 3,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-102.3.3",
+      "title": "The configurational atom",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        998
+      ],
+      "selectedPages": [
+        998
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-102.3.3 The configurational atom A monosaccharide is assigned to the ‘D’ or ‘L’ series according to the configuration of the highest numbered chirality center. This asymmetrically substituted carbon atom is called the ‘configurational ato",
+      "selectedCharCount": 452,
+      "titleScore": 2,
+      "contextOk": false,
+      "matchedTitleWords": 2,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-102.3.6",
+      "title": "The Mills depiction",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        1000,
+        1001
+      ],
+      "selectedPages": [
+        1000,
+        1001
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-102.3.6 The Mills depiction In this depiction, the main hemiacetal ring is drawn in the plane of the paper. Hashed wedges denote substituents below this plane, and solid wedges those above.",
+      "selectedCharCount": 239,
+      "titleScore": 2,
+      "contextOk": false,
+      "matchedTitleWords": 2,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-104.2.3",
+      "title": "Numbering on cyclitols",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        1050,
+        1051
+      ],
+      "selectedPages": [
+        1050,
+        1051
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-104.2.3 Locants are assigned to hydroxy groups in cyclitols, and thus the direction of numbering is described, with reference to the steric relations and nature of the substituents attached to the ring. The substituents lying above the pl",
+      "selectedCharCount": 1612,
+      "titleScore": 2,
+      "contextOk": false,
+      "matchedTitleWords": 3,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-105.2.1",
+      "title": "Substitution of nucleosides",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        1054,
+        1055,
+        1056
+      ],
+      "selectedPages": [
+        1054,
+        1055,
+        1056
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-105.2.1 Nucleosides having retained names can be fully substituted on the purine or pyrimidine ring. Replacement of oxo groups of nucleosides is described by functional replacement prefixes. The ribofuranosyl component may be modified as ",
+      "selectedCharCount": 1230,
+      "titleScore": 0,
+      "contextOk": true,
+      "matchedTitleWords": 1,
+      "riskFlags": [
+        "heading-id-fallback"
+      ]
+    },
+    {
+      "section": "P-105.2.2",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        1055,
+        1056
+      ],
+      "selectedPages": [
+        1055,
+        1056
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-105.2.2 In the presence of a characteristic group of higher priority than pseudoketone, normal substitutive nomenclature principles are applied.",
+      "selectedCharCount": 359,
+      "titleScore": 1,
+      "contextOk": false,
+      "matchedTitleWords": 4,
+      "riskFlags": [
+        "context-fallback"
+      ]
+    },
+    {
+      "section": "P-106.3.5",
+      "title": "Nucleotides with phosphorothioic acid",
+      "reviewStatus": "pdf-text-verified",
+      "reviewReason": "embedded PDF text contains a same-section non-heading-only body span; selected pages were corrected to that body span",
+      "oldPages": [
+        1061
+      ],
+      "selectedPages": [
+        1061
+      ],
+      "candidateCount": 1,
+      "selectedHeadingLine": "P-106.3.5 When a phosphorothioic acid is used (HS-P in place of HO-P), the prefix P-thio is added at the front of the name of the nucleotide.  Example:",
+      "selectedCharCount": 236,
+      "titleScore": 0,
+      "contextOk": false,
+      "matchedTitleWords": 2,
+      "riskFlags": [
+        "context-fallback",
+        "heading-id-fallback"
+      ]
+    }
+  ]
+}

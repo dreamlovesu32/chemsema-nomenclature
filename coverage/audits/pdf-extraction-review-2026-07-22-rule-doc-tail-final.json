@@ -1,0 +1,26 @@
+{
+  "schema": "chemsema-nomenclature/pdf-extraction-review-batch/1",
+  "id": "pdf-extraction-review-2026-07-22-rule-doc-tail-final",
+  "generatedAt": "2026-07-22",
+  "method": "targeted PDF page review of final suspicious rule-doc record",
+  "requestedCount": 1,
+  "statusCounts": {
+    "manual-verified": 1
+  },
+  "records": [
+    {
+      "section": "P-65.1.2.1",
+      "title": "Carboxylic acid groups",
+      "reviewStatus": "manual-verified",
+      "reviewReason": "PDF page 572 contains the P-65.1.2 systematic carboxylic-acid naming body before the following P-65.1.2.2 boundary; the embedded text layer omits an independent P-65.1.2.1 heading, so this implicit child rule was verified by targeted page review.",
+      "oldPages": [
+        572,
+        573,
+        574
+      ],
+      "selectedPages": [
+        572
+      ]
+    }
+  ]
+}

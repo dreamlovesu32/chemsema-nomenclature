@@ -236,16 +236,43 @@ def main() -> None:
         nargs="*",
         help="review explicit section ids instead of a slice of strictUnreviewed",
     )
+    parser.add_argument(
+        "--manifest-suspicious",
+        action="store_true",
+        help="review all suspicious records from the raw source extraction manifest",
+    )
     parser.add_argument("--id", default="pdf-extraction-review-2026-07-22-batch-001")
     args = parser.parse_args()
 
     audit = load_json(AUDIT_REPORT)
     manifest = load_json(RAW_MANIFEST)
     manifest_by_section = {record["section"]: record for record in manifest.get("records", [])}
-    if args.sections:
+    if args.manifest_suspicious:
+        strict_items = [
+            {
+                "section": record["section"],
+                "pdfPages": record.get("pdfPages", []),
+            }
+            for record in manifest.get("records", [])
+            if record.get("status")
+            in {
+                "ambiguous-heading-candidates",
+                "suspicious-page-region",
+                "suspicious-heading-only",
+                "implicit-parent-candidate",
+            }
+        ]
+        requested_count = len(strict_items)
+    elif args.sections:
         strict_by_section = {item["section"]: item for item in audit["strictUnreviewed"]}
         strict_items = [
-            strict_by_section.get(section, {"section": section, "pdfPages": []})
+            strict_by_section.get(
+                section,
+                {
+                    "section": section,
+                    "pdfPages": manifest_by_section.get(section, {}).get("pdfPages", []),
+                },
+            )
             for section in args.sections
         ]
         requested_count = len(args.sections)

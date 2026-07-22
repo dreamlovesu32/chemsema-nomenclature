@@ -109,6 +109,17 @@ def main() -> None:
             "implicit-parent-candidate",
         }
     ]
+    manifest_unreviewed = [
+        {
+            "section": record.get("section"),
+            "status": record.get("status"),
+            "extractionReviewStatus": record.get("extractionReviewStatus"),
+            "pdfPages": record.get("pdfPages", []),
+            "candidateHeadingCount": len(record.get("candidateHeadings", [])),
+        }
+        for record in suspicious_manifest
+        if record.get("section") not in review_overrides
+    ]
 
     rule_records = load_jsonl(RULE_DOCS_JSONL)
     suspicious_rule_docs = []
@@ -133,13 +144,16 @@ def main() -> None:
                 strict_unreviewed.append(item)
 
     report = {
-        "ok": not strict_unreviewed,
+        "ok": not strict_unreviewed and not manifest_unreviewed and not suspicious_rule_docs,
         "manifestStatusCounts": manifest.get("statusCounts", {}),
         "manifestSuspiciousCount": len(suspicious_manifest),
+        "manifestReviewedSuspiciousCount": len(suspicious_manifest) - len(manifest_unreviewed),
+        "manifestUnreviewedCount": len(manifest_unreviewed),
         "ruleDocSuspiciousCount": len(suspicious_rule_docs),
         "strictUnreviewedCount": len(strict_unreviewed),
         "reviewOverrideCount": len(review_overrides),
         "manifestSuspicious": suspicious_manifest if args.full else suspicious_manifest[:20],
+        "manifestUnreviewed": manifest_unreviewed if args.full else manifest_unreviewed[:50],
         "ruleDocSuspicious": suspicious_rule_docs if args.full else suspicious_rule_docs[:20],
         "strictUnreviewed": strict_unreviewed if args.full else strict_unreviewed[:50],
         "truncated": not args.full,
@@ -150,7 +164,7 @@ def main() -> None:
         args.output.write_text(report_text, encoding="utf-8", newline="\n")
     else:
         print(report_text, end="")
-    if args.strict and strict_unreviewed:
+    if args.strict and (strict_unreviewed or manifest_unreviewed or suspicious_rule_docs):
         raise SystemExit(1)
 
 
