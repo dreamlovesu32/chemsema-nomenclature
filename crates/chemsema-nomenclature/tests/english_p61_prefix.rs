@@ -98,6 +98,16 @@ fn p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps() {
 }
 
 #[test]
+fn p61_8_source_complex_parent_examples_remain_explicit_gaps() {
+    assert!(parse_p61_prefix_name("isocyanatocyclohexane").is_err());
+    assert!(parse_p61_prefix_name("4-isocyanatobenzene-1-sulfonyl chloride").is_err());
+    assert!(
+        parse_p61_prefix_name("5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethylcyclohexane")
+            .is_err()
+    );
+}
+
+#[test]
 fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
     for name in [
         "1-azido-4-isocyanatobenzene",

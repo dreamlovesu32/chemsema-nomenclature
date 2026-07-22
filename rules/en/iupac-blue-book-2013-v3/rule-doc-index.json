@@ -11683,17 +11683,18 @@
         506,
         507
       ],
-      "boundaryConfidence": "heading-match;ambiguous-heading-candidates=6",
-      "exampleCandidates": 0,
-      "resolvedStructureCandidates": 0,
-      "unresolvedStructureCandidates": 0,
+      "boundaryConfidence": "review-verified-heading-match",
+      "exampleCandidates": 21,
+      "resolvedStructureCandidates": 14,
+      "unresolvedStructureCandidates": 7,
       "rawExtractedPdfPages": [
         506,
         507
       ],
       "extractionReviewStatus": "auto-verified",
       "sourceReviewBatch": "pdf-extraction-review-2026-07-22-manifest-bulk",
-      "candidateHeadingCount": 6
+      "candidateHeadingCount": 6,
+      "rawExtractionStatus": "ambiguous-heading-candidates-reviewed"
     },
     {
       "section": "P-61.9",

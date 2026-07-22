@@ -821,7 +821,8 @@
       "evidenceRecordFile": null,
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_hetero_isocyanato.rs::p61_8_heteroatom_parent_isocyanato_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_isocyanato_prefix_public_slice_is_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_8_source_complex_parent_examples_remain_explicit_gaps"
       ],
       "missingTestSymbols": [],
       "knownBlockers": [
