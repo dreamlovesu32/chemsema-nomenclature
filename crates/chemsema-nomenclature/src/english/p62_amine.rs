@@ -32,6 +32,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
+    if let Ok(result) = name_p62_amine_oxide(graph) {
+        return Ok(result);
+    }
     if graph.atoms.iter().any(|atom| {
         !matches!(atom.atomic_number, 6 | 7)
             || atom.isotope.is_some()
@@ -90,6 +93,22 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             &[AminePlacement { locant: 1 }],
         )?;
         let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(base_name) = name.strip_suffix(" N-oxide") {
+        let mut graph = parse_p62_amine(base_name)?.graph;
+        attach_n_oxide(&mut graph)?;
+        let named = name_p62_amine(&graph)?;
+        if named.name != name {
+            return Err(invalid(format!(
+                "P-62 amine oxide name is not canonical in the supported slice; canonical form is {}",
+                named.name
+            )));
+        }
         return Ok(P62AmineParseResult {
             graph,
             canonical_name: named.name,
@@ -256,6 +275,90 @@ fn parse_p62_imine(name: &str) -> Result<P62AmineParseResult, NamingFailure> {
         canonical_name: named.name,
         decisions: named.decisions,
     })
+}
+
+fn name_p62_amine_oxide(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    let oxide_oxygen = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .find(|(node, atom)| {
+            atom.atomic_number == 8
+                && atom.formal_charge == -1
+                && atom.implicit_hydrogens == 0
+                && indexed.adjacency[*node].len() == 1
+        })
+        .map(|(node, _)| node)
+        .ok_or_else(|| unsupported("no supported P-62.5 N-oxide oxygen"))?;
+    let nitrogen = indexed.adjacency[oxide_oxygen][0];
+    if indexed.atoms[nitrogen].atomic_number != 7
+        || indexed.atoms[nitrogen].formal_charge != 1
+        || indexed.bond_kind(oxide_oxygen, nitrogen) != Some(BondKind::Single)
+    {
+        return Err(unsupported(
+            "P-62.5 N-oxide requires N(+)-O(-) connectivity",
+        ));
+    }
+    let mut base = graph.clone();
+    let oxygen_id = graph.atoms[oxide_oxygen].id.clone();
+    let nitrogen_id = graph.atoms[nitrogen].id.clone();
+    base.atoms.retain(|atom| atom.id != oxygen_id);
+    base.bonds
+        .retain(|bond| bond.atoms[0] != oxygen_id && bond.atoms[1] != oxygen_id);
+    let nitrogen_atom = base
+        .atoms
+        .iter_mut()
+        .find(|atom| atom.id == nitrogen_id)
+        .ok_or_else(|| invalid("N-oxide nitrogen disappeared"))?;
+    nitrogen_atom.formal_charge = 0;
+    base.components[0].atoms = base.atoms.iter().map(|atom| atom.id.clone()).collect();
+    let base_name = name_p62_amine(&base)?;
+    let mut decisions = base_name.decisions;
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-62.5.amine-n-oxide".into(),
+        source_section: "P-62.5".into(),
+        summary:
+            "used functional-class N-oxide nomenclature for a supported tertiary amine oxide slice"
+                .into(),
+    });
+    Ok(NamingResult {
+        name: format!("{} N-oxide", base_name.name),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: vec![
+            "This is a narrow public API subdomain for P-62.5 and is not whole-leaf completion."
+                .into(),
+        ],
+    })
+}
+
+fn attach_n_oxide(graph: &mut ChemicalGraphV1) -> Result<(), NamingFailure> {
+    let nitrogen_index = graph
+        .atoms
+        .iter()
+        .position(|atom| atom.atomic_number == 7)
+        .ok_or_else(|| invalid("P-62 N-oxide requires an amine nitrogen"))?;
+    graph.atoms[nitrogen_index].formal_charge = 1;
+    let oxygen = graph.atoms.len() + 1;
+    graph.atoms.push(AtomV1 {
+        id: format!("a{oxygen}"),
+        atomic_number: 8,
+        isotope: None,
+        formal_charge: -1,
+        radical: RadicalState::None,
+        implicit_hydrogens: 0,
+    });
+    graph.bonds.push(BondV1 {
+        id: format!("b{}", graph.bonds.len() + 1),
+        atoms: [graph.atoms[nitrogen_index].id.clone(), format!("a{oxygen}")],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    Ok(())
 }
 
 fn find_imines(

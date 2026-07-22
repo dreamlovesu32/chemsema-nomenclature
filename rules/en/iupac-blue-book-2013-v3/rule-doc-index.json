@@ -5,10 +5,11 @@
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
   "sectionCount": 1098,
   "statusCounts": {
-    "draft-from-raw": 254,
+    "strict-verified-existing-card": 796,
+    "draft-from-raw": 253,
     "draft-from-reviewed-source": 41,
-    "strict-verified": 7,
-    "strict-verified-existing-card": 796
+    "public-tested-partial": 1,
+    "strict-verified": 7
   },
   "familyCounts": {
     "appendix-reference-data": 3,
@@ -12014,7 +12015,7 @@
       "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.5.md",
       "pdfPages": [
         522,

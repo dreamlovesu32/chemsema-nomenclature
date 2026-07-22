@@ -787,7 +787,7 @@
       "section": "P-62.5",
       "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested",
       "sourceSpans": [
         {
           "page": 522,
@@ -796,9 +796,13 @@
           "textHash": "sha256:778134a35c648dd8ae8abf3027ac59323c9769aa62b86e0e046053fb715a7fa0"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::parse_p62_amine",
+        "crates/chemsema-nomenclature/src/english/p62_amine.rs::name_p62_amine"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p62_5_amine_oxide_gap_is_publicly_rejected",
+        "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_tertiary_amine_n_oxide_slice_is_bidirectional"
       ],
       "dependencies": []
     },
@@ -12475,6 +12479,20 @@
       ],
       "assertionKinds": [
         "enumeration-table-representative"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs::p62_5_tertiary_amine_n_oxide_slice_is_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p62_amine_oxide.rs",
+      "activates": [
+        "P-62.5"
+      ],
+      "assertionKinds": [
+        "public-structure-to-name",
+        "public-name-to-structure",
+        "negative-boundary",
+        "graph-order-invariance",
+        "counts-for-evidence-v2-false"
       ]
     }
   ],
