@@ -96,18 +96,28 @@
       "section": "P-61.2.1",
       "title": "Acyclic hydrocarbons",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "public-tested-partial",
       "sourceSpans": [
         {
           "page": 496,
           "paragraph": 1,
           "kind": "rule-card-source",
           "textHash": "sha256:ddb26990fc3115c5a52d5dc08c484e15ca16821f810e6173f12ebdcc45a7fc65"
+        },
+        {
+          "page": 497,
+          "paragraph": 1,
+          "kind": "rule-card-source",
+          "textHash": "sha256:ddb26990fc3115c5a52d5dc08c484e15ca16821f810e6173f12ebdcc45a7fc65"
         }
       ],
-      "implementationSymbols": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p61_parent_selection.rs::p61_2_1_acyclic_parent_selection"
+      ],
       "testActivations": [
-        "crates/chemsema-nomenclature/tests/english_p6_gap_activation.rs::p61_2_1_acyclic_hydrocarbon_parent_selection_gap_is_publicly_rejected"
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_acyclic_parent_source_examples_are_rule_activated",
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_rejects_deprecated_or_older_parent_choices",
+        "crates/chemsema-nomenclature/tests/english_p61_parent_selection.rs::p61_2_1_representative_structures_are_computable_graphs"
       ],
       "dependencies": []
     },

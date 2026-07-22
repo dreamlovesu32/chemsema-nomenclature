@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 242,
+    "draft-from-raw": 241,
+    "public-tested-partial": 17,
     "draft-from-reviewed-source": 37,
-    "public-tested-partial": 16,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11358,7 +11358,7 @@
       "title": "Acyclic hydrocarbons",
       "chapter": 6,
       "family": "specific-compound-classes",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-61.2.1.md",
       "pdfPages": [
         496,

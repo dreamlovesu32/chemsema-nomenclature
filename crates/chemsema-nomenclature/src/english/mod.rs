@@ -17,6 +17,7 @@ mod p61_hetero_isocyanato;
 mod p61_hetero_nitro;
 mod p61_heterone;
 mod p61_hypervalent_iodine;
+mod p61_parent_selection;
 mod p61_prefix;
 mod p62_amine;
 mod p63_chalcogen;
@@ -69,6 +70,7 @@ pub use p61_hypervalent_iodine::{
     P6133HypervalentIodineParseResult, name_p61_3_3_hypervalent_iodine,
     parse_p61_3_3_hypervalent_iodine,
 };
+pub use p61_parent_selection::{P6121AcyclicParentSelection, p61_2_1_acyclic_parent_selection};
 pub use p61_prefix::{
     P61PrefixGroup, P61PrefixNameParseResult, name_p61_prefix_compound, parse_p61_prefix_name,
 };

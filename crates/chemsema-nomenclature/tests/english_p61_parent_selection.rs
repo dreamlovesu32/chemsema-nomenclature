@@ -1,0 +1,57 @@
+use chemsema_nomenclature::english::{
+    P6121AcyclicParentSelection, p61_2_1_acyclic_parent_selection,
+};
+use chemsema_nomenclature::rules::validate_decision_trace;
+use chemsema_nomenclature::smiles::parse_smiles;
+
+#[test]
+fn p61_2_1_acyclic_parent_source_examples_are_rule_activated() {
+    for name in [
+        "2-methylpropane",
+        "2-methylbutane",
+        "2,2-dimethylpropane",
+        "3-methylidenehexane",
+    ] {
+        let (class, decisions) = p61_2_1_acyclic_parent_selection(name).unwrap();
+        assert_eq!(class, P6121AcyclicParentSelection::PreferredSourceExample);
+        assert!(
+            decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.2.1")
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+}
+
+#[test]
+fn p61_2_1_rejects_deprecated_or_older_parent_choices() {
+    for name in ["isobutane", "isopentane", "neopentane"] {
+        let (class, decisions) = p61_2_1_acyclic_parent_selection(name).unwrap();
+        assert_eq!(
+            class,
+            P6121AcyclicParentSelection::DeprecatedRetainedAlkaneName
+        );
+        validate_decision_trace(&decisions).unwrap();
+    }
+    let (class, decisions) = p61_2_1_acyclic_parent_selection("2-ethylpent-1-ene").unwrap();
+    assert_eq!(
+        class,
+        P6121AcyclicParentSelection::DeprecatedShortUnsaturatedParent
+    );
+    validate_decision_trace(&decisions).unwrap();
+}
+
+#[test]
+fn p61_2_1_representative_structures_are_computable_graphs() {
+    let isobutane = parse_smiles("CC(C)C").unwrap();
+    let alternate_isobutane = parse_smiles("C(C)(C)C").unwrap();
+    assert!(isobutane.is_isomorphic_to(&alternate_isobutane).unwrap());
+
+    let isopentane = parse_smiles("CC(C)CC").unwrap();
+    let alternate_isopentane = parse_smiles("CCC(C)C").unwrap();
+    assert!(isopentane.is_isomorphic_to(&alternate_isopentane).unwrap());
+
+    let neopentane = parse_smiles("CC(C)(C)C").unwrap();
+    let alternate_neopentane = parse_smiles("C(C)(C)(C)C").unwrap();
+    assert!(neopentane.is_isomorphic_to(&alternate_neopentane).unwrap());
+}
