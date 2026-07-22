@@ -1068,7 +1068,7 @@
       "section": "P-63.3.1",
       "title": "Peroxides, disulfides, diselenides, and ditellurides",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 539,
@@ -1077,8 +1077,13 @@
           "textHash": "sha256:82f21194db8d03e370bdf95575d43ddfb4a0d54b9f929b2013f9f5cbfa6e2bbc"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_3_chalcogen_peroxide_analogue_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_3_chalcogen_peroxide_analogue"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_functional_class_route"
+      ],
       "dependencies": []
     },
     {
@@ -1088,7 +1093,7 @@
       "section": "P-63.3.2",
       "title": "Mixed chalcogen analogues of peroxides",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 540,
@@ -1097,9 +1102,16 @@
           "textHash": "sha256:78401812e501d0f5ff14eb16e0853de10d3743d7c69ff2746f5335a858a014ec"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_3_chalcogen_peroxide_analogue_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_3_chalcogen_peroxide_analogue"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_3_2_mixed_chalcogen_peroxide_analogues_use_mixed_route"
+      ],
+      "dependencies": [
+        "P-63.3.1"
+      ]
     },
     {
       "id": "P-63.4.1",
@@ -1108,7 +1120,7 @@
       "section": "P-63.4.1",
       "title": "Hydroperoxides",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 541,
@@ -1117,9 +1129,16 @@
           "textHash": "sha256:ead065c696c4700274ea93a16250e107bac9df75186312492707090747de5744"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_4_chalcogen_hydroperoxide_analogue_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_4_chalcogen_hydroperoxide_analogue"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_4_1_hydroperoxides_use_terminal_hydro_route"
+      ],
+      "dependencies": [
+        "P-63.3.1"
+      ]
     },
     {
       "id": "P-63.4.2",
@@ -1128,7 +1147,7 @@
       "section": "P-63.4.2",
       "title": "Chalcogen analogues of hydroperoxides",
       "ruleKind": "executable",
-      "status": "researched",
+      "status": "evidence-v2",
       "sourceSpans": [
         {
           "page": 542,
@@ -1137,9 +1156,17 @@
           "textHash": "sha256:0e825188942389140e6a1b88a834831e6b113df482bc21411de4fc943cb599d0"
         }
       ],
-      "implementationSymbols": [],
-      "testActivations": [],
-      "dependencies": []
+      "implementationSymbols": [
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::parse_p63_4_chalcogen_hydroperoxide_analogue_name",
+        "crates/chemsema-nomenclature/src/english/p63_chalcogen.rs::name_p63_4_chalcogen_hydroperoxide_analogue"
+      ],
+      "testActivations": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_4_2_chalcogen_hydroperoxide_analogues_use_terminal_hydro_route"
+      ],
+      "dependencies": [
+        "P-63.3.2",
+        "P-63.4.1"
+      ]
     },
     {
       "id": "P-63.5",
@@ -10301,6 +10328,62 @@
         "graph-order-invariant",
         "monofunctional-chalcogen-analogue-route",
         "oxygen-and-polyfunctional-boundaries"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_functional_class_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.3.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "same-chalcogen-chain-route",
+        "cross-family-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_3_2_mixed_chalcogen_peroxide_analogues_use_mixed_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.3.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "mixed-chalcogen-chain-route",
+        "cross-family-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_4_1_hydroperoxides_use_terminal_hydro_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.4.1"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "terminal-hydroperoxide-route",
+        "cross-family-boundary"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_4_2_chalcogen_hydroperoxide_analogues_use_terminal_hydro_route",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs",
+      "activates": [
+        "P-63.4.2"
+      ],
+      "assertionKinds": [
+        "public-name-to-structure",
+        "public-structure-to-name",
+        "graph-order-invariant",
+        "terminal-hydro-chalcogen-analogue-route",
+        "cross-family-boundary"
       ]
     },
     {

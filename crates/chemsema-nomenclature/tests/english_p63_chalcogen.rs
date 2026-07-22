@@ -1,12 +1,14 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
-    name_p63_1_5_chalcogenol_analogue, name_p63_5_cyclic_chalcogen, name_p63_6_sulfoxide_sulfone,
-    name_p63_7_polyfunctional_chalcogenol, name_p63_8_2_cyclic_salt_heterocycle,
-    name_p63_8_chalcogen_salt, parse_p63_1_5_chalcogenol_analogue_name,
-    parse_p63_5_cyclic_chalcogen_name, parse_p63_6_sulfoxide_sulfone_name,
-    parse_p63_7_polyfunctional_chalcogenol_name, parse_p63_8_2_cyclic_salt_heterocycle_name,
-    parse_p63_8_chalcogen_salt_name,
+    name_p63_1_5_chalcogenol_analogue, name_p63_3_chalcogen_peroxide_analogue,
+    name_p63_4_chalcogen_hydroperoxide_analogue, name_p63_5_cyclic_chalcogen,
+    name_p63_6_sulfoxide_sulfone, name_p63_7_polyfunctional_chalcogenol,
+    name_p63_8_2_cyclic_salt_heterocycle, name_p63_8_chalcogen_salt,
+    parse_p63_1_5_chalcogenol_analogue_name, parse_p63_3_chalcogen_peroxide_analogue_name,
+    parse_p63_4_chalcogen_hydroperoxide_analogue_name, parse_p63_5_cyclic_chalcogen_name,
+    parse_p63_6_sulfoxide_sulfone_name, parse_p63_7_polyfunctional_chalcogenol_name,
+    parse_p63_8_2_cyclic_salt_heterocycle_name, parse_p63_8_chalcogen_salt_name,
 };
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::validate_decision_trace;
@@ -68,6 +70,103 @@ fn evidence_v2_p_63_1_5_chalcogenol_analogues_use_suffix_route() {
         );
         assert_eq!(
             name_p63_1_5_chalcogenol_analogue(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_functional_class_route() {
+    let section = "P-63.3.1";
+    for name in [
+        "methyl ethyl peroxide",
+        "methyl ethyl disulfide",
+        "methyl propyl diselenide",
+        "ethyl propyl ditelluride",
+    ] {
+        let parsed = parse_p63_3_chalcogen_peroxide_analogue_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_3_chalcogen_peroxide_analogue(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_3_2_mixed_chalcogen_peroxide_analogues_use_mixed_route() {
+    let section = "P-63.3.2";
+    for name in [
+        "methyl ethyl oxysulfide",
+        "methyl ethyl thioselenide",
+        "ethyl propyl selenotelluride",
+    ] {
+        let parsed = parse_p63_3_chalcogen_peroxide_analogue_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_3_chalcogen_peroxide_analogue(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_4_1_hydroperoxides_use_terminal_hydro_route() {
+    let section = "P-63.4.1";
+    for name in ["methyl hydroperoxide", "ethyl hydroperoxide"] {
+        let parsed = parse_p63_4_chalcogen_hydroperoxide_analogue_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_4_chalcogen_hydroperoxide_analogue(&parsed.graph)
+                .unwrap()
+                .name,
+            name
+        );
+        assert_public_roundtrip_cites(section, name);
+    }
+}
+
+#[test]
+fn evidence_v2_p_63_4_2_chalcogen_hydroperoxide_analogues_use_terminal_hydro_route() {
+    let section = "P-63.4.2";
+    for name in [
+        "methyl hydrothiosulfide",
+        "ethyl hydrothioselenide",
+        "propyl hydroselenotelluride",
+    ] {
+        let parsed = parse_p63_4_chalcogen_hydroperoxide_analogue_name(name).unwrap();
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == section)
+        );
+        assert_eq!(
+            name_p63_4_chalcogen_hydroperoxide_analogue(&parsed.graph)
                 .unwrap()
                 .name,
             name
@@ -250,6 +349,22 @@ fn p63_1_5_rejects_oxygen_and_polyfunctional_boundaries() {
         "polyfunctional chalcogenols belong to P-63.7"
     );
     assert_public_roundtrip_cites("P-63.7", "ethane-1,2-dithiol");
+}
+
+#[test]
+fn p63_3_and_p63_4_reject_cross_family_boundaries() {
+    assert!(
+        parse_p63_3_chalcogen_peroxide_analogue_name("ethyl hydroperoxide").is_err(),
+        "terminal hydroperoxides belong to P-63.4, not P-63.3"
+    );
+    assert!(
+        parse_p63_4_chalcogen_hydroperoxide_analogue_name("methyl ethyl disulfide").is_err(),
+        "R-E-E-R compounds belong to P-63.3, not P-63.4"
+    );
+    assert!(
+        parse_p63_3_chalcogen_peroxide_analogue_name("ethyl methyl disulfide").is_err(),
+        "P-63.3 parser rejects noncanonical alkyl ordering"
+    );
 }
 
 #[test]

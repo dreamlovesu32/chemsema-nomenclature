@@ -6765,6 +6765,58 @@
       "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
+      "id": "en.iupac2013.p-63.3.1",
+      "section": "P-63.3.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Neutral acyclic R-E-E-R compounds with identical O/S/Se/Te atoms are generated and parsed as peroxide, disulfide, diselenide, or ditelluride functional-class names.",
+      "summaryZh": "P-63.3.1 已以专属图/名称 API 覆盖中性无环同元素 R-E-E-R 过氧化物及硫、硒、碲类似物。",
+      "priorityNotes": "Same-chalcogen R-E-E-R chains stay in P-63.3.1; mixed chains route to P-63.3.2; terminal hydro chains route to P-63.4.",
+      "conflictNotes": "Strict record cites graph/name evidence-v2 tests and cross-family boundary rejection."
+    },
+    {
+      "id": "en.iupac2013.p-63.3.2",
+      "section": "P-63.3.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Neutral acyclic mixed O/S/Se/Te R-E-E-R chains are generated and parsed as mixed chalcogen analogues of peroxides.",
+      "summaryZh": "P-63.3.2 已以专属图/名称 API 覆盖中性无环混合硫族 R-E-E-R 过氧化物类似物。",
+      "priorityNotes": "Mixed-chalcogen R-E-E-R chains stay in P-63.3.2; identical chains route to P-63.3.1; terminal hydro chains route to P-63.4.",
+      "conflictNotes": "Strict record cites graph/name evidence-v2 tests and cross-family boundary rejection."
+    },
+    {
+      "id": "en.iupac2013.p-63.4.1",
+      "section": "P-63.4.1",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Neutral acyclic R-O-O-H hydroperoxides are generated and parsed through P-63.4.1 graph/name APIs.",
+      "summaryZh": "P-63.4.1 已以专属图/名称 API 覆盖中性无环 R-O-O-H 氢过氧化物。",
+      "priorityNotes": "O-O terminal hydro chains stay in P-63.4.1; S/Se/Te terminal hydro analogues route to P-63.4.2; R-E-E-R chains route to P-63.3.",
+      "conflictNotes": "Strict record cites graph/name evidence-v2 tests and cross-family boundary rejection."
+    },
+    {
+      "id": "en.iupac2013.p-63.4.2",
+      "section": "P-63.4.2",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Neutral acyclic terminal hydro chalcogen analogues R-E-E-H involving S/Se/Te are generated and parsed through P-63.4.2 graph/name APIs.",
+      "summaryZh": "P-63.4.2 已以专属图/名称 API 覆盖含 S/Se/Te 的中性无环 R-E-E-H 氢过氧化物类似物。",
+      "priorityNotes": "S/Se/Te terminal hydro chains stay in P-63.4.2; O-O terminal hydro chains route to P-63.4.1; R-E-E-R chains route to P-63.3.",
+      "conflictNotes": "Strict record cites graph/name evidence-v2 tests and cross-family boundary rejection."
+    },
+    {
       "id": "en.iupac2013.p-63.5",
       "section": "P-63.5",
       "status": "strict-verified",

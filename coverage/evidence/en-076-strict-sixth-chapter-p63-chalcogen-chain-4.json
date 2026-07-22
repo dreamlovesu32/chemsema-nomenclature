@@ -1,0 +1,134 @@
+{
+  "schema": "chemsema-nomenclature/normative-evidence-batch/2",
+  "id": "en-076-strict-sixth-chapter-p63-chalcogen-chain-4",
+  "records": [
+    {
+      "id": "P-63.3.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [539, 540],
+      "propositions": [
+        {
+          "id": "p_63_3_1.same-chalcogen-chain-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_3_chalcogen_peroxide_analogue_name",
+            "name_p63_3_chalcogen_peroxide_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_3_chalcogen_peroxide_analogue_name",
+        "name_p63_3_chalcogen_peroxide_analogue"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_functional_class_route"
+      ],
+      "positiveCases": ["p-63.3.1-o-s-se-te-same-chain-roundtrip"],
+      "negativeCases": ["p-63.3.1-noncanonical-alkyl-order-rejected"],
+      "boundaryCases": ["p-63.3.1-terminal-hydro-route-rejected-for-p63.4"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.3.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [540, 541],
+      "propositions": [
+        {
+          "id": "p_63_3_2.mixed-chalcogen-chain-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_3_chalcogen_peroxide_analogue_name",
+            "name_p63_3_chalcogen_peroxide_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_3_chalcogen_peroxide_analogue_name",
+        "name_p63_3_chalcogen_peroxide_analogue"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_3_2_mixed_chalcogen_peroxide_analogues_use_mixed_route"
+      ],
+      "positiveCases": ["p-63.3.2-o-s-s-se-se-te-mixed-chain-roundtrip"],
+      "negativeCases": ["p-63.3.2-same-chalcogen-chain-routes-to-p63.3.1"],
+      "boundaryCases": ["p-63.3.2-terminal-hydro-route-rejected-for-p63.4"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.4.1",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [541, 542],
+      "propositions": [
+        {
+          "id": "p_63_4_1.hydroperoxide-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_4_chalcogen_hydroperoxide_analogue_name",
+            "name_p63_4_chalcogen_hydroperoxide_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_4_chalcogen_hydroperoxide_analogue_name",
+        "name_p63_4_chalcogen_hydroperoxide_analogue"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_4_1_hydroperoxides_use_terminal_hydro_route"
+      ],
+      "positiveCases": ["p-63.4.1-r-o-o-h-roundtrip"],
+      "negativeCases": ["p-63.4.1-r-o-o-r-rejected-for-p63.3"],
+      "boundaryCases": ["p-63.4.1-s-se-te-terminal-hydro-routes-to-p63.4.2"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    },
+    {
+      "id": "P-63.4.2",
+      "coverageScope": "whole-leaf",
+      "excludedSubdomains": [],
+      "sourcePdfPages": [542, 543],
+      "propositions": [
+        {
+          "id": "p_63_4_2.chalcogen-hydroperoxide-analogue-public-route",
+          "direction": "both",
+          "implementation": [
+            "parse_p63_4_chalcogen_hydroperoxide_analogue_name",
+            "name_p63_4_chalcogen_hydroperoxide_analogue"
+          ]
+        }
+      ],
+      "publicEntryPoints": [
+        "parse_p63_4_chalcogen_hydroperoxide_analogue_name",
+        "name_p63_4_chalcogen_hydroperoxide_analogue"
+      ],
+      "tests": [
+        "crates/chemsema-nomenclature/tests/english_p63_chalcogen.rs::evidence_v2_p_63_4_2_chalcogen_hydroperoxide_analogues_use_terminal_hydro_route"
+      ],
+      "positiveCases": ["p-63.4.2-s-se-te-terminal-hydro-chain-roundtrip"],
+      "negativeCases": ["p-63.4.2-r-e-e-r-rejected-for-p63.3"],
+      "boundaryCases": ["p-63.4.2-o-o-terminal-hydro-routes-to-p63.4.1"],
+      "invariants": {
+        "structureNameStructure": true,
+        "nameStructureName": true,
+        "atomOrder": true,
+        "bondOrder": true
+      }
+    }
+  ]
+}
