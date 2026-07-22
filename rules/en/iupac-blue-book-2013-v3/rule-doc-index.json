@@ -6,9 +6,9 @@
   "sectionCount": 1098,
   "statusCounts": {
     "strict-verified-existing-card": 796,
-    "draft-from-raw": 250,
+    "draft-from-raw": 249,
     "draft-from-reviewed-source": 41,
-    "public-tested-partial": 4,
+    "public-tested-partial": 5,
     "strict-verified": 7
   },
   "familyCounts": {
@@ -11848,7 +11848,7 @@
       "title": "Secondary and tertiary amines",
       "chapter": 6,
       "family": "characteristic-group-nomenclature",
-      "status": "draft-from-raw",
+      "status": "public-tested-partial",
       "markdown": "sections/P-06/P-62.2.2.md",
       "pdfPages": [
         511,

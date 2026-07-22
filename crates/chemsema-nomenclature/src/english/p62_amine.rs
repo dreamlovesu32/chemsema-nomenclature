@@ -1964,9 +1964,9 @@ fn alkyl_group_from_n_neighbor(
             }
         }
     }
-    if seen.len() > 3 {
+    if seen.len() > 4 {
         return Err(unsupported(
-            "P-62.2.2 N-substituent slice currently supports methyl, ethyl, and propyl",
+            "P-62.2.2 N-substituent slice currently supports methyl through butyl",
         ));
     }
     let carbon_set = seen.clone();
@@ -1999,6 +1999,7 @@ fn alkyl_group_from_n_neighbor(
         1 => "methyl",
         2 => "ethyl",
         3 => "propyl",
+        4 => "butyl",
         _ => return Err(unsupported("unsupported N-alkyl size")),
     }
     .to_owned();
@@ -2015,6 +2016,7 @@ fn render_parent_amine_for_alkyl(group: &AlkylNGroup) -> Result<String, NamingFa
         1 => Ok("methanamine".into()),
         2 if group.attachment_locant == 1 => Ok("ethanamine".into()),
         3 => Ok("propan-1-amine".into()),
+        4 => Ok("butan-1-amine".into()),
         _ => Err(unsupported("unsupported N-substituted parent amine")),
     }
 }
@@ -2033,18 +2035,23 @@ fn render_n_substituent_prefix(groups: &[AlkylNGroup]) -> Result<String, NamingF
     if prefixes.len() == 2 && prefixes[0] == prefixes[1] {
         return Ok(format!("N,N-di{}", prefixes[0]));
     }
-    Err(unsupported(
-        "mixed tertiary N-substitution is not yet supported in the P-62.2.2 slice",
-    ))
+    if prefixes.len() == 2 {
+        let mut prefixes = prefixes;
+        prefixes.sort_unstable();
+        return Ok(format!("N-{}-N-{}", prefixes[0], prefixes[1]));
+    }
+    Err(unsupported("unsupported tertiary N-substitution pattern"))
 }
 
 fn parse_n_substituted_prefix(name: &str) -> Option<(&str, Vec<String>)> {
     for (prefix, substituents) in [
         ("N,N-dimethyl", vec!["methyl".into(), "methyl".into()]),
         ("N,N-diethyl", vec!["ethyl".into(), "ethyl".into()]),
+        ("N-ethyl-N-propyl", vec!["ethyl".into(), "propyl".into()]),
         ("N-methyl", vec!["methyl".into()]),
         ("N-ethyl", vec!["ethyl".into()]),
         ("N-propyl", vec!["propyl".into()]),
+        ("N-butyl", vec!["butyl".into()]),
     ] {
         if let Some(base) = name.strip_prefix(prefix) {
             return Some((base, substituents));
@@ -2071,6 +2078,7 @@ fn attach_n_substituents(
             "methyl" => 1,
             "ethyl" => 2,
             "propyl" => 3,
+            "butyl" => 4,
             _ => return Err(unsupported("unsupported N-alkyl substituent")),
         };
         let first = graph.atoms.len() + 1;

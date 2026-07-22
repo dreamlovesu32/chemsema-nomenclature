@@ -47,6 +47,7 @@ fn p62_2_2_n_substituted_alkane_amine_slice_is_bidirectional() {
         "N-methylethanamine",
         "N-ethylethanamine",
         "N,N-diethylethanamine",
+        "N-ethyl-N-propylbutan-1-amine",
     ] {
         assert_p62_amine_roundtrip("P-62.2.2", name);
     }
@@ -61,6 +62,8 @@ fn p62_amine_slice_rejects_noncanonical_or_out_of_scope_names() {
     assert!(parse_p62_amine("(2-chloroethyl)amine").is_err());
     assert!(parse_p62_amine("dimethylamine").is_err());
     assert!(parse_p62_amine("triethylamine").is_err());
+    assert!(parse_p62_amine("butyl(ethyl)(propyl)azane").is_err());
+    assert!(parse_p62_amine("N-ethyl-N-propylbutylamine").is_err());
     assert!(parse_p62_amine("methyl(ethyl)azane").is_err());
     assert!(parse_p62_amine("N,N-diethylmethanamine").is_err());
     assert!(parse_p62_amine("benzenamine").is_err());
