@@ -1219,12 +1219,12 @@
       }
     },
     {
-      "id": "P-64.0",
+      "id": "P-61.0",
       "order": 120,
       "title": "Introduction",
       "chapter": 6,
       "sourcePdfPages": [
-        548
+        17
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1240,20 +1240,25 @@
         },
         "predicates": [
           {
-            "id": "p_64_0.domain",
+            "id": "p_61_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-64.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Treat P-61.0 as a functional-class-and-replacement leaf concerning Introduction. The executable rule must classify and route rule family within the section scope and reject adjacent-section or out-of-domain forms."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-64.0",
+            "sourceSection": "P-61.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-64.0",
+            "sourceSection": "P-61.0",
+            "traceRequired": true
+          },
+          {
+            "kind": "return-unsupported-until-public-api-implementation-exists",
+            "sourceSection": "P-61.0",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1276,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-64"
+        "P-61"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

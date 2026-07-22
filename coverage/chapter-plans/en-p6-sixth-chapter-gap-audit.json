@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It aggregates evidence-v2 gaps and strict-attempt blockers for planning only; it never increases strict completion.",
   "denominator": 266,
-  "strictEvidenceV2Complete": 266,
-  "strictEvidenceV2Missing": 0,
-  "missingAttemptRecords": 0,
+  "strictEvidenceV2Complete": 215,
+  "strictEvidenceV2Missing": 51,
+  "missingAttemptRecords": 51,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 266,
@@ -17,14 +17,14 @@
     "L2": 266,
     "L3": 266,
     "L4": 266,
-    "L5": 266,
-    "L6": 266,
-    "L7": 266
+    "L5": 14,
+    "L6": 14,
+    "L7": 14
   },
   "missingByFamily": {
-    "P-61": 0,
-    "P-62": 0,
-    "P-63": 0,
+    "P-61": 17,
+    "P-62": 13,
+    "P-63": 21,
     "P-64": 0,
     "P-65": 0,
     "P-66": 0
@@ -33,931 +33,780 @@
     {
       "id": "P-61.0",
       "title": "Introduction",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         498,
         499
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.0",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_0_final_completion"
-      ],
-      "completionNotes": "Introduction is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Introductory scope depends on many downstream P-61 families; no single executable behavior can complete the leaf without the family rules below."
+      ]
     },
     {
       "id": "P-61.1",
       "title": "General Methodology",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         498,
         499
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_1_final_completion"
-      ],
-      "completionNotes": "General Methodology is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "General methodology requires seniority and preferred-name arbitration across P-41/P-44/P-46/P-51, not yet represented as one executable rule set."
+      ]
     },
     {
       "id": "P-61.2.1",
       "title": "Acyclic hydrocarbons",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         499
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.2.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_2_1_final_completion"
-      ],
-      "completionNotes": "Acyclic hydrocarbons is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Acyclic parent selection plus P-61 prefix placement must be tested as real graph behavior; current halogen-only slice is insufficient for the whole leaf."
+      ]
     },
     {
       "id": "P-61.2.2",
       "title": "Cyclic hydrocarbons",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         499
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.2.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_2_2_final_completion"
-      ],
-      "completionNotes": "Cyclic hydrocarbons is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Cyclic parent selection and non-halogen P-61 prefixes are not yet implemented across the whole leaf."
+      ]
     },
     {
       "id": "P-61.2.3",
       "title": "Hydrocarbons consisting of rings and chains",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         499,
         500
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.2.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_2_3_final_completion"
-      ],
-      "completionNotes": "Hydrocarbons consisting of rings and chains is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "The rule depends on parent/seniority machinery beyond current simple graph naming slices."
+      ]
     },
     {
       "id": "P-61.2.4",
       "title": "Structures containing heterocycles",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         500
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.2.4",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_2_4_final_completion"
-      ],
-      "completionNotes": "Structures containing heterocycles is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires heterocycle graph/name support plus parent seniority; current heterocycle support is not enough for whole-leaf P-61.2.4."
+      ]
     },
     {
       "id": "P-61.3.2",
       "title": "Halogen atoms attached to heteroatoms",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         503
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.3.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_3_2_final_completion"
-      ],
-      "completionNotes": "Halogen atoms attached to heteroatoms is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A mononuclear heteroatom-parent hydride public API slice is implemented and tested for supported B/Si/Ge/Sn-like halogen prefixes, but seniority exceptions for N/P/chalcogen acid derivatives, polynuclear heteroatom parents, and the whole P-61.3.2 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-61.3.3",
       "title": "Compounds containing the group –I(OH)2 or similar groups",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         504
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.3.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_3_3_final_completion"
-      ],
-      "completionNotes": "Compounds containing the group –I(OH)2 or similar groups is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires hypervalent iodine/parent-hydride semantics not yet represented in the public graph engine."
+      ]
     },
     {
       "id": "P-61.4",
       "title": "Diazo Compounds",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         504
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.4",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_4_final_completion"
-      ],
-      "completionNotes": "Diazo Compounds is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A simple-parent diazo public API slice is implemented and tested for diazomethane and 2-diazopropane, but functional parent hydrides, senior characteristic groups, ester examples, and the whole P-61.4 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-61.5.1",
       "title": "Nitro and nitroso compounds",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         504,
         505
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.5.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_5_1_final_completion"
-      ],
-      "completionNotes": "Nitro and nitroso compounds is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A simple-parent nitro/nitroso public API slice is implemented and tested for nitromethane, 2-nitropropane, 1,3-dinitrobenzene, nitrosobenzene, and mixed azido/nitro prefix ordering, but nitric/nitrous acid derivative seniority exceptions, broader parent selection, and the whole P-61.5.1 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-61.5.2",
       "title": "Nitro attached to heteroatoms",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         505
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.5.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_5_2_final_completion"
-      ],
-      "completionNotes": "Nitro attached to heteroatoms is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Heteroatom-attached nitro/nitroso semantics and N-locant parsing are not implemented."
+      ]
     },
     {
       "id": "P-61.5.3",
       "title": "aci-Nitro compounds",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         505
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.5.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_5_3_final_completion"
-      ],
-      "completionNotes": "aci-Nitro compounds is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires tautomer/valence-specific azinic acid modeling and preferred/general-name distinction not yet implemented."
+      ]
     },
     {
       "id": "P-61.6",
       "title": "Heterones",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         505,
         506
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.6",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_6_final_completion"
-      ],
-      "completionNotes": "Heterones is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires P/As oxo valence and seniority modeling beyond current public graph naming."
+      ]
     },
     {
       "id": "P-61.7",
       "title": "Azides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         506
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.7",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_7_final_completion"
-      ],
-      "completionNotes": "Azides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A simple-parent azido public API slice is implemented and tested for methane/ethane/propane/benzene, locants, repeated azido, and mixed P-61 prefix ordering, but broader parent selection, senior suffix contexts, and the whole P-61.7 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-61.8",
       "title": "Isocyanates",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         506,
         507
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.8",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_8_final_completion"
-      ],
-      "completionNotes": "Isocyanates is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Simple hydrocarbon-parent and mononuclear heteroatom-parent isocyanato/isothiocyanato/isoselenocyanato/isotellurocyanato public API slices are implemented and tested for methane/ethane/propane/benzene, borane/silane/germane/stannane examples, locants where applicable, repeated isocyanato, mixed P-61 prefix ordering, functional-class rejection, valence boundaries, and storage-order invariance, but broader parent selection, functional parent hydrides, senior suffix contexts, acid-pseudohalide exceptions, and the whole P-61.8 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-61.9",
       "title": "Isocyanides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         507
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.9",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_9_final_completion"
-      ],
-      "completionNotes": "Isocyanides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A simple-parent isocyano public API slice is implemented and tested for methane/ethane/propane/benzene, locants, and mixed P-61 prefix ordering, but broader parent selection, senior suffix contexts, and the whole P-61.9 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-61.10",
       "title": "Fulminates and Isofulminates",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "unsupported-by-current-graph",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         507
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-61.10",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_61_10_final_completion"
-      ],
-      "completionNotes": "Fulminates and Isofulminates is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires nitrile oxide/isomer graph semantics and rejection of deprecated ambiguous terminology."
+      ]
     },
     {
       "id": "P-62.0",
       "title": "Introduction",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         508
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.0",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_0_final_completion"
-      ],
-      "completionNotes": "Introduction is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "P-62 introductory scope depends on amine/imine definitions, retained names, suffix method, and seniority choices below."
+      ]
     },
     {
       "id": "P-62.1",
       "title": "General Methodology",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         508,
         509
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_1_final_completion"
-      ],
-      "completionNotes": "General Methodology is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires executable class recognition and seniority between amines/imines; current engine has no complete amine/imine public API."
+      ]
     },
     {
       "id": "P-62.2.1",
       "title": "Primary amines",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-001-p61-p62-twenty.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         509,
         510
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.2.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_2_1_final_completion"
-      ],
-      "completionNotes": "Primary amines is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A neutral primary alkane amine suffix public API slice is implemented and tested for methanamine, ethanamine, propan-1-amine, and propan-2-amine, including public name/structure roundtrip and noncanonical/common-name rejection. Retained aniline, anilino prefix, deprecated retained-name rejection, broader parents, N-substitution, and the whole P-62.2.1 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-62.2.2",
       "title": "Secondary and tertiary amines",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         510
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.2.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_2_2_final_completion"
-      ],
-      "completionNotes": "Secondary and tertiary amines is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A neutral N-methyl/N-ethyl/N,N-dimethyl alkane-amine public API slice is implemented and tested through parse_p62_amine, name_p62_amine, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
+        "Whole-leaf completion still requires retained aniline substitution boundaries, broader parent selection, ring-vs-chain choice, mixed tertiary N-substitution, cyclic/aromatic parents, azane alternatives as non-PIN forms, and the full P-62.2.2 preferred-name priority chain."
+      ]
     },
     {
       "id": "P-62.2.3",
       "title": "The prefix ‘amino’",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         510
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.2.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_2_3_final_completion"
-      ],
-      "completionNotes": "The prefix ‘amino’ is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires characteristic-group seniority integration and N-locant prefix grammar."
+      ]
     },
     {
       "id": "P-62.2.4",
       "title": "Polyamines",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         510,
         511
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.2.4",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_2_4_final_completion"
-      ],
-      "completionNotes": "Polyamines is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A neutral primary alkane diamine suffix public API slice is implemented and tested for ethane-1,2-diamine and propane-1,3-diamine, including graph-order invariance. Broader polyamines, complex parent selection, multiplicative nomenclature, and the whole P-62.2.4 leaf remain incomplete."
+      ]
     },
     {
       "id": "P-62.2.5",
       "title": "Multiplicative nomenclature",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         511
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.2.5",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_2_5_final_completion"
-      ],
-      "completionNotes": "Multiplicative nomenclature is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires multi-parent assembly and multiplicative nomenclature infrastructure."
+      ]
     },
     {
       "id": "P-62.2.6",
       "title": "Modification of the degree of saturation/unsaturation of amines",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         511
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.2.6",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_2_6_final_completion"
-      ],
-      "completionNotes": "Modification of the degree of saturation/unsaturation of amines is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires integration with unsaturation and hydrogenation/dehydrogenation parent modification rules."
+      ]
     },
     {
       "id": "P-62.3.1",
       "title": "Substitutive names for imines",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         511,
         512
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.3.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_3_1_final_completion"
-      ],
-      "completionNotes": "Substitutive names for imines is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires C=N recognition, imine parent selection, N-substitution support, and stereochemical boundary policy."
+      ]
     },
     {
       "id": "P-62.4",
       "title": "N-Substitution of Amines and Imines by Heteroatoms",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         512
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.4",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_4_final_completion"
-      ],
-      "completionNotes": "N-Substitution of Amines and Imines by Heteroatoms is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires heteroatom N-substituent grammar and valence validation."
+      ]
     },
     {
       "id": "P-62.5",
       "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         512,
         513
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.5",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_5_final_completion"
-      ],
-      "completionNotes": "Amine Oxides, Imine Oxides, and Chalcogen Analogues is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires charged N-oxide graph handling and chalcogen replacement integration."
+      ]
     },
     {
       "id": "P-62.6.1",
       "title": "Cation and anion names",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         513
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.6.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_6_1_final_completion"
-      ],
-      "completionNotes": "Cation and anion names is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires ion center naming and charge-specific public API integration."
+      ]
     },
     {
       "id": "P-62.6.2",
       "title": "Salts of indefinite structure (adducts)",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-002-p62-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         513
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-62.6.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_62_6_2_final_completion"
-      ],
-      "completionNotes": "Salts of indefinite structure (adducts) is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires multicomponent/adduct representation policy beyond current simple ChemicalGraphV1 naming."
+      ]
     },
     {
       "id": "P-63.0",
       "title": "Introduction",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         397
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.0",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_0_final_completion"
-      ],
-      "completionNotes": "Introduction is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Family introduction depends on downstream P-63 subfamily closure."
+      ]
     },
     {
       "id": "P-63.1.1",
       "title": "Retained names",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         18
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.1.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_1_1_final_completion"
-      ],
-      "completionNotes": "Retained names is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires retained hydroxy/phenol-family eligibility and name-kind priority."
+      ]
     },
     {
       "id": "P-63.1.2",
       "title": "Systematic names of alcohols, phenols, enols, and ynols",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         18
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.1.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_1_2_final_completion"
-      ],
-      "completionNotes": "Systematic names of alcohols, phenols, enols, and ynols is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Current public API covers simple acyclic alcohol/diol cases only; phenol, enol, ynol, ring, broader unsaturation, and retained-name boundaries remain."
+      ]
     },
     {
       "id": "P-63.1.3",
       "title": "Heterols",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         398
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.1.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_1_3_final_completion"
-      ],
-      "completionNotes": "Heterols is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires heteroatom parent integration and public graph/name tests."
+      ]
     },
     {
       "id": "P-63.1.4",
       "title": "Substitutive nomenclature, prefix mode",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.1.4",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_1_4_final_completion"
-      ],
-      "completionNotes": "Substitutive nomenclature, prefix mode is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Current public API covers a simple senior oxygen-function context only; broader seniority, rings, multiple prefixes, and chalcogen analogues remain."
+      ]
     },
     {
       "id": "P-63.1.5",
       "title": "Sulfur, selenium and tellurium analogues of hydroxy compounds",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         398
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.1.5",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_1_5_final_completion"
-      ],
-      "completionNotes": "Sulfur, selenium and tellurium analogues of hydroxy compounds is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires chalcogen graph semantics and public bidirectional tests."
+      ]
     },
     {
       "id": "P-63.2.1",
       "title": "Definitions and general methodology",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         398
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.2.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_2_1_final_completion"
-      ],
-      "completionNotes": "Definitions and general methodology is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Previous classifier evidence was downgraded; requires actual ether graph recognition and public name construction."
+      ]
     },
     {
       "id": "P-63.2.2",
       "title": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te–",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         399
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.2.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_2_2_final_completion"
-      ],
-      "completionNotes": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te– is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires free-valence substituent group representation and prefix semantics."
+      ]
     },
     {
       "id": "P-63.2.3",
       "title": "Retained names of ethers",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         399
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.2.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_2_3_final_completion"
-      ],
-      "completionNotes": "Retained names of ethers is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires retained ether name inventory, name-kind priority, and rejection boundaries."
+      ]
     },
     {
       "id": "P-63.2.4",
       "title": "Systematic names of ethers",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.2.4",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_2_4_final_completion"
-      ],
-      "completionNotes": "Systematic names of ethers is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "A neutral simple acyclic ether public API slice is implemented and tested for methoxymethane, methoxyethane, and ethoxyethane through name_oxygen_compound, parse_oxygen_name, name_to_structure, structure_to_name, graph isomorphism, negative deprecated-name rejection, and graph-order invariance.",
+        "Whole-leaf completion still requires broader ether parent/substituent selection, branches, longer alkyl groups, cyclic ethers, polyethers, unsaturation, retained ether boundaries, and chalcogen analogues."
+      ]
     },
     {
       "id": "P-63.2.5",
       "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.2.5",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_2_5_final_completion"
-      ],
-      "completionNotes": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires chalcogen ether analogue graph semantics and replacement-name priority."
+      ]
     },
     {
       "id": "P-63.3.1",
       "title": "Peroxides, disulfides, diselenides, and ditellurides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.3.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_3_1_final_completion"
-      ],
-      "completionNotes": "Peroxides, disulfides, diselenides, and ditellurides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires O-O/S-S/Se-Se/Te-Te graph semantics and bidirectional naming."
+      ]
     },
     {
       "id": "P-63.3.2",
       "title": "Mixed chalcogen analogues of peroxides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.3.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_3_2_final_completion"
-      ],
-      "completionNotes": "Mixed chalcogen analogues of peroxides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires mixed contiguous chalcogen-chain priority and graph semantics."
+      ]
     },
     {
       "id": "P-63.4.1",
       "title": "Hydroperoxides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.4.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_4_1_final_completion"
-      ],
-      "completionNotes": "Hydroperoxides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires peroxol/hydroperoxy semantics distinct from alcohol and ether grammar."
+      ]
     },
     {
       "id": "P-63.4.2",
       "title": "Chalcogen analogues of hydroperoxides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         19
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.4.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_4_2_final_completion"
-      ],
-      "completionNotes": "Chalcogen analogues of hydroperoxides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires chalcogen hydroperoxide analogue graph model and prefix/suffix semantics."
+      ]
     },
     {
       "id": "P-63.5",
       "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         543
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.5",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_5_final_completion"
-      ],
-      "completionNotes": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Previous topic evidence was downgraded; requires heterocycle integration and public graph/name tests."
+      ]
     },
     {
       "id": "P-63.6",
       "title": "Sulfoxides and Sulfones",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         544
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.6",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_6_final_completion"
-      ],
-      "completionNotes": "Sulfoxides and Sulfones is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Previous topic evidence was downgraded; requires main-group valence and sulfur oxide graph semantics."
+      ]
     },
     {
       "id": "P-63.7",
       "title": "Polyfunctional Compounds",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "partial",
+      "publicApiTestStatus": "partial",
       "sourcePdfPages": [
         545
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.7",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_7_final_completion"
-      ],
-      "completionNotes": "Polyfunctional Compounds is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Current public API covers simple acyclic polyols only; broader polyfunctional and chalcogen cases remain."
+      ]
     },
     {
       "id": "P-63.8.1",
       "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         547
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.8.1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_8_1_final_completion"
-      ],
-      "completionNotes": "Neutral salts of hydroxy compounds and their chalcogen analogues is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Previous topic evidence was downgraded; requires ion/multicomponent graph policy."
+      ]
     },
     {
       "id": "P-63.8.2",
       "title": "Cyclic salts are named as heterocycles",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         548
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.8.2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_8_2_final_completion"
-      ],
-      "completionNotes": "Cyclic salts are named as heterocycles is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires heterocycle routing plus salt policy."
+      ]
     },
     {
       "id": "P-63.8.3",
       "title": "Partial salts of polyols and their chalcogen",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-003-p63-macro-task.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         548
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-074-strict-sixth-chapter-p61-p63-completion-51.json::P-63.8.3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_p_63_8_3_final_completion"
-      ],
-      "completionNotes": "Partial salts of polyols and their chalcogen is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Requires partial salt, stoichiometry, ion, and site-specific representation."
+      ]
     }
   ]
 }

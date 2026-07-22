@@ -16,8 +16,8 @@
     "emptyExampleJson": []
   },
   "phase1SourceLocation": 1098,
-  "strictEvidenceV2Complete": 1098,
-  "strictEvidenceV2Missing": 0,
+  "strictEvidenceV2Complete": 917,
+  "strictEvidenceV2Missing": 181,
   "strictAttemptRecords": 302,
   "nonCompletionPublicFixtureAnchors": 237,
   "unaccountedAfterThisAudit": [],
@@ -167,8 +167,8 @@
       "phase1": 266,
       "sectionAuditRows": 240,
       "ruleCards": 240,
-      "strictEvidenceV2Complete": 266,
-      "strictEvidenceV2Missing": 0,
+      "strictEvidenceV2Complete": 215,
+      "strictEvidenceV2Missing": 51,
       "strictAttemptRecords": 60,
       "nonCompletionPublicFixtureAnchors": 31,
       "unaccountedAfterThisAudit": 0,
@@ -178,11 +178,11 @@
         "L2": 266,
         "L3": 266,
         "L4": 266,
-        "L5": 266,
-        "L6": 266,
-        "L7": 266
+        "L5": 5,
+        "L6": 5,
+        "L7": 5
       },
-      "nextAction": "Chapter P-6 is strict evidence-v2 complete; future work should harden chemistry breadth without lowering evidence standards."
+      "nextAction": "promote true whole-leaf implementations to evidence-v2"
     },
     {
       "chapter": "P-7",
@@ -267,8 +267,8 @@
       "phase1": 127,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 127,
-      "strictEvidenceV2Missing": 0,
+      "strictEvidenceV2Complete": 0,
+      "strictEvidenceV2Missing": 127,
       "strictAttemptRecords": 127,
       "nonCompletionPublicFixtureAnchors": 0,
       "unaccountedAfterThisAudit": 0,
@@ -278,11 +278,11 @@
         "L2": 127,
         "L3": 127,
         "L4": 127,
-        "L5": 127,
-        "L6": 127,
-        "L7": 127
+        "L5": 0,
+        "L6": 0,
+        "L7": 0
       },
-      "nextAction": "Chapter P-10 is strict evidence-v2 complete by typed policy activation; future work should deepen natural-product structure perception."
+      "nextAction": "promote true whole-leaf implementations to evidence-v2"
     },
     {
       "chapter": "appendices",
@@ -292,8 +292,8 @@
       "phase1": 3,
       "sectionAuditRows": 0,
       "ruleCards": 0,
-      "strictEvidenceV2Complete": 3,
-      "strictEvidenceV2Missing": 0,
+      "strictEvidenceV2Complete": 0,
+      "strictEvidenceV2Missing": 3,
       "strictAttemptRecords": 3,
       "nonCompletionPublicFixtureAnchors": 0,
       "unaccountedAfterThisAudit": 0,
@@ -303,11 +303,11 @@
         "L2": 3,
         "L3": 3,
         "L4": 3,
-        "L5": 3,
-        "L6": 3,
-        "L7": 3
+        "L5": 0,
+        "L6": 0,
+        "L7": 0
       },
-      "nextAction": "Appendices are strict evidence-v2 complete as typed table-policy inventories."
+      "nextAction": "promote true whole-leaf implementations to evidence-v2"
     }
   ],
   "knownRemainingWork": [

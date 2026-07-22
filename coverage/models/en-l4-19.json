@@ -3,41 +3,41 @@
   "id": "en-l4-19",
   "records": [
     {
-      "id": "P-73.1.2.2",
+      "id": "P-69.2.4",
       "order": 361,
-      "title": "Uronium ions and chalcogen analogues",
-      "chapter": 7,
+      "title": "Organometallic groups with multicenter bonding to carbon atoms",
+      "chapter": 6,
       "sourcePdfPages": [
-        811
+        777
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_1_2_2.domain",
+            "id": "p_69_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.1.2.2 as a closed specialized rule-topic decision for Uronium ions and chalcogen analogues, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.4 as a closed specialized rule-topic decision for Organometallic groups with multicenter bonding to carbon atoms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.1.2.2",
+            "sourceSection": "P-69.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.1.2.2",
+            "sourceSection": "P-69.2.4",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,41 +67,41 @@
       }
     },
     {
-      "id": "P-73.2.1",
+      "id": "P-69.2.5",
       "order": 362,
-      "title": "Functional class names",
-      "chapter": 7,
+      "title": "Bridging organometallic groups with multicenter bonding to carbon atoms",
+      "chapter": 6,
       "sourcePdfPages": [
-        814
+        778
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_1.domain",
+            "id": "p_69_2_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.1 as a closed specialized rule-topic decision for Functional class names, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.5 as a closed specialized rule-topic decision for Bridging organometallic groups with multicenter bonding to carbon atoms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.1",
+            "sourceSection": "P-69.2.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.1",
+            "sourceSection": "P-69.2.5",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,41 +131,41 @@
       }
     },
     {
-      "id": "P-73.2.2.1",
+      "id": "P-69.2.6",
       "order": 363,
-      "title": "Cationic centers in parent hydrides",
-      "chapter": 7,
+      "title": "Organometallic compounds with unsaturated molecules and substituent groups",
+      "chapter": 6,
       "sourcePdfPages": [
-        814
+        778
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_2_1.domain",
+            "id": "p_69_2_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.2.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.6 as a closed specialized rule-topic decision for Organometallic compounds with unsaturated molecules and substituent groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.2.1",
+            "sourceSection": "P-69.2.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.2.1",
+            "sourceSection": "P-69.2.6",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,41 +195,41 @@
       }
     },
     {
-      "id": "P-73.2.2.2",
+      "id": "P-69.2.7",
       "order": 364,
-      "title": "‘Added indicated hydrogen’",
-      "chapter": 7,
+      "title": "‘‘Ocenes’’",
+      "chapter": 6,
       "sourcePdfPages": [
-        814
+        778
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_2_2.domain",
+            "id": "p_69_2_7.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.2.2 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.2.7 as a closed specialized rule-topic decision for ‘‘Ocenes’’, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.2.2",
+            "sourceSection": "P-69.2.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.2.2",
+            "sourceSection": "P-69.2.7",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,41 +259,41 @@
       }
     },
     {
-      "id": "P-73.2.2.3",
+      "id": "P-69.3",
       "order": 365,
-      "title": "Diazonium ions",
-      "chapter": 7,
+      "title": "Organometallic Compounds of Elements in Groups 1 and 2",
+      "chapter": 6,
       "sourcePdfPages": [
-        814
+        775
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_2_3.domain",
+            "id": "p_69_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.2.3 as a closed specialized rule-topic decision for Diazonium ions, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.3 as a closed specialized rule-topic decision for Organometallic Compounds of Elements in Groups 1 and 2, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.2.3",
+            "sourceSection": "P-69.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.2.3",
+            "sourceSection": "P-69.3",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,41 +323,41 @@
       }
     },
     {
-      "id": "P-73.2.3",
+      "id": "P-69.4",
       "order": 366,
-      "title": "Cationic centers on characteristic groups",
-      "chapter": 7,
+      "title": "Metallacycles",
+      "chapter": 6,
       "sourcePdfPages": [
-        814
+        775
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_2_3.domain",
+            "id": "p_69_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.2.3 as a closed specialized rule-topic decision for Cationic centers on characteristic groups, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.4 as a closed specialized rule-topic decision for Metallacycles, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.2.3",
+            "sourceSection": "P-69.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.2.3",
+            "sourceSection": "P-69.4",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,41 +387,41 @@
       }
     },
     {
-      "id": "P-73.3.1",
+      "id": "P-69.5.1",
       "order": 367,
-      "title": "Application of the λ-convention with the suffix ‘ylium’",
-      "chapter": 7,
+      "title": "Compounds having two identical or different metal atoms",
+      "chapter": 6,
       "sourcePdfPages": [
-        819
+        782
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_3_1.domain",
+            "id": "p_69_5_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.3.1 as a closed specialized rule-topic decision for Application of the λ-convention with the suffix ‘ylium’, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.5.1 as a closed specialized rule-topic decision for Compounds having two identical or different metal atoms, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.3.1",
+            "sourceSection": "P-69.5.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.3.1",
+            "sourceSection": "P-69.5.1",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,41 +451,41 @@
       }
     },
     {
-      "id": "P-73.3.2",
+      "id": "P-69.5.2",
       "order": 368,
-      "title": "Retained names",
-      "chapter": 7,
+      "title": "Compounds having one metal atom of class (1) and another atom of class (2)",
+      "chapter": 6,
       "sourcePdfPages": [
-        820
+        782
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_3_2.domain",
-            "kind": "retained-name-eligibility",
-            "summary": "Model P-73.3.2 as a closed specialized rule-topic decision for Retained names, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_69_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-69.5.2 as a closed specialized rule-topic decision for Compounds having one metal atom of class (1) and another atom of class (2), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.3.2",
+            "sourceSection": "P-69.5.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.3.2",
+            "sourceSection": "P-69.5.2",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,41 +515,41 @@
       }
     },
     {
-      "id": "P-73.4",
+      "id": "P-69.5.3",
       "order": 369,
-      "title": "Skeletal Replacement (‘a’) Nomenclature for Cations",
-      "chapter": 7,
+      "title": "For organometallic compounds having two metal atoms belonging to class (2)",
+      "chapter": 6,
       "sourcePdfPages": [
-        819
+        783
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "high-order-specialized-classes",
+      "family": "functional-class-and-replacement",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "high-order-specialized-classes",
+          "family": "functional-class-and-replacement",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_73_4.domain",
+            "id": "p_69_5_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature for Cations, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-69.5.3 as a closed specialized rule-topic decision for For organometallic compounds having two metal atoms belonging to class (2), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.4",
+            "sourceSection": "P-69.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.4",
+            "sourceSection": "P-69.5.3",
             "traceRequired": true
           }
         ],
@@ -567,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-69"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,12 +579,12 @@
       }
     },
     {
-      "id": "P-73.5.1",
+      "id": "P-70.1",
       "order": 370,
-      "title": "Assemblies of parent cations",
+      "title": "General Methodology",
       "chapter": 7,
       "sourcePdfPages": [
-        823
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -600,20 +600,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_5_1.domain",
+            "id": "p_70_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.5.1 as a closed specialized rule-topic decision for Assemblies of parent cations, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.5.1",
+            "sourceSection": "P-70.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.5.1",
+            "sourceSection": "P-70.1",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,12 +643,12 @@
       }
     },
     {
-      "id": "P-73.5.2",
+      "id": "P-70.2",
       "order": 371,
-      "title": "‘Ium’ and ‘ylium’ centers in the same parent hydride",
+      "title": "Seniority of Radicals and Ions",
       "chapter": 7,
       "sourcePdfPages": [
-        823
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -664,20 +664,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_5_2.domain",
+            "id": "p_70_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.5.2 as a closed specialized rule-topic decision for ‘Ium’ and ‘ylium’ centers in the same parent hydride, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.2 as a closed specialized rule-topic decision for Seniority of Radicals and Ions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.5.2",
+            "sourceSection": "P-70.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.5.2",
+            "sourceSection": "P-70.2",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,12 +707,12 @@
       }
     },
     {
-      "id": "P-73.5.3",
+      "id": "P-70.3.1",
       "order": 372,
-      "title": "Cationic characteristic groups on parent cations",
+      "title": "Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature",
       "chapter": 7,
       "sourcePdfPages": [
-        823
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -728,20 +728,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_5_3.domain",
+            "id": "p_70_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.5.3 as a closed specialized rule-topic decision for Cationic characteristic groups on parent cations, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.3.1 as a closed specialized rule-topic decision for Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.5.3",
+            "sourceSection": "P-70.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.5.3",
+            "sourceSection": "P-70.3.1",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,12 +771,12 @@
       }
     },
     {
-      "id": "P-73.6",
+      "id": "P-70.3.2",
       "order": 373,
-      "title": "Cationic Prefix Names",
+      "title": "Basic multiplying prefixes",
       "chapter": 7,
       "sourcePdfPages": [
-        825
+        785
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -792,20 +792,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_6.domain",
+            "id": "p_70_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.6 as a closed specialized rule-topic decision for Cationic Prefix Names, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-70.3.2 as a closed specialized rule-topic decision for Basic multiplying prefixes, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.6",
+            "sourceSection": "P-70.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.6",
+            "sourceSection": "P-70.3.2",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,12 +835,12 @@
       }
     },
     {
-      "id": "P-73.7",
+      "id": "P-70.3.3",
       "order": 374,
-      "title": "Choice of a Parent Structure",
+      "title": "Order of citing suffixes and endings",
       "chapter": 7,
       "sourcePdfPages": [
-        826
+        785
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -856,20 +856,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_7.domain",
-            "kind": "candidate-selection",
-            "summary": "Model P-73.7 as a closed specialized rule-topic decision for Choice of a Parent Structure, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_70_3_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-70.3.3 as a closed specialized rule-topic decision for Order of citing suffixes and endings, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.7",
+            "sourceSection": "P-70.3.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.7",
+            "sourceSection": "P-70.3.3",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,12 +899,12 @@
       }
     },
     {
-      "id": "P-73.8.1",
+      "id": "P-70.4",
       "order": 375,
-      "title": "The suffix ‘-ylium’ is preferred to the suffix ‘-ium’ with a parent hydride modified by the λ-convention",
+      "title": "General Rules for the Selection of Preferred Names",
       "chapter": 7,
       "sourcePdfPages": [
-        827
+        784
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -920,20 +920,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_8_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-73.8.1 as a closed specialized rule-topic decision for The suffix ‘-ylium’ is preferred to the suffix ‘-ium’ with a parent hydride modified by the λ-convention, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_70_4.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-70.4 as a closed specialized rule-topic decision for General Rules for the Selection of Preferred Names, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.8.1",
+            "sourceSection": "P-70.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.8.1",
+            "sourceSection": "P-70.4",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-70"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,12 +963,12 @@
       }
     },
     {
-      "id": "P-73.8.2",
+      "id": "P-71.1",
       "order": 376,
-      "title": "The suffix ‘ium’ is preferred to the suffix ‘ylium’ with a parent hydride modified by the λ-convention",
+      "title": "General Methodology",
       "chapter": 7,
       "sourcePdfPages": [
-        826
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -984,20 +984,20 @@
         },
         "predicates": [
           {
-            "id": "p_73_8_2.domain",
+            "id": "p_71_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-73.8.2 as a closed specialized rule-topic decision for The suffix ‘ium’ is preferred to the suffix ‘ylium’ with a parent hydride modified by the λ-convention, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.1 as a closed specialized rule-topic decision for General Methodology, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-73.8.2",
+            "sourceSection": "P-71.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-73.8.2",
+            "sourceSection": "P-71.1",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-73"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,12 +1027,12 @@
       }
     },
     {
-      "id": "P-74.0",
+      "id": "P-71.2.1",
       "order": 377,
-      "title": "Introduction",
+      "title": "Monovalent radicals",
       "chapter": 7,
       "sourcePdfPages": [
-        828
+        786
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1048,20 +1048,20 @@
         },
         "predicates": [
           {
-            "id": "p_74_0.domain",
+            "id": "p_71_2_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-74.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.1 as a closed specialized rule-topic decision for Monovalent radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-74.0",
+            "sourceSection": "P-71.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-74.0",
+            "sourceSection": "P-71.2.1",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-74"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,12 +1091,12 @@
       }
     },
     {
-      "id": "P-74.1.1",
+      "id": "P-71.2.2",
       "order": 378,
-      "title": "Ionic centers in the same parent structure",
+      "title": "Divalent and trivalent radicals",
       "chapter": 7,
       "sourcePdfPages": [
-        828
+        787
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1112,20 +1112,20 @@
         },
         "predicates": [
           {
-            "id": "p_74_1_1.domain",
+            "id": "p_71_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-74.1.1 as a closed specialized rule-topic decision for Ionic centers in the same parent structure, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.2 as a closed specialized rule-topic decision for Divalent and trivalent radicals, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-74.1.1",
+            "sourceSection": "P-71.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-74.1.1",
+            "sourceSection": "P-71.2.2",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-74"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,12 +1155,12 @@
       }
     },
     {
-      "id": "P-74.1.2",
+      "id": "P-71.2.3",
       "order": 379,
-      "title": "Zwitterionic compounds with at least one ionic center on a",
+      "title": "Multiple radical centers (polyradicals)",
       "chapter": 7,
       "sourcePdfPages": [
-        829
+        789
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1176,20 +1176,20 @@
         },
         "predicates": [
           {
-            "id": "p_74_1_2.domain",
+            "id": "p_71_2_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-74.1.2 as a closed specialized rule-topic decision for Zwitterionic compounds with at least one ionic center on a, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.3 as a closed specialized rule-topic decision for Multiple radical centers (polyradicals), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-74.1.2",
+            "sourceSection": "P-71.2.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-74.1.2",
+            "sourceSection": "P-71.2.3",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-74"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,12 +1219,12 @@
       }
     },
     {
-      "id": "P-74.1.3",
+      "id": "P-71.2.4",
       "order": 380,
-      "title": "Anionic and cationic centers on different parent structures",
+      "title": "Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions",
       "chapter": 7,
       "sourcePdfPages": [
-        829
+        790
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1240,20 +1240,20 @@
         },
         "predicates": [
           {
-            "id": "p_74_1_3.domain",
+            "id": "p_71_2_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-74.1.3 as a closed specialized rule-topic decision for Anionic and cationic centers on different parent structures, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-71.2.4 as a closed specialized rule-topic decision for Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-74.1.3",
+            "sourceSection": "P-71.2.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-74.1.3",
+            "sourceSection": "P-71.2.4",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-74"
+        "P-71"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

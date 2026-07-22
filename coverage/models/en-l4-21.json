@@ -3,12 +3,12 @@
   "id": "en-l4-21",
   "records": [
     {
-      "id": "P-77.1.3",
+      "id": "P-72.5.2",
       "order": 401,
-      "title": "Traditional methods of naming salts of organic base when",
+      "title": "‘Ide’ and ‘uide’ centers in the same parent hydride",
       "chapter": 7,
       "sourcePdfPages": [
-        842
+        805
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,20 +24,20 @@
         },
         "predicates": [
           {
-            "id": "p_77_1_3.domain",
-            "kind": "name-construction",
-            "summary": "Model P-77.1.3 as a closed specialized rule-topic decision for Traditional methods of naming salts of organic base when, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_72_5_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-72.5.2 as a closed specialized rule-topic decision for ‘Ide’ and ‘uide’ centers in the same parent hydride, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-77.1.3",
+            "sourceSection": "P-72.5.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-77.1.3",
+            "sourceSection": "P-72.5.2",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-77"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,12 +67,12 @@
       }
     },
     {
-      "id": "P-77.2.1",
+      "id": "P-72.5.3",
       "order": 402,
-      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "title": "Anionic characteristic groups on anionic parent hydrides",
       "chapter": 7,
       "sourcePdfPages": [
-        842
+        805
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -88,20 +88,20 @@
         },
         "predicates": [
           {
-            "id": "p_77_2_1.domain",
+            "id": "p_72_5_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-77.2.1 as a closed specialized rule-topic decision for Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.5.3 as a closed specialized rule-topic decision for Anionic characteristic groups on anionic parent hydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-77.2.1",
+            "sourceSection": "P-72.5.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-77.2.1",
+            "sourceSection": "P-72.5.3",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-77"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,12 +131,12 @@
       }
     },
     {
-      "id": "P-77.2.2",
+      "id": "P-72.6.1",
       "order": 403,
-      "title": "Substitutive nomenclature is used to derive IUPAC preferred names for monosalts of polyhydroxy compounds",
+      "title": "Prefixes for anionic centers derived from acid characteristic groups",
       "chapter": 7,
       "sourcePdfPages": [
-        842
+        806
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -152,20 +152,20 @@
         },
         "predicates": [
           {
-            "id": "p_77_2_2.domain",
+            "id": "p_72_6_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-77.2.2 as a closed specialized rule-topic decision for Substitutive nomenclature is used to derive IUPAC preferred names for monosalts of polyhydroxy compounds, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.6.1 as a closed specialized rule-topic decision for Prefixes for anionic centers derived from acid characteristic groups, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-77.2.2",
+            "sourceSection": "P-72.6.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-77.2.2",
+            "sourceSection": "P-72.6.1",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-77"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,12 +195,12 @@
       }
     },
     {
-      "id": "P-77.3.1",
+      "id": "P-72.6.2",
       "order": 404,
-      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "title": "Prefixes for anionic chalcogens",
       "chapter": 7,
       "sourcePdfPages": [
-        842
+        806
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -216,20 +216,20 @@
         },
         "predicates": [
           {
-            "id": "p_77_3_1.domain",
+            "id": "p_72_6_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-77.3.1 as a closed specialized rule-topic decision for Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.6.2 as a closed specialized rule-topic decision for Prefixes for anionic chalcogens, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-77.3.1",
+            "sourceSection": "P-72.6.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-77.3.1",
+            "sourceSection": "P-72.6.2",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-77"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,12 +259,12 @@
       }
     },
     {
-      "id": "P-77.3.2",
+      "id": "P-72.6.3",
       "order": 405,
-      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for",
+      "title": "Systematically formed prefixes that include anionic center(s)",
       "chapter": 7,
       "sourcePdfPages": [
-        843
+        806
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -280,20 +280,20 @@
         },
         "predicates": [
           {
-            "id": "p_77_3_2.domain",
+            "id": "p_72_6_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-77.3.2 as a closed specialized rule-topic decision for Substitutive nomenclature is used to derive preferred IUPAC names for, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.6.3 as a closed specialized rule-topic decision for Systematically formed prefixes that include anionic center(s), with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-77.3.2",
+            "sourceSection": "P-72.6.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-77.3.2",
+            "sourceSection": "P-72.6.3",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-77"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,41 +323,41 @@
       }
     },
     {
-      "id": "P-80",
+      "id": "P-72.7",
       "order": 406,
-      "title": "Introduction",
-      "chapter": 8,
+      "title": "Choice of an Anionic Parent Structure",
+      "chapter": 7,
       "sourcePdfPages": [
-        844
+        807
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_80.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-80 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_72_7.domain",
+            "kind": "candidate-selection",
+            "summary": "Model P-72.7 as a closed specialized rule-topic decision for Choice of an Anionic Parent Structure, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-80",
+            "sourceSection": "P-72.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-80",
+            "sourceSection": "P-72.7",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-80"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,41 +387,41 @@
       }
     },
     {
-      "id": "P-81.1",
+      "id": "P-72.8.1",
       "order": 407,
-      "title": "Nuclide Symbols",
-      "chapter": 8,
+      "title": "The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention",
+      "chapter": 7,
       "sourcePdfPages": [
-        844
+        808
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_81_1.domain",
+            "id": "p_72_8_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-81.1 as a closed specialized rule-topic decision for Nuclide Symbols, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.8.1 as a closed specialized rule-topic decision for The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-81.1",
+            "sourceSection": "P-72.8.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-81.1",
+            "sourceSection": "P-72.8.1",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-81"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,41 +451,41 @@
       }
     },
     {
-      "id": "P-81.2",
+      "id": "P-72.8.2",
       "order": 408,
-      "title": "Atomic Symbols",
-      "chapter": 8,
+      "title": "The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention",
+      "chapter": 7,
       "sourcePdfPages": [
-        844
+        809
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_81_2.domain",
+            "id": "p_72_8_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-81.2 as a closed specialized rule-topic decision for Atomic Symbols, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-72.8.2 as a closed specialized rule-topic decision for The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-81.2",
+            "sourceSection": "P-72.8.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-81.2",
+            "sourceSection": "P-72.8.2",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-81"
+        "P-72"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,233 +515,41 @@
       }
     },
     {
-      "id": "P-81.3",
+      "id": "P-73.0",
       "order": 409,
-      "title": "Names for Hydrogen Atoms and Ions",
-      "chapter": 8,
-      "sourcePdfPages": [
-        844
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_81_3.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-81.3 as a closed specialized rule-topic decision for Names for Hydrogen Atoms and Ions, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-81.3",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-81.3",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-81"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-81.4",
-      "order": 410,
-      "title": "Isotopically Unmodified Compounds",
-      "chapter": 8,
-      "sourcePdfPages": [
-        845
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_81_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-81.4 as a closed specialized rule-topic decision for Isotopically Unmodified Compounds, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-81.4",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-81.4",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-81"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-81.5",
-      "order": 411,
-      "title": "Isotopically Modified Compounds",
-      "chapter": 8,
-      "sourcePdfPages": [
-        845
-      ],
-      "maturityLevel": "L4-rule-modeled",
-      "modelStatus": "structured-model",
-      "runtimeStatus": "not-executable",
-      "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
-      "model": {
-        "inputDomain": {
-          "language": "en",
-          "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
-          "sectionScoped": true
-        },
-        "predicates": [
-          {
-            "id": "p_81_5.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-81.5 as a closed specialized rule-topic decision for Isotopically Modified Compounds, with explicit route selection and malformed-section boundary rejection."
-          }
-        ],
-        "actions": [
-          {
-            "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-81.5",
-            "traceRequired": true
-          },
-          {
-            "kind": "trace-source-section",
-            "sourceSection": "P-81.5",
-            "traceRequired": true
-          }
-        ],
-        "priorityChain": [
-          "same-authority-correction-snapshot",
-          "explicit-section-exception",
-          "specific-section-scope",
-          "family-general-wording",
-          "unsupported-if-unresolved"
-        ],
-        "outputs": [
-          "structured-rule-decision",
-          "unsupported-until-public-api-implementation-exists"
-        ],
-        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
-      },
-      "dependencies": [
-        "P-81"
-      ],
-      "implementationHandoff": {
-        "nextLevel": "L5-structure-to-name",
-        "requiredBeforeExecution": [
-          "re-read cited source pages",
-          "bind model predicates to ChemicalGraph facts or name AST facts",
-          "add public API positive, negative, boundary, and order-invariance tests"
-        ]
-      }
-    },
-    {
-      "id": "P-82.0",
-      "order": 412,
       "title": "Introduction",
-      "chapter": 8,
+      "chapter": 7,
       "sourcePdfPages": [
-        845
+        809
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_82_0.domain",
+            "id": "p_73_0.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-82.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-73.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-82.0",
+            "sourceSection": "P-73.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-82.0",
+            "sourceSection": "P-73.0",
             "traceRequired": true
           }
         ],
@@ -759,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-82"
+        "P-73"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,41 +579,41 @@
       }
     },
     {
-      "id": "P-82.1",
-      "order": 413,
-      "title": "Formulas",
-      "chapter": 8,
+      "id": "P-73.1.1",
+      "order": 410,
+      "title": "Cationic centers in parent hydrides",
+      "chapter": 7,
       "sourcePdfPages": [
-        845
+        809
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
       "runtimeStatus": "not-executable",
       "countsForEvidenceV2": false,
-      "family": "isotopic-modification",
+      "family": "high-order-specialized-classes",
       "model": {
         "inputDomain": {
           "language": "en",
           "ruleSet": "en-iupac-blue-book-2013-v3",
-          "family": "isotopic-modification",
+          "family": "high-order-specialized-classes",
           "sectionScoped": true
         },
         "predicates": [
           {
-            "id": "p_82_1.domain",
+            "id": "p_73_1_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-82.1 as a closed specialized rule-topic decision for Formulas, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-73.1.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-82.1",
+            "sourceSection": "P-73.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-82.1",
+            "sourceSection": "P-73.1.1",
             "traceRequired": true
           }
         ],
@@ -823,7 +631,647 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-82"
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.1.2.1",
+      "order": 411,
+      "title": "Cationic compounds derived from neutral compounds expressed by suffixes",
+      "chapter": 7,
+      "sourcePdfPages": [
+        811
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_1_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.1.2.1 as a closed specialized rule-topic decision for Cationic compounds derived from neutral compounds expressed by suffixes, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.1.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.1.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.1.2.2",
+      "order": 412,
+      "title": "Uronium ions and chalcogen analogues",
+      "chapter": 7,
+      "sourcePdfPages": [
+        811
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_1_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.1.2.2 as a closed specialized rule-topic decision for Uronium ions and chalcogen analogues, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.1.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.1.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.2.1",
+      "order": 413,
+      "title": "Functional class names",
+      "chapter": 7,
+      "sourcePdfPages": [
+        814
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.2.1 as a closed specialized rule-topic decision for Functional class names, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.2.2.1",
+      "order": 414,
+      "title": "Cationic centers in parent hydrides",
+      "chapter": 7,
+      "sourcePdfPages": [
+        814
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_2_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.2.2.1 as a closed specialized rule-topic decision for Cationic centers in parent hydrides, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.2.2.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.2.2.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.2.2.2",
+      "order": 415,
+      "title": "‘Added indicated hydrogen’",
+      "chapter": 7,
+      "sourcePdfPages": [
+        814
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_2_2_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.2.2.2 as a closed specialized rule-topic decision for ‘Added indicated hydrogen’, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.2.2.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.2.2.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.2.2.3",
+      "order": 416,
+      "title": "Diazonium ions",
+      "chapter": 7,
+      "sourcePdfPages": [
+        814
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_2_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.2.2.3 as a closed specialized rule-topic decision for Diazonium ions, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.2.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.2.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.2.3",
+      "order": 417,
+      "title": "Cationic centers on characteristic groups",
+      "chapter": 7,
+      "sourcePdfPages": [
+        814
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_2_3.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.2.3 as a closed specialized rule-topic decision for Cationic centers on characteristic groups, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.2.3",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.2.3",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.3.1",
+      "order": 418,
+      "title": "Application of the λ-convention with the suffix ‘ylium’",
+      "chapter": 7,
+      "sourcePdfPages": [
+        819
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_3_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.3.1 as a closed specialized rule-topic decision for Application of the λ-convention with the suffix ‘ylium’, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.3.1",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.3.1",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.3.2",
+      "order": 419,
+      "title": "Retained names",
+      "chapter": 7,
+      "sourcePdfPages": [
+        820
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_3_2.domain",
+            "kind": "retained-name-eligibility",
+            "summary": "Model P-73.3.2 as a closed specialized rule-topic decision for Retained names, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.3.2",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.3.2",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
+      ],
+      "implementationHandoff": {
+        "nextLevel": "L5-structure-to-name",
+        "requiredBeforeExecution": [
+          "re-read cited source pages",
+          "bind model predicates to ChemicalGraph facts or name AST facts",
+          "add public API positive, negative, boundary, and order-invariance tests"
+        ]
+      }
+    },
+    {
+      "id": "P-73.4",
+      "order": 420,
+      "title": "Skeletal Replacement (‘a’) Nomenclature for Cations",
+      "chapter": 7,
+      "sourcePdfPages": [
+        819
+      ],
+      "maturityLevel": "L4-rule-modeled",
+      "modelStatus": "structured-model",
+      "runtimeStatus": "not-executable",
+      "countsForEvidenceV2": false,
+      "family": "high-order-specialized-classes",
+      "model": {
+        "inputDomain": {
+          "language": "en",
+          "ruleSet": "en-iupac-blue-book-2013-v3",
+          "family": "high-order-specialized-classes",
+          "sectionScoped": true
+        },
+        "predicates": [
+          {
+            "id": "p_73_4.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-73.4 as a closed specialized rule-topic decision for Skeletal Replacement (‘a’) Nomenclature for Cations, with explicit route selection and malformed-section boundary rejection."
+          }
+        ],
+        "actions": [
+          {
+            "kind": "classify-and-route-rule-family",
+            "sourceSection": "P-73.4",
+            "traceRequired": true
+          },
+          {
+            "kind": "trace-source-section",
+            "sourceSection": "P-73.4",
+            "traceRequired": true
+          }
+        ],
+        "priorityChain": [
+          "same-authority-correction-snapshot",
+          "explicit-section-exception",
+          "specific-section-scope",
+          "family-general-wording",
+          "unsupported-if-unresolved"
+        ],
+        "outputs": [
+          "structured-rule-decision",
+          "unsupported-until-public-api-implementation-exists"
+        ],
+        "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
+      },
+      "dependencies": [
+        "P-73"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

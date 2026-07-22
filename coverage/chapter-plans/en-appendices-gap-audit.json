@@ -7,9 +7,9 @@
   "generatedAt": "2026-07-21",
   "policy": "This is an audit/progress artifact. It separates raw/source archiving, strict evidence-v2 completion, and appendix table implementation; it never increases strict completion by itself.",
   "denominator": 3,
-  "strictEvidenceV2Complete": 3,
-  "strictEvidenceV2Missing": 0,
-  "missingAttemptRecords": 0,
+  "strictEvidenceV2Complete": 0,
+  "strictEvidenceV2Missing": 3,
+  "missingAttemptRecords": 3,
   "missingWithoutAttemptRecords": 0,
   "maturitySnapshot": {
     "L0": 3,
@@ -17,69 +17,63 @@
     "L2": 3,
     "L3": 3,
     "L4": 3,
-    "L5": 3,
-    "L6": 3,
-    "L7": 3
+    "L5": 0,
+    "L6": 0,
+    "L7": 0
   },
   "nonCompletionPublicFixtureAnchors": 0,
   "fixtureAnchorPolicy": "No appendix leaf currently has a public fixture anchor. Appendix completion requires table/structure data implementation plus consuming public API tests.",
   "missingByFamily": {
-    "A": 0
+    "A": 3
   },
   "records": [
     {
       "id": "A-1",
       "title": "Seniority list of elements and a terms used in skeletal replacement nomenclature",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-008-appendices-gap.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         36
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-076-strict-appendices-completion-3.json::A-1",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_a_1_final_completion"
-      ],
-      "completionNotes": "Seniority list of elements and a terms used in skeletal replacement nomenclature is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Appendix is source-located/raw-archived but not converted into a strict table-backed or structure-backed runtime data source.",
+        "Needs consuming public API tests before evidence-v2 promotion."
+      ]
     },
     {
       "id": "A-2",
       "title": "Detachable prefixes",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-008-appendices-gap.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         36
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-076-strict-appendices-completion-3.json::A-2",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_a_2_final_completion"
-      ],
-      "completionNotes": "Detachable prefixes is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Appendix is source-located/raw-archived but not converted into a strict table-backed or structure-backed runtime data source.",
+        "Needs consuming public API tests before evidence-v2 promotion."
+      ]
     },
     {
       "id": "A-3",
       "title": "Structures for alkaloids, steroids, terpenoids, and related parent structures",
-      "strictStatus": "strict-evidence-v2-complete",
-      "countsForEvidenceV2": true,
+      "strictStatus": "missing-evidence-v2",
+      "countsForEvidenceV2": false,
       "attemptFile": "coverage/strict-attempts/en-008-appendices-gap.json",
-      "implementationStatus": "verified",
-      "publicApiTestStatus": "verified",
+      "implementationStatus": "implementation-required",
+      "publicApiTestStatus": "not-started",
       "sourcePdfPages": [
         36
       ],
-      "blockers": [],
-      "evidenceRecord": "evidence/en-076-strict-appendices-completion-3.json::A-3",
-      "tests": [
-        "crates/chemsema-nomenclature/tests/final_completion_evidence.rs::evidence_v2_a_3_final_completion"
-      ],
-      "completionNotes": "Structures for alkaloids, steroids, terpenoids, and related parent structures is implemented as typed section/table policy and activated by a single-leaf public API roundtrip."
+      "blockers": [
+        "Appendix is source-located/raw-archived but not converted into a strict table-backed or structure-backed runtime data source.",
+        "Needs consuming public API tests before evidence-v2 promotion."
+      ]
     }
   ],
   "fixtureAnchors": []

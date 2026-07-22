@@ -3,12 +3,12 @@
   "id": "en-l4-13",
   "records": [
     {
-      "id": "P-67.1.4.1.1",
+      "id": "P-66.1.1.3",
       "order": 241,
-      "title": "Preselected prefixes",
+      "title": "Substitution of primary amides",
       "chapter": 6,
       "sourcePdfPages": [
-        704
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -24,20 +24,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_1_1.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.1.1 as a closed specialized rule-topic decision for Preselected prefixes, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_66_1_1_3.domain",
+            "kind": "derivative-construction",
+            "summary": "Model P-66.1.1.3 as a closed specialized rule-topic decision for Substitution of primary amides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.1.1",
+            "sourceSection": "P-66.1.1.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.1.1",
+            "sourceSection": "P-66.1.1.3",
             "traceRequired": true
           }
         ],
@@ -55,7 +55,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -67,12 +67,12 @@
       }
     },
     {
-      "id": "P-67.1.4.1.2",
+      "id": "P-66.1.1.4",
       "order": 242,
-      "title": "Substituent groups for general nomenclature",
+      "title": "Amides denoted as prefixes",
       "chapter": 6,
       "sourcePdfPages": [
-        704
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -88,20 +88,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_1_2.domain",
+            "id": "p_66_1_1_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.1.2 as a closed specialized rule-topic decision for Substituent groups for general nomenclature, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.1.4 as a closed specialized rule-topic decision for Amides denoted as prefixes, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.1.2",
+            "sourceSection": "P-66.1.1.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.1.2",
+            "sourceSection": "P-66.1.1.4",
             "traceRequired": true
           }
         ],
@@ -119,7 +119,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -131,12 +131,12 @@
       }
     },
     {
-      "id": "P-67.1.4.1.3",
+      "id": "P-66.1.2",
       "order": 243,
-      "title": "Compound and complex substituent groups",
+      "title": "Secondary and tertiary amides",
       "chapter": 6,
       "sourcePdfPages": [
-        704
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -152,20 +152,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_1_3.domain",
+            "id": "p_66_1_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.1.3 as a closed specialized rule-topic decision for Compound and complex substituent groups, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.2 as a closed specialized rule-topic decision for Secondary and tertiary amides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.1.3",
+            "sourceSection": "P-66.1.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.1.3",
+            "sourceSection": "P-66.1.2",
             "traceRequired": true
           }
         ],
@@ -183,7 +183,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -195,12 +195,12 @@
       }
     },
     {
-      "id": "P-67.1.4.2",
+      "id": "P-66.1.3",
       "order": 244,
-      "title": "Substituent groups derived from boron acid and silicic acid",
+      "title": "‘Hidden’ amides",
       "chapter": 6,
       "sourcePdfPages": [
-        704
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -216,20 +216,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_2.domain",
+            "id": "p_66_1_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.2 as a closed specialized rule-topic decision for Substituent groups derived from boron acid and silicic acid, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.3 as a closed specialized rule-topic decision for ‘Hidden’ amides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.2",
+            "sourceSection": "P-66.1.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.2",
+            "sourceSection": "P-66.1.3",
             "traceRequired": true
           }
         ],
@@ -247,7 +247,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -259,12 +259,12 @@
       }
     },
     {
-      "id": "P-67.1.4.3",
+      "id": "P-66.1.4",
       "order": 245,
-      "title": "Substituent groups derived from nitric and nitrous acids",
+      "title": "Chalcogen analogues of amides",
       "chapter": 6,
       "sourcePdfPages": [
-        709
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -280,20 +280,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_3.domain",
+            "id": "p_66_1_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.3 as a closed specialized rule-topic decision for Substituent groups derived from nitric and nitrous acids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.4 as a closed specialized rule-topic decision for Chalcogen analogues of amides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.3",
+            "sourceSection": "P-66.1.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.3",
+            "sourceSection": "P-66.1.4",
             "traceRequired": true
           }
         ],
@@ -311,7 +311,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -323,12 +323,12 @@
       }
     },
     {
-      "id": "P-67.1.4.4",
+      "id": "P-66.1.5",
       "order": 246,
-      "title": "Substituent groups derived from chalcogen acids",
+      "title": "Lactams, lactims, sultams, and sultims",
       "chapter": 6,
       "sourcePdfPages": [
-        704
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -344,20 +344,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_4.domain",
+            "id": "p_66_1_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.4 as a closed specialized rule-topic decision for Substituent groups derived from chalcogen acids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.5 as a closed specialized rule-topic decision for Lactams, lactims, sultams, and sultims, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.4",
+            "sourceSection": "P-66.1.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.4",
+            "sourceSection": "P-66.1.5",
             "traceRequired": true
           }
         ],
@@ -375,7 +375,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -387,12 +387,12 @@
       }
     },
     {
-      "id": "P-67.1.4.5",
+      "id": "P-66.1.6.1",
       "order": 247,
-      "title": "Substituent groups derived from halogen acids",
+      "title": "Carbonic acid and related compounds",
       "chapter": 6,
       "sourcePdfPages": [
-        704
+        652
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -408,20 +408,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_4_5.domain",
+            "id": "p_66_1_6_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.4.5 as a closed specialized rule-topic decision for Substituent groups derived from halogen acids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.6.1 as a closed specialized rule-topic decision for Carbonic acid and related compounds, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.4.5",
+            "sourceSection": "P-66.1.6.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.4.5",
+            "sourceSection": "P-66.1.6.1",
             "traceRequired": true
           }
         ],
@@ -439,7 +439,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -451,12 +451,12 @@
       }
     },
     {
-      "id": "P-67.1.5",
+      "id": "P-66.1.6.2",
       "order": 248,
-      "title": "Seniority order among noncarbon oxoacids and derivatives",
+      "title": "Cyanic acid",
       "chapter": 6,
       "sourcePdfPages": [
-        691
+        638
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -472,20 +472,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_5.domain",
-            "kind": "derivative-construction",
-            "summary": "Model P-67.1.5 as a closed specialized rule-topic decision for Seniority order among noncarbon oxoacids and derivatives, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_66_1_6_2.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-66.1.6.2 as a closed specialized rule-topic decision for Cyanic acid, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.5",
+            "sourceSection": "P-66.1.6.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.5",
+            "sourceSection": "P-66.1.6.2",
             "traceRequired": true
           }
         ],
@@ -503,7 +503,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -515,12 +515,12 @@
       }
     },
     {
-      "id": "P-67.1.6",
+      "id": "P-66.1.6.3",
       "order": 249,
-      "title": "aci-Nitro compounds",
+      "title": "Di- and polycarbonic acids",
       "chapter": 6,
       "sourcePdfPages": [
-        691
+        657
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -536,20 +536,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_1_6.domain",
+            "id": "p_66_1_6_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.1.6 as a closed specialized rule-topic decision for aci-Nitro compounds, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.6.3 as a closed specialized rule-topic decision for Di- and polycarbonic acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.1.6",
+            "sourceSection": "P-66.1.6.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.1.6",
+            "sourceSection": "P-66.1.6.3",
             "traceRequired": true
           }
         ],
@@ -567,7 +567,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -579,12 +579,12 @@
       }
     },
     {
-      "id": "P-67.2.1",
+      "id": "P-66.1.7",
       "order": 250,
-      "title": "Preselected names",
+      "title": "Polyfunctional amides",
       "chapter": 6,
       "sourcePdfPages": [
-        599
+        637
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -600,20 +600,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_1.domain",
+            "id": "p_66_1_7.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.1 as a closed specialized rule-topic decision for Preselected names, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.1.7 as a closed specialized rule-topic decision for Polyfunctional amides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.1",
+            "sourceSection": "P-66.1.7",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.1",
+            "sourceSection": "P-66.1.7",
             "traceRequired": true
           }
         ],
@@ -631,7 +631,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -643,12 +643,12 @@
       }
     },
     {
-      "id": "P-67.2.2",
+      "id": "P-66.2.1",
       "order": 251,
-      "title": "Functional replacement derivatives of di- and polynuclear noncarbon oxoacids",
+      "title": "Acyclic imides and cyclic imides",
       "chapter": 6,
       "sourcePdfPages": [
-        713
+        658
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -664,20 +664,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_2.domain",
-            "kind": "derivative-construction",
-            "summary": "Model P-67.2.2 as a closed specialized rule-topic decision for Functional replacement derivatives of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_66_2_1.domain",
+            "kind": "rule-family-routing",
+            "summary": "Model P-66.2.1 as a closed specialized rule-topic decision for Acyclic imides and cyclic imides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.2",
+            "sourceSection": "P-66.2.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.2",
+            "sourceSection": "P-66.2.1",
             "traceRequired": true
           }
         ],
@@ -695,7 +695,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -707,12 +707,12 @@
       }
     },
     {
-      "id": "P-67.2.3",
+      "id": "P-66.2.2",
       "order": 252,
-      "title": "Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids",
+      "title": "Imide prefixes",
       "chapter": 6,
       "sourcePdfPages": [
-        610
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -728,20 +728,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_3.domain",
+            "id": "p_66_2_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.3 as a closed specialized rule-topic decision for Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.2.2 as a closed specialized rule-topic decision for Imide prefixes, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.3",
+            "sourceSection": "P-66.2.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.3",
+            "sourceSection": "P-66.2.2",
             "traceRequired": true
           }
         ],
@@ -759,7 +759,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -771,12 +771,12 @@
       }
     },
     {
-      "id": "P-67.2.4",
+      "id": "P-66.3.0",
       "order": 253,
-      "title": "Amides and hydrazides of di- and polynuclear noncarbon oxoacids",
+      "title": "Definition",
       "chapter": 6,
       "sourcePdfPages": [
-        713
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -792,20 +792,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_4.domain",
-            "kind": "rule-family-routing",
-            "summary": "Model P-67.2.4 as a closed specialized rule-topic decision for Amides and hydrazides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "id": "p_66_3_0.domain",
+            "kind": "domain-definition",
+            "summary": "Model P-66.3.0 as a closed specialized rule-topic decision for Definition, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.4",
+            "sourceSection": "P-66.3.0",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.4",
+            "sourceSection": "P-66.3.0",
             "traceRequired": true
           }
         ],
@@ -823,7 +823,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -835,12 +835,12 @@
       }
     },
     {
-      "id": "P-67.2.5",
+      "id": "P-66.3.1",
       "order": 254,
-      "title": "Esters and anhydrides of di- and polynuclear noncarbon oxoacids",
+      "title": "Systematic names",
       "chapter": 6,
       "sourcePdfPages": [
-        714
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -856,20 +856,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_5.domain",
+            "id": "p_66_3_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.5 as a closed specialized rule-topic decision for Esters and anhydrides of di- and polynuclear noncarbon oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.3.1 as a closed specialized rule-topic decision for Systematic names, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.5",
+            "sourceSection": "P-66.3.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.5",
+            "sourceSection": "P-66.3.1",
             "traceRequired": true
           }
         ],
@@ -887,7 +887,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -899,12 +899,12 @@
       }
     },
     {
-      "id": "P-67.2.6",
+      "id": "P-66.3.2",
       "order": 255,
-      "title": "Substituent groups derived from polyacids",
+      "title": "Substituent groups derived from hydrazides",
       "chapter": 6,
       "sourcePdfPages": [
-        714
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -920,20 +920,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_2_6.domain",
+            "id": "p_66_3_2.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.2.6 as a closed specialized rule-topic decision for Substituent groups derived from polyacids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.3.2 as a closed specialized rule-topic decision for Substituent groups derived from hydrazides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.2.6",
+            "sourceSection": "P-66.3.2",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.2.6",
+            "sourceSection": "P-66.3.2",
             "traceRequired": true
           }
         ],
@@ -951,7 +951,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -963,12 +963,12 @@
       }
     },
     {
-      "id": "P-67.3.1",
+      "id": "P-66.3.3",
       "order": 256,
-      "title": "Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids",
+      "title": "Substituted hydrazides",
       "chapter": 6,
       "sourcePdfPages": [
-        694
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -984,20 +984,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_3_1.domain",
+            "id": "p_66_3_3.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.3.1 as a closed specialized rule-topic decision for Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.3.3 as a closed specialized rule-topic decision for Substituted hydrazides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.3.1",
+            "sourceSection": "P-66.3.3",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.3.1",
+            "sourceSection": "P-66.3.3",
             "traceRequired": true
           }
         ],
@@ -1015,7 +1015,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1027,12 +1027,12 @@
       }
     },
     {
-      "id": "P-67.3.2",
+      "id": "P-66.3.4",
       "order": 257,
-      "title": "The disulfurous acid name dilemma",
+      "title": "Chalogen analogues of hydrazides",
       "chapter": 6,
       "sourcePdfPages": [
-        721
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1048,20 +1048,20 @@
         },
         "predicates": [
           {
-            "id": "p_67_3_2.domain",
+            "id": "p_66_3_4.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-67.3.2 as a closed specialized rule-topic decision for The disulfurous acid name dilemma, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.3.4 as a closed specialized rule-topic decision for Chalogen analogues of hydrazides, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-67.3.2",
+            "sourceSection": "P-66.3.4",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-67.3.2",
+            "sourceSection": "P-66.3.4",
             "traceRequired": true
           }
         ],
@@ -1079,7 +1079,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-67"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1091,12 +1091,12 @@
       }
     },
     {
-      "id": "P-68.0",
+      "id": "P-66.3.5",
       "order": 258,
-      "title": "Introduction",
+      "title": "Hydrazides from carbonic, cyanic, and di- and the polycarbonic acids",
       "chapter": 6,
       "sourcePdfPages": [
-        723
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1112,20 +1112,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_0.domain",
+            "id": "p_66_3_5.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.0 as a closed specialized rule-topic decision for Introduction, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.3.5 as a closed specialized rule-topic decision for Hydrazides from carbonic, cyanic, and di- and the polycarbonic acids, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.0",
+            "sourceSection": "P-66.3.5",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.0",
+            "sourceSection": "P-66.3.5",
             "traceRequired": true
           }
         ],
@@ -1143,7 +1143,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1155,12 +1155,12 @@
       }
     },
     {
-      "id": "P-68.1.1",
+      "id": "P-66.3.6",
       "order": 259,
-      "title": "Parent hydrides",
+      "title": "Semioxamazones",
       "chapter": 6,
       "sourcePdfPages": [
-        724
+        659
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1176,20 +1176,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_1.domain",
+            "id": "p_66_3_6.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.1 as a closed specialized rule-topic decision for Parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.3.6 as a closed specialized rule-topic decision for Semioxamazones, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.1",
+            "sourceSection": "P-66.3.6",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.1",
+            "sourceSection": "P-66.3.6",
             "traceRequired": true
           }
         ],
@@ -1207,7 +1207,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",
@@ -1219,12 +1219,12 @@
       }
     },
     {
-      "id": "P-68.1.2",
+      "id": "P-66.4.1.1",
       "order": 260,
-      "title": "Names for substituent groups derived from parent hydrides",
+      "title": "Suffixes for amidines",
       "chapter": 6,
       "sourcePdfPages": [
-        724
+        666
       ],
       "maturityLevel": "L4-rule-modeled",
       "modelStatus": "structured-model",
@@ -1240,20 +1240,20 @@
         },
         "predicates": [
           {
-            "id": "p_68_1_2.domain",
+            "id": "p_66_4_1_1.domain",
             "kind": "rule-family-routing",
-            "summary": "Model P-68.1.2 as a closed specialized rule-topic decision for Names for substituent groups derived from parent hydrides, with explicit route selection and malformed-section boundary rejection."
+            "summary": "Model P-66.4.1.1 as a closed specialized rule-topic decision for Suffixes for amidines, with explicit route selection and malformed-section boundary rejection."
           }
         ],
         "actions": [
           {
             "kind": "classify-and-route-rule-family",
-            "sourceSection": "P-68.1.2",
+            "sourceSection": "P-66.4.1.1",
             "traceRequired": true
           },
           {
             "kind": "trace-source-section",
-            "sourceSection": "P-68.1.2",
+            "sourceSection": "P-66.4.1.1",
             "traceRequired": true
           }
         ],
@@ -1271,7 +1271,7 @@
         "negativeBoundary": "reject adjacent-section, malformed, or out-of-domain forms"
       },
       "dependencies": [
-        "P-68"
+        "P-66"
       ],
       "implementationHandoff": {
         "nextLevel": "L5-structure-to-name",

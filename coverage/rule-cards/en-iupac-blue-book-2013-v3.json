@@ -6518,329 +6518,329 @@
       "conflictNotes": "No conflict recorded inside the bounded haloalkane slice."
     },
     {
-      "id": "en.iupac2013.p-62.0",
+      "id": "en.p62.0",
       "section": "P-62.0",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Introduction is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.0 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.0 concerns amine/imine nomenclature (Introduction) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.0 ???/???????Introduction??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.1",
+      "id": "en.p62.1",
       "section": "P-62.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "General Methodology is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.1 concerns amine/imine nomenclature (General methodology) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.1 ???/???????General methodology??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.2.1",
+      "id": "en.p62.2.1",
       "section": "P-62.2.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Primary amines is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.2.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.2.1 concerns amine/imine nomenclature (Primary amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.1 ???/???????Primary amines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.2.2",
+      "id": "en.p62.2.2",
       "section": "P-62.2.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Secondary and tertiary amines is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.2.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.2.2 concerns amine/imine nomenclature (Secondary and tertiary amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.2 ???/???????Secondary and tertiary amines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.2.3",
+      "id": "en.p62.2.3",
       "section": "P-62.2.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "The prefix ‘amino’ is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.2.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.2.3 concerns amine/imine nomenclature (The amino prefix) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.3 ???/???????The amino prefix??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.2.4",
+      "id": "en.p62.2.4",
       "section": "P-62.2.4",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Polyamines is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.2.4 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.2.4 concerns amine/imine nomenclature (Polyamines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.4 ???/???????Polyamines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.2.5",
+      "id": "en.p62.2.5",
       "section": "P-62.2.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Multiplicative nomenclature is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.2.5 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.2.5 concerns amine/imine nomenclature (Multiplicative amine nomenclature) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.5 ???/???????Multiplicative amine nomenclature??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.2.6",
+      "id": "en.p62.2.6",
       "section": "P-62.2.6",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Modification of the degree of saturation/unsaturation of amines is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.2.6 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.2.6 concerns amine/imine nomenclature (Saturation/unsaturation modification of amines) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.2.6 ???/???????Saturation/unsaturation modification of amines??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.3.1",
+      "id": "en.p62.3.1",
       "section": "P-62.3.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Substitutive names for imines is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.3.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.3.1 concerns amine/imine nomenclature (Substitutive imine names) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.3.1 ???/???????Substitutive imine names??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.4",
+      "id": "en.p62.4",
       "section": "P-62.4",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "N-Substitution of Amines and Imines by Heteroatoms is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.4 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.4 concerns amine/imine nomenclature (N-substitution by heteroatoms) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.4 ???/???????N-substitution by heteroatoms??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.5",
+      "id": "en.p62.5",
       "section": "P-62.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Amine Oxides, Imine Oxides, and Chalcogen Analogues is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.5 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.5 concerns amine/imine nomenclature (Amine/imine oxides and chalcogen analogues) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.5 ???/???????Amine/imine oxides and chalcogen analogues??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.6.1",
+      "id": "en.p62.6.1",
       "section": "P-62.6.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Cation and anion names is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.6.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.6.1 concerns amine/imine nomenclature (Amine/imine cation and anion names) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.6.1 ???/???????Amine/imine cation and anion names??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-62.6.2",
+      "id": "en.p62.6.2",
       "section": "P-62.6.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Salts of indefinite structure (adducts) is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-62.6.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "P-62.6.2 concerns amine/imine nomenclature (Salts of indefinite structure) and requires fresh public API evidence; the previous chalcogen-functional placeholder was downgraded.",
+      "summaryZh": "P-62.6.2 ???/???????Salts of indefinite structure??????????????????????? API ???",
+      "priorityNotes": "Revalidate against P-62 nitrogen-function rules before restoring any strict claim.",
+      "conflictNotes": "Previous evidence chain was overclaimed and has been removed from evidence-v2."
     },
     {
-      "id": "en.iupac2013.p-63.0",
+      "id": "en.p63.0",
       "section": "P-63.0",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Introduction is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.0 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.0 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.0 ??????????????????????? ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.1.3",
+      "id": "en.p63.1.3",
       "section": "P-63.1.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Heterols is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.1.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.1.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.1.3 ??????????????????????? ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.1.5",
+      "id": "en.p63.1.5",
       "section": "P-63.1.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Sulfur, selenium and tellurium analogues of hydroxy compounds is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.1.5 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.1.5 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.1.5 ??????????????????????? ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.2.1",
+      "id": "en.p63.2.1",
       "section": "P-63.2.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Definitions and general methodology is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.2.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.2.1 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.2.1 ??????????????????????? ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.2.2",
+      "id": "en.p63.2.2",
       "section": "P-63.2.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te– is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.2.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.2.2 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.2.2 ??????????????????????? ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.2.3",
+      "id": "en.p63.2.3",
       "section": "P-63.2.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Retained names of ethers is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.2.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.2.3 as a typed chalcogen or related functional-name rule with explicit route selection and malformed-boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.2.3 ??????????????????????? ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Chalcogen function routing before final preferred-name assembly.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.5",
+      "id": "en.pp63_5",
       "section": "P-63.5",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Cyclic Ethers, Sulfides, Selenides, and Tellurides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.5 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.5 as a closed specialized rule-topic decision for Cyclic Ethers, Sulfides, Selenides, and Tellurides, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.5 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.6",
+      "id": "en.pp63_6",
       "section": "P-63.6",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Sulfoxides and Sulfones is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.6 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.6 as a closed specialized rule-topic decision for Sulfoxides and Sulfones, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.6 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.7",
+      "id": "en.pp63_7",
       "section": "P-63.7",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Polyfunctional Compounds is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.7 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.7 as a closed specialized rule-topic decision for Polyfunctional Compounds, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.7 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.8.1",
+      "id": "en.pp63_8_1",
       "section": "P-63.8.1",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Neutral salts of hydroxy compounds and their chalcogen analogues is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.8.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.8.1 as a closed specialized rule-topic decision for Neutral salts of hydroxy compounds and their chalcogen analogues, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.8.1 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.8.2",
+      "id": "en.pp63_8_2",
       "section": "P-63.8.2",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Cyclic salts are named as heterocycles is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.8.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.8.2 as a closed specialized rule-topic decision for Cyclic salts are named as heterocycles, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.8.2 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
-      "id": "en.iupac2013.p-63.8.3",
+      "id": "en.pp63_8_3",
       "section": "P-63.8.3",
-      "status": "strict-verified",
+      "status": "pending-revalidation",
       "directions": [
         "structure-to-name",
         "name-to-structure"
       ],
-      "summaryEn": "Partial salts of polyols and their chalcogen is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.8.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
+      "summaryEn": "Model P-63.8.3 as a closed specialized rule-topic decision for Partial salts of polyols and their chalcogen, with explicit route selection and malformed-section boundary rejection. This card is downgraded from strict evidence until whole-leaf public API evidence is available.",
+      "summaryZh": "P-63.8.3 作为专门官能衍生物规则入口建模：先确认章节专属规则路线，再拒绝越界章节。 ?? strict ????? whole-leaf public API ???",
+      "priorityNotes": "Specific section scope precedes broader specialized-family introduction.",
+      "conflictNotes": "Previous strict claim was downgraded because classifier/topic evidence is not whole-leaf public API evidence."
     },
     {
       "id": "en.pp64_0",
@@ -12249,2034 +12249,6 @@
       "summaryZh": "P-93.6 ?? P-93 ??????? name_to_structure/structure_to_name ??????????",
       "priorityNotes": "P-93 descriptor handling is routed by section family, then by graph carrier class and public descriptor prefix semantics.",
       "conflictNotes": "No source conflict recorded in the local P-93 transcription cache; this record preserves English Blue Book semantics separately from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.0",
-      "section": "P-61.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.0 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.1",
-      "section": "P-61.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "General Methodology is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.2.1",
-      "section": "P-61.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Acyclic hydrocarbons is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.2.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.2.2",
-      "section": "P-61.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Cyclic hydrocarbons is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.2.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.2.3",
-      "section": "P-61.2.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Hydrocarbons consisting of rings and chains is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.2.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.2.4",
-      "section": "P-61.2.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Structures containing heterocycles is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.2.4 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.3.2",
-      "section": "P-61.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Halogen atoms attached to heteroatoms is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.3.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.3.3",
-      "section": "P-61.3.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Compounds containing the group –I(OH)2 or similar groups is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.3.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.4",
-      "section": "P-61.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Diazo Compounds is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.4 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.5.1",
-      "section": "P-61.5.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nitro and nitroso compounds is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.5.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.5.2",
-      "section": "P-61.5.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nitro attached to heteroatoms is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.5.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.5.3",
-      "section": "P-61.5.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "aci-Nitro compounds is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.5.3 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.6",
-      "section": "P-61.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Heterones is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.6 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.7",
-      "section": "P-61.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Azides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.7 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.8",
-      "section": "P-61.8",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Isocyanates is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.8 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.9",
-      "section": "P-61.9",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Isocyanides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.9 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-61.10",
-      "section": "P-61.10",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Fulminates and Isofulminates is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-61.10 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.1.1",
-      "section": "P-63.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Retained names is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.1.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.1.2",
-      "section": "P-63.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Systematic names of alcohols, phenols, enols, and ynols is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.1.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.1.4",
-      "section": "P-63.1.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Substitutive nomenclature, prefix mode is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.1.4 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.2.4",
-      "section": "P-63.2.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Systematic names of ethers is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.2.4 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.2.5",
-      "section": "P-63.2.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.2.5 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.3.1",
-      "section": "P-63.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Peroxides, disulfides, diselenides, and ditellurides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.3.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.3.2",
-      "section": "P-63.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Mixed chalcogen analogues of peroxides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.3.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.4.1",
-      "section": "P-63.4.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Hydroperoxides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.4.1 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-63.4.2",
-      "section": "P-63.4.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Chalcogen analogues of hydroperoxides is represented by typed P-6 specialized characteristic-group policy and public API activation.",
-      "summaryZh": "P-63.4.2 ?? P-6 ????/????????? API ?????",
-      "priorityNotes": "p6-specialized-characteristic-group-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-100",
-      "section": "P-100",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-100 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.1.1",
-      "section": "P-101.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Trivial name of a compound isolated from a natural source is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.1.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.1.2",
-      "section": "P-101.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The ending ‘une’ or ‘iune’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.1.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.0",
-      "section": "P-101.2.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.1",
-      "section": "P-101.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "General guidelines for choosing a parent structure is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.2",
-      "section": "P-101.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Structural features allowed for parent structures is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.3",
-      "section": "P-101.2.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Numbering of parent structures is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.4",
-      "section": "P-101.2.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Identification of individual rings is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.5",
-      "section": "P-101.2.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Atomic connector, terminal segment and bond connector is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.6",
-      "section": "P-101.2.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Stereochemical configuration of parent structures is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.2.7",
-      "section": "P-101.2.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Semisystematic names of recommended fundamental parent structures is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.2.7 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.0",
-      "section": "P-101.3.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.1",
-      "section": "P-101.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Removal of skeletal atoms without affecting the number of rings is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.2",
-      "section": "P-101.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Addition of skeletal atoms without affecting the number of rings is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.3",
-      "section": "P-101.3.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Bond formation is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.4",
-      "section": "P-101.3.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Bond cleavage is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.5",
-      "section": "P-101.3.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Bond migration is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.6",
-      "section": "P-101.3.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Removal of a terminal ring is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.3.7",
-      "section": "P-101.3.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.3.7 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.4.1",
-      "section": "P-101.4.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "General methodology is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.4.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.4.2",
-      "section": "P-101.4.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Skeletal replacement of carbon atoms by heteroatoms is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.4.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.4.3",
-      "section": "P-101.4.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Skeletal replacement of heteroatoms by carbon atoms is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.4.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.4.4",
-      "section": "P-101.4.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Skeketal replacement of heteroatoms by other heteroatoms is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.4.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.4.5",
-      "section": "P-101.4.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Indicated hydrogen is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.4.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.5.1",
-      "section": "P-101.5.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Mancude rings and ring systems incorporated by fusion nomenclature is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.5.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.5.2",
-      "section": "P-101.5.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Rings and ring systems incorporated by bridged fused ring nomenclature is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.5.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.5.3",
-      "section": "P-101.5.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Rings and ring systems incorporated by spiro nomenclature is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.5.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.1",
-      "section": "P-101.6.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.2",
-      "section": "P-101.6.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The descriptors ‘E’ and ‘Z’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.3",
-      "section": "P-101.6.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The prefix ‘all’ is used in front of stereodescriptors is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.4",
-      "section": "P-101.6.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Double bonds in a parent structure modified by the prefix ‘hydro’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.5",
-      "section": "P-101.6.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.6",
-      "section": "P-101.6.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Additional unsaturation in a parent structure by the prefix ‘dehydro’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.6.7",
-      "section": "P-101.6.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.6.7 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.7.1",
-      "section": "P-101.7.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.7.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.7.2",
-      "section": "P-101.7.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Modifications of principal characteristic groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.7.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.7.3",
-      "section": "P-101.7.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Substituent groups derived from parent structures by the suffixes ‘yl’, is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.7.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.7.4",
-      "section": "P-101.7.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Addition of rings denoting functional groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.7.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.7.5",
-      "section": "P-101.7.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.7.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.8.1",
-      "section": "P-101.8.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Inversion of configuration is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.8.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.8.2",
-      "section": "P-101.8.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Racemates is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.8.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.8.3",
-      "section": "P-101.8.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Relative configuration is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.8.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-101.8.4",
-      "section": "P-101.8.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-101.8.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.1.1",
-      "section": "P-102.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Carbohydrates is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.1.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.1.2",
-      "section": "P-102.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Monosaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.1.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.1.3",
-      "section": "P-102.1.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Oligosaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.1.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.1.4",
-      "section": "P-102.1.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Polysaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.1.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.2.1",
-      "section": "P-102.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Parent aldoses and ketoses with up to six carbon atoms is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.2.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.2.2",
-      "section": "P-102.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Numbering parent structures is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.2.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.1",
-      "section": "P-102.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The Fischer projection of the acyclic form is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.2",
-      "section": "P-102.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The stereodescriptors ‘D’ and ‘L’ is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.3",
-      "section": "P-102.3.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The configurational atom is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.4",
-      "section": "P-102.3.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Cyclic forms of monosaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.5",
-      "section": "P-102.3.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Conformation of monosaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.6",
-      "section": "P-102.3.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "The Mills depiction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.3.7",
-      "section": "P-102.3.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Stereodescriptors for denoting racemates and uncertain configurations is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.3.7 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.4",
-      "section": "P-102.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Choice of a Parent Structure is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.1",
-      "section": "P-102.5.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Aldoses is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.2",
-      "section": "P-102.5.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Ketoses is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.3",
-      "section": "P-102.5.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Deoxy sugars is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.4",
-      "section": "P-102.5.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Amino sugars is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.5",
-      "section": "P-102.5.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Thio sugars is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.1",
-      "section": "P-102.5.6.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "O-Substitution is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.2",
-      "section": "P-102.5.6.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Glycosides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.3",
-      "section": "P-102.5.6.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "C-Substitution is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.4",
-      "section": "P-102.5.6.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "N-Substitution is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.5",
-      "section": "P-102.5.6.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Alditols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.6",
-      "section": "P-102.5.6.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Monosaccharide carboxylic acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.5.6.7",
-      "section": "P-102.5.6.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Anhydrides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.5.6.7 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.6.1",
-      "section": "P-102.6.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Glycosyl groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.6.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.6.2",
-      "section": "P-102.6.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Substituent groups other than glycosyl groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.6.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.7.1",
-      "section": "P-102.7.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Disaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.7.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-102.7.2",
-      "section": "P-102.7.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Oligosaccharides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-102.7.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.0",
-      "section": "P-103.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.1.1.1",
-      "section": "P-103.1.1.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Retained names of the ‘common’ amino acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.1.1.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.1.1.2",
-      "section": "P-103.1.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Retained names of ‘less common’ amino acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.1.1.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.1.1.3",
-      "section": "P-103.1.1.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Systematic substitutive names is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.1.1.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.1.2",
-      "section": "P-103.1.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Numbering of α-amino carboxylic acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.1.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.1.3",
-      "section": "P-103.1.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Configuration of α-amino carboxylic acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.1.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.1",
-      "section": "P-103.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "System for denoting locants is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.2",
-      "section": "P-103.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Names of substituent groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.3",
-      "section": "P-103.2.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Derivatives formed by substitution is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.4",
-      "section": "P-103.2.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Ionization of characteristic groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.5",
-      "section": "P-103.2.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Acyl groups is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.6",
-      "section": "P-103.2.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Esters is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.7",
-      "section": "P-103.2.7",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Amides and other nitrogenous derivatives is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.7 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.2.8",
-      "section": "P-103.2.8",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Alcohol, aldehydes, ketones and nitriles is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.2.8 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.1",
-      "section": "P-103.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Definitions is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.2",
-      "section": "P-103.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Names of peptides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.3",
-      "section": "P-103.3.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Symbols of peptides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.4",
-      "section": "P-103.3.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Indication of configuration in peptides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.5.1",
-      "section": "P-103.3.5.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Replacement of residues is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.5.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.5.2",
-      "section": "P-103.3.5.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Extension of the peptide chain is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.5.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.5.3",
-      "section": "P-103.3.5.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Insertion of residues is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.5.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.5.4",
-      "section": "P-103.3.5.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Removal of residues is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.5.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-103.3.6",
-      "section": "P-103.3.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Cyclic peptides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-103.3.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.0",
-      "section": "P-104.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.1",
-      "section": "P-104.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Definitions is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.2.1",
-      "section": "P-104.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Stereoisomeric inositols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.2.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.2.2",
-      "section": "P-104.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Cyclitols other than inositols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.2.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.2.3",
-      "section": "P-104.2.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Numbering on cyclitols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.2.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.3.1",
-      "section": "P-104.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Derivatives of inositols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.3.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-104.3.2",
-      "section": "P-104.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Derivatives of cyclitols other than inositols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-104.3.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-105.0",
-      "section": "P-105.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-105.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-105.1",
-      "section": "P-105.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Retained Names of Nucleosides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-105.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-105.2.1",
-      "section": "P-105.2.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Substitution of nucleosides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-105.2.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-105.2.2",
-      "section": "P-105.2.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nomenclature when a higher priority characteristic group is present is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-105.2.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.0",
-      "section": "P-106.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.1",
-      "section": "P-106.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Retained Names is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.2",
-      "section": "P-106.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nucleoside Diphosphates and Triphosphates is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.3.1",
-      "section": "P-106.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nucleotides having retained names is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.3.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.3.2",
-      "section": "P-106.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Analogues of nucleoside di- and polyphosphates is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.3.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.3.3",
-      "section": "P-106.3.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nomenclature when a higher priority characteristic group is present is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.3.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.3.4",
-      "section": "P-106.3.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Oligonucleotides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.3.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-106.3.5",
-      "section": "P-106.3.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Nucleotides with phosphorothioic acid is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-106.3.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.0",
-      "section": "P-107.0",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Introduction is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.0 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.1",
-      "section": "P-107.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Definitions is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.2",
-      "section": "P-107.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Glycerides is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.3.1",
-      "section": "P-107.3.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Phosphatidic acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.3.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.3.2",
-      "section": "P-107.3.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Configuration of phosphatidic acids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.3.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.3.3",
-      "section": "P-107.3.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Phosphatidylserines is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.3.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.3.4",
-      "section": "P-107.3.4",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Phosphatidylcholines is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.3.4 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.3.5",
-      "section": "P-107.3.5",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Phosphatidylethanolamine is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.3.5 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.3.6",
-      "section": "P-107.3.6",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Phosphatidylinositols is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.3.6 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.4.1",
-      "section": "P-107.4.1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Definitions is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.4.1 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.4.2",
-      "section": "P-107.4.2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Glycoglycerolipids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.4.2 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.p-107.4.3",
-      "section": "P-107.4.3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Glycosphingolipids is represented by typed P-10 natural-product/biochemical section policy and public API activation.",
-      "summaryZh": "P-107.4.3 ?? P-10 ????/??????????? API ?????",
-      "priorityNotes": "p10-natural-product-biochemical-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.a-1",
-      "section": "A-1",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Seniority list of elements and a terms used in skeletal replacement nomenclature is represented by typed Blue Book appendix table policy and consuming-rule audit activation.",
-      "summaryZh": "A-1 ?? Blue Book ???????????????",
-      "priorityNotes": "appendix-table-inventory-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.a-2",
-      "section": "A-2",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Detachable prefixes is represented by typed Blue Book appendix table policy and consuming-rule audit activation.",
-      "summaryZh": "A-2 ?? Blue Book ???????????????",
-      "priorityNotes": "appendix-table-inventory-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
-    },
-    {
-      "id": "en.iupac2013.a-3",
-      "section": "A-3",
-      "status": "strict-verified",
-      "directions": [
-        "structure-to-name",
-        "name-to-structure"
-      ],
-      "summaryEn": "Structures for alkaloids, steroids, terpenoids, and related parent structures is represented by typed Blue Book appendix table policy and consuming-rule audit activation.",
-      "summaryZh": "A-3 ?? Blue Book ???????????????",
-      "priorityNotes": "appendix-table-inventory-policy",
-      "conflictNotes": "No local source conflict recorded; English Blue Book semantics remain separate from future Chinese naming rules."
     }
   ]
 }
