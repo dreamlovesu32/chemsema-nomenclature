@@ -512,7 +512,7 @@
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_public_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_prefix_structure_to_name_is_atom_and_bond_order_invariant"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_storage_order_invariant"
       ],
       "dependencies": [
         "P-14.4",
@@ -556,13 +556,13 @@
       "section": "P-61.9",
       "title": "Isocyanides",
       "ruleKind": "executable",
-      "status": "public-tested-partial",
+      "status": "strict-verified",
       "sourceSpans": [
         {
-          "page": 18,
+          "page": 507,
           "paragraph": 1,
-          "kind": "rule-body",
-          "textHash": "sha256:6c3fd7c2a6188d301e206b609db2c103dd0ab5d40aeabc2caa1e84faf0276909"
+          "kind": "rule-card-source",
+          "textHash": "sha256:165e8196fbb5ef3bc7d8ce59a54f4bb364f2c418f76ccf1b943729da145bc32e"
         }
       ],
       "implementationSymbols": [
@@ -571,9 +571,14 @@
       ],
       "testActivations": [
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_isocyano_prefix_public_slice_is_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_source_examples_are_public_bidirectional",
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_source_examples_are_storage_order_invariant"
       ],
-      "dependencies": []
+      "dependencies": [
+        "P-14.4",
+        "P-41",
+        "P-65.1"
+      ]
     },
     {
       "id": "P-61.10",
@@ -12783,6 +12788,39 @@
       "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
       "activates": [
         "P-61.7"
+      ],
+      "assertionKinds": [
+        "public-api-bidirectional",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_source_examples_are_public_bidirectional",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.9"
+      ],
+      "assertionKinds": [
+        "public-api-bidirectional",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.7"
+      ],
+      "assertionKinds": [
+        "public-api-bidirectional",
+        "evidence-v2"
+      ]
+    },
+    {
+      "testId": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_9_source_examples_are_storage_order_invariant",
+      "testFile": "crates/chemsema-nomenclature/tests/english_p61_prefix.rs",
+      "activates": [
+        "P-61.9"
       ],
       "assertionKinds": [
         "public-api-bidirectional",

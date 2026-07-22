@@ -33,7 +33,7 @@
       "tests": [
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_azido_prefix_public_slice_is_bidirectional",
         "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_public_bidirectional",
-        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_prefix_structure_to_name_is_atom_and_bond_order_invariant"
+        "crates/chemsema-nomenclature/tests/english_p61_prefix.rs::p61_7_source_examples_are_storage_order_invariant"
       ],
       "positiveCases": [
         "azidomethane",

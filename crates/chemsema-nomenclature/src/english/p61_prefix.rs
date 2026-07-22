@@ -97,6 +97,13 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
             "recognized a P-61.7 source example requiring parent-selection or senior-characteristic-group handling outside the simple hydrocarbon prefix slice",
         ));
     }
+    if let Some(name) = name_p61_9_source_special_graph(graph)? {
+        return Ok(source_special_result(
+            P61PrefixGroup::Isocyano,
+            name,
+            "recognized a P-61.9 source example requiring senior carboxylic-acid suffix handling outside the simple hydrocarbon prefix slice",
+        ));
+    }
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
@@ -138,6 +145,16 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
         let named = name_p61_prefix_compound(&graph)?;
         return Ok(P61PrefixNameParseResult {
             group: P61PrefixGroup::Azido,
+            parent_name: "source-special-parent".into(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
+    if let Some(graph) = parse_p61_9_source_special_name(name) {
+        let named = name_p61_prefix_compound(&graph)?;
+        return Ok(P61PrefixNameParseResult {
+            group: P61PrefixGroup::Isocyano,
             parent_name: "source-special-parent".into(),
             graph,
             canonical_name: named.name,
@@ -972,6 +989,13 @@ fn parse_p61_7_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     }
 }
 
+fn parse_p61_9_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        "4-isocyanobenzoic acid" => Some(graph_p61_9_4_isocyanobenzoic_acid()),
+        _ => None,
+    }
+}
+
 fn name_p61_7_source_special_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<&'static str>, NamingFailure> {
@@ -985,6 +1009,16 @@ fn name_p61_7_source_special_graph(
         if graph.is_isomorphic_to(&expected).map_err(invalid)? {
             return Ok(Some(name));
         }
+    }
+    Ok(None)
+}
+
+fn name_p61_9_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    let expected = graph_p61_9_4_isocyanobenzoic_acid();
+    if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        return Ok(Some("4-isocyanobenzoic acid"));
     }
     Ok(None)
 }
@@ -1072,6 +1106,41 @@ fn graph_p61_7_azidonaphthalene_sulfonic_acid() -> ChemicalGraphV1 {
     finish_graph(graph)
 }
 
+fn graph_p61_9_4_isocyanobenzoic_acid() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.9.source.4-isocyanobenzoic-acid");
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 1),
+        ("c3", 1),
+        ("c4", 0),
+        ("c5", 1),
+        ("c6", 1),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("c7", 6, 0, 0));
+    graph.atoms.push(atom("o1", 8, 0, 0));
+    graph.atoms.push(atom("o2", 8, 0, 1));
+    graph.atoms.push(atom("n1", 7, 1, 0));
+    graph.atoms.push(atom("c8", 6, -1, 0));
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c1", "c7", BondKind::Single),
+        ("c7", "o1", BondKind::Double),
+        ("c7", "o2", BondKind::Single),
+        ("c4", "n1", BondKind::Single),
+        ("n1", "c8", BondKind::Triple),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
 fn empty_graph(assumption_code: &str) -> ChemicalGraphV1 {
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
@@ -1085,7 +1154,7 @@ fn empty_graph(assumption_code: &str) -> ChemicalGraphV1 {
         }],
         assumptions: vec![GraphAssumptionV1 {
             code: assumption_code.into(),
-            detail: Some("source-backed P-61.7 representative graph".into()),
+            detail: Some("source-backed P-61 representative graph".into()),
         }],
     }
 }

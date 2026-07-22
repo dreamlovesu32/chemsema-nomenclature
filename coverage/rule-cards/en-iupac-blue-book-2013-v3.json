@@ -6531,6 +6531,19 @@
       "conflictNotes": "Functional-class azide nomenclature remains nonpreferred in this P-61.7 preferred-name slice."
     },
     {
+      "id": "en.iupac2013.p-61.9",
+      "section": "P-61.9",
+      "status": "strict-verified",
+      "directions": [
+        "structure-to-name",
+        "name-to-structure"
+      ],
+      "summaryEn": "Names isocyanides by preferred substitutive isocyano prefix nomenclature and rejects functional-class isocyanide alternatives.",
+      "summaryZh": "? preferred substitutive isocyano prefix ?? isocyanide???? functional-class isocyanide ?????",
+      "priorityNotes": "Substitutive isocyano prefix names are preferred over functional-class isocyanide names.",
+      "conflictNotes": "Functional-class isocyanide nomenclature remains nonpreferred in this P-61.9 preferred-name slice."
+    },
+    {
       "id": "en.p62.0",
       "section": "P-62.0",
       "status": "pending-revalidation",

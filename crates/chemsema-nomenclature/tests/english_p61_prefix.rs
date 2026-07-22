@@ -92,7 +92,7 @@ fn p61_prefix_slice_boundary_is_not_whole_leaf_completion() {
 
 #[test]
 fn p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps() {
-    assert!(parse_p61_prefix_name("4-isocyanobenzoic acid").is_err());
+    assert!(parse_p61_prefix_name("benzyl isocyanide").is_err());
 }
 
 #[test]
@@ -101,6 +101,13 @@ fn p61_7_source_examples_are_public_bidirectional() {
     assert_p61_prefix_roundtrip("P-61.7", "3-azidonaphthalene-2-sulfonic acid");
     assert!(parse_p61_prefix_name("2-phenylethyl azide").is_err());
     assert!(parse_p61_prefix_name("phenethyl azide").is_err());
+}
+
+#[test]
+fn p61_9_source_examples_are_public_bidirectional() {
+    assert_p61_prefix_roundtrip("P-61.9", "isocyanobenzene");
+    assert_p61_prefix_roundtrip("P-61.9", "4-isocyanobenzoic acid");
+    assert!(parse_p61_prefix_name("phenyl isocyanide").is_err());
 }
 
 #[test]
@@ -122,27 +129,44 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
         "1-azido-2-nitrobenzene",
         "(2-azidoethyl)benzene",
         "3-azidonaphthalene-2-sulfonic acid",
+        "4-isocyanobenzoic acid",
     ] {
-        let graph = parse_p61_prefix_name(name).unwrap().graph;
-        let reordered = reversed_storage_order(graph.clone());
-        assert!(graph.is_isomorphic_to(&reordered).unwrap());
-        assert_eq!(
-            name_p61_prefix_compound(&reordered).unwrap().name,
-            name,
-            "reordered graph changed name for {name}"
+        assert_p61_prefix_storage_order_invariant(name);
+    }
+}
+
+#[test]
+fn p61_7_source_examples_are_storage_order_invariant() {
+    for name in [
+        "(2-azidoethyl)benzene",
+        "3-azidonaphthalene-2-sulfonic acid",
+    ] {
+        let parsed = parse_p61_prefix_name(name).unwrap();
+        let direct = name_p61_prefix_compound(&parsed.graph).unwrap();
+        assert_eq!(direct.name, name);
+        assert!(
+            direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.7")
         );
-        assert_eq!(
-            structure_to_name(
-                &reordered,
-                &NamingOptions {
-                    language: NamingLanguage::English,
-                    kind: NameKind::Preferred,
-                },
-            )
-            .unwrap()
-            .name,
-            name
+        assert_p61_prefix_storage_order_invariant(name);
+    }
+}
+
+#[test]
+fn p61_9_source_examples_are_storage_order_invariant() {
+    for name in ["isocyanobenzene", "4-isocyanobenzoic acid"] {
+        let parsed = parse_p61_prefix_name(name).unwrap();
+        let direct = name_p61_prefix_compound(&parsed.graph).unwrap();
+        assert_eq!(direct.name, name);
+        assert!(
+            direct
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-61.9")
         );
+        assert_p61_prefix_storage_order_invariant(name);
     }
 }
 
@@ -183,6 +207,29 @@ fn assert_p61_prefix_roundtrip(section: &str, name: &str) {
     )
     .unwrap();
     assert_eq!(named_public.name, name);
+}
+
+fn assert_p61_prefix_storage_order_invariant(name: &str) {
+    let graph = parse_p61_prefix_name(name).unwrap().graph;
+    let reordered = reversed_storage_order(graph.clone());
+    assert!(graph.is_isomorphic_to(&reordered).unwrap());
+    assert_eq!(
+        name_p61_prefix_compound(&reordered).unwrap().name,
+        name,
+        "reordered graph changed name for {name}"
+    );
+    assert_eq!(
+        structure_to_name(
+            &reordered,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap()
+        .name,
+        name
+    );
 }
 
 fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {

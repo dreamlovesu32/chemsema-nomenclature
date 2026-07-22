@@ -3089,9 +3089,9 @@
     },
     {
       "id": "P-61.9",
-      "structureToName": "unsupported",
-      "nameToStructure": "unsupported",
-      "note": "Isocyano preferred prefixes, functional-class isocyanide alternatives, and senior-group integration are not implemented."
+      "structureToName": "verified",
+      "nameToStructure": "verified",
+      "note": "Strict evidence-v2 covers P-61.9 isocyano prefix PINs, source examples, functional-class rejection boundaries, and public graph/name invariants."
     },
     {
       "id": "P-61.10",

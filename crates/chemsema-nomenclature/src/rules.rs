@@ -266,7 +266,7 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
         "P-61.8",
         RuleDirection::Both,
     ),
-    rule(
+    verified_rule(
         "en.iupac2013.p61.9.isocyano-prefix",
         "P-61.9",
         RuleDirection::Both,
