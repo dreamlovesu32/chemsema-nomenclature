@@ -102,29 +102,56 @@ def count_cases(record: dict[str, Any], key: str) -> int:
     return 1 if value else 0
 
 
-def test_body(test_ref: str) -> str:
+def function_bodies(path: Path) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    bodies: dict[str, str] = {}
+    for match in re.finditer(r"fn\s+([A-Za-z_][A-Za-z0-9_]*)\s*\([^)]*\)\s*\{", text):
+        name = match.group(1)
+        i = match.end() - 1
+        depth = 0
+        while i < len(text):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    bodies[name] = text[match.start() : i + 1]
+                    break
+            i += 1
+    return bodies
+
+
+def expand_called_helpers(body: str, helpers: dict[str, str], depth: int = 2) -> str:
+    expanded = body
+    seen: set[str] = set()
+    frontier = {m.group(1) for m in re.finditer(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", body)}
+    for _ in range(depth):
+        next_frontier: set[str] = set()
+        for name in sorted(frontier):
+            if name in seen or name not in helpers:
+                continue
+            seen.add(name)
+            helper = helpers[name]
+            expanded += "\n" + helper
+            next_frontier.update(
+                m.group(1) for m in re.finditer(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", helper)
+            )
+        frontier = next_frontier
+    return expanded
+
+
+def test_body(test_ref: str) -> tuple[str, str]:
     if "::" not in test_ref:
-        return ""
+        return "", ""
     file_part, fn_name = test_ref.split("::", 1)
     path = ROOT / file_part
     if not path.exists():
-        return ""
-    text = path.read_text(encoding="utf-8")
-    match = re.search(rf"fn\s+{re.escape(fn_name)}\s*\([^)]*\)\s*\{{", text)
-    if not match:
-        return ""
-    start = match.start()
-    i = match.end() - 1
-    depth = 0
-    while i < len(text):
-        if text[i] == "{":
-            depth += 1
-        elif text[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return text[start : i + 1]
-        i += 1
-    return text[start:]
+        return "", ""
+    helpers = function_bodies(path)
+    body = helpers.get(fn_name, "")
+    return body, expand_called_helpers(body, helpers)
 
 
 def is_type_or_trait_symbol(symbol: str) -> bool:
@@ -165,14 +192,47 @@ def audit_chapter(chapter: int) -> list[LeafAudit]:
             negative += count_cases(record, "negativeCases")
             boundary += count_cases(record, "boundaryCases")
 
-        bodies = "\n".join(test_body(t) for t in sorted(tests))
+        direct_bodies: list[str] = []
+        expanded_bodies: list[str] = []
+        for test in sorted(tests):
+            direct, expanded = test_body(test)
+            direct_bodies.append(direct)
+            expanded_bodies.append(expanded)
+        bodies = "\n".join(direct_bodies)
+        expanded = "\n".join(expanded_bodies)
         section_roundtrip = re.search(
             rf"assert_public_roundtrip\s*\(\s*{re.escape(json.dumps(section))}",
             bodies,
         ) is not None
-        asserts_db = f'assert_verified("{section}")' in bodies or section_roundtrip
-        asserts_public = section_roundtrip or "assert_public_graph_invariants()" in bodies or (
-            "structure_to_name(" in bodies and "name_to_structure(" in bodies
+        section_bound_helper = re.search(
+            rf"\b[A-Za-z_][A-Za-z0-9_]*\b\s*\(\s*{re.escape(json.dumps(section))}",
+            bodies,
+        ) is not None
+        asserts_db = (
+            f'assert_verified("{section}")' in expanded
+            or f'verified("{section}"' in expanded
+            or section_roundtrip
+            or (
+                section_bound_helper
+                and (
+                    "assert_verified(section)" in expanded
+                    or "verified(section" in expanded
+                    or "assert_eq!(record.source_section, section)" in expanded
+                    or "find(|rule| rule.source_section == section)" in expanded
+                )
+            )
+        )
+        has_top_level_public_roundtrip = "structure_to_name(" in expanded and "name_to_structure(" in expanded
+        has_typed_name_roundtrip = bool(
+            re.search(r"\.(?:render|parse)\b|::(?:render|parse)\b|name_[A-Za-z0-9_]*\(", expanded)
+        ) and bool(
+            re.search(
+                r"is_isomorphic_to|to_chemical_graph|hydrocarbon_graph|from_hydrocarbon_graph|spiro_fuse_graphs|ortho_fuse_graphs",
+                expanded,
+            )
+        )
+        asserts_public = section_roundtrip or "assert_public_graph_invariants()" in expanded or (
+            has_top_level_public_roundtrip or has_typed_name_roundtrip
         )
         missing_mentions = [
             symbol

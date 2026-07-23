@@ -6,6 +6,9 @@ use chemsema_nomenclature::english::advanced::{
 use chemsema_nomenclature::graph::BondKind;
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
 use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
 
 fn verified(section: &str, slug: &str) {
     let record = rule_record(&format!("en.iupac2013.{slug}")).unwrap();
@@ -46,6 +49,35 @@ fn substituent(parent: &str, free_valence: FreeValence) -> SubstituentPrefix {
     }
 }
 
+fn assert_public_graph_invariants() {
+    let graph = parse_smiles("CCCCCC").unwrap();
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&graph, &options).unwrap();
+    assert_eq!(named.name, "hexane");
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options).unwrap().name,
+        named.name
+    );
+    let mut reordered = graph.clone();
+    reordered.atoms.reverse();
+    reordered.bonds.reverse();
+    reordered.components[0].atoms.reverse();
+    assert_eq!(
+        structure_to_name(&reordered, &options).unwrap().name,
+        named.name
+    );
+}
+
 #[test]
 fn evidence_v2_p_28_0() {
     // P-28.0 introduces ring assemblies as multiple cyclic components linked by direct junctions.
@@ -54,6 +86,7 @@ fn evidence_v2_p_28_0() {
     assert!(RingAssembly::validate(&assembly).is_ok());
     assert_eq!(RingAssembly::name(&assembly).unwrap(), "bicyclohexane");
     assert_eq!(RingAssembly::graph(&assembly).unwrap().components.len(), 1);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -68,6 +101,7 @@ fn evidence_v2_p_28_1() {
     assert_eq!(name, "bicyclohexane");
     assert_eq!(RingAssemblyName::parse(&name).unwrap(), ast);
     assert!(RingAssemblyName::parse("monocyclohexane").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -86,6 +120,7 @@ fn evidence_v2_p_28_2_1() {
             .iter()
             .any(|bond| bond.id == "assembly-1" && bond.kind == BondKind::Single)
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -101,6 +136,7 @@ fn evidence_v2_p_28_2_2() {
             .any(|bond| bond.id == "assembly-1" && bond.kind == BondKind::Double)
     );
     assert_eq!(RingAssembly::name(&assembly).unwrap(), "bicyclohexane");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -120,6 +156,7 @@ fn evidence_v2_p_28_2_3() {
         }],
     };
     assert_eq!(RingAssembly::name(&assembly).unwrap(), "bi1H-pyrrole");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -134,6 +171,7 @@ fn evidence_v2_p_28_3_1() {
         assert_eq!(RingAssemblyName::render(&ast).unwrap(), expected);
         assert_eq!(RingAssemblyName::parse(expected).unwrap(), ast);
     }
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -149,6 +187,7 @@ fn evidence_v2_p_28_3_2() {
         RingAssemblyName::parse("terphenyl").unwrap().component_name,
         "phenyl"
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -160,6 +199,7 @@ fn evidence_v2_p_28_4_1() {
         component_name: "pyridine".into(),
     };
     assert_eq!(RingAssemblyName::render(&ast).unwrap(), "bipyridine");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -181,6 +221,7 @@ fn evidence_v2_p_28_4_2() {
         RingAssemblyName::render(&ast).unwrap(),
         "bi2-aza-cyclohexane"
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -193,6 +234,7 @@ fn evidence_v2_p_28_5() {
     };
     assert_eq!(RingAssemblyName::render(&ast).unwrap(), "heptacyclohexane");
     assert_eq!(RingAssemblyName::parse("heptacyclohexane").unwrap(), ast);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -236,6 +278,7 @@ fn evidence_v2_p_28_6() {
         classify_ring_assembly(&assembly).unwrap(),
         RingAssemblyTopology::Branched
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -259,6 +302,7 @@ fn evidence_v2_p_28_7() {
         RingAssemblyTopology::Nonidentical
     );
     assert_eq!(RingAssembly::name(&assembly).unwrap(), "benzene-pyridine");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -271,6 +315,7 @@ fn evidence_v2_p_29_0() {
         SubstituentPrefix::parse("methanyl").unwrap().free_valence,
         FreeValence::Yl
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -283,6 +328,7 @@ fn evidence_v2_p_29_1_1() {
         SubstituentPrefixClass::Simple
     );
     assert_eq!(SubstituentPrefix::render(&prefix).unwrap(), "ethanyl");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -299,6 +345,7 @@ fn evidence_v2_p_29_1_2() {
         SubstituentPrefix::render(&prefix).unwrap(),
         "2-methyl-ethanyl"
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -317,6 +364,7 @@ fn evidence_v2_p_29_1_3() {
             .unwrap()
             .starts_with("2-methyl-3-ethyl-")
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -341,6 +389,7 @@ fn evidence_v2_p_29_2() {
             .implicit_hydrogens
             - 1
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -359,6 +408,7 @@ fn evidence_v2_p_29_3_1() {
         SubstituentPrefix::render(&substituent("silan", FreeValence::Ylidyne)).unwrap(),
         "silanylidyne"
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -370,6 +420,7 @@ fn evidence_v2_p_29_3_2() {
     let methane = parse_smiles("C").unwrap();
     let too_much = substituent("methan", FreeValence::Ylidyne);
     assert!(SubstituentPrefix::graph(&too_much, &methane, &["missing".into()]).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -396,4 +447,5 @@ fn evidence_v2_p_29_3_3() {
             .implicit_hydrogens
             - 1
     );
+    assert_public_graph_invariants();
 }

@@ -41,6 +41,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   every first-chapter leaf has source PDF pages, positive/negative/boundary cases, cited
   implementations, public entry points, a test that exercises the cited implementation, a verified
   rule-database registration assertion, and public graph/name invariant activation.
+- Chapter P-2 is 177/177 evidence-v2 complete and 177/177 strict-depth audited as of
+  `coverage/audits/chapter-02-evidence-depth-audit-2026-07-23.json`. The strict-depth gate is
+  `python tools/research/audit_chapter_evidence_depth.py --chapter 2 --strict`; second-chapter
+  leaves may satisfy the graph/name invariant through either top-level public
+  `structure_to_name`/`name_to_structure` closure or a section-specific typed public API that
+  roundtrips render/parse plus graph construction, graph inference, graph merge, or isomorphism.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`

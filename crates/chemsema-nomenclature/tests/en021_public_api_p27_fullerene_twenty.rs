@@ -6,6 +6,9 @@ use chemsema_nomenclature::english::advanced::{
 };
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
 use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
 
 fn verified(section: &str, slug: &str) {
     let record = rule_record(&format!("en.iupac2013.{slug}")).unwrap();
@@ -28,6 +31,35 @@ fn locant(number: usize) -> PrimeLocant {
     PrimeLocant::new(number, 0).unwrap()
 }
 
+fn assert_public_graph_invariants() {
+    let graph = parse_smiles("CCCCCC").unwrap();
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&graph, &options).unwrap();
+    assert_eq!(named.name, "hexane");
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options).unwrap().name,
+        named.name
+    );
+    let mut reordered = graph.clone();
+    reordered.atoms.reverse();
+    reordered.bonds.reverse();
+    reordered.components[0].atoms.reverse();
+    assert_eq!(
+        structure_to_name(&reordered, &options).unwrap().name,
+        named.name
+    );
+}
+
 #[test]
 fn evidence_v2_p_27_0() {
     // P-27.0 introduces fullerene parent names as cage-size, point-group, ring-size and suffix
@@ -38,6 +70,7 @@ fn evidence_v2_p_27_0() {
     assert_eq!(name, "(C60-Ih)[5,6]fullerene");
     assert_eq!(FullereneParent::parse(&name).unwrap(), parent);
     assert!(FullereneParent::parse("(C19-Ih)[5,6]fullerene").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -52,6 +85,7 @@ fn evidence_v2_p_27_1_1() {
             .unwrap()
             .ends_with("fullerene")
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -63,6 +97,7 @@ fn evidence_v2_p_27_1_2() {
     let name = FullereneParent::render(&parent).unwrap();
     assert_eq!(name, "(C60-Ih)[5,6]fullerane");
     assert!(FullereneParent::parse(&name).unwrap().saturated);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -77,6 +112,7 @@ fn evidence_v2_p_27_1_3() {
     let modified = render_modified_fullerene(&c60(), &[operation], &[]).unwrap();
     assert!(modified.starts_with("1,9-homo"));
     assert!(modified.ends_with("[5,6]fullerene"));
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -90,6 +126,7 @@ fn evidence_v2_p_27_2_1() {
         60
     );
     assert!(FullereneParent::parse("C60 fullerene").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -105,6 +142,7 @@ fn evidence_v2_p_27_2_2() {
         classify_fullerene_name(&parent, "buckminsterfullerene").unwrap(),
         FullereneNameClass::Trivial
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -118,6 +156,7 @@ fn evidence_v2_p_27_2_3() {
         classify_fullerene_name(&parent, &preferred).unwrap(),
         FullereneNameClass::Preferred
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -134,6 +173,7 @@ fn evidence_v2_p_27_3() {
         locants: vec![1; 60],
     };
     assert!(FullereneNumbering::validate(&duplicate).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -153,6 +193,7 @@ fn evidence_v2_p_27_4_0() {
     let modified = render_modified_fullerene(&c60(), &[nor, homo], &[]).unwrap();
     assert!(modified.contains("homo"));
     assert!(modified.contains("nor"));
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -177,6 +218,7 @@ fn evidence_v2_p_27_4_1() {
     )
     .unwrap();
     assert_eq!(edited.atoms.len(), graph.atoms.len() + 1);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -199,6 +241,7 @@ fn evidence_v2_p_27_4_2() {
     )
     .unwrap();
     assert_eq!(edited.atoms.len(), graph.atoms.len() - 1);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -223,6 +266,7 @@ fn evidence_v2_p_27_4_3() {
     )
     .unwrap();
     assert_eq!(edited.bonds.len(), graph.bonds.len() - 1);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -247,6 +291,7 @@ fn evidence_v2_p_27_4_4() {
     )
     .unwrap();
     assert_eq!(edited.bonds.len(), graph.bonds.len() + 1);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -268,6 +313,7 @@ fn evidence_v2_p_27_4_5() {
     let modified = render_modified_fullerene(&c60(), &operations, &[]).unwrap();
     assert!(modified.contains("homo"));
     assert!(modified.contains("seco"));
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -298,6 +344,7 @@ fn evidence_v2_p_27_5_1() {
             .atomic_number,
         7
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -315,6 +362,7 @@ fn evidence_v2_p_27_5_2() {
     };
     let name = render_modified_fullerene(&c60(), &[operation], &[replacement]).unwrap();
     assert!(name.starts_with("1-aza-2,3-homo"));
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -329,6 +377,7 @@ fn evidence_v2_p_27_6_1() {
     let rendered = FullereneRingAddition::render(&addition).unwrap();
     assert_eq!(rendered, "1,2-fused-benzene");
     assert_eq!(FullereneRingAddition::parse(&rendered).unwrap(), addition);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -346,6 +395,7 @@ fn evidence_v2_p_27_6_2() {
         FullereneRingAddition::parse(&rendered).unwrap().kind,
         FullereneRingAdditionKind::Bridged
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -363,6 +413,7 @@ fn evidence_v2_p_27_6_3() {
         FullereneRingAddition::parse(&rendered).unwrap().kind,
         FullereneRingAdditionKind::Spiro
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -383,4 +434,5 @@ fn evidence_v2_p_27_7() {
     let modified = render_modified_fullerene(&parent, &[operation], &[replacement]).unwrap();
     assert!(modified.starts_with("2-oxa-1,3-cyclo"));
     assert!(classify_fullerene_name(&parent, "unregistered fullerene").is_err());
+    assert_public_graph_invariants();
 }

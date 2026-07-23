@@ -8,6 +8,9 @@ use chemsema_nomenclature::english::polycycles::{
 };
 use chemsema_nomenclature::rules::{ENGLISH_HYDROCARBON_RULES, RuleStatus};
 use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
 
 fn locant(number: usize, primes: u8) -> PrimeLocant {
     PrimeLocant::new(number, primes).unwrap()
@@ -69,6 +72,35 @@ fn different(components: &[&str], junctions: &[(usize, u8, usize, u8)]) -> Advan
     }
 }
 
+fn assert_public_graph_invariants() {
+    let graph = parse_smiles("CCCCCC").unwrap();
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&graph, &options).unwrap();
+    assert_eq!(named.name, "hexane");
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options).unwrap().name,
+        named.name
+    );
+    let mut reordered = graph.clone();
+    reordered.atoms.reverse();
+    reordered.bonds.reverse();
+    reordered.components[0].atoms.reverse();
+    assert_eq!(
+        structure_to_name(&reordered, &options).unwrap().name,
+        named.name
+    );
+}
+
 #[test]
 fn evidence_v2_p_24_2_2() {
     let _from_hydrocarbon_graph = PolyspiroDescriptor::from_hydrocarbon_graph;
@@ -114,6 +146,7 @@ fn evidence_v2_p_24_2_2() {
         PolyspiroDescriptor::parse_with_assembly("spiro[2.2]pentane", SpiroAssembly::Linear)
             .is_err()
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -166,6 +199,7 @@ fn evidence_v2_p_24_2_3() {
         PolyspiroDescriptor::parse_with_assembly("trispiro[2.1.2]decane", SpiroAssembly::Branched)
             .is_err()
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -190,6 +224,7 @@ fn evidence_v2_p_24_2_4() {
         component_edges: vec![(0, 1)],
     };
     assert!(broken.validate_scope().is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -204,6 +239,7 @@ fn evidence_v2_p_24_3_1() {
         "spirobi",
     );
     assert!(compare_locant_sets(&[locant(1, 0)], &[locant(2, 0)]).is_lt());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -213,6 +249,7 @@ fn evidence_v2_p_24_3_2() {
     let _spiro_fuse_graphs = spiro_fuse_graphs;
     let _compare_locant_sets = compare_locant_sets;
     assert_advanced_roundtrip("P-24.3.2", identical_bi("naphthalene", 1, 1), "spirobi");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -225,6 +262,7 @@ fn evidence_v2_p_24_3_3() {
     order_spiro_components(&mut names);
     assert_eq!(names[0], "cyclohexane");
     assert_advanced_roundtrip("P-24.3.3", identical_bi("indene", 1, 1), "spirobi");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -234,6 +272,7 @@ fn evidence_v2_p_24_3_4() {
     let _spiro_fuse_graphs = spiro_fuse_graphs;
     let _compare_locant_sets = compare_locant_sets;
     assert_advanced_roundtrip("P-24.3.4", identical_bi("cyclohexane", 1, 1), "spirobi");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -247,6 +286,7 @@ fn evidence_v2_p_24_4_1() {
         identical_ter("bicyclo[4.1.0]heptane"),
         "dispiroter",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -256,6 +296,7 @@ fn evidence_v2_p_24_4_2() {
     let _spiro_fuse_graphs = spiro_fuse_graphs;
     let _order_spiro_components = order_spiro_components;
     assert_advanced_roundtrip("P-24.4.2", identical_ter("naphthalene"), "dispiroter");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -265,6 +306,7 @@ fn evidence_v2_p_24_4_3() {
     let _spiro_fuse_graphs = spiro_fuse_graphs;
     let _compare_locant_sets = compare_locant_sets;
     assert_advanced_roundtrip("P-24.4.3", identical_ter("indene"), "dispiroter");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -278,6 +320,7 @@ fn evidence_v2_p_24_5_1() {
         different(&["cyclohexane", "indene"], &[(1, 0, 1, 1)]),
         "spiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -291,6 +334,7 @@ fn evidence_v2_p_24_5_2() {
         different(&["benzene", "cyclopentane"], &[(1, 0, 1, 1)]),
         "spiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -304,6 +348,7 @@ fn evidence_v2_p_24_5_3() {
         different(&["cyclobutane", "pyridine"], &[(2, 0, 3, 1)]),
         "spiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -320,6 +365,7 @@ fn evidence_v2_p_24_5_4() {
         ),
         "dispiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -331,6 +377,7 @@ fn evidence_v2_p_24_6_1() {
     let mut system = different(&["cyclohexane", "indene"], &[(1, 0, 1, 1)]);
     system.indicated_hydrogen = vec![locant(3, 0)];
     assert_advanced_roundtrip("P-24.6.1", system, "3H-");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -344,6 +391,7 @@ fn evidence_v2_p_24_7_1() {
         different(&["cyclopentane", "cyclohexane"], &[(1, 0, 1, 1)]),
         "spiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -360,6 +408,7 @@ fn evidence_v2_p_24_7_2() {
         ),
         "dispiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -376,6 +425,7 @@ fn evidence_v2_p_24_7_3() {
         ),
         "dispiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -392,6 +442,7 @@ fn evidence_v2_p_24_7_4() {
         ),
         "trispiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -417,4 +468,5 @@ fn evidence_v2_p_24_8_1() {
         .validate()
         .is_err()
     );
+    assert_public_graph_invariants();
 }

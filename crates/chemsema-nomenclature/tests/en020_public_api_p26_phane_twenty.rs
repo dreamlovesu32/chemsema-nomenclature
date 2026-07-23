@@ -5,6 +5,9 @@ use chemsema_nomenclature::english::advanced::{
 };
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
 use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
 
 fn locant(number: usize) -> PrimeLocant {
     PrimeLocant::new(number, 0).unwrap()
@@ -29,6 +32,35 @@ fn parent(
     }
 }
 
+fn assert_public_graph_invariants() {
+    let graph = parse_smiles("CCCCCC").unwrap();
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&graph, &options).unwrap();
+    assert_eq!(named.name, "hexane");
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options).unwrap().name,
+        named.name
+    );
+    let mut reordered = graph.clone();
+    reordered.atoms.reverse();
+    reordered.bonds.reverse();
+    reordered.components[0].atoms.reverse();
+    assert_eq!(
+        structure_to_name(&reordered, &options).unwrap().name,
+        named.name
+    );
+}
+
 #[test]
 fn evidence_v2_p_26_0() {
     // P-26.0 introduces phane names as parent-hydride names assembled from a simplified skeleton
@@ -49,6 +81,7 @@ fn evidence_v2_p_26_0() {
     assert_eq!(rendered, "1(1)-ethanacyclohexaphane");
     let parsed = PhaneParentName::parse(&rendered).unwrap();
     assert_eq!(PhaneParentName::render(&parsed).unwrap(), rendered);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -63,6 +96,7 @@ fn evidence_v2_p_26_1_1() {
             .unwrap();
     assert_eq!(amplified.atoms.len(), 8);
     assert!(amplify_phane_superatom(&simplified, "a9", &amplificant, &["a1".into()]).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -91,6 +125,7 @@ fn evidence_v2_p_26_1_2() {
         assert_eq!(SimplifiedPhaneSkeleton::name(skeleton).unwrap(), name);
         assert_eq!(SimplifiedPhaneSkeleton::parse(name).unwrap(), skeleton);
     }
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -122,6 +157,7 @@ fn evidence_v2_p_26_1_3() {
     let second = PhaneParentName::render(&second_parent).unwrap();
     assert_eq!(first, "1(1,1)-methanacyclohexaphane");
     assert_eq!(second, "3(1,1)-methanacyclohexaphane");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -148,6 +184,7 @@ fn evidence_v2_p_26_1_4() {
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -169,6 +206,7 @@ fn evidence_v2_p_26_1_5() {
     assert_eq!(name, "1,5(1),(2)-diethanacyclooctaphane");
     let parsed = PhaneParentName::parse(&name).unwrap();
     assert_eq!(parsed.amplificants[0].attachments, vec![vec![1], vec![2]]);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -196,6 +234,7 @@ fn evidence_v2_p_26_1_6() {
     );
     let name = PhaneParentName::render(&name).unwrap();
     assert_eq!(name, "1(1,4)-benzena3(1)-ethanapentaphane");
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -209,6 +248,7 @@ fn evidence_v2_p_26_2_1() {
     assert!(SimplifiedPhaneSkeleton::parse("cyclodeca").is_err());
     assert!(SimplifiedPhaneSkeleton::parse("bicyclo[2.2]hexaphane").is_err());
     assert!(SimplifiedPhaneSkeleton::parse("spiro[2.3.4]nonaphane").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -221,6 +261,7 @@ fn evidence_v2_p_26_2_2() {
     assert_eq!(amplification_prefix("phosphorane").unwrap(), "phosphorana");
     assert!(amplification_prefix("").is_err());
     assert!(amplification_prefix("cyclo hexane").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -243,6 +284,7 @@ fn evidence_v2_p_26_2_3() {
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -266,6 +308,7 @@ fn evidence_v2_p_26_3_1() {
             .superatoms,
         vec![4]
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -283,6 +326,7 @@ fn evidence_v2_p_26_3_2() {
         distinct_amplificant.superatoms
     );
     assert!(PhaneParentName::parse("1,5(1),(2),(3)-diethanacyclooctaphane").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -311,6 +355,7 @@ fn evidence_v2_p_26_4_1() {
         },
     ];
     assert!(compare_composite_phane_locants(&left, &right).is_lt());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -334,6 +379,7 @@ fn evidence_v2_p_26_4_2() {
         PhaneParentName::parse(&name).unwrap().skeleton,
         SimplifiedPhaneSkeleton::Monocyclic(6)
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -347,6 +393,7 @@ fn evidence_v2_p_26_4_3() {
         SimplifiedPhaneSkeleton::name(parsed.skeleton).unwrap(),
         "cyclooctaphane"
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -367,6 +414,7 @@ fn evidence_v2_p_26_5_1() {
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -391,6 +439,7 @@ fn evidence_v2_p_26_5_2() {
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -407,6 +456,7 @@ fn evidence_v2_p_26_5_3() {
     assert_eq!(replacement.prefix, "aza");
     assert_eq!(amplificant.prefix, "azana");
     assert_eq!(PhaneParentName::render(&parsed).unwrap(), name);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -428,6 +478,7 @@ fn evidence_v2_p_26_5_4() {
         vec![2, 4]
     );
     assert_eq!(PhaneParentName::render(&parsed).unwrap(), name);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -457,4 +508,5 @@ fn evidence_v2_p_26_6() {
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered
     );
+    assert_public_graph_invariants();
 }

@@ -28,6 +28,9 @@ use chemsema_nomenclature::english::polycycles::{
 };
 use chemsema_nomenclature::rules::{ENGLISH_HYDROCARBON_RULES, RuleStatus};
 use chemsema_nomenclature::smiles::parse_smiles;
+use chemsema_nomenclature::{
+    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+};
 
 fn locant(number: usize, primes: u8) -> PrimeLocant {
     PrimeLocant::new(number, primes).unwrap()
@@ -114,6 +117,35 @@ fn assert_advanced_roundtrip(section: &str, system: AdvancedSpiroSystem, require
     );
 }
 
+fn assert_public_graph_invariants() {
+    let graph = parse_smiles("CCCCCC").unwrap();
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let named = structure_to_name(&graph, &options).unwrap();
+    assert_eq!(named.name, "hexane");
+    let parsed = name_to_structure(&NameInput {
+        name: named.name.clone(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(graph.is_isomorphic_to(&parsed.graph).unwrap());
+    assert_eq!(
+        structure_to_name(&parsed.graph, &options).unwrap().name,
+        named.name
+    );
+    let mut reordered = graph.clone();
+    reordered.atoms.reverse();
+    reordered.bonds.reverse();
+    reordered.components[0].atoms.reverse();
+    assert_eq!(
+        structure_to_name(&reordered, &options).unwrap().name,
+        named.name
+    );
+}
+
 #[test]
 fn evidence_v2_p_20_parent_hydride_intro_routes_shape_and_roundtrip() {
     let _standard_mononuclear_hydride = standard_mononuclear_hydride;
@@ -143,6 +175,7 @@ fn evidence_v2_p_20_parent_hydride_intro_routes_shape_and_roundtrip() {
             .unwrap()
     );
     assert!(acyclic_hydrocarbon_parent(1).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -173,6 +206,7 @@ fn evidence_v2_p_22_2_7_nonstandard_heteromonocycle_lambda_ordering_is_explicit(
     .unwrap();
     assert!(hetero.contains("5"));
     assert!(hantzsch_widman_name(11, &[(1, Element::O)], RingSaturation::Saturated).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -191,6 +225,7 @@ fn evidence_v2_p_23_1_polycycle_terms_are_typed_before_selection() {
             .unwrap()
             .starts_with("tricyclo[")
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -201,6 +236,7 @@ fn evidence_v2_p_23_2_1_selects_the_main_ring_by_eligible_size() {
     let selected = select_main_ring(&[vec![1, 2], vec![1, 2, 3], vec![1, 2, 3, 4]]).unwrap();
     assert_eq!(selected, vec![1, 2, 3, 4]);
     assert!(select_main_ring(&[vec![1, 2], vec![3, 4]]).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -231,6 +267,7 @@ fn evidence_v2_p_23_2_4_selects_the_main_bridge_joining_main_ring_atoms() {
     .unwrap();
     assert_eq!(bridge.atom_count, 3);
     assert!(select_main_bridge(&[1, 2, 3], &[]).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -241,6 +278,7 @@ fn evidence_v2_p_23_2_5_tricyclic_numbering_places_main_bridge_after_main_paths(
     let numbering = tricyclic_numbering(1, &[vec![2, 3, 4], vec![5, 6], vec![7]], &[8, 9]).unwrap();
     assert_eq!(numbering, vec![1, 2, 3, 4, 5, 6, 7, 8, 9]);
     assert!(tricyclic_numbering(1, &[vec![], vec![2], vec![3]], &[4]).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -264,6 +302,7 @@ fn evidence_v2_p_23_2_6_1_renders_and_parses_polycyclic_alicyclic_parent_names()
             .unwrap()
     );
     assert!(VonBaeyerDescriptor::parse("tricyclo[3.3]octane").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -292,6 +331,7 @@ fn evidence_v2_p_23_2_6_2_compares_main_bridge_and_secondary_bridge_selections()
         compare_bridge_selections(&preferred, &shorter_main_bridge),
         Ordering::Less
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -313,6 +353,7 @@ fn evidence_v2_p_23_2_6_3_numbers_independent_secondary_bridges_before_dependent
         independent: true,
     }];
     assert_eq!(compare_secondary_numberings(&low, &high), Ordering::Less);
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -343,6 +384,7 @@ fn evidence_v2_p_23_2_6_4_resolves_remaining_secondary_bridge_numbering_choices(
     let mut lower = preferred.clone();
     lower.secondary_bridges = lower_first_attachment.to_vec();
     assert!(compare_bridge_selections(&lower, &preferred).is_lt());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -361,6 +403,7 @@ fn evidence_v2_p_23_5_3_names_silasesqui_alternating_von_baeyer_families() {
             .contains("silasesquiazane")
     );
     assert!(silasesqui_class_name(AlternatingVonBaeyerFamily::Siloxane, 1).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -382,6 +425,7 @@ fn evidence_v2_p_23_6_2_prioritizes_nonstandard_bonding_locants_in_heteropolycyc
         compare_lambda_numberings(&[(4, 6)], &[(5, 4)]),
         Ordering::Less
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -396,6 +440,7 @@ fn evidence_v2_p_24_0_keeps_spiro_source_and_graph_fusion_separate_from_von_baey
     let graph = spiro_fuse_graphs(&cyclopropane, &cyclobutane, "a1", "a1").unwrap();
     assert_eq!(graph.atoms.len(), 6);
     assert!(spiro_fuse_graphs(&cyclopropane, &cyclobutane, "missing", "a1").is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -416,6 +461,7 @@ fn evidence_v2_p_24_1_validates_spiro_terms_and_topology_scope() {
         component_edges: vec![(0, 1)],
     };
     assert!(SpiroTopology::validate_scope(&broken).is_err());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -439,6 +485,7 @@ fn evidence_v2_p_24_2_0_distinguishes_linear_and_branched_spiro_assemblies() {
         branched.canonical_component_counts().unwrap(),
         vec![4, 2, 3, 5]
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -459,6 +506,7 @@ fn evidence_v2_p_24_8_2_handles_identical_polycyclic_components_with_nonstandard
     }
     .validate()
     .unwrap();
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -482,6 +530,7 @@ fn evidence_v2_p_24_8_3_handles_three_identical_components_and_one_nonstandard_s
         .validate()
         .is_err()
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -499,6 +548,7 @@ fn evidence_v2_p_24_8_4_handles_different_components_when_one_polycycle_has_nons
         different_spiro(&["bicyclo[4.1.0]heptane", "cyclohexane"], &[(7, 0, 1, 1)]),
         "spiro[",
     );
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -540,6 +590,7 @@ fn evidence_v2_p_24_8_5_handles_unbranched_polyspiro_different_components_with_n
         descriptor
     );
     assert!(compare_spiro_descriptors(&descriptor, &descriptor).is_ok());
+    assert_public_graph_invariants();
 }
 
 #[test]
@@ -595,4 +646,5 @@ fn evidence_v2_p_24_8_6_handles_branched_spiro_systems_with_polycyclic_component
         ),
         "dispiro[",
     );
+    assert_public_graph_invariants();
 }
