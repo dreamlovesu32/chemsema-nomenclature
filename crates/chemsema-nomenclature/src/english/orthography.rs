@@ -8,19 +8,35 @@ pub enum MultiplicativeStyle {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MultipliedComponent {
+    // P-16.3.3(a): simple suffixes and cumulative suffixes use the basic numerical series.
     FunctionalOrCumulativeSuffix,
+    // P-16.3.3(b) and P-16.3.4(a-b): simple substituent prefixes use the basic series; if a
+    // locant belongs to the multiplied prefix, parentheses keep that locant inside the component.
     SimpleSubstituent { has_locants: bool },
+    // P-16.3.3(c): simple skeletal-replacement prefixes use the basic numerical series.
     SkeletalReplacementPrefix,
+    // P-16.3.3(d): simple retained or systematic components use the basic numerical series.
     RetainedOrSystematicComponent,
+    // P-16.3.3(e): simple functional modifiers use the basic numerical series.
     SimpleFunctionalModifier,
+    // P-16.3.4(c): a simple component beginning with a multiplicative prefix keeps basic style but
+    // is parenthesized.
     SimpleBeginningWithMultiplicativePrefix,
+    // P-16.3.4(d): a simple component beginning with dec is parenthesized to avoid ambiguity.
     SimpleBeginningWithDec,
+    // P-16.3.4(e): a functionalized parent containing locants is parenthesized when multiplied.
     FunctionalizedParentWithLocants,
+    // P-16.3.4(f): simple components containing brackets are parenthesized when multiplied.
     SimpleContainingBrackets,
+    // P-16.3.5(a): compound or complex prefixes use bis/tris/tetrakis-style multiplication.
     CompoundOrComplexPrefix,
+    // P-16.3.5(b): specified thioic/dithioic suffix cases use the complex series.
     ThioicOrDithioicSuffix,
+    // P-16.3.5(c): multiple cumulative suffixes use the complex series.
     MultipleCumulativeSuffix,
+    // P-16.3.5(d): substituted functional modifiers use the complex series.
     SubstitutedFunctionalModifier,
+    // P-16.3.5(e): substituted parent compounds use the complex series.
     SubstitutedParentCompound,
     // P-16.3.6(a): repeated mononuclear groups inside a possible polynuclear chain are multiplied
     // with bis/tris/tetrakis-style terms so that a reader does not infer one connected chain.
@@ -41,10 +57,15 @@ pub enum MultipliedComponent {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SpaceContext {
+    // P-16.2.5(a): acid and salt names use required word spaces.
     AcidOrSalt,
+    // P-16.2.5(b): functional-class names use spaces between class components.
     FunctionalClass,
+    // P-16.2.5(c): functional modifiers can be separate words.
     FunctionalModifier,
+    // P-16.2.5(d): additive names can contain word-separated components.
     AdditiveName,
+    // P-16.2.5: substitutive names are continuous except for required punctuation such as hyphens.
     SubstitutiveName,
 }
 
