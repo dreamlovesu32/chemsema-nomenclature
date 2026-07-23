@@ -16,7 +16,7 @@ and `docs/ROADMAP.zh-CN.md` before changing code or research records.
   not implementation.
 - Tests may be written and run as sanity checks, but passing tests is not completion. Completion is
   the concrete source rule being represented in executable nomenclature behavior.
-- Do not report “done” for a section, chapter, or book unless every normative statement that was
+- Do not report "done" for a section, chapter, or book unless every normative statement that was
   read for that scope has been mapped either to executable code or to an explicit, source-backed
   unsupported limitation in the kernel.
 
@@ -32,19 +32,47 @@ and `docs/ROADMAP.zh-CN.md` before changing code or research records.
 - If two source statements conflict, preserve both citations and implement the higher-priority rule
   only after the conflict is made explicit in code or rule documentation.
 
+## Source citations in code
+
+- Every rule-bearing function, branch, condition, priority comparison, suffix/prefix construction,
+  parser acceptance rule, parser rejection rule, graph mutation, graph validation, retained-name
+  selection, and fallback/unsupported boundary should carry the relevant source section identifier
+  near the code it controls.
+- Use compact section comments such as `// P-13.1`, `// P-12.1`, or `// CCS 2017 1.2`; when several
+  rules interact, list all relevant identifiers and explain the implemented priority in our own
+  words.
+- Do not paste long original prose into code comments. Quote only short official terms when needed,
+  and otherwise paraphrase the implementation meaning.
+- Code comments must describe why that code exists, what rule behavior it implements, and what
+  source section was read. They must not claim completion, coverage, or gate status.
+- If a function implements a family of rules, put a family-level comment on the function and
+  narrower section comments on individual branches. A broad comment on the function does not excuse
+  missing rule identifiers on branch-specific behavior.
+- If the source text was suspicious or repaired before implementation, mention the reviewed source
+  location in the associated rule documentation and keep the code comment limited to the final
+  source section identifier and implementation meaning.
+- Rule documentation must carry the same section identifiers used in code. The documentation and
+  code should be mutually navigable: a reader seeing a code branch should know which rule section to
+  inspect, and a reader seeing a rule record should know which engine path implements it.
+- These citations are traceability aids, not gates. Do not turn comment presence into a completion
+  metric or automated pass/fail target unless the user explicitly asks for that later.
+
 ## Rule implementation workflow
 
 For each rule-sized unit:
 
 1. Read the source section or paragraph.
 2. State the chemical naming behavior in implementation terms.
-3. Modify the existing Rust naming modules or engine path; do not build a disconnected shadow
+3. Add or update the rule documentation with the source section identifier and our paraphrased
+   implementation meaning.
+4. Modify the existing Rust naming modules or engine path; do not build a disconnected shadow
    implementation.
-4. If the rule affects output names, parsing, parent selection, suffix/prefix choice, locants,
+5. Add section-number comments beside the concrete functions and branches that implement the rule.
+6. If the rule affects output names, parsing, parent selection, suffix/prefix choice, locants,
    stereochemical descriptors, retained-name status, or priority, wire it into the public
    `ChemicalGraphV1` / `NameInput` path.
-5. Add a small sanity check only when it helps protect the changed behavior.
-6. Report the changed kernel behavior, not a gate result.
+7. Add a small sanity check only when it helps protect the changed behavior.
+8. Report the changed kernel behavior and cited source sections, not a gate result.
 
 ## Architecture commitments
 
