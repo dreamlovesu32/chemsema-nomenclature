@@ -5,6 +5,7 @@
 //! monocycles, saturated two-bridgehead von Baeyer bicyclic hydrocarbons, and an explicitly bounded
 //! unbranched oxygen-functional slice from ChemicalGraphV1. Other chemistry remains unsupported.
 
+pub mod classifier;
 pub mod engine;
 pub mod english;
 pub mod graph;

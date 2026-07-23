@@ -1,3 +1,5 @@
+use chemsema_nomenclature::classifier::classify_graph_v1;
+use chemsema_nomenclature::engine::audit_english_graph_routes;
 use chemsema_nomenclature::graph::{
     BondKind, DoubleBondRelationV1, GraphAssumptionV1, StereoElementV1, StereoReferenceV1,
 };
@@ -208,5 +210,26 @@ fn aromatic_oxygen_smiles_is_unsupported_naming_not_invalid_graph() {
     assert!(
         matches!(result, Err(NamingFailure::Unsupported { .. })),
         "valid aromatic oxygen graph should be a naming-coverage gap, not invalid input: {result:?}"
+    );
+}
+
+#[test]
+fn graph_classifier_and_route_audit_are_machine_readable() {
+    let graph = parse_smiles("Oc1cc(O)c(O)c(O)c1").expect("aromatic oxygen graph");
+    let classification = classify_graph_v1(&graph);
+    assert_eq!(classification.family, "aromatic-oxygen-functional");
+    assert!(classification.features.contains(&"aromatic".into()));
+    assert!(classification.features.contains(&"oxygen".into()));
+
+    let audit = audit_english_graph_routes(&graph, NameKind::Preferred);
+    assert_eq!(audit.requested_kind, "preferred");
+    assert_eq!(audit.classification.family, "aromatic-oxygen-functional");
+    assert!(
+        audit
+            .attempts
+            .iter()
+            .any(|attempt| attempt.route.contains("organic-primary")
+                && attempt.status == "unsupported"),
+        "audit should preserve route-level unsupported evidence: {audit:?}"
     );
 }

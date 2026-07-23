@@ -3,6 +3,8 @@ use std::fs::File;
 use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::path::PathBuf;
 
+use chemsema_nomenclature::classifier::{GraphClassificationV1, classify_graph_v1};
+use chemsema_nomenclature::engine::{EnglishGraphRouteAttempt, audit_english_graph_routes};
 use chemsema_nomenclature::graph::{BondKind, ChemicalGraphV1, RadicalState};
 use chemsema_nomenclature::smiles::parse_smiles;
 use chemsema_nomenclature::{
@@ -55,6 +57,7 @@ struct Counts {
     mode: &'static str,
     name_kind: &'static str,
     stop_after_mismatches: Option<u64>,
+    route_audit_enabled: bool,
 }
 
 impl Counts {
@@ -64,6 +67,7 @@ impl Counts {
         mode: Mode,
         kind: KindMode,
         stop_after_mismatches: Option<u64>,
+        route_audit_enabled: bool,
     ) -> Self {
         Self {
             total_rows: 0,
@@ -95,6 +99,7 @@ impl Counts {
                 KindMode::AnyIupac => "any-iupac",
             },
             stop_after_mismatches,
+            route_audit_enabled,
         }
     }
 }
@@ -109,6 +114,8 @@ struct Difference<'a> {
     graph_bonds: Option<usize>,
     status: &'a str,
     detail: String,
+    graph_classification: Option<GraphClassificationV1>,
+    route_audit: Vec<EnglishGraphRouteAttempt>,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -123,8 +130,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut kind = KindMode::AnyIupac;
     let mut stop_after_mismatches: Option<u64> = None;
     let mut progress_every: Option<u64> = None;
+    let mut route_audit_enabled = false;
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--route-audit" => route_audit_enabled = true,
             "--parse-only" => mode = Mode::ParseOnly,
             "--input" => input = args.next().map(PathBuf::from),
             "--mismatches" => mismatches = args.next().map(PathBuf::from),
@@ -197,7 +206,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         None => None,
     };
 
-    let mut counts = Counts::new(max_atoms, prefilter, mode, kind, stop_after_mismatches);
+    let mut counts = Counts::new(
+        max_atoms,
+        prefilter,
+        mode,
+        kind,
+        stop_after_mismatches,
+        route_audit_enabled,
+    );
     let mut line = String::new();
     let mut reader = reader;
     while reader.read_line(&mut line)? != 0 {
@@ -246,6 +262,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         graph_bonds: None,
                         status: "invalid-smiles-or-graph",
                         detail: message,
+                        graph_classification: None,
+                        route_audit: Vec::new(),
                     },
                 )?;
                 line.clear();
@@ -268,6 +286,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     graph_bonds: Some(graph.bonds.len()),
                     status: "too-large-for-batch-naming",
                     detail: "graph converted, but skipped by the comparison safety limit".into(),
+                    graph_classification: Some(classify_graph_v1(&graph)),
+                    route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                 },
             )?;
             line.clear();
@@ -294,6 +314,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     graph_bonds: Some(graph.bonds.len()),
                     status: "prefilter-skipped",
                     detail: reason,
+                    graph_classification: Some(classify_graph_v1(&graph)),
+                    route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                 },
             )?;
             line.clear();
@@ -330,6 +352,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                                     .collect::<Vec<_>>()
                                     .join(",")
                             ),
+                            graph_classification: Some(classify_graph_v1(&graph)),
+                            route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                         },
                     )?;
                 }
@@ -349,6 +373,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         graph_bonds: Some(graph.bonds.len()),
                         status: "invalid-smiles-or-graph",
                         detail: message,
+                        graph_classification: Some(classify_graph_v1(&graph)),
+                        route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                     },
                 )?;
             }
@@ -367,6 +393,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         graph_bonds: Some(graph.bonds.len()),
                         status: "unsupported",
                         detail: format!("{feature}; {rule_area}"),
+                        graph_classification: Some(classify_graph_v1(&graph)),
+                        route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                     },
                 )?;
             }
@@ -385,6 +413,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         graph_bonds: Some(graph.bonds.len()),
                         status: "ambiguous",
                         detail: message,
+                        graph_classification: Some(classify_graph_v1(&graph)),
+                        route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                     },
                 )?;
             }
@@ -452,6 +482,21 @@ fn structure_to_name_for_kind_mode(
             }))
         }
     }
+}
+
+fn route_audit_for(
+    graph: &ChemicalGraphV1,
+    kind: KindMode,
+    enabled: bool,
+) -> Vec<EnglishGraphRouteAttempt> {
+    if !enabled {
+        return Vec::new();
+    }
+    let requested = match kind {
+        KindMode::Specific(kind) => kind,
+        KindMode::AnyIupac => NameKind::Preferred,
+    };
+    audit_english_graph_routes(graph, requested).attempts
 }
 
 fn current_fast_slice_rejection(graph: &ChemicalGraphV1, expected_name: &str) -> Option<String> {

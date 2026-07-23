@@ -1,3 +1,6 @@
+use serde::{Deserialize, Serialize};
+
+use crate::classifier::{GraphClassificationV1, classify_graph_v1};
 use crate::english::hantzsch_widman::{name_hantzsch_widman_graph, parse_hantzsch_widman_name};
 use crate::english::heteromonocycles::{
     parse_retained_heteromonocycle, retained_heteromonocycle_name,
@@ -49,50 +52,204 @@ pub struct EnglishIupac2013Engine;
 
 type GraphNameRoute = fn(&ChemicalGraphV1) -> Result<NamingResult, NamingFailure>;
 
-const EARLY_EXACT_KIND_ROUTES: &[GraphNameRoute] = &[
-    name_appendix_reference_graph,
-    name_p10_biochemical_graph,
-    name_stereochemical_compound,
-    name_isotopic_compound,
-    name_p63_5_cyclic_chalcogen,
-    name_p63_6_sulfoxide_sulfone,
-    name_p63_1_3_heterol,
-    name_p63_1_4_hydroxy_prefix_mode,
-    name_p63_1_5_chalcogenol_analogue,
-    name_p63_2_3_retained_ether,
-    name_p63_2_4_systematic_ether,
-    name_p63_2_5_chalcogen_ether_analogue,
-    name_p63_3_chalcogen_peroxide_analogue,
-    name_p63_4_chalcogen_hydroperoxide_analogue,
-    name_p63_7_polyfunctional_chalcogenol,
-    name_p63_8_chalcogen_salt,
-    name_p63_8_2_cyclic_salt_heterocycle,
+#[derive(Clone, Copy)]
+struct NamedGraphRoute {
+    name: &'static str,
+    rule_area: &'static str,
+    route: GraphNameRoute,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EnglishGraphRouteAttempt {
+    pub route: String,
+    pub rule_area: String,
+    pub status: String,
+    pub detail: String,
+    pub selected_name: Option<String>,
+    pub selected_kind: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EnglishGraphRouteAudit {
+    pub schema: String,
+    pub requested_kind: String,
+    pub classification: GraphClassificationV1,
+    pub attempts: Vec<EnglishGraphRouteAttempt>,
+}
+
+pub const ENGLISH_GRAPH_ROUTE_AUDIT_SCHEMA: &str =
+    "chemsema-nomenclature/english-graph-route-audit/1";
+
+const EARLY_EXACT_KIND_ROUTES: &[NamedGraphRoute] = &[
+    route(
+        "appendix-reference",
+        "Appendix/reference fixture route",
+        name_appendix_reference_graph,
+    ),
+    route(
+        "p10-biochemical",
+        "P-10 biochemical nomenclature",
+        name_p10_biochemical_graph,
+    ),
+    route(
+        "p9-stereochemistry",
+        "P-9 stereochemistry",
+        name_stereochemical_compound,
+    ),
+    route(
+        "p8-isotope",
+        "P-8 isotope nomenclature",
+        name_isotopic_compound,
+    ),
+    route(
+        "p63-cyclic-chalcogen",
+        "P-63.5 cyclic chalcogen compounds",
+        name_p63_5_cyclic_chalcogen,
+    ),
+    route(
+        "p63-sulfoxide-sulfone",
+        "P-63.6 sulfoxides and sulfones",
+        name_p63_6_sulfoxide_sulfone,
+    ),
+    route("p63-heterol", "P-63.1.3 heterols", name_p63_1_3_heterol),
+    route(
+        "p63-hydroxy-prefix",
+        "P-63.1.4 hydroxy prefix mode",
+        name_p63_1_4_hydroxy_prefix_mode,
+    ),
+    route(
+        "p63-chalcogenol",
+        "P-63.1.5 chalcogenol analogues",
+        name_p63_1_5_chalcogenol_analogue,
+    ),
+    route(
+        "p63-retained-ether",
+        "P-63.2.3 retained ethers",
+        name_p63_2_3_retained_ether,
+    ),
+    route(
+        "p63-systematic-ether",
+        "P-63.2.4 systematic ethers",
+        name_p63_2_4_systematic_ether,
+    ),
+    route(
+        "p63-chalcogen-ether",
+        "P-63.2.5 chalcogen ether analogues",
+        name_p63_2_5_chalcogen_ether_analogue,
+    ),
+    route(
+        "p63-peroxide",
+        "P-63.3 chalcogen peroxide analogues",
+        name_p63_3_chalcogen_peroxide_analogue,
+    ),
+    route(
+        "p63-hydroperoxide",
+        "P-63.4 chalcogen hydroperoxide analogues",
+        name_p63_4_chalcogen_hydroperoxide_analogue,
+    ),
+    route(
+        "p63-polyfunctional-chalcogenol",
+        "P-63.7 polyfunctional chalcogenols",
+        name_p63_7_polyfunctional_chalcogenol,
+    ),
+    route(
+        "p63-chalcogen-salt",
+        "P-63.8 chalcogen salts",
+        name_p63_8_chalcogen_salt,
+    ),
+    route(
+        "p63-cyclic-salt-heterocycle",
+        "P-63.8.2 cyclic salt heterocycles",
+        name_p63_8_2_cyclic_salt_heterocycle,
+    ),
 ];
 
-const PREFERRED_FALLBACK_ROUTES: &[GraphNameRoute] = &[
-    name_p61_prefix_compound,
-    name_p61_3_2_hetero_halogen,
-    name_p61_3_3_hypervalent_iodine,
-    name_p61_5_2_hetero_nitro,
-    name_p61_5_3_aci_nitro,
-    name_p61_6_heterone,
-    name_p61_8_hetero_isocyanato,
-    name_p61_10_fulminate,
-    name_p62_amine,
-    name_parent_hydride_preferred_graph,
-    name_p22_ring_preferred_graph,
-    name_p23_von_baeyer_preferred_graph,
-    name_simple_suffix_preferred_graph,
-    name_high_ion_salt_preferred_graph,
+const PREFERRED_FALLBACK_ROUTES: &[NamedGraphRoute] = &[
+    route(
+        "p61-prefix",
+        "P-61 prefix nomenclature",
+        name_p61_prefix_compound,
+    ),
+    route(
+        "p61-hetero-halogen",
+        "P-61.3.2 heteroatom-attached halogens",
+        name_p61_3_2_hetero_halogen,
+    ),
+    route(
+        "p61-hypervalent-iodine",
+        "P-61.3.3 hypervalent iodine",
+        name_p61_3_3_hypervalent_iodine,
+    ),
+    route(
+        "p61-hetero-nitro",
+        "P-61.5.2 heteroatom-attached nitro groups",
+        name_p61_5_2_hetero_nitro,
+    ),
+    route(
+        "p61-aci-nitro",
+        "P-61.5.3 aci-nitro compounds",
+        name_p61_5_3_aci_nitro,
+    ),
+    route("p61-heterone", "P-61.6 heterones", name_p61_6_heterone),
+    route(
+        "p61-isocyanato",
+        "P-61.8 heteroatom-attached isocyanato groups",
+        name_p61_8_hetero_isocyanato,
+    ),
+    route("p61-fulminate", "P-61.10 fulminates", name_p61_10_fulminate),
+    route(
+        "p62-amine",
+        "P-62 amines and related nitrogen functions",
+        name_p62_amine,
+    ),
+    route(
+        "parent-hydride",
+        "P-21/P-22 parent hydrides",
+        name_parent_hydride_preferred_graph,
+    ),
+    route(
+        "p22-ring",
+        "P-22 ring parents",
+        name_p22_ring_preferred_graph,
+    ),
+    route(
+        "p23-von-baeyer",
+        "P-23 von Baeyer parents",
+        name_p23_von_baeyer_preferred_graph,
+    ),
+    route(
+        "simple-suffix",
+        "P-63 to P-77 simple suffix public graph route",
+        name_simple_suffix_preferred_graph,
+    ),
+    route(
+        "high-ion-salt",
+        "P-72 to P-77 high ion and salt route",
+        name_high_ion_salt_preferred_graph,
+    ),
 ];
+
+const fn route(
+    name: &'static str,
+    rule_area: &'static str,
+    route: GraphNameRoute,
+) -> NamedGraphRoute {
+    NamedGraphRoute {
+        name,
+        rule_area,
+        route,
+    }
+}
 
 fn try_exact_kind_routes(
     graph: &ChemicalGraphV1,
     requested_kind: NameKind,
-    routes: &[GraphNameRoute],
+    routes: &[NamedGraphRoute],
 ) -> Option<NamingResult> {
     routes.iter().find_map(|route| {
-        route(graph)
+        (route.route)(graph)
             .ok()
             .filter(|result| result.kind == requested_kind)
     })
@@ -117,11 +274,11 @@ fn finish_public_name_result(
 
 fn first_success_route(
     graph: &ChemicalGraphV1,
-    routes: &[GraphNameRoute],
+    routes: &[NamedGraphRoute],
 ) -> Result<NamingResult, NamingFailure> {
     let mut last_failure = None;
     for route in routes {
-        match route(graph) {
+        match (route.route)(graph) {
             Ok(result) => return Ok(result),
             Err(error) => last_failure = Some(error),
         }
@@ -167,6 +324,149 @@ fn name_high_ion_salt_preferred_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
     name_high_ion_salt_public_graph(graph, NameKind::Preferred)
+}
+
+pub fn audit_english_graph_routes(
+    graph: &ChemicalGraphV1,
+    requested_kind: NameKind,
+) -> EnglishGraphRouteAudit {
+    let mut attempts = Vec::new();
+    record_route_attempts(
+        graph,
+        requested_kind,
+        "early",
+        EARLY_EXACT_KIND_ROUTES,
+        &mut attempts,
+    );
+    record_single_route_attempt(
+        graph,
+        requested_kind,
+        "high-ion-salt-specific",
+        NamedGraphRoute {
+            name: "high-ion-salt-specific",
+            rule_area: "P-72 to P-77 high ion and salt route",
+            route: match requested_kind {
+                NameKind::Preferred => name_high_ion_salt_preferred_graph,
+                NameKind::Systematic => name_high_ion_salt_systematic_graph,
+                NameKind::Retained => name_high_ion_salt_retained_graph,
+            },
+        },
+        &mut attempts,
+    );
+    if requested_kind == NameKind::Preferred {
+        record_single_route_attempt(
+            graph,
+            requested_kind,
+            "organic-primary",
+            route(
+                "organic-primary",
+                "P-6 organic functional/hydrocarbon dispatcher",
+                name_organic,
+            ),
+            &mut attempts,
+        );
+        record_route_attempts(
+            graph,
+            requested_kind,
+            "preferred-fallback",
+            PREFERRED_FALLBACK_ROUTES,
+            &mut attempts,
+        );
+    }
+    EnglishGraphRouteAudit {
+        schema: ENGLISH_GRAPH_ROUTE_AUDIT_SCHEMA.into(),
+        requested_kind: name_kind_label(requested_kind).into(),
+        classification: classify_graph_v1(graph),
+        attempts,
+    }
+}
+
+fn record_route_attempts(
+    graph: &ChemicalGraphV1,
+    requested_kind: NameKind,
+    stage: &str,
+    routes: &[NamedGraphRoute],
+    attempts: &mut Vec<EnglishGraphRouteAttempt>,
+) {
+    for route in routes {
+        record_single_route_attempt(graph, requested_kind, stage, *route, attempts);
+    }
+}
+
+fn record_single_route_attempt(
+    graph: &ChemicalGraphV1,
+    requested_kind: NameKind,
+    stage: &str,
+    route: NamedGraphRoute,
+    attempts: &mut Vec<EnglishGraphRouteAttempt>,
+) {
+    match (route.route)(graph) {
+        Ok(result) if result.kind == requested_kind => attempts.push(EnglishGraphRouteAttempt {
+            route: format!("{stage}:{}", route.name),
+            rule_area: route.rule_area.into(),
+            status: "selected".into(),
+            detail: "route generated the requested name kind".into(),
+            selected_name: Some(result.name),
+            selected_kind: Some(name_kind_label(result.kind).into()),
+        }),
+        Ok(result) => attempts.push(EnglishGraphRouteAttempt {
+            route: format!("{stage}:{}", route.name),
+            rule_area: route.rule_area.into(),
+            status: "kind-mismatch".into(),
+            detail: format!(
+                "route generated {:?}, but {:?} was requested",
+                result.kind, requested_kind
+            ),
+            selected_name: Some(result.name),
+            selected_kind: Some(name_kind_label(result.kind).into()),
+        }),
+        Err(error) => attempts.push(EnglishGraphRouteAttempt {
+            route: format!("{stage}:{}", route.name),
+            rule_area: route.rule_area.into(),
+            status: failure_status(&error).into(),
+            detail: failure_detail(&error),
+            selected_name: None,
+            selected_kind: None,
+        }),
+    }
+}
+
+fn name_high_ion_salt_systematic_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    name_high_ion_salt_public_graph(graph, NameKind::Systematic)
+}
+
+fn name_high_ion_salt_retained_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    name_high_ion_salt_public_graph(graph, NameKind::Retained)
+}
+
+fn name_kind_label(kind: NameKind) -> &'static str {
+    match kind {
+        NameKind::Preferred => "preferred",
+        NameKind::Systematic => "systematic",
+        NameKind::Retained => "retained",
+    }
+}
+
+fn failure_status(error: &NamingFailure) -> &'static str {
+    match error {
+        NamingFailure::InvalidInput { .. } => "invalid",
+        NamingFailure::Unsupported { .. } => "unsupported",
+        NamingFailure::Ambiguous { .. } => "ambiguous",
+    }
+}
+
+fn failure_detail(error: &NamingFailure) -> String {
+    match error {
+        NamingFailure::InvalidInput { message } => message.clone(),
+        NamingFailure::Unsupported { feature, rule_area } => {
+            format!("{feature}; {rule_area}")
+        }
+        NamingFailure::Ambiguous { message } => message.clone(),
+    }
 }
 
 impl NomenclatureEngine for EnglishIupac2013Engine {
