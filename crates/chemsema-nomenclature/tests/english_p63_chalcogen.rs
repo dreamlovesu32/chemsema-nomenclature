@@ -682,6 +682,8 @@ fn evidence_v2_p_63_7_polyfunctional_chalcogenols_use_neutral_suffix_route() {
     let section = "P-63.7";
     for name in [
         "butane-1,3-diol",
+        "pentane-1,2,3,4,5-pentol",
+        "hexane-1,2,3,4,5,6-hexol",
         "ethane-1,2-dithiol",
         "propane-1,3-diselenol",
         "butane-1,4-ditellurol",
@@ -937,6 +939,8 @@ fn p63_3_and_p63_4_reject_cross_family_boundaries() {
 fn p63_7_polyfunctional_chalcogenols_are_public_bidirectional() {
     for name in [
         "butane-1,3-diol",
+        "pentane-1,2,3,4,5-pentol",
+        "hexane-1,2,3,4,5,6-hexol",
         "ethane-1,2-dithiol",
         "propane-1,3-diselenol",
         "butane-1,2,4-tritellurol",

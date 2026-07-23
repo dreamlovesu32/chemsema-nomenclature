@@ -611,7 +611,7 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
         )?
     };
     if !selected.alkyl_prefix.is_empty() {
-        result.name = format!("{}{}", selected.alkyl_prefix, result.name);
+        result.name = merge_detachable_prefixes(&selected.alkyl_prefix, &result.name);
         result.decisions.push(RuleDecision {
             rule_id: "en.iupac2013.functional.parent-and-alkyl-prefixes".into(),
             source_section: "P-44, P-45".into(),
@@ -619,6 +619,70 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
         });
     }
     Ok(result)
+}
+
+fn merge_detachable_prefixes(alkyl_prefix: &str, base_name: &str) -> String {
+    let (mut prefixes, parent) = split_supported_leading_prefixes(base_name);
+    prefixes.push(alkyl_prefix.to_string());
+    prefixes.sort_by(|left, right| {
+        detachable_prefix_key(left)
+            .cmp(&detachable_prefix_key(right))
+            .then_with(|| left.cmp(right))
+    });
+    format!("{}{}", prefixes.join("-"), parent)
+}
+
+fn split_supported_leading_prefixes(name: &str) -> (Vec<String>, &str) {
+    let mut prefixes = Vec::new();
+    let mut rest = name;
+    loop {
+        let Some((locant, after_locant)) = rest.split_once('-') else {
+            break;
+        };
+        if locant
+            .split(',')
+            .any(|part| part.is_empty() || part.parse::<usize>().is_err())
+        {
+            break;
+        }
+        let Some((word, tail)) = [
+            "tetrahydroxy",
+            "trihydroxy",
+            "dihydroxy",
+            "hydroxy",
+            "tetraoxo",
+            "trioxo",
+            "dioxo",
+            "oxo",
+        ]
+        .into_iter()
+        .find_map(|word| after_locant.strip_prefix(word).map(|tail| (word, tail))) else {
+            break;
+        };
+        prefixes.push(format!("{locant}-{word}"));
+        rest = tail.strip_prefix('-').unwrap_or(tail);
+    }
+    (prefixes, rest)
+}
+
+fn detachable_prefix_key(prefix: &str) -> String {
+    let core = prefix
+        .split_once('-')
+        .map(|(_, word)| word)
+        .unwrap_or(prefix)
+        .to_ascii_lowercase();
+    for multiplier in [
+        "bis", "tris", "tetrakis", "di", "tri", "tetra", "penta", "hexa",
+    ] {
+        if let Some(base) = core.strip_prefix(multiplier) {
+            return base.to_string();
+        }
+    }
+    core
+}
+
+fn suffix_multiplier(multiplier: &str) -> &str {
+    multiplier.strip_suffix('a').unwrap_or(multiplier)
 }
 
 fn name_aromatic_benzene_polyol(
@@ -703,7 +767,7 @@ fn name_aromatic_benzene_polyol(
             let multiplier = MULTIPLIERS
                 .get(locants.len())
                 .ok_or_else(|| unsupported("hydroxy multiplicity outside P-16.3", "P-16.3"))?;
-            let suffix_multiplier = multiplier.strip_suffix('a').unwrap_or(multiplier);
+            let suffix_multiplier = suffix_multiplier(multiplier);
             (
                 format!(
                     "benzene-{}-{}ol",
@@ -1004,6 +1068,7 @@ fn parse_simple_alkyl_prefixed_name(
         let Some(base_name) = remainder.strip_prefix(&group) else {
             continue;
         };
+        let base_name = base_name.strip_prefix('-').unwrap_or(base_name);
         let Ok(base) = parse_oxygen_name(base_name) else {
             continue;
         };
@@ -1636,6 +1701,23 @@ fn select_functional_parent(
     });
     let max_length = paths.iter().map(Vec::len).max().unwrap_or(0);
     paths.retain(|path| path.len() == max_length);
+    let observed_atoms: std::collections::HashSet<usize> =
+        observed.iter().map(|(_, atom)| *atom).collect();
+    let max_observed = paths
+        .iter()
+        .map(|path| {
+            path.iter()
+                .filter(|atom| observed_atoms.contains(atom))
+                .count()
+        })
+        .max()
+        .unwrap_or(0);
+    paths.retain(|path| {
+        path.iter()
+            .filter(|atom| observed_atoms.contains(atom))
+            .count()
+            == max_observed
+    });
     let multiple_count = |path: &[usize]| {
         path.windows(2)
             .filter(|edge| {
@@ -1937,7 +2019,20 @@ fn validate_class_positions(
     n: usize,
     locants: &[usize],
 ) -> Result<(), NamingFailure> {
-    if locants.len() > 2 || locants.is_empty() {
+    if locants.is_empty() {
+        return Err(unsupported(
+            "no characteristic group locants",
+            "current P-6 slice",
+        ));
+    }
+    if class == OxygenFunctionClass::Alcohol {
+        if locants.len() >= MULTIPLIERS.len() {
+            return Err(unsupported(
+                "hydroxy multiplicity outside P-16.3 multiplier table",
+                "P-16.3, P-63.7",
+            ));
+        }
+    } else if locants.len() > 2 {
         return Err(unsupported(
             "more than two identical characteristic groups",
             "current P-6 slice",
@@ -1990,7 +2085,10 @@ fn render_result(
             (OxygenFunctionClass::Alcohol, 1) if n <= 2 => format!("{root}anol"),
             (OxygenFunctionClass::Alcohol, 1) => format!("{root}an-{joined}-ol"),
             (OxygenFunctionClass::Alcohol, count) => {
-                format!("{root}ane-{joined}-{}ol", MULTIPLIERS[count])
+                format!(
+                    "{root}ane-{joined}-{}ol",
+                    suffix_multiplier(MULTIPLIERS[count])
+                )
             }
             (OxygenFunctionClass::Ketone, 1) => format!("{root}an-{joined}-one"),
             (OxygenFunctionClass::Ketone, count) => {
@@ -2180,6 +2278,12 @@ fn render_functional_result(
             "current P-31/P-63 to P-66 slice",
         ));
     }
+    if class == OxygenFunctionClass::Alcohol && locants.len() > 2 {
+        return Err(unsupported(
+            "unsaturated polyols with more than two hydroxy suffixes",
+            "P-31/P-63.7 combined domain",
+        ));
+    }
     let mut result = render_result(class, n, locants)?;
     result.kind = NameKind::Preferred;
     let root = ALKANE_ROOTS[n];
@@ -2199,7 +2303,7 @@ fn render_functional_result(
         }
         (OxygenFunctionClass::Alcohol, count) => format!(
             "{root}-{bond_locant}-{long}-{suffix_locants}-{}ol",
-            MULTIPLIERS[count]
+            suffix_multiplier(MULTIPLIERS[count])
         ),
         (OxygenFunctionClass::Ketone, 1) => {
             format!("{root}-{bond_locant}-{short}-{suffix_locants}-one")
@@ -2258,7 +2362,7 @@ fn render_mixed_result(
         double_locants,
         triple_locants,
     )?;
-    let mut prefixes = observations
+    let prefixes = observations
         .iter()
         .filter(|(class, _)| *class != principal)
         .map(|(class, locant)| {
@@ -2270,22 +2374,44 @@ fn render_mixed_result(
             (word, *locant)
         })
         .collect::<Vec<_>>();
-    if prefixes.len() != 1 {
+    if prefixes.is_empty() {
         return Err(unsupported(
-            "more than one subordinate functional prefix",
+            "no subordinate functional prefix",
             "current P-41/P-44 slice",
         ));
     }
-    prefixes.sort_unstable();
-    let (word, locant) = prefixes[0];
-    result.name = format!("{locant}-{word}{}", result.name);
+    let mut grouped = std::collections::BTreeMap::<&str, Vec<usize>>::new();
+    for (word, locant) in &prefixes {
+        grouped.entry(*word).or_default().push(*locant);
+    }
+    let mut rendered_prefixes = Vec::new();
+    for (word, mut locants) in grouped {
+        locants.sort_unstable();
+        let locants = locants
+            .iter()
+            .map(usize::to_string)
+            .collect::<Vec<_>>()
+            .join(",");
+        let multiplier = MULTIPLIERS
+            .get(locants.split(',').count())
+            .copied()
+            .ok_or_else(|| unsupported("too many repeated subordinate prefixes", "P-16.3"))?;
+        rendered_prefixes.push(format!("{locants}-{multiplier}{word}"));
+    }
+    rendered_prefixes.sort_by(|left, right| {
+        detachable_prefix_key(left)
+            .cmp(&detachable_prefix_key(right))
+            .then_with(|| left.cmp(right))
+    });
+    let prefix_text = rendered_prefixes.join("-");
+    result.name = format!("{prefix_text}{}", result.name);
     result.kind = NameKind::Preferred;
     result.decisions.push(RuleDecision {
         rule_id: "en.iupac2013.p-64.7.1".into(),
         source_section: "P-64.7.1".into(),
         summary: "selected the senior characteristic group as suffix and expressed a lower-seniority carbonyl group as a prefix".into(),
     });
-    if word == "hydroxy" {
+    if prefixes.iter().any(|(word, _)| *word == "hydroxy") {
         result.decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p-63.0".into(),
             source_section: "P-63.0".into(),
@@ -2297,7 +2423,8 @@ fn render_mixed_result(
             source_section: "P-63.1.4".into(),
             summary: "rendered a subordinate hydroxy group with prefix nomenclature".into(),
         });
-    } else {
+    }
+    if prefixes.iter().any(|(word, _)| *word == "oxo") {
         result.decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p-64.5.1".into(),
             source_section: "P-64.5.1".into(),
@@ -2336,7 +2463,30 @@ fn candidate_locants(class: OxygenFunctionClass, n: usize) -> Vec<Vec<usize>> {
             output.push(vec![positions[left], positions[right]]);
         }
     }
+    if class == OxygenFunctionClass::Alcohol && n <= 6 {
+        for count in 3..=n {
+            push_locant_combinations(&positions, count, 0, &mut Vec::new(), &mut output);
+        }
+    }
     output
+}
+
+fn push_locant_combinations(
+    positions: &[usize],
+    count: usize,
+    start: usize,
+    current: &mut Vec<usize>,
+    output: &mut Vec<Vec<usize>>,
+) {
+    if current.len() == count {
+        output.push(current.clone());
+        return;
+    }
+    for index in start..positions.len() {
+        current.push(positions[index]);
+        push_locant_combinations(positions, count, index + 1, current, output);
+        current.pop();
+    }
 }
 
 fn graph_for(class: OxygenFunctionClass, n: usize, locants: &[usize]) -> ChemicalGraphV1 {
@@ -2494,7 +2644,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(probes, 396);
+        assert_eq!(probes, 460);
     }
 
     #[test]
@@ -2569,5 +2719,118 @@ mod tests {
         }
         assert!(probes >= 100, "only {probes} branched probes ran");
         eprintln!("methyl-branched functional probes: {probes}");
+    }
+
+    #[test]
+    fn branched_subordinate_prefixes_are_hyphen_separated() {
+        // Blue Book 2013 V3 P-14.3.1 and P-15.1.7 define locant/prefix assembly with
+        // hyphenated locants; P-44/P-45 select the parent and P-64.5.1 renders a subordinate
+        // carbonyl as the oxo prefix when the carboxylic acid is the senior suffix group.
+        let graph = crate::smiles::parse_smiles("CCC(C)C(=O)C(=O)O").unwrap();
+        let named = name_oxygen_compound(&graph).unwrap();
+        assert_eq!(named.name, "3-methyl-2-oxopentanoic acid");
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-64.5.1")
+        );
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-44, P-45")
+        );
+
+        let roundtrip = parse_oxygen_name(&named.name).unwrap();
+        assert!(graph.is_isomorphic_to(&roundtrip.graph).unwrap());
+    }
+
+    #[test]
+    fn final_simple_alkyl_prefix_attaches_directly_to_parent() {
+        // Blue Book 2013 V3 P-15.1.7 examples use locant-prefix-parent assembly such as
+        // methylpentane without an extra hyphen before the parent; P-44/P-45 applies the same
+        // detachable alkyl-prefix assembly after functional parent selection.
+        let acid = crate::smiles::parse_smiles("CC(C)C(=O)O").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&acid).unwrap().name,
+            "2-methylpropanoic acid"
+        );
+
+        let aldehyde = crate::smiles::parse_smiles("CC(C)CCC=O").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&aldehyde).unwrap().name,
+            "4-methylpentanal"
+        );
+    }
+
+    #[test]
+    fn parent_selection_keeps_subordinate_functional_prefixes() {
+        // Blue Book 2013 V3 P-44/P-45 parent selection keeps the selected senior suffix parent
+        // while subordinate hydroxy and oxo groups are retained as prefixes under P-63.1.4 and
+        // P-64.5.1/P-64.7.1 instead of being silently converted to alkyl-only branches.
+        let hydroxy_acid = crate::smiles::parse_smiles("CC(CO)C(=O)O").unwrap();
+        let named = name_oxygen_compound(&hydroxy_acid).unwrap();
+        assert_eq!(named.name, "3-hydroxy-2-methylpropanoic acid");
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-63.1.4")
+        );
+
+        let hydroxy_oxo_acid = crate::smiles::parse_smiles("CC(C)(CO)C(=O)C(=O)O").unwrap();
+        let named = name_oxygen_compound(&hydroxy_oxo_acid).unwrap();
+        assert_eq!(named.name, "4-hydroxy-3,3-dimethyl-2-oxobutanoic acid");
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-64.5.1")
+        );
+
+        let acetohydroxy_acid = crate::smiles::parse_smiles("CCC(O)(C(C)=O)C(=O)O").unwrap();
+        let named = name_oxygen_compound(&acetohydroxy_acid).unwrap();
+        assert_eq!(named.name, "2-ethyl-2-hydroxy-3-oxobutanoic acid");
+    }
+
+    #[test]
+    fn repeated_subordinate_hydroxy_prefixes_use_multipliers() {
+        // Blue Book 2013 V3 P-14/P-16 locant and multiplicative-prefix writing applies to
+        // repeated P-63.1.4 hydroxy prefixes when a senior acid suffix controls the parent.
+        let dihydroxy = crate::smiles::parse_smiles("CCC(C)(O)C(O)C(=O)O").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&dihydroxy).unwrap().name,
+            "2,3-dihydroxy-3-methylpentanoic acid"
+        );
+
+        let trihydroxy_oxo = crate::smiles::parse_smiles("O=C(O)C(=O)CC(O)C(O)CO").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&trihydroxy_oxo).unwrap().name,
+            "4,5,6-trihydroxy-2-oxohexanoic acid"
+        );
+
+        let tetrahydroxy_oxo = crate::smiles::parse_smiles("O=C(O)C(=O)C(O)C(O)C(O)CO").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&tetrahydroxy_oxo).unwrap().name,
+            "3,4,5,6-tetrahydroxy-2-oxohexanoic acid"
+        );
+    }
+
+    #[test]
+    fn p63_7_polyol_suffix_multipliers_elide_terminal_a_before_ol() {
+        // Blue Book 2013 V3 P-63.7 polyfunctional alcohol examples and the P-104.1 cyclitol
+        // definition use suffix forms such as pentol/hexol rather than pentaol/hexaol.
+        let pentol = crate::smiles::parse_smiles("OCC(O)C(O)C(O)CO").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&pentol).unwrap().name,
+            "pentane-1,2,3,4,5-pentol"
+        );
+
+        let hexol = crate::smiles::parse_smiles("OCC(O)C(O)C(O)C(O)CO").unwrap();
+        assert_eq!(
+            name_oxygen_compound(&hexol).unwrap().name,
+            "hexane-1,2,3,4,5,6-hexol"
+        );
     }
 }

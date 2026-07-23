@@ -5,6 +5,9 @@ use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
 use chemsema_nomenclature::rules::{ENGLISH_HYDROCARBON_RULES, RuleDirection, RuleStatus};
+use chemsema_nomenclature::{
+    EnglishIupac2013Engine, NameKind, NamingLanguage, NomenclatureEngine, SmilesNamingRequest,
+};
 use flate2::read::GzDecoder;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -31,11 +34,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [command] if command == "validate-l5-l7-public-roundtrip" => {
             validate_blue_book_l5_l7_public_roundtrip()
         }
+        [command, input, output] if command == "compare-chemrecords-jsonl" => {
+            compare_chemrecords_jsonl(Path::new(input), Path::new(output), None, 0)
+        }
+        [command, input, output, limit] if command == "compare-chemrecords-jsonl" => {
+            let limit: usize = limit.parse()?;
+            compare_chemrecords_jsonl(Path::new(input), Path::new(output), Some(limit), 0)
+        }
+        [command, input, output, limit, offset] if command == "compare-chemrecords-jsonl" => {
+            let limit: usize = limit.parse()?;
+            let offset: usize = offset.parse()?;
+            compare_chemrecords_jsonl(Path::new(input), Path::new(output), Some(limit), offset)
+        }
         [command, max_carbons, output] if command == "alkanes" => {
             let max_carbons: usize = max_carbons.parse()?;
             generate_alkanes(max_carbons, Path::new(output))
         }
-        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-rule-db | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-strict-attempts | validate-l5-l7-public-roundtrip | validate-l5-public-api | alkanes <max-carbons> <output.jsonl>".into()),
+        _ => Err("usage: chemsema-casegen validate | validate-datasets | validate-coverage | validate-rule-db | validate-phase1-audit | validate-maturity-report | validate-l2-l3-digest | validate-l4-models | validate-strict-attempts | validate-l5-l7-public-roundtrip | validate-l5-public-api | compare-chemrecords-jsonl <input.jsonl> <output.jsonl> [limit] [offset] | alkanes <max-carbons> <output.jsonl>".into()),
     }
 }
 
@@ -57,6 +72,220 @@ struct NormativeSectionRecord {
     title: String,
     chapter: usize,
     leaf: bool,
+}
+
+#[derive(Deserialize)]
+struct ChemRecordsNameCorpusRecord {
+    schema: String,
+    #[serde(default)]
+    source: Value,
+    chemical_id: Value,
+    smiles: String,
+    #[serde(default)]
+    smiles_core: Option<String>,
+    #[serde(default)]
+    candidate_names: Vec<String>,
+    #[serde(default)]
+    name: Option<String>,
+    #[serde(default)]
+    abbr: Option<String>,
+    #[serde(default)]
+    aliases: Vec<String>,
+}
+
+#[derive(Default)]
+struct ChemRecordsComparisonCounts {
+    total: usize,
+    named_match: usize,
+    named_mismatch: usize,
+    invalid_input: usize,
+    unsupported: usize,
+    ambiguous: usize,
+}
+
+fn compare_chemrecords_jsonl(
+    input: &Path,
+    output: &Path,
+    limit: Option<usize>,
+    offset: usize,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let reader = BufReader::new(File::open(input)?);
+    if let Some(parent) = output.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let mut writer = BufWriter::new(File::create(output)?);
+    let mut counts = ChemRecordsComparisonCounts::default();
+    let engine = EnglishIupac2013Engine;
+
+    for (line_index, line) in reader.lines().enumerate() {
+        if line_index < offset {
+            continue;
+        }
+        if limit.is_some_and(|max| counts.total >= max) {
+            break;
+        }
+        let line = line?;
+        if line.trim().is_empty() {
+            continue;
+        }
+        let record: ChemRecordsNameCorpusRecord = serde_json::from_str(&line)
+            .map_err(|error| format!("{}:{}: {error}", input.display(), line_index + 1))?;
+        validate_chemrecords_corpus_record(&record)
+            .map_err(|error| format!("{}:{}: {error}", input.display(), line_index + 1))?;
+        counts.total += 1;
+
+        let candidates = candidate_names_for_comparison(&record);
+        let result = engine.name_smiles(&SmilesNamingRequest {
+            smiles: record.smiles.clone(),
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        });
+
+        let comparison = match result {
+            Ok(named) => {
+                let normalized_name = normalize_external_name(&named.name);
+                let matched = candidates
+                    .iter()
+                    .any(|candidate| normalize_external_name(candidate) == normalized_name);
+                if matched {
+                    counts.named_match += 1;
+                    json!({
+                        "schema": "chemsema-nomenclature/chemrecords-comparison-result/1",
+                        "classification": "named-match",
+                        "chemicalId": record.chemical_id,
+                        "smiles": record.smiles,
+                        "smilesCore": record.smiles_core,
+                        "chemrecordsCandidateNames": candidates,
+                        "chemsemaName": named.name,
+                        "chemsemaRuleSet": named.rule_set.edition,
+                        "chemsemaDecisionSections": named.decisions.iter().map(|decision| decision.source_section.clone()).collect::<Vec<_>>(),
+                        "policy": comparison_policy_note(),
+                    })
+                } else {
+                    counts.named_mismatch += 1;
+                    json!({
+                        "schema": "chemsema-nomenclature/chemrecords-comparison-result/1",
+                        "classification": "named-mismatch",
+                        "chemicalId": record.chemical_id,
+                        "smiles": record.smiles,
+                        "smilesCore": record.smiles_core,
+                        "chemrecordsCandidateNames": candidates,
+                        "chemsemaName": named.name,
+                        "chemsemaRuleSet": named.rule_set.edition,
+                        "chemsemaDecisionSections": named.decisions.iter().map(|decision| decision.source_section.clone()).collect::<Vec<_>>(),
+                        "reviewRequired": "Do not change nomenclature code solely to match ChemRecords; promote only after locating the governing Blue Book rule and adding a cited gold-name test.",
+                        "policy": comparison_policy_note(),
+                    })
+                }
+            }
+            Err(error) => {
+                let (classification, message) = match error {
+                    chemsema_nomenclature::NamingFailure::InvalidInput { message } => {
+                        counts.invalid_input += 1;
+                        ("invalid-input", message)
+                    }
+                    chemsema_nomenclature::NamingFailure::Unsupported { feature, rule_area } => {
+                        counts.unsupported += 1;
+                        ("unsupported", format!("{feature}; rule area: {rule_area}"))
+                    }
+                    chemsema_nomenclature::NamingFailure::Ambiguous { message } => {
+                        counts.ambiguous += 1;
+                        ("ambiguous", message)
+                    }
+                };
+                json!({
+                    "schema": "chemsema-nomenclature/chemrecords-comparison-result/1",
+                    "classification": classification,
+                    "chemicalId": record.chemical_id,
+                    "smiles": record.smiles,
+                    "smilesCore": record.smiles_core,
+                    "chemrecordsCandidateNames": candidates,
+                    "failure": message,
+                    "policy": comparison_policy_note(),
+                })
+            }
+        };
+        serde_json::to_writer(&mut writer, &comparison)?;
+        writer.write_all(b"\n")?;
+    }
+    writer.flush()?;
+    println!(
+        "chemrecords comparison: total={} match={} mismatch={} invalid={} unsupported={} ambiguous={} output={}",
+        counts.total,
+        counts.named_match,
+        counts.named_mismatch,
+        counts.invalid_input,
+        counts.unsupported,
+        counts.ambiguous,
+        output.display()
+    );
+    Ok(())
+}
+
+fn validate_chemrecords_corpus_record(record: &ChemRecordsNameCorpusRecord) -> Result<(), String> {
+    if record.schema != "chemrecords/chemical-name-comparison-corpus/1" {
+        return Err(format!(
+            "unsupported ChemRecords corpus schema {}",
+            record.schema
+        ));
+    }
+    if record
+        .source
+        .get("normative")
+        .and_then(Value::as_bool)
+        .unwrap_or(true)
+    {
+        return Err("ChemRecords comparison corpus must declare source.normative=false".into());
+    }
+    if record.smiles.trim().is_empty() {
+        return Err("ChemRecords comparison corpus record requires smiles".into());
+    }
+    if candidate_names_for_comparison(record).is_empty() {
+        return Err(
+            "ChemRecords comparison corpus record requires at least one candidate name".into(),
+        );
+    }
+    Ok(())
+}
+
+fn candidate_names_for_comparison(record: &ChemRecordsNameCorpusRecord) -> Vec<String> {
+    let mut candidates = Vec::new();
+    candidates.extend(record.candidate_names.iter().cloned());
+    if let Some(name) = &record.name {
+        candidates.push(name.clone());
+    }
+    if let Some(abbr) = &record.abbr {
+        candidates.push(abbr.clone());
+    }
+    candidates.extend(record.aliases.iter().cloned());
+    unique_nonempty_strings(candidates)
+}
+
+fn unique_nonempty_strings(values: Vec<String>) -> Vec<String> {
+    let mut result = Vec::new();
+    let mut seen = HashSet::new();
+    for value in values {
+        let value = value.trim();
+        if value.is_empty() {
+            continue;
+        }
+        let key = value.to_ascii_lowercase();
+        if seen.insert(key) {
+            result.push(value.to_string());
+        }
+    }
+    result
+}
+
+fn normalize_external_name(name: &str) -> String {
+    name.chars()
+        .filter(|ch| !ch.is_whitespace())
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+fn comparison_policy_note() -> &'static str {
+    "ChemRecords/PubChem-style names are comparison oracles only. Code fixes require a cited Blue Book rule and a gold-name test accepted by case validation."
 }
 
 #[derive(Deserialize)]
@@ -2762,7 +2991,9 @@ fn safe_relative_path(root: &Path, relative: &str) -> Result<PathBuf, Box<dyn st
 }
 
 fn validate_all_cases() -> Result<(), Box<dyn std::error::Error>> {
+    let root = workspace_root();
     let cases_root = workspace_root().join("cases");
+    let blue_book_sections = load_blue_book_section_ids(&root)?;
     let mut paths = Vec::new();
     collect_jsonl(&cases_root, &mut paths)?;
     paths.sort();
@@ -2783,7 +3014,7 @@ fn validate_all_cases() -> Result<(), Box<dyn std::error::Error>> {
                     line_index + 1
                 )
             })?;
-            validate_case(&value)
+            validate_case(&value, &blue_book_sections)
                 .map_err(|error| format!("{}:{}: {error}", path.display(), line_index + 1))?;
             let id = value["id"].as_str().expect("validated id").to_owned();
             if !ids.insert(id.clone()) {
@@ -2792,9 +3023,25 @@ fn validate_all_cases() -> Result<(), Box<dyn std::error::Error>> {
             count += 1;
         }
     }
-    validate_case_manifest(&workspace_root())?;
+    validate_case_manifest(&root)?;
     println!("validated {count} test cases with unique ids");
     Ok(())
+}
+
+fn load_blue_book_section_ids(root: &Path) -> Result<HashSet<String>, Box<dyn std::error::Error>> {
+    let catalog_path = root.join("coverage/blue-book-2013-v3-sections.json");
+    let catalog: NormativeSectionCatalog =
+        serde_json::from_reader(BufReader::new(File::open(catalog_path)?))?;
+    if catalog.schema != "chemsema-nomenclature/normative-section-catalog/1"
+        || catalog.leaf_section_count != 1098
+    {
+        return Err("invalid frozen Blue Book section catalog for case validation".into());
+    }
+    Ok(catalog
+        .sections
+        .into_iter()
+        .map(|section| section.id)
+        .collect())
 }
 
 #[derive(Deserialize)]
@@ -2889,7 +3136,7 @@ fn collect_jsonl(directory: &Path, output: &mut Vec<PathBuf>) -> std::io::Result
     Ok(())
 }
 
-fn validate_case(case: &Value) -> Result<(), String> {
+fn validate_case(case: &Value, blue_book_sections: &HashSet<String>) -> Result<(), String> {
     let object = case.as_object().ok_or("case must be an object")?;
     match object.get("schema").and_then(Value::as_str) {
         Some(CASE_SCHEMA) => {}
@@ -2938,12 +3185,53 @@ fn validate_case(case: &Value) -> Result<(), String> {
                     return Err(format!("gold-name missing {field}"));
                 }
             }
-            if assertion
+            let citations = assertion
                 .get("citations")
                 .and_then(Value::as_array)
-                .is_none_or(Vec::is_empty)
-            {
+                .ok_or("gold-name requires citations")?;
+            if citations.is_empty() {
                 return Err("gold-name requires citations".into());
+            }
+            let citation_strings = citations
+                .iter()
+                .map(|citation| {
+                    citation
+                        .as_str()
+                        .ok_or_else(|| "gold-name citation must be a string".to_string())
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let rule_set = assertion
+                .get("ruleSet")
+                .and_then(Value::as_str)
+                .expect("gold-name ruleSet checked");
+            if rule_set == "en-iupac-blue-book-2013-v3" {
+                for citation in &citation_strings {
+                    if blue_book_citation_leaves(citation, blue_book_sections).is_empty() {
+                        return Err(format!(
+                            "gold-name citation {citation} cannot be assigned to the frozen Blue Book section catalog"
+                        ));
+                    }
+                }
+                if origin_kind == "normative-minimal" {
+                    let section = origin
+                        .get("section")
+                        .and_then(Value::as_str)
+                        .ok_or("normative-minimal gold-name requires origin.section")?;
+                    let origin_leaves = blue_book_citation_leaves(section, blue_book_sections);
+                    if origin_leaves.is_empty() {
+                        return Err(format!(
+                            "normative-minimal origin.section {section} cannot be assigned to the frozen Blue Book section catalog"
+                        ));
+                    }
+                    if !citation_strings.iter().any(|citation| {
+                        let leaves = blue_book_citation_leaves(citation, blue_book_sections);
+                        leaves.iter().any(|leaf| origin_leaves.contains(leaf))
+                    }) {
+                        return Err(format!(
+                            "normative-minimal gold-name citations must include origin.section {section} or a citation in the same frozen leaf"
+                        ));
+                    }
+                }
             }
         }
     }
@@ -2954,6 +3242,36 @@ fn validate_case(case: &Value) -> Result<(), String> {
         .and_then(Value::as_object)
         .ok_or("missing structure.graph")?;
     validate_graph(graph)
+}
+
+fn blue_book_citation_leaf(citation: &str, blue_book_sections: &HashSet<String>) -> Option<String> {
+    let mut candidate = citation.trim().split_ascii_whitespace().next()?;
+    while !candidate.is_empty() {
+        if blue_book_sections.contains(candidate) {
+            return Some(candidate.to_string());
+        }
+        let (prefix, _) = candidate.rsplit_once('.')?;
+        candidate = prefix;
+    }
+    None
+}
+
+fn blue_book_citation_leaves(citation: &str, blue_book_sections: &HashSet<String>) -> Vec<String> {
+    let citation = citation.trim();
+    if let Some((left, right)) = citation.split_once("-P-") {
+        let mut leaves = Vec::new();
+        if let Some(leaf) = blue_book_citation_leaf(left, blue_book_sections) {
+            leaves.push(leaf);
+        }
+        let right = format!("P-{right}");
+        if let Some(leaf) = blue_book_citation_leaf(&right, blue_book_sections) {
+            leaves.push(leaf);
+        }
+        return leaves;
+    }
+    blue_book_citation_leaf(citation, blue_book_sections)
+        .into_iter()
+        .collect()
 }
 
 fn validate_external_comparison_fixture(

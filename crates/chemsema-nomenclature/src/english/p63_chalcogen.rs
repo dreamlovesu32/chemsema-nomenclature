@@ -2207,7 +2207,7 @@ fn parse_p63_7_candidate(name: &str) -> Result<P63_7Candidate, NamingFailure> {
                 || locants
                     .iter()
                     .any(|locant| *locant == 0 || *locant > chain_len)
-                || MULTIPLIERS.get(locants.len()).copied() != Some(multiplier)
+                || p63_7_multiplier(chalcogen, locants.len()) != Some(multiplier)
                 || reverse_locants(chain_len, &locants).as_slice() < locants.as_slice()
             {
                 return Err(invalid());
@@ -2232,9 +2232,18 @@ fn render_p63_7(candidate: &P63_7Candidate) -> String {
     format!(
         "{}-{locants}-{}{}",
         alkane_name(candidate.chain_len).expect("bounded P-63.7 chain length"),
-        MULTIPLIERS[candidate.locants.len()],
+        p63_7_multiplier(candidate.chalcogen, candidate.locants.len()).unwrap_or(""),
         p63_7_suffix(candidate.chalcogen)
     )
+}
+
+fn p63_7_multiplier(chalcogen: P63PolyfunctionalChalcogen, count: usize) -> Option<&'static str> {
+    let multiplier = MULTIPLIERS.get(count)?;
+    if chalcogen == P63PolyfunctionalChalcogen::Oxygen {
+        Some(multiplier.strip_suffix('a').unwrap_or(multiplier))
+    } else {
+        Some(multiplier)
+    }
 }
 
 fn p63_7_suffix(chalcogen: P63PolyfunctionalChalcogen) -> &'static str {

@@ -421,6 +421,7 @@ impl SimpleSuffixNameAst {
             SimpleSuffix::Ketone => format!("{alkane}an-{}-one", self.locant),
             SimpleSuffix::CarboxylicAcid => format!("{alkane}anoic acid"),
             SimpleSuffix::Carboxamide => format!("{alkane}anamide"),
+            SimpleSuffix::Nitrile if self.parent == "methane" => "formonitrile".into(),
             SimpleSuffix::Nitrile => format!("{}nitrile", self.parent),
             SimpleSuffix::Aldehyde => format!("{alkane}anal"),
             SimpleSuffix::RadicalYl if self.locant == 1 => format!("{alkane}yl"),
@@ -495,6 +496,9 @@ fn parse_parts(name: &str, suffix: SimpleSuffix) -> Result<(String, usize), Nami
             Ok((format!("{stem}ane"), 1))
         }
         SimpleSuffix::Nitrile => {
+            if name == "formonitrile" {
+                return Ok(("methane".into(), 1));
+            }
             let parent = name.strip_suffix("nitrile").ok_or_else(invalid)?;
             Ok((parent.into(), 1))
         }

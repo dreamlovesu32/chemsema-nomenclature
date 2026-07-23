@@ -37,6 +37,14 @@ fn nitrile_graph_name_graph_roundtrip_p_66() {
 }
 
 #[test]
+fn formonitrile_is_the_p_66_5_1_one_carbon_pin() {
+    // Blue Book 2013 V3 P-66.5.1 gives HCN the preferred name formonitrile;
+    // methanenitrile remains a systematic comparison synonym, not the PIN.
+    roundtrip("methane", 1, SimpleSuffix::Nitrile, "formonitrile");
+    assert!(parse_simple_suffix_name("methanenitrile", SimpleSuffix::Nitrile).is_err());
+}
+
+#[test]
 fn aldehyde_graph_name_graph_roundtrip_p_66() {
     roundtrip("pentane", 1, SimpleSuffix::Aldehyde, "pentanal");
 }
