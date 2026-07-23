@@ -1,0 +1,1157 @@
+{
+  "schema": "chemsema-nomenclature/all-content-audit/1",
+  "chapter": 10,
+  "first": null,
+  "generatedOn": "2026-07-23",
+  "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
+  "summary": {
+    "totalLeaves": 127,
+    "allContentComplete": 127,
+    "needsReview": 0
+  },
+  "records": [
+    {
+      "section": "P-100",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.1.1",
+      "title": "Trivial name of a compound isolated from a natural source",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.1.2",
+      "title": "The ending ‘une’ or ‘iune’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.1",
+      "title": "General guidelines for choosing a parent structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.2",
+      "title": "Structural features allowed for parent structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.3",
+      "title": "Numbering of parent structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.4",
+      "title": "Identification of individual rings",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.5",
+      "title": "Atomic connector, terminal segment and bond connector",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.6",
+      "title": "Stereochemical configuration of parent structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.2.7",
+      "title": "Semisystematic names of recommended fundamental parent structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.1",
+      "title": "Removal of skeletal atoms without affecting the number of rings",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.2",
+      "title": "Addition of skeletal atoms without affecting the number of rings",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.3",
+      "title": "Bond formation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.4",
+      "title": "Bond cleavage",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.5",
+      "title": "Bond migration",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.6",
+      "title": "Removal of a terminal ring",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.3.7",
+      "title": "Combination of the prefixes ‘cyclo’, ‘seco’, ‘apo’, ‘homo’, and ‘nor’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.4.1",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.4.2",
+      "title": "Skeletal replacement of carbon atoms by heteroatoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.4.3",
+      "title": "Skeletal replacement of heteroatoms by carbon atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.4.4",
+      "title": "Skeketal replacement of heteroatoms by other heteroatoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.4.5",
+      "title": "Indicated hydrogen",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.5.1",
+      "title": "Mancude rings and ring systems incorporated by fusion nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.5.2",
+      "title": "Rings and ring systems incorporated by bridged fused ring nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.5.3",
+      "title": "Rings and ring systems incorporated by spiro nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.1",
+      "title": "By changing ‘an’ or ‘ane’ to ‘ene’ or ‘yne’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.2",
+      "title": "The descriptors ‘E’ and ‘Z’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.3",
+      "title": "The prefix ‘all’ is used in front of stereodescriptors",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.4",
+      "title": "Double bonds in a parent structure modified by the prefix ‘hydro’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.5",
+      "title": "Carbocyclic or heterocyclic ring components fused to a parent structure saturated using ‘hydro’ prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.6",
+      "title": "Additional unsaturation in a parent structure by the prefix ‘dehydro’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.6.7",
+      "title": "Rearrangement of double bonds by a combination of ‘hydro’ and ‘dehydro’ prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.7.1",
+      "title": "The suffixes and prefixes of organic nomenclature and the stereodescriptors α, β, and ξ",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.7.2",
+      "title": "Modifications of principal characteristic groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.7.3",
+      "title": "Substituent groups derived from parent structures by the suffixes ‘yl’,",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.7.4",
+      "title": "Addition of rings denoting functional groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.7.5",
+      "title": "The prefix ‘de’ (not ‘des’), followed by the name of a group or atom",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.8.1",
+      "title": "Inversion of configuration",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.8.2",
+      "title": "Racemates",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.8.3",
+      "title": "Relative configuration",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-101.8.4",
+      "title": "The stereodescriptors ‘R’ and ‘S’ for absolute configuration of an achiral parent structure and after ring opening",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.1.1",
+      "title": "Carbohydrates",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.1.2",
+      "title": "Monosaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.1.3",
+      "title": "Oligosaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.1.4",
+      "title": "Polysaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.2.1",
+      "title": "Parent aldoses and ketoses with up to six carbon atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.2.2",
+      "title": "Numbering parent structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.1",
+      "title": "The Fischer projection of the acyclic form",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.2",
+      "title": "The stereodescriptors ‘D’ and ‘L’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.3",
+      "title": "The configurational atom",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.4",
+      "title": "Cyclic forms of monosaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.5",
+      "title": "Conformation of monosaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.6",
+      "title": "The Mills depiction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.3.7",
+      "title": "Stereodescriptors for denoting racemates and uncertain configurations",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.4",
+      "title": "Choice of a Parent Structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.1",
+      "title": "Aldoses",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.2",
+      "title": "Ketoses",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.3",
+      "title": "Deoxy sugars",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.4",
+      "title": "Amino sugars",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.5",
+      "title": "Thio sugars",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.1",
+      "title": "O-Substitution",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.2",
+      "title": "Glycosides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.3",
+      "title": "C-Substitution",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.4",
+      "title": "N-Substitution",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.5",
+      "title": "Alditols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.6",
+      "title": "Monosaccharide carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.5.6.7",
+      "title": "Anhydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.6.1",
+      "title": "Glycosyl groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.6.2",
+      "title": "Substituent groups other than glycosyl groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.7.1",
+      "title": "Disaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-102.7.2",
+      "title": "Oligosaccharides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.1.1.1",
+      "title": "Retained names of the ‘common’ amino acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.1.1.2",
+      "title": "Retained names of ‘less common’ amino acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.1.1.3",
+      "title": "Systematic substitutive names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.1.2",
+      "title": "Numbering of α-amino carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.1.3",
+      "title": "Configuration of α-amino carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.1",
+      "title": "System for denoting locants",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.2",
+      "title": "Names of substituent groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.3",
+      "title": "Derivatives formed by substitution",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.4",
+      "title": "Ionization of characteristic groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.5",
+      "title": "Acyl groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.6",
+      "title": "Esters",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.7",
+      "title": "Amides and other nitrogenous derivatives",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.2.8",
+      "title": "Alcohol, aldehydes, ketones and nitriles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.1",
+      "title": "Definitions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.2",
+      "title": "Names of peptides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.3",
+      "title": "Symbols of peptides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.4",
+      "title": "Indication of configuration in peptides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.5.1",
+      "title": "Replacement of residues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.5.2",
+      "title": "Extension of the peptide chain",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.5.3",
+      "title": "Insertion of residues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.5.4",
+      "title": "Removal of residues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-103.3.6",
+      "title": "Cyclic peptides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.1",
+      "title": "Definitions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.2.1",
+      "title": "Stereoisomeric inositols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.2.2",
+      "title": "Cyclitols other than inositols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.2.3",
+      "title": "Numbering on cyclitols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.3.1",
+      "title": "Derivatives of inositols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-104.3.2",
+      "title": "Derivatives of cyclitols other than inositols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-105.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-105.1",
+      "title": "Retained Names of Nucleosides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-105.2.1",
+      "title": "Substitution of nucleosides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-105.2.2",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.1",
+      "title": "Retained Names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.2",
+      "title": "Nucleoside Diphosphates and Triphosphates",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.3.1",
+      "title": "Nucleotides having retained names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.3.2",
+      "title": "Analogues of nucleoside di- and polyphosphates",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.3.3",
+      "title": "Nomenclature when a higher priority characteristic group is present",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.3.4",
+      "title": "Oligonucleotides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-106.3.5",
+      "title": "Nucleotides with phosphorothioic acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.1",
+      "title": "Definitions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.2",
+      "title": "Glycerides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.3.1",
+      "title": "Phosphatidic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.3.2",
+      "title": "Configuration of phosphatidic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.3.3",
+      "title": "Phosphatidylserines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.3.4",
+      "title": "Phosphatidylcholines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.3.5",
+      "title": "Phosphatidylethanolamine",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.3.6",
+      "title": "Phosphatidylinositols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.4.1",
+      "title": "Definitions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.4.2",
+      "title": "Glycoglycerolipids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-107.4.3",
+      "title": "Glycosphingolipids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    }
+  ]
+}

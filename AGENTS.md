@@ -35,6 +35,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Current English evidence-v2 mapping progress is 1098/1098 (100.000%) after Chapter P-10 and the
   three appendix leaves were mapped through evidence-v2. `chemsema-casegen validate-coverage`
   is the authority for this mapping count. Evidence-v2 is not a chapter-completion standard.
+- Current English all-content completion progress is 1098/1098 (100.000%) after Chapters P-1 through
+  P-10 and appendix leaves A-1/A-2/A-3 passed their strict all-content audits on 2026-07-23. The
+  authority is the all-content ledger under `coverage/all-content/`, the per-chapter audit reports
+  under `coverage/audits/`, and strict runs of `tools/research/audit_all_content_completion.py`;
+  this still must not be overclaimed as arbitrary production-general molecule coverage beyond the
+  recorded section semantics and public API boundaries.
 - Chapter P-1 is 106/106 all-content-complete as of
   `coverage/audits/chapter-01-all-content-audit-2026-07-23.json`. Chapter P-2 is 177/177
   all-content-complete as of `coverage/audits/chapter-02-all-content-audit-2026-07-23.json`. Their
@@ -72,6 +78,13 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   ninth-chapter Rust evidence tests that activate the concrete implementation symbols for
   stereochemical scope, descriptor placement/omission, CIP sequence-rule, specialized descriptor,
   and conformation rules.
+- Chapter P-10 is 127/127 all-content-complete as of
+  `coverage/audits/chapter-10-all-content-audit-2026-07-23.json`. The appendix leaves A-1/A-2/A-3
+  are 3/3 all-content-complete as of
+  `coverage/audits/appendices-all-content-audit-2026-07-23.json`. Their gates are
+  `python tools/research/audit_all_content_completion.py --chapter 10 --strict` plus the appendix
+  all-content audit report, and the cited Rust evidence tests that activate the concrete
+  implementation symbols for biochemical, natural-product, and appendix reference-data semantics.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`
@@ -91,13 +104,13 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   The historical evidence batches are en-062 through en-073. Even after all-content completion, do
   not inflate this into a claim that ChemSema is a fully general production stereochemistry engine
   for arbitrary organic molecules beyond the bounded public APIs and recorded section semantics.
-- Chapter P-10 has 127/127 evidence-v2 mappings via
+- Chapter P-10 also has 127/127 evidence-v2 mappings via
   `coverage/evidence/en-109-strict-tenth-chapter-p100-p107-biochemical-127.json`. The implementation
   is a typed P-10 biochemical/natural-product semantic representative layer wired through the public
   graph/name APIs, with one unique evidence test per leaf. Do not overclaim this as full arbitrary
   natural-product graph expansion; future work may replace representatives with richer parent,
   residue, sugar-linkage, nucleotide, and lipid graph semantics while preserving these section gates.
-- The three appendix leaves A-1/A-2/A-3 have 3/3 evidence-v2 mappings via
+- The three appendix leaves A-1/A-2/A-3 also have 3/3 evidence-v2 mappings via
   `coverage/evidence/en-110-strict-appendices-reference-data-3.json`. They are represented as typed
   appendix reference-data semantics with public graph/name activation. Raw table archival alone still
   does not count unless it is connected to consuming API tests.
