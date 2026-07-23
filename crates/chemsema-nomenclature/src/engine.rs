@@ -276,14 +276,16 @@ fn first_success_route(
     graph: &ChemicalGraphV1,
     routes: &[NamedGraphRoute],
 ) -> Result<NamingResult, NamingFailure> {
-    let mut last_failure = None;
+    let mut first_failure = None;
     for route in routes {
         match (route.route)(graph) {
             Ok(result) => return Ok(result),
-            Err(error) => last_failure = Some(error),
+            Err(error) => {
+                first_failure.get_or_insert(error);
+            }
         }
     }
-    Err(last_failure.unwrap_or_else(|| NamingFailure::Unsupported {
+    Err(first_failure.unwrap_or_else(|| NamingFailure::Unsupported {
         feature: "no graph naming route was configured".into(),
         rule_area: "English IUPAC 2013 graph naming pipeline".into(),
     }))
@@ -292,10 +294,30 @@ fn first_success_route(
 fn name_preferred_graph(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     match name_organic(graph) {
         Ok(result) => Ok(result),
-        Err(primary_error) => {
-            first_success_route(graph, PREFERRED_FALLBACK_ROUTES).map_err(|_| primary_error)
-        }
+        Err(primary_error) => first_success_route(graph, PREFERRED_FALLBACK_ROUTES)
+            .map_err(|fallback_error| preferred_graph_failure(primary_error, fallback_error)),
     }
+}
+
+fn preferred_graph_failure(primary: NamingFailure, fallback: NamingFailure) -> NamingFailure {
+    if is_broad_organic_dispatch_failure(&primary) && !is_broad_organic_dispatch_failure(&fallback)
+    {
+        fallback
+    } else {
+        primary
+    }
+}
+
+fn is_broad_organic_dispatch_failure(error: &NamingFailure) -> bool {
+    matches!(
+        error,
+        NamingFailure::Unsupported { feature, rule_area }
+            if (rule_area == "P-6 current oxygen slice"
+                && feature == "atom outside neutral C/O scope")
+                || (rule_area == "P-22/P-63 aromatic functional compounds"
+                    && feature
+                        == "aromatic oxygen-functional graph outside current aliphatic P-63 to P-66 slice")
+    )
 }
 
 fn name_parent_hydride_preferred_graph(

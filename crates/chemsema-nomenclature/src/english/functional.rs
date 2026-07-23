@@ -508,6 +508,10 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
     }
     validate_valence(graph, &adjacency)?;
 
+    if let Some(result) = name_simple_monoester(graph, &adjacency)? {
+        return Ok(result);
+    }
+
     if let Ok(result) = name_simple_ether(graph, &adjacency) {
         return Ok(result);
     }
@@ -825,6 +829,299 @@ fn benzene_ring_numberings(carbons: &[usize]) -> Vec<Vec<usize>> {
         }
     }
     output
+}
+
+fn name_simple_monoester(
+    graph: &ChemicalGraphV1,
+    adjacency: &[Vec<(usize, BondKind)>],
+) -> Result<Option<NamingResult>, NamingFailure> {
+    let mut ester_centers = Vec::new();
+    for (carbon, atom) in graph.atoms.iter().enumerate() {
+        if atom.atomic_number != 6 {
+            continue;
+        }
+        let oxo = adjacency[carbon]
+            .iter()
+            .filter_map(|(neighbor, kind)| {
+                (graph.atoms[*neighbor].atomic_number == 8 && *kind == BondKind::Double)
+                    .then_some(*neighbor)
+            })
+            .collect::<Vec<_>>();
+        let ester_oxygen = adjacency[carbon]
+            .iter()
+            .filter_map(|(neighbor, kind)| {
+                if graph.atoms[*neighbor].atomic_number != 8
+                    || *kind != BondKind::Single
+                    || graph.atoms[*neighbor].implicit_hydrogens != 0
+                {
+                    return None;
+                }
+                let alkyl = adjacency[*neighbor]
+                    .iter()
+                    .filter_map(|(other, other_kind)| {
+                        (*other != carbon
+                            && graph.atoms[*other].atomic_number == 6
+                            && *other_kind == BondKind::Single)
+                            .then_some(*other)
+                    })
+                    .collect::<Vec<_>>();
+                if alkyl.len() == 1 {
+                    Some((*neighbor, alkyl[0]))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        if oxo.len() == 1 && ester_oxygen.len() == 1 {
+            ester_centers.push((carbon, oxo[0], ester_oxygen[0].0, ester_oxygen[0].1));
+        }
+    }
+    if ester_centers.is_empty() {
+        return Ok(None);
+    }
+    if ester_centers.len() != 1 {
+        return Err(unsupported(
+            "polyester or anhydride pattern outside the current monoester slice",
+            "P-65.6.3.3.2 to P-65.6.3.3.5",
+        ));
+    }
+
+    let (carbonyl_carbon, _oxo, ester_oxygen, alkyl_first) = ester_centers[0];
+    if reaches_without_node(adjacency, alkyl_first, carbonyl_carbon, ester_oxygen) {
+        return Err(unsupported(
+            "cyclic ester outside the current monoester slice",
+            "P-65.6.3.5",
+        ));
+    }
+    let alkyl_name = simple_saturated_alkyl_name(graph, adjacency, ester_oxygen, alkyl_first)?;
+    let acid_graph = acid_graph_for_ester(graph, adjacency, carbonyl_carbon, ester_oxygen)?;
+    let acid = name_oxygen_compound(&acid_graph)?;
+    let carboxylate = carboxylate_name_from_acid(&acid.name)?;
+    let mut decisions = acid.decisions;
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-65.6.3.1".into(),
+        source_section: "P-65.6.3.1".into(),
+        summary: "recognized the carboxylic ester functional derivative pattern R-C(=O)-O-R′"
+            .into(),
+    });
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-65.6.3.3.1".into(),
+        source_section: "P-65.6.3.3.1".into(),
+        summary: "formed a supported monoester name from a simple alcohol-derived alkyl component and a carboxylate component".into(),
+    });
+    decisions.push(RuleDecision {
+        rule_id: "en.iupac2013.p-65.6.3.3.6".into(),
+        source_section: "P-65.6.3.3.6".into(),
+        summary: "kept the ester in the acid-derivative route instead of treating the O-alkyl group as an ether prefix for a preferred name".into(),
+    });
+    Ok(Some(NamingResult {
+        name: format!("{alkyl_name} {carboxylate}"),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings: Vec::new(),
+    }))
+}
+
+fn reaches_without_node(
+    adjacency: &[Vec<(usize, BondKind)>],
+    start: usize,
+    target: usize,
+    blocked: usize,
+) -> bool {
+    let mut stack = vec![start];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(node) = stack.pop() {
+        if node == target {
+            return true;
+        }
+        if !seen.insert(node) {
+            continue;
+        }
+        for &(next, _) in &adjacency[node] {
+            if next != blocked && !seen.contains(&next) {
+                stack.push(next);
+            }
+        }
+    }
+    false
+}
+
+fn simple_saturated_alkyl_name(
+    graph: &ChemicalGraphV1,
+    adjacency: &[Vec<(usize, BondKind)>],
+    oxygen: usize,
+    first: usize,
+) -> Result<String, NamingFailure> {
+    let mut stack = vec![first];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(node) = stack.pop() {
+        if !seen.insert(node) {
+            continue;
+        }
+        if graph.atoms[node].atomic_number != 6 {
+            return Err(unsupported(
+                "ester alcohol component contains a noncarbon atom",
+                "P-65.6.3.3.1",
+            ));
+        }
+        for &(next, kind) in &adjacency[node] {
+            if next == oxygen {
+                continue;
+            }
+            if kind != BondKind::Single || graph.atoms[next].atomic_number != 6 {
+                return Err(unsupported(
+                    "ester alcohol component outside the saturated alkyl slice",
+                    "P-65.6.3.3.1",
+                ));
+            }
+            if !seen.contains(&next) {
+                stack.push(next);
+            }
+        }
+    }
+    if seen.len() >= ALKANE_ROOTS.len() {
+        return Err(unsupported(
+            "ester alcohol component exceeds the alkyl stem table",
+            "P-14 numerical terms, P-65.6.3.3.1",
+        ));
+    }
+    let internal_degrees = seen
+        .iter()
+        .map(|node| {
+            adjacency[*node]
+                .iter()
+                .filter(|(other, kind)| seen.contains(other) && *kind == BondKind::Single)
+                .count()
+        })
+        .collect::<Vec<_>>();
+    if internal_degrees.iter().any(|degree| *degree > 2)
+        || (seen.len() > 1
+            && adjacency[first]
+                .iter()
+                .filter(|(other, kind)| seen.contains(other) && *kind == BondKind::Single)
+                .count()
+                != 1)
+    {
+        return Err(unsupported(
+            "branched or nonterminal ester alcohol component",
+            "P-65.6.3.3.1, P-46",
+        ));
+    }
+    Ok(format!("{}yl", ALKANE_ROOTS[seen.len()]))
+}
+
+fn acid_graph_for_ester(
+    graph: &ChemicalGraphV1,
+    adjacency: &[Vec<(usize, BondKind)>],
+    carbonyl_carbon: usize,
+    ester_oxygen: usize,
+) -> Result<ChemicalGraphV1, NamingFailure> {
+    let mut stack = vec![carbonyl_carbon];
+    let mut acid_nodes = std::collections::HashSet::new();
+    while let Some(node) = stack.pop() {
+        if !acid_nodes.insert(node) {
+            continue;
+        }
+        for &(next, _) in &adjacency[node] {
+            if next == ester_oxygen {
+                continue;
+            }
+            if !acid_nodes.contains(&next) {
+                stack.push(next);
+            }
+        }
+    }
+    if acid_nodes.contains(&ester_oxygen) {
+        return Err(unsupported(
+            "cyclic ester outside the current monoester slice",
+            "P-65.6.3.5",
+        ));
+    }
+
+    let mut atoms = Vec::new();
+    let mut id_map = std::collections::HashMap::new();
+    let mut ordered = acid_nodes.iter().copied().collect::<Vec<_>>();
+    ordered.sort_unstable();
+    for original in ordered {
+        let mut atom = graph.atoms[original].clone();
+        let new_id = format!("a{}", atoms.len() + 1);
+        id_map.insert(original, new_id.clone());
+        atom.id = new_id;
+        atoms.push(atom);
+    }
+    let hydroxy_id = format!("a{}", atoms.len() + 1);
+    atoms.push(AtomV1 {
+        id: hydroxy_id.clone(),
+        atomic_number: 8,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: 1,
+    });
+
+    let mut bonds = Vec::new();
+    for bond in &graph.bonds {
+        let left = graph
+            .atoms
+            .iter()
+            .position(|atom| atom.id == bond.atoms[0])
+            .unwrap();
+        let right = graph
+            .atoms
+            .iter()
+            .position(|atom| atom.id == bond.atoms[1])
+            .unwrap();
+        if acid_nodes.contains(&left) && acid_nodes.contains(&right) {
+            bonds.push(BondV1 {
+                id: format!("b{}", bonds.len() + 1),
+                atoms: [id_map[&left].clone(), id_map[&right].clone()],
+                kind: bond.kind,
+                dative_direction: bond.dative_direction.clone(),
+            });
+        }
+    }
+    bonds.push(BondV1 {
+        id: format!("b{}", bonds.len() + 1),
+        atoms: [id_map[&carbonyl_carbon].clone(), hydroxy_id],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    let component_atoms = atoms.iter().map(|atom| atom.id.clone()).collect();
+    Ok(ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: component_atoms,
+            count: 1,
+        }],
+        assumptions: Vec::new(),
+    })
+}
+
+fn carboxylate_name_from_acid(acid_name: &str) -> Result<String, NamingFailure> {
+    let name = match acid_name {
+        "formic acid" => "formate".into(),
+        "acetic acid" => "acetate".into(),
+        "oxalic acid" => "oxalate".into(),
+        _ if acid_name.ends_with("oic acid") => {
+            format!("{}oate", acid_name.trim_end_matches("oic acid"))
+        }
+        _ if acid_name.ends_with("dioic acid") => {
+            format!("{}dioate", acid_name.trim_end_matches("dioic acid"))
+        }
+        _ => {
+            return Err(unsupported(
+                "carboxylic acid name cannot be converted to the current carboxylate slice",
+                "P-65.6.3.3.1",
+            ));
+        }
+    };
+    Ok(name)
 }
 
 pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, NamingFailure> {
@@ -1208,6 +1505,7 @@ fn parse_usize_list(text: &str) -> Option<Vec<usize>> {
 struct SimpleEtherGroup {
     carbon_count: usize,
     prefix: &'static str,
+    members: std::collections::HashSet<usize>,
 }
 
 fn name_simple_ether(
@@ -1245,6 +1543,16 @@ fn name_simple_ether(
             simple_ether_group(graph, adjacency, oxygen, *neighbor)
         })
         .collect::<Result<Vec<_>, _>>()?;
+    if groups[0]
+        .members
+        .iter()
+        .any(|node| groups[1].members.contains(node))
+    {
+        return Err(unsupported(
+            "cyclic ether outside the acyclic simple ether slice",
+            "P-63.2.4, P-63.5",
+        ));
+    }
     groups.sort_by_key(|group| (std::cmp::Reverse(group.carbon_count), group.prefix));
     let parent = groups.remove(0);
     let substituent = groups.remove(0);
@@ -1358,6 +1666,7 @@ fn simple_ether_group(
     Ok(SimpleEtherGroup {
         carbon_count: seen.len(),
         prefix,
+        members: seen,
     })
 }
 

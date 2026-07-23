@@ -414,6 +414,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   not increase the all-content Blue Book denominator score.
 - The CCS 2017 denominator must be frozen independently from its own document before any Chinese
   normative percentage is reported. Never reuse the English section count or infer Chinese coverage.
+- Chinese CCS 2017 rule atoms must live under the independent rule set
+  `zh-ccs-organic-nomenclature-2017`, with separate raw sources, section manifest, rule-atom
+  ledger, audits, implementation status, and tests. Do not write Chinese atoms into
+  `en-iupac-blue-book-2013-v3`, and do not let English atom counts or implementation status affect
+  Chinese progress.
 - Engineering maturity, roadmap stages, passing-test rates, molecule counts, code volume, reviewed
   partial sections, and supported examples are useful secondary metrics but are never book coverage.
 - Every implementation handoff must report all-content-complete leaves over the frozen denominator, reviewed
@@ -434,6 +439,25 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   known suspect claim.
 - Run `python tools/research/audit_all_content_completion.py --chapter <n> --strict` for the
   affected chapter(s) before reporting Blue Book completion.
+- Run `python tools/research/audit_completion_integrity.py` before reporting any whole-book,
+  chapter, or macro-task completion claim. This is the hard anti-overclaim gate: it rejects
+  complete-section records that look like representative slices, generic/template cases, unresolved
+  test or implementation references, or runtime comparison reports with unsupported/ambiguous
+  structures beyond the explicitly configured threshold. A failing integrity audit means the claimed
+  all-content ledger is not trustworthy, even if the older all-content shape audit passes.
+- Completion progress must be accounted by rule atoms, not by section count. A section is only a
+  source container. A normative sentence, condition, exception, priority rule, output-form rule,
+  cross-reference that changes behavior, or example-carried normative judgment is one rule atom.
+  Enumerations are counted as generic/table/algorithmic rule atoms with an explicit
+  generalization strategy, not as one handpicked example. Before reporting progress, run
+  `python tools/research/audit_rule_atom_accounting.py --strict` or the relevant chapter/limit
+  variant; a missing or undercounted rule-atom ledger invalidates section-level completion claims.
+- The machine-bootstrap rule-atom ledger is a denominator map, not implementation completion.
+  Do not require full-book manual review before coding; instead, every implementation macro task
+  must locally review the atoms it touches, repair extraction noise or mojibake, split/merge atoms
+  as needed, classify non-executable/not-applicable atoms with rationale, and promote executable
+  atoms only after public API positive, negative, boundary, and bidirectional evidence exists.
+  Never report machine-bootstrap atom counts as implemented rule counts.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting evidence-v2 mapping or
   activation coverage.
 - Run `python tools/research/audit_rule_implementation_gaps.py` before reporting rule-document /

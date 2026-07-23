@@ -1,0 +1,9 @@
+{
+  "schema": "chemsema-nomenclature/zh-ccs-rule-atom-accounting-audit/1",
+  "rule_set": "zh-ccs-organic-nomenclature-2017",
+  "checked_sections": 572,
+  "estimated_source_units": 2874,
+  "accounted_atoms": 2874,
+  "findings": [],
+  "ok": true
+}

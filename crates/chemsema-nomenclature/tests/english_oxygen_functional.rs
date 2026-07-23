@@ -270,6 +270,50 @@ fn public_roundtrip_cites_p_65_1_2_4_polyfunctional_carboxylic_acids() {
 }
 
 #[test]
+fn public_names_cite_p_65_6_3_3_1_simple_monoesters() {
+    for (smiles, expected) in [
+        ("COC(C)=O", "methyl acetate"),
+        ("CCOC(=O)CC", "ethyl propanoate"),
+        ("COC(=O)C=C", "methyl prop-2-enoate"),
+        ("CCOC(=O)C(C)C", "ethyl 2-methylpropanoate"),
+    ] {
+        let graph = parse_smiles(smiles).unwrap();
+        let named = structure_to_name(
+            &graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap();
+        assert_eq!(named.name, expected);
+        assert!(
+            named
+                .decisions
+                .iter()
+                .any(|decision| decision.source_section == "P-65.6.3.3.1"),
+            "{expected} did not cite P-65.6.3.3.1: {:?}",
+            named.decisions
+        );
+        validate_decision_trace(&named.decisions).unwrap();
+    }
+}
+
+#[test]
+fn simple_monoester_slice_does_not_flatten_cyclic_esters() {
+    let graph = parse_smiles("O=C1CCCO1").unwrap();
+    let error = structure_to_name(
+        &graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap_err();
+    assert!(format!("{error:?}").contains("P-65.6.3.5"));
+}
+
+#[test]
 fn public_roundtrip_cites_p_65_1_7_2_retained_acid_pins() {
     assert_public_oxygen_roundtrip_cites_kind(
         "P-65.1.7.2",
