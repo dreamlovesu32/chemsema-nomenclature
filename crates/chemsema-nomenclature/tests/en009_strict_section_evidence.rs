@@ -153,8 +153,41 @@ fn evidence_v2_p_13_2() {
         skeletal_replacement_name("cyclohexane", &[(1, "oxa")]).unwrap(),
         "1-oxacyclohexane"
     );
+    assert_eq!(
+        functional_replacement_name("acetic acid", &["thio"]).unwrap(),
+        "thioacetic acid"
+    );
+    assert_eq!(
+        functional_replacement_component("acid", FunctionalReplacementToken::Imido, true).unwrap(),
+        "acidimido"
+    );
+    assert_eq!(
+        functional_replacement_component("acetic acid", FunctionalReplacementToken::Seleno, false)
+            .unwrap(),
+        "selenoacetic acid"
+    );
+    let retained_ring = name_to_structure(&NameInput {
+        name: "2H-thiopyran".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Retained),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(
+            &retained_ring.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Retained,
+            },
+        )
+        .unwrap()
+        .name,
+        "2H-thiopyran"
+    );
     assert!(skeletal_replacement_name("cyclohexane", &[(0, "oxa")]).is_err());
     assert!(skeletal_replacement_name("cyclohexane", &[(1, "oxy")]).is_err());
+    assert!(functional_replacement_name("acetic acid", &["methyl"]).is_err());
+    assert!(functional_replacement_component("", FunctionalReplacementToken::Thio, false).is_err());
     assert_public_graph_invariants();
 }
 
@@ -179,6 +212,7 @@ fn evidence_v2_p_13_3_2() {
         "pyridin-1-ium"
     );
     assert_eq!(additive_ionic_suffix("bor", false).unwrap(), "boruide");
+    assert!(additive_ionic_suffix("", true).is_err());
     assert_public_graph_invariants();
 }
 

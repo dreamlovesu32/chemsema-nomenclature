@@ -97,10 +97,13 @@ def audit_atom(atom: dict[str, Any], section: str) -> list[str]:
     return findings
 
 
-def audit_chapter(chapter: int) -> list[AllContentAudit]:
+def audit_chapter(chapter: int, first: int | None = None) -> list[AllContentAudit]:
     records = all_content_records()
     audits: list[AllContentAudit] = []
-    for leaf in chapter_leaves(chapter):
+    leaves = chapter_leaves(chapter)
+    if first is not None:
+        leaves = leaves[:first]
+    for leaf in leaves:
         section = leaf["id"]
         record = records.get(section)
         findings: list[str] = []
@@ -155,17 +158,19 @@ def audit_chapter(chapter: int) -> list[AllContentAudit]:
     return audits
 
 
-def write_reports(chapter: int, audits: list[AllContentAudit]) -> tuple[Path, Path]:
+def write_reports(chapter: int, audits: list[AllContentAudit], first: int | None = None) -> tuple[Path, Path]:
     out_dir = ROOT / "coverage" / "audits"
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = date.today().isoformat()
-    json_path = out_dir / f"chapter-{chapter:02d}-all-content-audit-{stamp}.json"
-    md_path = out_dir / f"chapter-{chapter:02d}-all-content-audit-{stamp}.md"
+    scope = f"-first-{first}" if first is not None else ""
+    json_path = out_dir / f"chapter-{chapter:02d}{scope}-all-content-audit-{stamp}.json"
+    md_path = out_dir / f"chapter-{chapter:02d}{scope}-all-content-audit-{stamp}.md"
     ok = [audit for audit in audits if audit.status == "all-content-complete"]
     bad = [audit for audit in audits if audit.status != "all-content-complete"]
     payload = {
         "schema": "chemsema-nomenclature/all-content-audit/1",
         "chapter": chapter,
+        "first": first,
         "generatedOn": stamp,
         "ledger": str(LEDGER.relative_to(ROOT)),
         "summary": {
@@ -178,7 +183,7 @@ def write_reports(chapter: int, audits: list[AllContentAudit]) -> tuple[Path, Pa
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        f"# Chapter P-{chapter} all-content audit",
+        f"# Chapter P-{chapter}{f' first {first}' if first is not None else ''} all-content audit",
         "",
         f"- Generated: {stamp}",
         f"- Total leaves: {len(audits)}",
@@ -194,7 +199,7 @@ def write_reports(chapter: int, audits: list[AllContentAudit]) -> tuple[Path, Pa
     lines += ["## Records", ""]
     for audit in audits:
         lines.append(
-            f"- `{audit.section}` `{audit.status}` — atoms: {audit.atom_count}, "
+            f"- `{audit.section}` `{audit.status}` - atoms: {audit.atom_count}, "
             f"implemented: {audit.implemented_atoms}, non-executable: {audit.non_executable_atoms}"
         )
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -204,16 +209,22 @@ def write_reports(chapter: int, audits: list[AllContentAudit]) -> tuple[Path, Pa
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--chapter", type=int, required=True)
+    parser.add_argument(
+        "--first",
+        type=int,
+        help="Audit only the first N leaf sections in chapter order; use for bounded batch gates.",
+    )
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
 
-    audits = audit_chapter(args.chapter)
+    audits = audit_chapter(args.chapter, args.first)
     bad = [audit for audit in audits if audit.status != "all-content-complete"]
     print(
         json.dumps(
             {
                 "chapter": args.chapter,
+                "first": args.first,
                 "totalLeaves": len(audits),
                 "allContentComplete": len(audits) - len(bad),
                 "needsReview": len(bad),
@@ -222,7 +233,7 @@ def main() -> int:
         )
     )
     if args.write:
-        json_path, md_path = write_reports(args.chapter, audits)
+        json_path, md_path = write_reports(args.chapter, audits, args.first)
         print(json_path.relative_to(ROOT))
         print(md_path.relative_to(ROOT))
     if args.strict and bad:

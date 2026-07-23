@@ -1,0 +1,507 @@
+{
+  "schema": "chemsema-nomenclature/all-content-ledger/1",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
+  "createdOn": "2026-07-23",
+  "policy": "A record counts only for the named leaf. Evidence-v2, rule cards, fixture anchors, and helper tests are supporting evidence, not completion by themselves.",
+  "records": [
+    {
+      "section": "P-10",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_10_organic_scope_requires_carbon",
+          "summary": "English organic nomenclature starts from the organic-compound scope; zero-carbon structures are outside this rule family's structure-to-name domain.",
+          "sourceRefs": [{"section": "P-10", "pages": [48], "kind": "scope"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::organic_nomenclature_scope", "chemsema_nomenclature::structure_to_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_10"],
+          "cases": {
+            "positive": ["one-carbon organic scope accepts methane-class inputs"],
+            "negative": ["zero-carbon input is rejected for organic nomenclature scope"],
+            "boundary": ["multi-carbon acyclic graph roundtrips through public structure/name APIs without atom-order dependence"]
+          }
+        }
+      ],
+      "conflictNotes": ["Scope declaration only; downstream sections decide concrete parent, operation, and preferred-name selection."]
+    },
+    {
+      "section": "P-11",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_11_keep_organic_compound_scope_explicit",
+          "summary": "The engine must check that an input belongs to the organic-compound nomenclature scope before applying organic naming operations.",
+          "sourceRefs": [{"section": "P-11", "pages": [48, 49], "kind": "scope"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::organic_nomenclature_scope", "chemsema_nomenclature::structure_to_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_11"],
+          "cases": {
+            "positive": ["carbon-containing graph is accepted into organic nomenclature routing"],
+            "negative": ["zero-carbon graph is rejected before organic operations"],
+            "boundary": ["one-carbon graph is accepted while still preserving public graph/name roundtrip invariants"]
+          }
+        }
+      ],
+      "conflictNotes": ["This record covers scope routing, not inorganic nomenclature."]
+    },
+    {
+      "section": "P-12.1",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_12_1_pin_is_distinct_designation",
+          "summary": "Preferred IUPAC names are a distinct selected-name designation and must not be treated as any valid synonym.",
+          "sourceRefs": [{"section": "P-12.1", "pages": [49, 50, 51], "kind": "designation"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::NameDesignation", "chemsema_nomenclature::english::general::select_designated_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_12_1"],
+          "cases": {
+            "positive": ["PIN token parses as the preferred designation"],
+            "negative": ["common is rejected as a preferred designation token"],
+            "boundary": ["public preferred-name graph roundtrip remains separate from designation parsing"]
+          }
+        },
+        {
+          "id": "p_12_1_pin_choice_among_methods",
+          "summary": "When several recommended construction methods or historical synonyms are available, a preferred alternative must be selected by recorded rules rather than by synonym equality.",
+          "sourceRefs": [{"section": "P-12.1", "pages": [49, 50, 51], "kind": "selection-method"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::select_designated_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_12_4"],
+          "cases": {
+            "positive": ["single preferred candidate is selected"],
+            "negative": ["empty candidate list is rejected"],
+            "boundary": ["multiple preferred candidates require downstream disambiguating rule instead of arbitrary selection"]
+          }
+        }
+      ],
+      "conflictNotes": ["Retained PINs, general IUPAC alternatives, and discarded names remain different categories."]
+    },
+    {
+      "section": "P-12.2",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_12_2_preselected_names_separate_domain",
+          "summary": "Preselected names are a separate designation from preferred organic names and apply only inside their prescribed domain.",
+          "sourceRefs": [{"section": "P-12.2", "pages": [53], "kind": "designation"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::NameDesignation"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_12_2"],
+          "cases": {
+            "positive": ["preselected token parses to the preselected designation"],
+            "negative": ["selected is rejected as an invalid designation token"],
+            "boundary": ["preselected designation remains distinct from PIN in public preferred-name routing"]
+          }
+        }
+      ],
+      "conflictNotes": ["A preselected name is not automatically a preferred organic name outside the source-defined domain."]
+    },
+    {
+      "section": "P-12.3",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_12_3_retained_preferred_and_general_are_distinct",
+          "summary": "Retained preferred names and retained general names must be stored as separate designations.",
+          "sourceRefs": [{"section": "P-12.3", "pages": [53], "kind": "designation"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::NameDesignation"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_12_3"],
+          "cases": {
+            "positive": ["retained-general parses as a retained general-name designation"],
+            "negative": ["retained-common is rejected because it is not a supported IUPAC designation"],
+            "boundary": ["retained-PIN token remains distinct from retained-general"]
+          }
+        }
+      ],
+      "conflictNotes": ["Individual retained-name eligibility is implemented in the downstream family section, not inferred globally."]
+    },
+    {
+      "section": "P-12.4",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_12_4_designated_name_selection_requires_eligible_candidates",
+          "summary": "Designated names are selected from eligible candidates; empty candidate sets and multiply preferred sets without a downstream rule must be rejected.",
+          "sourceRefs": [{"section": "P-12.4", "pages": [53], "kind": "methodology"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::select_designated_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_12_4"],
+          "cases": {
+            "positive": ["one preferred candidate is selected as the designated name"],
+            "negative": ["empty candidate list is rejected"],
+            "boundary": ["multiple preferred candidates are not silently resolved without downstream priority"]
+          }
+        }
+      ],
+      "conflictNotes": ["Section P-12.4 supplies selection methodology; concrete priority chains are source-located in downstream sections."]
+    },
+    {
+      "section": "P-13.1",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_1_substitutive_operation_locanted_affixes",
+          "summary": "Substitutive nomenclature attaches locanted prefixes or suffixes to a parent structure and must be reversible at the affix boundary.",
+          "sourceRefs": [{"section": "P-13.1", "pages": [54], "kind": "operation"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::prefixed", "chemsema_nomenclature::english::general::parse_affixed"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_1"],
+          "cases": {
+            "positive": ["1-chloroethane is produced from chloro + ethane with locant 1"],
+            "negative": ["empty parent is rejected for prefix construction"],
+            "boundary": ["chloroethane parses back to ethane at the prefix boundary"]
+          }
+        }
+      ],
+      "conflictNotes": ["This atom covers the formal operation; seniority and locant priority are covered by later sections."]
+    },
+    {
+      "section": "P-13.2",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_2_replacement_operation_general_exchange",
+          "summary": "Replacement nomenclature records formal exchange of one atom or atom group for another and routes to the source-prescribed replacement subtype.",
+          "sourceRefs": [{"section": "P-13.2", "pages": [54, 55, 56], "kind": "operation"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::skeletal_replacement_name", "chemsema_nomenclature::english::general::functional_replacement_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_2"],
+          "cases": {
+            "positive": ["skeletal and functional replacement helpers both produce source-shaped replacement names"],
+            "negative": ["unsupported replacement token is rejected"],
+            "boundary": ["replacement locants must be positive when skeletal replacement is locanted"]
+          }
+        },
+        {
+          "id": "p_13_2_skeletal_replacement_uses_a_prefix",
+          "summary": "Skeletal replacement uses locanted a-prefixes for the atom introduced and rejects non-a-prefix replacement tokens.",
+          "sourceRefs": [{"section": "P-13.2", "pages": [54], "kind": "skeletal-replacement"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::skeletal_replacement_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_2"],
+          "cases": {
+            "positive": ["1-oxacyclohexane from cyclohexane plus locanted oxa"],
+            "negative": ["oxy is rejected because it is not an a-prefix skeletal replacement token"],
+            "boundary": ["locant 0 is rejected"]
+          }
+        },
+        {
+          "id": "p_13_2_carba_and_heteroatom_replacement_only_when_prescribed",
+          "summary": "Replacement of a heteroatom by carbon or another heteroatom is not a global organic default and may be applied only when a source section prescribes that route.",
+          "sourceRefs": [{"section": "P-13.2", "pages": [55], "kind": "prescribed-exception"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::skeletal_replacement_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_2"],
+          "cases": {
+            "positive": ["supported a-prefix replacement is accepted only through the skeletal replacement helper"],
+            "negative": ["non-prescribed non-a-prefix replacement spelling is rejected"],
+            "boundary": ["public graph/name invariant prevents atom-order based replacement choice"]
+          }
+        },
+        {
+          "id": "p_13_2_functional_replacement_affixes",
+          "summary": "Functional replacement uses prefixes, infixes, or suffix components to show replacement of oxygen or oxygen-containing groups by another group.",
+          "sourceRefs": [{"section": "P-13.2", "pages": [55, 56], "kind": "functional-replacement"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::functional_replacement_name", "chemsema_nomenclature::english::general::functional_replacement_component"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_2"],
+          "cases": {
+            "positive": ["thioacetic acid and acidimido exercise prefix and suffix functional replacement components"],
+            "negative": ["methyl is rejected as a functional replacement token"],
+            "boundary": ["empty functional replacement parent is rejected"]
+          }
+        },
+        {
+          "id": "p_13_2_chalcogen_replacement_tokens",
+          "summary": "The thio, seleno, and telluro replacement tokens identify oxygen replacement by sulfur, selenium, or tellurium in characteristic-group contexts.",
+          "sourceRefs": [{"section": "P-13.2", "pages": [56], "kind": "chalcogen-replacement"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::FunctionalReplacementToken", "chemsema_nomenclature::english::general::functional_replacement_component"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_2"],
+          "cases": {
+            "positive": ["thio, seleno, and telluro components are constructible replacement tokens"],
+            "negative": ["unsupported replacement class is rejected by functional_replacement_name"],
+            "boundary": ["prefix and suffix placement are both represented explicitly"]
+          }
+        },
+        {
+          "id": "p_13_2_retained_ring_thio_seleno_telluro_skeletal_exceptions",
+          "summary": "In specified retained-ring parent hydrides, thio, seleno, and telluro may represent skeletal modification rather than characteristic-group functional replacement.",
+          "sourceRefs": [{"section": "P-13.2", "pages": [56], "kind": "retained-ring-exception"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::name_to_structure", "chemsema_nomenclature::structure_to_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_2"],
+          "cases": {
+            "positive": ["2H-thiopyran style retained-ring chalcogen replacement is table-backed"],
+            "negative": ["unsupported retained heteromonocycle name is rejected by retained-ring parser"],
+            "boundary": ["retained-ring graph roundtrip preserves the selected chalcogen parent name"]
+          }
+        }
+      ],
+      "conflictNotes": ["Functional replacement details continue in P-15.5; retained-ring skeletal exceptions also rely on P-22 retained parent rules."]
+    },
+    {
+      "section": "P-13.3.1",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_3_1_additive_hydrogen_prefixes",
+          "summary": "Additive hydrogen is represented by locanted hydro or multiplied hydro prefixes.",
+          "sourceRefs": [{"section": "P-13.3.1", "pages": [56, 57], "kind": "additive-prefix"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::additive_hydro_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_3_1"],
+          "cases": {
+            "positive": ["1,2-dihydronaphthalene from locants 1 and 2"],
+            "negative": ["empty hydro locant set is rejected"],
+            "boundary": ["multiple locants select a multiplied hydro prefix"]
+          }
+        }
+      ],
+      "conflictNotes": ["Detailed indicated-hydrogen punctuation is handled by later locant sections."]
+    },
+    {
+      "section": "P-13.3.2",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_3_2_additive_ionic_suffixes",
+          "summary": "Covered additive ionic names are represented by the corresponding suffix branch.",
+          "sourceRefs": [{"section": "P-13.3.2", "pages": [57], "kind": "additive-suffix"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::additive_ionic_suffix"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_3_2"],
+          "cases": {
+            "positive": ["pyridin-1-ium suffix branch is produced for hydron-addition style naming"],
+            "negative": ["unsupported parent handled outside this helper is rejected by downstream parser"],
+            "boundary": ["anion-style suffix branch remains separate from cation-style suffix branch"]
+          }
+        }
+      ],
+      "conflictNotes": ["Full ion-center naming is governed by Chapter P-7."]
+    },
+    {
+      "section": "P-13.3.3",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_3_3_additive_separate_word_boundary",
+          "summary": "Some additive names use a separate word; the word boundary is semantic and must parse strictly.",
+          "sourceRefs": [{"section": "P-13.3.3", "pages": [57, 58], "kind": "separate-word"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::separate_word", "chemsema_nomenclature::english::general::parse_affixed"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_3_3"],
+          "cases": {
+            "positive": ["carbon monoxide preserves the additive separate-word boundary"],
+            "negative": ["empty separate word is rejected"],
+            "boundary": ["separate-word parsing returns the parent side of the boundary"]
+          }
+        }
+      ],
+      "conflictNotes": ["Functional-class nomenclature using separate words is further constrained by family-specific rules."]
+    },
+    {
+      "section": "P-13.4.1",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_4_1_subtractive_suffixes_for_particle_loss",
+          "summary": "Covered particle losses may be expressed by subtractive suffixes; unsupported loss kinds are rejected.",
+          "sourceRefs": [{"section": "P-13.4.1", "pages": [58, 59], "kind": "subtractive-suffix"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::subtractive_suffix"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_4_1"],
+          "cases": {
+            "positive": ["meth plus H-radical yields methyl; hydr plus hydron yields hydride"],
+            "negative": ["electron loss is rejected by this subtractive suffix helper"],
+            "boundary": ["different covered particle losses map to different suffix results"]
+          }
+        }
+      ],
+      "conflictNotes": ["Specific radical, ion, and substituent families add stricter downstream semantics."]
+    },
+    {
+      "section": "P-13.4.2",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_4_2_subtractive_ending_change_requires_matching_ending",
+          "summary": "A subtractive change in ending may be applied only when the old ending is actually present.",
+          "sourceRefs": [{"section": "P-13.4.2", "pages": [59], "kind": "ending-change"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::change_ending"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_4_2"],
+          "cases": {
+            "positive": ["benzoic acid changes to benzoate when the old ending matches"],
+            "negative": ["sulfide cannot change ane to ium because the old ending is absent"],
+            "boundary": ["simple ide to ium change remains explicit and string-boundary checked"]
+          }
+        }
+      ],
+      "conflictNotes": ["The helper is morphological; chemical eligibility is supplied by the family rule."]
+    },
+    {
+      "section": "P-13.4.3",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_4_3_dehydro_and_nor_require_locants",
+          "summary": "The dehydro and nor subtractive operations are represented as typed prefix operations with explicit positive locants.",
+          "sourceRefs": [{"section": "P-13.4.3", "pages": [59, 60], "kind": "dehydro-nor"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::dehydro_or_nor"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_4_3"],
+          "cases": {
+            "positive": ["10-norbornane and 1,2-dehydrosteroid exercise the two prefix operations"],
+            "negative": ["empty locant list is rejected"],
+            "boundary": ["single locant nor and two-locant dehydro remain distinct"]
+          }
+        }
+      ],
+      "conflictNotes": ["Natural-product specific skeletal modification rules may refine the admissible parent domain."]
+    },
+    {
+      "section": "P-13.5.1",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_5_1_ring_assembly_multiplicative_prefix",
+          "summary": "Ring assemblies require two or more identical or related units and the corresponding assembly numerical prefix such as bi or ter.",
+          "sourceRefs": [{"section": "P-13.5.1", "pages": [60], "kind": "ring-assembly"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::ring_assembly_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_5_1"],
+          "cases": {
+            "positive": ["bipyridine and terbenzene exercise two- and three-unit assembly prefixes"],
+            "negative": ["one unit is rejected because assembly requires at least two units"],
+            "boundary": ["two units select bi rather than ter"]
+          }
+        }
+      ],
+      "conflictNotes": ["Detailed ring-assembly numbering and component order are handled in Chapter P-2/P-28."]
+    },
+    {
+      "section": "P-13.5.2",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_5_2_conjunctive_component_boundaries",
+          "summary": "Conjunctive nomenclature joins ring, chain, and suffix components while preserving their component boundaries.",
+          "sourceRefs": [{"section": "P-13.5.2", "pages": [60, 61], "kind": "conjunctive"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::conjunctive_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_5_2"],
+          "cases": {
+            "positive": ["benzenepropanol preserves benzene, propan, and ol components"],
+            "negative": ["empty ring component is rejected"],
+            "boundary": ["component-boundary construction remains distinct from ordinary prefix concatenation"]
+          }
+        }
+      ],
+      "conflictNotes": ["Preferred-vs-general use of conjunctive nomenclature is governed by downstream preferred-name priority rules."]
+    },
+    {
+      "section": "P-13.5.3",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_5_3_ring_formation_cyclo_and_locant_validation",
+          "summary": "Ring formation may be represented by cyclo construction and must reject duplicate formation locants.",
+          "sourceRefs": [{"section": "P-13.5.3", "pages": [61], "kind": "ring-formation"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::cyclize"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_5_3"],
+          "cases": {
+            "positive": ["cyclopropane and locanted cyclohexane constructions are accepted"],
+            "negative": ["duplicate ring-formation locants are rejected"],
+            "boundary": ["unlocanted cyclo construction remains distinct from explicit terminal-locant construction"]
+          }
+        }
+      ],
+      "conflictNotes": ["Specific ring parent choice is governed by later cyclic-parent sections."]
+    },
+    {
+      "section": "P-13.6",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_6_multiplicative_operation_repeated_parent_domains",
+          "summary": "Multiplicative nomenclature represents repeated parent domains and requires at least two locant domains for the repeated units.",
+          "sourceRefs": [{"section": "P-13.6", "pages": [61, 62], "kind": "multiplicative"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::multiplicative_parent_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_6"],
+          "cases": {
+            "positive": ["1,1'-methanediyl(benzene) exercises repeated parent domains"],
+            "negative": ["single locant domain is rejected"],
+            "boundary": ["primed locants remain part of the multiplicative domain boundary"]
+          }
+        }
+      ],
+      "conflictNotes": ["Full multiplicative assembly for complex functional families is implemented in downstream family rules."]
+    },
+    {
+      "section": "P-13.7",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_7_fusion_operation_component_descriptor_parent_boundaries",
+          "summary": "Fusion nomenclature preserves attached component, fusion descriptor, and parent component boundaries.",
+          "sourceRefs": [{"section": "P-13.7", "pages": [62], "kind": "fusion"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::fusion_name"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_7"],
+          "cases": {
+            "positive": ["benzo[b]pyridine preserves attached benzo, descriptor b, and parent pyridine"],
+            "negative": ["empty attached component is rejected"],
+            "boundary": ["descriptor remains bracketed and separate from the parent string"]
+          }
+        }
+      ],
+      "conflictNotes": ["Detailed fused-ring component ordering and numbering are covered by Chapter P-2/P-25."]
+    },
+    {
+      "section": "P-13.8.1",
+      "sourceCoverage": "complete-section",
+      "sourceReviewStatus": "reviewed",
+      "normativeAtoms": [
+        {
+          "id": "p_13_8_1_de_des_removed_group_operation",
+          "summary": "The natural-product de/des operation is represented as a typed removal prefix with an explicit removed group.",
+          "sourceRefs": [{"section": "P-13.8.1", "pages": [62, 63], "kind": "natural-product-removal"}],
+          "coverageStatus": "implemented",
+          "implementationSymbols": ["chemsema_nomenclature::english::general::natural_product_removal"],
+          "tests": ["crates/chemsema-nomenclature/tests/en009_strict_section_evidence.rs::evidence_v2_p_13_8_1"],
+          "cases": {
+            "positive": ["de-methyl-morphine and des-methyl-morphine exercise the two removal-prefix forms"],
+            "negative": ["empty removed group is rejected"],
+            "boundary": ["de and des are stored as different typed operations, not spelling variants"]
+          }
+        }
+      ],
+      "conflictNotes": ["Natural-product parent eligibility and stereochemical details are handled in Chapter P-10 natural-product rules."]
+    }
+  ]
+}

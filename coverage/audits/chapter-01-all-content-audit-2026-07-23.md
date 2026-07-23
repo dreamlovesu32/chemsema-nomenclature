@@ -2,31 +2,11 @@
 
 - Generated: 2026-07-23
 - Total leaves: 106
-- All-content complete: 0
-- Needs review: 106
+- All-content complete: 20
+- Needs review: 86
 
 ## Findings
 
-- `P-10` Introduction: no all-content record for this leaf
-- `P-11` Scope of nomenclature for organic compounds: no all-content record for this leaf
-- `P-12.1` Preferred IUPAC Names: no all-content record for this leaf
-- `P-12.2` Preselected Names: no all-content record for this leaf
-- `P-12.3` Retained Names: no all-content record for this leaf
-- `P-12.4` Methodology: no all-content record for this leaf
-- `P-13.1` The Substitutive Operation: no all-content record for this leaf
-- `P-13.2` The Replacement Operation: no all-content record for this leaf
-- `P-13.3.1` By an additive prefix: no all-content record for this leaf
-- `P-13.3.2` By an additive suffix: no all-content record for this leaf
-- `P-13.3.3` By a separate word: no all-content record for this leaf
-- `P-13.4.1` By a suffix: no all-content record for this leaf
-- `P-13.4.2` By a change in ending: no all-content record for this leaf
-- `P-13.4.3` By the prefixes ‘dehydro’ and ‘nor’: no all-content record for this leaf
-- `P-13.5.1` By placing a multiplicative prefix ‘bi’, ‘ter’, ‘quater’, etc: no all-content record for this leaf
-- `P-13.5.2` By juxtaposition of component names (conjunctive nomenclature): no all-content record for this leaf
-- `P-13.5.3` Ring formation: no all-content record for this leaf
-- `P-13.6` The Multiplicative Operation: no all-content record for this leaf
-- `P-13.7` The Fusion Operation: no all-content record for this leaf
-- `P-13.8.1` By the prefixes ‘de’ and ‘des’: no all-content record for this leaf
 - `P-13.8.2` By the prefix ‘anhydro’: no all-content record for this leaf
 - `P-14.0` Introduction: no all-content record for this leaf
 - `P-14.1.1` Definition: no all-content record for this leaf
@@ -116,109 +96,109 @@
 
 ## Records
 
-- `P-10` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-11` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-12.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-12.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-12.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-12.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.3.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.3.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.3.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.4.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.4.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.4.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.5.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.5.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.5.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.6` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.7` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.8.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-13.8.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.0` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.1.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.1.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.1.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.2.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.2.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.2.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.3.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.3.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.3.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.3.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.3.5` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.5.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.5.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.5.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.5.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.6` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.7.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.7.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.8.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-14.8.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.0` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.5` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.6` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.7` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.1.8` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.2.0` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.2.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.2.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.2.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.2.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.3.0` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.3.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.3.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.3.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.3.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.4.0` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.4.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.4.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.4.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.5.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.5.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.5.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.6.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.6.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-15.6.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.0` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.2.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.2.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.2.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.2.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.2.5` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.3.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.3.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.3.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.3.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.3.5` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.3.6` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.4.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.4.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.4.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.5.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.5.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.5.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.5.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.6.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.6.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.6.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.6.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.7.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.7.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.8.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.8.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.9.1` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.9.2` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.9.3` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.9.4` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.9.5` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
-- `P-16.9.6` `all-content-missing` — atoms: 0, implemented: 0, non-executable: 0
+- `P-10` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-11` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-12.1` `all-content-complete` - atoms: 2, implemented: 2, non-executable: 0
+- `P-12.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-12.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-12.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.2` `all-content-complete` - atoms: 6, implemented: 6, non-executable: 0
+- `P-13.3.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.3.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.3.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.4.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.4.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.4.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.5.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.5.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.5.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.6` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.7` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.8.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-13.8.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.0` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.1.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.1.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.1.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.2.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.2.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.2.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.3.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.3.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.3.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.3.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.3.5` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.5.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.5.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.5.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.5.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.6` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.7.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.7.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.8.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-14.8.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.0` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.5` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.6` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.7` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.1.8` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.2.0` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.2.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.2.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.2.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.2.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.3.0` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.3.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.3.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.3.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.3.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.4.0` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.4.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.4.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.4.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.5.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.5.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.5.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.6.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.6.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-15.6.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.0` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.2.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.2.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.2.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.2.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.2.5` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.3.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.3.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.3.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.3.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.3.5` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.3.6` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.4.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.4.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.4.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.5.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.5.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.5.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.5.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.6.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.6.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.6.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.6.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.7.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.7.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.8.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.8.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.9.1` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.9.2` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.9.3` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.9.4` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.9.5` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0
+- `P-16.9.6` `all-content-missing` - atoms: 0, implemented: 0, non-executable: 0

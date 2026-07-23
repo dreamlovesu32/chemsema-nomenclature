@@ -1,233 +1,194 @@
 {
   "schema": "chemsema-nomenclature/all-content-audit/1",
   "chapter": 1,
+  "first": null,
   "generatedOn": "2026-07-23",
   "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
   "summary": {
     "totalLeaves": 106,
-    "allContentComplete": 0,
-    "needsReview": 106
+    "allContentComplete": 20,
+    "needsReview": 86
   },
   "records": [
     {
       "section": "P-10",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-11",
       "title": "Scope of nomenclature for organic compounds",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-12.1",
       "title": "Preferred IUPAC Names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 2,
+      "implemented_atoms": 2,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-12.2",
       "title": "Preselected Names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-12.3",
       "title": "Retained Names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-12.4",
       "title": "Methodology",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.1",
       "title": "The Substitutive Operation",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.2",
       "title": "The Replacement Operation",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 6,
+      "implemented_atoms": 6,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.3.1",
       "title": "By an additive prefix",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.3.2",
       "title": "By an additive suffix",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.3.3",
       "title": "By a separate word",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.4.1",
       "title": "By a suffix",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.4.2",
       "title": "By a change in ending",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.4.3",
       "title": "By the prefixes ‘dehydro’ and ‘nor’",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.5.1",
       "title": "By placing a multiplicative prefix ‘bi’, ‘ter’, ‘quater’, etc",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.5.2",
       "title": "By juxtaposition of component names (conjunctive nomenclature)",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.5.3",
       "title": "Ring formation",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.6",
       "title": "The Multiplicative Operation",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.7",
       "title": "The Fusion Operation",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.8.1",
       "title": "By the prefixes ‘de’ and ‘des’",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-13.8.2",
