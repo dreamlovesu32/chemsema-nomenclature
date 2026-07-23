@@ -35,10 +35,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Current English evidence-v2 mapping progress is 1098/1098 (100.000%) after Chapter P-10 and the
   three appendix leaves were mapped through evidence-v2. `chemsema-casegen validate-coverage`
   is the authority for this mapping count. Evidence-v2 is not a chapter-completion standard.
-- Chapter P-1 and Chapter P-2 have historical evidence-v2 activation records, but they are not
-  all-content-complete until `python tools/research/audit_all_content_completion.py --chapter 1
-  --strict` and `python tools/research/audit_all_content_completion.py --chapter 2 --strict` pass.
-  Do not describe either chapter as fully implemented before those all-content gates pass.
+- Chapter P-1 is 106/106 all-content-complete as of
+  `coverage/audits/chapter-01-all-content-audit-2026-07-23.json`. Its gate is
+  `python tools/research/audit_all_content_completion.py --chapter 1 --strict`, plus the first-
+  chapter Rust evidence tests that activate the cited implementation symbols. Chapter P-2 still has
+  only historical evidence-v2 activation records and must not be called all-content-complete until
+  `python tools/research/audit_all_content_completion.py --chapter 2 --strict` passes.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`

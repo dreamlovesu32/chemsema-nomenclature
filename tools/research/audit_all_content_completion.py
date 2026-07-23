@@ -80,8 +80,11 @@ def audit_atom(atom: dict[str, Any], section: str) -> list[str]:
     if status not in ALLOWED_ATOM_STATUS:
         findings.append(prefix + f"invalid coverageStatus {status!r}")
     if status == IMPLEMENTED:
-        if list_len(atom.get("implementationSymbols")) < 1:
+        implementation_symbols = atom.get("implementationSymbols")
+        if list_len(implementation_symbols) < 1:
             findings.append(prefix + "implemented atom lacks implementationSymbols")
+        elif any("*" in str(symbol) for symbol in implementation_symbols):
+            findings.append(prefix + "implementationSymbols must cite concrete symbols, not wildcards")
         if list_len(atom.get("tests")) < 1:
             findings.append(prefix + "implemented atom lacks tests")
         cases = atom.get("cases", {})
