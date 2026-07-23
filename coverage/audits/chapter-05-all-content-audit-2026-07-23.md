@@ -1,0 +1,88 @@
+# Chapter P-5 all-content audit
+
+- Generated: 2026-07-23
+- Total leaves: 79
+- All-content complete: 79
+- Needs review: 0
+
+## Records
+
+- `P-50` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.0` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.1.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.1.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.1.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.1.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.1.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.2.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.2.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.3.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.3.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.3.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.4.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.4.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-51.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.6` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.1.7` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.4.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.4.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.4.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.4.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.6` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.7` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-52.2.8` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-53.3.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.4.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.4.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.4.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-54.4.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-55` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-56.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-56.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-56.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-56.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.1.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.1.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.1.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.1.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.1.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.1.6` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-57.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.2.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.2.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.2.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.2.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.2.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.3.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-58.3.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.0` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.6` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.7` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.8` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.9` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.1.10` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.2.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.2.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.2.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.2.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-59.2.5` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0

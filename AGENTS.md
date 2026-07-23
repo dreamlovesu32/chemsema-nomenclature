@@ -47,6 +47,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   gates are `python tools/research/audit_all_content_completion.py --chapter 3 --strict` and
   `python tools/research/audit_all_content_completion.py --chapter 4 --strict`, plus the cited
   third-/fourth-chapter Rust evidence tests that activate the concrete implementation symbols.
+- Chapter P-5 is 79/79 all-content-complete as of
+  `coverage/audits/chapter-05-all-content-audit-2026-07-23.json`. Its gate is
+  `python tools/research/audit_all_content_completion.py --chapter 5 --strict`, plus the cited
+  fifth-chapter Rust evidence tests that activate the concrete implementation symbols for
+  characteristic-group seniority, suffix/prefix routing, retained names, and nitrogen-functional
+  preferred-name rules.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`

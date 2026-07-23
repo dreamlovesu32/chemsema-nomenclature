@@ -1,0 +1,725 @@
+{
+  "schema": "chemsema-nomenclature/all-content-audit/1",
+  "chapter": 5,
+  "first": null,
+  "generatedOn": "2026-07-23",
+  "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
+  "summary": {
+    "totalLeaves": 79,
+    "allContentComplete": 79,
+    "needsReview": 0
+  },
+  "records": [
+    {
+      "section": "P-50",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.1.1",
+      "title": "Substitutive nomenclature is preferred to functional class nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.1.2",
+      "title": "Substitutive nomenclature is preferred to conjunctive nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.1.3",
+      "title": "Skeletal replacement (‘a’) nomenclature is preferred to substitutive nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.1.4",
+      "title": "Skeletal replacement (‘a’) nomenclature is preferred to multiplicative nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.1.5",
+      "title": "Multiplicative nomenclature is preferred to simple substitutive nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.2.1",
+      "title": "Characteristic groups with preferred IUPAC names using functional class nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.2.2",
+      "title": "Functional class nomenclature for general nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.3.1",
+      "title": "Preferred IUPAC multiplicative names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.3.2",
+      "title": "When more than two identical parent structures occur in the structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.3.3",
+      "title": "When conditions (1), (2), and (3) as defined in",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.4.1",
+      "title": "Skeletal replacement (‘a’) nomenclature in acyclic chains",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.4.2",
+      "title": "Skeletal replacement (‘a’) nomenclature for cyclic compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-51.5",
+      "title": "Conjunctive Nomenclature vs. Substitutive Nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.1",
+      "title": "Mononuclear parent hydride names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.2",
+      "title": "Preselected names for homogeneous acyclic polynuclear parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.3",
+      "title": "Preselected names for heterogeneous acyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.4",
+      "title": "Preselected names for parent hydrides with nonstandard bonding numbers",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.5",
+      "title": "Heteromonocyclic noncarbon Hantzsch-Widman parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.6",
+      "title": "Heterocyclic noncarbon von Baeyer and spiro compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.1.7",
+      "title": "Preselected names for homogeneous and heterogeneous heterobi- and heteropolycyclic fused ring systems",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.1",
+      "title": "Acyclic and monocyclic hydrocarbons",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.2",
+      "title": "Heteroacyclic and heteromonocycles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.3",
+      "title": "Unsaturated heteromonocyclic compounds with more than ten ring members",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.4.1",
+      "title": "Five-membered ring requirement",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.4.2",
+      "title": "Heteromonocycles as components in fusion names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.4.3",
+      "title": "Multiparent fused ring systems with three or more interparent components",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.4.4",
+      "title": "Limitations to fusion nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.5",
+      "title": "Preferred IUPAC names in phane nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.6",
+      "title": "Preferred IUPAC names for (C60-Ih)[5,6]fullerene and (C70-D5h(6))[5,6]fullerene with ‘nor’ or ‘seco’ prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.7",
+      "title": "Preferred IUPAC names and numbering for ring assemblies",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-52.2.8",
+      "title": "Selection between a ring and a chain as parent hydride",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-53.3.1",
+      "title": "are not met",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.1",
+      "title": "Methods for Modifying the Degree of Hydrogenation of Parent Hydrides:",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.2",
+      "title": "Unsaturated Monocyclic Carbocycles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.3",
+      "title": "Unsaturation in Ring Assemblies Composed of Mancude and Saturated Rings",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.4.1",
+      "title": "Hantzsch-Widman heteromonocycles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.4.2",
+      "title": "Saturated heteromonocyclic compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.4.3",
+      "title": "Fused ring systems and monocyclic mancude ring assemblies",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-54.4.4",
+      "title": "Names modified by ‘dehydro’ prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-55",
+      "title": "Selecting the Preferred Retained Name for Functional Parent Compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-56.1",
+      "title": "The Suffix ‘peroxol’ for -OOH",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-56.2",
+      "title": "The Suffixes ‘SO-thioperoxol’, and Chalogen Analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-56.3",
+      "title": "The Suffixes ‘imidamide’ and ‘carboximidamide’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-56.4",
+      "title": "The Endings ‘diyl’ and ‘ylidene’ vs. ‘ylene’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.1.1",
+      "title": "Prefixes derived from mononuclear and acyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.1.2",
+      "title": "Retained names used as preferred prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.1.3",
+      "title": "Retained prefixes recommended only for general nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.1.4",
+      "title": "Retained prefixes no longer recommended",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.1.5",
+      "title": "Prefixes derived from cyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.1.6",
+      "title": "Prefixes derived from parent hydrides with modified degrees of hydrogenation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.2",
+      "title": "Prefixes Derived from Characteristic (functional) Groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.3",
+      "title": "Prefixes Derived from Organic Functional Parent Compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-57.4",
+      "title": "Construction of Linear Compound and/or Complex Substituent Prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.1",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.2.1",
+      "title": "Indicated hydrogen",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.2.2",
+      "title": "‘Added indicated hydrogen’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.2.3",
+      "title": "Specific rules related to indicated hydrogen, ‘added indicated hydrogen’ and hydro prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.2.4",
+      "title": "Prefix nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.2.5",
+      "title": "Nondetachable hydro prefixes vs. indicated hydrogen",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.3.1",
+      "title": "Preselected names for unbranched homogeneous heteroacyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-58.3.2",
+      "title": "Atoms expressed by a principal characteristic group, a functional parent compound, or a compulsory prefix",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.1",
+      "title": "Determine the type(s) of nomenclature and operations to be used",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.2",
+      "title": "Determine the type(s) of nomenclature and operations to be used",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.3",
+      "title": "Select the parent hydride(s)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.4",
+      "title": "Name the parent hydride, and the principal characteristic group",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.5",
+      "title": "Determine affixes and/or prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.6",
+      "title": "Name substituent groups and characteristic groups not cited as principal characteristic groups as prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.7",
+      "title": "Assemble the components into a complete name",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.8",
+      "title": "Complete the name with all required descriptors for stereochemical features",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.9",
+      "title": "Characteristic groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.1.10",
+      "title": "Numbering nomenclatural features",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.2.1",
+      "title": "Selection of parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.2.2",
+      "title": "Seniority of heteroatoms over suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.2.3",
+      "title": "Seniority of principal characteristic groups over unsaturation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.2.4",
+      "title": "Seniority of 'ene' and 'yne' endins and hydro prefixes over detachable prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-59.2.5",
+      "title": "Treatment of detachable prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    }
+  ]
+}
