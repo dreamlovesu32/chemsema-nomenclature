@@ -116,6 +116,8 @@ fn evidence_v2_p_15_1_7() {
 fn evidence_v2_p_15_3_3() {
     // Blue Book 2013 V3 PDF pages 105-106, P-15.3.3.
     assert_verified("P-15.3.3");
+    validate_unsymmetrical_central_multiplicative_group(2, 4, true).unwrap();
+    assert!(validate_unsymmetrical_central_multiplicative_group(2, 2, false).is_err());
     validate_unsymmetrical_multiplicative_group(
         2,
         UnsymmetricalMultiplicativeGroup::DifferentTerminalFreeValencies,
@@ -137,6 +139,26 @@ fn evidence_v2_p_15_3_3() {
             &["sulfanyl", "sulfanyl"],
         )
         .is_err()
+    );
+    assert_eq!(
+        choose_multiplicative_name_by_identical_parent_count(&[
+            ("dibenzene candidate", 2),
+            ("tribenzoic acid candidate", 3),
+        ])
+        .unwrap(),
+        "tribenzoic acid candidate"
+    );
+    assert_eq!(
+        choose_multiplicative_parent_by_class_seniority(&[
+            ("benzene component", 30),
+            ("diazene component", 20),
+            ("ketone parent", 10),
+        ])
+        .unwrap(),
+        "ketone parent"
+    );
+    assert!(
+        choose_multiplicative_name_by_identical_parent_count(&[("left", 2), ("right", 2)]).is_err()
     );
     assert_public_graph_invariants();
 }

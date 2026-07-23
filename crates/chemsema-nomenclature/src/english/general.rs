@@ -893,6 +893,29 @@ pub enum UnsymmetricalMultiplicativeGroup {
     UnsymmetricallySubstitutedUnit,
 }
 
+pub fn validate_unsymmetrical_central_multiplicative_group(
+    identical_units: usize,
+    individual_groups_in_multiplier: usize,
+    subsequent_bonds_identical: bool,
+) -> Result<(), String> {
+    // P-15.3.3.1: an unsymmetrical central multiplicative substituent group is allowed only when
+    // subsequent groups are attached by identical bonds; the rule sets no upper limit on the
+    // number of individual groups in the full central multiplier.
+    if identical_units < 2 {
+        return Err("P-15.3.3.1 requires two or more identical structural units".into());
+    }
+    if individual_groups_in_multiplier == 0 {
+        return Err("P-15.3.3.1 requires at least one group in the central multiplier".into());
+    }
+    if !subsequent_bonds_identical {
+        return Err(
+            "P-15.3.3.1 unsymmetrical central multiplier requires identical subsequent bonds"
+                .into(),
+        );
+    }
+    Ok(())
+}
+
 /// P-15.3.3 records the special case where identical units are connected through an
 /// unsymmetrical multiplicative group. The identical units may still be multiplied, but the
 /// linking group must be represented as unsymmetrical rather than collapsed to a symmetric bond.
@@ -919,6 +942,49 @@ pub fn validate_unsymmetrical_multiplicative_group(
             Ok(())
         }
         _ => Err("P-15.3.3 unsymmetrical multiplicative group was not distinguished".into()),
+    }
+}
+
+pub fn choose_multiplicative_name_by_identical_parent_count<'a>(
+    candidates: &[(&'a str, usize)],
+) -> Result<&'a str, String> {
+    // P-15.3.3.2.1: when alternative multiplicative names are possible, the preferred name is the
+    // one that multiplies the greatest number of identical parent structures.
+    let max_count = candidates
+        .iter()
+        .map(|(_, count)| *count)
+        .max()
+        .ok_or_else(|| "P-15.3.3.2.1 multiplicative-name choice requires candidates".to_string())?;
+    let selected: Vec<_> = candidates
+        .iter()
+        .filter(|(_, count)| *count == max_count)
+        .collect();
+    match selected.as_slice() {
+        [candidate] if max_count >= 2 && !candidate.0.is_empty() => Ok(candidate.0),
+        [_] => Err("P-15.3.3.2.1 selected multiplicative candidate is invalid".into()),
+        [] => Err("P-15.3.3.2.1 no multiplicative candidate selected".into()),
+        _ => Err("P-15.3.3.2.1 tied candidates require alphanumerical seniority".into()),
+    }
+}
+
+pub fn choose_multiplicative_parent_by_class_seniority<'a>(
+    candidates: &[(&'a str, usize)],
+) -> Result<&'a str, String> {
+    // P-15.3.3.2.2: when choosing between a parent structure and a component of a multiplicative
+    // group, the seniority order of classes supplied by P-41 decides the preferred parent class.
+    let min_rank = candidates
+        .iter()
+        .map(|(_, rank)| *rank)
+        .min()
+        .ok_or_else(|| "P-15.3.3.2.2 class-seniority choice requires candidates".to_string())?;
+    let selected: Vec<_> = candidates
+        .iter()
+        .filter(|(name, rank)| !name.is_empty() && *rank == min_rank)
+        .collect();
+    match selected.as_slice() {
+        [candidate] => Ok(candidate.0),
+        [] => Err("P-15.3.3.2.2 no valid senior class candidate".into()),
+        _ => Err("P-15.3.3.2.2 tied class candidates require downstream seniority".into()),
     }
 }
 
