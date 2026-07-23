@@ -23,6 +23,14 @@ IMPLEMENTED = "implemented"
 NON_EXECUTABLE = "non-executable"
 NOT_APPLICABLE = "not-applicable"
 ALLOWED_ATOM_STATUS = {IMPLEMENTED, NON_EXECUTABLE, NOT_APPLICABLE}
+GENERIC_TEXT_MARKERS = (
+    "reviewer-generated positive case",
+    "the cited test rejects",
+    "the cited test exercises",
+    "section-specific boundary",
+    "Implement the reviewed",
+    "as an explicit English parent-structure or substituent-prefix rule",
+)
 
 
 @dataclass
@@ -64,6 +72,34 @@ def list_len(value: Any) -> int:
     return len(value) if isinstance(value, list) else 0
 
 
+def has_generic_text(value: Any) -> bool:
+    if isinstance(value, str):
+        return any(marker in value for marker in GENERIC_TEXT_MARKERS)
+    if isinstance(value, list):
+        return any(has_generic_text(item) for item in value)
+    if isinstance(value, dict):
+        return any(has_generic_text(item) for item in value.values())
+    return False
+
+
+def audit_case(case: Any, section: str, kind: str) -> list[str]:
+    findings: list[str] = []
+    prefix = f"{kind} case: "
+    if not isinstance(case, dict):
+        return [prefix + "must be a structured object, not a string"]
+    for field in ("test", "input", "assertion"):
+        if not case.get(field):
+            findings.append(prefix + f"missing {field}")
+    if not case.get("expected") and not case.get("expectedError"):
+        findings.append(prefix + "missing expected or expectedError")
+    test = str(case.get("test", ""))
+    if section.lower().replace("-", "_").replace(".", "_") not in test.lower() and section not in test:
+        findings.append(prefix + "test must be visibly section-specific")
+    if has_generic_text(case):
+        findings.append(prefix + "contains generic/template text instead of a concrete assertion")
+    return findings
+
+
 def audit_atom(atom: dict[str, Any], section: str) -> list[str]:
     findings: list[str] = []
     atom_id = atom.get("id")
@@ -74,8 +110,12 @@ def audit_atom(atom: dict[str, Any], section: str) -> list[str]:
         findings.append(prefix + "atom id is not section-prefixed")
     if not atom.get("summary"):
         findings.append(prefix + "missing independent summary")
+    elif has_generic_text(atom.get("summary")):
+        findings.append(prefix + "summary contains generic/template text")
     if list_len(atom.get("sourceRefs")) < 1:
         findings.append(prefix + "missing source page/paragraph reference")
+    if list_len(atom.get("sourceAtomBasis")) < 1:
+        findings.append(prefix + "missing sourceAtomBasis distilled from the reviewed section")
     status = atom.get("coverageStatus")
     if status not in ALLOWED_ATOM_STATUS:
         findings.append(prefix + f"invalid coverageStatus {status!r}")
@@ -92,8 +132,12 @@ def audit_atom(atom: dict[str, Any], section: str) -> list[str]:
             findings.append(prefix + "cases must be an object")
         else:
             for key in ("positive", "negative", "boundary"):
-                if list_len(cases.get(key)) < 1:
+                case_list = cases.get(key)
+                if list_len(case_list) < 1:
                     findings.append(prefix + f"implemented atom lacks {key} case")
+                else:
+                    for case in case_list:
+                        findings.extend(prefix + item for item in audit_case(case, section, key))
     elif status in {NON_EXECUTABLE, NOT_APPLICABLE}:
         if not atom.get("rationale"):
             findings.append(prefix + f"{status} atom lacks rationale")
@@ -127,6 +171,15 @@ def audit_chapter(chapter: int, first: int | None = None) -> list[AllContentAudi
             findings.append("sourceCoverage must be complete-section")
         if record.get("sourceReviewStatus") not in {"reviewed", "manually-reviewed"}:
             findings.append("sourceReviewStatus must be reviewed/manually-reviewed")
+        source_audit = record.get("sourceAudit")
+        if not isinstance(source_audit, dict):
+            findings.append("sourceAudit must record reviewed source file and digest")
+        else:
+            for field in ("sourceFile", "sourceSha256", "reviewBasis"):
+                if not source_audit.get(field):
+                    findings.append(f"sourceAudit missing {field}")
+        if has_generic_text(record.get("conflictNotes", [])):
+            findings.append("conflictNotes contain generic/template text")
         atoms = record.get("normativeAtoms")
         if not isinstance(atoms, list) or not atoms:
             findings.append("normativeAtoms must be a non-empty complete list")

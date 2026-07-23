@@ -1,1960 +1,1607 @@
 {
   "schema": "chemsema-nomenclature/all-content-audit/1",
   "chapter": 2,
+  "first": null,
   "generatedOn": "2026-07-23",
   "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
   "summary": {
     "totalLeaves": 177,
-    "allContentComplete": 0,
-    "needsReview": 177
+    "allContentComplete": 177,
+    "needsReview": 0
   },
   "records": [
     {
       "section": "P-20",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-21.1.1",
       "title": "Mononuclear parent hydrides with standard bonding numbers",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-21.1.2",
       "title": "Mononuclear parent hydrides with nonstandard bonding numbers",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-21.2.1",
       "title": "Hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-21.2.2",
       "title": "Homogeneous acyclic parent hydrides other than hydrocarbons and boron hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-21.2.3",
       "title": "Heterogenous acyclic parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-21.2.4",
       "title": "Acyclic parent hydrides containing heteroatoms with nonstandard bonding numbers",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.1.1",
       "title": "Saturated monocyclic hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.1.2",
       "title": "Unsubstituted monocyclic hydrocarbon polyenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.1.3",
       "title": "Parent hydrocarbons having retained names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.1",
       "title": "Retained names of heteromonocycles",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.2",
       "title": "Heteromonocyclic parent hydrides with 3-10 membered rings (Hantzsch-Widman names)",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.3",
       "title": "Heteromonocyclic parent hydrides named by skeletal replacement (‘a’) nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.4",
       "title": "Heteromonocycles with eleven or more members with the maximum number of noncumulative double bonds",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.5",
       "title": "Homogeneous monocyclic parent hydrides other than boron hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.6",
       "title": "Heteromonocyclic parent hydrides composed of repeating heterounits",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-22.2.7",
       "title": "Heteromonocyclic parent hydrides having heteroatoms with nonstandard bonding numbers",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.1",
       "title": "Definitions and Terminology",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.1",
       "title": "Selection of the main ring",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.2",
       "title": "Naming bicyclic alicyclic hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.3",
       "title": "Numbering bicyclic alicyclic hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.4",
       "title": "Selection of the main bridge",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.5",
       "title": "Naming and numbering tricyclic alicyclic hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.6.1",
       "title": "Naming polycyclic alicyclic hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.6.2",
       "title": "Selection of the main bridge and secondary bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.6.3",
       "title": "Numbering of secondary bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.2.6.4",
       "title": "If there is a further choice for numbering the secondary bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.3.1",
       "title": "Heterogeneous heterocyclic von Baeyer systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.3.2",
       "title": "When there is a choice for numbering",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.4",
       "title": "Homogeneous Heterocyclic von Baeyer Parent Hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.5.1",
       "title": "Heterogeneous von Baeyer systems composed of alternating skeletal heteroatoms",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.5.2",
       "title": "The prefixes ‘Si-’ or ‘N-’ preceded by the italic number ‘1’",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.5.3",
       "title": "Silasesquioxanes, silasesquithianes, etc",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.6.1",
       "title": "The λ-convention",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.6.2",
       "title": "When there is a choice for numbering",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-23.7",
       "title": "Retained Names for von Baeyer Parent Hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.1",
       "title": "Definitions",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.2.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.2.1",
       "title": "Monospiro alicyclic ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.2.2",
       "title": "Linear polyspiro alicyclic ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.2.3",
       "title": "Branched polyspiro alicyclic ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.2.4",
       "title": "Heterocyclic spiro ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.3.1",
       "title": "Monospiro ring systems consisting of two identical polycyclic ring components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.3.2",
       "title": "Where appropriate the maximum number of noncumulative double bonds",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.3.3",
       "title": "If there is a choice for assigning primed locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.3.4",
       "title": "Heterocyclic ‘spirobi’ ring systems named by skeletal replacement (‘a’) nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.4.1",
       "title": "Dispiro ring systems with three identical polycyclic ring components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.4.2",
       "title": "If there is a choice for locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.4.3",
       "title": "Three identical heterocyclic ring components spirofused together",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.5.1",
       "title": "Monospiro ring systems with different ring components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.5.2",
       "title": "Monospiro ring systems with different ring components at least one being a polycyclic ring and at least one ring component requiring the use of skeletal replacement (‘a’) nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.5.3",
       "title": "Alphanumerical order",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.5.4",
       "title": "Ring systems modified by skeletal replacement (‘a’) nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.6.1",
       "title": "If there is a choice of locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.7.1",
       "title": "A central ring component is spirofused to three or more identical terminal ring components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.7.2",
       "title": "Two or more different terminal ring components spirofused to a central component",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.7.3",
       "title": "If no decision can be attained by application of",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.7.4",
       "title": "Additional components are spiro-fused to a branched polyspiro compound",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.8.1",
       "title": "Spiro ring systems with only monocyclic ring components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.8.2",
       "title": "Monospiro ring systems with two identical polycyclic ring components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.8.3",
       "title": "Spiro ring systems with three identical components and one nonstandard spiro atom",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.8.4",
       "title": "Monospiro ring systems with different ring components, at least one of which is a polycyclic ring with a nonstandard spiro atom",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.8.5",
       "title": "Unbranched polyspiro ring systems with different ring components, at least one of which is a polycyclic ring with at least one nonstandard spiro atom",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-24.8.6",
       "title": "Branched spiro ring systems with at least one polycyclic ring component",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.1",
       "title": "Retained names for hydrocarbons",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.1",
       "title": "Polyacenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.2",
       "title": "Polyaphenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.3",
       "title": "Polyalenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.4",
       "title": "Polyphenylenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.5",
       "title": "Polynaphthylenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.6",
       "title": "Polyhelicenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.1.2.7",
       "title": "Ace...ylenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.2.1",
       "title": "Retained names for heterocycles",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.2.2.1",
       "title": "Heteromonocyclic parent components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.2.2.2",
       "title": "Heteranthrene components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.2.2.3",
       "title": "Pheno...ine components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.2.2.4",
       "title": "Heteromonocyclic components fused to a benzene ring",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.1",
       "title": "Definitions, terminology, and general principles",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.2",
       "title": "Constructing two-component fusion names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.3",
       "title": "Numbering of fused ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.4.1",
       "title": "Three types of fusion names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.4.2.1",
       "title": "Order of seniority for selecting parent components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.4.2.2",
       "title": "Order of seniority for selecting attached components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.4.2.3",
       "title": "Order of citation of fusion prefixes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.4.2.4",
       "title": "Order of seniority of locants (letters and numbers)",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.5",
       "title": "Heteromonocyclics fused to a benzene ring",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.6",
       "title": "Identical attached components",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.7",
       "title": "Multiparent ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.3.8",
       "title": "Omission of locants in fusion descriptors",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.1",
       "title": "Definitions and terminology",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.2.1",
       "title": "Bivalent bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.2.2",
       "title": "Polyvalent bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.2.3",
       "title": "Composite bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.3",
       "title": "Naming bridged fused systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.4",
       "title": "Numbering bridge atoms",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.4.5",
       "title": "Order for numbering of bridges",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.5.1",
       "title": "Skeletal replacement (‘a’) nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.5.2",
       "title": "Selection of a less senior hydrocarbon parent component",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.5.3",
       "title": "Use of bridging nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.6",
       "title": "Fused Ring Systems with Skeletal Atoms with Nonstandard Bonding Numbers",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.7.1",
       "title": "Indicated hydrogen",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.7.2",
       "title": "The δ-convention",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.8.1",
       "title": "Partial list of heterocyclic parent components in decreasing order of seniority",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-25.8.2",
       "title": "Partial list of hydrocarbon parent components in decreasing order of seniority",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.1.1",
       "title": "Simplification and amplification",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.1.2",
       "title": "Simplified skeleton of the phane parent hydride, simplified phane parent graph, simplified skeletal name, and skeletal locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.1.3",
       "title": "Superatom and superatom locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.1.4",
       "title": "Amplificant, amplification prefix, and amplificant locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.1.5",
       "title": "Attachment atoms and attachment locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.1.6",
       "title": "Phane parent skeleton, phane parent name, and phane parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.2.1",
       "title": "Simplified skeletal names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.2.2",
       "title": "Amplification prefixes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.2.3",
       "title": "Multiple identical amplificants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.3.1",
       "title": "Superatom locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.3.2",
       "title": "Attachment locants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.4.1",
       "title": "Numbering of phane parent skeletons and amplificants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.4.2",
       "title": "Numbering of simplified phane skeletons with respect to amplificant numbering",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.4.3",
       "title": "Numbering of phane parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.5.1",
       "title": "Skeletal replacement (‘a’) nomenclature in simplified phane names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.5.2",
       "title": "Skeletal replacement (‘a’) nomenclature in amplificants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.5.3",
       "title": "Simultaneous skeletal replacement (‘a’) in simplified skeletal names and amplificants",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.5.4",
       "title": "Numbering of heterophane parent hydrides with respect to heteroatoms",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-26.6",
       "title": "Other Aspects of Phane Nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.1.1",
       "title": "Fullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.1.2",
       "title": "Fulleranes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.1.3",
       "title": "Fulleroids",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.2.1",
       "title": "Systematic names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.2.2",
       "title": "Trivial names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.2.3",
       "title": "Preferred IUPAC names",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.3",
       "title": "Numbering of Fullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.4.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.4.1",
       "title": "Homofullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.4.2",
       "title": "Norfullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.4.3",
       "title": "Secofullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.4.4",
       "title": "Cyclofullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.4.5",
       "title": "Combination of structure-modifying operations",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.5.1",
       "title": "Fullerenes in which carbon atoms have been replaced by one or more heteroatoms",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.5.2",
       "title": "When ‘homo’, ‘nor’, ‘seco’, or ‘cyclo’ prefixes co-occur with skeletal replacement terms, such as ‘oxa’ or ‘aza’",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.6.1",
       "title": "Fullerenes ortho fused to organic rings or ring systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.6.2",
       "title": "Bridged fullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.6.3",
       "title": "Spiro fullerenes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-27.7",
       "title": "Other Aspects of Fullerene Nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.1",
       "title": "Definitions",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.2.1",
       "title": "Ring assemblies with a single bond junction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.2.2",
       "title": "Ring assemblies with a double bond junction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.2.3",
       "title": "Indicated hydrogen of components in two-component ring assemblies",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.3.1",
       "title": "Unbranched ring assemblies consisting of three or more identical cyclic systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.3.2",
       "title": "Exceptions to the use of parent hydride names, ring assemblies of three through six benzene rings",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.4.1",
       "title": "Assemblies composed of identical heterocyclic compounds",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.4.2",
       "title": "Since hydrocarbon ring assemblies are the parent structures for the application of skeletal replacement (‘a’) nomenclature",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.5",
       "title": "Ring Assembles Composed of More than Six Identical Cyclic Systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.6",
       "title": "Branched Ring Assemblies of Identical Cyclic Systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-28.7",
       "title": "Ring Assemblies of Nonidentical Cyclic Systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.0",
       "title": "Introduction",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.1.1",
       "title": "A simple substituent group",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.1.2",
       "title": "A compound substituent group",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.1.3",
       "title": "A complex substituent group",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.2",
       "title": "General Methodology for Naming Substituent Groups Prefixes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.3.1",
       "title": "Substituent prefixes derived from mononuclear parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.3.2",
       "title": "Substituent prefixes derived from acyclic parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.3.3",
       "title": "Substituent prefixes derived from saturated cyclic parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.3.4",
       "title": "Substituent prefixes derived from mancude parent hydrides",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.3.5",
       "title": "Substituent prefixes derived from ring assemblies",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.3.6",
       "title": "Substituent prefixes derived from phane systems",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.4.1",
       "title": "Compound substituted substituent groups",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.4.2",
       "title": "Compound catenated substituent groups",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.5.1",
       "title": "Complex substituted substituent groups",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.5.2",
       "title": "Concatenated complex substituent groups",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.6.1",
       "title": "Retained prefixes that are preferred prefixes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.6.2",
       "title": "Retained prefixes that are not used as preferred prefixes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     },
     {
       "section": "P-29.6.3",
       "title": "Retained prefixes no longer recommended as approved prefixes",
-      "status": "all-content-missing",
-      "atom_count": 0,
-      "implemented_atoms": 0,
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
       "non_executable_atoms": 0,
-      "findings": [
-        "no all-content record for this leaf"
-      ]
+      "findings": []
     }
   ]
 }
