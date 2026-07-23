@@ -617,27 +617,41 @@ pub fn parse_spaced_components(context: SpaceContext, value: &str) -> Result<Vec
 
 pub fn multiplicative_style(component: MultipliedComponent) -> MultiplicativeStyle {
     match component {
+        // P-16.3.3: basic numerical prefixes multiply simple suffixes, simple substituent
+        // prefixes, skeletal replacement prefixes, simple retained/systematic components, and
+        // simple functional modifiers.
         MultipliedComponent::FunctionalOrCumulativeSuffix
         | MultipliedComponent::SimpleSubstituent { .. }
         | MultipliedComponent::SkeletalReplacementPrefix
         | MultipliedComponent::RetainedOrSystematicComponent
-        | MultipliedComponent::SimpleFunctionalModifier
-        | MultipliedComponent::SimpleBeginningWithMultiplicativePrefix
+        | MultipliedComponent::SimpleFunctionalModifier => MultiplicativeStyle::Basic,
+        // P-16.3.4: these simple components still use basic numerical prefixes, but are enclosed
+        // in parentheses to avoid ambiguity or preserve locants/brackets.
+        MultipliedComponent::SimpleBeginningWithMultiplicativePrefix
         | MultipliedComponent::SimpleBeginningWithDec
         | MultipliedComponent::FunctionalizedParentWithLocants
         | MultipliedComponent::SimpleContainingBrackets => MultiplicativeStyle::Basic,
+        // P-16.3.5: compound/complex or otherwise ambiguous multiplied components use bis/tris/
+        // tetrakis-style prefixes.
         _ => MultiplicativeStyle::Complex,
     }
 }
 
 pub fn requires_parentheses(component: MultipliedComponent) -> bool {
     match component {
+        // P-16.3.4(a-b): simple substituent prefixes require parentheses when locants are part of
+        // the multiplied component.
         MultipliedComponent::SimpleSubstituent { has_locants } => has_locants,
+        // P-16.3.4(c-f): simple components beginning with numerical text, dec-, locanted
+        // functionalized parents, or bracketed components are enclosed even though they use basic
+        // numerical prefixes.
         MultipliedComponent::SimpleBeginningWithMultiplicativePrefix
         | MultipliedComponent::SimpleBeginningWithDec
         | MultipliedComponent::FunctionalizedParentWithLocants
-        | MultipliedComponent::SimpleContainingBrackets
-        | MultipliedComponent::CompoundOrComplexPrefix
+        | MultipliedComponent::SimpleContainingBrackets => true,
+        // P-16.3.5: complex multiplicative prefixes are written with enclosing marks around the
+        // multiplied component.
+        MultipliedComponent::CompoundOrComplexPrefix
         | MultipliedComponent::ThioicOrDithioicSuffix
         | MultipliedComponent::MultipleCumulativeSuffix
         | MultipliedComponent::SubstitutedFunctionalModifier
@@ -722,6 +736,8 @@ pub fn multiply_component(
     component: &str,
     kind: MultipliedComponent,
 ) -> Result<String, String> {
+    // P-16.3.1/P-16.3.2: multiplication is only meaningful for two or more identical components,
+    // and style/parentheses are chosen from the component class.
     if count < 2 || component.is_empty() {
         return Err(
             "P-16.3 multiplication requires at least two identical nonempty components".into(),
