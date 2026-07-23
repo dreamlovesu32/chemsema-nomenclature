@@ -356,16 +356,27 @@ pub fn anhydro_name(parent: &str, first: usize, second: usize) -> Result<String,
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LocantOmissionContext {
+    // P-14.3.4.1: terminal locants can be omitted for specified acyclic mono-/dicarboxylic-acid
+    // families and corresponding derivatives when the terminal positions are fixed by the class.
     TerminalAcyclicMonoOrDiCharacteristicGroup,
+    // P-14.3.4.2: locant 1 can be omitted in the listed single-position parent contexts.
     PositionOneUniqueParent,
+    // P-14.3.4.3: monosubstituted symmetric parents with one kind of substitutable hydrogen do not
+    // need a locant.
     SymmetricSingleHydrogenKind,
+    // P-14.3.4.4: locants can be omitted when moving/interchanging the feature cannot generate a
+    // different isomer.
     NoPositionalIsomerPossible,
+    // P-14.3.4.5: if all substitutable positions are substituted or modified uniformly, locants are
+    // omitted and multiplicity carries the count.
     CompletelyAndUniformlyModified,
+    // P-14.3.4.6: parent compounds omit locants when all substitutable hydrogens share one locant.
     AllHydrogensShareOneLocant,
 }
 
 pub const fn locant_may_be_omitted(context: LocantOmissionContext) -> bool {
-    // P-14.3: locants may be omitted only in the named contexts where position is unambiguous.
+    // P-14.3.4: locants may be omitted only in the named contexts where the section makes omission
+    // prescriptive for preferred IUPAC names.
     matches!(
         context,
         LocantOmissionContext::TerminalAcyclicMonoOrDiCharacteristicGroup
@@ -407,15 +418,28 @@ pub fn validate_complete_locants(required: &[&str], cited: &[&str]) -> Result<()
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum NumberingFeature {
+    // P-14.4(a): fixed parent numbering is used before other low-locant choices.
     FixedParentHydride,
+    // P-14.4(a) note: heteroatoms in chains are treated as part of the parent hydride and outrank
+    // suffixes for numbering; heteroatoms in rings follow the same parent-hydride idea.
     Heteroatom,
+    // P-14.4(b): indicated hydrogen for unsubstituted compounds.
     IndicatedHydrogen,
+    // P-14.4(c): principal characteristic groups and free valences expressed by suffixes.
     PrincipalCharacteristicGroup,
+    // P-14.4(e): hydro/dehydro prefixes and ene/yne endings; multiple bonds are considered before
+    // double-bond tie-breaks in the detailed rules.
     MultipleBond,
+    // P-14.4(f): detachable alphabetized prefixes considered as a numerical locant set.
     Substituent,
+    // P-14.4(g): after prefix locant sets tie, the prefix cited first receives lower locants.
     FirstCitedPrefix,
+    // P-14.4(h): nonstandard valence states of the same skeletal atom receive lower locants, with
+    // higher nonstandard valence preferred if needed.
     NonstandardBondingNumber,
+    // P-14.4(i): isotopic modification locants precede stereochemical descriptor tie-breaks.
     IsotopicModification,
+    // P-14.4(j): stereochemical descriptor preferences are the final numbering tie-breaker here.
     StereochemicalDescriptor,
 }
 
@@ -518,9 +542,12 @@ fn substitutive_prefix_order_key(prefix: &str) -> Result<String, String> {
 pub fn compare_nonalphanumeric(a: char, b: char) -> Ordering {
     fn rank(character: char) -> u8 {
         if character.is_ascii_alphanumeric() {
+            // P-14.6: letters or numbers are preferred to nonalphanumerical characters.
             return 0;
         }
         match character {
+            // P-14.6 decreasing priority: braces, square brackets, parentheses, periods, commas,
+            // semicolons, colons, hyphens.
             '{' | '}' => 1,
             '[' | ']' => 2,
             '(' | ')' => 3,
@@ -536,6 +563,7 @@ pub fn compare_nonalphanumeric(a: char, b: char) -> Ordering {
 }
 
 pub fn indicated_hydrogen_prefix(locants: &[usize]) -> Result<String, String> {
+    // P-14.7.1: indicated hydrogen is cited before the parent name as locant + italic H.
     if locants.is_empty() {
         return Err("P-14.7.1 indicated hydrogen requires at least one locant".into());
     }
@@ -547,6 +575,7 @@ pub fn indicated_hydrogen_prefix(locants: &[usize]) -> Result<String, String> {
 }
 
 pub fn added_indicated_hydrogen(locant: usize, hydrogen_locant: usize) -> Result<String, String> {
+    // P-14.7.2: added indicated hydrogen is parenthesized after the structural-feature locant.
     if locant == 0 || hydrogen_locant == 0 {
         return Err("P-14.7.2 added indicated hydrogen requires positive locants".into());
     }
@@ -555,8 +584,11 @@ pub fn added_indicated_hydrogen(locant: usize, hydrogen_locant: usize) -> Result
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AdductComponentKind {
+    // P-14.8.1: organic adduct components are ordered by organic seniority, not alphabetically.
     Organic { seniority: usize },
+    // P-14.8.2: inorganic components follow organic components and use inorganic formula order.
     Inorganic { order: usize },
+    // P-14.8.2: water, if present, is cited last.
     Water,
 }
 
@@ -568,6 +600,8 @@ pub struct AdductComponent {
 }
 
 pub fn adduct_name(components: &[AdductComponent]) -> Result<String, String> {
+    // P-14.8.1/P-14.8.2: adduct names cite ordered component names joined by em dashes and append
+    // the component ratio as solidus-separated arabic numbers in parentheses.
     if components.len() < 2
         || components
             .iter()
