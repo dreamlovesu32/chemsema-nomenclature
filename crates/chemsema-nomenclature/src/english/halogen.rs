@@ -617,11 +617,12 @@ mod tests {
             ("2-chloro-2-methylpropane", "CC(C)(Cl)C"),
         ] {
             let parsed = parse_halogen_name(name).unwrap();
+            let target = parse_smiles(smiles).unwrap();
             assert!(
-                parsed
-                    .graph
-                    .is_isomorphic_to(&parse_smiles(smiles).unwrap())
-                    .unwrap()
+                parsed.graph.is_isomorphic_to(&target).unwrap(),
+                "{name}: parsed={:#?}; target={:#?}",
+                parsed.graph,
+                target
             );
             assert_eq!(parsed.canonical_name, name);
         }
@@ -639,7 +640,12 @@ mod tests {
             assert_eq!(name_haloform_retained(&graph).unwrap().name, retained);
             let parsed = parse_halogen_name(retained).unwrap();
             assert_eq!(parsed.kind, NameKind::Retained);
-            assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
+            assert!(
+                parsed.graph.is_isomorphic_to(&graph).unwrap(),
+                "{retained}: parsed={:#?}; target={:#?}",
+                parsed.graph,
+                graph
+            );
         }
     }
 }

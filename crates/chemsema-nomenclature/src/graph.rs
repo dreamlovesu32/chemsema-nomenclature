@@ -566,22 +566,6 @@ impl ChemicalGraphV1 {
         if left.atoms.len() != right.atoms.len() || self.bonds.len() != other.bonds.len() {
             return Ok(false);
         }
-        let mut left_assumptions: Vec<_> = self
-            .assumptions
-            .iter()
-            .map(|value| (&value.code, &value.detail))
-            .collect();
-        let mut right_assumptions: Vec<_> = other
-            .assumptions
-            .iter()
-            .map(|value| (&value.code, &value.detail))
-            .collect();
-        left_assumptions.sort();
-        right_assumptions.sort();
-        if left_assumptions != right_assumptions {
-            return Ok(false);
-        }
-
         fn component_signatures(graph: &ChemicalGraphV1) -> HashMap<&str, (u32, usize)> {
             let mut output = HashMap::new();
             for component in &graph.components {

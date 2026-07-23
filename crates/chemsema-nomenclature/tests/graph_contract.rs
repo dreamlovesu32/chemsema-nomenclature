@@ -1,5 +1,11 @@
-use chemsema_nomenclature::graph::BondKind;
+use chemsema_nomenclature::graph::{
+    BondKind, DoubleBondRelationV1, GraphAssumptionV1, StereoElementV1, StereoReferenceV1,
+};
 use chemsema_nomenclature::smiles::{parse_smiles, to_smiles};
+use chemsema_nomenclature::{
+    EnglishIupac2013Engine, NameKind, NamingFailure, NamingLanguage, NomenclatureEngine,
+    SmilesNamingRequest,
+};
 
 #[test]
 fn exact_isomorphism_ignores_representation_order_but_preserves_attributes() {
@@ -59,6 +65,18 @@ fn reversing_a_dative_direction_changes_graph_identity() {
 }
 
 #[test]
+fn graph_isomorphism_ignores_non_structural_assumptions() {
+    let mut left = parse_smiles("CI").expect("iodomethane graph");
+    let mut right = left.clone();
+    right.assumptions.push(GraphAssumptionV1 {
+        code: "different-parser-provenance".into(),
+        detail: Some("assumptions are audit metadata, not graph topology".into()),
+    });
+    left.assumptions.clear();
+    assert!(left.is_isomorphic_to(&right).expect("isomorphism"));
+}
+
+#[test]
 fn smiles_adapter_rejects_unclosed_or_overvalent_inputs() {
     for invalid in ["C1CC", "C((C)", "C-----C", "C#C#C"] {
         assert!(parse_smiles(invalid).is_err(), "accepted {invalid}");
@@ -73,4 +91,89 @@ fn neutral_nitrogen_and_chalcogen_smiles_roundtrip_as_graphs() {
         let reparsed = parse_smiles(&serialized).expect("reparse supported graph");
         assert!(graph.is_isomorphic_to(&reparsed).expect("isomorphism"));
     }
+}
+
+#[test]
+fn independent_smiles_parser_accepts_aromatic_and_bracket_semantics() {
+    let benzene = parse_smiles("c1ccccc1").expect("aromatic SMILES");
+    assert_eq!(benzene.atoms.len(), 6);
+    assert_eq!(benzene.bonds.len(), 6);
+    assert_eq!(
+        benzene
+            .bonds
+            .iter()
+            .filter(|bond| bond.kind == BondKind::Aromatic)
+            .count(),
+        6
+    );
+    assert!(
+        benzene
+            .assumptions
+            .iter()
+            .any(|item| item.code == "smiles-aromatic-bonds-preserved")
+    );
+
+    let ammonium = parse_smiles("[NH4+]").expect("bracket atom");
+    assert_eq!(ammonium.atoms[0].atomic_number, 7);
+    assert_eq!(ammonium.atoms[0].formal_charge, 1);
+    assert_eq!(ammonium.atoms[0].implicit_hydrogens, 4);
+}
+
+#[test]
+fn independent_smiles_parser_preserves_components_isotopes_dative_and_stereo() {
+    let salt = parse_smiles("[13CH3-].[Na+]").expect("salt isotope SMILES");
+    assert_eq!(salt.components.len(), 2);
+    assert!(salt.atoms.iter().any(|atom| atom.isotope == Some(13)));
+    assert!(salt.atoms.iter().any(|atom| atom.formal_charge == -1));
+    assert!(salt.atoms.iter().any(|atom| atom.formal_charge == 1));
+
+    let complex = parse_smiles("N->[Fe+2]<-N").expect("dative SMILES");
+    assert_eq!(
+        complex
+            .bonds
+            .iter()
+            .filter(|bond| bond.kind == BondKind::Dative)
+            .count(),
+        2
+    );
+    assert!(complex.bonds.iter().all(|bond| {
+        bond.kind != BondKind::Dative
+            || bond
+                .dative_direction
+                .as_deref()
+                .is_some_and(|value| value.contains("->"))
+    }));
+
+    let alkene = parse_smiles("F/C=C/F").expect("E/Z SMILES");
+    assert!(alkene.stereo.iter().any(|item| {
+        matches!(
+            item,
+            StereoElementV1::DoubleBond {
+                relation: DoubleBondRelationV1::Opposite,
+                ..
+            }
+        )
+    }));
+
+    let chiral = parse_smiles("N[C@@H](C)C(=O)O").expect("tetrahedral SMILES");
+    assert!(chiral.stereo.iter().any(|item| {
+        matches!(
+            item,
+            StereoElementV1::Tetrahedral { references, .. }
+                if references.iter().any(|reference| *reference == StereoReferenceV1::ImplicitHydrogen)
+        )
+    }));
+}
+
+#[test]
+fn name_smiles_distinguishes_core_parse_success_from_naming_unsupported() {
+    let result = EnglishIupac2013Engine.name_smiles(&SmilesNamingRequest {
+        smiles: "c1ccccc1".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Systematic,
+    });
+    assert!(
+        matches!(result, Err(NamingFailure::Unsupported { .. })),
+        "aromatic SMILES should parse through the ChemSema core bridge, then fail only at naming coverage: {result:?}"
+    );
 }

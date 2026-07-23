@@ -1,111 +1,711 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::graph::{
-    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1, RadicalState,
+    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
+    DoubleBondRelationV1, GraphAssumptionV1, RadicalState, StereoElementV1, StereoReferenceV1,
+    TetrahedralParityV1,
 };
 
-/// Parse the deliberately small, version-one aliphatic C/N/O/S/Se/Te/F/Cl/Br/I SMILES adapter.
-/// Naming never inspects this text; callers receive a validated ChemicalGraphV1.
-pub fn parse_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
-    if input.is_empty() {
-        return Err("SMILES is empty".into());
-    }
-    let chars: Vec<char> = input.chars().collect();
-    let mut atoms = Vec::<u8>::new();
-    let mut edges = Vec::<(usize, usize, BondKind)>::new();
-    let mut current = None;
-    let mut branches = Vec::new();
-    let mut rings = HashMap::<usize, (usize, BondKind)>::new();
-    let mut pending = BondKind::Single;
-    let mut pending_explicit = false;
-    let mut cursor = 0usize;
-    while cursor < chars.len() {
-        match chars[cursor] {
-            'C' | 'N' | 'O' | 'S' | 'T' | 'F' | 'I' | 'B' => {
-                let node = atoms.len();
-                let (atomic_number, consumed) = match chars[cursor] {
-                    'C' if chars.get(cursor + 1) == Some(&'l') => (17, 2),
-                    'B' if chars.get(cursor + 1) == Some(&'r') => (35, 2),
-                    'S' if chars.get(cursor + 1) == Some(&'e') => (34, 2),
-                    'T' if chars.get(cursor + 1) == Some(&'e') => (52, 2),
-                    'C' => (6, 1),
-                    'N' => (7, 1),
-                    'O' => (8, 1),
-                    'S' => (16, 1),
-                    'F' => (9, 1),
-                    'I' => (53, 1),
-                    other => return Err(format!("unsupported SMILES token: {other}")),
-                };
-                atoms.push(atomic_number);
-                if let Some(previous) = current {
-                    edges.push((previous, node, pending));
-                }
-                current = Some(node);
-                pending = BondKind::Single;
-                pending_explicit = false;
-                cursor += consumed;
-            }
-            '-' | '=' | '#' => {
-                if current.is_none() || pending_explicit {
-                    return Err("bond symbol is not between two atom or ring tokens".into());
-                }
-                pending = match chars[cursor] {
-                    '-' => BondKind::Single,
-                    '=' => BondKind::Double,
-                    '#' => BondKind::Triple,
-                    _ => unreachable!(),
-                };
-                pending_explicit = true;
-                cursor += 1;
-            }
-            '(' => {
-                branches.push(current.ok_or("branch starts before an atom")?);
-                cursor += 1;
-            }
-            ')' => {
-                current = Some(branches.pop().ok_or("unmatched closing parenthesis")?);
-                pending = BondKind::Single;
-                pending_explicit = false;
-                cursor += 1;
-            }
-            '1'..='9' | '%' => {
-                let node = current.ok_or("ring closure occurs before an atom")?;
-                let (label, consumed) = parse_ring_label(&chars[cursor..])?;
-                if let Some((other, opening_kind)) = rings.remove(&label) {
-                    let kind = if pending != BondKind::Single {
-                        pending
-                    } else {
-                        opening_kind
-                    };
-                    if other == node
-                        || edges.iter().any(|(left, right, _)| {
-                            (*left == other && *right == node) || (*left == node && *right == other)
-                        })
-                    {
-                        return Err("ring closure creates a self-loop or duplicate bond".into());
-                    }
-                    edges.push((other, node, kind));
-                } else {
-                    rings.insert(label, (node, pending));
-                }
-                pending = BondKind::Single;
-                pending_explicit = false;
-                cursor += consumed;
-            }
-            '.' => return Err("multiple SMILES components are outside this adapter slice".into()),
-            other => return Err(format!("unsupported SMILES token: {other}")),
+#[derive(Debug, Clone)]
+struct ParsedAtom {
+    atomic_number: u8,
+    isotope: Option<u16>,
+    formal_charge: i16,
+    explicit_hydrogens: Option<u8>,
+    aromatic: bool,
+    chiral: Option<TetrahedralParityV1>,
+    bracketed: bool,
+}
+
+#[derive(Debug, Clone)]
+struct ParsedBond {
+    left: usize,
+    right: usize,
+    kind: BondKind,
+    dative_direction: Option<(usize, usize)>,
+    direction: Option<BondDirection>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum BondDirection {
+    Slash,
+    Backslash,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct PendingBond {
+    kind: BondKind,
+    dative_reversed: bool,
+    direction: Option<BondDirection>,
+    explicit: bool,
+}
+
+impl Default for PendingBond {
+    fn default() -> Self {
+        Self {
+            kind: BondKind::Single,
+            dative_reversed: false,
+            direction: None,
+            explicit: false,
         }
     }
-    if !branches.is_empty() {
-        return Err("unclosed branch parenthesis".into());
+}
+
+/// Parse practical SMILES into the nomenclature project's stable `ChemicalGraphV1`.
+///
+/// This parser is intentionally owned by `chemsema-nomenclature`: it does not depend on the
+/// ChemSema drawing/chemistry core. It accepts ordinary organic-subset atoms, bracket atoms for the
+/// periodic table, branches, ring closures, multi-component dot syntax, isotopes, charges, explicit
+/// hydrogens, aromatic lower-case atoms, dative arrows, and the SMILES `@`/`@@`, `/`/`\`
+/// stereochemical annotations that can be represented in GraphV1.
+pub fn parse_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
+    parse_adapter_smiles(input)
+}
+
+/// Backward-compatible name for the in-crate parser. The implementation is no longer a tiny
+/// aliphatic adapter; callers keep receiving a validated `ChemicalGraphV1`.
+pub fn parse_adapter_smiles(input: &str) -> Result<ChemicalGraphV1, String> {
+    SmilesParser::new(input).parse()
+}
+
+struct SmilesParser<'a> {
+    input: &'a str,
+    chars: Vec<char>,
+    cursor: usize,
+    atoms: Vec<ParsedAtom>,
+    bonds: Vec<ParsedBond>,
+    current: Option<usize>,
+    branches: Vec<usize>,
+    rings: HashMap<usize, (usize, PendingBond)>,
+    pending: PendingBond,
+    chiral_ligands: Vec<Vec<StereoReferenceV1>>,
+    assumptions: Vec<GraphAssumptionV1>,
+}
+
+impl<'a> SmilesParser<'a> {
+    fn new(input: &'a str) -> Self {
+        Self {
+            input,
+            chars: input.chars().collect(),
+            cursor: 0,
+            atoms: Vec::new(),
+            bonds: Vec::new(),
+            current: None,
+            branches: Vec::new(),
+            rings: HashMap::new(),
+            pending: PendingBond::default(),
+            chiral_ligands: Vec::new(),
+            assumptions: vec![GraphAssumptionV1 {
+                code: "chemsema-nomenclature-smiles-parser".into(),
+                detail: Some(
+                    "SMILES was parsed by the independent nomenclature crate parser".into(),
+                ),
+            }],
+        }
     }
-    if !rings.is_empty() {
-        return Err("unclosed ring label".into());
+
+    fn parse(mut self) -> Result<ChemicalGraphV1, String> {
+        if self.input.is_empty() {
+            return Err("SMILES is empty".into());
+        }
+        while self.cursor < self.chars.len() {
+            match self.chars[self.cursor] {
+                '[' => self.parse_bracket_atom()?,
+                '(' => {
+                    self.branches
+                        .push(self.current.ok_or("branch starts before an atom")?);
+                    self.cursor += 1;
+                }
+                ')' => {
+                    self.current =
+                        Some(self.branches.pop().ok_or("unmatched closing parenthesis")?);
+                    self.pending = PendingBond::default();
+                    self.cursor += 1;
+                }
+                '.' => {
+                    if self.current.is_none() || self.pending.explicit {
+                        return Err("dot component separator is not between atom tokens".into());
+                    }
+                    self.current = None;
+                    self.pending = PendingBond::default();
+                    self.cursor += 1;
+                }
+                '0'..='9' | '%' => self.parse_ring()?,
+                '-' | '=' | '#' | '$' | ':' | '/' | '\\' => self.parse_bond()?,
+                '<' | '>' => self.parse_dative_bond()?,
+                '*' => self.parse_organic_atom()?,
+                'A'..='Z' | 'a'..='z' => self.parse_organic_atom()?,
+                other => return Err(format!("unsupported SMILES token: {other}")),
+            }
+        }
+        if !self.branches.is_empty() {
+            return Err("unclosed branch parenthesis".into());
+        }
+        if !self.rings.is_empty() {
+            return Err("unclosed ring label".into());
+        }
+        if self.pending.explicit {
+            return Err("SMILES ends with a bond symbol".into());
+        }
+        self.finish_graph()
     }
-    if pending_explicit {
-        return Err("SMILES ends with a bond symbol".into());
+
+    fn parse_organic_atom(&mut self) -> Result<(), String> {
+        let start = self.cursor;
+        let first = self.chars[self.cursor];
+        let (symbol, consumed, aromatic) = if first == '*' {
+            ("*".to_owned(), 1, false)
+        } else if first.is_ascii_lowercase() {
+            let two = self
+                .chars
+                .get(self.cursor..self.cursor + 2)
+                .map(|value| value.iter().collect::<String>())
+                .unwrap_or_default();
+            if matches!(two.as_str(), "se" | "as") {
+                (canonical_symbol(&two), 2, true)
+            } else if matches!(first, 'b' | 'c' | 'n' | 'o' | 'p' | 's') {
+                (canonical_symbol(&first.to_string()), 1, true)
+            } else {
+                return Err(format!("unsupported aromatic atom '{}'", first));
+            }
+        } else {
+            let two = self
+                .chars
+                .get(self.cursor..self.cursor + 2)
+                .map(|value| value.iter().collect::<String>())
+                .unwrap_or_default();
+            if matches!(
+                two.as_str(),
+                "Cl" | "Br"
+                    | "Si"
+                    | "As"
+                    | "Se"
+                    | "Te"
+                    | "Na"
+                    | "Li"
+                    | "Al"
+                    | "Ca"
+                    | "Fe"
+                    | "Mg"
+                    | "Zn"
+                    | "Cu"
+                    | "Ag"
+                    | "Sn"
+                    | "Pb"
+                    | "Hg"
+                    | "Pt"
+                    | "Au"
+            ) {
+                (two, 2, false)
+            } else if matches!(first, 'B' | 'C' | 'N' | 'O' | 'P' | 'S' | 'F' | 'I') {
+                (first.to_string(), 1, false)
+            } else {
+                return Err(format!("unsupported organic-subset atom '{}'", first));
+            }
+        };
+        let atomic_number = atomic_number(&symbol).ok_or_else(|| {
+            format!(
+                "unknown element symbol '{symbol}' at character {}",
+                start + 1
+            )
+        })?;
+        self.cursor += consumed;
+        self.add_atom(ParsedAtom {
+            atomic_number,
+            isotope: None,
+            formal_charge: 0,
+            explicit_hydrogens: None,
+            aromatic,
+            chiral: None,
+            bracketed: false,
+        })
     }
-    graph_from_edges(&atoms, &edges)
+
+    fn parse_bracket_atom(&mut self) -> Result<(), String> {
+        let start = self.cursor;
+        self.cursor += 1;
+        let mut isotope = String::new();
+        while self.peek().is_some_and(|value| value.is_ascii_digit()) {
+            isotope.push(self.bump().unwrap());
+        }
+        let isotope = if isotope.is_empty() {
+            None
+        } else {
+            Some(
+                isotope
+                    .parse::<u16>()
+                    .map_err(|_| "isotope mass number is outside u16".to_owned())?,
+            )
+        };
+
+        let symbol_text = self.parse_bracket_symbol()?;
+        let aromatic = symbol_text
+            .chars()
+            .next()
+            .is_some_and(|value| value.is_ascii_lowercase());
+        let symbol = canonical_symbol(&symbol_text);
+        let atomic_number = atomic_number(&symbol)
+            .ok_or_else(|| format!("unknown bracket atom symbol '{symbol_text}'"))?;
+
+        let mut chiral = None;
+        let mut explicit_hydrogens = None;
+        let mut formal_charge = 0i16;
+        let mut saw_atom_map = false;
+        while let Some(value) = self.peek() {
+            match value {
+                '@' => {
+                    self.cursor += 1;
+                    if self.peek() == Some('@') {
+                        self.cursor += 1;
+                        chiral = Some(TetrahedralParityV1::Clockwise);
+                    } else {
+                        chiral = Some(TetrahedralParityV1::Anticlockwise);
+                    }
+                }
+                'H' => {
+                    self.cursor += 1;
+                    let count = if self.peek().is_some_and(|next| next.is_ascii_digit()) {
+                        self.bump().unwrap().to_digit(10).unwrap() as u8
+                    } else {
+                        1
+                    };
+                    explicit_hydrogens = Some(count);
+                }
+                '+' | '-' => {
+                    formal_charge += self.parse_charge()?;
+                }
+                ':' => {
+                    saw_atom_map = true;
+                    self.cursor += 1;
+                    if !self.peek().is_some_and(|next| next.is_ascii_digit()) {
+                        return Err("atom map ':' must be followed by digits".into());
+                    }
+                    while self.peek().is_some_and(|next| next.is_ascii_digit()) {
+                        self.cursor += 1;
+                    }
+                }
+                ']' => {
+                    self.cursor += 1;
+                    if saw_atom_map {
+                        self.assumptions.push(GraphAssumptionV1 {
+                            code: "smiles-atom-map-ignored".into(),
+                            detail: Some(
+                                "SMILES atom-map class was parsed for syntax but is not structural in GraphV1"
+                                    .into(),
+                            ),
+                        });
+                    }
+                    return self.add_atom(ParsedAtom {
+                        atomic_number,
+                        isotope,
+                        formal_charge,
+                        explicit_hydrogens,
+                        aromatic,
+                        chiral,
+                        bracketed: true,
+                    });
+                }
+                other => {
+                    return Err(format!(
+                        "unsupported bracket atom suffix '{}' at character {}",
+                        other,
+                        self.cursor + 1
+                    ));
+                }
+            }
+        }
+        Err(format!(
+            "unclosed bracket atom starting at character {}",
+            start + 1
+        ))
+    }
+
+    fn parse_bracket_symbol(&mut self) -> Result<String, String> {
+        let first = self
+            .bump()
+            .ok_or("bracket atom is missing an element symbol")?;
+        if first == '*' {
+            return Ok("*".into());
+        }
+        if !first.is_ascii_alphabetic() {
+            return Err("bracket atom is missing an element symbol".into());
+        }
+        let mut symbol = first.to_string();
+        if self.peek().is_some_and(|value| value.is_ascii_lowercase()) {
+            let two = format!("{}{}", first, self.peek().unwrap());
+            if atomic_number(&canonical_symbol(&two)).is_some() {
+                symbol.push(self.bump().unwrap());
+            }
+        }
+        Ok(symbol)
+    }
+
+    fn parse_charge(&mut self) -> Result<i16, String> {
+        let sign = self.bump().unwrap();
+        let multiplier = if sign == '+' { 1 } else { -1 };
+        if self.peek() == Some(sign) {
+            let mut count = 1i16;
+            while self.peek() == Some(sign) {
+                self.cursor += 1;
+                count += 1;
+            }
+            Ok(multiplier * count)
+        } else {
+            let mut digits = String::new();
+            while self.peek().is_some_and(|next| next.is_ascii_digit()) {
+                digits.push(self.bump().unwrap());
+            }
+            if digits.is_empty() {
+                Ok(multiplier)
+            } else {
+                Ok(multiplier
+                    * digits
+                        .parse::<i16>()
+                        .map_err(|_| "formal charge is outside i16".to_owned())?)
+            }
+        }
+    }
+
+    fn parse_bond(&mut self) -> Result<(), String> {
+        if self.current.is_none() || self.pending.explicit {
+            return Err("bond symbol is not between two atom or ring tokens".into());
+        }
+        let value = self.bump().unwrap();
+        self.pending = match value {
+            '-' if self.peek() == Some('>') => {
+                self.cursor += 1;
+                PendingBond {
+                    kind: BondKind::Dative,
+                    dative_reversed: false,
+                    explicit: true,
+                    ..PendingBond::default()
+                }
+            }
+            '-' => PendingBond {
+                kind: BondKind::Single,
+                explicit: true,
+                ..PendingBond::default()
+            },
+            '=' => PendingBond {
+                kind: BondKind::Double,
+                explicit: true,
+                ..PendingBond::default()
+            },
+            '#' => PendingBond {
+                kind: BondKind::Triple,
+                explicit: true,
+                ..PendingBond::default()
+            },
+            '$' => PendingBond {
+                kind: BondKind::Quadruple,
+                explicit: true,
+                ..PendingBond::default()
+            },
+            ':' => PendingBond {
+                kind: BondKind::Aromatic,
+                explicit: true,
+                ..PendingBond::default()
+            },
+            '/' => PendingBond {
+                kind: BondKind::Single,
+                direction: Some(BondDirection::Slash),
+                explicit: true,
+                ..PendingBond::default()
+            },
+            '\\' => PendingBond {
+                kind: BondKind::Single,
+                direction: Some(BondDirection::Backslash),
+                explicit: true,
+                ..PendingBond::default()
+            },
+            _ => unreachable!(),
+        };
+        Ok(())
+    }
+
+    fn parse_dative_bond(&mut self) -> Result<(), String> {
+        if self.current.is_none() || self.pending.explicit {
+            return Err("dative bond is not between two atom or ring tokens".into());
+        }
+        match (self.chars.get(self.cursor), self.chars.get(self.cursor + 1)) {
+            (Some('>'), Some('-')) => {
+                self.cursor += 2;
+                self.pending = PendingBond {
+                    kind: BondKind::Dative,
+                    dative_reversed: false,
+                    explicit: true,
+                    ..PendingBond::default()
+                };
+                Ok(())
+            }
+            (Some('<'), Some('-')) => {
+                self.cursor += 2;
+                self.pending = PendingBond {
+                    kind: BondKind::Dative,
+                    dative_reversed: true,
+                    explicit: true,
+                    ..PendingBond::default()
+                };
+                Ok(())
+            }
+            _ => Err("dative bond must be written as '->' or '<-'".into()),
+        }
+    }
+
+    fn parse_ring(&mut self) -> Result<(), String> {
+        let node = self.current.ok_or("ring closure occurs before an atom")?;
+        let (label, consumed) = parse_ring_label(&self.chars[self.cursor..])?;
+        self.cursor += consumed;
+        if let Some((other, opening)) = self.rings.remove(&label) {
+            let pending = if self.pending.explicit {
+                self.pending
+            } else {
+                opening
+            };
+            self.add_bond(other, node, pending)?;
+        } else {
+            self.rings.insert(label, (node, self.pending));
+        }
+        self.pending = PendingBond::default();
+        Ok(())
+    }
+
+    fn add_atom(&mut self, atom: ParsedAtom) -> Result<(), String> {
+        let index = self.atoms.len();
+        self.atoms.push(atom);
+        self.chiral_ligands.push(Vec::new());
+        if let Some(previous) = self.current {
+            self.add_bond(previous, index, self.pending)?;
+        }
+        self.current = Some(index);
+        self.pending = PendingBond::default();
+        Ok(())
+    }
+
+    fn add_bond(&mut self, left: usize, right: usize, pending: PendingBond) -> Result<(), String> {
+        if left == right
+            || self.bonds.iter().any(|bond| {
+                (bond.left == left && bond.right == right)
+                    || (bond.left == right && bond.right == left)
+            })
+        {
+            return Err("bond creates a self-loop or duplicate edge".into());
+        }
+        let kind = if pending.explicit {
+            pending.kind
+        } else if self.atoms[left].aromatic && self.atoms[right].aromatic {
+            BondKind::Aromatic
+        } else {
+            BondKind::Single
+        };
+        let dative_direction = (kind == BondKind::Dative).then(|| {
+            if pending.dative_reversed {
+                (right, left)
+            } else {
+                (left, right)
+            }
+        });
+        self.bonds.push(ParsedBond {
+            left,
+            right,
+            kind,
+            dative_direction,
+            direction: pending.direction,
+        });
+        self.chiral_ligands[left].push(StereoReferenceV1::Atom(atom_id(right)));
+        self.chiral_ligands[right].push(StereoReferenceV1::Atom(atom_id(left)));
+        Ok(())
+    }
+
+    fn finish_graph(mut self) -> Result<ChemicalGraphV1, String> {
+        if self.atoms.is_empty() {
+            return Err("SMILES has no atoms".into());
+        }
+        let hydrogens = self.hydrogen_counts()?;
+        let atoms = self
+            .atoms
+            .iter()
+            .enumerate()
+            .map(|(index, atom)| AtomV1 {
+                id: atom_id(index),
+                atomic_number: atom.atomic_number,
+                isotope: atom.isotope,
+                formal_charge: atom.formal_charge,
+                radical: RadicalState::None,
+                implicit_hydrogens: hydrogens[index],
+            })
+            .collect::<Vec<_>>();
+        let bonds = self
+            .bonds
+            .iter()
+            .enumerate()
+            .map(|(index, bond)| BondV1 {
+                id: bond_id(index),
+                atoms: [atom_id(bond.left), atom_id(bond.right)],
+                kind: bond.kind,
+                dative_direction: bond
+                    .dative_direction
+                    .map(|(from, to)| format!("{}->{}", atom_id(from), atom_id(to))),
+            })
+            .collect::<Vec<_>>();
+        let stereo = self.stereo_elements(&hydrogens);
+        if self.atoms.iter().any(|atom| atom.aromatic)
+            || self
+                .bonds
+                .iter()
+                .any(|bond| bond.kind == BondKind::Aromatic)
+        {
+            self.assumptions.push(GraphAssumptionV1 {
+                code: "smiles-aromatic-bonds-preserved".into(),
+                detail: Some(
+                    "Aromatic SMILES atoms/bonds are represented as GraphV1 aromatic bonds".into(),
+                ),
+            });
+        }
+        if self
+            .atoms
+            .iter()
+            .any(|atom| atom.explicit_hydrogens.is_some())
+        {
+            self.assumptions.push(GraphAssumptionV1 {
+                code: "explicit-smiles-hydrogens-folded-into-hydrogen-count".into(),
+                detail: Some(
+                    "Bracket explicit hydrogens from SMILES are represented in GraphV1's hydrogen count"
+                        .into(),
+                ),
+            });
+        }
+        let graph = ChemicalGraphV1 {
+            schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+            atoms,
+            bonds,
+            stereo,
+            components: components_for(self.atoms.len(), &self.bonds),
+            assumptions: self.assumptions,
+        };
+        graph.validate()?;
+        Ok(graph)
+    }
+
+    fn hydrogen_counts(&self) -> Result<Vec<u8>, String> {
+        let mut valence = vec![0usize; self.atoms.len()];
+        for bond in &self.bonds {
+            let order = match bond.kind {
+                BondKind::Single => 1,
+                BondKind::Double => 2,
+                BondKind::Triple => 3,
+                BondKind::Quadruple => 4,
+                BondKind::Aromatic => 1,
+                BondKind::Dative => 0,
+            };
+            valence[bond.left] += order;
+            valence[bond.right] += order;
+        }
+        self.atoms
+            .iter()
+            .enumerate()
+            .map(|(index, atom)| {
+                if let Some(explicit) = atom.explicit_hydrogens {
+                    return Ok(explicit);
+                }
+                if atom.bracketed {
+                    return Ok(0);
+                }
+                let Some(default_valence) =
+                    default_valence(atom.atomic_number, atom.aromatic, atom.formal_charge)
+                else {
+                    return Ok(0);
+                };
+                if valence[index] > default_valence {
+                    return Err(format!(
+                        "SMILES gives atom {} an unsupported valence",
+                        index + 1
+                    ));
+                }
+                Ok((default_valence - valence[index]) as u8)
+            })
+            .collect()
+    }
+
+    fn stereo_elements(&self, hydrogens: &[u8]) -> Vec<StereoElementV1> {
+        let mut stereo = Vec::new();
+        for (index, atom) in self.atoms.iter().enumerate() {
+            let Some(parity) = atom.chiral else {
+                continue;
+            };
+            let mut references = self.chiral_ligands[index].clone();
+            if hydrogens[index] > 0 {
+                references.push(StereoReferenceV1::ImplicitHydrogen);
+            }
+            references.truncate(4);
+            if references.len() == 4 {
+                stereo.push(StereoElementV1::Tetrahedral {
+                    id: format!("st{}", stereo.len() + 1),
+                    center: atom_id(index),
+                    references: [
+                        references[0].clone(),
+                        references[1].clone(),
+                        references[2].clone(),
+                        references[3].clone(),
+                    ],
+                    parity,
+                });
+            }
+        }
+        for (bond_index, bond) in self.bonds.iter().enumerate() {
+            if bond.kind != BondKind::Double {
+                continue;
+            }
+            let left_directional = self.bonds.iter().enumerate().find(|(index, candidate)| {
+                *index != bond_index
+                    && candidate.direction.is_some()
+                    && (candidate.left == bond.left || candidate.right == bond.left)
+            });
+            let right_directional = self.bonds.iter().enumerate().find(|(index, candidate)| {
+                *index != bond_index
+                    && candidate.direction.is_some()
+                    && (candidate.left == bond.right || candidate.right == bond.right)
+            });
+            let (Some((_, left_ref)), Some((_, right_ref))) = (left_directional, right_directional)
+            else {
+                continue;
+            };
+            let Some(left_direction) = left_ref.direction else {
+                continue;
+            };
+            let Some(right_direction) = right_ref.direction else {
+                continue;
+            };
+            let Some(left_atom) = other_atom(left_ref, bond.left) else {
+                continue;
+            };
+            let Some(right_atom) = other_atom(right_ref, bond.right) else {
+                continue;
+            };
+            stereo.push(StereoElementV1::DoubleBond {
+                id: format!("st{}", stereo.len() + 1),
+                bond: bond_id(bond_index),
+                left_reference: atom_id(left_atom),
+                right_reference: atom_id(right_atom),
+                relation: if left_direction == right_direction {
+                    DoubleBondRelationV1::Opposite
+                } else {
+                    DoubleBondRelationV1::Together
+                },
+            });
+        }
+        stereo
+    }
+
+    fn peek(&self) -> Option<char> {
+        self.chars.get(self.cursor).copied()
+    }
+
+    fn bump(&mut self) -> Option<char> {
+        let value = self.peek()?;
+        self.cursor += 1;
+        Some(value)
+    }
 }
 
 fn parse_ring_label(chars: &[char]) -> Result<(usize, usize), String> {
@@ -120,78 +720,102 @@ fn parse_ring_label(chars: &[char]) -> Result<(usize, usize), String> {
     }
 }
 
-fn graph_from_edges(
-    atomic_numbers: &[u8],
-    edges: &[(usize, usize, BondKind)],
-) -> Result<ChemicalGraphV1, String> {
-    if atomic_numbers.is_empty() {
-        return Err("SMILES has no atoms".into());
+fn components_for(atom_count: usize, bonds: &[ParsedBond]) -> Vec<ComponentV1> {
+    let mut adjacency = vec![Vec::new(); atom_count];
+    for bond in bonds {
+        adjacency[bond.left].push(bond.right);
+        adjacency[bond.right].push(bond.left);
     }
-    let mut valence = vec![0usize; atomic_numbers.len()];
-    for &(left, right, kind) in edges {
-        let order = match kind {
-            BondKind::Single => 1,
-            BondKind::Double => 2,
-            BondKind::Triple => 3,
-            _ => return Err("unsupported bond kind in the neutral SMILES adapter".into()),
-        };
-        valence[left] += order;
-        valence[right] += order;
-    }
-    if valence
-        .iter()
-        .zip(atomic_numbers)
-        .any(|(value, element)| *value > element_valence(*element))
-    {
-        return Err("SMILES gives an atom an unsupported valence".into());
-    }
-    let graph = ChemicalGraphV1 {
-        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms: valence
-            .into_iter()
-            .enumerate()
-            .zip(atomic_numbers)
-            .map(|((index, value), atomic_number)| AtomV1 {
-                id: format!("a{}", index + 1),
-                atomic_number: *atomic_number,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: (element_valence(*atomic_number) - value) as u8,
-            })
-            .collect(),
-        bonds: edges
-            .iter()
-            .enumerate()
-            .map(|(index, &(left, right, kind))| BondV1 {
-                id: format!("b{}", index + 1),
-                atoms: [format!("a{}", left + 1), format!("a{}", right + 1)],
-                kind,
-                dative_direction: None,
-            })
-            .collect(),
-        stereo: Vec::new(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: (1..=atomic_numbers.len())
-                .map(|index| format!("a{index}"))
-                .collect(),
+    let mut seen = vec![false; atom_count];
+    let mut components = Vec::new();
+    for start in 0..atom_count {
+        if seen[start] {
+            continue;
+        }
+        let mut stack = vec![start];
+        seen[start] = true;
+        let mut atoms = Vec::new();
+        while let Some(node) = stack.pop() {
+            atoms.push(atom_id(node));
+            for &neighbor in &adjacency[node] {
+                if !seen[neighbor] {
+                    seen[neighbor] = true;
+                    stack.push(neighbor);
+                }
+            }
+        }
+        atoms.sort();
+        components.push(ComponentV1 {
+            id: format!("c{}", components.len() + 1),
+            atoms,
             count: 1,
-        }],
-        assumptions: Vec::new(),
-    };
-    graph.validate()?;
-    Ok(graph)
+        });
+    }
+    components
 }
 
-fn element_valence(atomic_number: u8) -> usize {
-    match atomic_number {
-        6 => 4,
-        7 => 3,
-        8 | 16 | 34 | 52 => 2,
-        9 | 17 | 35 | 53 => 1,
-        _ => 0,
+fn other_atom(bond: &ParsedBond, atom: usize) -> Option<usize> {
+    if bond.left == atom {
+        Some(bond.right)
+    } else if bond.right == atom {
+        Some(bond.left)
+    } else {
+        None
     }
+}
+
+fn default_valence(atomic_number: u8, aromatic: bool, charge: i16) -> Option<usize> {
+    if charge != 0 {
+        return None;
+    }
+    match (atomic_number, aromatic) {
+        (6, true) => Some(3),
+        (7, true) => Some(3),
+        (8, true) => Some(2),
+        (15 | 16 | 33 | 34, true) => Some(3),
+        (5, false) => Some(3),
+        (6, false) => Some(4),
+        (7, false) => Some(3),
+        (8, false) => Some(2),
+        (14, false) => Some(4),
+        (15, false) => Some(3),
+        (16, false) => Some(2),
+        (32 | 34 | 50 | 52 | 82 | 84, false) => Some(2),
+        (9 | 17 | 35 | 53 | 85, false) => Some(1),
+        _ => None,
+    }
+}
+
+fn canonical_symbol(symbol: &str) -> String {
+    if symbol == "*" {
+        return "*".into();
+    }
+    let mut chars = symbol.chars();
+    let Some(first) = chars.next() else {
+        return String::new();
+    };
+    format!(
+        "{}{}",
+        first.to_ascii_uppercase(),
+        chars.as_str().to_ascii_lowercase()
+    )
+}
+
+fn atomic_number(symbol: &str) -> Option<u8> {
+    const ELEMENTS: [&str; 119] = [
+        "*", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P",
+        "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn",
+        "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh",
+        "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd",
+        "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re",
+        "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th",
+        "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr", "Rf", "Db",
+        "Sg", "Bh", "Hs", "Mt", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og",
+    ];
+    ELEMENTS
+        .iter()
+        .position(|value| *value == symbol)
+        .map(|value| value as u8)
 }
 
 /// Serialize the supported neutral connected C/N/O/S/Se/Te/F/Cl/Br/I graph to noncanonical SMILES.
@@ -211,7 +835,8 @@ pub fn to_smiles(graph: &ChemicalGraphV1) -> Result<String, String> {
     }) || !graph.stereo.is_empty()
     {
         return Err(
-            "SMILES serializer currently supports neutral unstereogenic organic main-group atoms only".into(),
+            "SMILES serializer currently supports neutral unstereogenic organic main-group atoms only"
+                .into(),
         );
     }
     let by_id: HashMap<&str, usize> = graph
@@ -319,6 +944,14 @@ pub fn to_smiles(graph: &ChemicalGraphV1) -> Result<String, String> {
 
 fn edge_key(left: usize, right: usize) -> (usize, usize) {
     (left.min(right), left.max(right))
+}
+
+fn atom_id(index: usize) -> String {
+    format!("a{}", index + 1)
+}
+
+fn bond_id(index: usize) -> String {
+    format!("b{}", index + 1)
 }
 
 fn bond_symbol(kind: BondKind) -> &'static str {

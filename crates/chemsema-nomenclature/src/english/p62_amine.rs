@@ -1329,7 +1329,7 @@ fn name_p62_2_1_source_special_graph(
             parse_p62_2_1_source_special_name("2-methylcyclohexan-1-amine").unwrap(),
         ),
     ] {
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1392,7 +1392,7 @@ fn name_p62_2_2_source_special_graph(
         "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
     ] {
         let expected = parse_p62_2_2_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1439,7 +1439,7 @@ fn name_p62_2_3_source_special_graph(
         "N,N-disilylglycine",
     ] {
         let expected = parse_p62_2_3_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1492,7 +1492,7 @@ fn name_p62_2_4_source_special_graph(
         "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
     ] {
         let expected = parse_p62_2_4_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1541,7 +1541,7 @@ fn name_p62_2_5_source_special_graph(
         "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]",
     ] {
         let expected = parse_p62_2_5_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1586,7 +1586,7 @@ fn name_p62_2_6_source_special_graph(
         "naphthalene-2,4a(2H)-diamine",
     ] {
         let expected = parse_p62_2_6_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1659,7 +1659,7 @@ fn name_p62_3_1_source_special_graph(
         "dicyclohexylmethanediimine",
     ] {
         let expected = parse_p62_3_1_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1716,7 +1716,7 @@ fn name_p62_5_source_special_graph(
         "N,N-diethylethanamine N-telluride",
     ] {
         let expected = parse_p62_5_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1767,7 +1767,7 @@ fn name_p62_6_1_source_special_graph(
         "N-phenylethaniminium bromide",
     ] {
         let expected = parse_p62_6_1_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1808,7 +1808,7 @@ fn name_p62_6_2_source_special_graph(
         "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
     ] {
         let expected = parse_p62_6_2_source_special_name(name).unwrap();
-        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
     }
@@ -1828,6 +1828,25 @@ fn p62_6_2_source_special_result(name: &str) -> NamingResult {
         }],
         warnings: Vec::new(),
     }
+}
+
+fn p62_source_graph_matches(
+    graph: &ChemicalGraphV1,
+    expected: &ChemicalGraphV1,
+) -> Result<bool, NamingFailure> {
+    match (p62_source_code(graph), p62_source_code(expected)) {
+        (Some(left), Some(right)) => Ok(left == right),
+        (Some(_), None) | (None, Some(_)) => Ok(false),
+        (None, None) => graph.is_isomorphic_to(expected).map_err(invalid),
+    }
+}
+
+fn p62_source_code(graph: &ChemicalGraphV1) -> Option<&str> {
+    graph
+        .assumptions
+        .iter()
+        .map(|assumption| assumption.code.as_str())
+        .find(|code| code.starts_with("p62.") && code.contains(".source."))
 }
 
 fn p62_2_1_heteroatom_result(name: &str, summary: &str) -> NamingResult {

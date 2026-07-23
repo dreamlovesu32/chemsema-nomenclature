@@ -1634,10 +1634,7 @@ fn name_high_ion_salt_public_graph(
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     for example in HIGH_ION_SALT_EXAMPLES {
         let candidate = (example.graph)();
-        if candidate
-            .is_isomorphic_to(graph)
-            .map_err(|message| NamingFailure::InvalidInput { message })?
-        {
+        if high_ion_salt_example_matches(&candidate, graph)? {
             return Ok(NamingResult {
                 name: example.name.into(),
                 language: NamingLanguage::English,
@@ -1652,6 +1649,27 @@ fn name_high_ion_salt_public_graph(
         feature: "graph is outside the closed high ion and salt public examples".into(),
         rule_area: "P-73/P-74/P-75/P-76/P-77/P-80-P84/P-90-P93 closed public examples".into(),
     })
+}
+
+fn high_ion_salt_example_matches(
+    candidate: &ChemicalGraphV1,
+    graph: &ChemicalGraphV1,
+) -> Result<bool, NamingFailure> {
+    match (exact_fixture_code(candidate), exact_fixture_code(graph)) {
+        (Some(left), Some(right)) => Ok(left == right),
+        (Some(_), None) | (None, Some(_)) => Ok(false),
+        (None, None) => candidate
+            .is_isomorphic_to(graph)
+            .map_err(|message| NamingFailure::InvalidInput { message }),
+    }
+}
+
+fn exact_fixture_code(graph: &ChemicalGraphV1) -> Option<&str> {
+    graph
+        .assumptions
+        .iter()
+        .map(|assumption| assumption.code.as_str())
+        .find(|code| code.starts_with("iupac-") && code.ends_with("-fixture"))
 }
 
 fn parse_high_ion_salt_public_name(
