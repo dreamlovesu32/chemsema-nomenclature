@@ -53,6 +53,60 @@ fn public_engine_accepts_oxygen_smiles() {
 }
 
 #[test]
+fn p_13_1_trace_requires_an_actual_substitutive_name_operation() {
+    let ethane = structure_to_name(
+        &parse_smiles("CC").unwrap(),
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(ethane.name, "ethane");
+    assert!(
+        !ethane
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-13.1"),
+        "a parent hydride alone must not be traced as a P-13.1 substitutive operation"
+    );
+
+    let ethene = structure_to_name(
+        &parse_smiles("C=C").unwrap(),
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(ethene.name, "ethene");
+    assert!(
+        !ethene
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-13.1"),
+        "an unsaturation ending alone must not be traced as P-13.1"
+    );
+
+    let ethanol = structure_to_name(
+        &parse_smiles("CCO").unwrap(),
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(ethanol.name, "ethanol");
+    assert!(
+        ethanol
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-13.1"),
+        "a characteristic suffix that replaces parent hydrogen must be traced to P-13.1"
+    );
+}
+
+#[test]
 fn public_roundtrip_cites_p_64_1_1_ketone_definition() {
     let graph = parse_smiles("CC(=O)CC").unwrap();
     let named = structure_to_name(

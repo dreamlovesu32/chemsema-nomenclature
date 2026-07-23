@@ -3347,10 +3347,6 @@ fn append_public_name_writing_decisions(
         );
     }
     push(
-        "P-13.1",
-        "constructed or parsed the public result through the supported substitutive-name pathway",
-    );
-    push(
         "P-15.1.7",
         "assembled the supported public name from parent, locant, prefix, unsaturation, and suffix components",
     );
@@ -3551,6 +3547,12 @@ fn append_public_name_writing_decisions(
         );
     }
     if has_suffix_component(name) {
+        if has_substitutive_prefix_or_characteristic_suffix(name) {
+            push(
+                "P-13.1",
+                "expressed replacement of parent hydrogens by an introduced atom or group through a supported prefix or characteristic suffix",
+            );
+        }
         push(
             "P-13.4.1",
             "used a suffix operation in the supported public English name",
@@ -3577,6 +3579,10 @@ fn append_public_name_writing_decisions(
         );
     }
     if contains_simple_prefix(name) || contains_citation_order_pair(name) {
+        push(
+            "P-13.1",
+            "expressed replacement of parent hydrogens by an introduced atom or group through a supported prefix or characteristic suffix",
+        );
         push(
             "P-15.1.5",
             "placed supported prefixes in citation order in the public English name",
@@ -3695,9 +3701,23 @@ fn has_suffix_component(name: &str) -> bool {
 }
 
 fn has_functional_parent_component(name: &str) -> bool {
-    ["ol", "one", "al", "oic acid", "amide", "nitrile"]
-        .iter()
-        .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
+    [
+        "ol",
+        "thiol",
+        "selenol",
+        "tellurol",
+        "one",
+        "al",
+        "oic acid",
+        "amide",
+        "nitrile",
+    ]
+    .iter()
+    .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
+}
+
+fn has_substitutive_prefix_or_characteristic_suffix(name: &str) -> bool {
+    contains_simple_prefix(name) || has_functional_parent_component(name)
 }
 
 fn has_ane_ene_yne_component(name: &str) -> bool {
