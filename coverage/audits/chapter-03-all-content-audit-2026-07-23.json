@@ -1,0 +1,482 @@
+{
+  "schema": "chemsema-nomenclature/all-content-audit/1",
+  "chapter": 3,
+  "first": null,
+  "generatedOn": "2026-07-23",
+  "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
+  "summary": {
+    "totalLeaves": 52,
+    "allContentComplete": 52,
+    "needsReview": 0
+  },
+  "records": [
+    {
+      "section": "P-30",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.1",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.2",
+      "title": "Acyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.3",
+      "title": "Monocyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.4",
+      "title": "Bi- and polycyclic von Baeyer parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.5",
+      "title": "Spiro compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.6",
+      "title": "Phane parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.1.7",
+      "title": "Ring assemblies of unsaturated components",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.1",
+      "title": "The prefixes ‘hydro/dehydro’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.2",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.1",
+      "title": "Modification of the degree of hydrogenation of monocyclic mancude compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.2",
+      "title": "Names of saturated heteromonocyclic compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.3.1",
+      "title": "Retained names of partially saturated polycyclic mancude compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.3.2",
+      "title": "Polycyclic mancude compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.3.3",
+      "title": "Spiro compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.3.4",
+      "title": "Phane compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.3.3.5",
+      "title": "Ring assemblies",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-31.2.4",
+      "title": "The prefix ‘dehydro’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.1.1",
+      "title": "Substituents derived from unsaturated acyclic compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.1.2",
+      "title": "Monocyclic substituent groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.1.3",
+      "title": "Substituent groups derived from parent hydrides having a fixed numbering",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.2.1",
+      "title": "For heteromonocyclic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.2.2",
+      "title": "For polycyclic mancude compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.2.3",
+      "title": "With added indicated hydrogen",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.3",
+      "title": "Retained Names for Substituent Groups Derived from Unsaturated Acyclic Parent Hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-32.4",
+      "title": "Retained Names for Substituent Groups Derived from Partially Saturated Polycyclic Parent Hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-33.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-33.1",
+      "title": "Definitions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-33.2.1",
+      "title": "Basic functional suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-33.2.2",
+      "title": "Derived preferred and preselected suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-33.3",
+      "title": "Cumulative Suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.1.1",
+      "title": "Organic functional parent compounds (arranged by characteristic group class)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.1.2",
+      "title": "Organic functional parent compounds (arranged alphabetically)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.1.3",
+      "title": "Organic functional parent compounds for general and specialized nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.1.4",
+      "title": "Inorganic functional parent compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.2.1",
+      "title": "Organic substituent groups (arranged by classes)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.2.2",
+      "title": "Organic substituent groups (arranged alphabetically)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.2.3",
+      "title": "Substituent group names derived from organic compounds used in general and specialized nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-34.2.4",
+      "title": "Preselected substituent group names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.1",
+      "title": "General Methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.2.1",
+      "title": "Retained traditional prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.2.2",
+      "title": "Substituents formed by subtracting one or more hydrogen atoms from mono and dinuclear parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.2.3",
+      "title": "Simple prefixes derived from functional parent compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.3.1",
+      "title": "Names of compound prefixes derived from suffixes or functional parent compounds by substitution",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.3.2",
+      "title": "Names of compound prefixes derived from suffixes or functional parent compounds by concatenation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.4.1",
+      "title": "Complex substituent prefixes by substitution",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.4.2",
+      "title": "Complex substituent prefixes by concatenation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-35.5.1",
+      "title": "Mixed substituent prefixes names using substitutive and additive operations",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    }
+  ]
+}
