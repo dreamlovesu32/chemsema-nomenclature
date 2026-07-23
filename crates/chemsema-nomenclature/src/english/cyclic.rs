@@ -24,6 +24,9 @@ struct RingCandidate {
 pub fn name_hydrocarbon(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     let indexed = IndexedGraph::from_chemical_graph(graph)
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(result) = name_aromatic_benzene_parent(graph, &indexed)? {
+        return Ok(result);
+    }
     validate_common_scope(graph, &indexed)?;
     let cycle_rank = graph.bonds.len() + 1 - graph.atoms.len();
     match cycle_rank {
@@ -35,6 +38,48 @@ pub fn name_hydrocarbon(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingF
             rule_area: "Blue Book P-23 polycyclic hydrocarbon nomenclature".into(),
         }),
     }
+}
+
+fn name_aromatic_benzene_parent(
+    original: &ChemicalGraphV1,
+    graph: &IndexedGraph,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    if original.components.len() != 1
+        || original.components[0].count != 1
+        || !original.stereo.is_empty()
+        || graph.atoms.len() != 6
+        || original.bonds.len() != 6
+        || !graph.is_connected()
+    {
+        return Ok(None);
+    }
+    for (index, atom) in graph.atoms.iter().enumerate() {
+        if atom.atomic_number != 6
+            || atom.isotope.is_some()
+            || atom.formal_charge != 0
+            || atom.radical != RadicalState::None
+            || atom.implicit_hydrogens != 1
+            || graph.adjacency[index].len() != 2
+            || !graph.adjacency[index].iter().all(|neighbor| {
+                matches!(graph.bond_kind(index, *neighbor), Some(BondKind::Aromatic))
+            })
+        {
+            return Ok(None);
+        }
+    }
+    Ok(Some(NamingResult {
+        name: "benzene".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Retained,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p-22.1.3.benzene-aromatic-smiles".into(),
+            source_section: "P-22.1.3".into(),
+            summary: "recognized an aromatic six-carbon monocycle as the retained benzene parent"
+                .into(),
+        }],
+        warnings: Vec::new(),
+    }))
 }
 
 fn validate_common_scope(

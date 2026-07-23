@@ -485,6 +485,10 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
         ));
     }
 
+    if let Some(result) = name_aromatic_benzene_polyol(graph)? {
+        return Ok(result);
+    }
+
     if let Some(result) = name_p63_1_hydroxy_special(graph)? {
         return Ok(result);
     }
@@ -615,6 +619,148 @@ pub fn name_oxygen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Nam
         });
     }
     Ok(result)
+}
+
+fn name_aromatic_benzene_polyol(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    let by_id = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| (atom.id.as_str(), index))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut adjacency = vec![Vec::<(usize, BondKind)>::new(); graph.atoms.len()];
+    for bond in &graph.bonds {
+        let left = by_id[bond.atoms[0].as_str()];
+        let right = by_id[bond.atoms[1].as_str()];
+        adjacency[left].push((right, bond.kind));
+        adjacency[right].push((left, bond.kind));
+    }
+
+    let carbons = graph
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .collect::<Vec<_>>();
+    if carbons.len() != 6 {
+        return Ok(None);
+    }
+    let carbon_set = carbons
+        .iter()
+        .copied()
+        .collect::<std::collections::HashSet<_>>();
+    let mut hydroxy_carbons = Vec::new();
+    for &carbon in &carbons {
+        let carbon_neighbors = adjacency[carbon]
+            .iter()
+            .filter_map(|(neighbor, kind)| {
+                (carbon_set.contains(neighbor) && *kind == BondKind::Aromatic).then_some(*neighbor)
+            })
+            .collect::<Vec<_>>();
+        if carbon_neighbors.len() != 2 {
+            return Ok(None);
+        }
+        for &(neighbor, kind) in &adjacency[carbon] {
+            if carbon_set.contains(&neighbor) {
+                continue;
+            }
+            let oxygen = &graph.atoms[neighbor];
+            if oxygen.atomic_number != 8
+                || kind != BondKind::Single
+                || oxygen.implicit_hydrogens != 1
+                || adjacency[neighbor].len() != 1
+            {
+                return Ok(None);
+            }
+            hydroxy_carbons.push(carbon);
+        }
+    }
+    if hydroxy_carbons.is_empty() || hydroxy_carbons.len() + carbons.len() != graph.atoms.len() {
+        return Ok(None);
+    }
+
+    let mut candidates = Vec::new();
+    for order in benzene_ring_numberings(&carbons) {
+        let positions = order
+            .iter()
+            .enumerate()
+            .map(|(index, node)| (*node, index + 1))
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut locants = hydroxy_carbons
+            .iter()
+            .map(|carbon| *positions.get(carbon).unwrap())
+            .collect::<Vec<_>>();
+        locants.sort_unstable();
+        candidates.push(locants);
+    }
+    candidates.sort();
+    let locants = &candidates[0];
+    let (name, kind) = match locants.as_slice() {
+        [1] => ("phenol".into(), NameKind::Retained),
+        _ => {
+            let multiplier = MULTIPLIERS
+                .get(locants.len())
+                .ok_or_else(|| unsupported("hydroxy multiplicity outside P-16.3", "P-16.3"))?;
+            let suffix_multiplier = multiplier.strip_suffix('a').unwrap_or(multiplier);
+            (
+                format!(
+                    "benzene-{}-{}ol",
+                    locants
+                        .iter()
+                        .map(usize::to_string)
+                        .collect::<Vec<_>>()
+                        .join(","),
+                    suffix_multiplier
+                ),
+                NameKind::Preferred,
+            )
+        }
+    };
+    Ok(Some(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p-22.benzene-aromatic-parent".into(),
+                source_section: "P-22".into(),
+                summary: "recognized the six-carbon aromatic ring as a benzene parent".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p-63.1.aromatic-polyol".into(),
+                source_section: "P-63.1".into(),
+                summary: "used hydroxy suffix nomenclature for supported phenol and benzene polyol graphs"
+                    .into(),
+            },
+        ],
+        warnings: vec![
+            "This route currently covers only one benzene ring bearing hydroxy substituents and no other substituents.".into(),
+        ],
+    }))
+}
+
+fn benzene_ring_numberings(carbons: &[usize]) -> Vec<Vec<usize>> {
+    let mut output = Vec::new();
+    for start in 0..carbons.len() {
+        for reverse in [false, true] {
+            output.push(
+                (0..carbons.len())
+                    .map(|offset| {
+                        let index = if reverse {
+                            (start + carbons.len() - offset) % carbons.len()
+                        } else {
+                            (start + offset) % carbons.len()
+                        };
+                        carbons[index]
+                    })
+                    .collect(),
+            );
+        }
+    }
+    output
 }
 
 pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, NamingFailure> {

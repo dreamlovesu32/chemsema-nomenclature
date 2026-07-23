@@ -194,23 +194,45 @@ fn name_smiles_distinguishes_core_parse_success_from_naming_unsupported() {
         matches!(result, Err(NamingFailure::Unsupported { .. })),
         "aromatic SMILES should parse through the ChemSema core bridge, then fail only at naming coverage: {result:?}"
     );
+
+    let retained = EnglishIupac2013Engine
+        .name_smiles(&SmilesNamingRequest {
+            smiles: "c1ccccc1".into(),
+            language: NamingLanguage::English,
+            kind: NameKind::Retained,
+        })
+        .expect("aromatic benzene retained naming");
+    assert_eq!(retained.name, "benzene");
+    assert_eq!(retained.kind, NameKind::Retained);
 }
 
 #[test]
-fn aromatic_oxygen_smiles_is_unsupported_naming_not_invalid_graph() {
+fn aromatic_benzene_polyol_smiles_names_from_graph() {
     let graph = parse_smiles("Oc1cc(O)c(O)c(O)c1").expect("aromatic phenol-like SMILES parses");
     assert!(graph.validate().is_ok());
-    let result = EnglishIupac2013Engine.name_graph(
-        &graph,
-        &chemsema_nomenclature::NamingOptions {
-            language: NamingLanguage::English,
-            kind: NameKind::Preferred,
-        },
-    );
-    assert!(
-        matches!(result, Err(NamingFailure::Unsupported { .. })),
-        "valid aromatic oxygen graph should be a naming-coverage gap, not invalid input: {result:?}"
-    );
+    let result = EnglishIupac2013Engine
+        .name_graph(
+            &graph,
+            &chemsema_nomenclature::NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .expect("benzene polyol naming");
+    assert_eq!(result.name, "benzene-1,2,3,5-tetrol");
+    assert_eq!(result.kind, NameKind::Preferred);
+
+    let phenol = EnglishIupac2013Engine
+        .name_graph(
+            &parse_smiles("Oc1ccccc1").expect("phenol SMILES parses"),
+            &chemsema_nomenclature::NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Retained,
+            },
+        )
+        .expect("phenol retained naming");
+    assert_eq!(phenol.name, "phenol");
+    assert_eq!(phenol.kind, NameKind::Retained);
 }
 
 #[test]
@@ -229,7 +251,8 @@ fn graph_classifier_and_route_audit_are_machine_readable() {
             .attempts
             .iter()
             .any(|attempt| attempt.route.contains("organic-primary")
-                && attempt.status == "unsupported"),
-        "audit should preserve route-level unsupported evidence: {audit:?}"
+                && attempt.status == "selected"
+                && attempt.selected_name.as_deref() == Some("benzene-1,2,3,5-tetrol")),
+        "audit should preserve route-level selection evidence: {audit:?}"
     );
 }
