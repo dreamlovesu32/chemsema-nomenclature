@@ -992,6 +992,7 @@ pub fn validate_balanced_enclosures(value: &str) -> Result<(), String> {
 }
 
 pub fn fusion_site_letter(value: char) -> Result<StyledToken, String> {
+    // P-16.6.1: fused-ring fusion-site descriptors use a single lower-case italic letter.
     if !value.is_ascii_lowercase() {
         return Err("P-16.6.1 fusion-site descriptors use lower-case italic letters".into());
     }
@@ -1016,6 +1017,8 @@ pub fn parse_fusion_site_letter(token: &StyledToken) -> Result<char, String> {
 }
 
 pub fn benzene_relative_descriptor(value: char, preferred: bool) -> Result<StyledToken, String> {
+    // P-16.6.1: o/m/p are historical relative descriptors for disubstituted benzene; keep them
+    // parseable outside PIN mode, but reject them for preferred IUPAC names.
     if !matches!(value, 'o' | 'm' | 'p') {
         return Err("benzene relative descriptor must be o, m, or p".into());
     }
@@ -1097,6 +1100,7 @@ pub fn parse_indicated_hydrogen(value: &StyledText) -> Result<Option<String>, St
 pub fn descriptor_style(term: &str) -> Result<TextStyle, String> {
     if matches!(
         term,
+        // P-16.6.4: the listed structural descriptors and stereodescriptors are italic tokens.
         "tert"
             | "E"
             | "Z"
@@ -1131,6 +1135,7 @@ pub fn descriptor_style(term: &str) -> Result<TextStyle, String> {
         Ok(TextStyle::Italic)
     } else if matches!(
         term,
+        // P-16.6.4: these listed terms are explicitly not italicized by this spelling layer.
         "iso" | "abeo" | "apo" | "cyclo" | "de" | "des" | "homo" | "nor" | "seco"
     ) {
         Ok(TextStyle::Roman)
