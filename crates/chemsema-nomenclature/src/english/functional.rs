@@ -1761,11 +1761,20 @@ fn validate_valence(
         let bond_valence: usize = adjacency[index]
             .iter()
             .map(|(_, kind)| match kind {
-                BondKind::Single => 1,
-                BondKind::Double => 2,
-                BondKind::Triple => 3,
-                _ => 99,
+                BondKind::Single => Ok(1),
+                BondKind::Double => Ok(2),
+                BondKind::Triple => Ok(3),
+                BondKind::Aromatic => Err(unsupported(
+                    "aromatic oxygen-functional graph outside current aliphatic P-63 to P-66 slice",
+                    "P-22/P-63 aromatic functional compounds",
+                )),
+                _ => Err(unsupported(
+                    "dative or higher-order oxygen-functional bond outside current slice",
+                    "P-63 to P-66",
+                )),
             })
+            .collect::<Result<Vec<_>, _>>()?
+            .into_iter()
             .sum();
         let expected = if atom.atomic_number == 6 { 4 } else { 2 };
         if bond_valence + usize::from(atom.implicit_hydrogens) != expected {

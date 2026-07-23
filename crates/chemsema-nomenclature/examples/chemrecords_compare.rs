@@ -29,6 +29,12 @@ enum Mode {
     CompareNames,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum KindMode {
+    Specific(NameKind),
+    AnyIupac,
+}
+
 #[derive(Debug, Serialize)]
 struct Counts {
     total_rows: u64,
@@ -47,6 +53,7 @@ struct Counts {
     max_atoms_for_batch_naming: Option<usize>,
     prefilter: &'static str,
     mode: &'static str,
+    name_kind: &'static str,
     stop_after_mismatches: Option<u64>,
 }
 
@@ -55,6 +62,7 @@ impl Counts {
         max_atoms: Option<usize>,
         prefilter: Prefilter,
         mode: Mode,
+        kind: KindMode,
         stop_after_mismatches: Option<u64>,
     ) -> Self {
         Self {
@@ -79,6 +87,12 @@ impl Counts {
             mode: match mode {
                 Mode::ParseOnly => "parse-only",
                 Mode::CompareNames => "compare-names",
+            },
+            name_kind: match kind {
+                KindMode::Specific(NameKind::Preferred) => "preferred",
+                KindMode::Specific(NameKind::Systematic) => "systematic",
+                KindMode::Specific(NameKind::Retained) => "retained",
+                KindMode::AnyIupac => "any-iupac",
             },
             stop_after_mismatches,
         }
@@ -106,6 +120,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut write_status = WriteStatus::Mismatch;
     let mut prefilter = Prefilter::None;
     let mut mode = Mode::CompareNames;
+    let mut kind = KindMode::AnyIupac;
     let mut stop_after_mismatches: Option<u64> = None;
     let mut progress_every: Option<u64> = None;
     while let Some(arg) = args.next() {
@@ -137,6 +152,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "generated" => WriteStatus::Generated,
                     "all" => WriteStatus::All,
                     value => return Err(format!("unknown --write-status value: {value}").into()),
+                };
+            }
+            "--kind" => {
+                kind = match args.next().ok_or("--kind requires a value")?.as_str() {
+                    "preferred" => KindMode::Specific(NameKind::Preferred),
+                    "systematic" => KindMode::Specific(NameKind::Systematic),
+                    "retained" => KindMode::Specific(NameKind::Retained),
+                    "any-iupac" => KindMode::AnyIupac,
+                    value => return Err(format!("unknown --kind value: {value}").into()),
                 };
             }
             "--stop-after-mismatches" => {
@@ -173,11 +197,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         None => None,
     };
 
-    let options = NamingOptions {
-        language: NamingLanguage::English,
-        kind: NameKind::Systematic,
-    };
-    let mut counts = Counts::new(max_atoms, prefilter, mode, stop_after_mismatches);
+    let mut counts = Counts::new(max_atoms, prefilter, mode, kind, stop_after_mismatches);
     let mut line = String::new();
     let mut reader = reader;
     while reader.read_line(&mut line)? != 0 {
@@ -280,7 +300,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             continue;
         }
 
-        match structure_to_name(&graph, &options) {
+        match structure_to_name_for_kind_mode(&graph, kind) {
             Ok(result) => {
                 counts.generated += 1;
                 if result.name == expected {
@@ -389,6 +409,48 @@ fn prefilter_rejection(
     match prefilter {
         Prefilter::None => None,
         Prefilter::CurrentFastSlice => current_fast_slice_rejection(graph, expected_name),
+    }
+}
+
+fn structure_to_name_for_kind_mode(
+    graph: &ChemicalGraphV1,
+    kind: KindMode,
+) -> Result<chemsema_nomenclature::NamingResult, NamingFailure> {
+    match kind {
+        KindMode::Specific(kind) => structure_to_name(
+            graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind,
+            },
+        ),
+        KindMode::AnyIupac => {
+            let mut first_failure = None;
+            for kind in [
+                NameKind::Preferred,
+                NameKind::Retained,
+                NameKind::Systematic,
+            ] {
+                match structure_to_name(
+                    graph,
+                    &NamingOptions {
+                        language: NamingLanguage::English,
+                        kind,
+                    },
+                ) {
+                    Ok(result) => return Ok(result),
+                    Err(error) => {
+                        if first_failure.is_none() {
+                            first_failure = Some(error);
+                        }
+                    }
+                }
+            }
+            Err(first_failure.unwrap_or_else(|| NamingFailure::Unsupported {
+                feature: "no IUPAC name kind attempted".into(),
+                rule_area: "ChemRecords comparison harness".into(),
+            }))
+        }
     }
 }
 

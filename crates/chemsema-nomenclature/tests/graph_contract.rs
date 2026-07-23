@@ -193,3 +193,20 @@ fn name_smiles_distinguishes_core_parse_success_from_naming_unsupported() {
         "aromatic SMILES should parse through the ChemSema core bridge, then fail only at naming coverage: {result:?}"
     );
 }
+
+#[test]
+fn aromatic_oxygen_smiles_is_unsupported_naming_not_invalid_graph() {
+    let graph = parse_smiles("Oc1cc(O)c(O)c(O)c1").expect("aromatic phenol-like SMILES parses");
+    assert!(graph.validate().is_ok());
+    let result = EnglishIupac2013Engine.name_graph(
+        &graph,
+        &chemsema_nomenclature::NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    );
+    assert!(
+        matches!(result, Err(NamingFailure::Unsupported { .. })),
+        "valid aromatic oxygen graph should be a naming-coverage gap, not invalid input: {result:?}"
+    );
+}
