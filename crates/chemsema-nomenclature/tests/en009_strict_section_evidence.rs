@@ -456,8 +456,11 @@ fn evidence_v2_p_14_5_3() {
 fn evidence_v2_p_14_5_4() {
     cite("P-14.5.4", &[78]);
     assert_verified("P-14.5.4");
-    assert_eq!(strip_multiplicative_prefix("dimethyl"), "methyl");
-    assert_eq!(strip_multiplicative_prefix("methyl"), "methyl");
+    let lower = simple_prefix_citation_key("methylbutyl", &[2]).unwrap();
+    let higher = simple_prefix_citation_key("methylbutyl", &[3]).unwrap();
+    assert!(compare_citation_keys(&lower, &higher).is_lt());
+    let with_multiplier = simple_prefix_citation_key("dimethylpentyl", &[2, 4]).unwrap();
+    assert_eq!(with_multiplier.roman, "methylpentyl");
     assert_public_graph_invariants();
 }
 
@@ -574,6 +577,24 @@ fn evidence_v2_p_15_1_2() {
         ParentStructureKind::FunctionalParentCompound,
         ParentStructureKind::FunctionalParentCompound
     ));
+    validate_functional_parent_modification(FunctionalParentModification::DetachablePrefix)
+        .unwrap();
+    validate_functional_parent_modification(FunctionalParentModification::CumulativeSuffix)
+        .unwrap();
+    assert!(
+        validate_functional_parent_modification(FunctionalParentModification::HydroOrDehydro)
+            .is_err()
+    );
+    assert!(
+        validate_functional_parent_modification(
+            FunctionalParentModification::UnsaturationEndingChange
+        )
+        .is_err()
+    );
+    assert!(
+        validate_functional_parent_modification(FunctionalParentModification::NondetachablePrefix)
+            .is_err()
+    );
     assert!(matches!(SuffixKind::Cumulative, SuffixKind::Cumulative));
     assert_public_graph_invariants();
 }
@@ -609,10 +630,11 @@ fn evidence_v2_p_15_1_5() {
     assert_eq!(
         order_prefix_layers(&[
             (PrefixLayer::Substituent, "methyl"),
-            (PrefixLayer::HydroDehydro, "hydro")
+            (PrefixLayer::HydroDehydro, "hydro"),
+            (PrefixLayer::Nondetachable, "cyclo")
         ])
         .unwrap(),
-        ["hydro", "methyl"]
+        ["methyl", "hydro", "cyclo"]
     );
     assert!(order_prefix_layers(&[(PrefixLayer::Substituent, "")]).is_err());
     assert_public_graph_invariants();

@@ -147,7 +147,7 @@ fn probe_general(section: &str) {
                 (PrefixLayer::HydroDehydro, "hydro")
             ])
             .unwrap(),
-            ["hydro", "methyl"]
+            ["methyl", "hydro"]
         ),
         "P-15.1.6" => validate_name_indicators(&["1"], &["di"], &[]).unwrap(),
         "P-15.1.8" => {

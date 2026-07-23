@@ -80,6 +80,24 @@ fn evidence_v2_p_15_1_7() {
         construct_substitutive_name("pentane", &[]).unwrap(),
         "pentane"
     );
+    let simple_prefix_order = construct_substitutive_name(
+        "naphthalene",
+        &[
+            SubstitutivePrefix {
+                locants: vec!["1,4".into()],
+                prefix: "dimethyl".into(),
+            },
+            SubstitutivePrefix {
+                locants: vec!["2,5,8".into()],
+                prefix: "trichloro".into(),
+            },
+        ],
+    )
+    .unwrap();
+    assert_eq!(
+        simple_prefix_order,
+        "2,5,8-trichloro-1,4-dimethylnaphthalene"
+    );
     assert!(construct_substitutive_name("", &[]).is_err());
     assert!(
         construct_substitutive_name(

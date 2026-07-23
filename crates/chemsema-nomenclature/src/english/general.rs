@@ -432,6 +432,9 @@ pub struct CitationKey {
 }
 
 pub fn compare_citation_keys(a: &CitationKey, b: &CitationKey) -> Ordering {
+    // P-14.5.3/P-14.5.4: compare Roman prefix letters first; only if they do not decide the
+    // citation order do italic/Greek letters and then the locant set at the first point of
+    // difference participate.
     a.roman
         .cmp(&b.roman)
         .then_with(|| a.italic.cmp(&b.italic))
@@ -440,12 +443,31 @@ pub fn compare_citation_keys(a: &CitationKey, b: &CitationKey) -> Ordering {
 }
 
 pub fn strip_multiplicative_prefix(value: &str) -> &str {
+    // P-14.5.1: for simple prefixes, multiplicative prefixes are inserted after the alphabetical
+    // order has been established and therefore do not change that order.
     [
         "mono", "di", "tri", "tetra", "penta", "hexa", "hepta", "octa", "nona",
     ]
     .into_iter()
     .find_map(|prefix| value.strip_prefix(prefix))
     .unwrap_or(value)
+}
+
+pub fn simple_prefix_citation_key(prefix: &str, locants: &[usize]) -> Result<CitationKey, String> {
+    // P-14.5.1/P-14.5.4: simple-prefix order ignores an initial multiplicative prefix, then uses
+    // the lowest locants only when two prefixes consist of identical Roman letters.
+    let roman = strip_multiplicative_prefix(prefix).trim();
+    if roman.is_empty() || locants.contains(&0) {
+        return Err("P-14.5 simple prefix citation requires a name and positive locants".into());
+    }
+    let mut primary_locants = locants.to_vec();
+    primary_locants.sort_unstable();
+    Ok(CitationKey {
+        roman: roman.to_ascii_lowercase(),
+        italic: String::new(),
+        greek: String::new(),
+        primary_locants,
+    })
 }
 
 /// P-14.5.2: order a substituent prefix by the first letter of its complete prefix name.
@@ -471,6 +493,26 @@ pub fn complete_substituent_prefix_key(prefix: &str) -> Result<String, String> {
 
 pub fn compare_complete_substituent_prefix_names(a: &str, b: &str) -> Result<Ordering, String> {
     Ok(complete_substituent_prefix_key(a)?.cmp(&complete_substituent_prefix_key(b)?))
+}
+
+fn substitutive_prefix_order_key(prefix: &str) -> Result<String, String> {
+    let value = prefix.trim();
+    if value.starts_with('(') {
+        // P-14.5.2: compound substituent prefixes are alphabetized by the complete substituent name
+        // inside the enclosing marks; do not strip a leading di-/tri- from that complete name.
+        complete_substituent_prefix_key(value)
+    } else {
+        // P-14.5.1: simple prefixes ignore an inserted multiplicative prefix for citation order.
+        let stripped = strip_multiplicative_prefix(value);
+        if stripped.is_empty() {
+            return Err("P-14.5.1 simple prefix cannot be empty".into());
+        }
+        Ok(stripped
+            .chars()
+            .filter(|character| character.is_alphanumeric())
+            .flat_map(char::to_lowercase)
+            .collect())
+    }
 }
 
 pub fn compare_nonalphanumeric(a: char, b: char) -> Ordering {
@@ -562,6 +604,39 @@ pub enum ParentStructureKind {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FunctionalParentModification {
+    DetachablePrefix,
+    CumulativeSuffix,
+    HydroOrDehydro,
+    UnsaturationEndingChange,
+    NondetachablePrefix,
+}
+
+pub fn validate_functional_parent_modification(
+    modification: FunctionalParentModification,
+) -> Result<(), String> {
+    // P-15.1.2: functional parent compounds may be modified by detachable prefixes and cumulative
+    // suffixes, but not by hydro/dehydro, ane->ene/yne ending changes, or nondetachable prefixes
+    // that would create a different parent structure.
+    match modification {
+        FunctionalParentModification::DetachablePrefix
+        | FunctionalParentModification::CumulativeSuffix => Ok(()),
+        FunctionalParentModification::HydroOrDehydro => Err(
+            "P-15.1.2 functional parent compounds cannot be modified by hydro/dehydro prefixes"
+                .into(),
+        ),
+        FunctionalParentModification::UnsaturationEndingChange => Err(
+            "P-15.1.2 functional parent compounds cannot be modified by ane/ene/yne ending changes"
+                .into(),
+        ),
+        FunctionalParentModification::NondetachablePrefix => Err(
+            "P-15.1.2 functional parent compounds cannot be modified by nondetachable prefixes"
+                .into(),
+        ),
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SuffixKind {
     Functional,
     Cumulative,
@@ -592,11 +667,20 @@ pub enum PrefixLayer {
 }
 
 pub fn order_prefix_layers(prefixes: &[(PrefixLayer, &str)]) -> Result<Vec<String>, String> {
+    // P-15.1.5: rendered names put detachable alphabetizable prefixes before hydro/dehydro
+    // prefixes, and put those before nondetachable prefixes that are attached nearest the parent.
+    fn render_rank(layer: PrefixLayer) -> u8 {
+        match layer {
+            PrefixLayer::Substituent => 0,
+            PrefixLayer::HydroDehydro | PrefixLayer::Subtractive => 1,
+            PrefixLayer::Nondetachable | PrefixLayer::SkeletalReplacement => 2,
+        }
+    }
     if prefixes.iter().any(|(_, prefix)| prefix.is_empty()) {
         return Err("P-15.1.5 prefixes must be nonempty".into());
     }
     let mut prefixes = prefixes.to_vec();
-    prefixes.sort_by_key(|(layer, _)| *layer);
+    prefixes.sort_by_key(|(layer, _)| render_rank(*layer));
     Ok(prefixes
         .into_iter()
         .map(|(_, prefix)| prefix.into())
@@ -640,8 +724,16 @@ pub fn construct_substitutive_name(
         }
     }
     prefixes.sort_by(|a, b| {
-        compare_complete_substituent_prefix_names(&a.prefix, &b.prefix)
-            .unwrap_or(Ordering::Equal)
+        // P-15.1.7.1.5 applies the P-14.5 citation order while assembling substitutive names:
+        // simple prefixes use P-14.5.1, compound substituent prefixes use P-14.5.2, and locants
+        // decide ties under P-14.5.4.
+        substitutive_prefix_order_key(&a.prefix)
+            .unwrap_or_default()
+            .cmp(&substitutive_prefix_order_key(&b.prefix).unwrap_or_default())
+            .then_with(|| {
+                compare_complete_substituent_prefix_names(&a.prefix, &b.prefix)
+                    .unwrap_or(Ordering::Equal)
+            })
             .then_with(|| a.locants.cmp(&b.locants))
             .then_with(|| a.prefix.cmp(&b.prefix))
     });
@@ -1194,7 +1286,7 @@ mod tests {
                 (PrefixLayer::HydroDehydro, "hydro")
             ])
             .unwrap(),
-            ["hydro", "methyl"]
+            ["methyl", "hydro"]
         );
         validate_name_indicators(&["1"], &["di"], &[("R", TextStyle::Italic)]).unwrap();
         validate_retained_substitution(RetainedParentSubstitutability::CarbonOnly, false, false)
