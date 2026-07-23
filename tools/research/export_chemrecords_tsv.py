@@ -17,8 +17,18 @@ from pathlib import Path
 from typing import TextIO
 
 
+def default_chemrecords_root() -> Path:
+    for candidate in (
+        Path("/mnt/d/Projects/chemrecords"),
+        Path("/home/jiajun/chemrecords"),
+    ):
+        if candidate.exists():
+            return candidate
+    return Path("/mnt/d/Projects/chemrecords")
+
+
 def load_chemrecords():
-    root = Path(os.environ.get("CHEMRECORDS_ROOT", "/home/jiajun/chemrecords"))
+    root = Path(os.environ.get("CHEMRECORDS_ROOT", default_chemrecords_root()))
     sys.path.insert(0, str(root))
     os.chdir(root)
     from sqlalchemy import text

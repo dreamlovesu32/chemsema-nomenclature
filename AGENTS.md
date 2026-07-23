@@ -538,12 +538,18 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   examples, prose, tables, images, OCR output, or an answer collection from a copyrighted source.
 - Generated cases must be reproducible from a versioned Rust generator. Do not hand-edit generated
   JSONL files; regenerate them and update their manifest hash.
-- Large external corpora stay in ignored `datasets/cache/`. Commit only their official source,
-  version, license, retrieval time, byte length, record count, SHA-256, and deterministic sample ids.
-- ChemRecords stays in WSL as a read-only sample mine. Do not vendor or require the full database in
-  the Windows repository. Use `tools/research/export_chemrecords_fixtures.py` to export small
-  `comparison-only` samples under `cases/external/chemrecords/`; these samples may discover test
-  ideas but must not become gold expected names without independent rule review.
+- Large external corpora stay in dedicated sibling data projects or ignored cache directories.
+  Commit only their official source, version/license notes, retrieval time, byte length, record
+  count, SHA-256, and deterministic sample ids.
+- ChemRecords is the preferred real-structure stress corpus for naming coverage. The canonical
+  local project is the sibling Windows project `D:\Projects\chemrecords` (visible to WSL as
+  `/mnt/d/Projects/chemrecords`), with `/home/jiajun/chemrecords` treated only as a legacy upstream
+  fallback. Do not vendor the full ChemRecords database into `chemsema-nomenclature`; consume it
+  through `tools/research/query_chemrecords.py`, `tools/research/export_chemrecords_tsv.py`, or
+  checked-in `comparison-only` samples under `cases/external/chemrecords/`.
+- ChemRecords names are never normative by themselves. They may discover examples and regressions,
+  but a test may become `gold-name` only after the relevant rule section has been independently
+  reviewed and the expected name is justified from the rule database.
 - `gold-name`, `gold-status`, `invariant-only`, and `comparison-only` are distinct assertions. Tests
   must not silently strengthen one category into another.
 - Run `cargo run -p chemsema-casegen -- validate` before committing case changes. When the external
