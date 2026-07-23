@@ -66,6 +66,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `python tools/research/audit_all_content_completion.py --chapter 8 --strict`, plus the cited
   seventh-/eighth-chapter Rust evidence tests that activate the concrete implementation symbols for
   functional derivatives, radicals, ions, zwitterions, and isotope nomenclature rules.
+- Chapter P-9 is 83/83 all-content-complete as of
+  `coverage/audits/chapter-09-all-content-audit-2026-07-23.json`. Its gate is
+  `python tools/research/audit_all_content_completion.py --chapter 9 --strict`, plus the cited
+  ninth-chapter Rust evidence tests that activate the concrete implementation symbols for
+  stereochemical scope, descriptor placement/omission, CIP sequence-rule, specialized descriptor,
+  and conformation rules.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`
@@ -81,10 +87,10 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   regression evidence, but fixture-anchor ledgers do not replace all-content completion.
 - Chapter P-8 also has 37/37 evidence-v2 mappings after the en-061 isotope batch. The
   historical strict-attempt file remains an audit artifact and does not itself count for evidence-v2.
-- Chapter P-9 has 83/83 evidence-v2 mappings and L5/L6/L7 = 83/83 in the P-9 chapter audit.
-  The historical evidence batches are en-062 through en-073. This must not be inflated into a claim
-  that ChemSema has fully implemented every P-9 source rule or a fully general production
-  stereochemistry engine for arbitrary organic molecules beyond the bounded public APIs.
+- Chapter P-9 also has 83/83 evidence-v2 mappings and L5/L6/L7 = 83/83 in the P-9 chapter audit.
+  The historical evidence batches are en-062 through en-073. Even after all-content completion, do
+  not inflate this into a claim that ChemSema is a fully general production stereochemistry engine
+  for arbitrary organic molecules beyond the bounded public APIs and recorded section semantics.
 - Chapter P-10 has 127/127 evidence-v2 mappings via
   `coverage/evidence/en-109-strict-tenth-chapter-p100-p107-biochemical-127.json`. The implementation
   is a typed P-10 biochemical/natural-product semantic representative layer wired through the public
