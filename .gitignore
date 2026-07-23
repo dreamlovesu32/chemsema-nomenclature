@@ -3,6 +3,8 @@
 /datasets/cache/
 /cases/external/cache/
 /research/raw/
+/external-corpora/
+/reports/
 *.log
 *.tmp
 __pycache__/
