@@ -57,14 +57,28 @@ pub enum Enclosure {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EnclosureContext {
+    // P-16.5.1.1: compound/complex prefixes are separated with parentheses.
     CompoundOrComplexPrefix,
+    // P-16.5.1.1: components following bis/tris-style multiplication are parenthesized.
     MultipliedByBisTris,
+    // P-16.5.1.1: multiplied parents/prefixes can be parenthesized even after basic multipliers
+    // when the component must remain a unit.
     MultipliedParentOrPrefix,
+    // P-16.5.1.2: parentheses separate locant domains that refer to different structural elements.
     SeparateLocantDomains,
+    // P-16.5.1.3.1: second and later substituents on mononuclear parent hydrides are enclosed
+    // unless the first substituent already needs enclosure for its own syntax.
     LaterParentHydrideSubstituent,
+    // P-16.5.1.3.2: simple substituents at a unique substitutable position omit locants, while
+    // later simple substituents still use parentheses.
     UniquelySubstitutableParent,
+    // P-16.5.1.4: a prefix containing a parent hydride name is enclosed so a substitutive name does
+    // not appear to contain two parents.
     ParentHydrideBearingPrefix,
+    // P-16.5.1.5: in amine parent names with several different hydrocarbyl substituents, simple
+    // substituent prefixes adjacent to amine are parenthesized.
     MultiSubstituentAmine,
+    // P-16.5.1.6: parentheses isolate secondary locants in compound-locant contexts.
     CompoundLocant,
     AddedHydrogenStereoOrIsotope,
     FunctionalReplacementClarifier,
@@ -841,18 +855,27 @@ pub fn validate_numerical_term(term: &str, iupac_name: bool) -> Result<(), Strin
 
 pub fn enclosure_for(context: EnclosureContext) -> Enclosure {
     match context {
+        // P-16.5.2: square brackets belong to fused-ring fusion-site descriptors, von Baeyer/spiro
+        // bridge or component locants, ring-assembly names before suffixes, annulene/fullerene
+        // sizes, bracketed isotope descriptors, formula repeat counts, and prefix components that
+        // already contain parentheses.
         EnclosureContext::FusionBridgeSpiroOrRingAssembly
         | EnclosureContext::ComponentStructuralLocants
         | EnclosureContext::AnnuleneOrFullereneSize
         | EnclosureContext::PrefixContainingParentheses
         | EnclosureContext::IsotopeDescriptor
         | EnclosureContext::FormulaRepeatCount => Enclosure::Square,
+        // P-16.5.3: when a substituent prefix already contains both square brackets and
+        // parentheses, the next enclosing level is curly braces.
         EnclosureContext::PrefixContainingSquareAndRound => Enclosure::Curly,
+        // P-16.5.1: the remaining enumerated contexts use round parentheses.
         _ => Enclosure::Round,
     }
 }
 
 pub fn nesting_enclosure(depth_from_inner: usize) -> Enclosure {
+    // P-16.5.4: nested enclosing marks cycle outward from parentheses to square brackets to braces
+    // and then repeat.
     match depth_from_inner % 3 {
         0 => Enclosure::Round,
         1 => Enclosure::Square,
@@ -861,6 +884,8 @@ pub fn nesting_enclosure(depth_from_inner: usize) -> Enclosure {
 }
 
 pub fn counts_for_nesting(role: NestingMarkRole) -> bool {
+    // P-16.5.4.1: integral parent-structure marks and added indicated hydrogen marks do not advance
+    // the nesting level; semantic marks such as stereo or isotope marks do.
     !matches!(
         role,
         NestingMarkRole::AddedIndicatedHydrogen

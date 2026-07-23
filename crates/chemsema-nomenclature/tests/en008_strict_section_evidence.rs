@@ -406,6 +406,33 @@ fn evidence_v2_p_16_4_3() {
 }
 
 #[test]
+fn evidence_v2_p_16_5_1() {
+    // Blue Book 2013 V3 PDF pages 125-128, P-16.5.1.
+    assert_verified("P-16.5.1");
+    let contexts = [
+        EnclosureContext::CompoundOrComplexPrefix,
+        EnclosureContext::MultipliedByBisTris,
+        EnclosureContext::MultipliedParentOrPrefix,
+        EnclosureContext::SeparateLocantDomains,
+        EnclosureContext::LaterParentHydrideSubstituent,
+        EnclosureContext::UniquelySubstitutableParent,
+        EnclosureContext::ParentHydrideBearingPrefix,
+        EnclosureContext::MultiSubstituentAmine,
+        EnclosureContext::CompoundLocant,
+    ];
+    for context in contexts {
+        assert_eq!(enclosure_for(context), Enclosure::Round);
+        let value = enclose("naphthalen-2-yl", enclosure_for(context)).unwrap();
+        assert_eq!(
+            parse_enclosed(&value, Enclosure::Round).unwrap(),
+            "naphthalen-2-yl"
+        );
+    }
+    assert!(parse_enclosed("[naphthalen-2-yl]", Enclosure::Round).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
 fn evidence_v2_p_16_5_2() {
     // Blue Book 2013 V3 PDF pages 129-130, P-16.5.2, all six square-bracket domains.
     assert_verified("P-16.5.2");
