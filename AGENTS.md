@@ -32,53 +32,46 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   connectivity, the API performs the corresponding `ChemicalGraphV1` merge, replacement, insertion,
   deletion, bond-order, or implicit-hydrogen operation. These are independent rule-family entries;
   the unified `name_organic` dispatcher must still return `unsupported` outside its documented slice.
-- Current strict English evidence-v2 progress is 1098/1098 (100.000%) after Chapter P-10 and the
-  three appendix leaves were promoted through evidence-v2. `chemsema-casegen validate-coverage`
-  is the authority for this count.
-- Chapter P-1 is 106/106 evidence-v2 complete and 106/106 strict-depth audited as of
-  `coverage/audits/chapter-01-evidence-depth-audit-2026-07-23.json`. The strict-depth gate is
-  `python tools/research/audit_chapter_evidence_depth.py --chapter 1 --strict`; it verifies that
-  every first-chapter leaf has source PDF pages, positive/negative/boundary cases, cited
-  implementations, public entry points, a test that exercises the cited implementation, a verified
-  rule-database registration assertion, and public graph/name invariant activation.
-- Chapter P-2 is 177/177 evidence-v2 complete and 177/177 strict-depth audited as of
-  `coverage/audits/chapter-02-evidence-depth-audit-2026-07-23.json`. The strict-depth gate is
-  `python tools/research/audit_chapter_evidence_depth.py --chapter 2 --strict`; second-chapter
-  leaves may satisfy the graph/name invariant through either top-level public
-  `structure_to_name`/`name_to_structure` closure or a section-specific typed public API that
-  roundtrips render/parse plus graph construction, graph inference, graph merge, or isomorphism.
+- Current English evidence-v2 mapping progress is 1098/1098 (100.000%) after Chapter P-10 and the
+  three appendix leaves were mapped through evidence-v2. `chemsema-casegen validate-coverage`
+  is the authority for this mapping count. Evidence-v2 is not a chapter-completion standard.
+- Chapter P-1 and Chapter P-2 have historical evidence-v2 activation records, but they are not
+  all-content-complete until `python tools/research/audit_all_content_completion.py --chapter 1
+  --strict` and `python tools/research/audit_all_content_completion.py --chapter 2 --strict` pass.
+  Do not describe either chapter as fully implemented before those all-content gates pass.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`
   is the authority for this gate and must fail on any non-strict rule-doc status.
-- Chapter P-6 is 266/266 strict evidence-v2 complete. Its accepted completion evidence includes the
+- Chapter P-6 has 266/266 evidence-v2 mappings. Its historical activation evidence includes the
   P-63 chalcogen batches, P-61/P-62 focused batches, and
   `coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json`.
-- The current maturity report may still distinguish L5/L6/L7 public-roundtrip fixture maturity from
-  evidence-v2 strict completion. Report this distinction whenever discussing whether a chapter is
-  production-general: evidence-v2 and full arbitrary-molecule maturity are different ledgers.
-- Chapter P-7 is 87/87 strict evidence-v2 complete. Existing public fixture anchors remain useful
-  regression evidence, but fixture-anchor ledgers do not replace evidence-v2.
-- Chapter P-8 is 37/37 strict evidence-v2 complete after the en-061 isotope completion batch. The
+- The current maturity report may still distinguish public-roundtrip fixture maturity from
+  historical evidence-v2 mapping. Report this distinction whenever discussing whether a chapter is
+  production-general: fixture anchors, evidence-v2 mapping, and all-content completion are different
+  ledgers.
+- Chapter P-7 has 87/87 evidence-v2 mappings. Existing public fixture anchors remain useful
+  regression evidence, but fixture-anchor ledgers do not replace all-content completion.
+- Chapter P-8 has 37/37 evidence-v2 mappings after the en-061 isotope batch. The
   historical strict-attempt file remains an audit artifact and does not itself count for evidence-v2.
-- Chapter P-9 is 83/83 strict evidence-v2 complete and L5/L6/L7 = 83/83 in the P-9 chapter audit.
-  The accepted evidence batches are en-062 through en-073. This means the frozen P-9 leaf ledger is
-  strict-complete; it still must not be inflated into a claim that ChemSema has a fully general
-  production stereochemistry engine for arbitrary organic molecules beyond the bounded public APIs.
-- Chapter P-10 is 127/127 strict evidence-v2 complete via
+- Chapter P-9 has 83/83 evidence-v2 mappings and L5/L6/L7 = 83/83 in the P-9 chapter audit.
+  The historical evidence batches are en-062 through en-073. This must not be inflated into a claim
+  that ChemSema has fully implemented every P-9 source rule or a fully general production
+  stereochemistry engine for arbitrary organic molecules beyond the bounded public APIs.
+- Chapter P-10 has 127/127 evidence-v2 mappings via
   `coverage/evidence/en-109-strict-tenth-chapter-p100-p107-biochemical-127.json`. The implementation
   is a typed P-10 biochemical/natural-product semantic representative layer wired through the public
   graph/name APIs, with one unique evidence test per leaf. Do not overclaim this as full arbitrary
   natural-product graph expansion; future work may replace representatives with richer parent,
   residue, sugar-linkage, nucleotide, and lipid graph semantics while preserving these section gates.
-- The three appendix leaves A-1/A-2/A-3 are 3/3 strict evidence-v2 complete via
+- The three appendix leaves A-1/A-2/A-3 have 3/3 evidence-v2 mappings via
   `coverage/evidence/en-110-strict-appendices-reference-data-3.json`. They are represented as typed
   appendix reference-data semantics with public graph/name activation. Raw table archival alone still
   does not count unless it is connected to consuming API tests.
 - The global anti-overclaim ledger is `coverage/chapter-plans/en-whole-book-gap-audit.json`.
   It must show `unaccountedAfterThisAudit: []` before claiming that every Blue Book leaf has at
-  least a completion or gap record. It does not change strict implementation progress, which still
-  comes only from evidence-v2.
+  least an inventory or gap record. It does not change all-content implementation progress, which
+  comes only from the all-content completion gate.
 - The en-005 P-32.1.2 through P-63.4.2 batch adds typed free-valence/substituent, characteristic-
   group and functional-replacement, parent-selection, preferred-name construction, amine/imine,
   and chalcogen-function APIs. Its priority decisions are lexicographic and order-independent; its
@@ -155,15 +148,18 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 
 - Do not copy large passages, tables, or complete examples from copyrighted reference works.
   Record a citation and section identifier, then express the executable rule independently.
-- A chapter is not "done" because its raw text, rule-doc card, or historical inventory exists.
-  Chapter completion requires every leaf in that chapter to be present in expanded evidence-v2 with
-  `coverageScope: whole-leaf`, both public directions cleared, exact PDF pages, section-audit entry,
-  strict rule-card entry, verified rule registration, and a unique test that executes every cited
-  implementation symbol.
-- For chapter-completion work, first compute the current strict denominator as `done/total` from
-  `coverage/blue-book-2013-v3-sections.json` plus expanded
-  `coverage/blue-book-2013-v3-evidence-v2.json`; never rely on unexpanded top-level ledger records
-  or legacy implementation overlay counts.
+- A chapter is not "done" because its raw text, rule-doc card, historical inventory, fixture anchor,
+  evidence-v2 mapping, or representative API slice exists. Chapter completion requires every leaf
+  in that chapter to pass the all-content gate in
+  `tools/research/audit_all_content_completion.py`: every normative statement, exception, priority
+  rule, table row, note, example role, output form, invalid/boundary condition, and bidirectional
+  direction defined by the reviewed source section must be represented as source-located
+  `normativeAtoms`, implemented or explicitly justified as non-executable/not-applicable, and
+  activated by generated positive, negative, and boundary public-API cases where executable.
+- For chapter-completion work, first compute the denominator as `all-content-complete/total` from
+  `coverage/blue-book-2013-v3-sections.json` plus the all-content ledger under
+  `coverage/all-content/`; never rely on unexpanded top-level records, rule-doc counts,
+  evidence-v2 records, fixture anchors, maturity levels, or legacy implementation overlay counts.
 - For any missing leaf, inspect the body pages of the frozen local PDF directly. If
   `research/raw/` contains only TOC text, heading-only text, or a suspiciously short slice, repair
   the ignored raw cache from the PDF body before promoting the rule. Use rendered page inspection
@@ -200,23 +196,20 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - When a first-pass implementation is necessarily a foundational abstraction rather than a complete
   molecule-family name generator, make that boundary explicit in the rule-card summary and evidence
   proposition. Do not claim downstream family coverage from a chapter-level grammar primitive.
-- After each chapter-completion batch, run the focused Rust tests, `cargo fmt --check`,
-  `cargo run -p chemsema-casegen -- validate-coverage`, and the rule-doc validator when rule docs
-  are regenerated. If `cargo test --workspace` fails on pre-existing unrelated sections, report the
-  exact failing sections separately rather than hiding the failure or treating it as proof that the
-  current chapter failed.
-- When re-auditing an older chapter whose evidence was produced before the P-6/P-9 strict style,
-  run `python tools/research/audit_chapter_evidence_depth.py --chapter <n> --write --strict` and fix
-  every `needs-review` record before claiming the chapter matches the later strict-depth standard.
-  A wrapping helper such as `assert_public_roundtrip("<section>", ...)` is acceptable only when it
-  checks both the verified rule database entry and public structure/name roundtrip invariants.
+- After each all-content chapter batch, run the chapter's all-content audit in strict mode, the
+  focused Rust tests, `cargo fmt --check`, `cargo run -p chemsema-casegen -- validate-coverage` when
+  evidence ledgers changed, and the rule-doc validator when rule docs are regenerated. If
+  `cargo test --workspace` fails on pre-existing unrelated sections, report the exact failing
+  sections separately rather than hiding the failure or treating it as proof that the current
+  chapter failed.
 - Before promoting any PDF-derived rule batch, run `python tools/research/audit_pdf_extraction.py
   --strict` after rule docs are regenerated, or run it without `--strict` as a discovery report when
   the repository still contains historical generated cards. Fix strict unreviewed source findings
   before claiming chapter completion.
-- After a coherent chapter or strict-evidence batch passes its focused gates, commit the completed
-  batch without asking for separate permission. The commit message must name the chapter/section
-  range and the evidence count. Do not commit failing, half-promoted, or unrelated dirty work.
+- After a coherent all-content batch passes its focused gates, commit the batch without asking for
+  separate permission. The commit message must name the chapter/section range and the
+  all-content-complete count. Do not commit failing, half-promoted, overclaimed, or unrelated dirty
+  work.
 - Every implemented rule needs a stable internal rule id, source edition, source section,
   preconditions, decision trace, positive cases, negative cases, and an explicit coverage status.
 - Keep preferred IUPAC names, general systematic names, retained names, and common names distinct.
@@ -324,47 +317,47 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 
 - `coverage/blue-book-2013-v3-sections.json` is the frozen English book denominator. Its 1,098 leaf
   sections, not an engineering point estimate, define Blue Book normative progress.
-- `coverage/blue-book-2013-v3-implementation.json` is a historical evidence-v1 mapping overlay.
-  `coverage/blue-book-2013-v3-evidence-v2.json` is the sole strict completion ledger. A leaf counts
-  only when all its normative propositions, exact pages, public entry points, unique section-specific
-  tests, positive/negative/boundary cases and bidirectional graph/order invariants pass the v2 validator.
+- `coverage/blue-book-2013-v3-implementation.json` is a historical evidence-v1 mapping overlay, and
+  `coverage/blue-book-2013-v3-evidence-v2.json` is a historical rule activation / mapping ledger.
+  Neither ledger is the book-completion standard. A leaf counts as complete only when the
+  all-content ledger and `tools/research/audit_all_content_completion.py --strict` say that the
+  entire reviewed section has been represented and activated according to the standard below.
 - The evidence ledger must name a tracked correction snapshot containing the exact normative PDF,
   V3 correction-page, and consolidated-errata hashes. Upstream changes require a new snapshot and
   targeted leaf revalidation.
-- Evidence-v1 `verified` values and en-003/en-004/en-005 audit manifests are retained as history and
-  implementation inventory. They do not contribute to strict progress until promoted individually.
-- `RuleStatus::Implemented` is the default for registered executable helpers. `Verified` must be
-  written explicitly and is valid only for a leaf present in evidence-v2. Never restore an automatic
-  verified constructor.
-- A Blue Book leaf may be promoted to strict `Verified` only when each implemented normative
-  proposition has at least one reviewer-generated case that exercises the public naming API from a
-  real structure (`NomenclatureEngine::name_graph`, `structure_to_name`, or `name_smiles`). The test
-  must assert the expected systematic/preferred name, not merely that an internal helper renders
-  something nonempty.
+- Evidence-v1 `verified` values, evidence-v2 records, fixture anchors, and en-003/en-004/en-005 audit
+  manifests are retained as history and implementation inventory. They do not contribute to
+  all-content progress until an all-content record explicitly covers the complete reviewed leaf.
+- `RuleStatus::Implemented` is the default for registered executable helpers. `Verified` is a
+  helper/registry status only; it must never be reported as Blue Book leaf completion unless the
+  same leaf also passes the all-content completion gate.
+- An executable Blue Book atom is complete only when it has at least one reviewer-generated case that
+  exercises the public naming API from a real structure (`NomenclatureEngine::name_graph`,
+  `structure_to_name`, or `name_smiles`). The test must assert the expected systematic/preferred
+  name, not merely that an internal helper renders something nonempty.
 - A chapter-level or family-level public API slice, including a slice that genuinely roundtrips
-  useful examples, must stay out of evidence-v2 when the section body names unimplemented
+  useful examples, must stay out of all-content completion when the section body names unimplemented
   subdomains such as retained-name tables, functional-class alternatives, senior characteristic
   groups, heteroatom exceptions, chalcogen analogues, ions, salts, cyclic/ring parents, or
-  polyfunctional priority. Record such work as a strict-attempt or L5-L7 fixture anchor and say
+  polyfunctional priority. Record such work as a strict-attempt or public fixture anchor and say
   "partial public API slice", not "whole-leaf completion".
-- A strict `Verified` leaf means the whole frozen leaf is cleared, not that one useful vertical
+- An all-content-complete leaf means the whole frozen leaf is cleared, not that one useful vertical
   implementation slice exists. If the leaf title or reviewed source text names subdomains that the
   current runtime does not cover (for example alcohols plus phenols/enols/ynols, all seniority
   classes rather than a C/O subset, or a functional family that also includes rings, heteroatoms,
   stereochemistry, isotope modification, ions, or functional-class alternatives), the leaf must
-  remain `partial` or `Implemented`. Do not promote it to evidence-v2 until every document-defined
-  subdomain in that leaf is either implemented bidirectionally or explicitly justified as
-  not-applicable for the leaf.
-- Every evidence-v2 record must declare `coverageScope: "whole-leaf"` and
-  `excludedSubdomains: []`. A record with any excluded subdomain is valuable slice evidence but is
-  not strict completion and must live outside the evidence-v2 completion ledger. The validator
-  rejects evidence-v2 records that try to count a slice as a completed leaf.
+  remain incomplete unless every document-defined subdomain in that leaf is either implemented
+  bidirectionally or explicitly justified as not-applicable/non-executable for the leaf.
+- Every all-content record must declare `sourceCoverage: "complete-section"` and nonempty
+  `normativeAtoms`. A record with omitted source content, excluded executable subdomains, or merely
+  representative examples is valuable slice evidence but is not completion. The all-content audit
+  rejects records that try to count a slice as a completed leaf.
 - For bidirectional leaves, the same evidence must parse the generated or expected name through the
   public name API (`NomenclatureEngine::parse_name` or `name_to_structure`) and verify graph
   isomorphism against the original `ChemicalGraphV1`. A forward-only helper, descriptor parser, AST
-  roundtrip, rule-card lookup, or registry assertion is insufficient for `Verified`.
-- Every verified rule case must include a boundary or rejection case through a public API when the
-  rule has any meaningful invalid, nonpreferred, reversed-order, or out-of-scope form. For graph
+  roundtrip, rule-card lookup, or registry assertion is insufficient for all-content completion.
+- Every completed executable rule atom must include a boundary or rejection case through a public API
+  when the rule has any meaningful invalid, nonpreferred, reversed-order, or out-of-scope form. For graph
   rules, at least one atom/bond id or storage-order perturbation must preserve the selected name.
 - Normative examples from the book are preferred gold anchors, but they are not a complete software
   test suite. When the book does not provide a sufficient boundary, add an independently generated
@@ -372,12 +365,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   cases as copied source examples.
 - If a leaf cannot yet be triggered through the public API, keep it `Implemented`, `Partial`, or
   `unsupported` in the coverage records. Internal primitive coverage may be valuable, but it does
-  not increase the strict Blue Book denominator score.
+  not increase the all-content Blue Book denominator score.
 - The CCS 2017 denominator must be frozen independently from its own document before any Chinese
   normative percentage is reported. Never reuse the English section count or infer Chinese coverage.
 - Engineering maturity, roadmap stages, passing-test rates, molecule counts, code volume, reviewed
   partial sections, and supported examples are useful secondary metrics but are never book coverage.
-- Every implementation handoff must report completed leaves over the frozen denominator, reviewed
+- Every implementation handoff must report all-content-complete leaves over the frozen denominator, reviewed
   partial leaves, the current rule family, and explicit remaining gates. If no whole leaf cleared,
   report zero increase rather than manufacturing progress.
 - A fixed-size batch count is a hard evidence count, not a scheduling vibe. Do not promote a leaf
@@ -387,29 +380,31 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   section's rule were substituted. Shared helpers are allowed for boilerplate only; they must not be
   the sole executed rule evidence for multiple leaves.
 - Macros, generated test names, or repeated smoke tests may support inventory work, but they do not
-  count as strict evidence-v2 unless every generated case carries distinct section data and exercises
-  a distinct normative consequence. If the only difference between two test bodies is the cited
-  section id, both leaves remain `partial` or `Implemented`.
+  count as all-content completion unless every generated case carries distinct section data and
+  exercises a distinct normative consequence. If the only difference between two test bodies is the
+  cited section id, both leaves remain incomplete.
 - If a batch is found to have overclaimed leaves, correct the ledger first by reverting or explicitly
   downgrading those leaves before adding new progress. Never build later percentages on top of a
   known suspect claim.
-- Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting Blue Book coverage.
+- Run `python tools/research/audit_all_content_completion.py --chapter <n> --strict` for the
+  affected chapter(s) before reporting Blue Book completion.
+- Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting evidence-v2 mapping or
+  activation coverage.
 - Run `python tools/research/audit_rule_implementation_gaps.py` before reporting rule-document /
-  rule-db / evidence-v2 alignment, and run it with `--chapter P-6` before making any P-6 completion
+  rule-db / evidence-v2 alignment, and run it with `--chapter P-6` before making any P-6 mapping
   claim. This audit is diagnostic only: `public-tested-partial-or-unpromoted` means a public API
-  activation or unsupported-boundary test exists, not that the leaf is implemented or strict
-  evidence-v2 complete.
+  activation or unsupported-boundary test exists, not that the leaf is all-content-complete.
 - Phase 1 audit progress is a separate metric from executable naming coverage. `coverage/blue-book-2013-v3-phase1-audit.json`
   and `docs/PHASE1_AUDIT_SPEC.zh-CN.md` define the Phase 1 catalog/source-location layer. It may reach
-  1098/1098 while executable `evidence-v2` remains lower. Never call Phase 1 completion "implemented",
-  "strict verified", or "algorithmic coverage".
+  1098/1098 while executable all-content completion remains lower. Never call Phase 1 completion
+  "implemented", "strict verified", or "algorithmic coverage".
 - Run `cargo run -p chemsema-casegen -- validate-phase1-audit` before reporting Phase 1 audit completion.
 - L2/L3 maturity is tracked by `coverage/blue-book-2013-v3-l2-l3-digest.json`,
   `coverage/digests/en-l2l3-*.json`, and `coverage/blue-book-2013-v3-maturity.json`.
   Run `cargo run -p chemsema-casegen -- validate-l2-l3-digest` and
   `cargo run -p chemsema-casegen -- validate-maturity-report` before reporting L2/L3 progress.
   L2/L3 completion is still a planning/digest signal and must not be reported as rule-modeled,
-  executable, strict evidence-v2, or roundtrip coverage.
+  executable, all-content, or roundtrip coverage.
 - L4 maturity is tracked by `coverage/blue-book-2013-v3-l4-models.json`,
   `coverage/models/en-l4-*.json`, and the maturity report. Run
   `cargo run -p chemsema-casegen -- validate-l4-models` before reporting L4 progress.
@@ -428,18 +423,19 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   `countsForEvidenceV2`, `countsForStrictL5`, `countsForStrictL6`, and `countsForStrictL7` false.
   Run `cargo run -p chemsema-casegen -- validate-l5-l7-public-roundtrip` to ensure these anchors
   remain honest non-completion records.
-- Strict L5/L6/L7 completion is reported only from evidence-v2 whole-leaf records. A leaf may enter
-  evidence-v2 only after the whole frozen leaf passes the complete-section standard above, including
-  public structure-to-name, public name-to-structure, graph/order invariants where applicable, and
-  generated tests that would fail if an adjacent or weaker rule were substituted.
+- L5/L6/L7 fixture ledgers are regression anchors only. They do not define book completion. A leaf
+  may be reported all-content-complete only after the whole frozen leaf passes the complete-section
+  standard above, including public structure-to-name, public name-to-structure, graph/order
+  invariants where applicable, and generated tests that would fail if an adjacent or weaker rule
+  were substituted.
 - Requested implementation probes such as "do 20 sections and time it" must be recorded before any
   progress claim. Use `coverage/strict-attempts/*.json` for a real attempt that has selected leaves,
   source pages, paraphrased rule understanding, generated positive/negative/boundary case intents,
   blockers, and explicit `countsForEvidenceV2: false`. Run
   `cargo run -p chemsema-casegen -- validate-strict-attempts` after adding or changing these files.
   A strict-attempt file is an audit artifact only: it may show that a leaf was investigated or found
-  blocked, but it never increments Blue Book completion. Promote a leaf to evidence-v2 only after
-  implementing and testing the complete-section standard through public APIs.
+  blocked, but it never increments Blue Book completion. Promote a leaf to all-content-complete only
+  after implementing and testing the complete-section standard through public APIs.
 - Do not require the user to issue one "continue" command per small implementation slice. After the
   strict-attempt layer has exposed a rule family, default implementation work must switch to
   macro-task mode: plan 20 to 50 large tasks for the frozen English Blue Book rather than hundreds
@@ -447,15 +443,15 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   (for example one parent-selection system, one suffix/seniority family, one detachable-prefix
   family, one heterocycle subsystem, one stereochemistry subsystem, or one ion/radical subsystem)
   and may contain dozens or hundreds of leaf sections internally. The agent should keep working
-  inside that macro task until it has either promoted all included leaves that truly satisfy
-  evidence-v2, or recorded precise blockers for the remaining leaves. Intermediate subdomain commits
-  are allowed for safety, but the user-facing progress bar must report the macro task and whole-book
-  impact, not just the last small subdomain.
-- A macro task handoff must state: planned leaf set and denominator, strict completed leaves
-  promoted to evidence-v2, partial public API subdomains added, remaining blockers, validation
-  commands run, commit ids, and the unchanged or changed whole-book strict progress. If no
-  evidence-v2 leaves were promoted, say so explicitly and explain why the work is still an
-  infrastructure or subdomain advance rather than completed book progress.
+  inside that macro task until it has either promoted all included leaves that truly satisfy the
+  all-content standard, or recorded precise blockers for the remaining leaves. Intermediate
+  subdomain commits are allowed for safety, but the user-facing progress bar must report the macro
+  task and whole-book impact, not just the last small subdomain.
+- A macro task handoff must state: planned leaf set and denominator, all-content-complete leaves,
+  partial public API subdomains added, remaining blockers, validation commands run, commit ids, and
+  the unchanged or changed whole-book all-content progress. If no all-content leaves were promoted,
+  say so explicitly and explain why the work is still an infrastructure or subdomain advance rather
+  than completed book progress.
 - For batches `en-003`, `en-004`, and `en-005`, the validator must also pass the audit manifest under
   `coverage/audits/` and every uniquely named test in the matching section-evidence file. A generic
   rule-registry row or a shared family test without executable construction, parsing/validation,
@@ -480,8 +476,8 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   interactions unless the chemistry is also a true multicenter interaction such as P-69.
 - Normative implementation advances in fixed, explicitly requested batches of previously unmapped
   leaf sections. Record each batch under `coverage/batches/` and validate that all ids are unique
-  catalog leaves. A normal batch handoff requires the entire requested batch to be strictly complete
-  in both directions; mapping, `partial`, or `unsupported` records do not count. Batch `en-003` fixed
+  catalog leaves. A normal batch handoff requires the entire requested batch to be all-content
+  complete in both directions; mapping, `partial`, or `unsupported` records do not count. Batch `en-003` fixed
   100 leaves, batch `en-004` fixed 150 leaves, and batch `en-005` fixed 200 leaves; all of these and
   the earlier twenty-section batch files are immutable history after acceptance.
 - The final stage remains complete bidirectional implementation of both frozen normative documents.

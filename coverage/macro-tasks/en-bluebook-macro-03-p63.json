@@ -4,12 +4,12 @@
   "title": "P-63 hydroxy compounds, ethers, peroxides, and chalcogen analogues",
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
-  "objective": "Complete Blue Book P-63 as a coherent hydroxy/chalcogen macro task under the whole-leaf evidence-v2 standard. Partial public API slices are useful only as intermediate implementation evidence and must not be reported as task completion.",
+  "objective": "Complete Blue Book P-63 as a coherent hydroxy/chalcogen macro task under the all-content standard. Partial public API slices are useful only as intermediate implementation evidence and must not be reported as task completion.",
   "macroTaskStatus": "reopened-in-progress",
   "startedAt": "2026-07-20",
   "closedAt": null,
   "reopenedAt": "2026-07-20",
-  "reopenReason": "The user correctly challenged the previous closeout: Macro 03 had originally been defined as full P-63 completion, not merely a partial implementation/audit pass. The previous closeout language is retained only as a superseded audit note; the active task remains open until the P-63 leaf set is strictly completed or the user explicitly redefines the task.",
+  "reopenReason": "The user correctly challenged the previous closeout: Macro 03 had originally been defined as full P-63 completion, not merely a partial implementation/audit pass. The previous closeout language is retained only as a superseded audit note; the active task remains open until the P-63 leaf set is all-content-complete or the user explicitly redefines the task.",
   "closureMeaning": null,
   "leafDenominator": 21,
   "wholeBookStrictBaselineBeforeDowngrade": {
@@ -93,5 +93,5 @@
     {"macro": "16", "title": "P-1/P-2/P-3/P-4/P-5 residual general rules", "unblocks": ["P-63.0", "P-63.1.1", "P-63.1.2", "P-63.2.1", "P-63.2.3", "P-63.2.4", "P-63.3.1", "P-63.4.1", "P-63.7"], "reason": "Retained-name eligibility, phenol/enol/ynol routing, parent/substituent choice, peroxide priority, and polyfunctional seniority need residual general-rule reconciliation."},
     {"macro": "19", "title": "multiplicative nomenclature and complex assembly", "unblocks": ["P-63.2.4", "P-63.3.1", "P-63.7"], "reason": "Polyethers, peroxides, and broader polyfunctional compounds need multiplicative/complex assembly infrastructure."}
   ],
-  "handoffPolicy": "Macro 03 remains open. Do not start Macro 04 as the next user-facing macro task until this file either reaches P-63 strict 21/21 or the user explicitly changes the definition of task 3. Partial slices must continue to be labeled partial; do not restore downgraded P-63 strict claims using classifier-only, topic-only, or non-constructive helper evidence."
+  "handoffPolicy": "Macro 03 remains open. Do not start Macro 04 as the next user-facing macro task until this file either reaches P-63 all-content-complete 21/21 under audit_all_content_completion.py --strict or the user explicitly changes the definition of task 3. Partial slices must continue to be labeled partial; do not restore downgraded P-63 completion claims using classifier-only, topic-only, or non-constructive helper evidence."
 }

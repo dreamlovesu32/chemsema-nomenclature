@@ -4,11 +4,11 @@
   "title": "P-61 detachable prefix and functional-class replacement",
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
-  "objective": "Close Blue Book P-61 as a coherent macro task: translate every normative proposition, implement public bidirectional behavior where applicable, record generated positive/negative/boundary cases, and promote only whole-leaf completions to evidence-v2.",
+  "objective": "Close Blue Book P-61 as a coherent macro task: translate every normative proposition, implement public bidirectional behavior where applicable, record generated positive/negative/boundary cases, and promote only complete reviewed sections to all-content-complete.",
   "macroTaskStatus": "reopened-in-progress",
   "closedAt": null,
   "reopenedAt": "2026-07-20",
-  "reopenReason": "The previous closeout incorrectly treated an audit/partial-slice pass as completion of task 1. The task objective is full P-61 completion under the whole-leaf evidence-v2 standard; 4/21 strict evidence is not complete.",
+  "reopenReason": "The previous closeout incorrectly treated an audit/partial-slice pass as completion of task 1. The task objective is full P-61 completion under the all-content standard; historical evidence-v2 mappings are not completion.",
   "closureMeaning": null,
   "leafDenominator": 21,
   "wholeBookStrictBaseline": {
@@ -78,5 +78,5 @@
     {"macro": "08", "title": "P-68 main-group parent hydrides and organoelement compounds", "unblocks": ["P-61.3.2", "P-61.3.3", "P-61.6", "P-61.8"], "reason": "Heteroatom parent hydrides, hypervalent iodine, P/As oxo valence, and organoelement parent selection require the main-group subsystem."},
     {"macro": "16", "title": "P-1/P-2/P-3/P-4/P-5 residual general rules", "unblocks": ["P-61.0", "P-61.1", "P-61.2.1", "P-61.2.2", "P-61.2.3", "P-61.2.4"], "reason": "P-61 introductory, general-methodology, parent-selection, ring-chain, and heterocycle routing leaves cannot close before the residual general parent-selection rules are reconciled."}
   ],
-  "handoffPolicy": "Macro 01 remains open until P-61 reaches 21/21 strict evidence-v2 or the user explicitly changes the definition of task 1. Partial public API slices and blocker inventories must not be reported as task completion."
+  "handoffPolicy": "Macro 01 remains open until P-61 reaches 21/21 all-content-complete under audit_all_content_completion.py --strict or the user explicitly changes the definition of task 1. Partial public API slices, evidence-v2 mappings, and blocker inventories must not be reported as task completion."
 }

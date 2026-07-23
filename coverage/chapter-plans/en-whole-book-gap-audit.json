@@ -4,7 +4,7 @@
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
   "generatedAt": "2026-07-21",
-  "policy": "This file is the global anti-overclaim ledger. A leaf is considered globally accounted only when it is strict evidence-v2 complete or has a non-completion strict-attempt/fixture-anchor record. Only evidence-v2 increments implementation completion.",
+  "policy": "This file is the global anti-overclaim inventory. Historical evidence-v2, strict-attempt, and fixture-anchor records may account for why a leaf has been touched, but they do not define book completion. Only the all-content ledger plus audit_all_content_completion.py --strict may increment implementation completion.",
   "denominator": 1098,
   "rawCompleteness": {
     "sourceFiles": 1098,
@@ -57,7 +57,7 @@
         "L6": 37,
         "L7": 1
       },
-      "nextAction": "strict evidence-v2 complete; keep regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-2",
@@ -82,7 +82,7 @@
         "L6": 29,
         "L7": 26
       },
-      "nextAction": "strict evidence-v2 complete; keep regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-3",
@@ -107,7 +107,7 @@
         "L6": 9,
         "L7": 4
       },
-      "nextAction": "strict evidence-v2 complete; keep regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-4",
@@ -132,7 +132,7 @@
         "L6": 5,
         "L7": 5
       },
-      "nextAction": "strict evidence-v2 complete; keep regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-5",
@@ -157,7 +157,7 @@
         "L6": 0,
         "L7": 0
       },
-      "nextAction": "strict evidence-v2 complete; keep regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-6",
@@ -182,7 +182,7 @@
         "L6": 5,
         "L7": 5
       },
-      "nextAction": "promote true whole-leaf implementations to evidence-v2"
+      "nextAction": "distill every remaining source rule into all-content records and activate executable atoms through public API tests"
     },
     {
       "chapter": "P-7",
@@ -207,7 +207,7 @@
         "L6": 0,
         "L7": 0
       },
-      "nextAction": "strict evidence-v2 complete; keep regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-8",
@@ -232,7 +232,7 @@
         "L6": 0,
         "L7": 0
       },
-      "nextAction": "strict evidence-v2 complete; keep isotope regression and conflict audits current"
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming chapter completion"
     },
     {
       "chapter": "P-9",
@@ -257,7 +257,7 @@
         "L6": 83,
         "L7": 83
       },
-      "nextAction": "Chapter P-9 is strict evidence-v2 complete; future work should harden production chemistry breadth without lowering the whole-leaf evidence standard."
+      "nextAction": "historical evidence-v2 mapped; run and satisfy all-content completion before claiming Chapter P-9 completion"
     },
     {
       "chapter": "P-10",
@@ -282,7 +282,7 @@
         "L6": 0,
         "L7": 0
       },
-      "nextAction": "promote true whole-leaf implementations to evidence-v2"
+      "nextAction": "distill every source rule into all-content records and activate executable atoms through public API tests"
     },
     {
       "chapter": "appendices",
@@ -307,12 +307,12 @@
         "L6": 0,
         "L7": 0
       },
-      "nextAction": "promote true whole-leaf implementations to evidence-v2"
+      "nextAction": "distill every source rule into all-content records and activate executable atoms through public API tests"
     }
   ],
   "knownRemainingWork": [
-    "Strict evidence-v2 missing leaves remain real implementation work even when strict-attempt records exist.",
-    "Chapters P-9, P-10, and appendices have no strict section-audit rows or rule cards because they are not implemented; they are represented as non-completion strict-attempt gaps only.",
+    "All-content missing leaves remain real implementation work even when evidence-v2, strict-attempt, or fixture-anchor records exist.",
+    "Chapters without all-content records must not be called complete, even if they have historical evidence-v2 mappings, public fixture anchors, source-location records, or strict-attempt gaps.",
     "L5/L6/L7 public fixture anchors are regression samples and do not count as completion."
   ]
 }

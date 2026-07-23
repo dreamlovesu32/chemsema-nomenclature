@@ -248,8 +248,9 @@ def main():
         ],
         "policy": (
             "L0/L1 are catalog/source-location layers. L2-L4 are planning/modeling signals. "
-            "L5-L7 count only strict evidence-v2 whole-leaf records; public fixture anchors are "
-            "tracked separately and must not be reported as completed sections."
+            "L5-L7 are public regression/maturity signals, not book completion. Evidence-v2 is "
+            "a historical mapping ledger. Only the all-content completion ledger plus "
+            "audit_all_content_completion.py --strict may be reported as completed sections."
         ),
         "fixtureRoundtripAnchors": {
             "source": "coverage/blue-book-2013-v3-l5-l7-public-roundtrip.json",

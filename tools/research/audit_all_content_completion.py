@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Audit the all-content completion gate for Blue Book sections.
+
+This is the only chapter-completion gate. A section passes only when a reviewer has decomposed the
+entire frozen source leaf into normative atoms and every atom has implementation/test evidence or an
+explicit non-executable rationale.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict, dataclass
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[2]
+LEDGER = ROOT / "coverage" / "all-content" / "en-iupac-blue-book-2013-v3.json"
+
+IMPLEMENTED = "implemented"
+NON_EXECUTABLE = "non-executable"
+NOT_APPLICABLE = "not-applicable"
+ALLOWED_ATOM_STATUS = {IMPLEMENTED, NON_EXECUTABLE, NOT_APPLICABLE}
+
+
+@dataclass
+class AllContentAudit:
+    section: str
+    title: str
+    status: str
+    atom_count: int
+    implemented_atoms: int
+    non_executable_atoms: int
+    findings: list[str]
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def chapter_leaves(chapter: int) -> list[dict[str, Any]]:
+    sections_data = load_json(ROOT / "coverage" / "blue-book-2013-v3-sections.json")
+    sections = sections_data.get("sections", sections_data)
+    return [
+        section
+        for section in sections
+        if section.get("chapter") == chapter
+        and section.get("leaf")
+        and str(section.get("id", "")).startswith("P-")
+    ]
+
+
+def all_content_records() -> dict[str, dict[str, Any]]:
+    if not LEDGER.exists():
+        return {}
+    data = load_json(LEDGER)
+    records = data.get("records", data if isinstance(data, list) else [])
+    return {record.get("section", record.get("id")): record for record in records}
+
+
+def list_len(value: Any) -> int:
+    return len(value) if isinstance(value, list) else 0
+
+
+def audit_atom(atom: dict[str, Any], section: str) -> list[str]:
+    findings: list[str] = []
+    atom_id = atom.get("id")
+    prefix = f"atom {atom_id or '<missing-id>'}: "
+    if not atom_id:
+        findings.append(prefix + "missing stable atom id")
+    if not str(atom_id or "").startswith(section.lower().replace(".", "_").replace("-", "_")):
+        findings.append(prefix + "atom id is not section-prefixed")
+    if not atom.get("summary"):
+        findings.append(prefix + "missing independent summary")
+    if list_len(atom.get("sourceRefs")) < 1:
+        findings.append(prefix + "missing source page/paragraph reference")
+    status = atom.get("coverageStatus")
+    if status not in ALLOWED_ATOM_STATUS:
+        findings.append(prefix + f"invalid coverageStatus {status!r}")
+    if status == IMPLEMENTED:
+        if list_len(atom.get("implementationSymbols")) < 1:
+            findings.append(prefix + "implemented atom lacks implementationSymbols")
+        if list_len(atom.get("tests")) < 1:
+            findings.append(prefix + "implemented atom lacks tests")
+        cases = atom.get("cases", {})
+        if not isinstance(cases, dict):
+            findings.append(prefix + "cases must be an object")
+        else:
+            for key in ("positive", "negative", "boundary"):
+                if list_len(cases.get(key)) < 1:
+                    findings.append(prefix + f"implemented atom lacks {key} case")
+    elif status in {NON_EXECUTABLE, NOT_APPLICABLE}:
+        if not atom.get("rationale"):
+            findings.append(prefix + f"{status} atom lacks rationale")
+    return findings
+
+
+def audit_chapter(chapter: int) -> list[AllContentAudit]:
+    records = all_content_records()
+    audits: list[AllContentAudit] = []
+    for leaf in chapter_leaves(chapter):
+        section = leaf["id"]
+        record = records.get(section)
+        findings: list[str] = []
+        if not record:
+            audits.append(
+                AllContentAudit(
+                    section=section,
+                    title=leaf.get("title", ""),
+                    status="all-content-missing",
+                    atom_count=0,
+                    implemented_atoms=0,
+                    non_executable_atoms=0,
+                    findings=["no all-content record for this leaf"],
+                )
+            )
+            continue
+        if record.get("sourceCoverage") != "complete-section":
+            findings.append("sourceCoverage must be complete-section")
+        if record.get("sourceReviewStatus") not in {"reviewed", "manually-reviewed"}:
+            findings.append("sourceReviewStatus must be reviewed/manually-reviewed")
+        atoms = record.get("normativeAtoms")
+        if not isinstance(atoms, list) or not atoms:
+            findings.append("normativeAtoms must be a non-empty complete list")
+            atoms = []
+        seen: set[str] = set()
+        implemented = non_executable = 0
+        for atom in atoms:
+            if not isinstance(atom, dict):
+                findings.append("normative atom must be an object")
+                continue
+            atom_id = atom.get("id")
+            if atom_id in seen:
+                findings.append(f"duplicate atom id {atom_id}")
+            seen.add(atom_id)
+            if atom.get("coverageStatus") == IMPLEMENTED:
+                implemented += 1
+            elif atom.get("coverageStatus") in {NON_EXECUTABLE, NOT_APPLICABLE}:
+                non_executable += 1
+            findings.extend(audit_atom(atom, section))
+        status = "all-content-complete" if not findings else "all-content-needs-review"
+        audits.append(
+            AllContentAudit(
+                section=section,
+                title=leaf.get("title", ""),
+                status=status,
+                atom_count=len(atoms),
+                implemented_atoms=implemented,
+                non_executable_atoms=non_executable,
+                findings=findings,
+            )
+        )
+    return audits
+
+
+def write_reports(chapter: int, audits: list[AllContentAudit]) -> tuple[Path, Path]:
+    out_dir = ROOT / "coverage" / "audits"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = date.today().isoformat()
+    json_path = out_dir / f"chapter-{chapter:02d}-all-content-audit-{stamp}.json"
+    md_path = out_dir / f"chapter-{chapter:02d}-all-content-audit-{stamp}.md"
+    ok = [audit for audit in audits if audit.status == "all-content-complete"]
+    bad = [audit for audit in audits if audit.status != "all-content-complete"]
+    payload = {
+        "schema": "chemsema-nomenclature/all-content-audit/1",
+        "chapter": chapter,
+        "generatedOn": stamp,
+        "ledger": str(LEDGER.relative_to(ROOT)),
+        "summary": {
+            "totalLeaves": len(audits),
+            "allContentComplete": len(ok),
+            "needsReview": len(bad),
+        },
+        "records": [asdict(audit) for audit in audits],
+    }
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    lines = [
+        f"# Chapter P-{chapter} all-content audit",
+        "",
+        f"- Generated: {stamp}",
+        f"- Total leaves: {len(audits)}",
+        f"- All-content complete: {len(ok)}",
+        f"- Needs review: {len(bad)}",
+        "",
+    ]
+    if bad:
+        lines += ["## Findings", ""]
+        for audit in bad:
+            lines.append(f"- `{audit.section}` {audit.title}: {', '.join(audit.findings)}")
+        lines.append("")
+    lines += ["## Records", ""]
+    for audit in audits:
+        lines.append(
+            f"- `{audit.section}` `{audit.status}` — atoms: {audit.atom_count}, "
+            f"implemented: {audit.implemented_atoms}, non-executable: {audit.non_executable_atoms}"
+        )
+    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return json_path, md_path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chapter", type=int, required=True)
+    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--strict", action="store_true")
+    args = parser.parse_args()
+
+    audits = audit_chapter(args.chapter)
+    bad = [audit for audit in audits if audit.status != "all-content-complete"]
+    print(
+        json.dumps(
+            {
+                "chapter": args.chapter,
+                "totalLeaves": len(audits),
+                "allContentComplete": len(audits) - len(bad),
+                "needsReview": len(bad),
+            },
+            ensure_ascii=False,
+        )
+    )
+    if args.write:
+        json_path, md_path = write_reports(args.chapter, audits)
+        print(json_path.relative_to(ROOT))
+        print(md_path.relative_to(ROOT))
+    if args.strict and bad:
+        for audit in bad[:20]:
+            print(f"{audit.section}: {', '.join(audit.findings)}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

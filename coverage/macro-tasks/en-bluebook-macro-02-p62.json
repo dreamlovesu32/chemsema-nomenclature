@@ -4,12 +4,12 @@
   "title": "P-62 amines and imines",
   "ruleSet": "en-iupac-blue-book-2013-v3",
   "sourcePdf": "reference/normative/en/IUPAC_Blue_Book_2013_V3.pdf",
-  "objective": "Complete Blue Book P-62 as a coherent amine/imine macro task under the whole-leaf evidence-v2 standard. Partial public API slices are useful only as intermediate implementation evidence and must not be reported as task completion.",
+  "objective": "Complete Blue Book P-62 as a coherent amine/imine macro task under the all-content standard. Partial public API slices are useful only as intermediate implementation evidence and must not be reported as task completion.",
   "macroTaskStatus": "reopened-in-progress",
   "startedAt": "2026-07-20",
   "closedAt": null,
   "reopenedAt": "2026-07-20",
-  "reopenReason": "The previous closeout incorrectly treated an audit/partial-slice pass as completion of task 2. The task objective is full P-62 completion under the whole-leaf evidence-v2 standard; 0/13 strict evidence is not complete.",
+  "reopenReason": "The previous closeout incorrectly treated an audit/partial-slice pass as completion of task 2. The task objective is full P-62 completion under the all-content standard; historical evidence-v2 mappings are not completion.",
   "closureMeaning": null,
   "leafDenominator": 13,
   "wholeBookStrictBaselineBeforeDowngrade": {
@@ -86,5 +86,5 @@
     {"macro": "16", "title": "P-1/P-2/P-3/P-4/P-5 residual general rules", "unblocks": ["P-62.0", "P-62.1", "P-62.2.1", "P-62.2.2", "P-62.2.4", "P-62.2.6", "P-62.3.1"], "reason": "Family closure, parent selection, ring-vs-chain choice, unsaturation modification, and preferred-name priority chains require residual general-rule reconciliation."},
     {"macro": "19", "title": "multiplicative nomenclature and complex assembly", "unblocks": ["P-62.2.5"], "reason": "Repeated parent-unit amines require multiplicative nomenclature infrastructure rather than one-parent suffix rendering."}
   ],
-  "handoffPolicy": "Macro 02 remains open until P-62 reaches 13/13 strict evidence-v2 or the user explicitly changes the definition of task 2. Partial public API slices and blocker inventories must not be reported as task completion. Do not restore any downgraded P-62 strict claim using classifier-only, rule-card-only, or non-amine helper evidence."
+  "handoffPolicy": "Macro 02 remains open until P-62 reaches 13/13 all-content-complete under audit_all_content_completion.py --strict or the user explicitly changes the definition of task 2. Partial public API slices, evidence-v2 mappings, and blocker inventories must not be reported as task completion. Do not restore any downgraded P-62 completion claim using classifier-only, rule-card-only, or non-amine helper evidence."
 }
