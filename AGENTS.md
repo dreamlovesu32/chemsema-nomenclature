@@ -458,6 +458,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   as needed, classify non-executable/not-applicable atoms with rationale, and promote executable
   atoms only after public API positive, negative, boundary, and bidirectional evidence exists.
   Never report machine-bootstrap atom counts as implemented rule counts.
+- Never promote a batch of rule atoms through a shallow registry/smoke-test pattern. An
+  `implemented` atom must carry per-atom `localReview` with `sourceChecked: true`, a distinct
+  normative claim, an implementation claim, and a case-design rationale. Its implementation
+  symbols cannot be only registry/lookup/policy-index helpers, and its positive, negative, and
+  boundary public API cases must explicitly activate that atom id. If a helper merely indexes the
+  section or atom, the atom remains `unimplemented` or `blocked`.
 - Run `cargo run -p chemsema-casegen -- validate-coverage` before reporting evidence-v2 mapping or
   activation coverage.
 - Run `python tools/research/audit_rule_implementation_gaps.py` before reporting rule-document /

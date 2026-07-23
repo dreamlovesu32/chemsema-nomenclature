@@ -2,7 +2,7 @@ use crate::{NamingFailure, RuleDecision};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FoundationalRuleStatus {
-    ImplementedPolicy,
+    IndexedPolicyOnly,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -269,7 +269,7 @@ pub fn english_foundational_rule_atom_policy(
     Ok(FoundationalRuleAtomPolicy {
         atom_id: atom_id.to_string(),
         section: section_rule.section,
-        status: FoundationalRuleStatus::ImplementedPolicy,
+        status: FoundationalRuleStatus::IndexedPolicyOnly,
         section_rule,
         decision: RuleDecision {
             rule_id: format!("en.iupac2013.{atom_id}"),

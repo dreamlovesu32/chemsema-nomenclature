@@ -38,6 +38,13 @@ RULE_WORDS = re.compile(
 ENUMERATION_HINT = re.compile(r"\b(alkyl|aryl|organyl|halogen|prefix|suffix|locant|table|etc\.)\b", re.IGNORECASE)
 EXAMPLE_NORMATIVE_HINT = re.compile(r"\b\(PIN\)|\bnot\b|\bnor\b|\bpreferred\b|\bretained\b", re.IGNORECASE)
 PUBLIC_API_HINTS = ("structure_to_name", "name_to_structure", "name_smiles", "NomenclatureEngine")
+REGISTRY_ONLY_SYMBOL_HINTS = (
+    "rule_atom_policy",
+    "rule_for_section",
+    "registry",
+    "lookup",
+    "index",
+)
 
 
 @dataclass
@@ -317,9 +324,34 @@ def audit_atom(atom: dict[str, Any], section: str, rust: str) -> list[Finding]:
         findings.append(Finding(section, "fatal", prefix + "generic atom lacks generalization strategy"))
     status = atom.get("implementationStatus")
     if status == "implemented":
+        local_review = atom.get("localReview") or {}
+        if not local_review:
+            findings.append(Finding(section, "fatal", prefix + "implemented atom lacks localReview proof"))
+        else:
+            for field_name in (
+                "sourceChecked",
+                "normativeClaim",
+                "implementationClaim",
+                "caseDesignRationale",
+            ):
+                if not local_review.get(field_name):
+                    findings.append(Finding(section, "fatal", prefix + f"localReview lacks {field_name}"))
+            if local_review.get("sourceChecked") is not True:
+                findings.append(Finding(section, "fatal", prefix + "localReview.sourceChecked must be true"))
         if not atom.get("implementationSymbols"):
             findings.append(Finding(section, "fatal", prefix + "implemented atom lacks implementationSymbols"))
-        for symbol in atom.get("implementationSymbols") or []:
+        symbols = [str(symbol) for symbol in atom.get("implementationSymbols") or []]
+        if symbols and all(
+            any(hint in symbol.lower() for hint in REGISTRY_ONLY_SYMBOL_HINTS) for symbol in symbols
+        ):
+            findings.append(
+                Finding(
+                    section,
+                    "fatal",
+                    prefix + "implemented atom is backed only by registry/index symbols, not executable rule semantics",
+                )
+            )
+        for symbol in symbols:
             if str(symbol) not in rust:
                 findings.append(Finding(section, "fatal", prefix + f"implementation symbol absent from Rust sources: {symbol}"))
         cases = atom.get("publicApiCases") or {}
@@ -328,6 +360,14 @@ def audit_atom(atom: dict[str, Any], section: str, rust: str) -> list[Finding]:
         for case_kind in ("positive", "negative", "boundary"):
             if not cases.get(case_kind):
                 findings.append(Finding(section, "fatal", prefix + f"implemented atom lacks {case_kind} public API case"))
+            elif atom_id not in json.dumps(cases.get(case_kind), ensure_ascii=False):
+                findings.append(
+                    Finding(
+                        section,
+                        "fatal",
+                        prefix + f"{case_kind} public API case does not explicitly activate this atom id",
+                    )
+                )
     elif status in {"blocked", "unimplemented"}:
         if not atom.get("blocker"):
             findings.append(Finding(section, "fatal", prefix + f"{status} atom lacks blocker"))

@@ -34,6 +34,24 @@
 - 只有经过局部强复核并挂上实现和测试证据的 atom，才允许从 `unimplemented` 改为
   `implemented`、`non-executable`、`not-applicable` 或 `blocked`。
 
+## 防止浅层批量提升
+
+`implemented` 不是“能被某个 registry 查到”，也不是“一个 smoke test 覆盖了一批 id”。
+为了防止把一批 atom 用同一个模板案例敷衍掉，审计脚本必须拒绝浅层提升：
+
+- 每个 `implemented` atom 必须有 `localReview`；
+- `localReview.sourceChecked` 必须为 `true`；
+- `localReview.normativeClaim` 必须写清这一条 atom 的独立规范命题；
+- `localReview.implementationClaim` 必须写清真实实现了什么行为；
+- `localReview.caseDesignRationale` 必须说明为什么这些正例、负例、边界例能激活该 atom；
+- `implementationSymbols` 不能只有 registry / lookup / rule_for_section /
+  rule_atom_policy / index 之类索引符号；
+- 正例、负例、边界例都必须显式包含当前 atom id；
+- 多个 atom 可以共享 helper，但不能共享同一个没有独立断言的模板测试。
+
+如果只能做到“这一节已经被索引、能查到摘要”，状态应保持 `unimplemented` 或 `blocked`，
+不能标 `implemented`。
+
 因此，汇报时必须区分：
 
 - 机器候选规则数：例如“9031 条 machine-bootstrap rule atom candidates”；

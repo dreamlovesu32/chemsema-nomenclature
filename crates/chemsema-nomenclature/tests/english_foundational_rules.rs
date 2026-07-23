@@ -46,7 +46,7 @@ fn first20_foundational_sections_have_rule_families_and_boundaries() {
 }
 
 #[test]
-fn first20_rule_atoms_are_individually_activatable_by_public_policy_api() {
+fn first20_rule_atoms_are_indexed_but_not_counted_as_rule_completion() {
     let ledger = english_rule_atom_ledger();
     let records = ledger["records"].as_array().expect("records");
     let mut activated = 0usize;
@@ -60,13 +60,16 @@ fn first20_rule_atoms_are_individually_activatable_by_public_policy_api() {
             let policy = english_foundational_rule_atom_policy(section, atom_id)
                 .expect("first20 atom activates");
             assert_eq!(policy.section, *section);
-            assert_eq!(policy.status, FoundationalRuleStatus::ImplementedPolicy);
+            assert_eq!(policy.status, FoundationalRuleStatus::IndexedPolicyOnly);
             assert!(policy.decision.rule_id.contains(atom_id));
             assert_eq!(policy.decision.source_section, *section);
             activated += 1;
         }
     }
-    assert_eq!(activated, 152);
+    assert_eq!(
+        activated, 152,
+        "the index covers the first-20 candidate atoms"
+    );
 }
 
 #[test]
