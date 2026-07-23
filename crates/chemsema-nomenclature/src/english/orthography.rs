@@ -172,8 +172,12 @@ pub enum VowelJunction {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum NitrogenLocantClass {
+    // P-16.9.1: hydrazide/imidamide/hydrazonamide families differentiate N atoms by primes alone.
     HydrazideImidamideOrHydrazonamide,
+    // P-16.9.2: symmetrical polyfunctional N families use superscript parent-structure locants
+    // instead of the formerly used prime series.
     SymmetricPolyfunctional,
+    // P-16.9.3: other or nonsymmetric N cases combine superscript parent locants with primes.
     OtherOrNonsymmetric,
 }
 
@@ -192,15 +196,22 @@ pub struct ChalcogenLocant {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OtherPrimeContext {
+    // P-16.9.5(a): fusion nomenclature uses primes to identify attached components.
     Fusion,
+    // P-16.9.5(b): fullerene fusion uses primes for the nonfullerene component positions.
     FullereneFusion,
+    // P-16.9.5 and later cross-references: natural-product fusion is a closed additional prime
+    // domain handled explicitly rather than as free-form punctuation.
     NaturalProductFusion,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DifferentiatedPrimeContext {
+    // P-16.9.4(a): multiplicative nomenclature modifies identical locants with primes.
     MultiplicativeNomenclature,
+    // P-16.9.4(b): spiro-fused systems use primes for positions in polycyclic systems.
     SpiroFusedSystem,
+    // P-16.9.4(c): ring assemblies use primes to distinguish identical locants.
     RingAssembly,
 }
 
