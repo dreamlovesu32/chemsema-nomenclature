@@ -1,0 +1,797 @@
+{
+  "schema": "chemsema-nomenclature/all-content-audit/1",
+  "chapter": 7,
+  "first": null,
+  "generatedOn": "2026-07-23",
+  "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
+  "summary": {
+    "totalLeaves": 87,
+    "allContentComplete": 87,
+    "needsReview": 0
+  },
+  "records": [
+    {
+      "section": "P-70.1",
+      "title": "General Methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-70.2",
+      "title": "Seniority of Radicals and Ions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-70.3.1",
+      "title": "Suffixes, prefixes, and endings for radicals and ions in substitutive nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-70.3.2",
+      "title": "Basic multiplying prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-70.3.3",
+      "title": "Order of citing suffixes and endings",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-70.4",
+      "title": "General Rules for the Selection of Preferred Names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.1",
+      "title": "General Methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.2.1",
+      "title": "Monovalent radicals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.2.2",
+      "title": "Divalent and trivalent radicals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.2.3",
+      "title": "Multiple radical centers (polyradicals)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.2.4",
+      "title": "Acyclic radicals derived by the removal of one or more hydrogen atoms from nonterminal chain positions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.2.5",
+      "title": "The λ-convention",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.2.6",
+      "title": "‘Added indicated hydrogen’ for radicals of mancude systems",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.3.1",
+      "title": "Acyl radicals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.3.2",
+      "title": "Removal of hydrogen atoms from an amine, imine, or amide characteristic group",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.3.3",
+      "title": "Polyamine, polyimine and polyamide radicals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.3.4",
+      "title": "Removal of the hydrogen atom of a hydroxy group (or chalcogen analogue) of an acid or hydroxy compound",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.4",
+      "title": "Assemblies of Parent Radicals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.5",
+      "title": "Prefixes Denoting Radicals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.6",
+      "title": "Order of Citation and Seniority of Suffixes ‘yl’, ‘ylidene’, and ‘ylidyne’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-71.7",
+      "title": "Choice of Parent Radical",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.1",
+      "title": "General Methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.2.1",
+      "title": "Functional class nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.2.2.1",
+      "title": "Anions derived from parent hydrides and their derivatives",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.2.2.2.1",
+      "title": "Anions derived from acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.2.2.2.2",
+      "title": "Anions derived from hydroxy compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.2.2.2.3",
+      "title": "Anions derived from amines and imines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.2.2.2.4",
+      "title": "Anions derived from other characteristic groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.3",
+      "title": "Anions Formed by Addition of Hydride Ions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.4",
+      "title": "Skeletal Replacement (‘a’) Nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.5.1",
+      "title": "Assemblies of parent anions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.5.2",
+      "title": "‘Ide’ and ‘uide’ centers in the same parent hydride",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.5.3",
+      "title": "Anionic characteristic groups on anionic parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.6.1",
+      "title": "Prefixes for anionic centers derived from acid characteristic groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.6.2",
+      "title": "Prefixes for anionic chalcogens",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.6.3",
+      "title": "Systematically formed prefixes that include anionic center(s)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.7",
+      "title": "Choice of an Anionic Parent Structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.8.1",
+      "title": "The suffix ‘uide’ is preferred to the suffix ‘ide’ with a parent hydride named by the λ-convention",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-72.8.2",
+      "title": "The suffix ‘ide’ is preferred to the suffix ‘uide’ involved with the λ-convention",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.1.1",
+      "title": "Cationic centers in parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.1.2.1",
+      "title": "Cationic compounds derived from neutral compounds expressed by suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.1.2.2",
+      "title": "Uronium ions and chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.2.1",
+      "title": "Functional class names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.2.2.1",
+      "title": "Cationic centers in parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.2.2.2",
+      "title": "‘Added indicated hydrogen’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.2.2.3",
+      "title": "Diazonium ions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.2.3",
+      "title": "Cationic centers on characteristic groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.3.1",
+      "title": "Application of the λ-convention with the suffix ‘ylium’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.3.2",
+      "title": "Retained names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.4",
+      "title": "Skeletal Replacement (‘a’) Nomenclature for Cations",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.5.1",
+      "title": "Assemblies of parent cations",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.5.2",
+      "title": "‘Ium’ and ‘ylium’ centers in the same parent hydride",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.5.3",
+      "title": "Cationic characteristic groups on parent cations",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.6",
+      "title": "Cationic Prefix Names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.7",
+      "title": "Choice of a Parent Structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.8.1",
+      "title": "The suffix ‘-ylium’ is preferred to the suffix ‘-ium’ with a parent hydride modified by the λ-convention",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-73.8.2",
+      "title": "The suffix ‘ium’ is preferred to the suffix ‘ylium’ with a parent hydride modified by the λ-convention",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.1.1",
+      "title": "Ionic centers in the same parent structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.1.2",
+      "title": "Zwitterionic compounds with at least one ionic center on a",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.1.3",
+      "title": "Anionic and cationic centers on different parent structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.1.1",
+      "title": "‘Ylides’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.1.2",
+      "title": "Amine oxides, imine oxides, and their chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.1.3",
+      "title": "Amine imides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.1.4",
+      "title": "Phosphine oxides and chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.1.5",
+      "title": "Phosphine imides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.2.1",
+      "title": "Allyl type compounds with delocalized general structure",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.2.2",
+      "title": "The propargyl (propynyl) type including compounds with canonical resonance forms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.2.3",
+      "title": "The carbene type including compounds having with canonical resonance forms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-74.2.3",
+      "title": "Dipolar substituent groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.1",
+      "title": "Radical Ions Formed by the Addition or Removal of of Electrons",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.2.1",
+      "title": "Examples of radical anions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.2.2",
+      "title": "Examples of radical cations",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.2.3",
+      "title": "Examples of zwitterionic radical ions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.2.4",
+      "title": "‘Added indicated hydrogen’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.3.1",
+      "title": "Radical ions on ionic suffix groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.3.2",
+      "title": "Radical ions other than those named by using ionic suffix groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-75.4",
+      "title": "Ionic and Radical Centers in Different Parent Structures",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-76.1",
+      "title": "Delocalization in Names Involving One Radical or Ionic Center in an Otherwise Conjugated Double Bonds Structure is Denoted by the Appropriate Suffix without Locants",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.1.1",
+      "title": "Preferred IUPAC names for salts of organic bases are binary names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.1.2",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for monosalts of di- or polyamines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.1.3",
+      "title": "Traditional methods of naming salts of organic base when",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.2.1",
+      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.2.2",
+      "title": "Substitutive nomenclature is used to derive IUPAC preferred names for monosalts of polyhydroxy compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.3.1",
+      "title": "Preferred IUPAC names are binary names formed by citing the name of the cation followed by that of the anion",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-77.3.2",
+      "title": "Substitutive nomenclature is used to derive preferred IUPAC names for",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    }
+  ]
+}
