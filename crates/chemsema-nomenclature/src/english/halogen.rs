@@ -88,6 +88,13 @@ pub fn name_halogen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
         return Err(unsupported("atom outside the neutral C/F/Cl/Br/I slice"));
     }
     let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
+    if graph
+        .bonds
+        .iter()
+        .any(|bond| bond.kind == BondKind::Aromatic)
+    {
+        return name_halobenzene_compound(&indexed);
+    }
     if !indexed.is_connected() || graph.bonds.iter().any(|bond| bond.kind != BondKind::Single) {
         return Err(unsupported(
             "rings, multiple bonds, or disconnected structures",
@@ -209,6 +216,181 @@ pub fn name_halogen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
             "P-61.3.1 functional-class alternatives are outside this preferred-name slice".into(),
         ],
     })
+}
+
+fn name_halobenzene_compound(indexed: &IndexedGraph) -> Result<NamingResult, NamingFailure> {
+    if !indexed.is_connected() {
+        return Err(unsupported("disconnected aromatic halogen graph"));
+    }
+    let carbons = indexed
+        .atoms
+        .iter()
+        .enumerate()
+        .filter_map(|(index, atom)| (atom.atomic_number == 6).then_some(index))
+        .collect::<Vec<_>>();
+    if carbons.len() != 6 || indexed.atoms.len() == 6 {
+        return Err(unsupported(
+            "aromatic halogen slice requires a substituted benzene ring",
+        ));
+    }
+    let carbon_set = carbons
+        .iter()
+        .copied()
+        .collect::<std::collections::HashSet<_>>();
+    let mut attachments = Vec::<(usize, Halogen)>::new();
+    for &carbon in &carbons {
+        let carbon_neighbors = indexed.adjacency[carbon]
+            .iter()
+            .filter(|neighbor| carbon_set.contains(neighbor))
+            .copied()
+            .collect::<Vec<_>>();
+        if carbon_neighbors.len() != 2
+            || !carbon_neighbors.iter().all(|neighbor| {
+                matches!(
+                    indexed.bond_kind(carbon, *neighbor),
+                    Some(BondKind::Aromatic)
+                )
+            })
+        {
+            return Err(unsupported(
+                "aromatic halogen slice requires a benzene ring",
+            ));
+        }
+        for &neighbor in &indexed.adjacency[carbon] {
+            if carbon_set.contains(&neighbor) {
+                continue;
+            }
+            let halogen = halogen(indexed.atoms[neighbor].atomic_number)?;
+            if indexed.adjacency[neighbor].len() != 1
+                || indexed.atoms[neighbor].implicit_hydrogens != 0
+                || !matches!(indexed.bond_kind(carbon, neighbor), Some(BondKind::Single))
+            {
+                return Err(invalid(
+                    "a benzene halogen prefix atom must have one single bond and no hydrogen",
+                ));
+            }
+            attachments.push((carbon, halogen));
+        }
+    }
+    if attachments.is_empty() || attachments.len() + carbons.len() != indexed.atoms.len() {
+        return Err(unsupported(
+            "aromatic halogen slice permits only halogen substituents",
+        ));
+    }
+    let mut candidates = Vec::new();
+    for order in ring_numberings(&carbons) {
+        let positions = order
+            .iter()
+            .enumerate()
+            .map(|(index, node)| (*node, index + 1))
+            .collect::<HashMap<_, _>>();
+        candidates.push(
+            attachments
+                .iter()
+                .map(|(carbon, halogen)| (*positions.get(carbon).unwrap(), *halogen))
+                .collect::<Vec<_>>(),
+        );
+    }
+    candidates.sort_by_key(|placements| halobenzene_numbering_key(placements));
+    let name = render_halobenzene_name(&candidates[0])?;
+    Ok(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.3.1.halobenzene-prefix".into(),
+                source_section: "P-61.3.1".into(),
+                summary: "expressed standard-valence halogens on a benzene parent by halo prefixes"
+                    .into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.11.1".into(),
+                source_section: "P-61.11.1".into(),
+                summary: "selected the lowest locant set for simple halogen prefixes on benzene"
+                    .into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.11.2".into(),
+                source_section: "P-61.11.2".into(),
+                summary:
+                    "used prefix citation order as the tie-break after the locant set was equal"
+                        .into(),
+            },
+        ],
+        warnings: vec![
+            "This is the aromatic benzene subset of the P-61.3.1 halogen prefix route.".into(),
+        ],
+    })
+}
+
+fn ring_numberings(carbons: &[usize]) -> Vec<Vec<usize>> {
+    let mut output = Vec::new();
+    for start in 0..carbons.len() {
+        for reverse in [false, true] {
+            output.push(
+                (0..carbons.len())
+                    .map(|offset| {
+                        let index = if reverse {
+                            (start + carbons.len() - offset) % carbons.len()
+                        } else {
+                            (start + offset) % carbons.len()
+                        };
+                        carbons[index]
+                    })
+                    .collect(),
+            );
+        }
+    }
+    output
+}
+
+fn halobenzene_numbering_key(
+    placements: &[(usize, Halogen)],
+) -> (Vec<usize>, Vec<(String, usize)>) {
+    let mut locants = placements
+        .iter()
+        .map(|(locant, _)| *locant)
+        .collect::<Vec<_>>();
+    locants.sort_unstable();
+    let mut citation = placements
+        .iter()
+        .map(|(locant, halogen)| (halogen.prefix.to_owned(), *locant))
+        .collect::<Vec<_>>();
+    citation.sort();
+    (locants, citation)
+}
+
+fn render_halobenzene_name(placements: &[(usize, Halogen)]) -> Result<String, NamingFailure> {
+    let mut by_prefix = BTreeMap::<&str, Vec<usize>>::new();
+    for (locant, halogen) in placements {
+        by_prefix.entry(halogen.prefix).or_default().push(*locant);
+    }
+    let total = placements.len();
+    let mut parts = Vec::new();
+    for (prefix, mut locants) in by_prefix {
+        locants.sort_unstable();
+        let token = if locants.len() == 1 {
+            prefix.to_owned()
+        } else {
+            format!(
+                "{}{}",
+                basic_multiplicative_prefix(locants.len())
+                    .ok_or_else(|| unsupported("multiplicity outside P-16.3 table"))?,
+                prefix
+            )
+        };
+        if total == 1 {
+            parts.push(token);
+        } else {
+            parts.push(
+                locanted_fragment(&comma_separated(&locants).map_err(invalid)?, &token)
+                    .map_err(invalid)?,
+            );
+        }
+    }
+    Ok(format!("{}benzene", parts.join("-")))
 }
 
 pub fn parse_halogen_name(name: &str) -> Result<EnglishHalogenNameParseResult, NamingFailure> {
@@ -593,6 +775,24 @@ mod tests {
                 .unwrap()
                 .name,
             "2-chlorohexane"
+        );
+        assert_eq!(
+            name_halogen_compound(&parse_smiles("Clc1ccccc1").unwrap())
+                .unwrap()
+                .name,
+            "chlorobenzene"
+        );
+        assert_eq!(
+            name_halogen_compound(&parse_smiles("Clc1ccc(Cl)c(Cl)c1").unwrap())
+                .unwrap()
+                .name,
+            "1,2,4-trichlorobenzene"
+        );
+        assert_eq!(
+            name_halogen_compound(&parse_smiles("Brc1cccc(Cl)c1").unwrap())
+                .unwrap()
+                .name,
+            "1-bromo-3-chlorobenzene"
         );
         assert_eq!(
             name_halogen_compound(&parse_smiles("CC(C)(Cl)C").unwrap())
