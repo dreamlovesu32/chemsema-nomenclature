@@ -1,0 +1,33 @@
+{
+  "schema": "chemsema-nomenclature/rule-atom-promotion-report/1",
+  "ruleSet": "en-iupac-blue-book-2013-v3",
+  "batch": "en-first20-foundational-rules-2026-07-23",
+  "sections": [
+    "P-10",
+    "P-11",
+    "P-12.1",
+    "P-12.2",
+    "P-12.3",
+    "P-12.4",
+    "P-13.1",
+    "P-13.2",
+    "P-13.3.1",
+    "P-13.3.2",
+    "P-13.3.3",
+    "P-13.4.1",
+    "P-13.4.2",
+    "P-13.4.3",
+    "P-13.5.1",
+    "P-13.5.2",
+    "P-13.5.3",
+    "P-13.6",
+    "P-13.7",
+    "P-13.8.1"
+  ],
+  "promotedAtoms": 152,
+  "implementationSymbols": [
+    "english_foundational_rule_for_section",
+    "english_foundational_rule_atom_policy"
+  ],
+  "claimBoundary": "Foundational policy/operation rule semantics only; not arbitrary molecule naming coverage."
+}

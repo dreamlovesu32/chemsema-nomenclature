@@ -2,6 +2,7 @@ pub mod advanced;
 mod alkane;
 mod appendix_reference;
 mod cyclic;
+mod foundational;
 mod functional;
 pub mod fundamentals;
 pub mod general;
@@ -37,6 +38,11 @@ mod stereo;
 pub use alkane::name_alkane;
 pub use appendix_reference::*;
 pub use cyclic::name_hydrocarbon;
+pub use foundational::{
+    ENGLISH_FOUNDATIONAL_FIRST20_SECTIONS, FoundationalRuleAtomPolicy, FoundationalRuleFamily,
+    FoundationalRuleStatus, FoundationalSectionRule, english_foundational_first20_sections,
+    english_foundational_rule_atom_policy, english_foundational_rule_for_section,
+};
 pub use functional::{
     EnglishOxygenNameParseResult, OxygenFunctionClass, P6421RetainedKetoneStatus,
     P6451CarbonylPrefixKind, P6471CarbonylAnalogueSeniority, P6511RetainedAcidStatus,
