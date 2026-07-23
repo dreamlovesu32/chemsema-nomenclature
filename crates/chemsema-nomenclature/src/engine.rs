@@ -3322,6 +3322,8 @@ fn append_public_name_writing_decisions(
         }
     };
 
+    // P-10/P-11: public English naming starts inside the organic-compound rule scope before a
+    // parent and modifiers are selected by the downstream rule modules.
     push(
         "P-10",
         "kept the public English result within the organic nomenclature rule-set boundary",
@@ -3330,17 +3332,21 @@ fn append_public_name_writing_decisions(
         "P-11",
         "kept the public English result within the supported organic-compound nomenclature scope",
     );
+    // P-12.4: keep the selected preferred/preselected/retained/general category visible in the
+    // decision trace instead of returning an unclassified string.
     push(
         "P-12.4",
         "used the current public methodology to select a single canonical English name",
     );
     if kind == NameKind::Preferred {
+        // P-12.1: a requested PIN path must be distinct from alternative general names.
         push(
             "P-12.1",
             "classified the public English result as a preferred IUPAC name in this supported slice",
         );
     }
     if kind == NameKind::Retained {
+        // P-12.3: retained names remain a category, not a spelling fallback.
         push(
             "P-12.3",
             "classified the public English result as a retained name in this supported slice",
@@ -3398,6 +3404,8 @@ fn append_public_name_writing_decisions(
         );
     }
     if contains_parent_hydride_name(name) {
+        // P-14.1/P-15.1.1: parent-hydride names are validated as parent components, with standard
+        // valence/bonding assumptions owned by the parent-hydride modules.
         push(
             "P-14.1.1",
             "used skeletal bonding equivalents plus hydrogens to validate the parent-hydride graph",
@@ -3422,6 +3430,9 @@ fn append_public_name_writing_decisions(
         );
     }
     if contains_basic_multiplicative_prefix(name) {
+        // P-14.2/P-16.3: ordinary multiplicative prefixes describe repeated simple components.
+        // P-13.6 is not cited here; that operation is reserved below for repeated parent-structure
+        // assemblies linked by a multi-valent structure.
         push(
             "P-14.2.1",
             "used a basic numerical/multiplicative prefix in the public English name",
@@ -3438,12 +3449,10 @@ fn append_public_name_writing_decisions(
             "P-16.3.3",
             "used a basic multiplicative prefix such as di, tri, or tetra for a simple repeated component",
         );
-        push(
-            "P-13.6",
-            "used multiplicative nomenclature for repeated supported name components",
-        );
     }
     if contains_locant(name) {
+        // P-14.3/P-14.4: locants and numbering are cited only when the public spelling contains an
+        // actual locant-bearing construction.
         push("P-14.3.1", "used Arabic locants in the public English name");
         push(
             "P-14.4",
@@ -3451,6 +3460,7 @@ fn append_public_name_writing_decisions(
         );
     }
     if contains_simple_prefix(name) {
+        // P-14.5: detachable prefixes are cited from the actual rendered prefix components.
         push(
             "P-14.5.1",
             "cited a simple substituent or functional prefix in the public English name",
@@ -3492,7 +3502,17 @@ fn append_public_name_writing_decisions(
             "used the euphonic a in a polyunsaturated parent name",
         );
     }
-    if name.contains("oxo") {
+    if contains_functional_replacement_affix(name) {
+        // P-13.2.2: functional replacement affixes such as thio/seleno/telluro/imido/nitrido are
+        // replacement operations, separate from the P-16.8 euphonic-letter spelling rule.
+        push(
+            "P-13.2",
+            "used a supported replacement affix for exchange of oxygen or an oxygen-containing group",
+        );
+    }
+    if contains_functional_replacement_euphonic_o_junction(name) {
+        // P-16.8.1: cite euphonic-o only for functional-replacement consonant junctions, not merely
+        // because the ordinary oxo prefix contains the letter o.
         push(
             "P-16.8.1",
             "used the euphonic o in a supported replacement/prefix component",
@@ -3548,15 +3568,13 @@ fn append_public_name_writing_decisions(
     }
     if has_suffix_component(name) {
         if has_substitutive_prefix_or_characteristic_suffix(name) {
+            // P-13.1: characteristic suffixes and detachable prefixes express exchange of parent
+            // hydrogens for introduced atoms or groups in the supported substitutive path.
             push(
                 "P-13.1",
                 "expressed replacement of parent hydrogens by an introduced atom or group through a supported prefix or characteristic suffix",
             );
         }
-        push(
-            "P-13.4.1",
-            "used a suffix operation in the supported public English name",
-        );
         push(
             "P-13.4.2",
             "changed the parent ending to attach a supported suffix or unsaturation ending",
@@ -3566,19 +3584,32 @@ fn append_public_name_writing_decisions(
             "placed a supported suffix in the public English name",
         );
     }
+    if has_subtractive_suffix_component(name) {
+        // P-13.4.1: only subtractive suffixes that encode loss of hydrogen/hydron/hydride are cited
+        // here; ordinary characteristic-group suffixes are handled above without this section.
+        push(
+            "P-13.4.1",
+            "used a supported subtractive suffix for loss of hydrogen, hydron, or hydride from a parent",
+        );
+    }
     if has_functional_parent_component(name) {
+        // P-15.1.2: retained functional parents and characteristic-group parents remain separate
+        // from simple parent hydrides.
         push(
             "P-15.1.2",
             "used a supported functional parent compound or characteristic-group parent component",
         );
     }
     if has_ane_ene_yne_component(name) {
+        // P-15.1.4: ane/ene/yne endings are ending components, not P-13.1 substituent operations.
         push(
             "P-15.1.4",
             "placed ane, ene, or yne ending components in the supported public name",
         );
     }
     if contains_simple_prefix(name) || contains_citation_order_pair(name) {
+        // P-13.1/P-15.1.5: detachable prefixes in substitutive names express introduced atoms or
+        // groups and are then ordered as prefix components.
         push(
             "P-13.1",
             "expressed replacement of parent hydrogens by an introduced atom or group through a supported prefix or characteristic suffix",
@@ -3586,6 +3617,14 @@ fn append_public_name_writing_decisions(
         push(
             "P-15.1.5",
             "placed supported prefixes in citation order in the public English name",
+        );
+    }
+    if contains_multiplicative_parent_assembly(name) {
+        // P-13.6/P-15.3: reserve multiplicative-operation tracing for linked repetitions of parent
+        // structures, not for every ordinary di-/tri- prefix.
+        push(
+            "P-13.6",
+            "used multiplicative nomenclature for repeated parent structures linked by a multivalent structure",
         );
     }
     if name.contains('(') && name.contains(')') {
@@ -3632,6 +3671,35 @@ fn contains_simple_prefix(name: &str) -> bool {
     ]
     .iter()
     .any(|prefix| name.contains(prefix))
+}
+
+fn contains_functional_replacement_affix(name: &str) -> bool {
+    [
+        "thioic acid",
+        "dithioic acid",
+        "selenoic acid",
+        "telluroic acid",
+        "thioxo",
+        "selenoxo",
+        "telluroxo",
+        "imido",
+        "nitrido",
+    ]
+    .iter()
+    .any(|affix| name.contains(affix))
+}
+
+fn contains_functional_replacement_euphonic_o_junction(name: &str) -> bool {
+    [
+        "sulfonodiimidic",
+        "phosphononitridic",
+        "phosphonoimid",
+        "phosphononitrid",
+        "sulfonoimid",
+        "sulfononitrid",
+    ]
+    .iter()
+    .any(|junction| name.contains(junction))
 }
 
 fn contains_parent_hydride_name(name: &str) -> bool {
@@ -3700,17 +3768,15 @@ fn has_suffix_component(name: &str) -> bool {
     .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
 }
 
+fn has_subtractive_suffix_component(name: &str) -> bool {
+    ["yl", "diyl", "triyl", "ide", "diide", "ylium", "diylium"]
+        .iter()
+        .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
+}
+
 fn has_functional_parent_component(name: &str) -> bool {
     [
-        "ol",
-        "thiol",
-        "selenol",
-        "tellurol",
-        "one",
-        "al",
-        "oic acid",
-        "amide",
-        "nitrile",
+        "ol", "thiol", "selenol", "tellurol", "one", "al", "oic acid", "amide", "nitrile",
     ]
     .iter()
     .any(|suffix| name.ends_with(suffix) || name.contains(&format!("{suffix} ")))
@@ -3718,6 +3784,18 @@ fn has_functional_parent_component(name: &str) -> bool {
 
 fn has_substitutive_prefix_or_characteristic_suffix(name: &str) -> bool {
     contains_simple_prefix(name) || has_functional_parent_component(name)
+}
+
+fn contains_multiplicative_parent_assembly(name: &str) -> bool {
+    name.contains("bis[")
+        || name.contains("tris[")
+        || name.contains("tetrakis[")
+        || name.contains("nitrilotri")
+        || name.contains("oxydi")
+        || name.contains("methylenedi")
+        || name.contains("ethylenedi")
+        || name.contains("dicyclo")
+        || name.contains("dibenz")
 }
 
 fn has_ane_ene_yne_component(name: &str) -> bool {

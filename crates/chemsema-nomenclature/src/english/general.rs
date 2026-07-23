@@ -17,10 +17,16 @@ pub enum NameDesignation {
 impl NameDesignation {
     pub const fn token(self) -> &'static str {
         match self {
+            // P-12.1: preferred names are the selected single names for the supported PIN path.
             Self::Preferred => "PIN",
+            // P-12.2: preselected names are selected for parent hydrides outside ordinary carbon
+            // organic compounds and must not be promoted as organic PINs.
             Self::Preselected => "preselected",
+            // P-12.3: a retained name may itself be preferred.
             Self::RetainedPreferred => "retained-PIN",
+            // P-12.3: some retained names remain allowed only in general nomenclature.
             Self::RetainedGeneral => "retained-general",
+            // P-10/P-12.1: non-PIN systematic alternatives remain valid only when unambiguous.
             Self::GeneralSystematic => "general-systematic",
         }
     }
@@ -44,6 +50,7 @@ pub struct NameCandidate {
 }
 
 pub fn organic_nomenclature_scope(carbon_atoms: usize) -> Result<(), String> {
+    // P-10/P-11: the organic-nomenclature scope used here requires carbon as the principal element.
     if carbon_atoms == 0 {
         Err("P-10/P-11 organic nomenclature requires at least one carbon atom".into())
     } else {
@@ -55,12 +62,17 @@ pub fn select_designated_name(
     candidates: &[NameCandidate],
     organic_derivative: bool,
 ) -> Result<&NameCandidate, String> {
+    // P-12.4: methodology requires selecting from designated preferred/preselected/retained
+    // categories rather than returning whichever synonym was encountered first.
     if candidates.is_empty() {
         return Err("P-12.4 name selection requires candidates".into());
     }
     let eligible = |designation| match designation {
+        // P-12.1/P-12.3: preferred and retained-preferred names are eligible in organic PIN space.
         NameDesignation::Preferred | NameDesignation::RetainedPreferred => true,
+        // P-12.2: preselected names are not used as organic PINs for organic derivatives.
         NameDesignation::Preselected => !organic_derivative,
+        // P-12.1/P-12.3: general systematic and retained-general alternatives are not PIN choices.
         NameDesignation::RetainedGeneral | NameDesignation::GeneralSystematic => false,
     };
     let selected: Vec<_> = candidates
@@ -82,6 +94,8 @@ pub enum AffixPosition {
 }
 
 pub fn prefixed(parent: &str, prefix: &str, locants: &[&str]) -> Result<String, String> {
+    // P-13.1/P-15.1.5: a detachable prefix modifies the selected parent; locants precede the
+    // prefix when the introduced atom/group is position-specific.
     nonempty(parent, "parent")?;
     nonempty(prefix, "prefix")?;
     let head = if locants.is_empty() {
@@ -93,6 +107,8 @@ pub fn prefixed(parent: &str, prefix: &str, locants: &[&str]) -> Result<String, 
 }
 
 pub fn suffixed(parent: &str, suffix: &str, locants: &[&str]) -> Result<String, String> {
+    // P-13/P-15.1.3: suffix construction attaches a named ending to the selected parent, with
+    // locants placed at the suffix junction when needed.
     nonempty(parent, "parent")?;
     nonempty(suffix, "suffix")?;
     if locants.is_empty() {
@@ -103,6 +119,7 @@ pub fn suffixed(parent: &str, suffix: &str, locants: &[&str]) -> Result<String, 
 }
 
 pub fn separate_word(parent: &str, word: &str) -> Result<String, String> {
+    // P-13.3.3/P-15.2: functional-class style names keep the class term as a separate word.
     nonempty(parent, "parent")?;
     nonempty(word, "separate word")?;
     Ok(format!("{parent} {word}"))
@@ -114,6 +131,7 @@ pub fn parse_affixed<'a>(
     position: AffixPosition,
 ) -> Result<&'a str, String> {
     match position {
+        // P-13/P-15: inverse parsing mirrors the affix position selected during name construction.
         AffixPosition::Prefix => value
             .strip_prefix(affix)
             .ok_or_else(|| "P-13/P-15 expected prefix".into()),
@@ -146,6 +164,8 @@ pub enum NomenclatureOperation {
 }
 
 pub fn operation_is_reversible(operation: NomenclatureOperation) -> bool {
+    // P-13: the listed formal operations describe reversible relationships between a compound and
+    // the parent structure used to construct its name.
     matches!(
         operation,
         NomenclatureOperation::Substitution
@@ -170,6 +190,7 @@ pub fn skeletal_replacement_name(
     parent: &str,
     replacements: &[(usize, &str)],
 ) -> Result<String, String> {
+    // P-13.2.1.1/P-15.4: skeletal replacement is expressed by locanted replacement "a" prefixes.
     nonempty(parent, "parent")?;
     if replacements.is_empty()
         || replacements
@@ -187,6 +208,7 @@ pub fn skeletal_replacement_name(
 }
 
 pub fn additive_hydro_name(parent: &str, locants: &[usize]) -> Result<String, String> {
+    // P-13.3.1: additive hydro prefixes record added hydrogen at explicit locants.
     if locants.is_empty() {
         return Err("P-13.3.1 additive hydro requires hydrogen-addition locants".into());
     }
@@ -206,10 +228,12 @@ pub fn additive_hydro_name(parent: &str, locants: &[usize]) -> Result<String, St
 }
 
 pub fn additive_ionic_suffix(parent: &str, hydron: bool) -> Result<String, String> {
+    // P-13.3.2: additive suffixes can express addition of hydron or related ionic particles.
     suffixed(parent, if hydron { "ium" } else { "uide" }, &[])
 }
 
 pub fn subtractive_suffix(parent: &str, loss: &str) -> Result<String, String> {
+    // P-13.4.1: subtractive suffixes distinguish loss of hydrogen, hydron, or hydride.
     let suffix = match loss {
         "H-radical" => "yl",
         "hydron" => "ide",
@@ -220,6 +244,8 @@ pub fn subtractive_suffix(parent: &str, loss: &str) -> Result<String, String> {
 }
 
 pub fn change_ending(parent: &str, old: &str, new: &str) -> Result<String, String> {
+    // P-13.4.2: subtractive operation may be expressed by changing an ending, not by adding an
+    // ordinary substitutive characteristic suffix.
     let stem = parent
         .strip_suffix(old)
         .ok_or("P-13.4.2 old ending is absent")?;
@@ -228,6 +254,7 @@ pub fn change_ending(parent: &str, old: &str, new: &str) -> Result<String, Strin
 }
 
 pub fn dehydro_or_nor(parent: &str, locants: &[usize], nor: bool) -> Result<String, String> {
+    // P-13.4.3: dehydro/nor prefixes encode subtractive removal and therefore require locants.
     if locants.is_empty() {
         return Err("P-13.4.3 requires locants".into());
     }
@@ -243,6 +270,7 @@ pub fn dehydro_or_nor(parent: &str, locants: &[usize], nor: bool) -> Result<Stri
 }
 
 pub fn ring_assembly_name(parent: &str, count: usize) -> Result<String, String> {
+    // P-13.5.1: ring assembly joins two or more identical ring units.
     if count < 2 {
         return Err("P-13.5.1 ring assembly requires at least two units".into());
     }
@@ -250,6 +278,7 @@ pub fn ring_assembly_name(parent: &str, count: usize) -> Result<String, String> 
 }
 
 pub fn conjunctive_name(ring: &str, chain: &str, suffix: &str) -> Result<String, String> {
+    // P-13.5.2: conjunctive operation juxtaposes ring and chain components before the suffix.
     for (value, role) in [(ring, "ring"), (chain, "chain"), (suffix, "suffix")] {
         nonempty(value, role)?;
     }
@@ -257,6 +286,8 @@ pub fn conjunctive_name(ring: &str, chain: &str, suffix: &str) -> Result<String,
 }
 
 pub fn cyclize(parent: &str, locants: Option<(usize, usize)>) -> Result<String, String> {
+    // P-13.5.3: cyclization forms a ring from a parent; explicit locants must be distinct when
+    // supplied.
     nonempty(parent, "parent")?;
     Ok(match locants {
         Some((first, second)) if first > 0 && second > 0 && first != second => {
@@ -274,6 +305,8 @@ pub fn multiplicative_parent_name(
     multiplier: &str,
     locant_sets: &[&str],
 ) -> Result<String, String> {
+    // P-13.6/P-15.3: multiplicative nomenclature repeats parent structures linked by a multivalent
+    // group; it is not the same as an ordinary di-/tri- prefix on one parent.
     nonempty(parent, "parent")?;
     nonempty(multiplier, "multiplicative group")?;
     if locant_sets.len() < 2 || locant_sets.iter().any(|locant| locant.is_empty()) {
@@ -287,6 +320,8 @@ pub fn multiplicative_parent_name(
 }
 
 pub fn fusion_name(attached: &str, parent: &str, descriptor: &str) -> Result<String, String> {
+    // P-13.7: fusion operation joins ring systems and therefore requires both components plus the
+    // fusion descriptor.
     for (value, role) in [
         (attached, "attached component"),
         (parent, "parent"),
@@ -302,6 +337,7 @@ pub fn natural_product_removal(
     removed: &str,
     use_des: bool,
 ) -> Result<String, String> {
+    // P-13.8.1: natural-product de/des operations record removal from a named parent framework.
     nonempty(parent, "natural-product parent")?;
     nonempty(removed, "removed group")?;
     Ok(format!(
@@ -311,6 +347,7 @@ pub fn natural_product_removal(
 }
 
 pub fn anhydro_name(parent: &str, first: usize, second: usize) -> Result<String, String> {
+    // P-13.8.2: anhydro names require two distinct hydroxy positions that form the internal ether.
     if first == 0 || second == 0 || first == second {
         return Err("P-13.8.2 anhydro requires two distinct hydroxy locants".into());
     }
@@ -328,6 +365,7 @@ pub enum LocantOmissionContext {
 }
 
 pub const fn locant_may_be_omitted(context: LocantOmissionContext) -> bool {
+    // P-14.3: locants may be omitted only in the named contexts where position is unambiguous.
     matches!(
         context,
         LocantOmissionContext::TerminalAcyclicMonoOrDiCharacteristicGroup

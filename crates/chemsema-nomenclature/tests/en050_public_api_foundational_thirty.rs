@@ -1,6 +1,8 @@
 use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::fundamentals::Element;
+use chemsema_nomenclature::english::general::{multiplicative_parent_name, subtractive_suffix};
+use chemsema_nomenclature::english::orthography::functional_replacement_junction;
 use chemsema_nomenclature::english::parent_graph::ParentHydrideSkeleton;
 use chemsema_nomenclature::english::polycycles::{
     Bridge, VonBaeyerDescriptor, name_von_baeyer_parent,
@@ -157,10 +159,6 @@ fn butane_diol() -> ChemicalGraphV1 {
     parse_smiles("OCCC(O)C").unwrap()
 }
 
-fn oxobutanoic_acid() -> ChemicalGraphV1 {
-    parse_smiles("CC(=O)CC(=O)O").unwrap()
-}
-
 fn chlorinated_hexane() -> ChemicalGraphV1 {
     parse_smiles("CCCCC(Cl)C").unwrap()
 }
@@ -198,16 +196,26 @@ fn en050_p_12_4_single_canonical_methodology_is_public_roundtrip() {
 
 #[test]
 fn en050_p_13_1_substitutive_pathway_is_public_roundtrip() {
-    assert_public_roundtrip_cites("P-13.1", hexane(), "hexane", NameKind::Preferred);
-}
-
-#[test]
-fn en050_p_13_4_1_suffix_operation_is_public_roundtrip() {
     assert_public_roundtrip_cites(
-        "P-13.4.1",
+        "P-13.1",
         butane_diol(),
         "butane-1,3-diol",
         NameKind::Preferred,
+    );
+}
+
+#[test]
+fn en050_p_13_4_1_subtractive_suffix_operation_is_not_a_characteristic_suffix() {
+    assert_eq!(subtractive_suffix("meth", "H-radical").unwrap(), "methyl");
+
+    let named = structure_to_name(&butane_diol(), &options(NameKind::Preferred)).unwrap();
+    assert_eq!(named.name, "butane-1,3-diol");
+    assert!(
+        !named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-13.4.1"),
+        "P-13.4.1 is subtractive suffix nomenclature, not a generic characteristic-suffix citation"
     );
 }
 
@@ -222,12 +230,20 @@ fn en050_p_13_4_2_parent_ending_change_is_public_roundtrip() {
 }
 
 #[test]
-fn en050_p_13_6_multiplicative_name_component_is_public_roundtrip() {
-    assert_public_roundtrip_cites(
-        "P-13.6",
-        dimethylpentane(),
-        "2,3-dimethylpentane",
-        NameKind::Preferred,
+fn en050_p_13_6_multiplicative_operation_is_not_an_ordinary_di_prefix() {
+    assert_eq!(
+        multiplicative_parent_name("benzene", "methanediyl", &["1", "1'"]).unwrap(),
+        "1,1'-methanediyl(benzene)"
+    );
+
+    let named = structure_to_name(&dimethylpentane(), &options(NameKind::Preferred)).unwrap();
+    assert_eq!(named.name, "2,3-dimethylpentane");
+    assert!(
+        !named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-13.6"),
+        "P-13.6 is the multiplicative operation for repeated parent structures, not every di- prefix"
     );
 }
 
@@ -324,12 +340,24 @@ fn en050_p_16_6_4_lambda_symbol_position_is_public_roundtrip() {
 }
 
 #[test]
-fn en050_p_16_8_1_euphonic_o_is_public_roundtrip() {
-    assert_public_roundtrip_cites(
-        "P-16.8.1",
-        oxobutanoic_acid(),
-        "3-oxobutanoic acid",
-        NameKind::Preferred,
+fn en050_p_16_8_1_euphonic_o_is_functional_replacement_not_oxo_prefix() {
+    assert_eq!(
+        functional_replacement_junction("phosphon", "nitridic").unwrap(),
+        "phosphononitridic"
+    );
+
+    let named = structure_to_name(
+        &parse_smiles("CC(=O)CC(=O)O").unwrap(),
+        &options(NameKind::Preferred),
+    )
+    .unwrap();
+    assert_eq!(named.name, "3-oxobutanoic acid");
+    assert!(
+        !named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-16.8.1"),
+        "P-16.8.1 is an euphonic-o rule for functional replacement, not the ordinary oxo prefix"
     );
 }
 
