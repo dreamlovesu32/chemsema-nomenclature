@@ -47,6 +47,128 @@ use crate::{
 #[derive(Debug, Default, Clone, Copy)]
 pub struct EnglishIupac2013Engine;
 
+type GraphNameRoute = fn(&ChemicalGraphV1) -> Result<NamingResult, NamingFailure>;
+
+const EARLY_EXACT_KIND_ROUTES: &[GraphNameRoute] = &[
+    name_appendix_reference_graph,
+    name_p10_biochemical_graph,
+    name_stereochemical_compound,
+    name_isotopic_compound,
+    name_p63_5_cyclic_chalcogen,
+    name_p63_6_sulfoxide_sulfone,
+    name_p63_1_3_heterol,
+    name_p63_1_4_hydroxy_prefix_mode,
+    name_p63_1_5_chalcogenol_analogue,
+    name_p63_2_3_retained_ether,
+    name_p63_2_4_systematic_ether,
+    name_p63_2_5_chalcogen_ether_analogue,
+    name_p63_3_chalcogen_peroxide_analogue,
+    name_p63_4_chalcogen_hydroperoxide_analogue,
+    name_p63_7_polyfunctional_chalcogenol,
+    name_p63_8_chalcogen_salt,
+    name_p63_8_2_cyclic_salt_heterocycle,
+];
+
+const PREFERRED_FALLBACK_ROUTES: &[GraphNameRoute] = &[
+    name_p61_prefix_compound,
+    name_p61_3_2_hetero_halogen,
+    name_p61_3_3_hypervalent_iodine,
+    name_p61_5_2_hetero_nitro,
+    name_p61_5_3_aci_nitro,
+    name_p61_6_heterone,
+    name_p61_8_hetero_isocyanato,
+    name_p61_10_fulminate,
+    name_p62_amine,
+    name_parent_hydride_preferred_graph,
+    name_p22_ring_preferred_graph,
+    name_p23_von_baeyer_preferred_graph,
+    name_simple_suffix_preferred_graph,
+    name_high_ion_salt_preferred_graph,
+];
+
+fn try_exact_kind_routes(
+    graph: &ChemicalGraphV1,
+    requested_kind: NameKind,
+    routes: &[GraphNameRoute],
+) -> Option<NamingResult> {
+    routes.iter().find_map(|route| {
+        route(graph)
+            .ok()
+            .filter(|result| result.kind == requested_kind)
+    })
+}
+
+fn finish_public_name_result(
+    mut result: NamingResult,
+    requested_kind: NameKind,
+) -> Result<NamingResult, NamingFailure> {
+    if result.kind != requested_kind {
+        return Err(NamingFailure::Unsupported {
+            feature: format!(
+                "requested {:?} name but current rule selected {:?}",
+                requested_kind, result.kind
+            ),
+            rule_area: "preferred, systematic, retained, and common name classification".into(),
+        });
+    }
+    append_public_name_writing_decisions(&result.name, result.kind, &mut result.decisions);
+    Ok(result)
+}
+
+fn first_success_route(
+    graph: &ChemicalGraphV1,
+    routes: &[GraphNameRoute],
+) -> Result<NamingResult, NamingFailure> {
+    let mut last_failure = None;
+    for route in routes {
+        match route(graph) {
+            Ok(result) => return Ok(result),
+            Err(error) => last_failure = Some(error),
+        }
+    }
+    Err(last_failure.unwrap_or_else(|| NamingFailure::Unsupported {
+        feature: "no graph naming route was configured".into(),
+        rule_area: "English IUPAC 2013 graph naming pipeline".into(),
+    }))
+}
+
+fn name_preferred_graph(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    match name_organic(graph) {
+        Ok(result) => Ok(result),
+        Err(primary_error) => {
+            first_success_route(graph, PREFERRED_FALLBACK_ROUTES).map_err(|_| primary_error)
+        }
+    }
+}
+
+fn name_parent_hydride_preferred_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    name_parent_hydride_graph(graph, NameKind::Preferred)
+}
+
+fn name_p22_ring_preferred_graph(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    name_p22_ring_graph(graph, NameKind::Preferred)
+}
+
+fn name_p23_von_baeyer_preferred_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    name_p23_von_baeyer_graph(graph, NameKind::Preferred)
+}
+
+fn name_simple_suffix_preferred_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    name_simple_suffix_public_graph(graph, NameKind::Preferred)
+}
+
+fn name_high_ion_salt_preferred_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    name_high_ion_salt_public_graph(graph, NameKind::Preferred)
+}
+
 impl NomenclatureEngine for EnglishIupac2013Engine {
     fn name_graph(
         &self,
@@ -62,179 +184,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         graph
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
-        if let Ok(mut result) = name_appendix_reference_graph(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
+        if let Some(result) = try_exact_kind_routes(graph, options.kind, EARLY_EXACT_KIND_ROUTES) {
+            return finish_public_name_result(result, options.kind);
         }
-        if let Ok(mut result) = name_p10_biochemical_graph(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_stereochemical_compound(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_isotopic_compound(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_5_cyclic_chalcogen(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_6_sulfoxide_sulfone(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_1_3_heterol(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_1_4_hydroxy_prefix_mode(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_1_5_chalcogenol_analogue(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_2_3_retained_ether(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_2_4_systematic_ether(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_2_5_chalcogen_ether_analogue(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_3_chalcogen_peroxide_analogue(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_4_chalcogen_hydroperoxide_analogue(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_7_polyfunctional_chalcogenol(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_8_chalcogen_salt(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_p63_8_2_cyclic_salt_heterocycle(graph) {
-            if result.kind == options.kind {
-                append_public_name_writing_decisions(
-                    &result.name,
-                    result.kind,
-                    &mut result.decisions,
-                );
-                return Ok(result);
-            }
-        }
-        if let Ok(mut result) = name_high_ion_salt_public_graph(graph, options.kind) {
-            append_public_name_writing_decisions(&result.name, result.kind, &mut result.decisions);
-            return Ok(result);
+        if let Ok(result) = name_high_ion_salt_public_graph(graph, options.kind) {
+            return finish_public_name_result(result, options.kind);
         }
         if options.kind != NameKind::Systematic
             && let Some(parent) =
@@ -245,15 +199,18 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         {
             let kind = retained_hydrocarbon_kind(parent);
             if kind == options.kind {
-                return Ok(naming_result(
-                    parent.name(),
-                    kind,
-                    "P-22.1.3",
-                    "named a retained hydrocarbon parent through the public graph API",
-                ));
+                return finish_public_name_result(
+                    naming_result(
+                        parent.name(),
+                        kind,
+                        "P-22.1.3",
+                        "named a retained hydrocarbon parent through the public graph API",
+                    ),
+                    options.kind,
+                );
             }
         }
-        let mut result = if options.kind == NameKind::Systematic {
+        let result = if options.kind == NameKind::Systematic {
             match name_parent_hydride_graph(graph, options.kind) {
                 Ok(result) => result,
                 Err(_) => match name_p22_ring_graph(graph, options.kind) {
@@ -282,36 +239,9 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 },
             }
         } else {
-            match name_organic(graph) {
-                Ok(result) => result,
-                Err(error) => name_p61_prefix_compound(graph)
-                    .or_else(|_| name_p61_3_2_hetero_halogen(graph))
-                    .or_else(|_| name_p61_3_3_hypervalent_iodine(graph))
-                    .or_else(|_| name_p61_5_2_hetero_nitro(graph))
-                    .or_else(|_| name_p61_5_3_aci_nitro(graph))
-                    .or_else(|_| name_p61_6_heterone(graph))
-                    .or_else(|_| name_p61_8_hetero_isocyanato(graph))
-                    .or_else(|_| name_p61_10_fulminate(graph))
-                    .or_else(|_| name_p62_amine(graph))
-                    .or_else(|_| name_parent_hydride_graph(graph, options.kind))
-                    .or_else(|_| name_p22_ring_graph(graph, options.kind))
-                    .or_else(|_| name_p23_von_baeyer_graph(graph, options.kind))
-                    .or_else(|_| name_simple_suffix_public_graph(graph, options.kind))
-                    .or_else(|_| name_high_ion_salt_public_graph(graph, options.kind))
-                    .map_err(|_| error)?,
-            }
+            name_preferred_graph(graph)?
         };
-        if result.kind != options.kind {
-            return Err(NamingFailure::Unsupported {
-                feature: format!(
-                    "requested {:?} name but current rule selected {:?}",
-                    options.kind, result.kind
-                ),
-                rule_area: "preferred, systematic, retained, and common name classification".into(),
-            });
-        }
-        append_public_name_writing_decisions(&result.name, result.kind, &mut result.decisions);
-        Ok(result)
+        finish_public_name_result(result, options.kind)
     }
 
     fn parse_name(&self, input: &NameInput) -> Result<NameParseResult, NamingFailure> {
