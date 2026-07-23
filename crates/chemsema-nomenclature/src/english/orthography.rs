@@ -134,18 +134,39 @@ impl StyledText {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum VowelJunction {
+    // P-16.7.1(a): terminal e in a parent hydride or ene/yne ending is elided before a vowel-starting
+    // suffix or ending.
     ParentHydrideOrUnsaturationEnding,
+    // P-16.7.1(b): terminal a in Hantzsch-Widman replacement prefixes is elided before the stem.
     HantzschWidmanAPrefix,
+    // P-16.7.1(c): terminal a in a numerical multiplicative prefix is elided before a/o in the
+    // specified contexts.
     MultiplicativePrefixBeforeAOrO,
+    // P-16.7.1(d): terminal a of an element prefix in a repeating unit is elided before the next
+    // vowel-starting component.
     ElementAPrefixInRepeatingUnit,
+    // P-16.7.1(e): terminal o of a functional-replacement infix is elided before a vowel.
     FunctionalReplacementInfix,
+    // P-16.7.1(f): benzo loses terminal o before a vowel-starting heterocycle component in the
+    // stated exception.
     BenzoBeforeVowelInitialHeterocycle,
+    // P-16.7.2(a): conjunctive names retain terminal vowels.
     ConjunctiveName,
+    // P-16.7.2(b): replacement or numerical multiplicative prefixes in skeletal replacement retain
+    // terminal vowels.
     SkeletalReplacementPrefix,
+    // P-16.7.2(c): homogeneous acyclic noncarbon parent hydrides retain terminal vowels.
     HomogeneousAcyclicHeterohydride,
+    // P-16.7.2(d): multiplicative parent compounds retain terminal vowels.
     MultiplicativeParentCompound,
+    // P-16.7.2(e): numerical multiplicative prefixes before substituent-prefix names retain
+    // terminal vowels.
     MultiplicativePrefixBeforeSubstituent,
+    // P-16.7.2(f): component prefixes of compound/complex prefixes retain terminal vowels before
+    // following vowel-starting prefixes.
     CompoundOrComplexPrefix,
+    // P-16.7.2(g): attached fusion components retain terminal vowels, except where a specific
+    // benzo exception is represented by `BenzoBeforeVowelInitialHeterocycle`.
     FusionAttachedComponent,
 }
 
