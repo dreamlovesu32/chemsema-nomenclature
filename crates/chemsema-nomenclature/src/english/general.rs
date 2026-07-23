@@ -632,8 +632,12 @@ pub fn adduct_name(components: &[AdductComponent]) -> Result<String, String> {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParentStructureKind {
+    // P-15.1.1: parent hydrides have only hydrogen attached to the skeletal parent.
     ParentHydride,
+    // P-15.1.1/P-15.1.3: functionalized parent hydrides carry characteristic suffixes.
     FunctionalizedParentHydride,
+    // P-15.1.2: functional parent compounds such as retained acids/phenols have separate
+    // modification limits.
     FunctionalParentCompound,
 }
 
@@ -672,7 +676,11 @@ pub fn validate_functional_parent_modification(
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SuffixKind {
+    // P-15.1.3: a functional suffix denotes the principal characteristic group and excludes other
+    // characteristic groups from suffix expression.
     Functional,
+    // P-15.1.3: cumulative suffixes for radicals/ions/substituent groups can combine with other
+    // cumulative suffixes and with functional suffixes.
     Cumulative,
 }
 
@@ -681,6 +689,7 @@ pub fn unsaturation_before_functional_suffix(
     unsaturation: &str,
     functional: &str,
 ) -> Result<String, String> {
+    // P-15.1.4: ene/yne endings describe unsaturation before a functional suffix is attached.
     for (value, role) in [
         (stem, "stem"),
         (unsaturation, "unsaturation ending"),
@@ -726,6 +735,8 @@ pub fn validate_name_indicators(
     multiplicative_prefixes: &[&str],
     descriptors: &[(&str, TextStyle)],
 ) -> Result<(), String> {
+    // P-15.1.6: locants, multiplicative prefixes, and stereodescriptors are independent
+    // nomenclatural indicators; empty indicators are not meaningful rule objects.
     if locants.iter().any(|value| value.is_empty())
         || multiplicative_prefixes.iter().any(|value| value.is_empty())
         || descriptors.iter().any(|(value, _)| value.is_empty())
@@ -797,6 +808,8 @@ pub fn validate_retained_substitution(
     on_skeletal_heteroatom: bool,
     replaces_characteristic_hydrogen: bool,
 ) -> Result<(), String> {
+    // P-15.1.8: retained parents carry substitutability classes, from unlimited substitution to
+    // limited characteristic-group or compulsory-prefix substitution and finally no substitution.
     let allowed = match policy {
         RetainedParentSubstitutability::FreelySubstitutable => true,
         RetainedParentSubstitutability::CarbonOnly => !on_skeletal_heteroatom,
@@ -809,6 +822,8 @@ pub fn validate_retained_substitution(
 }
 
 pub fn functional_class_name(group_names: &[&str], class: &str) -> Result<String, String> {
+    // P-15.2.1: functional-class names cite substituent group names as separate words before the
+    // class name; equal/different groups are ordered before the class word is emitted.
     if group_names.is_empty() || group_names.iter().any(|name| name.is_empty()) || class.is_empty()
     {
         return Err("P-15.2.1 functional-class names require group names and a class".into());
@@ -819,10 +834,13 @@ pub fn functional_class_name(group_names: &[&str], class: &str) -> Result<String
 }
 
 pub fn functional_modifier_name(parent: &str, modifier: &str) -> Result<String, String> {
+    // P-15.2.2: functional modifiers are separate words after the parent/class name.
     separate_word(parent, modifier)
 }
 
 pub fn choose_functional_class<'a>(classes: &'a [(&'a str, usize)]) -> Result<&'a str, String> {
+    // P-15.2.3: when functional classes compete, choose by the seniority order supplied from P-41
+    // or the relevant class-specific section.
     classes
         .iter()
         .min_by_key(|(_, seniority)| *seniority)
@@ -831,6 +849,8 @@ pub fn choose_functional_class<'a>(classes: &'a [(&'a str, usize)]) -> Result<&'
 }
 
 pub fn validate_polyfunctional_class(functions: &[&str], same_class: bool) -> Result<(), String> {
+    // P-15.2.4: polyfunctional compounds should normally move to substitutive nomenclature;
+    // same-class repetition can be represented, mixed classes need the seniority table.
     if functions.len() < 2 || functions.iter().any(|function| function.is_empty()) {
         return Err("P-15.2.4 polyfunctional compounds require multiple functions".into());
     }
@@ -852,6 +872,8 @@ pub fn validate_multiplicative_domain(
     symmetry: MultiplicativeLinkSymmetry,
     all_links_equivalent: bool,
 ) -> Result<(), String> {
+    // P-15.3.0/P-15.3.1: multiplicative nomenclature is reserved for two or more identical parent
+    // structures linked through a di- or polyvalent group with the expected link equivalence.
     if identical_parents < 2 {
         return Err(
             "P-15.3 multiplicative nomenclature requires identical parent structures".into(),
@@ -911,6 +933,8 @@ pub enum MultiplicativeNomenclatureLimitation {
 pub fn validate_multiplicative_nomenclature_limit(
     limitation: Option<MultiplicativeNomenclatureLimitation>,
 ) -> Result<(), String> {
+    // P-15.3.4: if any disallowed group/unit condition is present, preferred naming falls back to
+    // substitutive nomenclature instead of a multiplicative name.
     match limitation {
         None => Ok(()),
         Some(MultiplicativeNomenclatureLimitation::UnitsNotIdentical) => {
@@ -1021,6 +1045,8 @@ pub fn validate_acyclic_skeletal_replacement_parent(
     heteroatom_locants: &[usize],
     terminal_atom_is_allowed: bool,
 ) -> Result<(), String> {
+    // P-15.4.3.1/P-15.4.3.2: acyclic skeletal-replacement parents need explicit heteroatom
+    // locants and may terminate only on the allowed carbon/heteroatom set.
     if heteroatom_locants.is_empty() || heteroatom_locants.contains(&0) {
         return Err(
             "P-15.4.3 heteroacyclic parent hydrides require positive heteroatom locants".into(),
@@ -1118,9 +1144,22 @@ pub fn functional_replacement_component(
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConjunctiveNameLimitation {
-    SideChainContainsRing,
-    PrincipalGroupNotInSideChain,
+    // P-15.6.2(a): no conjunctive name when a double bond links the side chain to the ring.
+    DoubleBondLinksSideChainToRing,
+    // P-15.6.2(b): a double bond or heteroatom in the side chain blocks the conjunctive method.
+    SideChainContainsDoubleBondOrHeteroatom,
+    // P-15.6.2(c): two identical characteristic groups on the side chain require substitutive
+    // treatment unless the maximum-principal-group condition is still satisfied upstream.
+    SideChainHasTwoIdenticalPrincipalGroups,
+    // P-15.6.2(d): a higher-priority principal group directly on the cyclic component blocks this
+    // conjunctive construction.
+    HigherPriorityPrincipalGroupOnRing,
+    // P-15.6.2(e): multiple same-kind principal groups on the cyclic component block the method.
+    SamePrincipalGroupRepeatedOnRing,
+    // P-15.6.1.5/P-15.6.2: competing side chains require seniority analysis or substitutive names.
     MoreThanOneDifferentSideChainCompetes,
+    // P-15.6.3: examples make the substitutive analysis the PIN even when a conjunctive name can be
+    // analyzed.
     SubstitutiveNameRequiredAsPin,
 }
 
@@ -1133,12 +1172,20 @@ pub fn validate_conjunctive_nomenclature(
     nonempty(side_chain, "side-chain component")?;
     match limitation {
         None => Ok(()),
-        Some(ConjunctiveNameLimitation::SideChainContainsRing) => {
-            Err("P-15.6.2 conjunctive nomenclature is not used when the side chain contains a ring".into())
+        Some(ConjunctiveNameLimitation::DoubleBondLinksSideChainToRing) => {
+            Err("P-15.6.2 conjunctive nomenclature is not used when a double bond links the side chain to the ring".into())
         }
-        Some(ConjunctiveNameLimitation::PrincipalGroupNotInSideChain) => Err(
-            "P-15.6.2 conjunctive nomenclature requires the principal characteristic group in the side chain"
-                .into(),
+        Some(ConjunctiveNameLimitation::SideChainContainsDoubleBondOrHeteroatom) => Err(
+            "P-15.6.2 conjunctive nomenclature is not used when the side chain contains a double bond or heteroatom".into(),
+        ),
+        Some(ConjunctiveNameLimitation::SideChainHasTwoIdenticalPrincipalGroups) => Err(
+            "P-15.6.2 conjunctive nomenclature is not used for this repeated side-chain principal-group pattern".into(),
+        ),
+        Some(ConjunctiveNameLimitation::HigherPriorityPrincipalGroupOnRing) => Err(
+            "P-15.6.2 conjunctive nomenclature is not used when a higher-priority principal group is directly attached to the ring".into(),
+        ),
+        Some(ConjunctiveNameLimitation::SamePrincipalGroupRepeatedOnRing) => Err(
+            "P-15.6.2 conjunctive nomenclature is not used when same-kind principal groups are located on the ring".into(),
         ),
         Some(ConjunctiveNameLimitation::MoreThanOneDifferentSideChainCompetes) => Err(
             "P-15.6.2 competing different side chains require substitutive analysis".into(),
@@ -1155,6 +1202,8 @@ pub fn analyze_conjunctive_name<'a>(
     chain: &str,
     suffix: &str,
 ) -> Result<(&'a str, &'a str, &'a str), String> {
+    // P-15.6.3: a conjunctive name is analyzable into cyclic component, side chain, and suffix even
+    // when the preferred IUPAC name is the substitutive alternative.
     let expected = conjunctive_name(ring, chain, suffix)?;
     if value == expected {
         let ring_end = ring.len();

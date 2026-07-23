@@ -281,8 +281,8 @@ fn evidence_v2_p_15_6_2() {
     assert!(
         validate_conjunctive_nomenclature(
             "benzene",
-            "cyclohexylmethanol",
-            Some(ConjunctiveNameLimitation::SideChainContainsRing)
+            "ethenol",
+            Some(ConjunctiveNameLimitation::SideChainContainsDoubleBondOrHeteroatom)
         )
         .is_err()
     );
@@ -290,7 +290,7 @@ fn evidence_v2_p_15_6_2() {
         validate_conjunctive_nomenclature(
             "benzene",
             "ethyl",
-            Some(ConjunctiveNameLimitation::PrincipalGroupNotInSideChain)
+            Some(ConjunctiveNameLimitation::HigherPriorityPrincipalGroupOnRing)
         )
         .is_err()
     );
