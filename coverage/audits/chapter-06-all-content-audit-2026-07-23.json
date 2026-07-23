@@ -1,0 +1,2408 @@
+{
+  "schema": "chemsema-nomenclature/all-content-audit/1",
+  "chapter": 6,
+  "first": null,
+  "generatedOn": "2026-07-23",
+  "ledger": "coverage\\all-content\\en-iupac-blue-book-2013-v3.json",
+  "summary": {
+    "totalLeaves": 266,
+    "allContentComplete": 266,
+    "needsReview": 0
+  },
+  "records": [
+    {
+      "section": "P-60.1",
+      "title": "Topical Outline",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-60.2",
+      "title": "Presentation of Names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.1",
+      "title": "General Methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.2.1",
+      "title": "Acyclic hydrocarbons",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.2.2",
+      "title": "Cyclic hydrocarbons",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.2.3",
+      "title": "Hydrocarbons consisting of rings and chains",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.2.4",
+      "title": "Structures containing heterocycles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.3.1",
+      "title": "Halogen atoms in its standard bonding number",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.3.2",
+      "title": "Halogen atoms attached to heteroatoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.3.3",
+      "title": "Compounds containing the group –I(OH)2 or similar groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.3.4",
+      "title": "Retained names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.4",
+      "title": "Diazo Compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.5.1",
+      "title": "Nitro and nitroso compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.5.2",
+      "title": "Nitro attached to heteroatoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.5.3",
+      "title": "aci-Nitro compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.6",
+      "title": "Heterones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.7",
+      "title": "Azides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.8",
+      "title": "Isocyanates",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.9",
+      "title": "Isocyanides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.10",
+      "title": "Fulminates and Isofulminates",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.11.1",
+      "title": "Low locants assigned as a set",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-61.11.2",
+      "title": "Low locants assigned to the prefix cited first in the name",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.1",
+      "title": "General Methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.2.1",
+      "title": "Primary amines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.2.2",
+      "title": "Secondary and tertiary amines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.2.3",
+      "title": "The prefix ‘amino’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.2.4",
+      "title": "Polyamines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.2.5",
+      "title": "Multiplicative nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.2.6",
+      "title": "Modification of the degree of saturation/unsaturation of amines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.3.1",
+      "title": "Substitutive names for imines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.4",
+      "title": "N-Substitution of Amines and Imines by Heteroatoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.5",
+      "title": "Amine Oxides, Imine Oxides, and Chalcogen Analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.6.1",
+      "title": "Cation and anion names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-62.6.2",
+      "title": "Salts of indefinite structure (adducts)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.1.1",
+      "title": "Retained names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.1.2",
+      "title": "Systematic names of alcohols, phenols, enols, and ynols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.1.3",
+      "title": "Heterols",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.1.4",
+      "title": "Substitutive nomenclature, prefix mode",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.1.5",
+      "title": "Sulfur, selenium and tellurium analogues of hydroxy compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.2.1",
+      "title": "Definitions and general methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.2.2",
+      "title": "Names of substituent groups R′-O–, R′-S–, R′-Se–, and R′-Te–",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.2.3",
+      "title": "Retained names of ethers",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.2.4",
+      "title": "Systematic names of ethers",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.2.5",
+      "title": "Names of chalcogen analogues of ethers, i.e., sulfides, selenides, and tellurides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.3.1",
+      "title": "Peroxides, disulfides, diselenides, and ditellurides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.3.2",
+      "title": "Mixed chalcogen analogues of peroxides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.4.1",
+      "title": "Hydroperoxides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.4.2",
+      "title": "Chalcogen analogues of hydroperoxides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.5",
+      "title": "Cyclic Ethers, Sulfides, Selenides, and Tellurides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.6",
+      "title": "Sulfoxides and Sulfones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.7",
+      "title": "Polyfunctional Compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.8.1",
+      "title": "Neutral salts of hydroxy compounds and their chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.8.2",
+      "title": "Cyclic salts are named as heterocycles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-63.8.3",
+      "title": "Partial salts of polyols and their chalcogen",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.1.1",
+      "title": "Ketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.1.2",
+      "title": "Pseudoketones and heterones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.2.1",
+      "title": "Retained names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.2.2.1",
+      "title": "Acyclic ketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.2.2.2",
+      "title": "Cyclic ketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.2.2.3",
+      "title": "Seniority order for numbering",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.2.2.4",
+      "title": "Ketenes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.3.1",
+      "title": "Cyclic anhydrides, esters and amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.3.2",
+      "title": "Acyclic pseudoketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.4.1",
+      "title": "Acyclic heterones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.4.2",
+      "title": "Thioketone and thioaldehyde oxides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.5.1",
+      "title": "Ketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.5.2",
+      "title": "Pseudoketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.6.1",
+      "title": "Chalcogen analogues of ketones, pseudoketones and heterones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.6.2",
+      "title": "Seniority order of suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.7.1",
+      "title": "Ketones, pseudoketones and heterones, and their chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.7.2",
+      "title": "There is no seniority order difference between ketones and pseudoketones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.7.3",
+      "title": "When an oxygen atom of a ketone, pseudoketone, or heterone is replaced by a sulfur, selenium or tellurium atom",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-64.8",
+      "title": "Acyloins",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.1",
+      "title": "Retained names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.2.1",
+      "title": "Carboxylic acid groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.2.2",
+      "title": "The suffix ‘carboxylic acid’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.2.3",
+      "title": "Seniority order for numbering",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.2.4",
+      "title": "Polyfunctional carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.3.1",
+      "title": "Carboximidic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.3.2",
+      "title": "Carbohydrazonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.3.3",
+      "title": "Carbohydroximic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.4",
+      "title": "Peroxycarboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.5.1",
+      "title": "Functional replacement in systematic names of carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.5.2",
+      "title": "Functional replacement in retained names of carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.5.3",
+      "title": "Functional replacement in peroxycarboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.6",
+      "title": "Amic, anilic, and aldehydic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.7.1",
+      "title": "Definitions and name formation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.7.2",
+      "title": "Carboxylic acids having retained names that are preferred IUPAC names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.7.3",
+      "title": "Carboxylic acids with names retained only for general nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.7.4",
+      "title": "Systematically named carboxylic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.7.5",
+      "title": "Mixed acyl groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.1.8",
+      "title": "Formic acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.2.1",
+      "title": "Carbonic acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.2.2",
+      "title": "Cyanic acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.2.3",
+      "title": "Di-, tri-, tetra-, and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.3.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.3.1",
+      "title": "Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.3.2",
+      "title": "Substitutive nomenclature, prefix mode for sulfonic, sulfinic, etc. acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.3.3",
+      "title": "Polyfunctional compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.4.1",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.5.1",
+      "title": "Acyl halides from suffix acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.5.2",
+      "title": "Acyl pseudohalides from suffix acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.5.3",
+      "title": "Acyl halides and pseudohalides from carbonic, cyanic, and the polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.5.4",
+      "title": "Acyl halides and pseudohalides as substituent groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.1",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.2",
+      "title": "Salts",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.1",
+      "title": "Definitions",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.2",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.1",
+      "title": "Monoesters",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.2",
+      "title": "Polyesters derived from a single acid component",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.3",
+      "title": "Polyesters formed from a single ‘alcoholic’ component",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.4",
+      "title": "Polyesters derived from multiple acid components and multiple ‘alcoholic’ components",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.5",
+      "title": "Partial esters from polybasic acids and salts",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.6",
+      "title": "Substitutive nomenclature is senior to functional class nomenclature for preferred IUPAC names for esters",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.3.7",
+      "title": "Esters of acids modified by functional replacement",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.4",
+      "title": "Pseudoesters",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.5",
+      "title": "Cyclic esters",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.6.3.6",
+      "title": "Acylals",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.1",
+      "title": "Symmetric anhydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.2",
+      "title": "Mixed anhydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.3",
+      "title": "Thioanhydrides and other chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.4",
+      "title": "Peroxyanhydrides and chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.5",
+      "title": "Diacyl derivatives of trioxidane and chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.6",
+      "title": "Di- and polyanhydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-65.7.7",
+      "title": "Cyclic anhydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.1.1",
+      "title": "Carboxamides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.1.2",
+      "title": "Sulfonamides, sulfinamides, and related selenium and tellurium amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.1.3",
+      "title": "Substitution of primary amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.1.4",
+      "title": "Amides denoted as prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.2",
+      "title": "Secondary and tertiary amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.3",
+      "title": "‘Hidden’ amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.4",
+      "title": "Chalcogen analogues of amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.5",
+      "title": "Lactams, lactims, sultams, and sultims",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.6.1",
+      "title": "Carbonic acid and related compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.6.2",
+      "title": "Cyanic acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.6.3",
+      "title": "Di- and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.1.7",
+      "title": "Polyfunctional amides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.2.1",
+      "title": "Acyclic imides and cyclic imides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.2.2",
+      "title": "Imide prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.0",
+      "title": "Definition",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.1",
+      "title": "Systematic names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.2",
+      "title": "Substituent groups derived from hydrazides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.3",
+      "title": "Substituted hydrazides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.4",
+      "title": "Chalogen analogues of hydrazides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.5",
+      "title": "Hydrazides from carbonic, cyanic, and di- and the polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.3.6",
+      "title": "Semioxamazones",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.1.1",
+      "title": "Suffixes for amidines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.1.2",
+      "title": "Amidines of carbonic, and di- and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.1.3",
+      "title": "Prefixes for the amidine characteristic group",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.1.4",
+      "title": "Substituted amidines",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.1.5",
+      "title": "Formamidine disulfides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.1.6",
+      "title": "Diamidides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.2.1",
+      "title": "Amidrazone suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.2.2",
+      "title": "Amidrazones of carbonic acid and di- and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.2.3",
+      "title": "Amidrazone prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.3.1",
+      "title": "Hydrazidine suffixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.3.2",
+      "title": "Hydrazidines derived from sulfonic acid, and similar selenium and tellurium acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.3.3",
+      "title": "Hydrazidines derived from carbonic acid and di- and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.3.4",
+      "title": "Hydrazidine prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.4.4",
+      "title": "Amidoximes (amide oximes)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.5.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.5.1",
+      "title": "Preferred names for nitriles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.5.2",
+      "title": "Substituted nitriles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.5.3",
+      "title": "Nitriles/cyanides corresponding to carbonic and di- and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.5.4",
+      "title": "Nitrile oxides and chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.6.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.6.1",
+      "title": "Systematic names of aldehydes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.6.2",
+      "title": "Aldehydes from di- and polycarbonic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.6.3",
+      "title": "Chalcogen analogues of aldehydes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.6.4",
+      "title": "Polyfunctional aldehydes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-66.6.5",
+      "title": "Acetals and ketals, hemiacetals and hemiketals, and their chalcogen analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.1",
+      "title": "Names of mononuclear noncarbon oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.2.1",
+      "title": "Mononuclear acids modified by infixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.2.2",
+      "title": "Mononuclear acids modified by prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.2.3",
+      "title": "General methodology for functional replacement nomenclature using infixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.2.4",
+      "title": "Mononuclear noncarbon oxoacids modified by functional replacement nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.2.5",
+      "title": "Acid halides and pseudohalides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.2.6",
+      "title": "Amides and hydrazides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.3",
+      "title": "Salts, esters and anhydrides of mononucleat noncarbon oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.1.1",
+      "title": "Preselected prefixes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.1.2",
+      "title": "Substituent groups for general nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.1.3",
+      "title": "Compound and complex substituent groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.2",
+      "title": "Substituent groups derived from boron acid and silicic acid",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.3",
+      "title": "Substituent groups derived from nitric and nitrous acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.4",
+      "title": "Substituent groups derived from chalcogen acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.4.5",
+      "title": "Substituent groups derived from halogen acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.5",
+      "title": "Seniority order among noncarbon oxoacids and derivatives",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.1.6",
+      "title": "aci-Nitro compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.2.1",
+      "title": "Preselected names",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.2.2",
+      "title": "Functional replacement derivatives of di- and polynuclear noncarbon oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.2.3",
+      "title": "Acid halides and pseudohalides of di- and polynuclear noncarbon oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.2.4",
+      "title": "Amides and hydrazides of di- and polynuclear noncarbon oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.2.5",
+      "title": "Esters and anhydrides of di- and polynuclear noncarbon oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.2.6",
+      "title": "Substituent groups derived from polyacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.3.1",
+      "title": "Polynuclear noncarbon oxoacids that cannot be formed on the basis of fundamental oxoacids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-67.3.2",
+      "title": "The disulfurous acid name dilemma",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.1",
+      "title": "Parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.2",
+      "title": "Names for substituent groups derived from parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.3",
+      "title": "Modification of the degree of hydrogenation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.4",
+      "title": "Functional parent compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.5.1",
+      "title": "Suffix nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.5.2",
+      "title": "Prefix nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.6.1",
+      "title": "Structures for Lewis ‘adducts’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.6.2",
+      "title": "General organic method for naming Lewis adducts",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.1.6.3",
+      "title": "Intramolecular adducts",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.0",
+      "title": "Introducction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.1",
+      "title": "Silicon, germanium, tin, and lead parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.2",
+      "title": "Substituent groups derived from parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.3",
+      "title": "Modification of the degree of hydrogenation",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.4",
+      "title": "Silicic acid as a functional parent compound",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.5",
+      "title": "Substitutive nomenclature: suffix mode",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.2.6",
+      "title": "Substitutive nomenclature: prefix mode",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.1",
+      "title": "Hydroxylamines, oximes, and nitrolic acids and nitrosolic acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.2",
+      "title": "Hydrazine and related compounds: hydrazones, azines, semicarbazides, semicarbazones, and carbonohydrazides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.1",
+      "title": "Substitution of diazene",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.2",
+      "title": "Azo compounds, R-N=N-R′",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.3",
+      "title": "Azoxy compounds, R-N=N(O)-R′",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.4",
+      "title": "Diazenecarbohydrazide, HN=N-CO-NH-NH2",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.5",
+      "title": "Formazan, H2N-N=CH-N=NH",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.6",
+      "title": "Carbodiazone [bis(diazenyl)methanone], HN=N-CO-N=NH",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.3.7",
+      "title": "Isodiazene, R2N+=N–",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.1.4",
+      "title": "Polyazanes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.2.1",
+      "title": "General methodology",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.2.2",
+      "title": "Parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.2.3",
+      "title": "Substitutive nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.3.3",
+      "title": "Bismuth compounds",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.1",
+      "title": "Three or more homogeneous contiguous chalcogen atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.2",
+      "title": "Three or more heterogeneous contiguous chalcogen atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.1",
+      "title": "Sulfanes, selanes, and tellanes",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.2",
+      "title": "Di- and polysulfoxides, polysulfones, and selenium and tellurium analogues",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.3",
+      "title": "Sulfimides, and chalcogen analogues, H2E=NH, where E = S, Se, or Te",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.4",
+      "title": "Sulfinylamines, RN=E=O, sulfonylamines, RN=E(=O)2 and chalcogen analogues where E = S, Se, or Te",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.5",
+      "title": "Sulfonediimines, RE(=NH)2R′ and chalcogen compounds where E = S, Se, or Te",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.6",
+      "title": "Sulfoximides, R2E(=O)=NR′ and chalcogen analogues where E = S, Se, or Te",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.7",
+      "title": "Sulfur diimides, HN=E=NH and chalcogen analogues where E = S, Se, or Te)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.4.3.8",
+      "title": "Sulfur triimides, E(=NH)3 and chalcogen analogues where E = S, Se, or Te)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.5.0",
+      "title": "Substitutive nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.5.1",
+      "title": "Nomenclature based on halogen parent hydrides",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.5.2",
+      "title": "Nomenclature of halogen acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-68.5.3",
+      "title": "Amides of halogen acids",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.0",
+      "title": "Introduction",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.1",
+      "title": "Organometallic Compounds of Elements in Groups 13, 14, 15, and 16",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.1",
+      "title": "Coordination nomenclature",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.2",
+      "title": "Definitions of terms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.3",
+      "title": "Compounds with at least one metal-carbon single bond",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.4",
+      "title": "Organometallic groups with multicenter bonding to carbon atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.5",
+      "title": "Bridging organometallic groups with multicenter bonding to carbon atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.6",
+      "title": "Organometallic compounds with unsaturated molecules and substituent groups",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.2.7",
+      "title": "‘‘Ocenes’’",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.3",
+      "title": "Organometallic Compounds of Elements in Groups 1 and 2",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.4",
+      "title": "Metallacycles",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.5.1",
+      "title": "Compounds having two identical or different metal atoms",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.5.2",
+      "title": "Compounds having one metal atom of class (1) and another atom of class (2)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    },
+    {
+      "section": "P-69.5.3",
+      "title": "For organometallic compounds having two metal atoms belonging to class (2)",
+      "status": "all-content-complete",
+      "atom_count": 1,
+      "implemented_atoms": 1,
+      "non_executable_atoms": 0,
+      "findings": []
+    }
+  ]
+}

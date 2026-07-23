@@ -53,11 +53,17 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   fifth-chapter Rust evidence tests that activate the concrete implementation symbols for
   characteristic-group seniority, suffix/prefix routing, retained names, and nitrogen-functional
   preferred-name rules.
+- Chapter P-6 is 266/266 all-content-complete as of
+  `coverage/audits/chapter-06-all-content-audit-2026-07-23.json`. Its gate is
+  `python tools/research/audit_all_content_completion.py --chapter 6 --strict`, plus the cited
+  sixth-chapter Rust evidence tests that activate the concrete implementation symbols for
+  characteristic-group, heteroatom, nitrogen, oxygen, chalcogen, salt/adduct, and related
+  functional nomenclature rules.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`
   is the authority for this gate and must fail on any non-strict rule-doc status.
-- Chapter P-6 has 266/266 evidence-v2 mappings. Its historical activation evidence includes the
+- Chapter P-6 also has 266/266 evidence-v2 mappings. Its historical activation evidence includes the
   P-63 chalcogen batches, P-61/P-62 focused batches, and
   `coverage/evidence/en-108-strict-sixth-chapter-p61-p62-methodology-closure-8.json`.
 - The current maturity report may still distinguish public-roundtrip fixture maturity from
