@@ -522,6 +522,24 @@ impl<'a> SmilesParser<'a> {
             return Err("SMILES has no atoms".into());
         }
         let hydrogens = self.hydrogen_counts()?;
+        if hydrogens.iter().enumerate().any(|(index, hydrogen_count)| {
+            *hydrogen_count == 0
+                && self.atoms[index].explicit_hydrogens.is_none()
+                && default_valence(
+                    self.atoms[index].atomic_number,
+                    self.atoms[index].aromatic,
+                    self.atoms[index].formal_charge,
+                )
+                .is_some_and(|default| self.bond_order_sum(index) > default)
+        }) {
+            self.assumptions.push(GraphAssumptionV1 {
+                code: "smiles-valence-exceeds-default-no-implicit-hydrogen".into(),
+                detail: Some(
+                    "RDKit-style SMILES valence exceeds the parser's default implicit-hydrogen table; GraphV1 stores zero implicit hydrogens instead of rejecting the structure"
+                        .into(),
+                ),
+            });
+        }
         let atoms = self
             .atoms
             .iter()
@@ -617,6 +635,9 @@ impl<'a> SmilesParser<'a> {
                     return Ok(0);
                 };
                 if valence[index] > default_valence {
+                    if allows_rdkit_high_valence(atom) {
+                        return Ok(0);
+                    }
                     return Err(format!(
                         "SMILES gives atom {} an unsupported valence",
                         index + 1
@@ -625,6 +646,21 @@ impl<'a> SmilesParser<'a> {
                 Ok((default_valence - valence[index]) as u8)
             })
             .collect()
+    }
+
+    fn bond_order_sum(&self, atom_index: usize) -> usize {
+        self.bonds
+            .iter()
+            .filter(|bond| bond.left == atom_index || bond.right == atom_index)
+            .map(|bond| match bond.kind {
+                BondKind::Single => 1,
+                BondKind::Double => 2,
+                BondKind::Triple => 3,
+                BondKind::Quadruple => 4,
+                BondKind::Aromatic => 1,
+                BondKind::Dative => 0,
+            })
+            .sum()
     }
 
     fn stereo_elements(&self, hydrogens: &[u8]) -> Vec<StereoElementV1> {
@@ -784,6 +820,20 @@ fn default_valence(atomic_number: u8, aromatic: bool, charge: i16) -> Option<usi
         (9 | 17 | 35 | 53 | 85, false) => Some(1),
         _ => None,
     }
+}
+
+fn allows_rdkit_high_valence(atom: &ParsedAtom) -> bool {
+    atom.aromatic
+        || matches!(
+            atom.atomic_number,
+            // Period 3+ p-block elements commonly appear in RDKit-accepted
+            // expanded-valence SMILES such as phosphates, sulfoxides,
+            // sulfones, halogen oxides, selenoxides, telluroxides, and the
+            // heavier group 14/15/16 analogues. Keep C/B/N/O/F outside this
+            // escape hatch so genuinely impossible organic skeletons like
+            // C#C#C remain parser errors.
+            14 | 15 | 16 | 17 | 32 | 33 | 34 | 35 | 50 | 51 | 52 | 53 | 82 | 83 | 84 | 85
+        )
 }
 
 fn canonical_symbol(symbol: &str) -> String {

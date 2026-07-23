@@ -166,6 +166,22 @@ fn independent_smiles_parser_preserves_components_isotopes_dative_and_stereo() {
 }
 
 #[test]
+fn independent_smiles_parser_accepts_rdkit_hypervalent_main_group_forms() {
+    for smiles in [
+        "NCC(=O)COP(=O)(O)O",
+        "O=P(O)(O)OC1C(O)C(O)C(O)C(O)C1O",
+        "NC(CS(=O)O)C(=O)O",
+        "CS(=O)(=O)C",
+    ] {
+        let graph = parse_smiles(smiles).expect("RDKit-style high-valence SMILES should parse");
+        assert!(graph.validate().is_ok());
+        assert!(graph.assumptions.iter().any(|assumption| {
+            assumption.code == "smiles-valence-exceeds-default-no-implicit-hydrogen"
+        }));
+    }
+}
+
+#[test]
 fn name_smiles_distinguishes_core_parse_success_from_naming_unsupported() {
     let result = EnglishIupac2013Engine.name_smiles(&SmilesNamingRequest {
         smiles: "c1ccccc1".into(),

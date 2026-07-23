@@ -3,6 +3,7 @@ use std::fs::File;
 use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::path::PathBuf;
 
+use chemsema_nomenclature::graph::{BondKind, ChemicalGraphV1, RadicalState};
 use chemsema_nomenclature::smiles::parse_smiles;
 use chemsema_nomenclature::{
     NameKind, NamingFailure, NamingLanguage, NamingOptions, structure_to_name,
@@ -16,6 +17,18 @@ enum WriteStatus {
     All,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Prefilter {
+    None,
+    CurrentFastSlice,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Mode {
+    ParseOnly,
+    CompareNames,
+}
+
 #[derive(Debug, Serialize)]
 struct Counts {
     total_rows: u64,
@@ -23,6 +36,7 @@ struct Counts {
     missing_smiles_or_name: u64,
     graph_converted: u64,
     skipped_too_large_for_batch_naming: u64,
+    skipped_by_prefilter: u64,
     generated: u64,
     exact_match: u64,
     normalized_match: u64,
@@ -31,16 +45,25 @@ struct Counts {
     unsupported: u64,
     ambiguous: u64,
     max_atoms_for_batch_naming: Option<usize>,
+    prefilter: &'static str,
+    mode: &'static str,
+    stop_after_mismatches: Option<u64>,
 }
 
 impl Counts {
-    fn new(max_atoms: Option<usize>) -> Self {
+    fn new(
+        max_atoms: Option<usize>,
+        prefilter: Prefilter,
+        mode: Mode,
+        stop_after_mismatches: Option<u64>,
+    ) -> Self {
         Self {
             total_rows: 0,
             skipped_malformed_rows: 0,
             missing_smiles_or_name: 0,
             graph_converted: 0,
             skipped_too_large_for_batch_naming: 0,
+            skipped_by_prefilter: 0,
             generated: 0,
             exact_match: 0,
             normalized_match: 0,
@@ -49,6 +72,15 @@ impl Counts {
             unsupported: 0,
             ambiguous: 0,
             max_atoms_for_batch_naming: max_atoms,
+            prefilter: match prefilter {
+                Prefilter::None => "none",
+                Prefilter::CurrentFastSlice => "current-fast-slice",
+            },
+            mode: match mode {
+                Mode::ParseOnly => "parse-only",
+                Mode::CompareNames => "compare-names",
+            },
+            stop_after_mismatches,
         }
     }
 }
@@ -72,8 +104,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut limit: Option<u64> = None;
     let mut max_atoms = Some(80_usize);
     let mut write_status = WriteStatus::Mismatch;
+    let mut prefilter = Prefilter::None;
+    let mut mode = Mode::CompareNames;
+    let mut stop_after_mismatches: Option<u64> = None;
+    let mut progress_every: Option<u64> = None;
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--parse-only" => mode = Mode::ParseOnly,
             "--input" => input = args.next().map(PathBuf::from),
             "--mismatches" => mismatches = args.next().map(PathBuf::from),
             "--limit" => {
@@ -102,6 +139,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     value => return Err(format!("unknown --write-status value: {value}").into()),
                 };
             }
+            "--stop-after-mismatches" => {
+                stop_after_mismatches = Some(
+                    args.next()
+                        .ok_or("--stop-after-mismatches requires a value")?
+                        .parse::<u64>()?,
+                );
+            }
+            "--progress-every" => {
+                progress_every = Some(
+                    args.next()
+                        .ok_or("--progress-every requires a value")?
+                        .parse::<u64>()?,
+                );
+            }
+            "--prefilter" => {
+                prefilter = match args.next().ok_or("--prefilter requires a value")?.as_str() {
+                    "none" => Prefilter::None,
+                    "current-fast-slice" => Prefilter::CurrentFastSlice,
+                    value => return Err(format!("unknown --prefilter value: {value}").into()),
+                };
+            }
             other => return Err(format!("unknown argument: {other}").into()),
         }
     }
@@ -119,7 +177,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         language: NamingLanguage::English,
         kind: NameKind::Systematic,
     };
-    let mut counts = Counts::new(max_atoms);
+    let mut counts = Counts::new(max_atoms, prefilter, mode, stop_after_mismatches);
     let mut line = String::new();
     let mut reader = reader;
     while reader.read_line(&mut line)? != 0 {
@@ -143,6 +201,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             counts.missing_smiles_or_name += 1;
             line.clear();
             continue;
+        }
+        if progress_every.is_some_and(|every| every > 0 && counts.total_rows % every == 0) {
+            eprintln!("{}", serde_json::to_string(&counts)?);
         }
 
         let graph = match parse_smiles(smiles) {
@@ -187,6 +248,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     graph_bonds: Some(graph.bonds.len()),
                     status: "too-large-for-batch-naming",
                     detail: "graph converted, but skipped by the comparison safety limit".into(),
+                },
+            )?;
+            line.clear();
+            continue;
+        }
+
+        if mode == Mode::ParseOnly {
+            line.clear();
+            continue;
+        }
+
+        if let Some(reason) = prefilter_rejection(prefilter, &graph, expected) {
+            counts.skipped_by_prefilter += 1;
+            write_difference(
+                write_status,
+                "prefilter-skipped",
+                &mut difference_writer,
+                &Difference {
+                    id,
+                    smiles,
+                    pubchem_iupac: expected,
+                    chemsema_name: None,
+                    graph_atoms: Some(graph.atoms.len()),
+                    graph_bonds: Some(graph.bonds.len()),
+                    status: "prefilter-skipped",
+                    detail: reason,
                 },
             )?;
             line.clear();
@@ -282,6 +369,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 )?;
             }
         }
+        if stop_after_mismatches.is_some_and(|target| counts.mismatch >= target) {
+            break;
+        }
         line.clear();
     }
     if let Some(mut writer) = difference_writer {
@@ -289,6 +379,62 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!("{}", serde_json::to_string_pretty(&counts)?);
     Ok(())
+}
+
+fn prefilter_rejection(
+    prefilter: Prefilter,
+    graph: &ChemicalGraphV1,
+    expected_name: &str,
+) -> Option<String> {
+    match prefilter {
+        Prefilter::None => None,
+        Prefilter::CurrentFastSlice => current_fast_slice_rejection(graph, expected_name),
+    }
+}
+
+fn current_fast_slice_rejection(graph: &ChemicalGraphV1, expected_name: &str) -> Option<String> {
+    if graph.components.len() != 1 || graph.components[0].count != 1 {
+        return Some("current fast comparison slice skips multi-component records".into());
+    }
+    if !graph.stereo.is_empty() {
+        return Some("current fast comparison slice skips stereochemical records".into());
+    }
+    if graph.atoms.iter().any(|atom| {
+        atom.isotope.is_some()
+            || atom.formal_charge != 0
+            || atom.radical != RadicalState::None
+            || !matches!(
+                atom.atomic_number,
+                6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53
+            )
+    }) {
+        return Some("current fast comparison slice skips charged, isotopic, radical, or unsupported-element records".into());
+    }
+    if graph.bonds.iter().any(|bond| {
+        !matches!(
+            bond.kind,
+            BondKind::Single | BondKind::Double | BondKind::Triple
+        )
+    }) {
+        return Some(
+            "current fast comparison slice skips aromatic, dative, or quadruple-bond records"
+                .into(),
+        );
+    }
+    let lower = expected_name.to_ascii_lowercase();
+    if lower.contains("phosphate")
+        || lower.contains("sulfate")
+        || lower.contains("azanium")
+        || lower.contains("aminium")
+        || lower.contains("oxide")
+        || lower.contains("purin")
+        || lower.contains("benz")
+        || lower.contains("phen")
+        || lower.contains("naphth")
+    {
+        return Some("current fast comparison slice skips name families known to route through slower or closed example paths".into());
+    }
+    None
 }
 
 fn normalize_name(name: &str) -> String {
