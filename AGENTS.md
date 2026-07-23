@@ -35,6 +35,12 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
 - Current strict English evidence-v2 progress is 1098/1098 (100.000%) after Chapter P-10 and the
   three appendix leaves were promoted through evidence-v2. `chemsema-casegen validate-coverage`
   is the authority for this count.
+- Chapter P-1 is 106/106 evidence-v2 complete and 106/106 strict-depth audited as of
+  `coverage/audits/chapter-01-evidence-depth-audit-2026-07-23.json`. The strict-depth gate is
+  `python tools/research/audit_chapter_evidence_depth.py --chapter 1 --strict`; it verifies that
+  every first-chapter leaf has source PDF pages, positive/negative/boundary cases, cited
+  implementations, public entry points, a test that exercises the cited implementation, a verified
+  rule-database registration assertion, and public graph/name invariant activation.
 - The generated English rule-document layer is also strict-clean: `rules/en/iupac-blue-book-2013-v3`
   has 1098/1098 `strict-verified-existing-card` records, zero unresolved fallback-boundary cards,
   and 22 reviewed nonstandard boundary exceptions. `python tools/research/validate_rule_docs.py`
@@ -193,6 +199,11 @@ records. Rule work must also read `docs/RULE_ENGINE_SPEC.zh-CN.md` and
   are regenerated. If `cargo test --workspace` fails on pre-existing unrelated sections, report the
   exact failing sections separately rather than hiding the failure or treating it as proof that the
   current chapter failed.
+- When re-auditing an older chapter whose evidence was produced before the P-6/P-9 strict style,
+  run `python tools/research/audit_chapter_evidence_depth.py --chapter <n> --write --strict` and fix
+  every `needs-review` record before claiming the chapter matches the later strict-depth standard.
+  A wrapping helper such as `assert_public_roundtrip("<section>", ...)` is acceptable only when it
+  checks both the verified rule database entry and public structure/name roundtrip invariants.
 - Before promoting any PDF-derived rule batch, run `python tools/research/audit_pdf_extraction.py
   --strict` after rule docs are regenerated, or run it without `--strict` as a discovery report when
   the repository still contains historical generated cards. Fix strict unreviewed source findings
