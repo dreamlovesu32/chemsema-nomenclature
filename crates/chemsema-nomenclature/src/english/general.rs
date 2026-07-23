@@ -940,6 +940,8 @@ pub enum ReplacementNomenclatureKind {
 pub const fn replacement_nomenclature_kind(
     replaces_skeletal_atom: bool,
 ) -> ReplacementNomenclatureKind {
+    // P-13.2: replacement first branches on whether the exchanged unit is part of the skeleton or
+    // a characteristic/functional group, because later eligibility rules differ for the two paths.
     if replaces_skeletal_atom {
         ReplacementNomenclatureKind::Skeletal
     } else {
@@ -948,6 +950,8 @@ pub const fn replacement_nomenclature_kind(
 }
 
 pub const fn skeletal_replacement_prefix(element: Element) -> &'static str {
+    // P-13.2.1.1/P-15.4: skeletal replacement uses element-specific "a" prefixes for the atom
+    // introduced into the skeleton.
     match element {
         Element::B => "bora",
         Element::Al => "alumina",
@@ -978,6 +982,8 @@ pub const fn skeletal_replacement_prefix(element: Element) -> &'static str {
 }
 
 pub const fn skeletal_replacement_seniority_rank(element: Element) -> u8 {
+    // P-13.2.1.1/P-15.4: multiple skeletal replacement prefixes need the replacement-element
+    // seniority order before spelling is assembled.
     match element {
         Element::F => 0,
         Element::Cl => 1,
@@ -1049,6 +1055,8 @@ pub fn validate_functional_replacement_scope(
     target: FunctionalReplacementTarget,
     token: FunctionalReplacementToken,
 ) -> Result<(), String> {
+    // P-13.2.2/P-15.5: functional replacement tokens may modify prefixes, suffixes, or functional
+    // parent compounds, but they stay on the functional-replacement side of the operation split.
     match (target, token) {
         (
             FunctionalReplacementTarget::Prefix
@@ -1068,6 +1076,8 @@ pub fn functional_replacement_name(
     parent: &str,
     oxygen_replacements: &[&str],
 ) -> Result<String, String> {
+    // P-13.2.2.2/P-15.5: chalcogen/imido-style replacement affixes replace oxygen or
+    // oxygen-containing characteristic-group atoms, not arbitrary skeletal atoms.
     if oxygen_replacements.is_empty()
         || oxygen_replacements.iter().any(|replacement| {
             !matches!(
@@ -1088,6 +1098,8 @@ pub fn functional_replacement_component(
     token: FunctionalReplacementToken,
     as_suffix: bool,
 ) -> Result<String, String> {
+    // P-13.2.2/P-15.5: the same functional-replacement token family can be rendered as a prefix or
+    // suffix-like component depending on the characteristic-group construction selected upstream.
     nonempty(parent, "functional replacement parent")?;
     let token = match token {
         FunctionalReplacementToken::Thio => "thio",
