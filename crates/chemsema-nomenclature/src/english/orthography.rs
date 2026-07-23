@@ -22,10 +22,20 @@ pub enum MultipliedComponent {
     MultipleCumulativeSuffix,
     SubstitutedFunctionalModifier,
     SubstitutedParentCompound,
+    // P-16.3.6(a): repeated mononuclear groups inside a possible polynuclear chain are multiplied
+    // with bis/tris/tetrakis-style terms so that a reader does not infer one connected chain.
     AmbiguousMononuclearGroup,
+    // P-16.3.6(b): retained divalent group names such as oxy/methylene-style components also use
+    // complex multiplication when the alternative could denote a connected divalent chain.
     RetainedDivalentGroup,
+    // P-16.3.6(c): replacement-name components keep the multiplied component as a unit; the basic
+    // di/tri form could be read as atom replacement inside one parent.
     ReplacementNameComponent,
+    // P-16.3.6(d): fused attached components keep bis/tris-style multiplication to avoid reading
+    // the multiplier as part of the fused parent system.
     FusionNameComponent,
+    // P-16.3.6(e): a component already beginning with di is multiplied by bis/tris-style terms, not
+    // by concatenating another basic numerical prefix.
     BeginsWithDi,
 }
 
@@ -788,14 +798,20 @@ pub fn ring_assembly_prefix(count: usize) -> Option<&'static str> {
 }
 
 pub fn render_ring_assembly_prefix(count: usize) -> Result<String, String> {
+    // P-16.4.1: ring assemblies use the assembly numerical series (bi, ter, quater, ...), while
+    // the concrete series spelling is defined in P-14.2.3 and reused here.
     super::fundamentals::assembly_numerical_term(count)
 }
 
 pub fn parse_ring_assembly_prefix(value: &str) -> Result<usize, String> {
+    // P-16.4.1 inverse boundary: accept only canonical assembly numerical terms for two or more
+    // ring units; a single unit has no ring-assembly multiplier.
     super::fundamentals::parse_assembly_numerical_term(value)
 }
 
 pub fn mono_prefix(characteristic_group_modified: bool) -> Option<&'static str> {
+    // P-16.4.2: organic names normally omit mono; retain it only for the case where exactly one
+    // characteristic group of a parent structure has been modified.
     characteristic_group_modified.then_some("mono")
 }
 
@@ -811,9 +827,12 @@ pub fn parse_mono_prefix(
 }
 
 pub fn validate_numerical_term(term: &str, iupac_name: bool) -> Result<(), String> {
+    // P-16.4.3: sesqui can be descriptive class terminology, but it is not an IUPAC numerical
+    // prefix inside a name.
     if iupac_name && term == "sesqui" {
         return Err("P-16.4.3 sesqui is descriptive and not an IUPAC numerical prefix".into());
     }
+    // P-16.4.2: mono is not combined with the -kis complex multiplicative ending.
     if term.ends_with("kis") && term.starts_with("mono") {
         return Err("P-16.4.2 mono is never combined with the ending kis".into());
     }
