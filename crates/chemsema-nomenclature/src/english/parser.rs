@@ -38,6 +38,31 @@ pub struct SimpleAlkylSubstituentAst {
     pub triple_bonds: Vec<BondLocantAst>,
 }
 
+// P-29.2/P-31/P-46: interpret the written carbon parent and free-valence
+// position independently; an embedded parent need not be its standalone PIN.
+pub(crate) fn carbon_attachment_ast(word:&str)->Result<Option<(EnglishHydrocarbonNameAst,usize)>,NamingFailure> {
+    // P-63.2.2.2/P-57.1.3: retain the actual branched tert-butyl parent,
+    // never interpret its four-carbon formula as an unbranched butyl group.
+    let (parent,site)=if word=="tert-butyl" {("2-methylpropane".to_owned(),2)}
+        else if word=="ethenyl" {("ethene".to_owned(),1)}
+        else if word=="ethynyl" {("ethyne".to_owned(),1)}
+        else if let Some(stem)=word.strip_suffix("-yl") {
+            let Some((body,number))=stem.rsplit_once('-') else {return Ok(None);};
+            let site=number.parse::<usize>().map_err(|_|invalid("invalid carbon attachment locant"))?;
+            (format!("{body}e"),site)
+        } else if let Some(root)=word.strip_suffix("yl") {
+            let Some(n)=parse_alkane_root_exact(root) else {return Ok(None);};
+            (format!("{}ane",super::alkane::alkane_root(n).unwrap()),1)
+        } else {return Ok(None);};
+    let ast=parse_hydrocarbon_ast(&parent)?;
+    let EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {return Ok(None);};
+    if site==0 || site>carbons {return Err(invalid("carbon attachment outside parent"));}
+    if carbons+ast.substituents.iter().map(|s|s.carbons).sum::<usize>()>20 {
+        return Err(NamingFailure::Unsupported {feature:"rooted chalcogen residue exceeds the current analysis budget".into(),rule_area:"P-29/P-46 carbon residue construction".into()});
+    }
+    Ok(Some((ast,site)))
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EnglishHydrocarbonParseResult {
     pub ast: EnglishHydrocarbonNameAst,

@@ -74,15 +74,13 @@ fn a_terminal_nitrile_is_not_a_two_heteroatom_replacement_pin() {
                 kind: NameKind::Preferred,
             },
         );
-        // A proper principal-group construction remains pending. Do not replace
-        // one unqualified skeleton answer with another arbitrary successful route.
-        assert!(
-            matches!(
-                result,
-                Err(NamingFailure::Unsupported { .. } | NamingFailure::Unresolved { .. })
-            ),
-            "{result:?}"
-        );
+        // P-66.5.1/.2/P-63.2.2: the subsequently migrated principal-group
+        // plan now supplies the real nitrile name; the former replacement
+        // false-PIN remains forbidden. Independent inverse targets are in
+        // nitrile_mapped_composition.rs, not inferred by this forward check.
+        let named = result.unwrap();
+        assert_ne!(named.name, "4-thia-1-azahept-6-en-1-yne");
+        assert_eq!(named.name, "[(prop-2-en-1-yl)sulfanyl]acetonitrile");
         let result = EnglishIupac2013GraphV2Engine.name_graph_v2(
             &ChemicalGraphV2::from_v1(&graph),
             &NamingOptions {
@@ -90,12 +88,9 @@ fn a_terminal_nitrile_is_not_a_two_heteroatom_replacement_pin() {
                 kind: NameKind::Preferred,
             },
         );
-        assert!(
-            matches!(
-                result,
-                Err(NamingFailure::Unsupported { .. } | NamingFailure::Unresolved { .. })
-            ),
-            "{result:?}"
+        assert_eq!(
+            result.unwrap().name,
+            "[(prop-2-en-1-yl)sulfanyl]acetonitrile"
         );
     }
 }

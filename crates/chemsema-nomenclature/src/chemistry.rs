@@ -75,6 +75,8 @@ fn aromatic_monocycle_reference(graph: &ChemicalGraphV1) -> Result<Option<Chemic
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FunctionalOccurrence {
+    /// Actual neutral terminal C#N connectivity; its naming role is not implied.
+    Nitrile { carbon: String, nitrogen: String },
     /// Local neutral N(H)0..1 with single bonds to carbon; not a naming role.
     /// Carbonyl overlap and cyclic reconnection remain consumer decisions.
     SubstitutedAmino {
@@ -146,6 +148,12 @@ pub fn functional_occurrences(
     for carbon in graph.atoms.iter().filter(|a| a.atomic_number == 6) {
         let adjacent = neighbors(&carbon.id);
         for &(atom, kind) in &adjacent {
+            // Molecular fact only: P-66.5 consumers choose nitrile/cyano/class roles.
+            if atom.atomic_number == 7 && kind == BondKind::Triple
+                && atom.formal_charge == 0 && atom.implicit_hydrogens == 0
+                && atom.radical == crate::graph::RadicalState::None && neighbors(&atom.id).len() == 1 {
+                facts.push(FunctionalOccurrence::Nitrile {carbon:carbon.id.clone(),nitrogen:atom.id.clone()});
+            }
             if atom.atomic_number == 8
                 && kind == BondKind::Single
                 && atom.implicit_hydrogens == 1

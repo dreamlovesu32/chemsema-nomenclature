@@ -10,6 +10,9 @@ use crate::chemistry::{FunctionalOccurrence, functional_occurrences};
 use crate::graph::{BondKind, ChemicalGraphV1, FreeValenceOrderV1, RadicalState};
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
+#[path = "chalcogen_residue.rs"]
+pub(crate) mod chalcogen_residue;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AtomLocant {
     pub atom: String,
@@ -36,6 +39,8 @@ pub enum ParentFamily {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GroupRole {
+    PrincipalNitrile,
+    CyanoPrefix,
     PrincipalAlcohol,
     PrincipalAmine,
     PrincipalAcid,
@@ -50,7 +55,7 @@ impl GroupRole {
     fn is_principal(self) -> bool {
         matches!(
             self,
-            Self::PrincipalAlcohol
+            Self::PrincipalNitrile | Self::PrincipalAlcohol
                 | Self::PrincipalAmine
                 | Self::PrincipalAcid
                 | Self::PrincipalEster
@@ -67,6 +72,9 @@ pub struct GroupAssignment {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SubstituentStructure {
+    Cyano {carbon:String,nitrogen:String},
+    /// P-63.2.2: real divalent carrier and its rooted carbon component.
+    ChalcogenEther { chalcogen: String, root: String, atoms: Vec<String> },
     /// P-65.6.2.3.1: the complete actual free carboxy group is a prefix.
     Carboxy {
         carbon: String,
@@ -578,6 +586,9 @@ impl MappedNamePlan {
             .iter()
             .filter_map(|s| {
                 let word = match &s.structure {
+                    SubstituentStructure::Cyano {..} => "cyano".into(),
+                    SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
+                        chalcogen_residue::render(&self.graph,chalcogen,root).expect("validated rooted chalcogen residue"),
                     SubstituentStructure::Halogen { atomic_number, .. } => {
                         halogen_word(*atomic_number).to_owned()
                     }
@@ -613,7 +624,7 @@ impl MappedNamePlan {
                     locant: self.locant(&s.parent_atom),
                     base_name: word.clone(),
                     alphabet_key: word.clone(),
-                    complex: complex || matches!(&s.structure,
+                    complex: complex || (matches!(&s.structure, SubstituentStructure::ChalcogenEther { .. }) && !matches!(word.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"tert-butoxy")) || matches!(&s.structure,
                         SubstituentStructure::SubstitutedAmino { .. }) && word != "anilino",
                 })
             })
@@ -644,6 +655,9 @@ impl MappedNamePlan {
                         .iter()
                         .filter(|s| s.parent_atom == entry.atom)
                         .map(|s| match &s.structure {
+                            SubstituentStructure::Cyano {..} => "cyano".into(),
+                            SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
+                                chalcogen_residue::render(&self.graph,chalcogen,root).expect("validated rooted chalcogen residue"),
                             SubstituentStructure::Halogen { atomic_number, .. } => {
                                 format!("element-{atomic_number}")
                             }
@@ -799,6 +813,18 @@ impl MappedNamePlan {
                 }
             }
             ParentFamily::SaturatedCarbonChain => {
+                if principal_role == Some(GroupRole::PrincipalNitrile) {
+                    let mut nitrile_decision=decision("P-66.5.1","included the actual terminal nitrile carbon in the mapped acyclic suffix parent");
+                    nitrile_decision.source_section="P-66.5.1.1.1".into();
+                    let mut decisions=vec![nitrile_decision];
+                    if self.numbering.len()<=2 {
+                        let mut retained=decision("P-66.5.1","selected retained formonitrile/acetonitrile for the actual C1/C2 parent");
+                        retained.source_section="P-66.5.1.2.1".into();decisions.push(retained);
+                    }
+                    NamingResult {name:super::p66_nitriles::linear_mononitrile_name(self.numbering.len()),
+                        language:NamingLanguage::English,kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                        decisions,warnings:vec![]}
+                } else {
                 // P-65.1.2.1/.2.1: every actual suffix occurrence participates.
                 let acids=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).collect::<Vec<_>>();
                 if acids.len()>1 {
@@ -826,6 +852,7 @@ impl MappedNamePlan {
                     &[],
                     &[],
                 )?
+                }
                 }
             }
             ParentFamily::MononuclearHydride { .. } | ParentFamily::HomogeneousHydride { .. } => {
@@ -879,6 +906,14 @@ impl MappedNamePlan {
         // P-16.5.2.4: these typed N groups contain derived (not intrinsic
         // parent-hydride) enclosures; propagate that fact to realization.
         for s in &self.substituents {
+            if let SubstituentStructure::ChalcogenEther {chalcogen,root,..}=&s.structure {
+                let word=chalcogen_residue::render(&self.graph,chalcogen,root)?;
+                // P-16.5.2.4: compound child parentheses require square
+                // outer brackets for both a single group and bis/tris groups.
+                if word.contains('(') {
+                    if let Some(g)=groups.iter_mut().find(|g|g.base_name==word) {g.use_square_brackets=true;}
+                }
+            }
             if let SubstituentStructure::SubstitutedAmino { children, .. } = &s.structure {
                 let word = self.substituted_amino_word(children)?;
                 if word.contains('(') {
@@ -896,7 +931,7 @@ impl MappedNamePlan {
                 && self.numbering.len() == 2
                 && matches!(
                     principal_role,
-                    Some(GroupRole::PrincipalAcid | GroupRole::PrincipalEster)
+                    Some(GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalNitrile)
                 );
             // P-14.3.4.5/.6: omit unambiguous C1 locants, or locants for complete
             // uniform halogen substitution. Acid/alcohol O-H is not substitutable here.
@@ -1081,6 +1116,17 @@ impl MappedNamePlan {
         }
         if self.groups.iter().any(|g| g.role == GroupRole::AminoPrefix) {
             result.decisions.push(decision("P-62.2.3", "expressed separately mapped NH2 occurrences as amino prefixes below the senior characteristic group"));
+        }
+        if principal_role==Some(GroupRole::PrincipalNitrile)
+            && self.groups.iter().any(|g|matches!(g.role,GroupRole::HydroxyPrefix|GroupRole::AminoPrefix)) {
+            result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed subordinate hydroxy/amino occurrences as mapped prefixes"));
+        }
+        if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) {
+            let mut trace=decision("P-66.5.1","kept actual CN atoms outside the senior acid/ester parent and expressed them by cyano prefixes");
+            trace.source_section="P-66.5.1.1.4".into();result.decisions.push(trace);
+        }
+        if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
+            result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
         }
         if principal.is_some() {
             result.decisions.push(decision("P-41", "assigned principal and subordinate roles to actual, possibly overlapping functional occurrences"));
@@ -1395,6 +1441,7 @@ fn plan_organic_graph_for_ionic_sites(
     let principal_class = facts
         .iter()
         .filter_map(|f| match f {
+            FunctionalOccurrence::Nitrile { .. } => Some("nitriles"),
             FunctionalOccurrence::Carboxyl { .. } => Some("acids"),
             FunctionalOccurrence::Ester { .. } => Some("esters"),
             FunctionalOccurrence::Hydroxy { .. } => Some("hydroxy compounds"),
@@ -1492,6 +1539,15 @@ fn plan_organic_graph_for_ionic_sites(
             },
             parent_atom: carbon.clone(),
         })
+    } else if principal_class == Some("nitriles") {
+        // P-66.5.1.1/.2/P-66.5.2: this join migrates one incorporated
+        // nitrile; poly/ring and alpha-oxo functional-class candidates remain
+        // in their existing owning routes rather than being guessed here.
+        let nitriles=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::Nitrile {..})).collect::<Vec<_>>();
+        if nitriles.len()!=1 || facts.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {..})) {return Ok(None);}
+        let FunctionalOccurrence::Nitrile {carbon,nitrogen}=nitriles[0] else {unreachable!()};
+        excluded.insert(nitrogen.clone());
+        Some(GroupAssignment {occurrence:nitriles[0].clone(),role:GroupRole::PrincipalNitrile,parent_atom:carbon.clone()})
     } else if principal_class == Some("hydroxy compounds") {
         let hydroxy = facts
             .iter()
@@ -1561,6 +1617,20 @@ fn plan_organic_graph_for_ionic_sites(
         None
     };
     groups.extend(principal);
+    // P-66.5.1.1.4/P-41: a senior acid/ester keeps the CN carbon outside
+    // its parent; the real nitrile occurrence becomes a cyano prefix.
+    if matches!(principal_class,Some("acids"|"esters")) {
+        for fact in &facts {
+            let FunctionalOccurrence::Nitrile {carbon,nitrogen}=fact else {continue;};
+            let attached=neighbors(graph,carbon).into_iter().filter(|(id,k)|*k==BondKind::Single
+                && graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6)).collect::<Vec<_>>();
+            let [(anchor,_)]=attached.as_slice() else {return Ok(None);};
+            excluded.extend([carbon.clone(),nitrogen.clone()]);
+            groups.push(GroupAssignment {occurrence:fact.clone(),role:GroupRole::CyanoPrefix,parent_atom:(*anchor).into()});
+            substituents.push(SubstituentAttachment {parent_atom:(*anchor).into(),attachment_atom:carbon.clone(),
+                structure:SubstituentStructure::Cyano {carbon:carbon.clone(),nitrogen:nitrogen.clone()}});
+        }
+    }
     if neutral_polyacids {
         for fact in &acids {
             let FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy}=fact else {unreachable!()};
@@ -1660,6 +1730,17 @@ fn plan_organic_graph_for_ionic_sites(
                 }});
         }
     }
+    // P-63.2.2/P-41: the principal occurrence fixes the mother component;
+    // rooted chalcogen children remain mapped attachments, not parent carbons.
+    if let Some(anchor)=groups.first().map(|g|g.parent_atom.clone()) {
+        let Some(children)=chalcogen_residue::attachments(graph,&anchor,&excluded)? else {return Ok(None);};
+        for child in children {
+            if let SubstituentStructure::ChalcogenEther {chalcogen,atoms,..}=&child.structure {
+                excluded.insert(chalcogen.clone());excluded.extend(atoms.iter().cloned());
+            }
+            substituents.push(child);
+        }
+    }
     let carbons = graph
         .atoms
         .iter()
@@ -1722,6 +1803,10 @@ fn plan_organic_graph_for_ionic_sites(
         return Ok(None);
     };
     let parent = path.iter().cloned().collect::<BTreeSet<_>>();
+    // P-66.5.1.1.3/P-65.1.8: a heteroatom-bound CN or substituted HCN
+    // belongs to its own method, not a guessed prefix on formonitrile.
+    if groups.first().is_some_and(|g|g.role==GroupRole::PrincipalNitrile)
+        && path.len()==1 && graph.atoms.len()!=2 {return Ok(None);}
     if groups
         .iter()
         .any(|g| g.role == GroupRole::CarboxyPrefix && !parent.contains(&g.parent_atom))
@@ -1846,6 +1931,7 @@ fn plan_organic_graph_for_ionic_sites(
             .map(|(_, k)| match k {
                 BondKind::Single => 2,
                 BondKind::Double => 4,
+                BondKind::Triple => 6,
                 BondKind::Aromatic => 3,
                 _ => 100,
             })

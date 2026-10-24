@@ -26,12 +26,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     // P-66.5.1.1.1-.4: substitutive nitrile/carbonitrile and cyano prefix.
-    pin(
-        "hexanenitrile",
-        "CCCCCC#N",
-        "P-66.5.1.1.1",
-        "nitrile-suffix",
-    ),
     general(
         "pentyl cyanide",
         "CCCCCC#N",
@@ -112,12 +106,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "N#Cc1ccc(o1)C(=O)O",
         "P-66.5.1.1.4",
         "retained-acid-general",
-    ),
-    pin(
-        "3-cyanopropanoic acid",
-        "N#CCC(=O)O",
-        "P-66.5.1.1.4",
-        "chain-terminal-cyano-prefix",
     ),
     pin(
         "4-(cyanomethyl)heptanedinitrile",
@@ -254,12 +242,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "N#CCCC#N",
         "P-66.5.1.2.3",
         "retained-general-nitrile",
-    ),
-    pin(
-        "L-xylononitrile",
-        "N#CC(O)C(O)C(O)CO",
-        "P-66.5.1.2.4/P-102.5.6.6.2.1",
-        "carbohydrate-nitrile",
     ),
     pin(
         "aminoacetonitrile",
@@ -541,6 +523,16 @@ pub(crate) fn name_p66_5_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-66.5.1/.2: the same mapped principal-group plan owns migrated
+    // mononitriles in both public dispatch and this legacy family wrapper.
+    // Non-migrated ring/multiple/class methods continue below.
+    if kind==NameKind::Preferred {
+        if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
+            if plan.groups().iter().any(|g|matches!(g.role,super::plan::GroupRole::PrincipalNitrile|super::plan::GroupRole::CyanoPrefix)) {
+                return plan.render();
+            }
+        }
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -622,13 +614,6 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         // P-66.5.1.1.1/P-66.5.1.2.1: the nitrile carbon belongs to an
         // eligible unbranched parent. Generate mono- and dinitriles, selecting
         // the finite retained preferred names for the C1/C2 boundary members.
-        for carbons in 1..ALKANE_ROOTS.len() {
-            let candidate = linear_mononitrile_graph(carbons)?;
-            if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                let name = linear_mononitrile_name(carbons);
-                return Ok(generated_nitrile_result(&name, false));
-            }
-        }
         for carbons in 2..ALKANE_ROOTS.len() {
             let candidate = linear_dinitrile_graph(carbons)?;
             if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
@@ -769,6 +754,11 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
 }
 
 pub(crate) fn parse_p66_5(name: &str, kind: NameKind) -> Result<P665ParseResult, NamingFailure> {
+    // P-102.3.2/.3/P-102.5.6.6.2.1: a configured carbohydrate nitrile
+    // must not be interpreted by a stereo-free retained-answer structure.
+    if name.ends_with("ononitrile") && (name.starts_with("D-") || name.starts_with("L-")) {
+        return Err(NamingFailure::Unsupported {feature:"configured carbohydrate nitrile requires typed D/L parent reconstruction".into(),rule_area:"P-102.3/P-102.5.6.6.2.1".into()});
+    }
     if p66_5_rejected_name(name) {
         return Err(NamingFailure::InvalidInput {
             message: format!("{name} is explicitly displaced by P-66.5"),
@@ -1613,7 +1603,7 @@ fn parse_generated_cyanomethyl_alkanedinitrile_name(
     Ok(None)
 }
 
-fn linear_mononitrile_name(carbons: usize) -> String {
+pub(super) fn linear_mononitrile_name(carbons: usize) -> String {
     match carbons {
         1 => "formonitrile".into(),
         2 => "acetonitrile".into(),
@@ -3156,7 +3146,8 @@ mod tests {
                 parsed
                     .graph
                     .is_isomorphic_to(&source_graph(source).unwrap())
-                    .unwrap()
+                    .unwrap(),
+                "source structure differs from direct parser: {}",source.name
             );
         }
     }
