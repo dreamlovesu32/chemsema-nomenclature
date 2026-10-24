@@ -7995,12 +7995,7 @@ fn name_parent_hydride_graph(
     if requested == NameKind::Preferred
         && result.family == AcyclicParentFamily::SkeletalReplacement
         && graph.atoms.iter().any(|a| a.atomic_number == 6)
-        && graph
-            .atoms
-            .iter()
-            .filter(|a| !matches!(a.atomic_number, 1 | 6))
-            .count()
-            < 4
+        && !crate::english::parent_hydrides::has_minimum_replacement_heteroatoms(graph)
     {
         return Err(NamingFailure::Unsupported {
             feature:

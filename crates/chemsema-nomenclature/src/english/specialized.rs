@@ -1610,23 +1610,31 @@ fn p67_render_chalcogen_replacement_terms(
 }
 
 fn p67_restored_acid_name(graph: &ChemicalGraphV1) -> Result<String, NamingFailure> {
-    name_p67_1_1_organyl_substituted_acid(graph)
-        .or_else(|_| name_p67_1_1_mononuclear_acid(graph))
-        .or_else(|_| {
-            for spec in P67_1_2_PREFIX_ONLY_ACIDS {
-                let candidate = p67_mononuclear_acid_graph(spec)?;
-                if graph
-                    .is_isomorphic_to(&candidate)
-                    .map_err(|message| NamingFailure::InvalidInput { message })?
-                {
-                    return Ok(spec.name.into());
-                }
-            }
-            Err(NamingFailure::Unsupported {
-                feature: "graph is not a P-67.1 replacement parent".into(),
-                rule_area: "P-67.1.2.1-.2 functional-replacement parents".into(),
-            })
-        })
+    // P-12.4/P-67.1.2: only an unimplemented acid construction permits
+    // trying the next family; a substantive failure is not a route nonmatch.
+    match name_p67_1_1_organyl_substituted_acid(graph) {
+        Ok(name) => return Ok(name),
+        Err(NamingFailure::Unsupported { .. }) => (),
+        Err(error) => return Err(error),
+    }
+    match name_p67_1_1_mononuclear_acid(graph) {
+        Ok(name) => return Ok(name),
+        Err(NamingFailure::Unsupported { .. }) => (),
+        Err(error) => return Err(error),
+    }
+    for spec in P67_1_2_PREFIX_ONLY_ACIDS {
+        let candidate = p67_mononuclear_acid_graph(spec)?;
+        if graph
+            .is_isomorphic_to(&candidate)
+            .map_err(|message| NamingFailure::InvalidInput { message })?
+        {
+            return Ok(spec.name.into());
+        }
+    }
+    Err(NamingFailure::Unsupported {
+        feature: "graph is not a P-67.1 replacement parent".into(),
+        rule_area: "P-67.1.2.1-.2 functional-replacement parents".into(),
+    })
 }
 
 fn parse_p67_replacement_parent_acid(name: &str) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -5979,24 +5987,18 @@ pub fn name_p67_1_2_amide_or_hydrazide(graph: &ChemicalGraphV1) -> Result<String
     restored.components[0].atoms = restored.atoms.iter().map(|atom| atom.id.clone()).collect();
     restored
         .validate()
-        .map_err(|message| NamingFailure::InvalidInput { message })?;
-    let restored_name = name_p67_1_2_chalcogen_replacement_acid_impl(&restored, false)
-        .or_else(|_| p67_restored_acid_name(&restored))
-        .map_err(|error| NamingFailure::InvalidInput {
-            message: format!(
-                "P-67.1.2.6 restored acid was rejected ({error:?}); atoms={:?}; bonds={:?}",
-                restored
-                    .atoms
-                    .iter()
-                    .map(|atom| (&atom.id, atom.atomic_number, atom.implicit_hydrogens))
-                    .collect::<Vec<_>>(),
-                restored
-                    .bonds
-                    .iter()
-                    .map(|bond| (&bond.atoms, bond.kind))
-                    .collect::<Vec<_>>()
-            ),
+        // P-67.1.2.6: the original graph was validated before restoration;
+        // a broken derived acid would be a kernel construction defect.
+        .map_err(|message| NamingFailure::Internal {
+            message: format!("P-67.1.2.6 acid restoration produced an invalid graph: {message}"),
         })?;
+    // P-12.4/P-67.1.2.6: inability to name the corresponding acid does
+    // not invalidate the real amide. Preserve failure categories and only
+    // use ordinary acid construction after a replacement-family nonmatch.
+    let restored_name = match name_p67_1_2_chalcogen_replacement_acid_impl(&restored, false) {
+        Err(NamingFailure::Unsupported { .. }) => p67_restored_acid_name(&restored),
+        result => result,
+    }?;
     // P-67.1.2.6.1 examples include phosphono-, arsono-, stibono-, and
     // sulfur-chalcogen analogues. Determine the underlying P-67.1.1 parent
     // after oxygenating center-bound S/Se/Te, while retaining the modified

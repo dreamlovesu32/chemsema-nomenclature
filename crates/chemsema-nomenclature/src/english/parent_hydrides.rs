@@ -42,6 +42,13 @@ pub struct AcyclicParentHydrideResult {
     pub designation: ParentHydrideDesignation,
 }
 
+// P-51.4.1.1: four heterounits necessarily contain at least four
+// heteroatoms. This is only a necessary bound, never a complete heterounit
+// count: heterogroups and principal-group exclusions need separate analysis.
+pub(crate) fn has_minimum_replacement_heteroatoms(graph: &ChemicalGraphV1) -> bool {
+    graph.atoms.iter().filter(|a| !matches!(a.atomic_number, 1 | 6)).count() >= 4
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParentHydrideShape {
     Mononuclear,

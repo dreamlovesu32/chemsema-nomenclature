@@ -1405,6 +1405,16 @@ fn recognize_basic_saturated_parent(graph: &ChemicalGraphV1) -> Result<BasicPare
         && let Ok(parent) = name_acyclic_parent_hydride(graph)
         && parent.family != AcyclicParentFamily::Hydrocarbon
     {
+        // P-31.1.2.2.2/P-51.4.1.1: an unsaturation operation does not
+        // turn an ineligible replacement skeleton into a complete PIN.
+        // Apply the same necessary bound as the saturated public route;
+        // retain skeleton construction for other contexts in P-21/P-32.
+        if parent.family == AcyclicParentFamily::SkeletalReplacement
+            && graph.atoms.iter().any(|a| a.atomic_number == 6)
+            && !super::parent_hydrides::has_minimum_replacement_heteroatoms(graph)
+        {
+            return Err("P-51.4.1.1: fewer than four heteroatoms cannot supply four eligible heterounits for a complete replacement PIN".into());
+        }
         let canonical = parse_acyclic_parent_hydride(&parent.name)?.graph;
         return Ok(BasicParent {
             kind: BasicParentKind::AcyclicHetero,
