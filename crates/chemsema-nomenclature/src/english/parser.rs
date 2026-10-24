@@ -4,7 +4,7 @@ use crate::graph::{
 };
 use crate::{NamingFailure, RuleDecision};
 
-use super::alkane::{ALKANE_STEM_LIMIT, MULTIPLIERS, alkane_root};
+use super::alkane::{MULTIPLIERS, parse_alkane_root};
 use super::cyclic::name_hydrocarbon;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -263,7 +263,8 @@ pub fn parse_hydrocarbon_ast(name: &str) -> Result<EnglishHydrocarbonNameAst, Na
 fn parse_simple_substituted_acyclic(
     name: &str,
 ) -> Result<EnglishHydrocarbonNameAst, NamingFailure> {
-    let mut split = None;
+    let mut candidates = Vec::new();
+    let mut prefix_failure = None;
     for (index, _) in name.char_indices() {
         if index == 0 {
             continue;
@@ -271,23 +272,35 @@ fn parse_simple_substituted_acyclic(
         if let Ok((carbons, suffix)) = parse_root(&name[index..])
             && let Ok((double_bonds, triple_bonds)) = parse_unsaturation_suffix(suffix)
         {
-            split = Some((index, carbons, double_bonds, triple_bonds));
+            // P-14.4/P-29/P-46: a word boundary must parse on both
+            // sides. A shorter stem inside henicos or pentadec must not
+            // overwrite the complete parent and become part of an alkyl word.
+            match parse_simple_alkyl_prefixes(&name[..index], carbons) {
+                Ok(substituents) => {
+                    let ast = EnglishHydrocarbonNameAst {
+                        parent: EnglishHydrocarbonParentAst::Acyclic { carbons },
+                        double_bonds,
+                        triple_bonds,
+                        substituents,
+                    };
+                    if !candidates.contains(&ast) { candidates.push(ast); }
+                }
+                Err(error) => prefix_failure = Some(error),
+            }
         }
     }
-    let (parent_start, parent_carbons, double_bonds, triple_bonds) =
-        split.ok_or_else(|| NamingFailure::Unsupported {
+    match candidates.len() {
+        1 => Ok(candidates.remove(0)),
+        // P-12.1/P-14.4: no container-order choice between distinct
+        // complete parses; semantic qualification cannot repair a guessed AST.
+        n if n > 1 => Err(NamingFailure::Ambiguous {
+            message: "multiple complete hydrocarbon parent/substituent parses".into(),
+        }),
+        _ => Err(prefix_failure.unwrap_or_else(|| NamingFailure::Unsupported {
             feature: "substituted name outside the simple unbranched alkyl-prefix grammar".into(),
             rule_area: "P-29/P-32/P-46 name parsing".into(),
-        })?;
-    let substituents = parse_simple_alkyl_prefixes(&name[..parent_start], parent_carbons)?;
-    Ok(EnglishHydrocarbonNameAst {
-        parent: EnglishHydrocarbonParentAst::Acyclic {
-            carbons: parent_carbons,
-        },
-        double_bonds,
-        triple_bonds,
-        substituents,
-    })
+        })),
+    }
 }
 
 fn parse_simple_alkyl_prefixes(
@@ -383,14 +396,18 @@ fn parse_descriptor(text: &str, count: usize) -> Result<Vec<usize>, NamingFailur
 }
 
 fn parse_root(body: &str) -> Result<(usize, &str), NamingFailure> {
-    for carbons in (1..=ALKANE_STEM_LIMIT).rev() {
-        let Some(root) = alkane_root(carbons) else {
-            continue;
-        };
-        if let Some(suffix) = body.strip_prefix(&root) {
-            return Ok((carbons, suffix));
+    // P-21.2.1/P-14.2.1: inspect only token boundaries of the supplied
+    // word. Preserve the former descending-count resolution among exact
+    // stem prefixes; this ordering is lexical, never a chemical tie-break.
+    let mut selected = None;
+    for end in body.char_indices().map(|(index, _)| index).skip(1).chain(std::iter::once(body.len())) {
+        if let Some(carbons) = parse_alkane_root(&body[..end])
+            && selected.is_none_or(|(previous, _)| carbons > previous)
+        {
+            selected = Some((carbons, &body[end..]));
         }
     }
+    if let Some(selected) = selected { return Ok(selected); }
     Err(NamingFailure::Unsupported {
         feature: "unknown, substituted, or beyond-Table-1.4 hydrocarbon stem".into(),
         rule_area: "current English hydrocarbon parser slice".into(),
@@ -398,7 +415,7 @@ fn parse_root(body: &str) -> Result<(usize, &str), NamingFailure> {
 }
 
 fn parse_alkane_root_exact(root: &str) -> Option<usize> {
-    (1..=ALKANE_STEM_LIMIT).find(|&carbons| alkane_root(carbons).as_deref() == Some(root))
+    parse_alkane_root(root)
 }
 
 fn parse_unsaturation_suffix(

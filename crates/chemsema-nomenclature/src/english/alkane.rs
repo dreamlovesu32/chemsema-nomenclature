@@ -1,7 +1,7 @@
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 
-use super::fundamentals::basic_numerical_term;
+use super::fundamentals::{basic_numerical_term, parse_basic_numerical_term};
 use super::isotope::P8_BASE_SELECTION_ASSUMPTION;
 use super::preferred::{
     FreeValence, FreeValenceOrder, P46_PRINCIPAL_CHAIN_CRITERIA, P46Heteroatom, P46IsotopicUnit,
@@ -87,6 +87,22 @@ pub(super) fn alkane_root(carbons: usize) -> Option<String> {
 
 pub(super) fn alkane_parent_name(carbons: usize) -> Option<String> {
     Some(format!("{}ane", alkane_root(carbons)?))
+}
+
+/// P-21.2.1/P-14.2.1: decode the written stem, rather than regenerating
+/// every chain length for each token. This is lexical number morphology,
+/// not a molecule/name answer cache or a preferred-parent decision.
+pub(super) fn parse_alkane_root(root: &str) -> Option<usize> {
+    if let Some(count) = ALKANE_ROOTS.iter().position(|candidate| *candidate == root) {
+        return (count > 0).then_some(count);
+    }
+    let number = parse_basic_numerical_term(&format!("{root}a")).ok()?;
+    // P-21.2.1: retain the existing C1--20 spellings, including icos;
+    // the basic numerical vocabulary does not authorize extra synonyms.
+    (number > 20
+        && number <= ALKANE_STEM_LIMIT
+        && alkane_root(number).as_deref() == Some(root))
+        .then_some(number)
 }
 
 #[derive(Debug, Clone)]
