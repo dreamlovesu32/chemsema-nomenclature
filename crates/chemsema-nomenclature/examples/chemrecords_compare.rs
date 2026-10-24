@@ -52,6 +52,9 @@ struct Counts {
     invalid_smiles_or_graph: u64,
     unsupported: u64,
     ambiguous: u64,
+    unresolved: u64,
+    resource_limit: u64,
+    internal: u64,
     max_atoms_for_batch_naming: Option<usize>,
     prefilter: &'static str,
     mode: &'static str,
@@ -83,6 +86,9 @@ impl Counts {
             invalid_smiles_or_graph: 0,
             unsupported: 0,
             ambiguous: 0,
+            unresolved: 0,
+            resource_limit: 0,
+            internal: 0,
             max_atoms_for_batch_naming: max_atoms,
             prefilter: match prefilter {
                 Prefilter::None => "none",
@@ -397,6 +403,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         route_audit: route_audit_for(&graph, kind, route_audit_enabled),
                     },
                 )?;
+            }
+            Err(error @ NamingFailure::Unresolved { .. }) => {
+                counts.unresolved += 1;
+                write_difference(write_status, "unresolved", &mut difference_writer, &Difference {
+                    id, smiles, pubchem_iupac: expected, chemsema_name: None,
+                    graph_atoms: Some(graph.atoms.len()), graph_bonds: Some(graph.bonds.len()),
+                    status: "unresolved", detail: format!("{error:?}"),
+                    graph_classification: Some(classify_graph_v1(&graph)),
+                    route_audit: route_audit_for(&graph, kind, route_audit_enabled),
+                })?;
+            }
+            Err(error @ NamingFailure::ResourceLimit { .. }) => {
+                counts.resource_limit += 1;
+                write_difference(write_status, "resource-limit", &mut difference_writer, &Difference {
+                    id, smiles, pubchem_iupac: expected, chemsema_name: None,
+                    graph_atoms: Some(graph.atoms.len()), graph_bonds: Some(graph.bonds.len()),
+                    status: "resource-limit", detail: format!("{error:?}"),
+                    graph_classification: Some(classify_graph_v1(&graph)),
+                    route_audit: route_audit_for(&graph, kind, route_audit_enabled),
+                })?;
+            }
+            Err(error @ NamingFailure::Internal { .. }) => {
+                counts.internal += 1;
+                write_difference(write_status, "internal", &mut difference_writer, &Difference {
+                    id, smiles, pubchem_iupac: expected, chemsema_name: None,
+                    graph_atoms: Some(graph.atoms.len()), graph_bonds: Some(graph.bonds.len()),
+                    status: "internal", detail: format!("{error:?}"),
+                    graph_classification: Some(classify_graph_v1(&graph)),
+                    route_audit: route_audit_for(&graph, kind, route_audit_enabled),
+                })?;
             }
             Err(NamingFailure::Ambiguous { message }) => {
                 counts.ambiguous += 1;

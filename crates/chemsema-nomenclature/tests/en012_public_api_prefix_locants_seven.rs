@@ -10,14 +10,6 @@ use chemsema_nomenclature::{
     name_to_structure, structure_to_name,
 };
 
-fn assert_verified(section: &str) {
-    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
-        rule.source_section == section
-            && rule.direction == RuleDirection::Both
-            && rule.status == RuleStatus::Verified
-    }));
-}
-
 fn options(kind: NameKind) -> NamingOptions {
     NamingOptions {
         language: NamingLanguage::English,
@@ -110,18 +102,37 @@ fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
 }
 
 fn assert_public_roundtrip(section: &str, graph: ChemicalGraphV1, expected: &str) {
-    assert_verified(section);
+    assert_public_roundtrip_with_status(section, graph, expected, RuleStatus::Verified);
+}
+
+fn assert_public_roundtrip_with_status(
+    section: &str,
+    graph: ChemicalGraphV1,
+    expected: &str,
+    status: RuleStatus,
+) {
+    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+        rule.source_section == section && rule.direction == RuleDirection::Both && rule.status == status
+    }));
     let named = structure_to_name(&graph, &options(NameKind::Preferred)).unwrap();
     assert_eq!(named.name, expected);
     assert_eq!(named.kind, NameKind::Preferred);
-    assert!(
-        named
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == section),
-        "{section} missing from decisions: {:?}",
-        named.decisions
-    );
+    let cites_section = named
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == section);
+    if status == RuleStatus::Verified {
+        assert!(
+            cites_section,
+            "{section} missing from decisions: {:?}",
+            named.decisions
+        );
+    } else {
+        assert!(
+            !cites_section,
+            "partial P-14.3.5 evidence must not claim unified decision provenance"
+        );
+    }
 
     let parsed = name_to_structure(&NameInput {
         name: expected.into(),
@@ -209,10 +220,11 @@ fn evidence_v2_p_45_2_3() {
 fn evidence_v2_p_14_3_5() {
     let _public_forward = structure_to_name;
     let _public_inverse = name_to_structure;
-    assert_public_roundtrip(
+    assert_public_roundtrip_with_status(
         "P-14.3.5",
         parse_smiles("CCCCC(Cl)C").unwrap(),
         "2-chlorohexane",
+        RuleStatus::PartiallyImplemented,
     );
     assert_public_name_rejected("5-chlorohexane");
 }

@@ -1,9 +1,17 @@
 use chemsema_nomenclature::english::preferred::{
     ChalcogenReplacement, CharacteristicGroup, FreeValence, FreeValenceOrder,
     FunctionalParentClass, FunctionalParentName, FunctionalReplacementClass, NomenclatureMethod,
+    P35AttachmentMode, P35PrefixFormationOperation, P35PrefixStatus, P40NameUseContext,
+    P41SeniorityClassKind, P42_CARBON_ACIDS_7B, P42_SUFFIX_ACID_FAMILIES_7A, P42AcidSeniorityClass,
+    P350CharacteristicPrefixAttachmentAtomClass, P351MultiplierKind, P351SubstitutivePrefixClass,
     ParentCandidate, ParentCriterion, PreferredNameCandidate, SubstituentGroupName,
     SubstituentPrefixOperationClass, classify_functional_replacement,
-    classify_substituent_prefix_operation, mark_free_valences, preferred_prefix_method,
+    classify_substituent_prefix_operation, mark_free_valences,
+    p35_0_characteristic_prefix_attachment_classes, p35_1_multiplier_kind,
+    p35_2_1_retained_traditional_prefix, p35_2_2_hydride_derived_prefix,
+    p35_2_3_functional_parent_derived_simple_prefix, p35_prefix_formation_operation,
+    p40_name_use_context_rank, p41_seniority_class_by_rank, p41_seniority_class_rank,
+    p42_acid_class_rank, p42_characteristic_group_acid_class, preferred_prefix_method,
     retained_functional_parent_class, select_preferred_name, select_senior_parent,
 };
 use chemsema_nomenclature::graph::RadicalState;
@@ -142,6 +150,17 @@ fn evidence_v2_p_34_2_4() {
 #[test]
 fn evidence_v2_p_35_0() {
     verified("en.iupac2013.p-35.0", "P-35.0");
+    assert_eq!(
+        p35_0_characteristic_prefix_attachment_classes(),
+        [
+            P350CharacteristicPrefixAttachmentAtomClass::Group17Halogen,
+            P350CharacteristicPrefixAttachmentAtomClass::Group16Chalcogen,
+            P350CharacteristicPrefixAttachmentAtomClass::Nitrogen,
+            P350CharacteristicPrefixAttachmentAtomClass::CarbonLinkedCharacteristicGroup,
+            P350CharacteristicPrefixAttachmentAtomClass::ChalcogenLinkedCharacteristicGroup,
+            P350CharacteristicPrefixAttachmentAtomClass::FunctionalParentDerived,
+        ]
+    );
     let value = group("ethan", FreeValenceOrder::Single);
     assert_eq!(
         SubstituentGroupName::parse(&value.render().unwrap()).unwrap(),
@@ -152,6 +171,18 @@ fn evidence_v2_p_35_0() {
 #[test]
 fn evidence_v2_p_35_1() {
     verified("en.iupac2013.p-35.1", "P-35.1");
+    assert_eq!(
+        p35_1_multiplier_kind(P351SubstitutivePrefixClass::Simple),
+        P351MultiplierKind::BasicNumericalTerm
+    );
+    assert_eq!(
+        p35_1_multiplier_kind(P351SubstitutivePrefixClass::Compound),
+        P351MultiplierKind::DerivedMultiplyingTerm
+    );
+    assert_eq!(
+        p35_1_multiplier_kind(P351SubstitutivePrefixClass::Mixed),
+        P351MultiplierKind::DerivedMultiplyingTerm
+    );
     let graph = parse_smiles("C").unwrap();
     let marked = mark_free_valences(&graph, &["a1".into()], FreeValenceOrder::Single).unwrap();
     assert_eq!(marked.atoms[0].radical, RadicalState::Doublet);
@@ -160,6 +191,12 @@ fn evidence_v2_p_35_1() {
 #[test]
 fn evidence_v2_p_35_2_1() {
     verified("en.iupac2013.p-35.2.1", "P-35.2.1");
+    let cyano = p35_2_1_retained_traditional_prefix("cyano").unwrap();
+    assert_eq!(cyano.status, P35PrefixStatus::Preferred);
+    let imino = p35_2_1_retained_traditional_prefix("imino").unwrap();
+    assert_eq!(imino.attachment_mode, P35AttachmentMode::SameAtom);
+    let nitrilo = p35_2_1_retained_traditional_prefix("nitrilo").unwrap();
+    assert_eq!(nitrilo.attachment_mode, P35AttachmentMode::DifferentAtoms);
     assert_eq!(
         classify_substituent_prefix_operation(&group("ethan", FreeValenceOrder::Single)),
         SubstituentPrefixOperationClass::MonovalentPrefix
@@ -169,6 +206,10 @@ fn evidence_v2_p_35_2_1() {
 #[test]
 fn evidence_v2_p_35_2_2() {
     verified("en.iupac2013.p-35.2.2", "P-35.2.2");
+    let sulfanyl = p35_2_2_hydride_derived_prefix("sulfanyl").unwrap();
+    assert_eq!(sulfanyl.rejected_traditional_name, "mercapto");
+    let azanediyl = p35_2_2_hydride_derived_prefix("azanediyl").unwrap();
+    assert_eq!(azanediyl.rejected_traditional_name, "imino");
     assert_eq!(
         classify_substituent_prefix_operation(&group("methan", FreeValenceOrder::Double)),
         SubstituentPrefixOperationClass::DivalentPrefix
@@ -178,6 +219,10 @@ fn evidence_v2_p_35_2_2() {
 #[test]
 fn evidence_v2_p_35_2_3() {
     verified("en.iupac2013.p-35.2.3", "P-35.2.3");
+    let carbonyl = p35_2_3_functional_parent_derived_simple_prefix("carbonyl").unwrap();
+    assert_eq!(carbonyl.status, P35PrefixStatus::Preferred);
+    let phosphoryl = p35_2_3_functional_parent_derived_simple_prefix("phosphoryl").unwrap();
+    assert_eq!(phosphoryl.status, P35PrefixStatus::Preselected);
     assert_eq!(
         classify_substituent_prefix_operation(&group("methan", FreeValenceOrder::Triple)),
         SubstituentPrefixOperationClass::TrivalentPrefix
@@ -187,6 +232,10 @@ fn evidence_v2_p_35_2_3() {
 #[test]
 fn evidence_v2_p_35_3_1() {
     verified("en.iupac2013.p-35.3.1", "P-35.3.1");
+    assert_eq!(
+        p35_prefix_formation_operation("P-35.3.1").unwrap(),
+        P35PrefixFormationOperation::Substitution
+    );
     let value = SubstituentGroupName {
         parent: "ethane".into(),
         free_valences: vec![
@@ -210,6 +259,10 @@ fn evidence_v2_p_35_3_1() {
 #[test]
 fn evidence_v2_p_35_3_2() {
     verified("en.iupac2013.p-35.3.2", "P-35.3.2");
+    assert_eq!(
+        p35_prefix_formation_operation("P-35.3.2").unwrap(),
+        P35PrefixFormationOperation::Concatenation
+    );
     let mut value = group("pyridin", FreeValenceOrder::Single);
     value.nondetachable_hydro = vec![4];
     assert_eq!(
@@ -222,6 +275,10 @@ fn evidence_v2_p_35_3_2() {
 fn evidence_v2_p_35_4_1() {
     verified("en.iupac2013.p-35.4.1", "P-35.4.1");
     assert_eq!(
+        p35_prefix_formation_operation("P-35.4.1").unwrap(),
+        P35PrefixFormationOperation::Substitution
+    );
+    assert_eq!(
         preferred_prefix_method(NomenclatureMethod::Substitutive),
         SubstituentPrefixOperationClass::PreferredPrefixMethod
     );
@@ -231,6 +288,10 @@ fn evidence_v2_p_35_4_1() {
 fn evidence_v2_p_35_4_2() {
     verified("en.iupac2013.p-35.4.2", "P-35.4.2");
     assert_eq!(
+        p35_prefix_formation_operation("P-35.4.2").unwrap(),
+        P35PrefixFormationOperation::Concatenation
+    );
+    assert_eq!(
         preferred_prefix_method(NomenclatureMethod::FunctionalClass),
         SubstituentPrefixOperationClass::AttachmentLocant
     );
@@ -239,6 +300,10 @@ fn evidence_v2_p_35_4_2() {
 #[test]
 fn evidence_v2_p_35_5_1() {
     verified("en.iupac2013.p-35.5.1", "P-35.5.1");
+    assert_eq!(
+        p35_prefix_formation_operation("P-35.5.1").unwrap(),
+        P35PrefixFormationOperation::MixedSubstitutiveAndAdditive
+    );
     let value = group("ethan", FreeValenceOrder::Single);
     assert_eq!(value.free_valences[0].locant, 1);
 }
@@ -246,6 +311,10 @@ fn evidence_v2_p_35_5_1() {
 #[test]
 fn evidence_v2_p_40() {
     verified("en.iupac2013.p-40", "P-40");
+    assert!(
+        p40_name_use_context_rank(P40NameUseContext::PreferredIupacName)
+            < p40_name_use_context_rank(P40NameUseContext::JustifiedCommunicationName)
+    );
     let candidates = [
         candidate("functional", NomenclatureMethod::FunctionalClass),
         candidate("substitutive", NomenclatureMethod::Substitutive),
@@ -257,6 +326,16 @@ fn evidence_v2_p_40() {
 #[test]
 fn evidence_v2_p_42_1() {
     verified("en.iupac2013.p-42.1", "P-42.1");
+    assert_eq!(P42_SUFFIX_ACID_FAMILIES_7A.len(), 7);
+    assert!(
+        P42_SUFFIX_ACID_FAMILIES_7A
+            .iter()
+            .any(|family| family.suffixes.contains(&"sulfinic acid"))
+    );
+    assert_eq!(
+        p42_characteristic_group_acid_class(CharacteristicGroup::CarboxylicAcid),
+        Some(P42AcidSeniorityClass::SuffixAcid7a)
+    );
     let a = ParentCandidate {
         name: "short".into(),
         principal_groups: 1,
@@ -288,6 +367,29 @@ fn evidence_v2_p_42_1() {
 #[test]
 fn evidence_v2_p_42_2() {
     verified("en.iupac2013.p-42.2", "P-42.2");
+    assert_eq!(P42_CARBON_ACIDS_7B.len(), 4);
+    assert!(
+        P42_CARBON_ACIDS_7B
+            .iter()
+            .any(|family| family.suffixes.contains(&"carbonic acid"))
+    );
+    assert!(
+        p42_acid_class_rank(P42AcidSeniorityClass::SuffixAcid7a)
+            < p42_acid_class_rank(P42AcidSeniorityClass::CarbonAcid7b)
+    );
+    assert_eq!(
+        p42_characteristic_group_acid_class(CharacteristicGroup::CarbonicAcid),
+        Some(P42AcidSeniorityClass::CarbonAcid7b)
+    );
+    assert_eq!(
+        p42_characteristic_group_acid_class(CharacteristicGroup::CyanicAcid),
+        Some(P42AcidSeniorityClass::CarbonAcid7b)
+    );
+    assert_eq!(
+        p41_seniority_class_by_rank(7).unwrap().kind,
+        P41SeniorityClassKind::PrincipalCharacteristicGroup
+    );
+    assert_eq!(p41_seniority_class_rank("acids"), Some(7));
     let a = ParentCandidate {
         name: "alcohol".into(),
         principal_groups: 1,

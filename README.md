@@ -1,5 +1,22 @@
 # ChemSema Nomenclature
 
+> 2026-10-23：英文完整开发按 EN-PLAN-1 的60步执行，中文暂缓。当前状态入口为
+> `D:\Projects\work\nomenclature-english-development\进度报告.md`。
+> 下文 772/1098、70.310% 及历史批次记录保留作旧研究索引，均不是当前已核验完成度。
+> 英文产品范围与冻结资料以 `docs/PROJECT_BRIEF.zh-CN.md` 的当前实施合同及 `docs/SOURCES.md`
+> 为准；既有实现逐步核验后才接受，不继承历史“完成”标签。
+
+2026-10-23 公共语义迁移：`name_to_structure_with_context` 和 V2 对应入口
+接受 `Molecular`、`Substituent`、`Unspecified`、`Legacy`，与名称是否首选分开。
+当前线性 C1–20/普通卤素单价 `yl` 域中，`methyl` 在 Molecular 下是实际 Doublet
+分子自由基、无游离价；Substituent 下是无 radical 的 typed Single 连接位点。
+Unspecified 对这类同词异角色返回 Ambiguous。原无语境入口暂用 Legacy，保留历史
+连接图的 radical carrier 并返回兼容警告；它不等于严格唯一解析。
+`structure_to_name_with_context` 可核对图的明确角色。其他母体、支化、多价自由基和
+全部调用方迁移仍未完成，不据此宣称公共解析合同或 P-29/P-71 已全量实现。
+
+2026-10-24 开发检查点（仍为部分实现）：新验收为3/60步、15/500点（3%），不是命名正确率。共享映射计划、名称性质/错误语义及芳香输入修复已进入公共路径。最近一次同代码身份验证为22项集成、1项保留环词表单测及全目标编译；并非全测试通过。独立200条真实结构入口中171条普通图一致，29条立体信息仍未独立核验。复杂结构耗时、融合环added-H、同位素及其他已记录缺口继续开放。数据库、原始参考响应及规范PDF仅本地保留，不纳入公开快照。
+
 ChemSema Nomenclature 是一个独立的双语化学系统命名研究与实现项目。项目以 SMILES
 作为第一个公开输入接口，目标是在同一套分子图和命名决策上生成：
 
@@ -94,3 +111,13 @@ implemented, or roundtrip verified.
 - Executable/evidence-v2 coverage remains the stricter implementation metric and is validated by
   `cargo run -p chemsema-casegen -- validate-coverage`.
 - The detailed standard is in [`docs/PHASE1_AUDIT_SPEC.zh-CN.md`](docs/PHASE1_AUDIT_SPEC.zh-CN.md).
+
+2026-10-23 输入性质分析接口：`analyze_name` / `analyze_name_v2` 返回真实解析图、
+`supplied`（原拼写性质）、`canonical`（规范化拼写性质）、`input_requirement`
+和可选 `requested_output`。例如 `ethanoic acid` 可解析到真实乙酸结构，原拼写是
+一般系统名；规范化为保留 PIN `acetic acid` 不会让原拼写获得保留身份。
+名称资格检查失败或重新命名失败保存在分析结果中，不丢弃已经构造的结构。
+`NameKind::Systematic` 现表示一般 IUPAC 使用允许，包括 PIN、保留名和预选名；
+不会把实际 PIN 强行重标为非首选。新分析默认严格的 Unspecified 角色；同词的
+自由基/取代基需显式设置 Molecular/Substituent。旧 API 仍为 Legacy 角色兼容入口。
+未迁移分支的输入性质在新分析中明确未知，完整错误合同和所有解析器迁移尚未完成。

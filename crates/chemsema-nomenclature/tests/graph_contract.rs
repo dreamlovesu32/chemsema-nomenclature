@@ -232,7 +232,13 @@ fn aromatic_benzene_polyol_smiles_names_from_graph() {
         )
         .expect("phenol retained naming");
     assert_eq!(phenol.name, "phenol");
-    assert_eq!(phenol.kind, NameKind::Retained);
+    // P-63.1.1.1: the retained identity and PIN status coexist, regardless
+    // of which legacy category the winning route used.
+    assert_eq!(
+        phenol.iupac_designation(),
+        Some(chemsema_nomenclature::english::general::NameDesignation::RetainedPreferred)
+    );
+    assert_eq!(phenol.is_retained_name(), Some(true));
 }
 
 #[test]

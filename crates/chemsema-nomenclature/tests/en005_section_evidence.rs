@@ -32,7 +32,10 @@ fn probe_substituent(section: &str) {
                 order: FreeValenceOrder::Single,
             },
         ],
-        nondetachable_hydro: vec![2],
+        // P-31.2/P-32.2 hydrogenation modifies a bond and therefore adds
+        // hydrogen in a locanted pair; the old one-locant `monohydro`
+        // fixture was not a source-valid name.
+        nondetachable_hydro: vec![2, 3],
     };
     let name = value.render().unwrap();
     assert_eq!(SubstituentGroupName::parse(&name).unwrap(), value);
@@ -66,8 +69,8 @@ fn probe_functional(section: &str) {
     let modified = attach_chalcogen_chain(&graph, "a1", &[Chalcogen::Sulfur], true).unwrap();
     assert_eq!(modified.atoms.last().unwrap().atomic_number, 16);
     assert!(
-        characteristic_group_spec(CharacteristicGroup::SulfonicAcid).seniority
-            > characteristic_group_spec(CharacteristicGroup::Alcohol).seniority
+        p41_characteristic_group_seniority_key(CharacteristicGroup::SulfonicAcid)
+            < p41_characteristic_group_seniority_key(CharacteristicGroup::Alcohol)
     );
 }
 
@@ -132,6 +135,7 @@ fn probe_preferred(section: &str) {
     ];
     assert_eq!(select_preferred_name(&names).unwrap().name, "azanemethane");
     let plan = NameConstructionPlan {
+        structure: None,
         stereodescriptors: vec!["2R".into()],
         prefixes: vec!["bromo".into(), "methyl".into()],
         parent: "hexane".into(),
@@ -270,6 +274,7 @@ section_test!(en005_p_35_4_1, "P-35.4.1", probe_substituent);
 section_test!(en005_p_35_4_2, "P-35.4.2", probe_substituent);
 section_test!(en005_p_35_5_1, "P-35.5.1", probe_substituent);
 section_test!(en005_p_40, "P-40", probe_functional);
+section_test!(en005_p_41, "P-41", probe_functional);
 section_test!(en005_p_42_1, "P-42.1", probe_functional);
 section_test!(en005_p_42_2, "P-42.2", probe_functional);
 section_test!(en005_p_42_3, "P-42.3", probe_functional);
@@ -279,6 +284,7 @@ section_test!(en005_p_43_0, "P-43.0", probe_functional);
 section_test!(en005_p_43_1, "P-43.1", probe_functional);
 section_test!(en005_p_44_0, "P-44.0", probe_parent_selection);
 section_test!(en005_p_44_1_1, "P-44.1.1", probe_parent_selection);
+section_test!(en005_p_44_1_2, "P-44.1.2", probe_parent_selection);
 section_test!(en005_p_44_1_3, "P-44.1.3", probe_parent_selection);
 section_test!(en005_p_44_1_4, "P-44.1.4", probe_parent_selection);
 section_test!(en005_p_44_1_5, "P-44.1.5", probe_parent_selection);
@@ -299,7 +305,10 @@ section_test!(en005_p_44_2_2_2_5, "P-44.2.2.2.5", probe_parent_selection);
 section_test!(en005_p_44_2_2_2_6, "P-44.2.2.2.6", probe_parent_selection);
 section_test!(en005_p_44_2_2_2_7, "P-44.2.2.2.7", probe_parent_selection);
 section_test!(en005_p_44_3_1, "P-44.3.1", probe_parent_selection);
+section_test!(en005_p_44_3_2, "P-44.3.2", probe_parent_selection);
 section_test!(en005_p_44_3_3, "P-44.3.3", probe_parent_selection);
+section_test!(en005_p_44_4_1_1, "P-44.4.1.1", probe_parent_selection);
+section_test!(en005_p_44_4_1_2, "P-44.4.1.2", probe_parent_selection);
 section_test!(en005_p_44_4_1_3, "P-44.4.1.3", probe_parent_selection);
 section_test!(en005_p_44_4_1_4, "P-44.4.1.4", probe_parent_selection);
 section_test!(en005_p_44_4_1_5, "P-44.4.1.5", probe_parent_selection);
@@ -313,23 +322,32 @@ section_test!(en005_p_44_4_1_12, "P-44.4.1.12", probe_parent_selection);
 section_test!(en005_p_45_0, "P-45.0", probe_parent_selection);
 section_test!(en005_p_45_1_1, "P-45.1.1", probe_parent_selection);
 section_test!(en005_p_45_1_2, "P-45.1.2", probe_parent_selection);
+section_test!(en005_p_45_2_1, "P-45.2.1", probe_parent_selection);
+section_test!(en005_p_45_2_2, "P-45.2.2", probe_parent_selection);
+section_test!(en005_p_45_2_3, "P-45.2.3", probe_parent_selection);
 section_test!(en005_p_45_3_1, "P-45.3.1", probe_parent_selection);
 section_test!(en005_p_45_3_2, "P-45.3.2", probe_parent_selection);
 section_test!(en005_p_45_4_1, "P-45.4.1", probe_parent_selection);
 section_test!(en005_p_45_4_2, "P-45.4.2", probe_parent_selection);
 section_test!(en005_p_45_4_3, "P-45.4.3", probe_parent_selection);
-section_test!(en005_p_45_5_2, "P-45.5.2", probe_parent_selection);
+section_test!(en005_p_45_5_1, "P-45.5.1", probe_parent_selection);
 section_test!(en005_p_45_6_1, "P-45.6.1", probe_parent_selection);
 section_test!(en005_p_45_6_2, "P-45.6.2", probe_parent_selection);
 section_test!(en005_p_45_6_3, "P-45.6.3", probe_parent_selection);
-section_test!(en005_p_45_6_4, "P-45.6.4", probe_parent_selection);
 section_test!(en005_p_46_0, "P-46.0", probe_parent_selection);
 section_test!(en005_p_46_1_1, "P-46.1.1", probe_parent_selection);
+section_test!(en005_p_46_1_2, "P-46.1.2", probe_parent_selection);
 section_test!(en005_p_46_1_3, "P-46.1.3", probe_parent_selection);
+section_test!(en005_p_46_1_4, "P-46.1.4", probe_parent_selection);
 section_test!(en005_p_46_1_5, "P-46.1.5", probe_parent_selection);
 section_test!(en005_p_46_1_6, "P-46.1.6", probe_parent_selection);
 section_test!(en005_p_46_1_7, "P-46.1.7", probe_parent_selection);
+section_test!(en005_p_46_1_8, "P-46.1.8", probe_parent_selection);
+section_test!(en005_p_46_1_9, "P-46.1.9", probe_parent_selection);
 section_test!(en005_p_46_1_10, "P-46.1.10", probe_parent_selection);
+section_test!(en005_p_46_1_11, "P-46.1.11", probe_parent_selection);
+section_test!(en005_p_46_1_12, "P-46.1.12", probe_parent_selection);
+section_test!(en005_p_46_1_13, "P-46.1.13", probe_parent_selection);
 section_test!(en005_p_46_2_1, "P-46.2.1", probe_parent_selection);
 section_test!(en005_p_46_2_2, "P-46.2.2", probe_parent_selection);
 section_test!(en005_p_46_3_1, "P-46.3.1", probe_parent_selection);
@@ -367,7 +385,7 @@ section_test!(en005_p_52_2_5, "P-52.2.5", probe_preferred);
 section_test!(en005_p_52_2_6, "P-52.2.6", probe_preferred);
 section_test!(en005_p_52_2_7, "P-52.2.7", probe_preferred);
 section_test!(en005_p_52_2_8, "P-52.2.8", probe_preferred);
-section_test!(en005_p_53_3_1, "P-53.3.1", probe_preferred);
+section_test!(en005_p_53, "P-53", probe_preferred);
 section_test!(en005_p_54_1, "P-54.1", probe_preferred);
 section_test!(en005_p_54_2, "P-54.2", probe_preferred);
 section_test!(en005_p_54_3, "P-54.3", probe_preferred);

@@ -20,6 +20,8 @@ pub struct HantzschWidmanResult {
 }
 
 pub fn name_hantzsch_widman_graph(graph: &ChemicalGraphV1) -> Result<HantzschWidmanResult, String> {
+    // P-22.2.2/P-22.2.7: Hantzsch-Widman graph naming is limited to 3-10 membered
+    // heteromonocycles, applying heteroatom seniority, indicated hydrogen, and λ descriptors.
     let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
     let cycle = cycle_order(&skeleton)?;
     if !(3..=10).contains(&cycle.len()) {
@@ -71,7 +73,10 @@ pub fn name_hantzsch_widman_graph(graph: &ChemicalGraphV1) -> Result<HantzschWid
 }
 
 pub fn parse_hantzsch_widman_name(name: &str) -> Result<HantzschWidmanResult, String> {
+    // P-22.2.2 inverse: parse locants, replacement prefixes, stem, indicated hydrogen, and
+    // optional λ bonding descriptors, then require canonical graph renaming.
     let (indicated, body) = parse_indicated_head(name)?;
+    let (unlocanted_bonding, body) = parse_unlocanted_lambda_head(body)?;
     let (ring_size, saturation, stem, prefix_part) = parse_hw_stem(body)?;
     let (locant_text, prefix) = if prefix_part
         .as_bytes()
@@ -92,6 +97,9 @@ pub fn parse_hantzsch_widman_name(name: &str) -> Result<HantzschWidmanResult, St
     }
     let mut atoms = vec![standard_atom(Element::C); ring_size];
     if let Some(locants) = locant_text {
+        if unlocanted_bonding.is_some() {
+            return Err("P-22.2.2 cannot combine locanted and unlocanted lambda descriptors".into());
+        }
         let locants = locants
             .split(',')
             .map(parse_hw_locant)
@@ -128,6 +136,15 @@ pub fn parse_hantzsch_widman_name(name: &str) -> Result<HantzschWidmanResult, St
                 *atom = standard_atom(*element);
             }
             position += count;
+        }
+        if let Some(bonding_number) = unlocanted_bonding {
+            if groups.len() != 1 || groups[0].1 != 1 {
+                return Err(
+                    "P-22.2.2 an unlocanted lambda descriptor requires exactly one heteroatom"
+                        .into(),
+                );
+            }
+            atoms[0].bonding_number = bonding_number;
         }
     }
 
@@ -325,13 +342,16 @@ fn render_hw_name(
         .iter()
         .filter(|atom| atom.element != Element::C)
         .count();
-    let omit = standard_bonding
-        && (hetero_count == 1
-            // A three-membered ring has only one arrangement for a given
-            // heteroatom composition, up to reversal.
-            || atoms.len() == 3
-            || (tokens.len() == 1
-                && (locants.len() == atoms.len() || locants.len() + 1 == atoms.len())));
+    // P-68.4.3.1 prints `λ4-thiane`: with one heteroatom, locant 1 is
+    // redundant even when its bonding number is nonstandard. Preserve the
+    // lambda descriptor itself while omitting only that positional locant.
+    // A three-membered ring also has only one arrangement for a given
+    // heteroatom composition, up to reversal.
+    let unambiguous_standard_arrangement = atoms.len() == 3
+        || (tokens.len() == 1
+            && (locants.len() == atoms.len() || locants.len() + 1 == atoms.len()));
+    let omit = hetero_count == 1
+        || (standard_bonding && unambiguous_standard_arrangement);
     let indicated_head = if indicated.is_empty() {
         String::new()
     } else {
@@ -344,13 +364,26 @@ fn render_hw_name(
                 .join(",")
         )
     };
+    let unlocanted_lambda_head = if hetero_count == 1 {
+        atoms
+            .iter()
+            .find(|atom| atom.element != Element::C)
+            .and_then(|atom| {
+                let standard = standard_mononuclear_hydride(atom.element).hydrogen_count;
+                (atom.bonding_number != standard)
+                    .then(|| format!("λ{}-", atom.bonding_number))
+            })
+            .unwrap_or_default()
+    } else {
+        String::new()
+    };
     let locant_head = if omit {
         String::new()
     } else {
         format!("{}-", locants.join(","))
     };
     Ok(format!(
-        "{indicated_head}{locant_head}{}{stem}",
+        "{indicated_head}{unlocanted_lambda_head}{locant_head}{}{stem}",
         join_hw_tokens(&tokens, true)
     ))
 }
@@ -470,6 +503,22 @@ fn parse_indicated_head(name: &str) -> Result<(Vec<usize>, &str), String> {
         })
         .collect::<Result<Vec<_>, _>>()?;
     Ok((locants, body))
+}
+
+fn parse_unlocanted_lambda_head(name: &str) -> Result<(Option<u8>, &str), String> {
+    let Some(rest) = name.strip_prefix('λ') else {
+        return Ok((None, name));
+    };
+    let (bonding_number, body) = rest
+        .split_once('-')
+        .ok_or("P-22.2.2 lambda descriptor must be followed by a hyphen")?;
+    let bonding_number = bonding_number
+        .parse::<u8>()
+        .map_err(|_| "P-22.2.2 invalid unlocanted bonding number")?;
+    if bonding_number == 0 {
+        return Err("P-22.2.2 bonding number must be positive".into());
+    }
+    Ok((Some(bonding_number), body))
 }
 
 fn parse_hw_stem(body: &str) -> Result<(usize, HwSaturation, &'static str, &str), String> {
@@ -708,6 +757,10 @@ mod tests {
             "1,3,5-triphosphinine",
             "1,3-oxarsinane",
             "hexasilinane",
+            "λ4-thiane",
+            "λ4-selenolane",
+            "λ4-tellurepane",
+            "1H-1λ4,3λ4-dithiepine",
             "1H-tetrazole",
         ] {
             let parsed =

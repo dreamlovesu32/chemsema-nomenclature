@@ -513,7 +513,7 @@ fn evidence_v2_p_66_6_1_aldehyde_systematic_and_retained_methods_are_bounded() {
             "{:?}",
             p66_6_1_aldehyde_name_method("propionaldehyde").unwrap()
         ),
-        "RetainedGeneralOnly"
+        "RetainedGeneralNonSubstitutable"
     );
 
     let graph = parse_smiles("CCCC=O").unwrap();
@@ -565,7 +565,18 @@ fn evidence_v2_p_66_6_4_polyfunctional_aldehydes_route_lower_groups_to_prefixes(
     let _structure_to_name = structure_to_name;
     let _name_to_structure = name_to_structure;
 
-    for prefix in ["oxo", "hydroxy", "amino", "imino", "formyl"] {
+    for prefix in [
+        "oxo",
+        "hydroxy",
+        "amino",
+        "imino",
+        "formyl",
+        "methylidene",
+        "hydroxymethyl",
+        "phenoxy",
+        "fluoro",
+        "nitro",
+    ] {
         assert!(p66_6_4_polyfunctional_aldehyde_prefix_class(prefix).is_ok());
     }
     assert!(p66_6_4_polyfunctional_aldehyde_prefix_class("salicylaldehyde").is_err());

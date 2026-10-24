@@ -1,11 +1,14 @@
 use crate::english::{
-    name_hydrocarbon, name_oxygen_compound, name_p61_prefix_compound, name_p62_amine,
-    parse_hydrocarbon_name, parse_oxygen_name, parse_p61_prefix_name, parse_p62_amine,
+    name_oxygen_compound, name_p61_prefix_compound, name_p62_amine, parse_hydrocarbon_name,
+    parse_oxygen_name, parse_p29_acyclic_prefix, parse_p61_prefix_name, parse_p62_amine,
 };
 use std::collections::HashMap;
 
 use crate::graph::{AtomV1, BondKind, ChemicalGraphV1, GraphAssumptionV1};
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
+
+pub(crate) const P8_BASE_SELECTION_ASSUMPTION: &str =
+    "iupac-p8-preserve-isotopes-for-base-selection";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct IsotopicNameParseResult {
@@ -156,13 +159,63 @@ pub fn name_isotopic_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, N
     if descriptors.is_empty() {
         return Err(unsupported("graph carries no isotope descriptor data"));
     }
-    let mut base_graph = graph.clone();
-    for atom in &mut base_graph.atoms {
-        atom.isotope = None;
-    }
-    base_graph
+    let local_prefix_atoms = graph
         .assumptions
-        .retain(|assumption| !assumption.code.starts_with("iupac-p8-isotope-"));
+        .iter()
+        .filter_map(|assumption| {
+            (assumption.code == "iupac-p46-local-isotope-prefix")
+                .then_some(assumption.detail.as_deref())
+                .flatten()
+        })
+        .collect::<std::collections::HashSet<_>>();
+    let isotope_atoms = graph
+        .atoms
+        .iter()
+        .filter(|atom| atom.isotope.is_some())
+        .collect::<Vec<_>>();
+    if !isotope_atoms.is_empty()
+        && isotope_atoms
+            .iter()
+            .all(|atom| local_prefix_atoms.contains(atom.id.as_str()))
+        && !graph
+            .assumptions
+            .iter()
+            .any(|assumption| assumption.code.starts_with("iupac-p8-isotope-"))
+    {
+        let mut base_graph = graph.clone();
+        base_graph.assumptions.push(GraphAssumptionV1 {
+            code: P8_BASE_SELECTION_ASSUMPTION.into(),
+            detail: Some("P-46.2 local isotopic prefix participates in chain selection".into()),
+        });
+        let mut base = super::p29_acyclic_prefixes::name_p29_prefix_for_purpose(
+            &base_graph,
+            super::context::NamingPurpose::IsotopicBase,
+        )?;
+        base.decisions.insert(
+            0,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-46.2.1".into(),
+                source_section: "P-46.2.1".into(),
+                summary: "retained an isotopic descriptor inside its modified compound prefix"
+                    .into(),
+            },
+        );
+        return Ok(base);
+    }
+    let mut base_graph = graph.clone();
+    // P-44.4.1.11 and P-46.2.1-.2: isotope annotations affect selection of
+    // the base parent and principal substituent chain. Preserve them until
+    // those choices are made, but mark them as selection-only so the base
+    // renderer does not emit the P-8 descriptor a second time.
+    // Keep the real isotope assumptions during the base-selection pass:
+    // P-44.4.1.11/P-46.2 need their locants, nuclides, and modified-group
+    // identities. The selection-only marker tells the base renderer not to
+    // print them; removing the assumptions here silently changed which
+    // principal substituent chain could win.
+    base_graph.assumptions.push(GraphAssumptionV1 {
+        code: P8_BASE_SELECTION_ASSUMPTION.into(),
+        detail: Some("P-44.4.1.11/P-46.2 isotope annotations participate in base selection".into()),
+    });
     let base = name_base_graph(&base_graph)?;
     let prefix = render_descriptor_list(&descriptors);
     let source = source_section_for(&descriptors, &base.name);
@@ -176,8 +229,29 @@ pub fn name_isotopic_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, N
                 .into(),
         },
     );
+    let name = if descriptors
+        .iter()
+        .all(|descriptor| descriptor.enclosure == Enclosure::Square)
+    {
+        if let Some(parent_start) = p46_parent_stem_start(&base.name) {
+            // P-46.2.1-.2, PDF p. 425, with P-83.1.2: in a compound
+            // substituent prefix the square-bracket descriptor immediately
+            // precedes the denomination of the principal substituent chain,
+            // e.g. `3-methyl[4-2H1]butyl`, rather than being moved ahead of
+            // the detachable `3-methyl` prefix.
+            format!(
+                "{}{prefix}{}",
+                &base.name[..parent_start],
+                &base.name[parent_start..]
+            )
+        } else {
+            format!("{prefix}{}", base.name)
+        }
+    } else {
+        format!("{prefix}{}", base.name)
+    };
     Ok(NamingResult {
-        name: format!("{prefix}{}", base.name),
+        name,
         language: NamingLanguage::English,
         kind: base.kind,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
@@ -186,10 +260,68 @@ pub fn name_isotopic_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, N
     })
 }
 
+// P-82.2.1: recognize the existing leading nuclide grammar before unrelated
+// parent grammars. A stereo descriptor or ring bracket must not be claimed.
+pub(crate) fn has_recognized_leading_isotope_descriptor(name: &str) -> bool {
+    parse_descriptor_prefix(name).is_ok()
+}
+
 pub fn parse_isotopic_name(name: &str) -> Result<IsotopicNameParseResult, NamingFailure> {
+    if !matches!(name.chars().next(), Some('(' | '['))
+        && let Some(open) = name.find('[')
+    {
+        let close = name[open + 1..]
+            .find(']')
+            .map(|offset| open + 1 + offset)
+            .ok_or_else(|| invalid("unclosed embedded isotope descriptor"))?;
+        let descriptor_text = &name[open + 1..close];
+        let descriptors = split_descriptor_items(descriptor_text, Enclosure::Square)?
+            .iter()
+            .map(|part| parse_descriptor_item(part.trim(), Enclosure::Square))
+            .collect::<Result<Vec<_>, _>>()?;
+        for descriptor in &descriptors {
+            ensure_descriptor_representation_supported(descriptor)?;
+        }
+        let base_name = format!("{}{}", &name[..open], &name[close + 1..]);
+        let mut parsed = parse_base_name(&base_name)?;
+        for descriptor in &descriptors {
+            apply_descriptor(&mut parsed.graph, descriptor)?;
+        }
+        let parent_start = p46_parent_stem_start(&parsed.canonical_name).ok_or_else(|| {
+            invalid("embedded isotope descriptor is not attached to a P-46 substituent chain")
+        })?;
+        let canonical = format!(
+            "{}{}{}",
+            &parsed.canonical_name[..parent_start],
+            render_descriptor_list(&descriptors),
+            &parsed.canonical_name[parent_start..]
+        );
+        if canonical != name {
+            return Err(NamingFailure::InvalidInput {
+                message: format!(
+                    "noncanonical embedded isotope descriptor; canonical form is {canonical}"
+                ),
+            });
+        }
+        parsed.decisions.insert(
+            0,
+            RuleDecision {
+                rule_id: "en.iupac2013.p-46.2.1".into(),
+                source_section: "P-46.2.1".into(),
+                summary: "placed an isotopically modified principal-chain descriptor inside a compound substituent prefix".into(),
+            },
+        );
+        parsed.canonical_name = canonical;
+        return Ok(parsed);
+    }
     let (descriptors, base_name) = parse_descriptor_prefix(name)?;
     if descriptors.is_empty() {
         return Err(invalid("name has no leading isotope descriptor"));
+    }
+    // P-12.4/P-82.2.1: known missing representation is terminal for this
+    // grammar; do not build an unrelated base candidate before reporting it.
+    for descriptor in &descriptors {
+        ensure_descriptor_representation_supported(descriptor)?;
     }
     let mut parsed = parse_base_name(base_name)?;
     for descriptor in &descriptors {
@@ -214,14 +346,57 @@ pub fn parse_isotopic_name(name: &str) -> Result<IsotopicNameParseResult, Naming
     Ok(parsed)
 }
 
+fn p46_parent_stem_start(name: &str) -> Option<usize> {
+    let mut best = None;
+    for root in super::alkane::ALKANE_ROOTS.iter().skip(1) {
+        for marker in [
+            format!("{root}yl"),
+            format!("{root}an-"),
+            format!("{root}en-"),
+            format!("{root}yn-"),
+            format!("{root}a-"),
+        ] {
+            if let Some(position) = name.rfind(&marker) {
+                best = Some(best.map_or(position, |current: usize| current.max(position)));
+            }
+        }
+    }
+    best
+}
+
 fn name_base_graph(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
-    name_oxygen_compound(graph)
-        .or_else(|_| name_hydrocarbon(graph))
-        .or_else(|_| name_p61_prefix_compound(graph))
-        .or_else(|_| name_p62_amine(graph))
+    super::p29_acyclic_prefixes::name_p29_prefix_for_purpose(
+        graph,
+        super::context::NamingPurpose::IsotopicBase,
+    )
+    .or_else(|_| {
+        super::functional::name_oxygen_for_purpose(
+            graph,
+            super::context::NamingPurpose::IsotopicBase,
+        )
+    })
+    .or_else(|_| {
+        super::cyclic::name_hydrocarbon_for_purpose(
+            graph,
+            super::context::NamingPurpose::IsotopicBase,
+        )
+    })
+    .or_else(|_| name_p61_prefix_compound(graph))
+    .or_else(|_| name_p62_amine(graph))
 }
 
 fn parse_base_name(base_name: &str) -> Result<IsotopicNameParseResult, NamingFailure> {
+    // P-46.2, PDF p. 425: an isotopically modified principal substituent
+    // chain is itself a valid P-8 host. Parse the unmodified substituent
+    // prefix first, then apply the descriptor at its numbered graph locant.
+    if let Ok(result) = parse_p29_acyclic_prefix(base_name) {
+        return Ok(IsotopicNameParseResult {
+            graph: result.graph,
+            canonical_name: result.canonical_name,
+            decisions: result.decisions,
+            kind: NameKind::Preferred,
+        });
+    }
     if let Ok(result) = parse_oxygen_name(base_name) {
         let kind = name_oxygen_compound(&result.graph)
             .map(|named| named.kind)
@@ -419,24 +594,33 @@ fn element_symbol(symbol: &str) -> Result<&'static str, NamingFailure> {
     }
 }
 
+// P-12.4 / graph contract 3.1, 3.5: these are unsupported representations,
+// not permission to return an unmodified molecule or an assumption-only label.
+fn ensure_descriptor_representation_supported(
+    descriptor: &IsotopeDescriptor,
+) -> Result<(), NamingFailure> {
+    if descriptor.enclosure == Enclosure::Square {
+        // P-12.4 / ChemicalGraphV1 sections 3.1 and 3.5: isotope labeling
+        // information cannot be represented only by a source/assumption string.
+        return Err(unsupported(
+            "isotope labeling requires a typed graph representation; assumption-only labels are not supported",
+        ));
+    }
+    if descriptor.element == "H" {
+        // P-12.4 / ChemicalGraphV1 section 3.1: replacing an implicit H
+        // requires a real isotopic hydrogen atom and corresponding H accounting.
+        return Err(unsupported(
+            "hydrogen isotope parsing requires explicit isotope atoms; assumption-only hydrogen descriptors are not supported",
+        ));
+    }
+    Ok(())
+}
+
 fn apply_descriptor(
     graph: &mut ChemicalGraphV1,
     descriptor: &IsotopeDescriptor,
 ) -> Result<(), NamingFailure> {
-    if descriptor.enclosure == Enclosure::Square {
-        graph.assumptions.push(GraphAssumptionV1 {
-            code: "iupac-p8-isotope-label".into(),
-            detail: Some(render_descriptor_item(descriptor)),
-        });
-        return Ok(());
-    }
-    if descriptor.element == "H" {
-        graph.assumptions.push(GraphAssumptionV1 {
-            code: "iupac-p8-isotope-hydrogen".into(),
-            detail: Some(render_descriptor_item(descriptor)),
-        });
-        return Ok(());
-    }
+    ensure_descriptor_representation_supported(descriptor)?;
     let atomic_number = atomic_number_for(descriptor.element)?;
     let locants = expanded_locants(descriptor);
     if locants.is_empty() {
@@ -485,21 +669,17 @@ fn descriptors_from_graph(
             });
         }
     }
-    for assumption in &graph.assumptions {
-        if assumption.code == "iupac-p8-isotope-hydrogen"
-            || assumption.code == "iupac-p8-isotope-label"
-        {
-            let detail = assumption
-                .detail
-                .as_deref()
-                .ok_or_else(|| invalid("isotope assumption lacks detail"))?;
-            let enclosure = if assumption.code == "iupac-p8-isotope-label" {
-                Enclosure::Square
-            } else {
-                Enclosure::Parentheses
-            };
-            descriptors.push(parse_descriptor_item(detail, enclosure)?);
-        }
+    if graph.assumptions.iter().any(|assumption| {
+        matches!(
+            assumption.code.as_str(),
+            "iupac-p8-isotope-hydrogen" | "iupac-p8-isotope-label"
+        )
+    }) {
+        // P-12.4 / ChemicalGraphV1 section 3.5: reject legacy semantic
+        // placeholders rather than presenting their strings as actual isotopes.
+        return Err(unsupported(
+            "legacy isotope descriptors without typed graph semantics",
+        ));
     }
     descriptors.sort_by_key(|descriptor| {
         (

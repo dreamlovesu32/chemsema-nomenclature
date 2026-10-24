@@ -9,6 +9,16 @@ Generated at: `2026-07-23`
 
 ## Scope
 
+EN-PLAN-1 implementation ownership is inherited from `development-ownership.json`.
+Resolve a card's `owning_step` by the longest section-prefix match with a section
+boundary, then the chapter default. Subparagraph rules and exceptions inherit
+that owner unless their existing rule record documents a more specific dependency.
+The shared obligations require graph semantics, candidate selection, typed plans,
+independent parsing and final integration; no family is exempt because its main
+owner is elsewhere. This compact profile avoids rewriting all historical cards.
+It assigns work only: it does not mean the original text was read or implemented.
+Historical status counts below are not current acceptance or progress.
+
 - Leaf rule cards: 1098
 - Rule set: `en-iupac-blue-book-2013-v3`
 - Machine index: `rule-doc-index.json`

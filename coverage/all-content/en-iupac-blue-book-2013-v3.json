@@ -33074,17 +33074,17 @@
     },
     {
       "section": "P-45.5.2",
-      "sourceCoverage": "complete-section",
-      "sourceReviewStatus": "reviewed",
+      "sourceCoverage": "extraction-artifact",
+      "sourceReviewStatus": "manual-reviewed-artifact",
       "sourceAudit": {
         "sourceFile": "research/raw/en-bluebook-2013-v3/P-04/P-45.5.2.source.md",
         "sourceSha256": "0d85e67580480e1fa8987d256f90ba7bcab0aa327e1aec12aaa0ad4a19f09b75",
-        "reviewBasis": "reviewed source cache, generated rule card summary, and cited Rust public/evidence tests were cross-checked for this all-content record"
+        "reviewBasis": "Extraction artifact: the cached P-45.5.2 text duplicates the P-45.5 alphanumerical-order body and is not an independent operative rule."
       },
       "normativeAtoms": [
         {
-          "id": "p_45_5_2_all_content_rule",
-          "summary": "Model P-45.5.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+          "id": "p_45_5_2_extraction_artifact",
+          "summary": "Extraction artifact: the cached P-45.5.2 text duplicates the P-45.5 alphanumerical-order body and is not an independent operative rule.",
           "sourceRefs": [
             {
               "section": "P-45.5.2",
@@ -33092,66 +33092,43 @@
                 417,
                 418
               ],
-              "kind": "characteristic-group-selection"
+              "kind": "extraction-artifact"
             }
           ],
           "sourceAtomBasis": [
             {
-              "kind": "section-title",
-              "value": "When names based on alphanumerical order are the same"
+              "kind": "manual-pdf-review",
+              "value": "Extraction artifact: the cached P-45.5.2 text duplicates the P-45.5 alphanumerical-order body and is not an independent operative rule."
             },
             {
-              "kind": "distilled-rule-summary",
-              "value": "Model P-45.5.2 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
-            },
-            {
-              "kind": "test-activation",
-              "value": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_5_2; crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_1_2; crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_1; crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_2"
+              "kind": "implementation-routing",
+              "value": "Route actionable content to P-45.5.1 and P45NameSelectionCriterion::EarlierAlphanumericalName."
             }
           ],
-          "coverageStatus": "implemented",
+          "coverageStatus": "extraction-artifact-reviewed",
           "implementationSymbols": [
-            "chemsema_nomenclature::english::preferred::LocantAssignmentClass",
-            "chemsema_nomenclature::english::preferred::SubstitutiveComponent",
-            "chemsema_nomenclature::english::preferred::classify_locant_assignment",
-            "chemsema_nomenclature::english::preferred::compare_locant_sets"
+            "chemsema_nomenclature::rules::RuleStatus::ExtractionArtifact"
           ],
           "tests": [
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_5_2",
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_1_2",
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_1",
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_2"
+            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_extraction_artifact_sections_are_not_verified_rules"
           ],
           "cases": {
-            "positive": [
-              {
-                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_5_2 [P-45.5.2]",
-                "input": "en.iupac2013.p-45.5.2",
-                "expected": "en.iupac2013.p-45.1.2",
-                "assertion": "P-45.5.2 accepts the valid named structure or rule object shown in the test"
-              }
-            ],
-            "negative": [
-              {
-                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_5_2 [P-45.5.2]",
-                "input": "invalid When names based on alphanumerical order are the same",
-                "expectedError": "P-45.5.2 rejects the invalid, unsupported, or nonpreferred form exercised by the test",
-                "assertion": "P-45.5.2 rejection path is checked instead of falling through to a plausible name"
-              }
-            ],
+            "positive": [],
+            "negative": [],
             "boundary": [
               {
-                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_5_2 [P-45.5.2]",
-                "input": "en.iupac2013.p-45.3.1",
-                "expected": "en.iupac2013.p-45.3.2",
-                "assertion": "P-45.5.2 preserves the section boundary such as locant order, parent choice, retained-name status, seniority, parser inverse, or graph isomorphism"
+                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_extraction_artifact_sections_are_not_verified_rules",
+                "input": "P-45.5.2",
+                "expected": "RuleStatus::ExtractionArtifact",
+                "assertion": "P-45.5.2 is retained for traceability and is not counted as an independent implemented rule"
               }
             ]
           }
         }
       ],
       "conflictNotes": [
-        "P-45.5.2 uses the reviewed Chapter P-4 source boundary and cited tests; adjacent chapter rules are not inferred unless named in implementationSymbols or tests."
+        "Extraction artifact: the cached P-45.5.2 text duplicates the P-45.5 alphanumerical-order body and is not an independent operative rule.",
+        "Route actionable content to P-45.5.1 and P45NameSelectionCriterion::EarlierAlphanumericalName."
       ]
     },
     {
@@ -33401,17 +33378,17 @@
     },
     {
       "section": "P-45.6.4",
-      "sourceCoverage": "complete-section",
-      "sourceReviewStatus": "reviewed",
+      "sourceCoverage": "extraction-artifact",
+      "sourceReviewStatus": "manual-reviewed-artifact",
       "sourceAudit": {
         "sourceFile": "research/raw/en-bluebook-2013-v3/P-04/P-45.6.4.source.md",
         "sourceSha256": "fb7e7d6ca11ad08d880b7061d606a18c41386ebe53fd640fae5030b91653b128",
-        "reviewBasis": "reviewed source cache, generated rule card summary, and cited Rust public/evidence tests were cross-checked for this all-content record"
+        "reviewBasis": "Extraction artifact: the cached P-45.6.4 text aggregates P-45.6.1 through P-45.6.3 and is not an independent operative rule."
       },
       "normativeAtoms": [
         {
-          "id": "p_45_6_4_all_content_rule",
-          "summary": "Model P-45.6.4 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries.",
+          "id": "p_45_6_4_extraction_artifact",
+          "summary": "Extraction artifact: the cached P-45.6.4 text aggregates P-45.6.1 through P-45.6.3 and is not an independent operative rule.",
           "sourceRefs": [
             {
               "section": "P-45.6.4",
@@ -33420,66 +33397,43 @@
                 419,
                 420
               ],
-              "kind": "characteristic-group-selection"
+              "kind": "extraction-artifact"
             }
           ],
           "sourceAtomBasis": [
             {
-              "kind": "section-title",
-              "value": "Application of CIP sequence rules 4 and 5"
+              "kind": "manual-pdf-review",
+              "value": "Extraction artifact: the cached P-45.6.4 text aggregates P-45.6.1 through P-45.6.3 and is not an independent operative rule."
             },
             {
-              "kind": "distilled-rule-summary",
-              "value": "Model P-45.6.4 as a typed locant assignment or acyclic parent-chain selection rule with explicit rejection of empty or zero locant boundaries."
-            },
-            {
-              "kind": "test-activation",
-              "value": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_6_4; crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_1_2; crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_1; crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_2"
+              "kind": "implementation-routing",
+              "value": "Route actionable content to P-45.6.1, P-45.6.2, and P-45.6.3."
             }
           ],
-          "coverageStatus": "implemented",
+          "coverageStatus": "extraction-artifact-reviewed",
           "implementationSymbols": [
-            "chemsema_nomenclature::english::preferred::LocantAssignmentClass",
-            "chemsema_nomenclature::english::preferred::SubstitutiveComponent",
-            "chemsema_nomenclature::english::preferred::classify_locant_assignment",
-            "chemsema_nomenclature::english::preferred::compare_locant_sets"
+            "chemsema_nomenclature::rules::RuleStatus::ExtractionArtifact"
           ],
           "tests": [
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_6_4",
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_1_2",
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_1",
-            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_3_2"
+            "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_extraction_artifact_sections_are_not_verified_rules"
           ],
           "cases": {
-            "positive": [
-              {
-                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_6_4 [P-45.6.4]",
-                "input": "en.iupac2013.p-45.6.4",
-                "expected": "en.iupac2013.p-45.1.2",
-                "assertion": "P-45.6.4 accepts the valid named structure or rule object shown in the test"
-              }
-            ],
-            "negative": [
-              {
-                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_6_4 [P-45.6.4]",
-                "input": "invalid Application of CIP sequence rules 4 and 5",
-                "expectedError": "P-45.6.4 rejects the invalid, unsupported, or nonpreferred form exercised by the test",
-                "assertion": "P-45.6.4 rejection path is checked instead of falling through to a plausible name"
-              }
-            ],
+            "positive": [],
+            "negative": [],
             "boundary": [
               {
-                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_6_4 [P-45.6.4]",
-                "input": "en.iupac2013.p-45.3.1",
-                "expected": "en.iupac2013.p-45.3.2",
-                "assertion": "P-45.6.4 preserves the section boundary such as locant order, parent choice, retained-name status, seniority, parser inverse, or graph isomorphism"
+                "test": "crates/chemsema-nomenclature/tests/en028_public_api_p45_p46_twenty.rs::evidence_v2_p_45_extraction_artifact_sections_are_not_verified_rules",
+                "input": "P-45.6.4",
+                "expected": "RuleStatus::ExtractionArtifact",
+                "assertion": "P-45.6.4 is retained for traceability and is not counted as an independent implemented rule"
               }
             ]
           }
         }
       ],
       "conflictNotes": [
-        "P-45.6.4 uses the reviewed Chapter P-4 source boundary and cited tests; adjacent chapter rules are not inferred unless named in implementationSymbols or tests."
+        "Extraction artifact: the cached P-45.6.4 text aggregates P-45.6.1 through P-45.6.3 and is not an independent operative rule.",
+        "Route actionable content to P-45.6.1, P-45.6.2, and P-45.6.3."
       ]
     },
     {

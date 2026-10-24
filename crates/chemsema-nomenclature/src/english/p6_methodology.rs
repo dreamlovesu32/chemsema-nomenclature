@@ -1,10 +1,40 @@
 use crate::{NamingFailure, RuleDecision};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P601TopicalChapterRoute {
+    PrefixOnlyHydrocarbonAndAlwaysPrefixGroups,
+    SuffixPrefixAndOtherClassNomenclature,
+    NoncarbonAcidOrganicDerivatives,
+    Group13To17OrganicCompounds,
+    OrganometallicCompounds,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P602PresentationRule {
+    SubstitutiveSuffixWithParentFinalEElision,
+    SubstitutivePrefixWithoutPrefixFinalElision,
+    FunctionalClassSeparateClassWordAfterAlphabetizedSubstituent,
+    SkeletalReplacementMethodology,
+    FunctionalParentsSplitPreferredAndGeneralUse,
+    PinMarkerIndicatesPreferredIupacName,
+    NoLongerRecommendedIsDeprecated,
+    NotNameIsIncorrectNotAlternative,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum P602PresentationLabel {
+    PreferredIupacName,
+    DeprecatedFormerRecommendation,
+    IncorrectNotAlternative,
+    OrdinaryUnmarkedName,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P610PrefixOnlyScope {
     IncludedHydrocarbylOrHalogenOrPrefixGroup,
     ExcludedEtherPeroxideOrAcetal,
     SeniorClassMustBeChosenFirst,
+    PrefixOnlyStatementDoesNotOverrideSeniorClass,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -13,6 +43,8 @@ pub enum P611GeneralMethodology {
     SourceHydroPrefixCitationOrder,
     NumberingPriorityChain,
     SubstitutionImpossibleWithoutHydrogen,
+    HydroDetachableButNotAlphabetized,
+    LongestAcyclicChainBeforeUnsaturation,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,18 +82,81 @@ pub enum P6262IndefiniteSaltAdduct {
     NoPinForInorganicAcidAdduct,
 }
 
+pub fn p60_1_topical_chapter_route(
+    section: &str,
+) -> Result<P601TopicalChapterRoute, NamingFailure> {
+    // P-60.1: Chapter P-6 routes class nomenclature by section family; this is a chapter-level
+    // dispatch rule, not a molecule-specific naming shortcut.
+    match section.trim() {
+        "P-61" => Ok(P601TopicalChapterRoute::PrefixOnlyHydrocarbonAndAlwaysPrefixGroups),
+        "P-62" | "P-63" | "P-64" | "P-65" | "P-66" => {
+            Ok(P601TopicalChapterRoute::SuffixPrefixAndOtherClassNomenclature)
+        }
+        "P-67" => Ok(P601TopicalChapterRoute::NoncarbonAcidOrganicDerivatives),
+        "P-68" => Ok(P601TopicalChapterRoute::Group13To17OrganicCompounds),
+        "P-69" => Ok(P601TopicalChapterRoute::OrganometallicCompounds),
+        _ => Err(NamingFailure::Unsupported {
+            feature: format!("P-60.1 has no chapter route for `{section}`"),
+            rule_area: "P-60.1 Chapter P-6 topical outline".into(),
+        }),
+    }
+}
+
+pub fn p60_2_presentation_rules() -> &'static [P602PresentationRule] {
+    &[
+        // P-60.2(a)
+        P602PresentationRule::SubstitutiveSuffixWithParentFinalEElision,
+        // P-60.2(b)
+        P602PresentationRule::SubstitutivePrefixWithoutPrefixFinalElision,
+        // P-60.2(c)
+        P602PresentationRule::FunctionalClassSeparateClassWordAfterAlphabetizedSubstituent,
+        // P-60.2(d)
+        P602PresentationRule::SkeletalReplacementMethodology,
+        // P-60.2(e)
+        P602PresentationRule::FunctionalParentsSplitPreferredAndGeneralUse,
+        // P-60.2 presentation labels
+        P602PresentationRule::PinMarkerIndicatesPreferredIupacName,
+        P602PresentationRule::NoLongerRecommendedIsDeprecated,
+        P602PresentationRule::NotNameIsIncorrectNotAlternative,
+    ]
+}
+
+pub fn p60_2_classify_presentation_label(name_line: &str) -> P602PresentationLabel {
+    let lower = name_line.to_ascii_lowercase();
+    if lower.contains("(pin)") || lower.contains(" pin") {
+        // P-60.2: `PIN` after a name marks a preferred IUPAC name.
+        P602PresentationLabel::PreferredIupacName
+    } else if lower.contains("no longer recommended") {
+        // P-60.2: former recommendations explicitly marked this way are deprecated.
+        P602PresentationLabel::DeprecatedFormerRecommendation
+    } else if lower.trim_start().starts_with("not ") || lower.contains("(not ") {
+        // P-60.2: names presented with `not` are incorrect constructions, not alternatives.
+        P602PresentationLabel::IncorrectNotAlternative
+    } else {
+        // P-60.2: unmarked examples need other section rules to decide preference.
+        P602PresentationLabel::OrdinaryUnmarkedName
+    }
+}
+
 pub fn p61_0_prefix_only_scope(
     representative: &str,
 ) -> Result<(P610PrefixOnlyScope, Vec<RuleDecision>), NamingFailure> {
     let class = match representative {
+        // P-61.0: included prefix-only classes include hydrocarbyl/halogen and listed
+        // always-prefix characteristic groups when no senior class controls the name.
         "bromoethane" | "nitrobenzene" | "azidobenzene" | "phenyl isocyanate"
         | "methyl isocyanide" | "formonitrile oxide" => {
             P610PrefixOnlyScope::IncludedHydrocarbylOrHalogenOrPrefixGroup
         }
+        // P-61.0: ethers, peroxides, and acetals are routed to P-63/P-66 instead.
         "ethoxyethane" | "diphenyl peroxide" | "1,1-diethoxyethane" => {
             P610PrefixOnlyScope::ExcludedEtherPeroxideOrAcetal
         }
+        // P-61.0/P-41: prefix-only status does not override senior class selection.
         "3-aminopropanoic acid" => P610PrefixOnlyScope::SeniorClassMustBeChosenFirst,
+        "table-5-1-prefix-group-with-senior-class" => {
+            P610PrefixOnlyScope::PrefixOnlyStatementDoesNotOverrideSeniorClass
+        }
         _ => {
             return Err(NamingFailure::Unsupported {
                 feature: format!("P-61.0 representative set does not include `{representative}`"),
@@ -89,7 +184,13 @@ pub fn p61_1_general_methodology(
         }
         "heteroatom-before-suffix-numbering"
         | "indicated-hydrogen-before-suffix-boundary"
-        | "longest-chain-before-unsaturation" => P611GeneralMethodology::NumberingPriorityChain,
+        | "added-indicated-hydrogen-before-hydro" => P611GeneralMethodology::NumberingPriorityChain,
+        "longest-chain-before-unsaturation" => {
+            P611GeneralMethodology::LongestAcyclicChainBeforeUnsaturation
+        }
+        "hydro-after-alphabetized-prefixes-before-parent" => {
+            P611GeneralMethodology::HydroDetachableButNotAlphabetized
+        }
         "hexachlorobenzene-substitution-at-carbon" => {
             P611GeneralMethodology::SubstitutionImpossibleWithoutHydrogen
         }

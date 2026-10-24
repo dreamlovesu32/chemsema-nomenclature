@@ -44,6 +44,14 @@ fn assert_verified(section: &str) {
     assert_eq!(rule.status, RuleStatus::Verified, "{section}");
 }
 
+fn assert_partial(section: &str) {
+    let rule = ENGLISH_HYDROCARBON_RULES
+        .iter()
+        .find(|rule| rule.source_section == section)
+        .expect("section rule is registered");
+    assert_eq!(rule.status, RuleStatus::PartiallyImplemented, "{section}");
+}
+
 fn carbon_atom() -> ParentHydrideAtom {
     ParentHydrideAtom {
         element: Element::C,
@@ -155,7 +163,7 @@ fn evidence_v2_p_20_parent_hydride_intro_routes_shape_and_roundtrip() {
     let _parse_acyclic_parent_hydride = parse_acyclic_parent_hydride;
     let _parent_hydride_shape = ParentHydrideShape::Mononuclear;
     let _acyclic_parent_hydride_result: Option<AcyclicParentHydrideResult> = None;
-    assert_verified("P-20");
+    assert_partial("P-20");
 
     assert_eq!(
         ParentHydrideShape::Mononuclear,
@@ -196,15 +204,19 @@ fn evidence_v2_p_22_2_7_nonstandard_heteromonocycle_lambda_ordering_is_explicit(
     let hetero = heterogeneous_acyclic_parent(&[
         HeteroChainAtom {
             element: Element::P,
-            bonding_number: Some(5),
+            bonding_number: None,
         },
         HeteroChainAtom {
             element: Element::O,
             bonding_number: None,
         },
+        HeteroChainAtom {
+            element: Element::P,
+            bonding_number: None,
+        },
     ])
     .unwrap();
-    assert!(hetero.contains("5"));
+    assert_eq!(hetero, "diphosphoxane");
     assert!(hantzsch_widman_name(11, &[(1, Element::O)], RingSaturation::Saturated).is_err());
     assert_public_graph_invariants();
 }

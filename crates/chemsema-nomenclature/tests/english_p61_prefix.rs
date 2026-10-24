@@ -94,6 +94,7 @@ fn p61_9_isocyano_prefix_public_slice_is_bidirectional() {
 
 #[test]
 fn p61_11_prefix_set_and_citation_order_are_used_for_mixed_prefixes() {
+    assert_p61_prefix_roundtrip("P-61.11.1", "4-azido-1-fluoro-2-nitrobenzene");
     assert_p61_prefix_roundtrip("P-61.7", "1-azido-4-isocyanatobenzene");
     assert_p61_prefix_roundtrip("P-61.8", "1-azido-4-isocyanatobenzene");
     assert_p61_prefix_roundtrip("P-61.7", "1-azido-2-isocyanopropane");
@@ -130,11 +131,21 @@ fn p61_prefix_slice_boundary_is_not_whole_leaf_completion() {
             .iter()
             .any(|warning| warning.contains("not whole-leaf completion"))
     );
-    assert!(parse_p61_prefix_name("4-azido-1-fluoro-2-nitrobenzene").is_err());
+    let polyfunctional = structure_to_name(
+        &parse_p61_prefix_name("4-azido-1-fluoro-2-nitrobenzene")
+            .unwrap()
+            .graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(polyfunctional.name, "4-azido-1-fluoro-2-nitrobenzene");
 }
 
 #[test]
-fn p61_7_and_p61_9_source_senior_group_examples_remain_explicit_gaps() {
+fn p61_9_functional_class_boundary_is_intentionally_not_a_pin() {
     assert!(parse_p61_prefix_name("benzyl isocyanide").is_err());
 }
 
@@ -161,6 +172,7 @@ fn p61_prefix_structure_to_name_is_atom_and_bond_order_invariant() {
         "1,4-dinitrosobenzene",
         "2-diazopropane",
         "1-azido-2-nitrobenzene",
+        "4-azido-1-fluoro-2-nitrobenzene",
         "ethyl diazoacetate",
         "1-diazo-1-(trimethylsilyl)propan-2-one",
         "isocyanatocyclohexane",

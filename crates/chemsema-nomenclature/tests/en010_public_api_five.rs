@@ -9,11 +9,11 @@ use chemsema_nomenclature::{
     name_to_structure, structure_to_name,
 };
 
-fn assert_verified(section: &str) {
+fn assert_rule_status(section: &str, expected: RuleStatus) {
     assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
         rule.source_section == section
             && rule.direction == RuleDirection::Both
-            && rule.status == RuleStatus::Verified
+            && rule.status == expected
     }));
 }
 
@@ -146,8 +146,14 @@ fn relabel_and_reverse(graph: &ChemicalGraphV1) -> ChemicalGraphV1 {
     changed
 }
 
-fn assert_public_roundtrip(section: &str, graph: ChemicalGraphV1, expected: &str, kind: NameKind) {
-    assert_verified(section);
+fn assert_public_roundtrip(
+    section: &str,
+    status: RuleStatus,
+    graph: ChemicalGraphV1,
+    expected: &str,
+    kind: NameKind,
+) {
+    assert_rule_status(section, status);
     let named = structure_to_name(&graph, &options(kind)).unwrap();
     assert_eq!(named.name, expected);
     assert_eq!(named.kind, kind);
@@ -192,8 +198,23 @@ fn evidence_v2_p_22_1_1() {
     let _public_inverse = name_to_structure;
     assert_public_roundtrip(
         "P-22.1.1",
+        RuleStatus::Verified,
+        cycle(&[BondKind::Single; 3]),
+        "cyclopropane",
+        NameKind::Preferred,
+    );
+    assert_public_roundtrip(
+        "P-22.1.1",
+        RuleStatus::Verified,
         cycle(&[BondKind::Single; 6]),
         "cyclohexane",
+        NameKind::Preferred,
+    );
+    assert_public_roundtrip(
+        "P-22.1.1",
+        RuleStatus::Verified,
+        cycle(&[BondKind::Single; 14]),
+        "cyclotetradecane",
         NameKind::Preferred,
     );
     assert_public_name_rejected("cycloethane", NameKind::Preferred);
@@ -205,6 +226,7 @@ fn evidence_v2_p_22_1_2() {
     let _public_inverse = name_to_structure;
     assert_public_roundtrip(
         "P-22.1.2",
+        RuleStatus::Verified,
         cycle(&[
             BondKind::Double,
             BondKind::Single,
@@ -225,6 +247,7 @@ fn evidence_v2_p_23_2_2() {
     let _public_inverse = name_to_structure;
     assert_public_roundtrip(
         "P-23.2.2",
+        RuleStatus::Verified,
         bicyclo(3, 2, 1),
         "bicyclo[3.2.1]octane",
         NameKind::Preferred,
@@ -238,6 +261,7 @@ fn evidence_v2_p_23_2_3() {
     let _public_inverse = name_to_structure;
     assert_public_roundtrip(
         "P-23.2.3",
+        RuleStatus::Verified,
         bicyclo(4, 2, 1),
         "bicyclo[4.2.1]nonane",
         NameKind::Preferred,
@@ -251,6 +275,7 @@ fn evidence_v2_p_24_2_1() {
     let _public_inverse = name_to_structure;
     assert_public_roundtrip(
         "P-24.2.1",
+        RuleStatus::Verified,
         spiro(4, 5),
         "spiro[4.5]decane",
         NameKind::Preferred,

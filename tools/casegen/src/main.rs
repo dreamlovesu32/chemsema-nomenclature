@@ -101,6 +101,9 @@ struct ChemRecordsComparisonCounts {
     invalid_input: usize,
     unsupported: usize,
     ambiguous: usize,
+    unresolved: usize,
+    resource_limit: usize,
+    internal: usize,
 }
 
 fn compare_chemrecords_jsonl(
@@ -188,6 +191,9 @@ fn compare_chemrecords_jsonl(
                         counts.unsupported += 1;
                         ("unsupported", format!("{feature}; rule area: {rule_area}"))
                     }
+                    error @ chemsema_nomenclature::NamingFailure::Unresolved { .. } => { counts.unresolved += 1; ("unresolved", format!("{error:?}")) }
+                    error @ chemsema_nomenclature::NamingFailure::ResourceLimit { .. } => { counts.resource_limit += 1; ("resource-limit", format!("{error:?}")) }
+                    error @ chemsema_nomenclature::NamingFailure::Internal { .. } => { counts.internal += 1; ("internal", format!("{error:?}")) }
                     chemsema_nomenclature::NamingFailure::Ambiguous { message } => {
                         counts.ambiguous += 1;
                         ("ambiguous", message)
@@ -210,13 +216,14 @@ fn compare_chemrecords_jsonl(
     }
     writer.flush()?;
     println!(
-        "chemrecords comparison: total={} match={} mismatch={} invalid={} unsupported={} ambiguous={} output={}",
+        "chemrecords comparison: total={} match={} mismatch={} invalid={} unsupported={} ambiguous={} unresolved={} resource-limit={} internal={} output={}",
         counts.total,
         counts.named_match,
         counts.named_mismatch,
         counts.invalid_input,
         counts.unsupported,
         counts.ambiguous,
+        counts.unresolved, counts.resource_limit, counts.internal,
         output.display()
     );
     Ok(())

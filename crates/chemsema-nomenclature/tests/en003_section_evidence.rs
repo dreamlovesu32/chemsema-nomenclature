@@ -30,7 +30,7 @@ fn probe_general(section: &str) {
                         name: "methane".into(),
                         designation: NameDesignation::Preferred,
                     }],
-                    true,
+                    DesignatedNameUse::FinalOrganicPin,
                 )
                 .unwrap()
                 .name,
@@ -78,7 +78,7 @@ fn probe_general(section: &str) {
         ),
         "P-13.8.1" => assert_eq!(
             natural_product_removal("morphine", "methyl", false).unwrap(),
-            "de-methyl-morphine"
+            "demethylmorphine"
         ),
         "P-13.8.2" => assert_eq!(
             anhydro_name("mannose", 3, 6).unwrap(),
@@ -166,7 +166,9 @@ fn probe_general(section: &str) {
             choose_functional_class(&[("ester", 1), ("ether", 2)]).unwrap(),
             "ester"
         ),
-        "P-15.2.4" => validate_polyfunctional_class(&["ether", "ether"], true).unwrap(),
+        "P-15.2.4" => {
+            assert!(validate_polyfunctional_class(&["ether", "ether"], true).is_err())
+        }
         "P-15.3.0" | "P-15.3.1" | "P-15.3.2" | "P-15.3.3" | "P-15.3.4" => {
             validate_multiplicative_domain(2, MultiplicativeLinkSymmetry::Symmetric, true).unwrap()
         }
@@ -178,6 +180,7 @@ fn probe_general(section: &str) {
             functional_replacement_name("acetic acid", &["thio"]).unwrap(),
             "thioacetic acid"
         ),
+        "P-15.6.0" => assert_eq!(conjunctive_name_status(), ConjunctiveNameStatus::GeneralNameOnly),
         "P-15.6.1" | "P-15.6.2" | "P-15.6.3" => assert_eq!(
             analyze_conjunctive_name("benzenepropanol", "benzene", "propan", "ol").unwrap(),
             ("benzene", "propan", "ol")
@@ -386,7 +389,7 @@ evidence_tests!(probe_general;
     en003_p_10=>"P-10", en003_p_11=>"P-11", en003_p_12_1=>"P-12.1", en003_p_12_2=>"P-12.2", en003_p_12_3=>"P-12.3", en003_p_12_4=>"P-12.4",
     en003_p_13_1=>"P-13.1", en003_p_13_2=>"P-13.2", en003_p_13_3_1=>"P-13.3.1", en003_p_13_3_2=>"P-13.3.2", en003_p_13_3_3=>"P-13.3.3", en003_p_13_4_1=>"P-13.4.1", en003_p_13_4_2=>"P-13.4.2", en003_p_13_4_3=>"P-13.4.3", en003_p_13_5_1=>"P-13.5.1", en003_p_13_5_2=>"P-13.5.2", en003_p_13_5_3=>"P-13.5.3", en003_p_13_6=>"P-13.6", en003_p_13_7=>"P-13.7", en003_p_13_8_1=>"P-13.8.1", en003_p_13_8_2=>"P-13.8.2",
     en003_p_14_0=>"P-14.0", en003_p_14_3_2=>"P-14.3.2", en003_p_14_3_3=>"P-14.3.3", en003_p_14_3_4=>"P-14.3.4", en003_p_14_4=>"P-14.4", en003_p_14_5_1=>"P-14.5.1", en003_p_14_5_3=>"P-14.5.3", en003_p_14_5_4=>"P-14.5.4", en003_p_14_6=>"P-14.6", en003_p_14_7_1=>"P-14.7.1", en003_p_14_7_2=>"P-14.7.2", en003_p_14_8_1=>"P-14.8.1", en003_p_14_8_2=>"P-14.8.2",
-    en003_p_15_0=>"P-15.0", en003_p_15_1_1=>"P-15.1.1", en003_p_15_1_2=>"P-15.1.2", en003_p_15_1_3=>"P-15.1.3", en003_p_15_1_4=>"P-15.1.4", en003_p_15_1_5=>"P-15.1.5", en003_p_15_1_6=>"P-15.1.6", en003_p_15_1_8=>"P-15.1.8", en003_p_15_2_0=>"P-15.2.0", en003_p_15_2_1=>"P-15.2.1", en003_p_15_2_2=>"P-15.2.2", en003_p_15_2_3=>"P-15.2.3", en003_p_15_2_4=>"P-15.2.4", en003_p_15_3_0=>"P-15.3.0", en003_p_15_3_1=>"P-15.3.1", en003_p_15_3_2=>"P-15.3.2", en003_p_15_3_3=>"P-15.3.3", en003_p_15_3_4=>"P-15.3.4", en003_p_15_4_0=>"P-15.4.0", en003_p_15_4_1=>"P-15.4.1", en003_p_15_4_2=>"P-15.4.2", en003_p_15_4_3=>"P-15.4.3", en003_p_15_5_1=>"P-15.5.1", en003_p_15_5_2=>"P-15.5.2", en003_p_15_5_3=>"P-15.5.3", en003_p_15_6_1=>"P-15.6.1", en003_p_15_6_2=>"P-15.6.2", en003_p_15_6_3=>"P-15.6.3"
+    en003_p_15_0=>"P-15.0", en003_p_15_1_1=>"P-15.1.1", en003_p_15_1_2=>"P-15.1.2", en003_p_15_1_3=>"P-15.1.3", en003_p_15_1_4=>"P-15.1.4", en003_p_15_1_5=>"P-15.1.5", en003_p_15_1_6=>"P-15.1.6", en003_p_15_1_8=>"P-15.1.8", en003_p_15_2_0=>"P-15.2.0", en003_p_15_2_1=>"P-15.2.1", en003_p_15_2_2=>"P-15.2.2", en003_p_15_2_3=>"P-15.2.3", en003_p_15_2_4=>"P-15.2.4", en003_p_15_3_0=>"P-15.3.0", en003_p_15_3_1=>"P-15.3.1", en003_p_15_3_2=>"P-15.3.2", en003_p_15_3_3=>"P-15.3.3", en003_p_15_3_4=>"P-15.3.4", en003_p_15_4_0=>"P-15.4.0", en003_p_15_4_1=>"P-15.4.1", en003_p_15_4_2=>"P-15.4.2", en003_p_15_4_3=>"P-15.4.3", en003_p_15_5_1=>"P-15.5.1", en003_p_15_5_2=>"P-15.5.2", en003_p_15_5_3=>"P-15.5.3", en003_p_15_6_0=>"P-15.6.0", en003_p_15_6_1=>"P-15.6.1", en003_p_15_6_2=>"P-15.6.2", en003_p_15_6_3=>"P-15.6.3"
 );
 
 evidence_tests!(probe_parent; en003_p_20=>"P-20", en003_p_21_1_1=>"P-21.1.1", en003_p_21_1_2=>"P-21.1.2", en003_p_21_2_1=>"P-21.2.1", en003_p_21_2_2=>"P-21.2.2", en003_p_21_2_3=>"P-21.2.3", en003_p_21_2_4=>"P-21.2.4");

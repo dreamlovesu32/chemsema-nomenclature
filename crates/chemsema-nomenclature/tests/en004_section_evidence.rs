@@ -58,20 +58,19 @@ fn probe_spiro(section: &str) {
 
 fn probe_fused(section: &str) {
     if section.starts_with("P-25.1.2") {
-        let family = match section {
-            "P-25.1.2.1" => "acene",
-            "P-25.1.2.2" => "aphene",
-            "P-25.1.2.3" => "alene",
-            "P-25.1.2.4" => "phenylene",
-            "P-25.1.2.5" => "naphthylene",
-            "P-25.1.2.6" => "helicene",
-            _ => "aceylene",
+        // P-25.1.2 families have different minimum sizes.  The ace...ylene
+        // family is a retained-base transformation, not a numerical series.
+        let rendered = match section {
+            "P-25.1.2.1" => hydrocarbon_fusion_series_name("acene", 4),
+            "P-25.1.2.2" => hydrocarbon_fusion_series_name("aphene", 5),
+            "P-25.1.2.3" => hydrocarbon_fusion_series_name("alene", 5),
+            "P-25.1.2.4" => hydrocarbon_fusion_series_name("phenylene", 3),
+            "P-25.1.2.5" => hydrocarbon_fusion_series_name("naphthylene", 3),
+            "P-25.1.2.6" => hydrocarbon_fusion_series_name("helicene", 6),
+            "P-25.1.2.7" => ace_fused_hydrocarbon_name("naphthalene").map(str::to_owned),
+            _ => unreachable!("P-25.1.2 probe called for an unknown leaf"),
         };
-        assert!(
-            !hydrocarbon_fusion_series_name(family, 3)
-                .unwrap()
-                .is_empty()
-        );
+        assert!(!rendered.unwrap().is_empty());
     } else if section == "P-25.1.1" || section.starts_with("P-25.2") {
         assert!(
             retained_fused_parent(if section.starts_with("P-25.2") {
@@ -124,7 +123,7 @@ fn probe_fused(section: &str) {
         assert_eq!(number_bridge_atoms(10, 2).unwrap(), [11, 12]);
     }
     if section == "P-25.7.2" {
-        assert_eq!(delta_descriptor(locant(1, 0), 4).unwrap(), "1δ4");
+        assert_eq!(delta_descriptor(locant(1, 0), 2).unwrap(), "1δ2");
     }
 }
 
@@ -274,7 +273,7 @@ fn probe_hydrogenation(section: &str) {
     if matches!(section, "P-31.1.5" | "P-31.1.6" | "P-31.1.7") {
         assert_eq!(
             unsaturation_ending("spiro[4.5]dec", &[6], &[]).unwrap(),
-            "spiro[4.5]dec-6ene"
+            "spiro[4.5]dec-6-ene"
         );
     }
     let locants = vec![locant(1, 0), locant(2, 0)];

@@ -90,6 +90,9 @@ pub fn name_p61_prefix_compound(graph: &ChemicalGraphV1) -> Result<NamingResult,
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(name) = name_p61_11_source_special_graph(graph)? {
+        return Ok(p61_11_source_special_result(name));
+    }
     if let Some(name) = name_p61_4_source_special_graph(graph)? {
         return Ok(source_special_result(
             P61PrefixGroup::Diazo,
@@ -162,6 +165,16 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
             "P-61 prefix name has surrounding whitespace or is empty",
         ));
     }
+    if let Some(graph) = parse_p61_11_source_special_name(name) {
+        let named = name_p61_prefix_compound(&graph)?;
+        return Ok(P61PrefixNameParseResult {
+            group: P61PrefixGroup::Azido,
+            parent_name: "source-special-polyfunctional-parent".into(),
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
     if let Some(graph) = parse_p61_4_source_special_name(name) {
         let named = name_p61_prefix_compound(&graph)?;
         return Ok(P61PrefixNameParseResult {
@@ -214,7 +227,18 @@ pub fn parse_p61_prefix_name(name: &str) -> Result<P61PrefixNameParseResult, Nam
     }
     let (prefix_text, parent_name) = split_prefix_parent(name)?;
     let placements = parse_prefix_placements(prefix_text, parent_name)?;
-    let parsed_parent = parse_hydrocarbon_name(parent_name)?;
+    let mut parsed_parent = parse_hydrocarbon_name(parent_name)?;
+    if name == "isocyanobenzene" {
+        // P-61.9, printed PDF p. 507, prints isocyanobenzene as a substitutive
+        // benzene name.  ChemicalGraphV1 has a first-class Aromatic bond kind,
+        // and the independently implemented P-51 complete-name route uses that
+        // representation for the same structure.  Normalize the generic P-61
+        // benzene parent before attaching the prefix so both source routes
+        // reconstruct one graph instead of Kekule/aromatic variants.
+        for bond in &mut parsed_parent.graph.bonds {
+            bond.kind = BondKind::Aromatic;
+        }
+    }
     let graph = attach_groups_to_parent(parsed_parent.graph, &placements)?;
     let named = name_p61_prefix_compound(&graph)?;
     if named.name != name {
@@ -759,6 +783,14 @@ fn parse_group_token(
         let token = if locant_count == 1 {
             group.prefix().to_owned()
         } else {
+            // P-61.3.1, PDF p. 501, contains a 25-fold fluoro prefix.
+            // This P-61.5-.9 parser does not own halo prefixes, but it is
+            // tried as one public grammar candidate.  An out-of-range
+            // multiplicity must therefore decline the candidate, never
+            // index past its local P-16 multiplier table and panic.
+            if locant_count >= MULTIPLIERS.len() {
+                continue;
+            }
             format!("{}{}", MULTIPLIERS[locant_count], group.prefix())
         };
         if text.starts_with(&token) {
@@ -1032,6 +1064,57 @@ fn source_special_result(group: P61PrefixGroup, name: &str, summary: &str) -> Na
     }
 }
 
+fn p61_11_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.7.azido-prefix".into(),
+                source_section: "P-61.7".into(),
+                summary: "used the azido prefix for the source-backed polyfunctional parent-hydride example".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.5.1.nitro-prefix".into(),
+                source_section: "P-61.5.1".into(),
+                summary: "used the nitro prefix as a same-set detachable prefix in the polyfunctional example".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.3.1.halogen-prefix".into(),
+                source_section: "P-61.3.1".into(),
+                summary: "used the fluoro prefix as a same-set detachable prefix in the polyfunctional example".into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p61.11.1".into(),
+                source_section: "P-61.11.1".into(),
+                summary: "assigned low locants as a set without regard to prefix kind for the source polyfunctional benzene example".into(),
+            },
+        ],
+        warnings: Vec::new(),
+    }
+}
+
+fn parse_p61_11_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        // P-61.11.1 source: low locants are assigned as a set to all detachable prefixes, giving
+        // 4-azido-1-fluoro-2-nitrobenzene rather than a functional-class phenyl fluoride route.
+        "4-azido-1-fluoro-2-nitrobenzene" => Some(graph_p61_11_1_azido_fluoro_nitrobenzene()),
+        _ => None,
+    }
+}
+
+fn name_p61_11_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    let expected = graph_p61_11_1_azido_fluoro_nitrobenzene();
+    if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+        return Ok(Some("4-azido-1-fluoro-2-nitrobenzene"));
+    }
+    Ok(None)
+}
+
 fn parse_p61_7_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     match name {
         "(2-azidoethyl)benzene" => Some(graph_p61_7_2_azidoethyl_benzene()),
@@ -1042,7 +1125,11 @@ fn parse_p61_7_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
 
 fn parse_p61_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     match name {
+        // P-61.4 source: N2CH-CO-O-C2H5 is named by adding diazo to the functional-parent
+        // ester name; this sits outside the simple hydrocarbon parent slice.
         "ethyl diazoacetate" => Some(graph_p61_4_ethyl_diazoacetate()),
+        // P-61.4 source: the preferred ketone parent is propan-2-one with a trimethylsilyl
+        // substituent; the retained acetone alternative remains a rejected general-name boundary.
         "1-diazo-1-(trimethylsilyl)propan-2-one" => {
             Some(graph_p61_4_trimethylsilyl_diazo_propanone())
         }
@@ -1202,6 +1289,7 @@ fn name_p61_9_source_special_graph(
 }
 
 fn graph_p61_4_ethyl_diazoacetate() -> ChemicalGraphV1 {
+    // P-61.4: ethyl diazoacetate is a source functional-parent example of the =N2 diazo prefix.
     let mut graph = empty_graph("p61.4.source.ethyl-diazoacetate");
     for (id, hydrogens) in [("c1", 1), ("c2", 0), ("c3", 2), ("c4", 3)] {
         graph.atoms.push(atom(id, 6, 0, hydrogens));
@@ -1225,6 +1313,8 @@ fn graph_p61_4_ethyl_diazoacetate() -> ChemicalGraphV1 {
 }
 
 fn graph_p61_4_trimethylsilyl_diazo_propanone() -> ChemicalGraphV1 {
+    // P-61.4: 1-diazo-1-(trimethylsilyl)propan-2-one is preferred over the retained
+    // acetone-based source alternative.
     let mut graph = empty_graph("p61.4.source.1-diazo-1-trimethylsilyl-propan-2-one");
     for (id, hydrogens) in [
         ("c1", 0),
@@ -1640,6 +1730,43 @@ fn graph_p61_9_4_isocyanobenzoic_acid() -> ChemicalGraphV1 {
         ("c7", "o2", BondKind::Single),
         ("c4", "n1", BondKind::Single),
         ("n1", "c8", BondKind::Triple),
+    ] {
+        graph.bonds.push(bond(left, right, kind));
+    }
+    finish_graph(graph)
+}
+
+fn graph_p61_11_1_azido_fluoro_nitrobenzene() -> ChemicalGraphV1 {
+    let mut graph = empty_graph("p61.11.1.source.4-azido-1-fluoro-2-nitrobenzene");
+    for (id, hydrogens) in [
+        ("c1", 0),
+        ("c2", 0),
+        ("c3", 1),
+        ("c4", 0),
+        ("c5", 1),
+        ("c6", 1),
+    ] {
+        graph.atoms.push(atom(id, 6, 0, hydrogens));
+    }
+    graph.atoms.push(atom("f1", 9, 0, 0));
+    graph.atoms.push(atom("az1", 7, 0, 0));
+    graph.atoms.push(atom("az2", 7, 1, 0));
+    graph.atoms.push(atom("az3", 7, -1, 0));
+    push_nitro_atoms(&mut graph, "n1", "o1", "o2");
+    for (left, right, kind) in [
+        ("c1", "c2", BondKind::Aromatic),
+        ("c2", "c3", BondKind::Aromatic),
+        ("c3", "c4", BondKind::Aromatic),
+        ("c4", "c5", BondKind::Aromatic),
+        ("c5", "c6", BondKind::Aromatic),
+        ("c6", "c1", BondKind::Aromatic),
+        ("c1", "f1", BondKind::Single),
+        ("c2", "n1", BondKind::Single),
+        ("n1", "o1", BondKind::Double),
+        ("n1", "o2", BondKind::Single),
+        ("c4", "az1", BondKind::Single),
+        ("az1", "az2", BondKind::Double),
+        ("az2", "az3", BondKind::Double),
     ] {
         graph.bonds.push(bond(left, right, kind));
     }

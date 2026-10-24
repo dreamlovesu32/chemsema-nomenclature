@@ -1,8 +1,4 @@
-use crate::graph::{AtomV1, BondKind, BondV1, ComponentV1, GraphAssumptionV1, RadicalState};
-use crate::{
-    ChemicalGraphV1, NameKind, NameParseResult, NamingFailure, NamingLanguage, NamingResult,
-    RuleDecision, RuleSetId,
-};
+use crate::{ChemicalGraphV1, NameParseResult, NamingFailure, NamingResult, RuleDecision};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AppendixReferenceKind {
@@ -69,12 +65,18 @@ pub fn appendix_reference_rule_for_section(
 }
 
 pub fn appendix_reference_graph(section: &str) -> Result<ChemicalGraphV1, NamingFailure> {
-    let rule =
-        appendix_reference_rule_for_section(section).ok_or_else(|| NamingFailure::Unsupported {
-            feature: section.into(),
-            rule_area: "Blue Book appendix reference data".into(),
-        })?;
-    Ok(graph_for_rule(rule))
+    // P-12.4 / ChemicalGraphV1 sections 2 and 3.5: an appendix table is
+    // reference metadata, not a compound that can be represented by a token graph.
+    Err(reference_not_molecule(section))
+}
+
+fn reference_not_molecule(feature: &str) -> NamingFailure {
+    NamingFailure::Unsupported {
+        feature: format!(
+            "{feature}: appendix reference metadata has no molecular naming semantics"
+        ),
+        rule_area: "Blue Book appendix reference data; ChemicalGraphV1 semantic boundary".into(),
+    }
 }
 
 pub fn appendix_reference_decision(
@@ -89,7 +91,7 @@ pub fn appendix_reference_decision(
         rule.kind,
         vec![decision(
             rule,
-            "activated the appendix reference-data table through typed semantic routing",
+            "looked up appendix reference metadata; no molecular naming operation was performed",
         )],
     ))
 }
@@ -100,67 +102,13 @@ pub fn name_appendix_reference_graph(
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
-    let section = graph
-        .assumptions
-        .iter()
-        .find(|item| item.code == "appendix.section")
-        .and_then(|item| item.detail.as_deref())
-        .ok_or_else(|| NamingFailure::Unsupported {
-            feature: "graph lacks appendix section semantic tag".into(),
-            rule_area: "Blue Book appendix reference data".into(),
-        })?;
-    let rule =
-        appendix_reference_rule_for_section(section).ok_or_else(|| NamingFailure::Unsupported {
-            feature: section.into(),
-            rule_area: "Blue Book appendix reference data".into(),
-        })?;
-    let expected = graph_for_rule(rule);
-    if !graph
-        .is_isomorphic_to(&expected)
-        .map_err(|message| NamingFailure::InvalidInput { message })?
-    {
-        return Err(NamingFailure::Unsupported {
-            feature: format!(
-                "appendix semantic graph for {} does not match its table invariant",
-                rule.section
-            ),
-            rule_area: "Blue Book appendix reference data".into(),
-        });
-    }
-    Ok(NamingResult {
-        name: rule.canonical_name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![decision(
-            rule,
-            "named an appendix reference-data representative through the public graph API",
-        )],
-        warnings: Vec::new(),
-    })
+    // P-12.4: a nonchemical appendix tag cannot select a compound name.
+    Err(reference_not_molecule("structure-to-name"))
 }
 
 pub fn parse_appendix_reference_name(name: &str) -> Result<NameParseResult, NamingFailure> {
-    let normalized = name.trim();
-    let rule = APPENDIX_REFERENCE_RULES
-        .iter()
-        .find(|rule| rule.canonical_name == normalized)
-        .ok_or_else(|| NamingFailure::Unsupported {
-            feature: normalized.into(),
-            rule_area: "Blue Book appendix reference data".into(),
-        })?;
-    Ok(NameParseResult {
-        graph: graph_for_rule(rule),
-        canonical_name: rule.canonical_name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![decision(
-            rule,
-            "parsed an appendix reference-data representative through the public name API",
-        )],
-        warnings: Vec::new(),
-    })
+    // P-12.4: do not turn a reference-table title into a molecular placeholder.
+    Err(reference_not_molecule(name))
 }
 
 fn decision(rule: &AppendixReferenceRule, summary: &str) -> RuleDecision {
@@ -168,62 +116,6 @@ fn decision(rule: &AppendixReferenceRule, summary: &str) -> RuleDecision {
         rule_id: format!("en.iupac2013.{}", rule.section.to_ascii_lowercase()),
         source_section: rule.section.into(),
         summary: summary.into(),
-    }
-}
-
-fn graph_for_rule(rule: &AppendixReferenceRule) -> ChemicalGraphV1 {
-    let atoms = match rule.kind {
-        AppendixReferenceKind::ElementSeniority => vec![atom("a1", 16, 2), atom("a2", 15, 3)],
-        AppendixReferenceKind::DetachablePrefix => vec![atom("a1", 6, 3), atom("a2", 8, 1)],
-        AppendixReferenceKind::NaturalProductParentStructure => {
-            vec![atom("a1", 6, 3), atom("a2", 6, 2), atom("a3", 7, 2)]
-        }
-    };
-    let bonds: Vec<BondV1> = atoms
-        .windows(2)
-        .enumerate()
-        .map(|(index, pair)| BondV1 {
-            id: format!("b{}", index + 1),
-            atoms: [pair[0].id.clone(), pair[1].id.clone()],
-            kind: BondKind::Single,
-            dative_direction: None,
-        })
-        .collect();
-    ChemicalGraphV1 {
-        schema: "chemsema-nomenclature/chemical-graph/1".into(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: atoms.iter().map(|atom| atom.id.clone()).collect(),
-            count: 1,
-        }],
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        assumptions: vec![
-            GraphAssumptionV1 {
-                code: "appendix.section".into(),
-                detail: Some(rule.section.into()),
-            },
-            GraphAssumptionV1 {
-                code: "appendix.kind".into(),
-                detail: Some(format!("{:?}", rule.kind)),
-            },
-            GraphAssumptionV1 {
-                code: "appendix.canonicalName".into(),
-                detail: Some(rule.canonical_name.into()),
-            },
-        ],
-    }
-}
-
-fn atom(id: &str, atomic_number: u8, implicit_hydrogens: u8) -> AtomV1 {
-    AtomV1 {
-        id: id.into(),
-        atomic_number,
-        isotope: None,
-        formal_charge: 0,
-        radical: RadicalState::None,
-        implicit_hydrogens,
     }
 }
 

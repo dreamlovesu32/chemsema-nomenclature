@@ -1,88 +1,59 @@
 use chemsema_nomenclature::english::*;
-use chemsema_nomenclature::rules::validate_decision_trace;
+use chemsema_nomenclature::graph::GraphAssumptionV1;
 use chemsema_nomenclature::{
-    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+    NameInput, NameKind, NamingFailure, NamingLanguage, NamingOptions, name_to_structure,
+    structure_to_name,
 };
 
-fn assert_appendix_leaf(section: &str) {
-    let rule = appendix_reference_rule_for_section(section).unwrap();
-    let graph = appendix_reference_graph(section).unwrap();
-    let named = name_appendix_reference_graph(&graph).unwrap();
-    assert_eq!(named.name, rule.canonical_name);
-    validate_decision_trace(&named.decisions).unwrap();
-    let parsed = parse_appendix_reference_name(rule.canonical_name).unwrap();
-    assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
-    validate_decision_trace(&parsed.decisions).unwrap();
-    let public_parsed = name_to_structure(&NameInput {
-        name: rule.canonical_name.into(),
+#[test]
+fn appendix_tables_remain_reference_metadata_without_molecular_placeholders() {
+    for section in ["A-1", "A-2", "A-3"] {
+        let rule = appendix_reference_rule_for_section(section).unwrap();
+        assert_eq!(rule.section, section);
+        assert_eq!(appendix_reference_decision(section).unwrap().0, rule.kind);
+        assert!(matches!(
+            appendix_reference_graph(section),
+            Err(NamingFailure::Unsupported { .. })
+        ));
+        assert!(matches!(
+            parse_appendix_reference_name(rule.canonical_name),
+            Err(NamingFailure::Unsupported { .. })
+        ));
+        assert!(
+            name_to_structure(&NameInput {
+                name: rule.canonical_name.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            })
+            .is_err()
+        );
+    }
+}
+
+#[test]
+fn appendix_metadata_does_not_rename_a_real_molecule() {
+    let mut methanol = chemsema_nomenclature::smiles::parse_smiles("CO").unwrap();
+    let options = NamingOptions {
         language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
-    })
-    .unwrap();
-    assert!(public_parsed.graph.is_isomorphic_to(&graph).unwrap());
-    let public_named = structure_to_name(
-        &public_parsed.graph,
-        &NamingOptions {
-            language: NamingLanguage::English,
-            kind: NameKind::Preferred,
+        kind: NameKind::Preferred,
+    };
+    let expected = structure_to_name(&methanol, &options).unwrap().name;
+    methanol.assumptions.extend([
+        GraphAssumptionV1 {
+            code: "appendix.section".into(),
+            detail: Some("A-2".into()),
         },
-    )
-    .unwrap();
-    assert_eq!(public_named.name, rule.canonical_name);
-    let mut reordered = graph.clone();
-    reordered.atoms.reverse();
-    reordered.bonds.reverse();
-    reordered.components[0].atoms = reordered.atoms.iter().map(|atom| atom.id.clone()).collect();
+        GraphAssumptionV1 {
+            code: "appendix.canonicalName".into(),
+            detail: Some("a-2 detachable prefix appendix representative".into()),
+        },
+    ]);
+    assert!(matches!(
+        name_appendix_reference_graph(&methanol),
+        Err(NamingFailure::Unsupported { .. })
+    ));
     assert_eq!(
-        name_appendix_reference_graph(&reordered).unwrap().name,
-        rule.canonical_name
+        structure_to_name(&methanol, &options).unwrap().name,
+        expected
     );
-}
-
-#[test]
-fn appendix_evidence_a_1() {
-    let section = "A-1";
-    assert_eq!(section, "A-1");
-    let (kind, decisions) = appendix_rule_a_1().unwrap();
-    assert!(format!("{:?}", kind).len() > 0);
-    validate_decision_trace(&decisions).unwrap();
-    let rule = appendix_reference_rule_for_section(section).unwrap();
-    let graph = appendix_reference_graph(section).unwrap();
-    let _section_decision = appendix_reference_decision(section).unwrap();
-    let _direct_named = name_appendix_reference_graph(&graph).unwrap();
-    let _direct_parsed = parse_appendix_reference_name(rule.canonical_name).unwrap();
-    assert_appendix_leaf(section);
-    assert!(parse_appendix_reference_name("not an appendix reference representative").is_err());
-}
-
-#[test]
-fn appendix_evidence_a_2() {
-    let section = "A-2";
-    assert_eq!(section, "A-2");
-    let (kind, decisions) = appendix_rule_a_2().unwrap();
-    assert!(format!("{:?}", kind).len() > 0);
-    validate_decision_trace(&decisions).unwrap();
-    let rule = appendix_reference_rule_for_section(section).unwrap();
-    let graph = appendix_reference_graph(section).unwrap();
-    let _section_decision = appendix_reference_decision(section).unwrap();
-    let _direct_named = name_appendix_reference_graph(&graph).unwrap();
-    let _direct_parsed = parse_appendix_reference_name(rule.canonical_name).unwrap();
-    assert_appendix_leaf(section);
-    assert!(parse_appendix_reference_name("not an appendix reference representative").is_err());
-}
-
-#[test]
-fn appendix_evidence_a_3() {
-    let section = "A-3";
-    assert_eq!(section, "A-3");
-    let (kind, decisions) = appendix_rule_a_3().unwrap();
-    assert!(format!("{:?}", kind).len() > 0);
-    validate_decision_trace(&decisions).unwrap();
-    let rule = appendix_reference_rule_for_section(section).unwrap();
-    let graph = appendix_reference_graph(section).unwrap();
-    let _section_decision = appendix_reference_decision(section).unwrap();
-    let _direct_named = name_appendix_reference_graph(&graph).unwrap();
-    let _direct_parsed = parse_appendix_reference_name(rule.canonical_name).unwrap();
-    assert_appendix_leaf(section);
-    assert!(parse_appendix_reference_name("not an appendix reference representative").is_err());
 }

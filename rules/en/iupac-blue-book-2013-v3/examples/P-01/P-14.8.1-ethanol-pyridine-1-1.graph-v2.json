@@ -1,0 +1,32 @@
+{
+  "schema": "chemsema-nomenclature/chemical-graph/2",
+  "semantics": {"profile":"discrete-composition","aromaticityModel":"explicit-aromatic-bonds","hydrogenModel":"resolved-counts","valenceModel":"chem-sema2026","normalization":"chemsema-chemical-graph-normalization/1"},
+  "atoms": [
+    {"id":"ec1","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":3},
+    {"id":"ec2","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":2},
+    {"id":"eo1","atomicNumber":8,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":1},
+    {"id":"pn1","atomicNumber":7,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":0},
+    {"id":"pc2","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":1},
+    {"id":"pc3","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":1},
+    {"id":"pc4","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":1},
+    {"id":"pc5","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":1},
+    {"id":"pc6","atomicNumber":6,"isotope":null,"formalCharge":0,"radical":"none","implicitHydrogens":1}
+  ],
+  "bonds": [
+    {"id":"eb1","atoms":["ec1","ec2"],"kind":"single","dativeDirection":null},
+    {"id":"eb2","atoms":["ec2","eo1"],"kind":"single","dativeDirection":null},
+    {"id":"pb1","atoms":["pn1","pc2"],"kind":"aromatic","dativeDirection":null},
+    {"id":"pb2","atoms":["pc2","pc3"],"kind":"aromatic","dativeDirection":null},
+    {"id":"pb3","atoms":["pc3","pc4"],"kind":"aromatic","dativeDirection":null},
+    {"id":"pb4","atoms":["pc4","pc5"],"kind":"aromatic","dativeDirection":null},
+    {"id":"pb5","atoms":["pc5","pc6"],"kind":"aromatic","dativeDirection":null},
+    {"id":"pb6","atoms":["pc6","pn1"],"kind":"aromatic","dativeDirection":null}
+  ],
+  "stereo": [],
+  "components": [
+    {"id":"ethanol","atoms":["ec1","ec2","eo1"],"count":1},
+    {"id":"pyridine","atoms":["pn1","pc2","pc3","pc4","pc5","pc6"],"count":1}
+  ],
+  "assumptions": [],
+  "interactions": []
+}

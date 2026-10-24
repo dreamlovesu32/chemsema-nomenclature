@@ -25,6 +25,8 @@ fn p62_6_1_aminium_halide_slice_is_bidirectional() {
 
 #[test]
 fn p62_6_1_rejects_azanium_and_ammonium_alternative_methods() {
+    // The local method-(1) preferred parser rejects these; the public
+    // Systematic route accepts every alternative printed by P-62.6.1.
     assert!(parse_p62_amine("methylazanium chloride").is_err());
     assert!(parse_p62_amine("ethyl(methyl)azanium bromide").is_err());
     assert!(parse_p62_amine("ethyldi(methyl)azanium iodide").is_err());
@@ -33,6 +35,78 @@ fn p62_6_1_rejects_azanium_and_ammonium_alternative_methods() {
     assert!(parse_p62_amine("methyl(phenyl)azanium bromide").is_err());
     assert!(parse_p62_amine("ethylidene(methyl)azanium chloride").is_err());
     assert!(parse_p62_amine("ethylidene(phenyl)azanium bromide").is_err());
+}
+
+#[test]
+fn p62_6_1_printed_general_salt_names_use_the_public_systematic_route() {
+    for (general, preferred) in [
+        ("methylazanium chloride", "methanaminium chloride"),
+        (
+            "ethyl(methyl)azanium bromide",
+            "N-methylethanaminium bromide",
+        ),
+        (
+            "ethyldi(methyl)azanium iodide",
+            "N,N-dimethylethanaminium iodide",
+        ),
+        (
+            "tetramethylazanium iodide",
+            "N,N,N-trimethylmethanaminium iodide",
+        ),
+        (
+            "tetramethylammonium iodide",
+            "N,N,N-trimethylmethanaminium iodide",
+        ),
+        ("N-methylbenzenaminium bromide", "N-methylanilinium bromide"),
+        ("methyl(phenyl)azanium bromide", "N-methylanilinium bromide"),
+        (
+            "ethylidene(methyl)azanium chloride",
+            "N-methylethaniminium chloride",
+        ),
+        (
+            "ethylidene(phenyl)azanium bromide",
+            "N-phenylethaniminium bromide",
+        ),
+    ] {
+        let general_parsed = name_to_structure(&NameInput {
+            name: general.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        })
+        .unwrap_or_else(|error| panic!("{general}: {error:?}"));
+        let preferred_parsed = name_to_structure(&NameInput {
+            name: preferred.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap_or_else(|error| panic!("{preferred}: {error:?}"));
+        assert!(
+            general_parsed
+                .graph
+                .is_isomorphic_to(&preferred_parsed.graph)
+                .unwrap()
+        );
+        let named = structure_to_name(
+            &general_parsed.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Systematic,
+            },
+        )
+        .unwrap();
+        let reparsed = name_to_structure(&NameInput {
+            name: named.name,
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        })
+        .unwrap();
+        assert!(
+            reparsed
+                .graph
+                .is_isomorphic_to(&preferred_parsed.graph)
+                .unwrap()
+        );
+    }
 }
 
 #[test]

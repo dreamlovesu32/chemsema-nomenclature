@@ -1,0 +1,108 @@
+{
+  "schema": "chemsema-nomenclature/chemical-graph/2",
+  "atoms": [
+    {
+      "id": "a1",
+      "atomicNumber": 34,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 0
+    },
+    {
+      "id": "a2",
+      "atomicNumber": 7,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 0
+    },
+    {
+      "id": "a3",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a4",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a5",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    }
+  ],
+  "bonds": [
+    {
+      "id": "b1",
+      "atoms": [
+        "a1",
+        "a2"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b2",
+      "atoms": [
+        "a2",
+        "a3"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b3",
+      "atoms": [
+        "a3",
+        "a4"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b4",
+      "atoms": [
+        "a4",
+        "a5"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b5",
+      "atoms": [
+        "a5",
+        "a1"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    }
+  ],
+  "stereo": [],
+  "components": [
+    {
+      "id": "c1",
+      "atoms": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "count": 1
+    }
+  ],
+  "assumptions": [],
+  "interactions": []
+}

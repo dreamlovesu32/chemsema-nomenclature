@@ -1,18 +1,18 @@
 {
   "schema": "chemsema-nomenclature/rule-doc-db/1",
   "ruleSet": "en-iupac-blue-book-2013-v3",
-  "generatedAt": "2026-07-23",
+  "generatedAt": "2026-07-24",
   "copyrightPolicy": "This directory contains independent implementation cards, citations, hashes, and pseudocode. It intentionally excludes bulk extracted source text.",
-  "sectionCount": 1098,
+  "sectionCount": 1100,
   "statusCounts": {
-    "strict-verified-existing-card": 1098
+    "strict-verified-existing-card": 1100
   },
   "familyCounts": {
     "appendix-reference-data": 3,
     "biochemical-nomenclature": 210,
     "characteristic-group-nomenclature": 78,
     "characteristic-groups": 52,
-    "general-principles": 106,
+    "general-principles": 108,
     "ions-radicals-isotopes-stereo": 87,
     "name-construction": 81,
     "natural-products": 37,
@@ -282,6 +282,50 @@
         58
       ],
       "sourceReviewBatch": null
+    },
+    {
+      "section": "P-13.3.4",
+      "title": "Addition by concatenation",
+      "chapter": 1,
+      "family": "general-principles",
+      "status": "strict-verified-existing-card",
+      "markdown": "sections/P-01/P-13.3.4.md",
+      "pdfPages": [
+        57,
+        58
+      ],
+      "boundaryConfidence": "manual-section-boundary",
+      "extractionReviewStatus": "manually-reviewed",
+      "candidateHeadingCount": 1,
+      "exampleCandidates": 3,
+      "resolvedStructureCandidates": 3,
+      "unresolvedStructureCandidates": 0,
+      "rawExtractedPdfPages": [
+        57,
+        58
+      ],
+      "sourceReviewBatch": "manual-first-chapter-review-2026-07-24"
+    },
+    {
+      "section": "P-13.3.5",
+      "title": "Addition of molecular entities",
+      "chapter": 1,
+      "family": "general-principles",
+      "status": "strict-verified-existing-card",
+      "markdown": "sections/P-01/P-13.3.5.md",
+      "pdfPages": [
+        58
+      ],
+      "boundaryConfidence": "manual-section-boundary",
+      "extractionReviewStatus": "manually-reviewed",
+      "candidateHeadingCount": 1,
+      "exampleCandidates": 1,
+      "resolvedStructureCandidates": 1,
+      "unresolvedStructureCandidates": 0,
+      "rawExtractedPdfPages": [
+        58
+      ],
+      "sourceReviewBatch": "manual-first-chapter-review-2026-07-24"
     },
     {
       "section": "P-13.4.1",

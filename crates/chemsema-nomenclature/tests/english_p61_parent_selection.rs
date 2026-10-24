@@ -42,6 +42,12 @@ fn p61_2_1_rejects_deprecated_or_older_parent_choices() {
         P6121AcyclicParentSelection::DeprecatedShortUnsaturatedParent
     );
     validate_decision_trace(&decisions).unwrap();
+    let (class, decisions) = p61_2_1_acyclic_parent_selection("isoprene").unwrap();
+    assert_eq!(
+        class,
+        P6121AcyclicParentSelection::RetainedIsopreneNoSubstitution
+    );
+    validate_decision_trace(&decisions).unwrap();
 }
 
 #[test]
@@ -134,6 +140,14 @@ fn p61_2_3_ring_chain_source_examples_are_rule_activated() {
             "1,3,5-tri(decyl)cyclohexane",
             P6123RingChainParentSelection::MultiplicativePrefixBoundary,
         ),
+        (
+            "(5-methyl-2,3-dimethylidenehexyl)cyclohexane",
+            P6123RingChainParentSelection::LongerChainPreferredInComplexSubstituent,
+        ),
+        (
+            "[4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-yl]benzene",
+            P6123RingChainParentSelection::LongerChainPreferredInComplexSubstituent,
+        ),
     ] {
         let (class, decisions) = p61_2_3_ring_chain_parent_selection(name).unwrap();
         assert_eq!(class, expected);
@@ -148,16 +162,43 @@ fn p61_2_3_ring_chain_source_examples_are_rule_activated() {
 
 #[test]
 fn p61_2_3_rejects_retained_or_reversed_ring_chain_names() {
+    for (name, expected) in [
+        (
+            "toluene",
+            P6123RingChainParentSelection::RetainedTolueneNoPreferredSubstitution,
+        ),
+        (
+            "o-methyltoluene",
+            P6123RingChainParentSelection::RetainedTolueneNoPreferredSubstitution,
+        ),
+        (
+            "mesitylene",
+            P6123RingChainParentSelection::RetainedMesityleneGeneralOnlyNoSubstitution,
+        ),
+        (
+            "styrene",
+            P6123RingChainParentSelection::RetainedStyreneStilbeneGeneralOnlyRingSubstitution,
+        ),
+        (
+            "stilbene",
+            P6123RingChainParentSelection::RetainedStyreneStilbeneGeneralOnlyRingSubstitution,
+        ),
+        (
+            "fulvene",
+            P6123RingChainParentSelection::RetainedFulveneGeneralOnlyNoSubstitution,
+        ),
+    ] {
+        let (class, decisions) = p61_2_3_ring_chain_parent_selection(name).unwrap();
+        assert_eq!(class, expected);
+        validate_decision_trace(&decisions).unwrap();
+    }
     for name in [
-        "o-methyltoluene",
         "1-cyclohexyldecane",
         "3-cyclohexylprop-1-ene",
         "allylcyclohexane",
         "1,3,5-tris(decyl)cyclohexane",
-        "styrene",
-        "stilbene",
-        "fulvene",
-        "mesitylene",
+        "[2-methylidene-3-(2-methylpropyl)but-3-en-1-yl]cyclohexane",
+        "[1-methyl-3-(4-methylcyclohex-3-en-1-yl)prop-2-en-1-yl]benzene",
     ] {
         let (class, decisions) = p61_2_3_ring_chain_parent_selection(name).unwrap();
         assert_eq!(

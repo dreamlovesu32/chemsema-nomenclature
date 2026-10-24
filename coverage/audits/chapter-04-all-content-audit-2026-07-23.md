@@ -1,9 +1,18 @@
 # Chapter P-4 all-content audit
 
 - Generated: 2026-07-23
-- Total leaves: 81
-- All-content complete: 81
+- Total extracted records: 81
+- Operative body-rule leaves: 79
+- All-content complete operative leaves: 79
+- Reviewed extraction artifacts: 2
 - Needs review: 0
+
+## Reviewed extraction artifacts
+
+These records exist in the raw section cache but are not independent operative Blue Book body rules. They are retained for traceability and must not be counted as separate implemented rules.
+
+- `P-45.5.2` duplicates the P-45.5 alphanumerical-order body already implemented under P-45.5.1.
+- `P-45.6.4` aggregates P-45.6.1 through P-45.6.3 material and has no independent body occurrence.
 
 ## Records
 
@@ -65,11 +74,11 @@
 - `P-45.4.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
 - `P-45.4.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
 - `P-45.5.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
-- `P-45.5.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-45.5.2` `extraction-artifact-reviewed` - atoms: 0, implemented: 0, non-executable: 1
 - `P-45.6.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
 - `P-45.6.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
 - `P-45.6.3` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
-- `P-45.6.4` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
+- `P-45.6.4` `extraction-artifact-reviewed` - atoms: 0, implemented: 0, non-executable: 1
 - `P-46.0` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
 - `P-46.1.1` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0
 - `P-46.1.2` `all-content-complete` - atoms: 1, implemented: 1, non-executable: 0

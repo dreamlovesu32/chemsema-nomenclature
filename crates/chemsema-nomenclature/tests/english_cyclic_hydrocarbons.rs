@@ -226,6 +226,13 @@ fn blue_book_p22_and_p31_monocycle_examples() {
     );
     assert_name(&cycle(&[D, S, S, D, S, S]), "cyclohexa-1,4-diene");
     assert_name(&cycle(&[D, S, S, T, S, S, S]), "cyclohept-1-en-4-yne");
+    // P-54.2, PDF pp. 455-456: ene/yne suffixes, rather than an
+    // annulene parent name, generate the preferred monocyclic carbocycle
+    // name.
+    assert_name(
+        &cycle(&[D, S, D, S, D, S, D, S]),
+        "cycloocta-1,3,5,7-tetraene",
+    );
 }
 
 #[test]
@@ -238,6 +245,29 @@ fn p44_ring_is_parent_for_the_blue_book_ethenylcyclohexane_example() {
 }
 
 #[test]
+fn p52_2_8_ring_is_parent_for_the_blue_book_heptylbenzene_example() {
+    // P-52.2.8, PDF pp. 454-455: within the same heteroatom class and
+    // principal-characteristic-group count, the ring is always the PIN
+    // parent even when the competing chain has more skeletal atoms.
+    let mut edges = (0..6)
+        .map(|index| {
+            (
+                index,
+                (index + 1) % 6,
+                if index % 2 == 0 {
+                    BondKind::Double
+                } else {
+                    BondKind::Single
+                },
+            )
+        })
+        .collect::<Vec<_>>();
+    edges.push((0, 6, BondKind::Single));
+    edges.extend((6..12).map(|index| (index, index + 1, BondKind::Single)));
+    assert_name(&hydrocarbon(13, &edges), "heptylbenzene");
+}
+
+#[test]
 fn p23_von_baeyer_gold_examples() {
     assert_name(&bicyclo(3, 2, 1), "bicyclo[3.2.1]octane");
     assert_name(&bicyclo(4, 4, 2), "bicyclo[4.4.2]dodecane");
@@ -247,6 +277,35 @@ fn p23_von_baeyer_gold_examples() {
 fn p24_2_1_monospiro_gold_examples() {
     assert_name(&spiro(4, 5), "spiro[4.5]decane");
     assert_name(&spiro(4, 4), "spiro[4.4]nonane");
+}
+
+#[test]
+fn p24_2_1_numbers_a_substituted_monospiro_parent_and_parses_it_back() {
+    // P-24.2.1, PDF p. 170: numbering starts beside the spiro atom in the
+    // smaller ring. Attach methyl to that first position and require the
+    // complete preferred-name route in both directions.
+    let mut graph = spiro(4, 5);
+    graph.atoms[1].implicit_hydrogens -= 1;
+    graph.atoms.push(AtomV1 {
+        id: "methyl".into(),
+        atomic_number: 6,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: 3,
+    });
+    graph.bonds.push(BondV1 {
+        id: "methyl-bond".into(),
+        atoms: ["a2".into(), "methyl".into()],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    graph.components[0].atoms.push("methyl".into());
+
+    assert_name(&graph, "1-methylspiro[4.5]decane");
+    let parsed =
+        chemsema_nomenclature::english::parse_hydrocarbon_name("1-methylspiro[4.5]decane").unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
 }
 
 #[test]

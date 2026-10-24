@@ -7,6 +7,7 @@ use chemsema_nomenclature::english::fundamentals::{
 };
 use chemsema_nomenclature::english::orthography::{
     ChalcogenLocant, DifferentiatedPrimeContext, NitrogenLocant, NitrogenLocantClass,
+    NitrogenPrimeTarget,
     OtherPrimeContext, StyledText, StyledToken, TextStyle, VowelJunction,
     benzene_relative_descriptor, descriptor_style, differentiated_locant,
     element_attachment_locant, functional_replacement_junction, indicated_hydrogen,
@@ -28,6 +29,14 @@ fn assert_verified(section: &str) {
         rule.source_section == section
             && rule.direction == RuleDirection::Both
             && rule.status == RuleStatus::Verified
+    }));
+}
+
+fn assert_partial(section: &str) {
+    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+        rule.source_section == section
+            && rule.direction == RuleDirection::Both
+            && rule.status == RuleStatus::PartiallyImplemented
     }));
 }
 
@@ -65,7 +74,7 @@ fn assert_public_graph_invariants() {
 fn evidence_v2_p_14_1_1() {
     // Blue Book 2013 V3 PDF page 64, P-14.1.1: bonding number is the sum of
     // skeletal bonding equivalents and attached hydrogens.
-    assert_verified("P-14.1.1");
+    assert_partial("P-14.1.1");
     assert_eq!(bonding_number(&[], 2).unwrap(), 2);
     assert_eq!(bonding_number(&[1, 1, 1], 2).unwrap(), 5);
     assert_eq!(bonding_number(&[2, 1], 0).unwrap(), 3);
@@ -73,13 +82,12 @@ fn evidence_v2_p_14_1_1() {
     assert_eq!(bonding_number(&[1, 2], 1), bonding_number(&[2, 1], 1));
     assert!(bonding_number(&[0], 0).is_err());
     assert!(bonding_number(&[5], 0).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_14_1_2() {
     // Blue Book 2013 V3 PDF page 64, P-14.1.2 and Table 1.3.
-    assert_verified("P-14.1.2");
+    assert_partial("P-14.1.2");
     let groups = [
         (["B", "Al", "Ga", "In", "Tl"], 3),
         (["C", "Si", "Ge", "Sn", "Pb"], 4),
@@ -96,13 +104,12 @@ fn evidence_v2_p_14_1_2() {
     assert_eq!(standard_bonding_number(Element::At), 1);
     assert!(parse_standard_bonding_element("Fe").is_err());
     assert!(parse_standard_bonding_element("").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_14_1_3() {
     // Blue Book 2013 V3 PDF page 65, P-14.1.3: locant + italic lambda + Roman number.
-    assert_verified("P-14.1.3");
+    assert_partial("P-14.1.3");
     let descriptor = LambdaDescriptor {
         locant: Some("6".into()),
         bonding_number: 6,
@@ -120,7 +127,6 @@ fn evidence_v2_p_14_1_3() {
     assert_eq!(unlocated.render().unwrap(), "λ5");
     assert!(LambdaDescriptor::parse("6lambda6").is_err());
     assert!(LambdaDescriptor::parse("λ0").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
@@ -137,7 +143,6 @@ fn evidence_v2_p_14_2_1() {
     assert_eq!(mono_prefix(true), Some("mono"));
     assert!(basic_numerical_term(0).is_err());
     assert!(basic_numerical_term(10_000).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
@@ -153,7 +158,6 @@ fn evidence_v2_p_14_2_2() {
     assert_eq!(complex_numerical_term(231).unwrap(), "hentriacontadictakis");
     assert!(complex_numerical_term(1).is_err());
     assert!(parse_complex_numerical_term("monokis").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
@@ -169,13 +173,12 @@ fn evidence_v2_p_14_2_3() {
     assert_eq!(assembly_numerical_term(11).unwrap(), "undeci");
     assert!(assembly_numerical_term(1).is_err());
     assert!(parse_assembly_numerical_term("mono").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_14_3_1() {
     // Blue Book 2013 V3 PDF page 66, P-14.3.1: all traditional and composite locant types.
-    assert_verified("P-14.3.1");
+    assert_partial("P-14.3.1");
     let locants = [
         (Locant::Arabic(3), TextStyle::Roman),
         (
@@ -231,7 +234,7 @@ const ALL_ELEMENT_SYMBOLS: [&str; 118] = [
 #[test]
 fn evidence_v2_p_16_6_2() {
     // Blue Book 2013 V3 PDF page 132, P-16.6.2.
-    assert_verified("P-16.6.2");
+    assert_partial("P-16.6.2");
     for symbol in ALL_ELEMENT_SYMBOLS {
         let token = element_attachment_locant(symbol).unwrap();
         assert_eq!(token.style, TextStyle::Italic);
@@ -245,13 +248,12 @@ fn evidence_v2_p_16_6_2() {
         })
         .is_err()
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_6_3() {
     // Blue Book 2013 V3 PDF page 132, P-16.6.3.
-    assert_verified("P-16.6.3");
+    assert_partial("P-16.6.3");
     for locant in [None, Some("1"), Some("2")] {
         let value = indicated_hydrogen(locant).unwrap();
         assert_eq!(parse_indicated_hydrogen(&value).unwrap().as_deref(), locant);
@@ -266,13 +268,12 @@ fn evidence_v2_p_16_6_3() {
         })
         .is_err()
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_6_4() {
     // Blue Book 2013 V3 PDF page 132, P-16.6.4 explicit italic and Roman classifications.
-    assert_verified("P-16.6.4");
+    assert_partial("P-16.6.4");
     let italic = [
         "tert", "E", "Z", "cis", "trans", "r", "s", "c", "t", "R", "S", "R*", "S*", "rel", "meso",
         "ambo", "rac", "M", "P", "Ra", "Sa", "Rp", "Sp", "TPY-3", "TS-3", "SS-4", "TBPY", "SPY",
@@ -299,13 +300,12 @@ fn evidence_v2_p_16_6_4() {
         })
         .is_err()
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_7_1() {
-    // Blue Book 2013 V3 PDF pages 133-134, P-16.7.1, including the 2024 correction to (a).
-    assert_verified("P-16.7.1");
+    // Blue Book 2013 V3 PDF page 133, P-16.7.1.
+    assert_partial("P-16.7.1");
     let cases = [
         (
             "pentane",
@@ -359,13 +359,12 @@ fn evidence_v2_p_16_7_1() {
         )
         .is_err()
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_7_2() {
     // Blue Book 2013 V3 PDF pages 133-134, P-16.7.2, all seven no-elision contexts.
-    assert_verified("P-16.7.2");
+    assert_partial("P-16.7.2");
     let cases = [
         ("benzene", "acetic", VowelJunction::ConjunctiveName),
         (
@@ -404,13 +403,12 @@ fn evidence_v2_p_16_7_2() {
         );
     }
     assert!(split_vowel_junction("benzeneacetic", "", VowelJunction::ConjunctiveName).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_8_1() {
     // Blue Book 2013 V3 PDF page 134, P-16.8.1.
-    assert_verified("P-16.8.1");
+    assert_partial("P-16.8.1");
     for (left, right, expected) in [
         ("sulfon", "diimidic", "sulfonodiimidic"),
         ("phosphon", "nitridic", "phosphononitridic"),
@@ -426,13 +424,12 @@ fn evidence_v2_p_16_8_1() {
     }
     assert!(functional_replacement_junction("sulfono", "imidic").is_err());
     assert!(split_functional_replacement_junction("sulfondimidic", "diimidic").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_8_2() {
     // Blue Book 2013 V3 PDF page 134, P-16.8.2.
-    assert_verified("P-16.8.2");
+    assert_partial("P-16.8.2");
     for (root, ending, expected) in [
         ("but", "-1,3-diene", "buta-1,3-diene"),
         ("hex", "-1,3-dien-5-yne", "hexa-1,3-dien-5-yne"),
@@ -445,18 +442,18 @@ fn evidence_v2_p_16_8_2() {
     }
     assert!(polyunsaturated_junction("but", "-1-ene").is_err());
     assert!(split_polyunsaturated_junction("but-1,3-diene", "-1,3-diene").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_9_1() {
     // Blue Book 2013 V3 PDF pages 134-135, P-16.9.1.
-    assert_verified("P-16.9.1");
+    assert_partial("P-16.9.1");
     for primes in 0..=3 {
         let locant = NitrogenLocant {
             class: NitrogenLocantClass::HydrazideImidamideOrHydrazonamide,
             parent_position: None,
             primes,
+            prime_target: NitrogenPrimeTarget::NitrogenSymbol,
         };
         let rendered = render_nitrogen_locant(&locant).unwrap().plain_text();
         assert_eq!(
@@ -473,6 +470,7 @@ fn evidence_v2_p_16_9_1() {
             class: NitrogenLocantClass::HydrazideImidamideOrHydrazonamide,
             parent_position: Some(1),
             primes: 1,
+            prime_target: NitrogenPrimeTarget::NitrogenSymbol,
         }
         .render()
         .is_err()
@@ -483,11 +481,12 @@ fn evidence_v2_p_16_9_1() {
 #[test]
 fn evidence_v2_p_16_9_2() {
     // Blue Book 2013 V3 PDF pages 135-136, P-16.9.2, including chalcogen locants.
-    assert_verified("P-16.9.2");
+    assert_partial("P-16.9.2");
     let nitrogen = NitrogenLocant {
         class: NitrogenLocantClass::SymmetricPolyfunctional,
         parent_position: Some(4),
         primes: 0,
+        prime_target: NitrogenPrimeTarget::NitrogenSymbol,
     };
     assert_eq!(
         render_nitrogen_locant(&nitrogen).unwrap().plain_text(),
@@ -513,12 +512,13 @@ fn evidence_v2_p_16_9_2() {
 #[test]
 fn evidence_v2_p_16_9_3() {
     // Blue Book 2013 V3 PDF page 136, P-16.9.3.
-    assert_verified("P-16.9.3");
+    assert_partial("P-16.9.3");
     for primes in 0..=3 {
         let locant = NitrogenLocant {
             class: NitrogenLocantClass::OtherOrNonsymmetric,
             parent_position: Some(3),
             primes,
+            prime_target: NitrogenPrimeTarget::NitrogenSymbol,
         };
         let rendered = render_nitrogen_locant(&locant).unwrap().plain_text();
         assert_eq!(
@@ -531,6 +531,7 @@ fn evidence_v2_p_16_9_3() {
             class: NitrogenLocantClass::OtherOrNonsymmetric,
             parent_position: None,
             primes: 1,
+            prime_target: NitrogenPrimeTarget::NitrogenSymbol,
         }
         .render()
         .is_err()
@@ -542,13 +543,19 @@ fn evidence_v2_p_16_9_3() {
         )
         .is_err()
     );
+    assert_eq!(
+        NitrogenLocant::parse("N³′", NitrogenLocantClass::OtherOrNonsymmetric)
+            .unwrap()
+            .prime_target,
+        NitrogenPrimeTarget::ParentPosition
+    );
     assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_9_4() {
     // Blue Book 2013 V3 PDF page 137, P-16.9.4, all three named application domains.
-    assert_verified("P-16.9.4");
+    assert_partial("P-16.9.4");
     for context in [
         DifferentiatedPrimeContext::MultiplicativeNomenclature,
         DifferentiatedPrimeContext::SpiroFusedSystem,
@@ -575,7 +582,7 @@ fn evidence_v2_p_16_9_4() {
 #[test]
 fn evidence_v2_p_16_9_5() {
     // Blue Book 2013 V3 PDF page 138, P-16.9.5.
-    assert_verified("P-16.9.5");
+    assert_partial("P-16.9.5");
     for context in [
         OtherPrimeContext::Fusion,
         OtherPrimeContext::FullereneFusion,
@@ -593,7 +600,7 @@ fn evidence_v2_p_16_9_5() {
 #[test]
 fn evidence_v2_p_16_9_6() {
     // Blue Book 2013 V3 PDF page 138, P-16.9.6.
-    assert_verified("P-16.9.6");
+    assert_partial("P-16.9.6");
     for count in 1..=12 {
         let rendered = render_primes(count).unwrap();
         assert_eq!(parse_primes(&rendered).unwrap(), count);

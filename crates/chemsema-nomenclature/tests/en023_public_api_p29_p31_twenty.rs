@@ -1,11 +1,22 @@
 use chemsema_nomenclature::english::advanced::{
-    FreeValence, HydrogenationOperation, ParentHydrideModification, PrimeLocant,
-    RetainedSubstituentPrefixStatus, RingAssemblyName, SubstituentPrefix, SubstituentPrefixClass,
-    SubstituentPrefixParentClass, UnsaturatedParentHydrideClass,
-    classify_parent_hydride_modification, classify_substituent_prefix,
-    classify_substituent_prefix_parent, classify_unsaturated_parent_hydride, hydrogenation_prefix,
-    modify_hydrogenation_graph, parse_hydrogenation_prefix, retained_substituent_prefix_status,
-    unsaturation_ending,
+    FreeValence, HydrogenationOperation, P30StructuralNamingConcept, P3116PhaneLocantClass,
+    P3116PhaneUnsaturationLocantMode, P3117RingAssemblyLinkingDoubleBondLocantMode,
+    P3117RingAssemblyLocantPriority, P3121PrefixCitationLayer, P3122HydroLocantPriority,
+    P31167UnsaturationEndingPlacement, P31233RetainedMancudeStatus, ParentHydrideModification,
+    PrimeLocant, RetainedSubstituentPrefixStatus, RingAssemblyName, SubstituentPrefix,
+    SubstituentPrefixClass, SubstituentPrefixParentClass, SubstituentSourceParentClass,
+    UnsaturatedParentHydrideClass, bracketed_parent_substituent_prefix,
+    choose_substituent_prefix_formation_method, classify_parent_hydride_modification,
+    classify_substituent_prefix, classify_substituent_prefix_parent,
+    classify_unsaturated_parent_hydride, hydrogenation_prefix, modify_hydrogenation_graph,
+    p30_structural_naming_concept, p31_1_6_phane_unsaturation_ending_placement,
+    p31_1_6_phane_unsaturation_locant_mode, p31_1_7_linking_double_bond_locant_mode,
+    p31_1_7_ring_assembly_locant_priority_order,
+    p31_1_7_ring_assembly_unsaturation_ending_placement,
+    p31_2_1_hydro_dehydro_prefix_citation_order, p31_2_2_hydro_locant_priority_order,
+    p31_2_3_3_1_retained_mancude_name_status, parse_hydrogenation_prefix,
+    retained_substituent_prefix_status, unsaturation_ending,
+    validate_retained_substituent_prefix_use,
 };
 use chemsema_nomenclature::graph::BondKind;
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
@@ -87,8 +98,25 @@ fn evidence_v2_p_29_3_5() {
     // P-29.3.5 ring assemblies can be the source parent of substituent prefixes.
     verified("P-29.3.5", "p29.3.5");
     assert_eq!(
+        choose_substituent_prefix_formation_method(
+            SubstituentSourceParentClass::RingAssembly,
+            FreeValence::Yl,
+            &[locant(4)]
+        ) as u8,
+        choose_substituent_prefix_formation_method(
+            SubstituentSourceParentClass::MancudeParentHydride,
+            FreeValence::Yl,
+            &[locant(4)]
+        ) as u8
+    );
+    assert_eq!(
         classify_substituent_prefix_parent("biphenyl"),
         SubstituentPrefixParentClass::RingAssembly
+    );
+    assert_eq!(
+        bracketed_parent_substituent_prefix("1,1′-biphenyl", &[locant(4)], FreeValence::Yl)
+            .unwrap(),
+        "[1,1′-biphenyl]-4-yl"
     );
     assert_eq!(
         RingAssemblyName::parse("biphenyl").unwrap().component_name,
@@ -105,6 +133,15 @@ fn evidence_v2_p_29_3_5() {
 fn evidence_v2_p_29_3_6() {
     // P-29.3.6 phane systems remain a distinct source class for substituent prefixes.
     verified("P-29.3.6", "p29.3.6");
+    assert_eq!(
+        bracketed_parent_substituent_prefix(
+            "1,3,5,7(2,6)-tetrapyridinacyclooctaphane",
+            &[PrimeLocant::new(14, 0).unwrap()],
+            FreeValence::Ylidene
+        )
+        .unwrap(),
+        "[1,3,5,7(2,6)-tetrapyridinacyclooctaphane]-14-ylidene"
+    );
     assert_eq!(
         classify_substituent_prefix_parent("cyclophane"),
         SubstituentPrefixParentClass::PhaneSystem
@@ -128,7 +165,7 @@ fn evidence_v2_p_29_4_1() {
     );
     assert_eq!(
         SubstituentPrefix::render(&group).unwrap(),
-        "2-chloro-ethanyl"
+        "2-chloroethanyl"
     );
     assert_public_graph_invariants();
 }
@@ -141,7 +178,7 @@ fn evidence_v2_p_29_4_2() {
     group.substituents.push((locant(1), "methyl".into()));
     assert_eq!(
         SubstituentPrefix::render(&group).unwrap(),
-        "1-methyl-ethanyl"
+        "1-methylethanyl"
     );
     assert_eq!(
         classify_substituent_prefix(&group),
@@ -178,7 +215,7 @@ fn evidence_v2_p_29_5_2() {
     group.substituents.push((locant(2), "methyl".into()));
     assert_eq!(
         SubstituentPrefix::render(&group).unwrap(),
-        "1-ethyl-2-methyl-butanyl"
+        "1-ethyl-2-methylbutanyl"
     );
     assert_eq!(
         classify_substituent_prefix(&group),
@@ -195,6 +232,8 @@ fn evidence_v2_p_29_6_1() {
         retained_substituent_prefix_status("phenyl").unwrap(),
         RetainedSubstituentPrefixStatus::Preferred
     );
+    assert!(validate_retained_substituent_prefix_use("benzyl", true, false).is_ok());
+    assert!(validate_retained_substituent_prefix_use("benzyl", true, true).is_err());
     assert_public_graph_invariants();
 }
 
@@ -206,6 +245,24 @@ fn evidence_v2_p_29_6_2() {
         retained_substituent_prefix_status("isopropyl").unwrap(),
         RetainedSubstituentPrefixStatus::GeneralOnly
     );
+    assert!(validate_retained_substituent_prefix_use("isopropyl", true, false).is_err());
+    assert!(validate_retained_substituent_prefix_use("isopropyl", false, true).is_err());
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_32_3_retained_unsaturated_prefixes_are_not_preferred() {
+    // P-32.3 keeps vinyl/allyl-type retained names for general nomenclature; preferred names use
+    // systematic ethenyl/prop-2-en-1-yl-style prefixes.
+    assert_eq!(
+        retained_substituent_prefix_status("vinyl").unwrap(),
+        RetainedSubstituentPrefixStatus::UnsaturatedGeneralOnly
+    );
+    assert_eq!(
+        retained_substituent_prefix_status("allyl").unwrap(),
+        RetainedSubstituentPrefixStatus::UnsaturatedGeneralOnly
+    );
+    assert!(validate_retained_substituent_prefix_use("vinyl", true, false).is_err());
     assert_public_graph_invariants();
 }
 
@@ -214,9 +271,10 @@ fn evidence_v2_p_29_6_3() {
     // P-29.6.3 no-longer-recommended retained prefixes are explicitly separated.
     verified("P-29.6.3", "p29.6.3");
     assert_eq!(
-        retained_substituent_prefix_status("amyl").unwrap(),
+        retained_substituent_prefix_status("phenethyl").unwrap(),
         RetainedSubstituentPrefixStatus::NotRecommended
     );
+    assert!(validate_retained_substituent_prefix_use("phenethyl", false, false).is_err());
     assert!(retained_substituent_prefix_status("madeupyl").is_err());
     assert_public_graph_invariants();
 }
@@ -231,11 +289,44 @@ fn evidence_v2_p_30() {
     );
     assert_eq!(
         unsaturation_ending("cyclohex", &[1], &[]).unwrap(),
-        "cyclohex-1ene"
+        "cyclohex-1-ene"
     );
     assert_eq!(
         ParentHydrideModification::UnsaturationEnding,
         ParentHydrideModification::UnsaturationEnding
+    );
+    assert_eq!(
+        p30_structural_naming_concept("carbon-carbon-unsaturation").unwrap(),
+        P30StructuralNamingConcept::CarbonCarbonUnsaturationAsSpecialFunctionality
+    );
+    assert_eq!(
+        p30_structural_naming_concept("functional-parent").unwrap(),
+        P30StructuralNamingConcept::FunctionalParentCompound
+    );
+    assert_eq!(
+        p30_structural_naming_concept("functionalized-parent-hydride").unwrap(),
+        P30StructuralNamingConcept::FunctionalizedParentHydride
+    );
+    assert_eq!(
+        p30_structural_naming_concept("ion-radical").unwrap(),
+        P30StructuralNamingConcept::IonOrRadicalSuffixPrefixTreatment
+    );
+    // P-30 is consumed by the real graph naming path: an acyclic C=C name
+    // carries the Chapter P-3 special-functionality decision.
+    let ethene = structure_to_name(
+        &parse_smiles("C=C").unwrap(),
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(ethene.name, "ethene");
+    assert!(
+        ethene
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-30")
     );
     assert_public_graph_invariants();
 }
@@ -249,6 +340,20 @@ fn evidence_v2_p_31_0() {
         ParentHydrideModification::DehydroPrefix
     );
     assert!(unsaturation_ending("", &[1], &[]).is_err());
+    let ethene = structure_to_name(
+        &parse_smiles("C=C").unwrap(),
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert!(
+        ethene
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-31.0")
+    );
     assert_public_graph_invariants();
 }
 
@@ -262,7 +367,7 @@ fn evidence_v2_p_31_1_5() {
     );
     assert_eq!(
         unsaturation_ending("spiro[4.5]dec", &[6], &[]).unwrap(),
-        "spiro[4.5]dec-6ene"
+        "spiro[4.5]dec-6-ene"
     );
     assert_public_graph_invariants();
 }
@@ -277,7 +382,27 @@ fn evidence_v2_p_31_1_6() {
     );
     assert_eq!(
         unsaturation_ending("cyclophan", &[2], &[]).unwrap(),
-        "cyclophan-2ene"
+        "cyclophan-2-ene"
+    );
+    assert_eq!(
+        p31_1_6_phane_unsaturation_locant_mode(
+            P3116PhaneLocantClass::Primary,
+            P3116PhaneLocantClass::Primary,
+            true,
+        ),
+        P3116PhaneUnsaturationLocantMode::LowestLocantOfConsecutivePrimaryOrCompositePair
+    );
+    assert_eq!(
+        p31_1_6_phane_unsaturation_locant_mode(
+            P3116PhaneLocantClass::Primary,
+            P3116PhaneLocantClass::Composite,
+            true,
+        ),
+        P3116PhaneUnsaturationLocantMode::CompoundLocant
+    );
+    assert_eq!(
+        p31_1_6_phane_unsaturation_ending_placement(),
+        P31167UnsaturationEndingPlacement::AfterLastBracketOfParentName
     );
     assert_public_graph_invariants();
 }
@@ -292,7 +417,23 @@ fn evidence_v2_p_31_1_7() {
     );
     assert_eq!(
         unsaturation_ending("biphenyl", &[2], &[4]).unwrap(),
-        "biphenyl-2ene-4yne"
+        "biphenyl-2-en-4-yne"
+    );
+    assert_eq!(
+        p31_1_7_ring_assembly_unsaturation_ending_placement(),
+        P31167UnsaturationEndingPlacement::AfterLastBracketOfParentName
+    );
+    assert_eq!(
+        p31_1_7_ring_assembly_locant_priority_order(),
+        [
+            P3117RingAssemblyLocantPriority::RingAssemblyJunction,
+            P3117RingAssemblyLocantPriority::Heteroatom,
+            P3117RingAssemblyLocantPriority::MultipleBond,
+        ]
+    );
+    assert_eq!(
+        p31_1_7_linking_double_bond_locant_mode(),
+        P3117RingAssemblyLinkingDoubleBondLocantMode::CompoundTerminalLocant
     );
     assert_public_graph_invariants();
 }
@@ -311,6 +452,16 @@ fn evidence_v2_p_31_2_1() {
     .unwrap();
     assert_eq!(name, "1,2-dihydronaphthalene");
     assert_eq!(parse_hydrogenation_prefix(&name).unwrap().0, locants);
+    assert_eq!(
+        p31_2_1_hydro_dehydro_prefix_citation_order(),
+        [
+            P3121PrefixCitationLayer::AlphabetizedDetachablePrefix,
+            P3121PrefixCitationLayer::Dehydro,
+            P3121PrefixCitationLayer::Hydro,
+            P3121PrefixCitationLayer::NondetachableParentPrefix,
+            P3121PrefixCitationLayer::ParentHydride,
+        ]
+    );
     assert_public_graph_invariants();
 }
 
@@ -328,6 +479,15 @@ fn evidence_v2_p_31_2_2() {
         )
         .unwrap(),
         "1,2,3,4-tetrahydrobenzene"
+    );
+    assert_eq!(
+        p31_2_2_hydro_locant_priority_order(),
+        [
+            P3122HydroLocantPriority::FixedPolycyclicNumbering,
+            P3122HydroLocantPriority::Heteroatom,
+            P3122HydroLocantPriority::IndicatedHydrogen,
+            P3122HydroLocantPriority::HydroPrefix,
+        ]
     );
     assert_public_graph_invariants();
 }
@@ -368,12 +528,76 @@ fn evidence_v2_p_31_2_3_2() {
 
 #[test]
 fn evidence_v2_p_31_2_3_3_1() {
-    // P-31.2.3.3.1 retained partially saturated polycyclic mancude names preserve hydro locants.
+    // P-31.2.3.3.1 Table 3.1 retained names are general-only, not PINs or phane/fusion parents.
     verified("P-31.2.3.3.1", "p31.2.3.3.1");
+    let indane = p31_2_3_3_1_retained_mancude_name_status("indane").unwrap();
+    assert_eq!(
+        indane.status,
+        P31233RetainedMancudeStatus::GeneralOnlyNotPin
+    );
+    assert_eq!(indane.preferred_pin, "2,3-dihydro-1H-indene");
+    assert!(indane.full_substitution_allowed);
+    assert!(!indane.fusion_component_allowed);
+    assert!(!indane.phane_amplificant_allowed);
+    assert!(p31_2_3_3_1_retained_mancude_name_status("naphthalene").is_err());
+
+    let parsed = name_to_structure(&NameInput {
+        name: indane.retained_name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Retained),
+    })
+    .unwrap();
+    assert_eq!(parsed.canonical_name, indane.retained_name);
+    assert_eq!(parsed.kind, NameKind::Retained);
+    let preferred = structure_to_name(
+        &parsed.graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Preferred,
+        },
+    )
+    .unwrap();
+    assert_eq!(preferred.name, indane.preferred_pin);
+    let retained = structure_to_name(
+        &parsed.graph,
+        &NamingOptions {
+            language: NamingLanguage::English,
+            kind: NameKind::Retained,
+        },
+    )
+    .unwrap();
+    assert_eq!(retained.name, indane.retained_name);
+    assert!(retained
+        .decisions
+        .iter()
+        .any(|decision| decision.source_section == "P-31.2.3.3.1"));
+    assert_public_graph_invariants();
+}
+
+#[test]
+fn evidence_v2_p_31_2_3_3_2() {
+    // P-31.2.3.3.2 total hydrogenation uses a total hydro multiplier and omits locants.
+    verified("P-31.2.3.3.2", "p31.2.3.3.2");
     let locants = vec![locant(9), locant(10)];
     let name =
         hydrogenation_prefix("anthracene", HydrogenationOperation::Hydro, &locants, false).unwrap();
     assert_eq!(name, "9,10-dihydroanthracene");
     assert_eq!(parse_hydrogenation_prefix(&name).unwrap().2, "anthracene");
+    let total = vec![
+        locant(1),
+        locant(2),
+        locant(3),
+        locant(4),
+        locant(5),
+        locant(6),
+        locant(7),
+        locant(8),
+        locant(9),
+        locant(10),
+    ];
+    assert_eq!(
+        hydrogenation_prefix("naphthalene", HydrogenationOperation::Hydro, &total, true).unwrap(),
+        "decahydronaphthalene"
+    );
     assert_public_graph_invariants();
 }

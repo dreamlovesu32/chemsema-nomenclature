@@ -1,6 +1,7 @@
 use chemsema_nomenclature::english::preferred::{
-    CharacteristicGroup, CharacteristicRuleProfile, PreferredRuleTopic,
-    classify_characteristic_rule, classify_preferred_rule_topic, retained_functional_parent_class,
+    CharacteristicGroup, CharacteristicRuleProfile, P42AcidSeniorityClass, PreferredRuleTopic,
+    classify_characteristic_rule, classify_preferred_rule_topic, p42_acid_class_rank,
+    p42_characteristic_group_acid_class, retained_functional_parent_class, select_principal_group,
 };
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
 
@@ -24,11 +25,37 @@ fn profile(group: CharacteristicGroup) -> CharacteristicRuleProfile {
 }
 
 #[test]
+fn p42_acid_class_seniority_keeps_7a_ahead_of_7c() {
+    // P-41/P-42: suffix acids in class 7a outrank phosphonic-family 7c acids when selecting the
+    // principal characteristic group.
+    assert_eq!(
+        p42_characteristic_group_acid_class(CharacteristicGroup::SulfinicAcid),
+        Some(P42AcidSeniorityClass::SuffixAcid7a)
+    );
+    assert_eq!(
+        p42_characteristic_group_acid_class(CharacteristicGroup::PhosphonicAcid),
+        Some(P42AcidSeniorityClass::NoncarbonSubstitutableHydrogen7c)
+    );
+    assert!(
+        p42_acid_class_rank(P42AcidSeniorityClass::SuffixAcid7a)
+            < p42_acid_class_rank(P42AcidSeniorityClass::NoncarbonSubstitutableHydrogen7c)
+    );
+    assert_eq!(
+        select_principal_group(&[
+            CharacteristicGroup::PhosphonicAcid,
+            CharacteristicGroup::SulfinicAcid,
+        ])
+        .unwrap(),
+        CharacteristicGroup::SulfinicAcid
+    );
+}
+
+#[test]
 fn evidence_v2_p_52_1_4() {
     verified("en.iupac2013.p-52.1.4", "P-52.1.4");
     assert_eq!(
         classify_preferred_rule_topic("P-52.1.4").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::PhosphonicAcid)).unwrap(),
@@ -41,7 +68,7 @@ fn evidence_v2_p_52_1_5() {
     verified("en.iupac2013.p-52.1.5", "P-52.1.5");
     assert_eq!(
         classify_preferred_rule_topic("P-52.1.5").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::SulfinicAcid)).unwrap(),
@@ -54,7 +81,7 @@ fn evidence_v2_p_52_1_6() {
     verified("en.iupac2013.p-52.1.6", "P-52.1.6");
     assert_eq!(
         classify_preferred_rule_topic("P-52.1.6").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Carbonitrile)).unwrap(),
@@ -67,7 +94,7 @@ fn evidence_v2_p_52_1_7() {
     verified("en.iupac2013.p-52.1.7", "P-52.1.7");
     assert_eq!(
         classify_preferred_rule_topic("P-52.1.7").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Aldehyde)).unwrap(),
@@ -80,7 +107,7 @@ fn evidence_v2_p_52_2_1() {
     verified("en.iupac2013.p-52.2.1", "P-52.2.1");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.1").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Ketone)).unwrap(),
@@ -93,7 +120,7 @@ fn evidence_v2_p_52_2_2() {
     verified("en.iupac2013.p-52.2.2", "P-52.2.2");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.2").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Alcohol)).unwrap(),
@@ -106,7 +133,7 @@ fn evidence_v2_p_52_2_3() {
     verified("en.iupac2013.p-52.2.3", "P-52.2.3");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.3").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Hydroperoxide)).unwrap(),
@@ -119,7 +146,7 @@ fn evidence_v2_p_52_2_4_1() {
     verified("en.iupac2013.p-52.2.4.1", "P-52.2.4.1");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.4.1").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Amide)).unwrap(),
@@ -132,7 +159,7 @@ fn evidence_v2_p_52_2_4_2() {
     verified("en.iupac2013.p-52.2.4.2", "P-52.2.4.2");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.4.2").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Imidamide)).unwrap(),
@@ -145,7 +172,7 @@ fn evidence_v2_p_52_2_4_3() {
     verified("en.iupac2013.p-52.2.4.3", "P-52.2.4.3");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.4.3").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Amine)).unwrap(),
@@ -158,7 +185,7 @@ fn evidence_v2_p_52_2_4_4() {
     verified("en.iupac2013.p-52.2.4.4", "P-52.2.4.4");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.4.4").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Imine)).unwrap(),
@@ -171,7 +198,7 @@ fn evidence_v2_p_52_2_5() {
     verified("en.iupac2013.p-52.2.5", "P-52.2.5");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.5").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::CarboxylicAcid)).unwrap(),
@@ -184,7 +211,7 @@ fn evidence_v2_p_52_2_6() {
     verified("en.iupac2013.p-52.2.6", "P-52.2.6");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.6").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::SulfonicAcid)).unwrap(),
@@ -197,7 +224,7 @@ fn evidence_v2_p_52_2_7() {
     verified("en.iupac2013.p-52.2.7", "P-52.2.7");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.7").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Aldehyde)).unwrap(),
@@ -210,7 +237,7 @@ fn evidence_v2_p_52_2_8() {
     verified("en.iupac2013.p-52.2.8", "P-52.2.8");
     assert_eq!(
         classify_preferred_rule_topic("P-52.2.8").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
     assert_eq!(
         classify_characteristic_rule(&profile(CharacteristicGroup::Alcohol)).unwrap(),
@@ -219,11 +246,11 @@ fn evidence_v2_p_52_2_8() {
 }
 
 #[test]
-fn evidence_v2_p_53_3_1() {
-    verified("en.iupac2013.p-53.3.1", "P-53.3.1");
+fn evidence_v2_p_53() {
+    verified("en.iupac2013.p-53", "P-53");
     assert_eq!(
-        classify_preferred_rule_topic("P-53.3.1").unwrap(),
-        PreferredRuleTopic::ReplacementOrModification
+        classify_preferred_rule_topic("P-53").unwrap(),
+        PreferredRuleTopic::RetainedParentHydride
     );
 }
 
@@ -232,7 +259,7 @@ fn evidence_v2_p_54_1() {
     verified("en.iupac2013.p-54.1", "P-54.1");
     assert_eq!(
         classify_preferred_rule_topic("P-54.1").unwrap(),
-        PreferredRuleTopic::RetainedFunctionalParent
+        PreferredRuleTopic::HydrogenationMethodSelection
     );
 }
 
@@ -258,6 +285,6 @@ fn evidence_v2_p_54_4_1() {
     verified("en.iupac2013.p-54.4.1", "P-54.4.1");
     assert_eq!(
         classify_preferred_rule_topic("P-54.4.1").unwrap(),
-        PreferredRuleTopic::RetainedFunctionalParent
+        PreferredRuleTopic::HydrogenationMethodSelection
     );
 }

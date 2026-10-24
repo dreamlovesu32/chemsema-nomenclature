@@ -1,15 +1,73 @@
 use chemsema_nomenclature::english::{
-    P610PrefixOnlyScope, P611GeneralMethodology, P620AmineImineScope, P621AmineImineMethodology,
+    P601TopicalChapterRoute, P602PresentationLabel, P602PresentationRule, P610PrefixOnlyScope,
+    P611GeneralMethodology, P620AmineImineScope, P621AmineImineMethodology,
     P6225AmineMultiplicativeNomenclature, P6226AmineUnsaturationModification,
-    P6262IndefiniteSaltAdduct, name_p62_amine, p61_0_prefix_only_scope, p61_1_general_methodology,
-    p62_0_amine_imine_scope, p62_1_amine_imine_methodology, p62_2_5_multiplicative_nomenclature,
-    p62_2_6_amine_unsaturation_modification, p62_6_2_indefinite_salt_adduct, parse_p62_amine,
+    P6262IndefiniteSaltAdduct, name_p62_amine, p60_1_topical_chapter_route,
+    p60_2_classify_presentation_label, p60_2_presentation_rules, p61_0_prefix_only_scope,
+    p61_1_general_methodology, p62_0_amine_imine_scope, p62_1_amine_imine_methodology,
+    p62_2_5_multiplicative_nomenclature, p62_2_6_amine_unsaturation_modification,
+    p62_6_2_indefinite_salt_adduct, parse_p62_amine,
 };
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
     ChemicalGraphV1, NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure,
     structure_to_name,
 };
+
+#[test]
+fn p60_1_topical_outline_routes_chapter_p6_sections() {
+    assert_eq!(
+        p60_1_topical_chapter_route("P-61").unwrap(),
+        P601TopicalChapterRoute::PrefixOnlyHydrocarbonAndAlwaysPrefixGroups
+    );
+    assert_eq!(
+        p60_1_topical_chapter_route("P-65").unwrap(),
+        P601TopicalChapterRoute::SuffixPrefixAndOtherClassNomenclature
+    );
+    assert_eq!(
+        p60_1_topical_chapter_route("P-67").unwrap(),
+        P601TopicalChapterRoute::NoncarbonAcidOrganicDerivatives
+    );
+    assert_eq!(
+        p60_1_topical_chapter_route("P-68").unwrap(),
+        P601TopicalChapterRoute::Group13To17OrganicCompounds
+    );
+    assert_eq!(
+        p60_1_topical_chapter_route("P-69").unwrap(),
+        P601TopicalChapterRoute::OrganometallicCompounds
+    );
+    assert!(p60_1_topical_chapter_route("P-70").is_err());
+}
+
+#[test]
+fn p60_2_presentation_rules_are_explicit() {
+    let rules = p60_2_presentation_rules();
+    assert!(rules.contains(&P602PresentationRule::SubstitutiveSuffixWithParentFinalEElision));
+    assert!(rules.contains(&P602PresentationRule::SubstitutivePrefixWithoutPrefixFinalElision));
+    assert!(rules.contains(&P602PresentationRule::PinMarkerIndicatesPreferredIupacName));
+    assert!(rules.contains(&P602PresentationRule::NoLongerRecommendedIsDeprecated));
+    assert!(rules.contains(&P602PresentationRule::NotNameIsIncorrectNotAlternative));
+}
+
+#[test]
+fn p60_2_presentation_labels_classify_pin_deprecated_and_not_names() {
+    assert_eq!(
+        p60_2_classify_presentation_label("2-aminoethan-1-ol (PIN)"),
+        P602PresentationLabel::PreferredIupacName
+    );
+    assert_eq!(
+        p60_2_classify_presentation_label("methylene (no longer recommended)"),
+        P602PresentationLabel::DeprecatedFormerRecommendation
+    );
+    assert_eq!(
+        p60_2_classify_presentation_label("not ethanolamine"),
+        P602PresentationLabel::IncorrectNotAlternative
+    );
+    assert_eq!(
+        p60_2_classify_presentation_label("ethan-1-ol"),
+        P602PresentationLabel::OrdinaryUnmarkedName
+    );
+}
 
 #[test]
 fn p61_0_constructed_representatives_activate_prefix_only_scope() {
@@ -33,6 +91,10 @@ fn p61_0_constructed_representatives_activate_prefix_only_scope() {
         (
             "3-aminopropanoic acid",
             P610PrefixOnlyScope::SeniorClassMustBeChosenFirst,
+        ),
+        (
+            "table-5-1-prefix-group-with-senior-class",
+            P610PrefixOnlyScope::PrefixOnlyStatementDoesNotOverrideSeniorClass,
         ),
     ] {
         let (class, decisions) = p61_0_prefix_only_scope(name).unwrap();
@@ -65,6 +127,14 @@ fn p61_1_source_and_constructed_representatives_activate_methodology() {
         ),
         (
             "longest-chain-before-unsaturation",
+            P611GeneralMethodology::LongestAcyclicChainBeforeUnsaturation,
+        ),
+        (
+            "hydro-after-alphabetized-prefixes-before-parent",
+            P611GeneralMethodology::HydroDetachableButNotAlphabetized,
+        ),
+        (
+            "added-indicated-hydrogen-before-hydro",
             P611GeneralMethodology::NumberingPriorityChain,
         ),
         (
@@ -192,6 +262,7 @@ fn p62_2_5_source_examples_are_public_bidirectional() {
         "4,4'-azanediyldibenzonitrile",
         "2,2',2''-nitrilotriacetic acid",
         "N,N'-methylenediethanamine",
+        "N',N'''-methylenediacetohydrazide",
         "N1,N1'-methylenedi(ethane-1,2-diamine)",
         "N1,N1'-methylenedi(benzene-1,4-diamine)",
         "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
@@ -435,12 +506,33 @@ fn p62_6_2_source_examples_activate_indefinite_salt_adducts() {
 
 #[test]
 fn p62_6_2_source_adducts_are_public_bidirectional() {
-    for name in [
-        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)",
-        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)",
-        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
+    for (name, kind, component_counts) in [
+        (
+            "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)",
+            NameKind::Systematic,
+            vec![1, 1],
+        ),
+        (
+            "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)",
+            NameKind::Systematic,
+            vec![2, 1],
+        ),
+        (
+            "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)",
+            NameKind::Preferred,
+            vec![1, 1],
+        ),
     ] {
         let parsed_direct = parse_p62_amine(name).unwrap();
+        assert_eq!(
+            parsed_direct
+                .graph
+                .components
+                .iter()
+                .map(|component| component.count)
+                .collect::<Vec<_>>(),
+            component_counts
+        );
         let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
         assert_eq!(named_direct.name, name);
         assert!(
@@ -453,9 +545,10 @@ fn p62_6_2_source_adducts_are_public_bidirectional() {
         let parsed_public = name_to_structure(&NameInput {
             name: name.into(),
             language: NamingLanguage::English,
-            kind: Some(NameKind::Preferred),
+            kind: Some(kind),
         })
         .unwrap();
+        assert_eq!(parsed_public.kind, kind);
         assert!(
             parsed_public
                 .graph
@@ -467,7 +560,7 @@ fn p62_6_2_source_adducts_are_public_bidirectional() {
             &parsed_public.graph,
             &NamingOptions {
                 language: NamingLanguage::English,
-                kind: NameKind::Preferred,
+                kind,
             },
         )
         .unwrap();
@@ -492,9 +585,11 @@ fn p62_6_2_source_adducts_are_public_bidirectional() {
 }
 
 fn assert_p62_2_5_roundtrip(name: &str) {
-    let parsed_direct = parse_p62_amine(name).unwrap();
+    let parsed_direct =
+        parse_p62_amine(name).unwrap_or_else(|error| panic!("{name}: parse failed: {error:?}"));
     assert_eq!(parsed_direct.canonical_name, name);
-    let named_direct = name_p62_amine(&parsed_direct.graph).unwrap();
+    let named_direct = name_p62_amine(&parsed_direct.graph)
+        .unwrap_or_else(|error| panic!("{name}: naming failed: {error:?}"));
     assert_eq!(named_direct.name, name);
     assert!(
         named_direct
@@ -568,6 +663,9 @@ fn assert_p62_2_6_roundtrip(name: &str) {
 fn reversed_storage_order(mut graph: ChemicalGraphV1) -> ChemicalGraphV1 {
     graph.atoms.reverse();
     graph.bonds.reverse();
-    graph.components[0].atoms = graph.atoms.iter().map(|atom| atom.id.clone()).collect();
+    graph.components.reverse();
+    for component in &mut graph.components {
+        component.atoms.reverse();
+    }
     graph
 }

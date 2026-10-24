@@ -12,7 +12,9 @@ fn verified(rule_id: &str, section: &str) {
 
 #[test]
 fn evidence_v2_p_75_2_4() {
-    verified("en.iupac2013.p-75.2.4", "P-75.2.4");
+    let record = rule_record("en.iupac2013.p-75.2.4").unwrap();
+    assert_eq!(record.source_section, "P-75.2.4");
+    assert_eq!(record.status, RuleStatus::PartiallyImplemented);
     let topic = classify_specialized_rule_topic("P-75.2.4").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::RadicalIon);
     assert!(classify_specialized_rule_topic("P-75.2.4-invalid-boundary").is_err());
@@ -44,7 +46,13 @@ fn evidence_v2_p_75_4() {
 
 #[test]
 fn evidence_v2_p_76_1() {
-    verified("en.iupac2013.p-76.1", "P-76.1");
+    let record = rule_record("en.iupac2013.p-76.1").unwrap();
+    assert_eq!(record.source_section, "P-76");
+    assert_eq!(record.status, RuleStatus::PartiallyImplemented);
+    assert_eq!(
+        classify_specialized_rule_topic("P-76").unwrap(),
+        SpecializedRuleTopic::Radical
+    );
     let topic = classify_specialized_rule_topic("P-76.1").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::Radical);
     assert!(classify_specialized_rule_topic("P-76.1-invalid-boundary").is_err());
@@ -68,7 +76,11 @@ fn evidence_v2_p_77_1_2() {
 
 #[test]
 fn evidence_v2_p_77_1_3() {
-    verified("en.iupac2013.p-77.1.3", "P-77.1.3");
+    // Original PDF841–843: traditional hydrohalide is General; the full
+    // P77.1.3 methods/organic-acid exceptions remain incomplete.
+    let record = rule_record("en.iupac2013.p-77.1.3").unwrap();
+    assert_eq!(record.source_section, "P-77.1.3");
+    assert_eq!(record.status, RuleStatus::PartiallyImplemented);
     let topic = classify_specialized_rule_topic("P-77.1.3").unwrap();
     assert_eq!(topic, SpecializedRuleTopic::Salt);
     assert!(classify_specialized_rule_topic("P-77.1.3-invalid-boundary").is_err());

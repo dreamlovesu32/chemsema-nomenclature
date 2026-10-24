@@ -163,3 +163,10 @@ language::en::realizer     AST 到规范英文名称
 AI 可以快速实现变更，但任何新规则都必须先进入来源台账和差异测试。代码生成速度不能
 成为省略规范判断的理由。
 
+
+
+## 2026-10-24 首选回退的错误与资格语义（部分迁移）
+
+P12.1/.3/.4 下，存在可用一般名不等于已选出PIN。默认图到首选名回退中的 `select_legacy_preferred_route` 使用现有NameDesignation请求资格，不能让早到的一般名截断后续首选构造。Unresolved、ResourceLimit、Internal不是普通未匹配，不能越过后被其他成功结果掩盖；主要P22/organic尝试及最终错误选择保留这些具体原因。
+
+旧InvalidInput/Unsupported尚不能可靠表示适用域，片段Ambiguous还有临时策略；本次不据此声称全路由所有权、规范优先级或A04已完成。独立四碳二酸图及真实succinic一般名／butanedioic首选构造用于回归；错误生产器仅验证协议，不充当化学规范证据。证据见work/nomenclature-english-development/runs/20261024-route-failure-propagation。

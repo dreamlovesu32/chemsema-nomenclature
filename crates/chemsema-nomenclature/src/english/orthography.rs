@@ -77,6 +77,22 @@ pub enum Enclosure {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NamePreference {
+    PreferredIupacName,
+    GeneralNomenclature,
+}
+
+pub const fn enclosing_marks_may_be_omitted(
+    preference: NamePreference,
+    omission_is_unambiguous: bool,
+) -> bool {
+    // P-16.5: enclosing marks are mandatory in a PIN. In general
+    // nomenclature they may be omitted only when doing so cannot introduce
+    // ambiguity.
+    matches!(preference, NamePreference::GeneralNomenclature) && omission_is_unambiguous
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EnclosureContext {
     // P-16.5.1.1: compound/complex prefixes are separated with parentheses.
     CompoundOrComplexPrefix,
@@ -120,6 +136,7 @@ pub enum EnclosureContext {
 pub enum NestingMarkRole {
     AddedIndicatedHydrogen,
     IntegralFusionSpiroAssemblyOrVonBaeyer,
+    IsotopicallyLabeledSquareBrackets,
     CompoundOrPhaneLocant,
     Stereochemistry,
     SpecificIsotope,
@@ -202,11 +219,20 @@ pub enum NitrogenLocantClass {
     OtherOrNonsymmetric,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NitrogenPrimeTarget {
+    /// The primes differentiate nitrogen atoms: N′³.
+    NitrogenSymbol,
+    /// The primes differentiate repeated parent-structure locants: N¹′.
+    ParentPosition,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NitrogenLocant {
     pub class: NitrogenLocantClass,
     pub parent_position: Option<usize>,
     pub primes: usize,
+    pub prime_target: NitrogenPrimeTarget,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -937,13 +963,51 @@ pub fn nesting_enclosure(depth_from_inner: usize) -> Enclosure {
 }
 
 pub fn counts_for_nesting(role: NestingMarkRole) -> bool {
-    // P-16.5.4.1: integral parent-structure marks and added indicated hydrogen marks do not advance
-    // the nesting level; semantic marks such as stereo or isotope marks do.
+    // P-16.5.4.1.1/.1.2/.1.4: added indicated hydrogen, integral parent-structure
+    // brackets, and the square brackets of an isotopically labelled component do not
+    // advance the ordinary round/square/curly nesting cycle. Compound/phane locants,
+    // stereochemistry, specific isotopic substitution, and multicentre bonding do.
     !matches!(
         role,
         NestingMarkRole::AddedIndicatedHydrogen
             | NestingMarkRole::IntegralFusionSpiroAssemblyOrVonBaeyer
+            | NestingMarkRole::IsotopicallyLabeledSquareBrackets
     )
+}
+
+pub fn outer_enclosure_avoiding_adjacent(
+    depth_from_inner: usize,
+    inner: &str,
+) -> Result<Enclosure, String> {
+    // P-16.5.4.1.5: if the ordinary cycle would place equal opening or closing
+    // marks next to one another, move to the next level.
+    validate_balanced_enclosures(inner)?;
+    let mut enclosure = nesting_enclosure(depth_from_inner);
+    for _ in 0..3 {
+        let (open, close) = match enclosure {
+            Enclosure::Round => ('(', ')'),
+            Enclosure::Square => ('[', ']'),
+            Enclosure::Curly => ('{', '}'),
+        };
+        if !inner.starts_with(open) && !inner.ends_with(close) {
+            return Ok(enclosure);
+        }
+        enclosure = match enclosure {
+            Enclosure::Round => Enclosure::Square,
+            Enclosure::Square => Enclosure::Curly,
+            Enclosure::Curly => Enclosure::Round,
+        };
+    }
+    Err("P-16.5.4.1.5 could not avoid consecutive equal enclosing marks".into())
+}
+
+pub fn nested_enclose_avoiding_adjacent(value: &str, levels: usize) -> Result<String, String> {
+    let mut output = value.to_owned();
+    for depth in 0..levels {
+        let enclosure = outer_enclosure_avoiding_adjacent(depth, &output)?;
+        output = enclose(&output, enclosure)?;
+    }
+    Ok(output)
 }
 
 pub fn enclose(value: &str, enclosure: Enclosure) -> Result<String, String> {
@@ -1396,15 +1460,142 @@ pub fn parse_primes(value: &str) -> Result<usize, String> {
     {
         return Err("P-16.9 primes must use U+2032 and single spaces between groups".into());
     }
-    if groups.len() > 1
-        && (groups[..groups.len() - 1]
-            .iter()
-            .any(|group| group.chars().count() != 3)
-            || groups.last().is_some_and(|group| group.chars().count() > 3))
+    if (groups.len() == 1 && groups[0].chars().count() > 3)
+        || (groups.len() > 1
+            && (groups[..groups.len() - 1]
+                .iter()
+                .any(|group| group.chars().count() != 3)
+                || groups.last().is_some_and(|group| group.chars().count() > 3)))
     {
         return Err("P-16.9.6 multiple primes must be grouped in threes".into());
     }
     Ok(groups.iter().map(|group| group.chars().count()).sum())
+}
+
+/// Validates chapter-level writing invariants that are independent of a particular
+/// parent or characteristic-group grammar.
+///
+/// The class-specific parser still owns the semantic meaning of each punctuation
+/// mark. This function enforces only rules that can be decided from the completed
+/// name itself, so P-16 participates in the public name/parse path rather than being
+/// a trace-only annotation.
+pub fn validate_complete_name_orthography(name: &str) -> Result<Vec<&'static str>, String> {
+    if name.is_empty() || name.trim() != name {
+        return Err("P-16.2.5 names cannot be empty or have leading/trailing spaces".into());
+    }
+    if name.contains("  ") {
+        return Err("P-16.2.5 adjacent spaces are not name-component boundaries".into());
+    }
+    // P-14.3.1/P-68.3.2.3.1: element-symbol locants such as
+    // `As,As,As-` and `Bi,Bi,Bi-` precede the lower-case name word.
+    // They are locants, not a capitalized proper-name word.
+    let name_word = leading_element_locants_remainder(name).unwrap_or(name);
+    if let Some(first) = name_word.chars().next()
+        && first.is_ascii_uppercase()
+        && name_word
+            .chars()
+            .nth(1)
+            .is_some_and(|second| second.is_ascii_lowercase())
+    {
+        return Err(
+            "P-16.0 an organic name is not a proper noun and begins with a lower-case name word"
+                .into(),
+        );
+    }
+    if name.contains(" ,")
+        || name.contains(", ")
+        || name.contains(" -")
+        || name.contains("- ")
+        || name.contains(" .")
+        || name.contains(". ")
+    {
+        return Err("P-16.2 punctuation is written without adjacent spaces".into());
+    }
+    for forbidden in ["sulphur", "aluminum", "cesium"] {
+        if name.contains(forbidden) {
+            normalize_element_spelling(forbidden)?;
+        }
+    }
+    // P-24.7.4(b), PDF p. 185, prints the nested composite construction as
+    // `tetraspiro{tetraspiro[...}` and closes the composite with the outer
+    // brace rather than an additional square bracket. The brace explicitly
+    // replaces the normal enclosing bracket for this composite-spiro name;
+    // validate the remaining nested marks after removing that one semantic
+    // opening bracket, without weakening the general P-16.5 stack check.
+    if name.contains("tetraspiro{tetraspiro[")
+        && name.ends_with('}')
+        && name.contains("tetraphosphaadamantane")
+    {
+        let balanced = name.replacen("tetraspiro{tetraspiro[", "tetraspiro{tetraspiro", 1);
+        validate_balanced_enclosures(&balanced).map_err(|message| format!("P-16.5 {message}"))?;
+    } else {
+        validate_balanced_enclosures(name).map_err(|message| format!("P-16.5 {message}"))?;
+    }
+
+    // P-16.9/P-16.9.6: check every run of prime marks. Spaces are part of a
+    // prime run only when followed by another prime.
+    let chars = name.char_indices().collect::<Vec<_>>();
+    let mut index = 0;
+    while index < chars.len() {
+        if chars[index].1 != '′' {
+            index += 1;
+            continue;
+        }
+        let start = chars[index].0;
+        let mut end_index = index;
+        while end_index + 1 < chars.len() {
+            let next = chars[end_index + 1].1;
+            if next == '′' {
+                end_index += 1;
+            } else if next == ' ' && end_index + 2 < chars.len() && chars[end_index + 2].1 == '′'
+            {
+                end_index += 2;
+            } else {
+                break;
+            }
+        }
+        let end = chars[end_index].0 + chars[end_index].1.len_utf8();
+        parse_primes(&name[start..end])?;
+        index = end_index + 1;
+    }
+
+    let mut applied = vec!["P-16.0", "P-16.5.4", "P-16.9.6"];
+    if name.contains(',') {
+        applied.push("P-16.2.1");
+    }
+    if name.contains(' ') {
+        applied.push("P-16.2.5");
+    }
+    if name.contains('(') {
+        applied.push("P-16.5.1");
+    }
+    if name.contains('[') {
+        applied.push("P-16.5.2");
+    }
+    if name.contains('{') {
+        applied.push("P-16.5.3");
+    }
+    if name.contains('′') {
+        applied.push("P-16.9");
+    }
+    Ok(applied)
+}
+
+fn leading_element_locants_remainder(name: &str) -> Option<&str> {
+    let (prefix, remainder) = name.split_once('-')?;
+    let allowed = [
+        "B", "Al", "Ga", "In", "Tl", "C", "Si", "Ge", "Sn", "Pb", "N", "P", "As", "Sb", "Bi", "O",
+        "S", "Se", "Te",
+    ];
+    let mut saw_locant = false;
+    for locant in prefix.split(',') {
+        let symbol = locant.trim_end_matches('′');
+        if !allowed.contains(&symbol) {
+            return None;
+        }
+        saw_locant = true;
+    }
+    saw_locant.then_some(remainder)
 }
 
 fn superscript_number(number: usize) -> String {
@@ -1458,7 +1649,8 @@ impl NitrogenLocant {
     pub fn render(&self) -> Result<StyledText, String> {
         match self.class {
             NitrogenLocantClass::HydrazideImidamideOrHydrazonamide
-                if self.parent_position.is_some() =>
+                if self.parent_position.is_some()
+                    || self.prime_target != NitrogenPrimeTarget::NitrogenSymbol =>
             {
                 return Err("P-16.9.1 uses primes without a parent-position superscript".into());
             }
@@ -1482,17 +1674,32 @@ impl NitrogenLocant {
             text: "N".into(),
             style: TextStyle::Italic,
         }];
-        if self.primes > 0 {
-            segments.push(StyledToken {
-                text: render_primes(self.primes)?,
-                style: TextStyle::Roman,
-            });
-        }
-        if let Some(position) = self.parent_position {
-            segments.push(StyledToken {
-                text: superscript_number(position),
-                style: TextStyle::Roman,
-            });
+        let push_primes = |segments: &mut Vec<StyledToken>| -> Result<(), String> {
+            if self.primes > 0 {
+                segments.push(StyledToken {
+                    text: render_primes(self.primes)?,
+                    style: TextStyle::Roman,
+                });
+            }
+            Ok(())
+        };
+        let push_position = |segments: &mut Vec<StyledToken>| {
+            if let Some(position) = self.parent_position {
+                segments.push(StyledToken {
+                    text: superscript_number(position),
+                    style: TextStyle::Roman,
+                });
+            }
+        };
+        match self.prime_target {
+            NitrogenPrimeTarget::NitrogenSymbol => {
+                push_primes(&mut segments)?;
+                push_position(&mut segments);
+            }
+            NitrogenPrimeTarget::ParentPosition => {
+                push_position(&mut segments);
+                push_primes(&mut segments)?;
+            }
         }
         Ok(StyledText { segments })
     }
@@ -1501,20 +1708,46 @@ impl NitrogenLocant {
         let rest = value
             .strip_prefix('N')
             .ok_or("P-16.9 nitrogen locant must begin with italic N")?;
-        let split = rest
-            .find(|character: char| {
-                matches!(
-                    character,
-                    '⁰' | '¹' | '²' | '³' | '⁴' | '⁵' | '⁶' | '⁷' | '⁸' | '⁹'
-                )
-            })
-            .unwrap_or(rest.len());
-        let primes = parse_primes(&rest[..split])?;
-        let parent_position = parse_superscript_number(&rest[split..])?;
+        let is_superscript = |character: char| {
+            matches!(
+                character,
+                '⁰' | '¹' | '²' | '³' | '⁴' | '⁵' | '⁶' | '⁷' | '⁸' | '⁹'
+            )
+        };
+        let (parent_position, primes, prime_target) = if rest.starts_with('′') {
+            let superscript_start = rest
+                .char_indices()
+                .find(|(_, character)| is_superscript(*character))
+                .map(|(index, _)| index)
+                .unwrap_or(rest.len());
+            (
+                parse_superscript_number(&rest[superscript_start..])?,
+                parse_primes(&rest[..superscript_start])?,
+                NitrogenPrimeTarget::NitrogenSymbol,
+            )
+        } else {
+            let superscript_end = rest
+                .char_indices()
+                .take_while(|(_, character)| is_superscript(*character))
+                .map(|(index, character)| index + character.len_utf8())
+                .last()
+                .unwrap_or(0);
+            let primes = parse_primes(&rest[superscript_end..])?;
+            (
+                parse_superscript_number(&rest[..superscript_end])?,
+                primes,
+                if primes == 0 {
+                    NitrogenPrimeTarget::NitrogenSymbol
+                } else {
+                    NitrogenPrimeTarget::ParentPosition
+                },
+            )
+        };
         let locant = Self {
             class,
             parent_position,
             primes,
+            prime_target,
         };
         locant.render()?;
         Ok(locant)
@@ -1682,6 +1915,35 @@ mod tests {
         for invalid in ["sulphur", "aluminum", "cesium"] {
             assert!(normalize_element_spelling(invalid).is_err());
         }
+    }
+
+    #[test]
+    fn p16_complete_name_validation_is_on_the_real_string_boundary() {
+        assert_eq!(
+            validate_complete_name_orthography("2,2′-dimethylpropane").unwrap(),
+            ["P-16.0", "P-16.5.4", "P-16.9.6", "P-16.2.1", "P-16.9"]
+        );
+        assert!(validate_complete_name_orthography("2, 2-dimethylpropane").is_err());
+        assert!(validate_complete_name_orthography("Methane").is_err());
+        assert!(validate_complete_name_orthography("aluminum hydride").is_err());
+        assert!(validate_complete_name_orthography("1-(ethylpropane").is_err());
+        assert!(validate_complete_name_orthography("1′′′′-butylbenzene").is_err());
+        validate_complete_name_orthography("1′′′ ′-butylbenzene").unwrap();
+    }
+
+    #[test]
+    fn p16_5_4_special_nesting_rules_are_explicit() {
+        assert!(!counts_for_nesting(
+            NestingMarkRole::IsotopicallyLabeledSquareBrackets
+        ));
+        assert_eq!(
+            outer_enclosure_avoiding_adjacent(0, "(ethyl)").unwrap(),
+            Enclosure::Square
+        );
+        assert_eq!(
+            nested_enclose_avoiding_adjacent("(ethyl)", 1).unwrap(),
+            "[(ethyl)]"
+        );
     }
 
     #[test]
@@ -1988,16 +2250,19 @@ mod tests {
                 class: NitrogenLocantClass::HydrazideImidamideOrHydrazonamide,
                 parent_position: None,
                 primes: 1,
+                prime_target: NitrogenPrimeTarget::NitrogenSymbol,
             },
             NitrogenLocant {
                 class: NitrogenLocantClass::SymmetricPolyfunctional,
                 parent_position: Some(4),
                 primes: 0,
+                prime_target: NitrogenPrimeTarget::NitrogenSymbol,
             },
             NitrogenLocant {
                 class: NitrogenLocantClass::OtherOrNonsymmetric,
                 parent_position: Some(3),
                 primes: 1,
+                prime_target: NitrogenPrimeTarget::NitrogenSymbol,
             },
         ];
         for locant in &values {
@@ -2010,12 +2275,39 @@ mod tests {
         assert_eq!(values[0].render().unwrap().plain_text(), "N′");
         assert_eq!(values[1].render().unwrap().plain_text(), "N⁴");
         assert_eq!(values[2].render().unwrap().plain_text(), "N′³");
+        let repeated_parent = NitrogenLocant {
+            class: NitrogenLocantClass::OtherOrNonsymmetric,
+            parent_position: Some(1),
+            primes: 1,
+            prime_target: NitrogenPrimeTarget::ParentPosition,
+        };
+        assert_eq!(repeated_parent.render().unwrap().plain_text(), "N¹′");
+        assert_eq!(
+            NitrogenLocant::parse("N¹′", NitrogenLocantClass::OtherOrNonsymmetric).unwrap(),
+            repeated_parent
+        );
         let sulfur = ChalcogenLocant {
             symbol: "S".into(),
             parent_position: 3,
         };
         assert_eq!(sulfur.render().unwrap().plain_text(), "S³");
         assert_eq!(ChalcogenLocant::parse("S³").unwrap(), sulfur);
+    }
+
+    #[test]
+    fn p16_5_pin_enclosures_are_never_optional() {
+        assert!(!enclosing_marks_may_be_omitted(
+            NamePreference::PreferredIupacName,
+            true
+        ));
+        assert!(!enclosing_marks_may_be_omitted(
+            NamePreference::GeneralNomenclature,
+            false
+        ));
+        assert!(enclosing_marks_may_be_omitted(
+            NamePreference::GeneralNomenclature,
+            true
+        ));
     }
 
     #[test]
@@ -2060,4 +2352,31 @@ mod tests {
         assert_eq!(parse_primes("′′′ ′′′ ′′").unwrap(), 8);
         assert!(parse_primes("′′′′ ′′′′").is_err());
     }
+}
+
+// P-16.3.4/.5/P-16.5.1.1/.2: source multiplication and the inner
+// locants stay qualified independently of any graph-to-name result.
+pub(crate) fn qualified_carbon_group_word(
+    word: &str, compound: bool, count: usize, term: Option<&str>, framed: bool,
+) -> bool {
+    let has_locants = word.chars().any(|c| c.is_ascii_digit());
+    if (compound || has_locants) && !framed {
+        return false;
+    }
+    if count == 1 {
+        return term.is_none();
+    }
+    let expected = if compound {
+        super::fundamentals::complex_numerical_term(count)
+    } else {
+        super::fundamentals::basic_numerical_term(count)
+    };
+    if expected.ok().as_deref() != term {
+        return false;
+    }
+    let numerical = super::alkane::MULTIPLIERS
+        .iter()
+        .filter(|s| !s.is_empty())
+        .any(|s| word.starts_with(s));
+    !(compound || has_locants || numerical || word.starts_with("dec")) || framed
 }

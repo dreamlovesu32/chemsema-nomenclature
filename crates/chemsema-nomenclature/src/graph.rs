@@ -32,6 +32,7 @@ pub enum RadicalState {
     Singlet,
     Doublet,
     Triplet,
+    Quartet,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -216,8 +217,48 @@ pub struct GraphAssumptionV1 {
     pub detail: Option<String>,
 }
 
+/// P-29.2/P-56.4: reserved GraphV1 extension code for open attachment
+/// valences. GraphV1 predates a first-class `free_valences` field, so this
+/// typed payload is stored in the existing extension/assumption list without
+/// changing the serialized schema or breaking struct literals. The explicit
+/// bond order is structural: two `Single` sites on one atom are `diyl`,
+/// whereas one `Double` site is `ylidene`.
+pub const FREE_VALENCE_TOPOLOGY_V1_CODE: &str = "chemsema.free-valence-topology.v1";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum FreeValenceOrderV1 {
+    Single,
+    Double,
+    Triple,
+}
+
+impl FreeValenceOrderV1 {
+    pub fn bond_order(self) -> u8 {
+        match self {
+            Self::Single => 1,
+            Self::Double => 2,
+            Self::Triple => 3,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FreeValenceSiteV1 {
+    pub atom: String,
+    pub order: FreeValenceOrderV1,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FreeValenceTopologyV1 {
+    pub sites: Vec<FreeValenceSiteV1>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct IndexedGraph {
+    pub source: ChemicalGraphV1,
     pub atoms: Vec<AtomV1>,
     pub adjacency: Vec<Vec<usize>>,
     bond_kinds: HashMap<(usize, usize), BondKind>,
@@ -426,11 +467,13 @@ impl IndexedGraph {
                 }
             }
         }
+        graph.free_valence_topology_with_atoms(&by_id)?;
 
         for neighbors in &mut adjacency {
             neighbors.sort_unstable();
         }
         Ok(Self {
+            source: graph.clone(),
             atoms: graph.atoms.clone(),
             adjacency,
             bond_kinds,
@@ -544,6 +587,82 @@ fn validate_atom_list(
 }
 
 impl ChemicalGraphV1 {
+    fn free_valence_topology_with_atoms(
+        &self,
+        atoms_by_id: &HashMap<&str, usize>,
+    ) -> Result<FreeValenceTopologyV1, String> {
+        let mut entries = self
+            .assumptions
+            .iter()
+            .filter(|entry| entry.code == FREE_VALENCE_TOPOLOGY_V1_CODE);
+        let Some(entry) = entries.next() else {
+            return Ok(FreeValenceTopologyV1::default());
+        };
+        if entries.next().is_some() {
+            return Err("GraphV1 contains more than one free-valence topology payload".into());
+        }
+        let detail = entry
+            .detail
+            .as_deref()
+            .ok_or_else(|| "GraphV1 free-valence topology has no payload".to_string())?;
+        let topology: FreeValenceTopologyV1 = serde_json::from_str(detail)
+            .map_err(|error| format!("invalid GraphV1 free-valence topology: {error}"))?;
+        if topology.sites.is_empty() {
+            return Err("GraphV1 free-valence topology must contain at least one site".into());
+        }
+        if topology
+            .sites
+            .iter()
+            .any(|site| !atoms_by_id.contains_key(site.atom.as_str()))
+        {
+            return Err("GraphV1 free-valence topology references a missing atom".into());
+        }
+        Ok(topology)
+    }
+
+    /// Decode the typed open-valence topology carried by GraphV1.
+    pub fn free_valence_topology(&self) -> Result<FreeValenceTopologyV1, String> {
+        let atoms_by_id = self
+            .atoms
+            .iter()
+            .enumerate()
+            .map(|(index, atom)| (atom.id.as_str(), index))
+            .collect();
+        self.free_valence_topology_with_atoms(&atoms_by_id)
+    }
+
+    /// Replace the typed open-valence topology while preserving unrelated
+    /// GraphV1 assumptions/extensions.
+    pub fn set_free_valence_topology(
+        &mut self,
+        topology: FreeValenceTopologyV1,
+    ) -> Result<(), String> {
+        self.assumptions
+            .retain(|entry| entry.code != FREE_VALENCE_TOPOLOGY_V1_CODE);
+        if topology.sites.is_empty() {
+            return Ok(());
+        }
+        let atoms_by_id = self
+            .atoms
+            .iter()
+            .map(|atom| atom.id.as_str())
+            .collect::<HashSet<_>>();
+        if topology
+            .sites
+            .iter()
+            .any(|site| !atoms_by_id.contains(site.atom.as_str()))
+        {
+            return Err("GraphV1 free-valence topology references a missing atom".into());
+        }
+        let detail = serde_json::to_string(&topology)
+            .map_err(|error| format!("cannot serialize GraphV1 free-valence topology: {error}"))?;
+        self.assumptions.push(GraphAssumptionV1 {
+            code: FREE_VALENCE_TOPOLOGY_V1_CODE.into(),
+            detail: Some(detail),
+        });
+        Ok(())
+    }
+
     pub(crate) fn validate_without_connectivity(&self) -> Result<(), String> {
         let _ = IndexedGraph::from_chemical_graph(self)?;
         Ok(())
@@ -561,6 +680,13 @@ impl ChemicalGraphV1 {
     /// Exact attributed-graph isomorphism. Atom ids, array order, bond ids, and component ids are
     /// intentionally ignored; chemical attributes and bond kinds are preserved.
     pub fn is_isomorphic_to(&self, other: &Self) -> Result<bool, String> {
+        // Source-backed naming routes frequently compare a graph with the
+        // exact graph object reconstructed by the inverse parser. Avoid the
+        // combinatorial search in that common case; the general ID-agnostic
+        // isomorphism path below remains authoritative for reordered graphs.
+        if self == other {
+            return Ok(true);
+        }
         let left = IndexedGraph::from_chemical_graph(self)?;
         let right = IndexedGraph::from_chemical_graph(other)?;
         if left.atoms.len() != right.atoms.len() || self.bonds.len() != other.bonds.len() {
@@ -577,6 +703,31 @@ impl ChemicalGraphV1 {
         }
         let left_components = component_signatures(self);
         let right_components = component_signatures(other);
+        let left_free_valences = self.free_valence_topology()?;
+        let right_free_valences = other.free_valence_topology()?;
+
+        fn free_valence_signatures<'a>(
+            graph: &'a ChemicalGraphV1,
+            topology: &FreeValenceTopologyV1,
+        ) -> HashMap<&'a str, Vec<FreeValenceOrderV1>> {
+            let mut output = graph
+                .atoms
+                .iter()
+                .map(|atom| (atom.id.as_str(), Vec::new()))
+                .collect::<HashMap<_, _>>();
+            for site in &topology.sites {
+                output
+                    .get_mut(site.atom.as_str())
+                    .expect("validated free-valence atom")
+                    .push(site.order);
+            }
+            for orders in output.values_mut() {
+                orders.sort_unstable();
+            }
+            output
+        }
+        let left_free_valences = free_valence_signatures(self, &left_free_valences);
+        let right_free_valences = free_valence_signatures(other, &right_free_valences);
 
         fn same_atom(left: &AtomV1, right: &AtomV1) -> bool {
             left.atomic_number == right.atomic_number
@@ -615,6 +766,8 @@ impl ChemicalGraphV1 {
                     same_atom(&left.atoms[left_node], &right.atoms[*right_node])
                         && left_components[left.atoms[left_node].id.as_str()]
                             == right_components[right.atoms[*right_node].id.as_str()]
+                        && left_free_valences[left.atoms[left_node].id.as_str()]
+                            == right_free_valences[right.atoms[*right_node].id.as_str()]
                         && signature == incident_signature(*right_node, &right)
                 })
                 .collect();
@@ -623,8 +776,34 @@ impl ChemicalGraphV1 {
             }
             candidates.push(matches);
         }
-        let mut order: Vec<usize> = (0..left.atoms.len()).collect();
-        order.sort_by_key(|node| candidates[*node].len());
+        // A plain "fewest candidates first" order is catastrophically slow for
+        // highly symmetric molecular cages: after choosing one atom it can keep
+        // selecting unrelated atoms, so adjacency cannot prune the permutation
+        // search.  Grow the order from the already selected frontier instead.
+        // This is still exact (it only changes search order), but every new atom
+        // in a connected component is constrained by as many mapped bonds as
+        // possible.  P-27 fullerene cages are the motivating real-world case.
+        let mut order = Vec::with_capacity(left.atoms.len());
+        let mut selected = vec![false; left.atoms.len()];
+        while order.len() < left.atoms.len() {
+            let next = (0..left.atoms.len())
+                .filter(|node| !selected[*node])
+                .min_by_key(|node| {
+                    let selected_neighbors = left.adjacency[*node]
+                        .iter()
+                        .filter(|neighbor| selected[**neighbor])
+                        .count();
+                    (
+                        std::cmp::Reverse(selected_neighbors),
+                        candidates[*node].len(),
+                        std::cmp::Reverse(left.adjacency[*node].len()),
+                        *node,
+                    )
+                })
+                .expect("unselected graph node must exist");
+            selected[next] = true;
+            order.push(next);
+        }
         let mut mapping = vec![None; left.atoms.len()];
         let mut used = vec![false; right.atoms.len()];
 

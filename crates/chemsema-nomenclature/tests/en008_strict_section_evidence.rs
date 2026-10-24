@@ -28,6 +28,14 @@ fn assert_verified(section: &str) {
     }));
 }
 
+fn assert_partial(section: &str) {
+    assert!(ENGLISH_HYDROCARBON_RULES.iter().any(|rule| {
+        rule.source_section == section
+            && rule.direction == RuleDirection::Both
+            && rule.status == RuleStatus::PartiallyImplemented
+    }));
+}
+
 fn assert_public_graph_invariants() {
     let graph = parse_smiles("CCCCCC").unwrap();
     let options = NamingOptions {
@@ -60,20 +68,19 @@ fn assert_public_graph_invariants() {
 #[test]
 fn evidence_v2_p_16_0() {
     // Blue Book 2013 V3 PDF page 118, P-16.0.
-    assert_verified("P-16.0");
+    assert_partial("P-16.0");
     assert_eq!(render_name_initial("ethane", false).unwrap(), "ethane");
     assert_eq!(render_name_initial("ethane", true).unwrap(), "Ethane");
     assert_eq!(parse_name_initial("Ethane", true).unwrap(), "ethane");
     assert_eq!(parse_name_initial("ethane", false).unwrap(), "ethane");
     assert!(parse_name_initial("Ethane", false).is_err());
     assert!(render_name_initial("", false).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_1() {
     // Blue Book 2013 V3 PDF page 118, P-16.1.
-    assert_verified("P-16.1");
+    assert_partial("P-16.1");
     let names = iupac_element_names().collect::<Vec<_>>();
     assert_eq!(names.len(), 118);
     for spelling in &names {
@@ -88,13 +95,12 @@ fn evidence_v2_p_16_1() {
     assert_eq!(names.first(), Some(&"hydrogen"));
     assert_eq!(names.last(), Some(&"oganesson"));
     assert!(parse_iupac_element_name("oxygun").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_2_1() {
     // Blue Book 2013 V3 PDF page 118, P-16.2.1, including both fusion-letter cases.
-    assert_verified("P-16.2.1");
+    assert_partial("P-16.2.1");
     assert_eq!(comma_separated(&[1, 2, 4]).unwrap(), "1,2,4");
     assert_eq!(parse_comma_separated("1,2,4").unwrap(), ["1", "2", "4"]);
     assert_eq!(fusion_letter_sequence(&['c', 'g'], true).unwrap(), "c,g");
@@ -109,7 +115,6 @@ fn evidence_v2_p_16_2_1() {
     );
     assert!(parse_comma_separated("1,,2").is_err());
     assert!(parse_fusion_letter_sequence("d,e", false).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
@@ -122,13 +127,12 @@ fn evidence_v2_p_16_2_2() {
     }
     assert!(full_stop_separated(&[3]).is_err());
     assert!(parse_full_stop_separated("03.2.1").is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_2_3() {
     // Blue Book 2013 V3 PDF pages 118-119, P-16.2.3.
-    assert_verified("P-16.2.3");
+    assert_partial("P-16.2.3");
     let groups = vec![
         vec!["1,2".into(), "2,3".into()],
         vec!["4".into(), "5".into()],
@@ -138,13 +142,12 @@ fn evidence_v2_p_16_2_3() {
     assert_eq!(parse_related_locant_sets(&rendered).unwrap(), groups);
     assert!(parse_related_locant_sets("1::2").is_err());
     assert!(related_locant_sets(&[]).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_2_4() {
     // Blue Book 2013 V3 PDF page 119, P-16.2.4, plus the 2024 N² correction.
-    assert_verified("P-16.2.4");
+    assert_partial("P-16.2.4");
     let locanted = locanted_fragment("N²", "trimethylethane-1,2-diamine").unwrap();
     assert_eq!(locanted, "N²-trimethylethane-1,2-diamine");
     assert_eq!(parse_locanted_fragment(&locanted).unwrap().0, "N²");
@@ -199,13 +202,12 @@ fn evidence_v2_p_16_2_4() {
             .component,
         "4-chlorophenyl"
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_2_5() {
     // Blue Book 2013 V3 PDF pages 119-120, P-16.2.5.
-    assert_verified("P-16.2.5");
+    assert_partial("P-16.2.5");
     for (context, components) in [
         (SpaceContext::AcidOrSalt, &["acetic", "acid"][..]),
         (SpaceContext::FunctionalClass, &["ethyl", "acetate"][..]),
@@ -227,13 +229,12 @@ fn evidence_v2_p_16_2_5() {
     );
     assert!(parse_spaced_components(SpaceContext::AcidOrSalt, "acetic  acid").is_err());
     assert!(spaced_components(SpaceContext::SubstitutiveName, &["ethyl", "benzene"]).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_3_1() {
     // Blue Book 2013 V3 PDF page 120, P-16.3.1.
-    assert_verified("P-16.3.1");
+    assert_partial("P-16.3.1");
     let kind = MultipliedComponent::FunctionalOrCumulativeSuffix;
     let value = multiply_component(2, "ol", kind).unwrap();
     assert_eq!(value, "diol");
@@ -241,13 +242,12 @@ fn evidence_v2_p_16_3_1() {
     assert_eq!((parsed.count, parsed.component.as_str()), (2, "ol"));
     assert!(multiply_component(1, "ol", kind).is_err());
     assert!(multiply_component(2, "", kind).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_3_2() {
     // Blue Book 2013 V3 PDF page 120, P-16.3.2.
-    assert_verified("P-16.3.2");
+    assert_partial("P-16.3.2");
     let cases = [
         (
             MultipliedComponent::SimpleSubstituent { has_locants: false },
@@ -275,13 +275,12 @@ fn evidence_v2_p_16_3_2() {
         parse_multiplied_component("dimethyl", MultipliedComponent::CompoundOrComplexPrefix)
             .is_err()
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_3_3() {
     // Blue Book 2013 V3 PDF pages 120-121, P-16.3.3.
-    assert_verified("P-16.3.3");
+    assert_partial("P-16.3.3");
     let kinds = [
         MultipliedComponent::FunctionalOrCumulativeSuffix,
         MultipliedComponent::SimpleSubstituent { has_locants: false },
@@ -299,13 +298,12 @@ fn evidence_v2_p_16_3_3() {
             .unwrap()
             .ends_with("oxa")
     );
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_3_4() {
     // Blue Book 2013 V3 PDF pages 121-122, P-16.3.4.
-    assert_verified("P-16.3.4");
+    assert_partial("P-16.3.4");
     let kinds = [
         MultipliedComponent::SimpleSubstituent { has_locants: true },
         MultipliedComponent::SimpleBeginningWithMultiplicativePrefix,
@@ -323,13 +321,12 @@ fn evidence_v2_p_16_3_4() {
         );
     }
     assert!(parse_multiplied_component("dipropan-2-yl", kinds[0]).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_3_5() {
     // Blue Book 2013 V3 PDF pages 122-123, P-16.3.5.
-    assert_verified("P-16.3.5");
+    assert_partial("P-16.3.5");
     let kinds = [
         MultipliedComponent::CompoundOrComplexPrefix,
         MultipliedComponent::ThioicOrDithioicSuffix,
@@ -344,13 +341,12 @@ fn evidence_v2_p_16_3_5() {
         assert_eq!(parse_multiplied_component(&value, kind).unwrap().count, 2);
     }
     assert!(parse_multiplied_component("di(2-chloropropan-2-yl)", kinds[0]).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_3_6() {
     // Blue Book 2013 V3 PDF pages 123-124, P-16.3.6.
-    assert_verified("P-16.3.6");
+    assert_partial("P-16.3.6");
     let kinds = [
         MultipliedComponent::AmbiguousMononuclearGroup,
         MultipliedComponent::RetainedDivalentGroup,
@@ -365,13 +361,12 @@ fn evidence_v2_p_16_3_6() {
         assert_eq!(parse_multiplied_component(&value, kind).unwrap().count, 3);
     }
     assert!(parse_multiplied_component("trisulfanyl", kinds[0]).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_4_1() {
     // Blue Book 2013 V3 PDF page 124, P-16.4.1.
-    assert_verified("P-16.4.1");
+    assert_partial("P-16.4.1");
     for count in 2..=9999 {
         let term = render_ring_assembly_prefix(count).unwrap();
         assert_eq!(parse_ring_assembly_prefix(&term).unwrap(), count);
@@ -379,36 +374,33 @@ fn evidence_v2_p_16_4_1() {
     assert_eq!(render_ring_assembly_prefix(2).unwrap(), "bi");
     assert_eq!(render_ring_assembly_prefix(11).unwrap(), "undeci");
     assert!(render_ring_assembly_prefix(1).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_4_2() {
     // Blue Book 2013 V3 PDF page 125, P-16.4.2.
-    assert_verified("P-16.4.2");
+    assert_partial("P-16.4.2");
     assert_eq!(mono_prefix(false), None);
     assert_eq!(mono_prefix(true), Some("mono"));
     parse_mono_prefix(None, false).unwrap();
     parse_mono_prefix(Some("mono"), true).unwrap();
     assert!(parse_mono_prefix(Some("mono"), false).is_err());
     assert!(validate_numerical_term("monokis", true).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_4_3() {
     // Blue Book 2013 V3 PDF page 125, P-16.4.3.
-    assert_verified("P-16.4.3");
+    assert_partial("P-16.4.3");
     validate_numerical_term("sesqui", false).unwrap();
     assert!(validate_numerical_term("sesqui", true).is_err());
     validate_numerical_term("di", true).unwrap();
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_5_1() {
     // Blue Book 2013 V3 PDF pages 125-128, P-16.5.1.
-    assert_verified("P-16.5.1");
+    assert_partial("P-16.5.1");
     let contexts = [
         EnclosureContext::CompoundOrComplexPrefix,
         EnclosureContext::MultipliedByBisTris,
@@ -429,13 +421,13 @@ fn evidence_v2_p_16_5_1() {
         );
     }
     assert!(parse_enclosed("[naphthalen-2-yl]", Enclosure::Round).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_5_2() {
-    // Blue Book 2013 V3 PDF pages 129-130, P-16.5.2, all six square-bracket domains.
-    assert_verified("P-16.5.2");
+    // Blue Book 2013 V3 PDF page 129, P-16.5.2.1 and the opening of P-16.5.2.2.
+    // These helpers only map a caller-selected semantic domain to square brackets.
+    assert_partial("P-16.5.2");
     let contexts = [
         EnclosureContext::FusionBridgeSpiroOrRingAssembly,
         EnclosureContext::ComponentStructuralLocants,
@@ -457,7 +449,7 @@ fn evidence_v2_p_16_5_2() {
 #[test]
 fn evidence_v2_p_16_5_3() {
     // Blue Book 2013 V3 PDF page 130, P-16.5.3.
-    assert_verified("P-16.5.3");
+    assert_partial("P-16.5.3");
     let context = EnclosureContext::PrefixContainingSquareAndRound;
     assert_eq!(enclosure_for(context), Enclosure::Curly);
     let value = enclose("2-[(2-aminoethoxy)ethoxy]ethoxy", Enclosure::Curly).unwrap();
@@ -466,13 +458,12 @@ fn evidence_v2_p_16_5_3() {
         "2-[(2-aminoethoxy)ethoxy]ethoxy"
     );
     assert!(parse_enclosed("[2-(aminoethoxy)]", Enclosure::Curly).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_5_4() {
-    // Blue Book 2013 V3 PDF pages 130-132, P-16.5.4, plus corrected Stage 1 (2025).
-    assert_verified("P-16.5.4");
+    // Blue Book 2013 V3 PDF page 130, P-16.5.4 opening and Fig. 1.3.
+    assert_partial("P-16.5.4");
     for levels in 0..=9 {
         let value = nested_enclose("x", levels).unwrap();
         assert_eq!(parse_nested_enclose(&value, levels).unwrap(), "x");
@@ -500,13 +491,12 @@ fn evidence_v2_p_16_5_4() {
         "2-{[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino}propanoyl"
     );
     assert!(parse_nested_enclose("([x])", 2).is_err());
-    assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_16_6_1() {
     // Blue Book 2013 V3 PDF page 132, P-16.6.1.
-    assert_verified("P-16.6.1");
+    assert_partial("P-16.6.1");
     for letter in ['a', 'b', 'c', 'z'] {
         let token = fusion_site_letter(letter).unwrap();
         assert_eq!(token.style, TextStyle::Italic);
@@ -528,5 +518,4 @@ fn evidence_v2_p_16_6_1() {
         .is_err()
     );
     assert!(fusion_site_letter('B').is_err());
-    assert_public_graph_invariants();
 }

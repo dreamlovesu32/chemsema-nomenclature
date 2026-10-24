@@ -1,0 +1,345 @@
+use chemsema_nomenclature::graph::*;
+use chemsema_nomenclature::*;
+#[path = "support/acyl_n_targets.rs"]
+mod acyl_targets;
+
+fn target(c: usize, ring: bool, extra: &[(usize, u8)], molecular: bool) -> ChemicalGraphV1 {
+    let mut g = acyl_targets::target(c, ring, extra);
+    let n = if ring { 7 } else { c };
+    let nitrogen = format!("a{}", n + 1);
+    g.atoms.retain(|a| a.id != nitrogen);
+    g.bonds.retain(|b| !b.atoms.contains(&nitrogen));
+    g.components[0].atoms.retain(|a| a != &nitrogen);
+    g.atoms.iter_mut().find(|a| a.id == "a0").unwrap().radical = if molecular {
+        RadicalState::Doublet
+    } else {
+        RadicalState::None
+    };
+    if !molecular {
+        g.set_free_valence_topology(FreeValenceTopologyV1 {
+            sites: vec![FreeValenceSiteV1 {
+                atom: "a0".into(),
+                order: FreeValenceOrderV1::Single,
+            }],
+        })
+        .unwrap();
+    }
+    g.validate().unwrap();
+    g
+}
+fn input(s: &str, k: Option<NameKind>) -> NameInput {
+    NameInput {
+        name: s.into(),
+        language: NamingLanguage::English,
+        kind: k,
+    }
+}
+fn opts(k: NameKind) -> NamingOptions {
+    NamingOptions {
+        kind: k,
+        language: NamingLanguage::English,
+    }
+}
+
+#[test]
+fn the_same_mapped_acyl_operation_has_distinct_actual_public_roles() {
+    for (name, c, ring, extra) in [
+        ("formyl", 1, false, vec![]),
+        ("acetyl", 2, false, vec![]),
+        ("hexanoyl", 6, false, vec![]),
+        ("benzoyl", 7, true, vec![]),
+        ("3-bromopropanoyl", 3, false, vec![(2, 35)]),
+        ("2-hydroxybutanoyl", 4, false, vec![(1, 8)]),
+        ("4-aminobenzoyl", 7, true, vec![(4, 7)]),
+    ] {
+        for context in [
+            NameInterpretationContext::Molecular,
+            NameInterpretationContext::Substituent,
+        ] {
+            let expected = target(
+                c,
+                ring,
+                &extra,
+                context == NameInterpretationContext::Molecular,
+            );
+            let named =
+                structure_to_name_with_context(&expected, &opts(NameKind::Preferred), context)
+                    .unwrap_or_else(|e| panic!("{name}/{context:?}: {e:?}"));
+            assert_eq!(named.name, name);
+            let parsed =
+                name_to_structure_with_context(&input(name, Some(NameKind::Preferred)), context)
+                    .unwrap();
+            assert!(
+                parsed.graph.is_isomorphic_to(&expected).unwrap(),
+                "{name}/{context:?}"
+            );
+            let v2 =
+                name_to_structure_v2_with_context(&input(name, Some(NameKind::Preferred)), context)
+                    .unwrap();
+            assert!(
+                v2.graph
+                    .is_isomorphic_to(&ChemicalGraphV2::from_v1(&expected))
+                    .unwrap()
+            );
+        }
+    }
+}
+
+#[test]
+fn source_aliases_do_not_change_role_or_claim_pin() {
+    for (alias, pin, c, ring) in [
+        ("ethanoyl", "acetyl", 2, false),
+        ("propionyl", "propanoyl", 3, false),
+        ("benzenecarbonyl", "benzoyl", 7, true),
+    ] {
+        for context in [
+            NameInterpretationContext::Molecular,
+            NameInterpretationContext::Substituent,
+        ] {
+            let result = analyze_name(
+                &input(alias, Some(NameKind::Systematic)),
+                &NameAnalysisOptions {
+                    context,
+                    output_request: Some(NameKind::Preferred),
+                },
+            )
+            .unwrap();
+            assert!(result.input_requirement.is_ok());
+            assert_eq!(result.supplied.general_use, Some(true));
+            assert_eq!(
+                result.supplied.designation,
+                Some(if alias == "propionyl" {
+                    english::general::NameDesignation::RetainedGeneral
+                } else {
+                    english::general::NameDesignation::GeneralSystematic
+                })
+            );
+            assert!(
+                result
+                    .parsed
+                    .graph
+                    .is_isomorphic_to(&target(
+                        c,
+                        ring,
+                        &[],
+                        context == NameInterpretationContext::Molecular
+                    ))
+                    .unwrap()
+            );
+            assert_eq!(result.requested_output.unwrap().unwrap().name, pin);
+        }
+    }
+    assert!(matches!(
+        name_to_structure_with_context(
+            &input("acetyl", None),
+            NameInterpretationContext::Unspecified
+        ),
+        Err(NamingFailure::Ambiguous { .. })
+    ));
+}
+
+#[test]
+fn actual_maps_survive_storage_and_id_changes_in_both_roles() {
+    for molecular in [false, true] {
+        let original = target(4, false, &[(1, 8), (3, 17)], molecular);
+        for seed in 0..6 {
+            let mut g = original.clone();
+            let ids = g
+                .atoms
+                .iter()
+                .enumerate()
+                .map(|(i, a)| (a.id.clone(), format!("r{seed}/{}", 53 - i * 3)))
+                .collect::<std::collections::BTreeMap<_, _>>();
+            let free = g.free_valence_topology().unwrap();
+            for a in &mut g.atoms {
+                a.id = ids[&a.id].clone();
+            }
+            for b in &mut g.bonds {
+                b.atoms = b.atoms.clone().map(|s| ids[&s].clone());
+                b.atoms.reverse();
+                b.id = format!("r{seed}/{}", b.id);
+            }
+            for c in &mut g.components {
+                c.atoms = c.atoms.iter().rev().map(|s| ids[s].clone()).collect();
+            }
+            g.set_free_valence_topology(FreeValenceTopologyV1 {
+                sites: free
+                    .sites
+                    .into_iter()
+                    .map(|mut s| {
+                        s.atom = ids[&s.atom].clone();
+                        s
+                    })
+                    .collect(),
+            })
+            .unwrap();
+            g.atoms.rotate_left(seed);
+            g.bonds.reverse();
+            let plan = english::acyl_role::plan_acyl_role(&g, false)
+                .unwrap()
+                .unwrap();
+            assert_eq!(plan.graph(), &g);
+            assert_eq!(plan.carbon(), Some(ids["a0"].as_str()));
+            assert_eq!(plan.oxygen(), Some(ids["a4"].as_str()));
+            let context = if molecular {
+                NameInterpretationContext::Molecular
+            } else {
+                NameInterpretationContext::Substituent
+            };
+            assert_eq!(
+                structure_to_name_with_context(&g, &opts(NameKind::Preferred), context)
+                    .unwrap()
+                    .name,
+                "4-chloro-2-hydroxybutanoyl"
+            );
+        }
+    }
+}
+
+#[test]
+fn unresolved_amino_acyl_preference_keeps_general_name_and_real_structure() {
+    for context in [
+        NameInterpretationContext::Molecular,
+        NameInterpretationContext::Substituent,
+    ] {
+        let g = target(
+            3,
+            false,
+            &[(1, 7)],
+            context == NameInterpretationContext::Molecular,
+        );
+        let n = structure_to_name_with_context(&g, &opts(NameKind::Systematic), context).unwrap();
+        assert_eq!(n.name, "2-aminopropanoyl");
+        assert_eq!(n.iupac_designation(), None);
+        assert!(matches!(
+            structure_to_name_with_context(&g, &opts(NameKind::Preferred), context),
+            Err(NamingFailure::Unresolved { .. })
+        ));
+        let a = analyze_name(
+            &input("2-aminopropanoyl", Some(NameKind::Systematic)),
+            &NameAnalysisOptions {
+                context,
+                output_request: Some(NameKind::Preferred),
+            },
+        )
+        .unwrap();
+        assert!(a.input_requirement.is_ok());
+        assert_eq!(a.supplied.general_use, Some(true));
+        assert_eq!(a.supplied.designation, None);
+        assert_eq!(a.canonical.general_use, Some(true));
+        assert_eq!(a.canonical.designation, None);
+        assert!(matches!(
+            a.supplied.qualification_issue,
+            Some(NamingFailure::Unresolved { .. })
+        ));
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(matches!(
+            a.requested_output.unwrap(),
+            Err(NamingFailure::Unresolved { .. })
+        ));
+    }
+}
+
+#[test]
+fn incompatible_roles_are_rejected_and_legacy_carrier_is_explicit() {
+    let mut legacy = target(2, false, &[], false);
+    legacy
+        .atoms
+        .iter_mut()
+        .find(|a| a.id == "a0")
+        .unwrap()
+        .radical = RadicalState::Doublet;
+    for context in [
+        NameInterpretationContext::Molecular,
+        NameInterpretationContext::Substituent,
+    ] {
+        assert!(
+            structure_to_name_with_context(&legacy, &opts(NameKind::Preferred), context).is_err()
+        );
+    }
+    assert!(
+        english::acyl_role::plan_acyl_role(&legacy, false)
+            .unwrap()
+            .is_none()
+    );
+    let p = name_to_structure_with_context(
+        &input("acetyl", Some(NameKind::Preferred)),
+        NameInterpretationContext::Legacy,
+    )
+    .unwrap();
+    assert!(p.graph.is_isomorphic_to(&legacy).unwrap());
+    assert!(!p.warnings.is_empty());
+    let mut isotope = target(2, false, &[], true);
+    isotope.atoms[0].isotope = Some(13);
+    assert!(
+        english::acyl_role::plan_acyl_role(&isotope, false)
+            .unwrap()
+            .is_none()
+    );
+    let mut triplet = target(2, false, &[], true);
+    triplet.atoms[0].radical = RadicalState::Triplet;
+    assert!(
+        english::acyl_role::plan_acyl_role(&triplet, false)
+            .unwrap()
+            .is_none()
+    );
+}
+
+#[test]
+fn bare_retained_roots_keep_their_own_preferred_or_general_properties() {
+    use english::general::NameDesignation as D;
+    for (name, pin, c, ring, status) in [
+        ("formyl", "formyl", 1, false, D::RetainedPreferred),
+        ("acetyl", "acetyl", 2, false, D::RetainedPreferred),
+        ("benzoyl", "benzoyl", 7, true, D::RetainedPreferred),
+        ("propionyl", "propanoyl", 3, false, D::RetainedGeneral),
+        ("butyryl", "butanoyl", 4, false, D::RetainedGeneral),
+    ] {
+        for context in [
+            NameInterpretationContext::Molecular,
+            NameInterpretationContext::Substituent,
+        ] {
+            let g = target(
+                c,
+                ring,
+                &[],
+                context == NameInterpretationContext::Molecular,
+            );
+            let result = analyze_name(
+                &input(name, Some(NameKind::Retained)),
+                &NameAnalysisOptions {
+                    context,
+                    output_request: Some(NameKind::Preferred),
+                },
+            )
+            .unwrap();
+            assert!(result.input_requirement.is_ok());
+            assert_eq!(result.supplied.designation, Some(status));
+            assert_eq!(result.supplied.is_retained, Some(true));
+            assert!(result.parsed.graph.is_isomorphic_to(&g).unwrap());
+            assert_eq!(result.requested_output.unwrap().unwrap().name, pin);
+            let retained =
+                structure_to_name_with_context(&g, &opts(NameKind::Retained), context).unwrap();
+            assert_eq!(retained.name, name);
+            assert_eq!(retained.iupac_designation(), Some(status));
+            assert_eq!(retained.is_retained_name(), Some(true));
+            if status == D::RetainedPreferred {
+                assert!(
+                    name_to_structure_with_context(
+                        &input(name, Some(NameKind::Preferred)),
+                        context
+                    )
+                    .is_ok()
+                );
+            } else {
+                assert!(
+                    name_to_structure_with_context(
+                        &input(name, Some(NameKind::Preferred)),
+                        context
+                    )
+                    .is_err()
+                );
+            }
+        }
+    }
+}

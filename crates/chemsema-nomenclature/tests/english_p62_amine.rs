@@ -71,11 +71,19 @@ fn p62_2_4_source_polyamine_examples_are_bidirectional() {
         "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
         "[1,1'-biphenyl]-3,3',4,4'-tetramine",
         "N1-ethyl-N3-methylpropane-1,3-diamine",
+        "N3-ethyl-N3'-methylhexane-3,3-diamine",
+        "N3-ethyl-N1,N3'-dimethylhexane-1,3,3,6-tetramine",
         "N4,2-dimethylpentane-2,4-diamine",
         "N2-methylpentane-1,2,5-triamine",
         "N2-ethyl-N1-methylpentane-1,2,5-triamine",
         "N1-(aminomethyl)ethane-1,2-diamine",
         "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
+        "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)",
+        "N1'-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine",
+        "3,6,9,12-tetraazatetradecane-1,14-diamine",
+        "N1,N1''-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)",
+        "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine",
+        "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine",
     ] {
         assert_p62_amine_roundtrip("P-62.2.4", name);
     }

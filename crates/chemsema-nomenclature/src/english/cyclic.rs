@@ -1,3 +1,4 @@
+use super::context::NamingPurpose;
 use std::cmp::Ordering;
 use std::collections::{HashSet, VecDeque};
 
@@ -8,7 +9,14 @@ use super::alkane::{
     ALKANE_ROOTS, MULTIPLIERS, Substituent, group_substituents, name_acyclic_hydrocarbon,
     name_hydrocarbon_substituent, render_prefix_groups,
 };
+use super::fundamentals::Locant;
+use super::isotope::P8_BASE_SELECTION_ASSUMPTION;
 use super::orthography::full_stop_separated;
+use super::preferred::{
+    P444IsotopicUnit, P444StereogenicUnit, compare_iupac_alphanumerical_names,
+    compare_p44_4_1_11_isotopic_units, compare_p44_4_1_12_stereogenic_units,
+};
+use super::stereo::P9_BASE_SELECTION_ASSUMPTION;
 
 #[derive(Debug, Clone)]
 struct RingCandidate {
@@ -16,21 +24,37 @@ struct RingCandidate {
     compound_locant_count: usize,
     multiple_locants: Vec<usize>,
     double_locants: Vec<usize>,
+    multiple_endpoint_locants: Vec<usize>,
     substituent_locants: Vec<usize>,
     citation_locants: Vec<usize>,
     substituent_count: usize,
+    isotopic_units: Vec<P444IsotopicUnit>,
+    stereogenic_units: Vec<P444StereogenicUnit>,
+    prefix_stereodescriptor_key: Vec<u8>,
 }
 
 pub fn name_hydrocarbon(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    name_hydrocarbon_for_purpose(graph, NamingPurpose::Complete)
+}
+
+pub(super) fn name_hydrocarbon_for_purpose(
+    graph: &ChemicalGraphV1,
+    purpose: NamingPurpose,
+) -> Result<NamingResult, NamingFailure> {
+    let prepared = purpose.prepare(graph)?;
+    let graph = prepared.as_ref();
     let indexed = IndexedGraph::from_chemical_graph(graph)
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    if let Some(result) = name_didehydrobenzene(graph, &indexed)? {
+        return Ok(result);
+    }
     if let Some(result) = name_aromatic_benzene_parent(graph, &indexed)? {
         return Ok(result);
     }
     validate_common_scope(graph, &indexed)?;
     let cycle_rank = graph.bonds.len() + 1 - graph.atoms.len();
     match cycle_rank {
-        0 => name_acyclic_hydrocarbon(graph),
+        0 => name_acyclic_hydrocarbon(graph, purpose),
         1 => name_monocycle(graph, &indexed),
         2 => name_cycle_rank_two(graph, &indexed),
         _ => Err(NamingFailure::Unsupported {
@@ -38,6 +62,118 @@ pub fn name_hydrocarbon(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingF
             rule_area: "Blue Book P-23 polycyclic hydrocarbon nomenclature".into(),
         }),
     }
+}
+
+fn name_didehydrobenzene(
+    original: &ChemicalGraphV1,
+    graph: &IndexedGraph,
+) -> Result<Option<NamingResult>, NamingFailure> {
+    // P-22.1.2 + P-31.2.4.1: the structure traditionally called benzyne is
+    // the benzene parent after removal of two hydrogens from adjacent atoms;
+    // its PIN is 1,2-didehydrobenzene.
+    if original.components.len() != 1
+        || original.components[0].count != 1
+        || !original.stereo.is_empty()
+        || graph.atoms.len() != 6
+        || original.bonds.len() != 6
+        || !graph.is_connected()
+        || graph.atoms.iter().any(|atom| {
+            atom.atomic_number != 6
+                || atom.isotope.is_some()
+                || atom.formal_charge != 0
+                || atom.radical != RadicalState::None
+        })
+        || graph.adjacency.iter().any(|neighbors| neighbors.len() != 2)
+    {
+        return Ok(None);
+    }
+    let triples = original
+        .bonds
+        .iter()
+        .filter(|bond| bond.kind == BondKind::Triple)
+        .count();
+    let doubles = original
+        .bonds
+        .iter()
+        .filter(|bond| bond.kind == BondKind::Double)
+        .count();
+    let singles = original
+        .bonds
+        .iter()
+        .filter(|bond| bond.kind == BondKind::Single)
+        .count();
+    if (triples, doubles, singles) != (1, 2, 3) {
+        return Ok(None);
+    }
+    let triple = original
+        .bonds
+        .iter()
+        .find(|bond| bond.kind == BondKind::Triple)
+        .expect("counted one triple bond");
+    let endpoints = triple
+        .atoms
+        .iter()
+        .map(|id| {
+            original
+                .atoms
+                .iter()
+                .find(|atom| atom.id == *id)
+                .map(|atom| atom.implicit_hydrogens)
+                .ok_or_else(|| NamingFailure::InvalidInput {
+                    message: "didehydrobenzene triple-bond endpoint is absent".into(),
+                })
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    if endpoints != [0, 0]
+        || original
+            .atoms
+            .iter()
+            .filter(|atom| !triple.atoms.contains(&atom.id))
+            .any(|atom| atom.implicit_hydrogens != 1)
+    {
+        return Ok(None);
+    }
+    Ok(Some(NamingResult {
+        name: "1,2-didehydrobenzene".into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p22.1.2".into(),
+                source_section: "P-22.1.2".into(),
+                summary: "retained benzene as the mancude parent hydride".into(),
+            },
+            RuleDecision {
+                // P-53, PDF p. 455: cyclic mancude retained names remain
+                // preferred parent hydrides for derivatives and accept
+                // suffix and prefix substituents without restriction.
+                rule_id: "en.iupac2013.p-53".into(),
+                source_section: "P-53".into(),
+                summary:
+                    "used the unrestricted retained cyclic mancude parent benzene for a hydrogenation-level derivative"
+                        .into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p31.2.4.1".into(),
+                source_section: "P-31.2.4.1".into(),
+                summary: "expressed removal of hydrogen from adjacent benzene atoms by didehydro"
+                    .into(),
+            },
+            RuleDecision {
+                // P-54.4.4, PDF p. 460: dehydro generates the PIN for a
+                // dehydrogenated mancude parent, is detachable but not
+                // alphabetized, and follows higher-priority hydrogen/suffix
+                // locants when numbering.
+                rule_id: "en.iupac2013.p-54.4.4".into(),
+                source_section: "P-54.4.4".into(),
+                summary:
+                    "formed the dehydrogenated mancude PIN with the detachable nonalphabetized didehydro prefix"
+                        .into(),
+            },
+        ],
+        warnings: Vec::new(),
+    }))
 }
 
 fn name_aromatic_benzene_parent(
@@ -72,12 +208,24 @@ fn name_aromatic_benzene_parent(
         language: NamingLanguage::English,
         kind: NameKind::Retained,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p-22.1.3.benzene-aromatic-smiles".into(),
-            source_section: "P-22.1.3".into(),
-            summary: "recognized an aromatic six-carbon monocycle as the retained benzene parent"
-                .into(),
-        }],
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p22.1.3".into(),
+                source_section: "P-22.1.3".into(),
+                summary:
+                    "recognized an aromatic six-carbon monocycle as the retained benzene parent"
+                        .into(),
+            },
+            RuleDecision {
+                // P-53, PDF p. 455: retained cyclic mancude parents are
+                // preferred for derivatives and freely substitutable.
+                rule_id: "en.iupac2013.p-53".into(),
+                source_section: "P-53".into(),
+                summary:
+                    "selected benzene as an unrestricted retained cyclic mancude parent hydride"
+                        .into(),
+            },
+        ],
         warnings: Vec::new(),
     }))
 }
@@ -86,10 +234,23 @@ fn validate_common_scope(
     original: &ChemicalGraphV1,
     graph: &IndexedGraph,
 ) -> Result<(), NamingFailure> {
+    // P-44.4.1.11/P-45.6: the semantic isotope and stereochemical wrappers
+    // ask the ordinary parent route to retain descriptors for selection
+    // without rendering them twice.  The former acyclic-tree guard made the
+    // marker impossible to use for the cyclic route itself and therefore
+    // silently bypassed both source criteria for every ring system.
+    let isotope_selection_only = original
+        .assumptions
+        .iter()
+        .any(|assumption| assumption.code == P8_BASE_SELECTION_ASSUMPTION);
+    let stereo_selection_only = original
+        .assumptions
+        .iter()
+        .any(|assumption| assumption.code == P9_BASE_SELECTION_ASSUMPTION);
     if original.components.len() != 1 || original.components[0].count != 1 {
         return Err(unsupported("multiple components", "P-22/P-23 hydrocarbons"));
     }
-    if !original.stereo.is_empty() {
+    if !original.stereo.is_empty() && !stereo_selection_only {
         return Err(unsupported(
             "stereochemical elements",
             "P-9 stereochemistry",
@@ -107,7 +268,7 @@ fn validate_common_scope(
                 "parent hydrides beyond hydrocarbons",
             ));
         }
-        if atom.isotope.is_some() {
+        if atom.isotope.is_some() && !isotope_selection_only {
             return Err(unsupported(
                 "isotopic modification",
                 "P-8 isotopic modification",
@@ -174,6 +335,9 @@ fn name_monocycle(
     original: &ChemicalGraphV1,
     graph: &IndexedGraph,
 ) -> Result<NamingResult, NamingFailure> {
+    // P-22.1.1/P-22.1.2: a monocyclic hydrocarbon parent is one simple carbon ring; saturated
+    // rings use nondetachable `cyclo` + alkane, while retained/mancude hydrocarbon cases are
+    // rendered by the cyclic parent branch with P-31 unsaturation locants where needed.
     let core = ring_core(graph);
     if core.len() < 3
         || core.iter().any(|&node| {
@@ -224,13 +388,15 @@ fn name_monocycle(
                     cycle[index]
                 })
                 .collect();
-            if let Some(candidate) = build_ring_candidate(&order, &core, graph, RingKind::Monocycle)
+            if let Some(candidate) =
+                build_ring_candidate(original, &order, &core, graph, RingKind::Monocycle)
             {
                 candidates.push(candidate);
             }
         }
     }
     candidates.sort_by(compare_ring_candidates);
+    reject_unresolved_ring_name_tie(&candidates)?;
     let winner = candidates
         .first()
         .ok_or_else(|| NamingFailure::Unsupported {
@@ -252,6 +418,21 @@ fn name_monocycle(
             summary: "selected the retained benzene parent for the covered six-membered monocycle"
                 .into(),
         });
+        decisions.push(RuleDecision {
+            // P-52.2.1.2, PDF pp. 441-442: the retained name benzene is
+            // the PIN for this graph; [6]annulene is explicitly excluded.
+            rule_id: "en.iupac2013.p-52.2.1".into(),
+            source_section: "P-52.2.1".into(),
+            summary: "selected benzene rather than the general [6]annulene construction".into(),
+        });
+        decisions.push(RuleDecision {
+            // P-53, PDF p. 455: retained cyclic mancude parents remain
+            // preferred for derivatives and have unrestricted substitution.
+            rule_id: "en.iupac2013.p-53".into(),
+            source_section: "P-53".into(),
+            summary: "selected benzene as an unrestricted retained cyclic mancude parent hydride"
+                .into(),
+        });
     } else {
         decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p22.1.1".into(),
@@ -261,6 +442,17 @@ fn name_monocycle(
     }
     if !winner.multiple_locants.is_empty() {
         decisions.push(RuleDecision {
+            // P-52.2.1.2, PDF pp. 441-442: cycloalkene and
+            // cycloalkapolyene PINs are generated from the corresponding
+            // cycloalkane, rather than naming the isolated ring as an
+            // annulene.
+            rule_id: "en.iupac2013.p-52.2.1".into(),
+            source_section: "P-52.2.1".into(),
+            summary:
+                "generated the unsaturated monocycle PIN from the corresponding cycloalkane name"
+                    .into(),
+        });
+        decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p31.1.3".into(),
             source_section: "P-31.1.3".into(),
             summary: format!(
@@ -268,8 +460,29 @@ fn name_monocycle(
                 winner.multiple_locants
             ),
         });
+        decisions.push(RuleDecision {
+            // P-54.2, PDF pp. 455-456: ene/yne endings, rather than an
+            // annulene parent name, generate the PIN for an unsaturated
+            // monocyclic carbocycle.
+            rule_id: "en.iupac2013.p-54.2".into(),
+            source_section: "P-54.2".into(),
+            summary:
+                "selected the cycloalkene/cycloalkyne ending method over an annulene general name"
+                    .into(),
+        });
     }
     if winner.substituent_count > 0 {
+        // P-52.2.8, PDF pp. 454-455: for hydrocarbons the ring and chain
+        // candidates have the same heteroatom class and no principal
+        // characteristic group, so the ring is the compulsory PIN parent
+        // even when an attached chain contains more skeletal atoms.
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-52.2.8".into(),
+            source_section: "P-52.2.8".into(),
+            summary:
+                "selected the ring over the competing chain within the same parent-hydride class"
+                    .into(),
+        });
         decisions.push(RuleDecision {
             rule_id: "en.iupac2013.p45.2".into(),
             source_section: "P-45.2".into(),
@@ -287,21 +500,46 @@ enum RingKind {
 }
 
 fn build_ring_candidate(
+    original: &ChemicalGraphV1,
     order: &[usize],
     core: &HashSet<usize>,
     graph: &IndexedGraph,
     kind: RingKind,
 ) -> Option<RingCandidate> {
     let mut substituents = Vec::new();
+    let mut prefix_stereo = Vec::new();
     for (position, &node) in order.iter().enumerate() {
         for &neighbor in &graph.adjacency[node] {
             if core.contains(&neighbor) {
                 continue;
             }
             let named = name_hydrocarbon_substituent(neighbor, node, graph)?;
+            let mut branch_nodes = HashSet::new();
+            let mut stack = vec![neighbor];
+            while let Some(branch_atom) = stack.pop() {
+                if core.contains(&branch_atom) || !branch_nodes.insert(branch_atom) {
+                    continue;
+                }
+                stack.extend(
+                    graph.adjacency[branch_atom]
+                        .iter()
+                        .filter_map(|next| (!core.contains(next)).then_some(*next)),
+                );
+            }
+            let branch_atom_ids = branch_nodes
+                .iter()
+                .map(|atom| original.atoms[*atom].id.as_str())
+                .collect::<HashSet<_>>();
+            let descriptors =
+                super::stereo::p45_prefix_stereodescriptors(original, &branch_atom_ids).ok()?;
+            prefix_stereo.push((
+                named.alphabet_key.clone(),
+                named.rendered.clone(),
+                position + 1,
+                descriptors,
+            ));
             substituents.push(Substituent {
                 locant: position + 1,
-                carbon_count: named.carbon_count,
                 base_name: named.rendered,
                 alphabet_key: named.alphabet_key,
                 complex: named.complex,
@@ -310,6 +548,7 @@ fn build_ring_candidate(
     }
     let mut double_locants = Vec::new();
     let mut triple_locants = Vec::new();
+    let mut multiple_endpoint_locants = Vec::new();
     let mut double_locant_texts = Vec::new();
     let mut triple_locant_texts = Vec::new();
     let mut compound_locant_count = 0;
@@ -319,11 +558,17 @@ fn build_ring_candidate(
                 match graph.bond_kind(order[index], order[(index + 1) % order.len()])? {
                     BondKind::Single => {}
                     BondKind::Double => {
+                        // P-31.1.3.1: in homogeneous monocyclic unsaturated parent hydrides,
+                        // every double bond competes for the cyclic multiple-bond locant set.
                         double_locants.push(index + 1);
+                        multiple_endpoint_locants.push(index + 1);
                         double_locant_texts.push((index + 1).to_string());
                     }
                     BondKind::Triple => {
+                        // P-31.1.3.1: a monocyclic triple bond is numbered with the same
+                        // low-locant rule as monocyclic double bonds.
                         triple_locants.push(index + 1);
+                        multiple_endpoint_locants.push(index + 1);
                         triple_locant_texts.push((index + 1).to_string());
                     }
                     _ => return None,
@@ -354,12 +599,25 @@ fn build_ring_candidate(
                     match bond {
                         BondKind::Single => {}
                         BondKind::Double => {
+                            // P-31.1.4.2: compound locants cite the lower endpoint as the main
+                            // locant and retain the higher endpoint in parentheses for final
+                            // tie-breaking when required.
                             double_locants.push(lower);
+                            multiple_endpoint_locants.push(lower);
+                            if compound {
+                                multiple_endpoint_locants.push(higher);
+                            }
                             double_locant_texts.push(locant_text);
                             compound_locant_count += usize::from(compound);
                         }
                         BondKind::Triple => {
+                            // P-31.1.4.3: von Baeyer en-yne numbering first minimizes compound
+                            // locants, then compares the multiple-bond locant set.
                             triple_locants.push(lower);
+                            multiple_endpoint_locants.push(lower);
+                            if compound {
+                                multiple_endpoint_locants.push(higher);
+                            }
                             triple_locant_texts.push(locant_text);
                             compound_locant_count += usize::from(compound);
                         }
@@ -368,7 +626,42 @@ fn build_ring_candidate(
                 }
             }
         }
-        RingKind::Spiro(_) => {}
+        RingKind::Spiro(_) => {
+            let mut positions = vec![None; graph.atoms.len()];
+            for (position, &node) in order.iter().enumerate() {
+                positions[node] = Some(position + 1);
+            }
+            for &left in core {
+                for &right in &graph.adjacency[left] {
+                    if left >= right || !core.contains(&right) {
+                        continue;
+                    }
+                    let left_locant = positions[left]?;
+                    let right_locant = positions[right]?;
+                    let bond = graph.bond_kind(left, right)?;
+                    let lower = left_locant.min(right_locant);
+                    match bond {
+                        BondKind::Single => {}
+                        BondKind::Double => {
+                            // P-31.1.5.1.1: unsaturated monospiro compounds keep the fixed
+                            // spiro numbering and assign low locants to double bonds.
+                            double_locants.push(lower);
+                            multiple_endpoint_locants.push(lower);
+                            double_locant_texts.push(lower.to_string());
+                        }
+                        BondKind::Triple => {
+                            // P-31.1.5.1.2: when double and triple bonds coexist in a
+                            // monospiro system, compare multiple-bond locants as a set before
+                            // preferring lower double-bond locants.
+                            triple_locants.push(lower);
+                            multiple_endpoint_locants.push(lower);
+                            triple_locant_texts.push(lower.to_string());
+                        }
+                        _ => return None,
+                    }
+                }
+            }
+        }
     }
     double_locants.sort_unstable();
     triple_locants.sort_unstable();
@@ -377,6 +670,7 @@ fn build_ring_candidate(
     let mut multiple_locants = double_locants.clone();
     multiple_locants.extend(&triple_locants);
     multiple_locants.sort_unstable();
+    multiple_endpoint_locants.sort_unstable();
     let mut substituent_locants: Vec<usize> = substituents.iter().map(|item| item.locant).collect();
     substituent_locants.sort_unstable();
     let groups = group_substituents(&substituents);
@@ -397,11 +691,12 @@ fn build_ring_candidate(
             &double_locant_texts,
             &triple_locant_texts,
         )?,
-        RingKind::Spiro(descriptor) => format!(
-            "spiro[{}]{}ane",
-            full_stop_separated(&descriptor).ok()?,
-            ALKANE_ROOTS.get(order.len())?
-        ),
+        RingKind::Spiro(descriptor) => render_spiro_parent(
+            descriptor,
+            order.len(),
+            &double_locant_texts,
+            &triple_locant_texts,
+        )?,
     };
     let rendered_name = if groups.is_empty() {
         parent
@@ -415,15 +710,101 @@ fn build_ring_candidate(
         }
         format!("{prefix}{parent}")
     };
+    let parent_locants = order
+        .iter()
+        .enumerate()
+        .map(|(index, atom)| (original.atoms[*atom].id.as_str(), index + 1))
+        .collect();
+    prefix_stereo.sort_by(|left, right| {
+        left.0
+            .cmp(&right.0)
+            .then_with(|| left.1.cmp(&right.1))
+            .then_with(|| left.2.cmp(&right.2))
+    });
+    let prefix_stereodescriptor_key = prefix_stereo
+        .into_iter()
+        .flat_map(|(_, _, _, descriptors)| {
+            descriptors
+                .into_iter()
+                .filter_map(|descriptor| match descriptor {
+                    "R" | "r" => Some(0),
+                    "S" | "s" => Some(1),
+                    _ => None,
+                })
+        })
+        .collect();
     Some(RingCandidate {
         rendered_name,
         compound_locant_count,
         multiple_locants,
         double_locants,
+        multiple_endpoint_locants,
         substituent_locants,
         citation_locants,
         substituent_count: substituents.len(),
+        // P-44.4.1.11: isotope modification belongs to parent selection,
+        // not to the later P-45 prefix-locant comparison.  Record both
+        // modified ring atoms and modified groups attached to this particular
+        // numbering candidate.
+        isotopic_units: p44_ring_isotopic_units(order, core, graph),
+        // P-44.4.1.12: derive CIP descriptors under this candidate's
+        // numbering. A malformed or currently unrankable stereo element
+        // invalidates this candidate instead of falling through to P-45.
+        stereogenic_units: super::stereo::p44_parent_stereogenic_units(original, &parent_locants)
+            .ok()?,
+        // P-45.6.3: only after the complete alphanumerical name and isotope
+        // comparisons tie, compare R before S in prefix citation order.
+        prefix_stereodescriptor_key,
     })
+}
+
+fn p44_ring_isotopic_units(
+    order: &[usize],
+    core: &HashSet<usize>,
+    graph: &IndexedGraph,
+) -> Vec<P444IsotopicUnit> {
+    // P-44.4.1.11, PDF p. 405: after the preceding parent-structure locant
+    // criteria, prefer lower locants for isotopically modified atoms or
+    // groups, then apply nuclide identity and count criteria.  A group is
+    // kept distinct by its root atom so two labels in one substituent do not
+    // become two unrelated modified groups.
+    let mut units = Vec::new();
+    for (position, &node) in order.iter().enumerate() {
+        if let Some(mass_number) = graph.atoms[node].isotope {
+            units.push(P444IsotopicUnit {
+                locant: Locant::Arabic(position + 1),
+                atomic_number: graph.atoms[node].atomic_number,
+                mass_number,
+                modified_group: None,
+            });
+        }
+        for &neighbor in &graph.adjacency[node] {
+            if core.contains(&neighbor) {
+                continue;
+            }
+            let mut stack = vec![neighbor];
+            let mut seen = HashSet::from([node]);
+            while let Some(branch_atom) = stack.pop() {
+                if !seen.insert(branch_atom) {
+                    continue;
+                }
+                if let Some(mass_number) = graph.atoms[branch_atom].isotope {
+                    units.push(P444IsotopicUnit {
+                        locant: Locant::Arabic(position + 1),
+                        atomic_number: graph.atoms[branch_atom].atomic_number,
+                        mass_number,
+                        modified_group: Some(neighbor + 1),
+                    });
+                }
+                stack.extend(
+                    graph.adjacency[branch_atom]
+                        .iter()
+                        .filter_map(|next| (!seen.contains(next)).then_some(*next)),
+                );
+            }
+        }
+    }
+    units
 }
 
 fn render_monocyclic_parent(
@@ -432,6 +813,20 @@ fn render_monocyclic_parent(
     triple_locants: &[usize],
     unsubstituted: bool,
 ) -> Option<String> {
+    // P-22.1.1/P-22.1.2/P-31.1.3.1/P-31.1.3.3: saturated monocycles are
+    // cycloalkanes; benzene is retained for C6H6; supported homogeneous monocyclic alkenes,
+    // alkynes, enynes, polyenes, and homocyclic cumulenes use cyclic unsaturation suffixes.
+    let root = ALKANE_ROOTS.get(carbons)?;
+    if unsubstituted
+        && triple_locants.is_empty()
+        && double_locants.len() == carbons
+        && double_locants.iter().copied().eq(1..=carbons)
+    {
+        // P-31.1.3.3/P-14.3.4.5: homocyclic cumulenes omit all multiple-bond locants in
+        // preferred names; the full all-double-bond ring is expressed with the numerical
+        // multiplier before `ene`.
+        return Some(format!("cyclo{root}a{}ene", MULTIPLIERS.get(carbons)?));
+    }
     if carbons == 6 && triple_locants.is_empty() && double_locants.len() == 3 {
         let mut gaps: Vec<usize> = double_locants
             .windows(2)
@@ -442,11 +837,12 @@ fn render_monocyclic_parent(
             return Some("benzene".into());
         }
     }
-    let root = ALKANE_ROOTS.get(carbons)?;
     if double_locants.is_empty() && triple_locants.is_empty() {
         return Some(format!("cyclo{root}ane"));
     }
     if unsubstituted && double_locants.len() + triple_locants.len() == 1 {
+        // P-31.1.3.1: one double or triple bond in an unsubstituted monocycle receives locant 1,
+        // and that sole locant is omitted in the preferred name.
         return Some(format!(
             "cyclo{root}{}",
             if double_locants.is_empty() {
@@ -459,6 +855,7 @@ fn render_monocyclic_parent(
     let multiplied = double_locants.len() > 1 || triple_locants.len() > 1;
     let mut name = format!("cyclo{root}{}", if multiplied { "a-" } else { "-" });
     if !double_locants.is_empty() {
+        // P-31.1.3.1: multiple monocyclic double bonds are cited with explicit locants.
         name.push_str(&unsaturation_ending(
             double_locants,
             "ene",
@@ -469,6 +866,8 @@ fn render_monocyclic_parent(
         name.push('-');
     }
     if !triple_locants.is_empty() {
+        // P-31.1.3.1: in monocyclic en-yne names, triple-bond locants remain explicit and are
+        // appended after the double-bond ending.
         name.push_str(&unsaturation_ending(triple_locants, "yne", false)?);
     }
     Some(name)
@@ -485,6 +884,40 @@ fn render_bicyclic_parent(
     if double_locants.is_empty() && triple_locants.is_empty() {
         return Some(format!("{prefix}{root}ane"));
     }
+    let multiplied = double_locants.len() > 1 || triple_locants.len() > 1;
+    let mut name = format!("{prefix}{root}{}", if multiplied { "a-" } else { "-" });
+    if !double_locants.is_empty() {
+        name.push_str(&unsaturation_text_ending(
+            double_locants,
+            "ene",
+            !triple_locants.is_empty(),
+        )?);
+    }
+    if !double_locants.is_empty() && !triple_locants.is_empty() {
+        name.push('-');
+    }
+    if !triple_locants.is_empty() {
+        name.push_str(&unsaturation_text_ending(triple_locants, "yne", false)?);
+    }
+    Some(name)
+}
+
+fn render_spiro_parent(
+    descriptor: [usize; 2],
+    carbons: usize,
+    double_locants: &[String],
+    triple_locants: &[String],
+) -> Option<String> {
+    // P-24.2.1, PDF p. 170: `spiro` is nondetachable; the ascending
+    // von-Baeyer-spiro descriptor precedes the unbranched acyclic
+    // hydrocarbon stem containing the same total number of skeletal atoms.
+    let prefix = format!("spiro[{}]", full_stop_separated(&descriptor).ok()?);
+    let root = ALKANE_ROOTS.get(carbons)?;
+    if double_locants.is_empty() && triple_locants.is_empty() {
+        return Some(format!("{prefix}{root}ane"));
+    }
+    // P-31.1.5.1.1/P-31.1.5.1.2: unlike a sole monocyclic double bond, unsaturated spiro
+    // compounds retain explicit locants after the spiro parent stem.
     let multiplied = double_locants.len() > 1 || triple_locants.len() > 1;
     let mut name = format!("{prefix}{root}{}", if multiplied { "a-" } else { "-" });
     if !double_locants.is_empty() {
@@ -546,13 +979,55 @@ fn unsaturation_ending(locants: &[usize], ending: &str, followed_by_vowel: bool)
 }
 
 fn compare_ring_candidates(left: &RingCandidate, right: &RingCandidate) -> Ordering {
+    // P-31.1.3.1/P-31.1.3.2: choose the lowest cyclic multiple-bond locant set before later
+    // substituent citation choices; heteroatom-first skeletal replacement is intentionally not
+    // routed through this all-carbon comparator.
+    // P-31.1.4.2/P-31.1.4.3: von Baeyer candidates minimize compound locants first, compare
+    // multiple-bond lower locants while initially ignoring parenthesized endpoints, then use all
+    // endpoint locants only if those prior criteria tie.
     left.compound_locant_count
         .cmp(&right.compound_locant_count)
         .then_with(|| left.multiple_locants.cmp(&right.multiple_locants))
         .then_with(|| left.double_locants.cmp(&right.double_locants))
+        .then_with(|| {
+            left.multiple_endpoint_locants
+                .cmp(&right.multiple_endpoint_locants)
+        })
+        // P-44.4.1.11 precedes all P-45 name-selection criteria, including
+        // maximum prefix count and the two prefix-locant comparisons.
+        .then_with(|| {
+            compare_p44_4_1_11_isotopic_units(&left.isotopic_units, &right.isotopic_units)
+        })
+        // P-44.4.1.12 is the final parent-structure comparison. P-45 may
+        // begin only after the actual CIP descriptor profiles tie.
+        .then_with(|| {
+            compare_p44_4_1_12_stereogenic_units(&left.stereogenic_units, &right.stereogenic_units)
+        })
+        // P-45.2.1 precedes both low prefix-locant criteria. Without this
+        // coordinate, a shorter locant vector could incorrectly make a
+        // parent with fewer prefixes appear senior.
+        .then_with(|| right.substituent_count.cmp(&left.substituent_count))
         .then_with(|| left.substituent_locants.cmp(&right.substituent_locants))
         .then_with(|| left.citation_locants.cmp(&right.citation_locants))
-        .then_with(|| left.rendered_name.cmp(&right.rendered_name))
+        .then_with(|| compare_iupac_alphanumerical_names(&left.rendered_name, &right.rendered_name))
+        .then_with(|| {
+            // P-45.6.3, PDF p. 420: configuration does not perturb the
+            // earlier spelling comparison; it is the final R/S tie-break.
+            left.prefix_stereodescriptor_key
+                .cmp(&right.prefix_stereodescriptor_key)
+        })
+}
+
+fn reject_unresolved_ring_name_tie(candidates: &[RingCandidate]) -> Result<(), NamingFailure> {
+    if candidates.len() > 1
+        && compare_ring_candidates(&candidates[0], &candidates[1]).is_eq()
+        && candidates[0].rendered_name != candidates[1].rendered_name
+    {
+        return Err(NamingFailure::Ambiguous {
+            message: "P-44/P-45 source criteria tied two different cyclic parent names".into(),
+        });
+    }
+    Ok(())
 }
 
 fn name_cycle_rank_two(
@@ -583,16 +1058,6 @@ fn name_spiro(
     graph: &IndexedGraph,
     core: &HashSet<usize>,
 ) -> Result<NamingResult, NamingFailure> {
-    if original
-        .bonds
-        .iter()
-        .any(|bond| bond.kind != BondKind::Single)
-    {
-        return Err(unsupported(
-            "unsaturated monospiro hydrocarbon",
-            "P-31.1.5 unsaturated spiro hydrocarbons",
-        ));
-    }
     if core.len() >= ALKANE_ROOTS.len() {
         return Err(unsupported(
             &format!("monospiro parent with {} carbons", core.len()),
@@ -632,6 +1097,9 @@ fn name_spiro(
             "P-24.2.1 monospiro hydrocarbons",
         ));
     }
+    // P-24.2.1: descriptor entries exclude the shared atom and are cited in
+    // ascending order. Numbering candidates below begin in the smaller ring
+    // (either ring when equal), at an atom next to the spiro atom.
     let mut descriptor = [components[0].len(), components[1].len()];
     descriptor.sort_unstable();
     let mut candidates = Vec::new();
@@ -648,7 +1116,7 @@ fn name_spiro(
                 order.push(spiro);
                 order.extend(second.iter().copied());
                 if let Some(candidate) =
-                    build_ring_candidate(&order, core, graph, RingKind::Spiro(descriptor))
+                    build_ring_candidate(original, &order, core, graph, RingKind::Spiro(descriptor))
                 {
                     candidates.push(candidate);
                 }
@@ -656,13 +1124,14 @@ fn name_spiro(
         }
     }
     candidates.sort_by(compare_ring_candidates);
+    reject_unresolved_ring_name_tie(&candidates)?;
     let winner = candidates
         .first()
         .ok_or_else(|| NamingFailure::Unsupported {
             feature: "unsupported substituent on monospiro parent".into(),
             rule_area: "P-24.2.1 monospiro hydrocarbons".into(),
         })?;
-    let decisions = vec![
+    let mut decisions = vec![
         RuleDecision {
             rule_id: "en.iupac2013.p24.2.1".into(),
             source_section: "P-24.2.1".into(),
@@ -677,6 +1146,16 @@ fn name_spiro(
             summary: "selected the spiro ring system in preference to attached chains".into(),
         },
     ];
+    if !winner.multiple_locants.is_empty() {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p31.1.5".into(),
+            source_section: "P-31.1.5".into(),
+            summary: format!(
+                "assigned fixed-spiro multiple-bond locants {:?}",
+                winner.multiple_locants
+            ),
+        });
+    }
     Ok(result(winner.rendered_name.clone(), decisions, original))
 }
 
@@ -793,9 +1272,13 @@ fn name_bicyclo(
                     let mut order = oriented[0].clone();
                     order.extend(oriented[1][1..oriented[1].len() - 1].iter().rev().copied());
                     order.extend(oriented[2][1..oriented[2].len() - 1].iter().copied());
-                    if let Some(candidate) =
-                        build_ring_candidate(&order, &core, graph, RingKind::Bicyclo(descriptor))
-                    {
+                    if let Some(candidate) = build_ring_candidate(
+                        original,
+                        &order,
+                        &core,
+                        graph,
+                        RingKind::Bicyclo(descriptor),
+                    ) {
                         candidates.push(candidate);
                     }
                 }
@@ -803,6 +1286,7 @@ fn name_bicyclo(
         }
     }
     candidates.sort_by(compare_ring_candidates);
+    reject_unresolved_ring_name_tie(&candidates)?;
     let winner = candidates
         .first()
         .ok_or_else(|| NamingFailure::Unsupported {
@@ -838,9 +1322,28 @@ fn name_bicyclo(
             rule_id: "en.iupac2013.p31.1.4.1".into(),
             source_section: "P-31.1.4".into(),
             summary: format!(
-                "assigned simple von Baeyer multiple-bond locants {:?}",
+                "assigned von Baeyer multiple-bond locants {:?}",
                 winner.multiple_locants
             ),
+        });
+    }
+    if winner.compound_locant_count > 0 {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p31.1.4.2".into(),
+            source_section: "P-31.1.4.2".into(),
+            summary: format!(
+                "minimized compound double-bond locants and retained {} parenthesized endpoint(s)",
+                winner.compound_locant_count
+            ),
+        });
+    }
+    if winner.multiple_locants.len() > winner.double_locants.len() {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p31.1.4.3".into(),
+            source_section: "P-31.1.4.3".into(),
+            summary:
+                "ranked en-yne numberings by compound-locant count, all multiple bonds, then double bonds"
+                    .into(),
         });
     }
     Ok(result(winner.rendered_name.clone(), decisions, original))
@@ -908,5 +1411,26 @@ fn unsupported(feature: &str, rule_area: &str) -> NamingFailure {
     NamingFailure::Unsupported {
         feature: feature.into(),
         rule_area: rule_area.into(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn p44_isotope_selection_precedes_p45_prefix_locants_on_a_ring() {
+        // P-44.4.1.11 joined to P-45.2: without isotopic modification this
+        // graph is numbered 1-ethyl-3-methylcyclohexane.  Labelling the ring
+        // atom between the two substituents fixes that atom at locant 1
+        // before the P-45 prefix criteria choose the direction.
+        let mut graph = crate::smiles::parse_smiles("CCC1CC(C)CCC1").unwrap();
+        graph.atoms[3].isotope = Some(13);
+        assert_eq!(
+            name_hydrocarbon_for_purpose(&graph, NamingPurpose::IsotopicBase)
+                .unwrap()
+                .name,
+            "2-ethyl-6-methylcyclohexane"
+        );
     }
 }

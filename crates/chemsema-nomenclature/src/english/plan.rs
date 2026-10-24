@@ -1,0 +1,2929 @@
+//! Atom-mapped construction for a deliberately bounded, composable organic domain.
+//! Candidate generation follows the parent topology, not storage order or a whole-name inventory.
+use std::collections::BTreeSet;
+
+use super::alkane::{ALKANE_ROOTS, Substituent, group_substituents, render_prefix_groups};
+use super::functional::{OxygenFunctionClass, render_functional_result};
+use super::fundamentals::Locant;
+use super::preferred::NameConstructionPlan;
+use crate::chemistry::{FunctionalOccurrence, functional_occurrences};
+use crate::graph::{BondKind, ChemicalGraphV1, FreeValenceOrderV1, RadicalState};
+use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AtomLocant {
+    pub atom: String,
+    pub locant: Locant,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParentFamily {
+    SaturatedCarbonChain,
+    BenzoicParent,
+    /// P-62.2.1.1: retained C6 ring functional parent with an actual principal amino site.
+    AnilineParent,
+    /// P-63.1.1.1: real OH-anchored benzene, retained phenol PIN.
+    PhenolParent,
+    /// P-62.2.4: an unanchored real benzene parent, not retained aniline.
+    BenzeneParent,
+    MononuclearHydride {
+        atomic_number: u8,
+    },
+    HomogeneousHydride {
+        atomic_number: u8,
+    },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GroupRole {
+    PrincipalAlcohol,
+    PrincipalAmine,
+    PrincipalAcid,
+    PrincipalEster,
+    HydroxyPrefix,
+    AminoPrefix,
+    CarboxyPrefix,
+}
+
+impl GroupRole {
+    // P-41: prefixes are not suffix-bearing principal occurrences.
+    fn is_principal(self) -> bool {
+        matches!(
+            self,
+            Self::PrincipalAlcohol
+                | Self::PrincipalAmine
+                | Self::PrincipalAcid
+                | Self::PrincipalEster
+        )
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GroupAssignment {
+    pub occurrence: FunctionalOccurrence,
+    pub role: GroupRole,
+    pub parent_atom: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SubstituentStructure {
+    /// P-65.6.2.3.1: the complete actual free carboxy group is a prefix.
+    Carboxy {
+        carbon: String,
+        oxo: String,
+        hydroxy: String,
+    },
+    Amino {
+        nitrogen: String,
+    },
+    /// P-62.2.3: original subordinate nitrogen and every mapped N-C child.
+    SubstitutedAmino {
+        nitrogen: String,
+        children: Vec<SubstituentAttachment>,
+    },
+    Halogen {
+        atomic_number: u8,
+        atom: String,
+    },
+    HalogenChalcogen {
+        halogen: String,
+        ligands: Vec<String>,
+    },
+    Hydroxy {
+        oxygen: String,
+    },
+    /// Ether oxygen and its actual endpoint-attached saturated carbon residue.
+    Alkoxy {
+        oxygen: String,
+        atoms: Vec<String>,
+    },
+    /// Actual saturated carbon residue, ordered from its attachment endpoint.
+    /// Single/double/triple free valence is part of the structure, not a word tag.
+    /// P-57.1.5.2 retained phenyl prefix; substitution migration is separate.
+    Phenyl {
+        atoms: Vec<String>,
+    },
+    Hydrocarbyl {
+        atoms: Vec<String>,
+        order: FreeValenceOrderV1,
+        branches: Vec<SubstituentAttachment>,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubstituentAttachment {
+    pub parent_atom: String,
+    pub attachment_atom: String,
+    pub structure: SubstituentStructure,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SelectionState {
+    Unique,
+    SymmetryEquivalent { candidates: usize },
+}
+
+/// Private fields keep a validated plan immutable. Accessors expose the chemical decisions.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MappedNamePlan {
+    graph: ChemicalGraphV1,
+    family: ParentFamily,
+    numbering: Vec<AtomLocant>,
+    groups: Vec<GroupAssignment>,
+    substituents: Vec<SubstituentAttachment>,
+    selection: SelectionState,
+}
+
+impl MappedNamePlan {
+    // P-62.2.3/P-16.3.4/.5/P-16.5.1.1: subordinate R groups are
+    // expressed on amino; retained anilino keeps its own N locants.
+    fn substituted_amino_word(
+        &self,
+        children: &[SubstituentAttachment],
+    ) -> Result<String, NamingFailure> {
+        if children.is_empty() || children.len() > 2 {
+            return Err(unsupported("subordinate N requires one or two mapped R groups"));
+        }
+        if let Some(index) = children.iter().position(|c| matches!(c.structure, SubstituentStructure::Phenyl { .. })) {
+            let others = children.iter().enumerate().filter(|(i, _)| *i != index)
+                .map(|(_, c)| c.clone()).collect::<Vec<_>>();
+            let units = self.n_prefix_units(&others)?;
+            return Ok(format!("{}anilino", units.into_iter().map(|(_, w)| w).collect::<Vec<_>>().join("-")));
+        }
+        let mut units = self.n_prefix_units(children)?;
+        units.sort_by(|a, b| super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0));
+        let mut word = String::new();
+        for (i, (_, unit)) in units.into_iter().enumerate() {
+            let term = unit.split_once('-').ok_or_else(|| unsupported("mapped N prefix lacks locants"))?.1;
+            if i == 0 || term.starts_with('(') {
+                word.push_str(term);
+            } else {
+                word.push_str(&format!("({term})"));
+            }
+        }
+        Ok(format!("{word}amino"))
+    }
+
+    // P-62.2.2: N-child composition uses one known principal site. Multiple
+    // principal N sites require their distinct N locants before this realization.
+    pub(crate) fn render_amine_with_substituents(
+        &self,
+        nitrogen: &str,
+        children: &[SubstituentAttachment],
+    ) -> Result<NamingResult, NamingFailure> {
+        if self.groups.iter().filter(|g| g.role==GroupRole::PrincipalAmine).count()!=1
+            || !self.groups.iter().any(|g|g.role==GroupRole::PrincipalAmine && matches!(&g.occurrence,FunctionalOccurrence::Amino {nitrogen:n,..} if n==nitrogen)) {
+            return Err(unsupported("N substitution requires one mapped principal amino site"));
+        }
+        if children.iter().any(|s| s.parent_atom != nitrogen) {
+            return Err(NamingFailure::Internal {
+                message: "N child is detached from its principal nitrogen".into(),
+            });
+        }
+        self.render_with_n_substituents(children)
+    }
+    // P-74.1.1/P-72.7/P-73.7/P-14.4: select numbering using actual
+    // ion sites before detachable prefixes. Topology is still supplied by
+    // the shared saturated carbon parent, not a second parent algorithm.
+    pub(crate) fn with_carbon_ion_numbering(
+        &self,
+        negative: &[String],
+        positive: &[String],
+    ) -> Result<Self, NamingFailure> {
+        self.with_site_numbering(&[negative, positive])
+    }
+
+    // P-29.2/P-71.6/P-74.1.1: the calling rule family supplies the ordered
+    // site classes. Shared topology/comparison does not choose chemical seniority.
+    pub(crate) fn with_site_numbering(
+        &self,
+        priority_sites: &[&[String]],
+    ) -> Result<Self, NamingFailure> {
+        // P-65.1.2.3/P-65.5.2.1: two inline acid endpoints have the
+        // same suffix-locant set; the class family supplies site priorities.
+        let acid_ends=self.groups.len()==2 && self.groups.iter().all(|g|g.role==GroupRole::PrincipalAcid
+            && (self.numbering.first().is_some_and(|n|n.atom==g.parent_atom)||self.numbering.last().is_some_and(|n|n.atom==g.parent_atom)));
+        if self.family != ParentFamily::SaturatedCarbonChain || (!self.groups.is_empty() && !acid_ends) {
+            return Err(unsupported(
+                "mapped suffix-site parent family or characteristic-group competition",
+            ));
+        }
+        let locants = |p: &Self, sites: &[String]| {
+            let mut out = sites.iter().map(|s| p.locant(s)).collect::<Vec<_>>();
+            out.sort_unstable();
+            out
+        };
+        let key = |p: &Self| {
+            (
+                priority_sites
+                    .iter()
+                    .map(|sites| locants(p, sites))
+                    .collect::<Vec<_>>(),
+                p.numbering_key(),
+            )
+        };
+        let mut reverse = self.clone();
+        reverse.numbering.reverse();
+        for (i, a) in reverse.numbering.iter_mut().enumerate() {
+            a.locant = Locant::Arabic(i + 1);
+        }
+        let (mut winner, other) = if key(self) <= key(&reverse) {
+            (self.clone(), reverse)
+        } else {
+            (reverse, self.clone())
+        };
+        if key(&winner) == key(&other) {
+            if winner.equivalent_pattern() != other.equivalent_pattern() {
+                return Err(NamingFailure::Ambiguous {
+                    message:
+                        "applicable suffix-site and prefix criteria leave nonequivalent numberings"
+                            .into(),
+                });
+            }
+            winner.selection = SelectionState::SymmetryEquivalent {
+                candidates: if self.numbering.len() > 1 { 2 } else { 1 },
+            };
+        } else {
+            winner.selection = SelectionState::Unique;
+        }
+        Ok(winner)
+    }
+
+    // P-14.4(c,f,g)/P-65.1.7.5: the caller binds actual suffix sites and
+    // characteristic prefixes before numbering. Compare all prefix locants
+    // together before citation locants; no type is privileged by input order.
+    pub(crate) fn with_attachment_prefix_numbering(&self, sites:&[String], extra:&[(String,String)]) -> Result<Self,NamingFailure> {
+        if self.family!=ParentFamily::SaturatedCarbonChain {return Err(unsupported("attachment/prefix numbering requires a reviewed chain"));}
+        let key=|p:&Self| {
+            let mut prefixes=p.prefixes();
+            prefixes.extend(extra.iter().map(|(atom,word)|Substituent {locant:p.locant(atom),base_name:word.clone(),alphabet_key:word.clone(),complex:false}));
+            carbon_attachments_numbering_key(&sites.iter().map(|s|p.locant(s)).collect::<Vec<_>>(),&prefixes)
+        };
+        let mut reverse=self.clone();reverse.numbering.reverse();
+        for (i,n) in reverse.numbering.iter_mut().enumerate(){n.locant=Locant::Arabic(i+1);}
+        let (mut winner,other)=if key(self)<=key(&reverse){(self.clone(),reverse)}else{(reverse,self.clone())};
+        if key(&winner)==key(&other) {
+            let extra_pattern=|p:&Self|{let mut v=extra.iter().map(|(a,w)|(p.locant(a),w.clone())).collect::<Vec<_>>();v.sort();v};
+            if winner.equivalent_pattern()!=other.equivalent_pattern() || extra_pattern(&winner)!=extra_pattern(&other) {
+                return Err(NamingFailure::Unresolved {message:"attachment/prefix criteria leave distinct mapped patterns".into(),rule_area:"P-14.4/P-65.1.7.5".into(),causes:vec![]});
+            }
+            winner.selection=SelectionState::SymmetryEquivalent{candidates:2};
+        } else {winner.selection=SelectionState::Unique;}
+        Ok(winner)
+    }
+    // Structural prefix records remain mapped until the final realization.
+    pub(super) fn suffix_operation_prefix_records(&self)->Vec<Substituent>{self.prefixes()}
+
+    // P-61.3.1/P-14.4: realize already selected mapped prefixes at the end
+    // of structural decisions; this helper makes no chemical choices.
+    // P-14.3.4.5: caller proves uniform replacement of every remaining
+    // substitutable H on the final suffix-bearing structure before omission.
+    pub(crate) fn suffix_operation_prefixes(
+        &self,
+        complete_uniform_substitution: bool,
+    ) -> Result<String, NamingFailure> {
+        let groups = group_substituents(&self.prefixes());
+        if self.numbering.len() == 1 || complete_uniform_substitution {
+            // P-14.3.4.2(a): all attachments share the single parent atom.
+            return groups
+                .iter()
+                .map(|g| {
+                    let word = render_prefix_groups(std::slice::from_ref(g))
+                        .ok_or_else(|| unsupported("carbon-ion prefix realization"))?;
+                    Ok(word
+                        .split_once('-')
+                        .expect("mapped prefix has locants")
+                        .1
+                        .to_owned())
+                })
+                .collect::<Result<Vec<_>, NamingFailure>>()
+                .map(|v| v.join(""));
+        }
+        render_prefix_groups(&groups).ok_or_else(|| unsupported("carbon-ion prefix realization"))
+    }
+
+    pub fn graph(&self) -> &ChemicalGraphV1 {
+        &self.graph
+    }
+    pub fn parent_family(&self) -> ParentFamily {
+        self.family
+    }
+    pub fn numbering(&self) -> &[AtomLocant] {
+        &self.numbering
+    }
+    pub fn groups(&self) -> &[GroupAssignment] {
+        &self.groups
+    }
+    pub fn substituents(&self) -> &[SubstituentAttachment] {
+        &self.substituents
+    }
+    pub fn selection(&self) -> &SelectionState {
+        &self.selection
+    }
+
+    fn locant(&self, atom: &str) -> usize {
+        self.numbering
+            .iter()
+            .find_map(|entry| {
+                if entry.atom == atom {
+                    if let Locant::Arabic(n) = entry.locant {
+                        return Some(n);
+                    }
+                }
+                None
+            })
+            .expect("validated parent attachment")
+    }
+
+    /// P-12.1/.2: the selected parent basis does not itself grant organic PIN status.
+    pub(crate) fn mononuclear_designation(&self) -> super::general::NameDesignation {
+        use super::general::{
+            NameDesignation, PreferredNameDomain, preferred_name_designation_for_domain,
+        };
+        let ParentFamily::MononuclearHydride { atomic_number } = self.family else {
+            unreachable!("designation domain requires a mononuclear parent");
+        };
+        if !self.graph.atoms.iter().any(|a| a.atomic_number == 6) {
+            return preferred_name_designation_for_domain(
+                PreferredNameDomain::NoncarbonParentOrComponent,
+            )
+            .unwrap();
+        }
+        if matches!(atomic_number, 13 | 31 | 49 | 81) {
+            return NameDesignation::GeneralSystematic;
+        }
+        preferred_name_designation_for_domain(PreferredNameDomain::OrganicCompound).unwrap()
+    }
+
+    // P-29.3.2.1/.2/P-57.1.1.1: terminal alkyl and internal alkanyl
+    // forms share one actual chain; its attachment atom determines the word.
+    pub(crate) fn hydrocarbyl_word_at(
+        &self,
+        atoms: &[String],
+        attachment: &str,
+        order: FreeValenceOrderV1,
+        branches: &[SubstituentAttachment],
+    ) -> Result<String, NamingFailure> {
+        let locant=atoms.iter().position(|a| a==attachment).ok_or_else(||unsupported("carbon attachment is outside residue"))?+1;
+        let stem=ALKANE_ROOTS.get(atoms.len()).ok_or_else(||unsupported("carbon residue exceeds root vocabulary"))?;
+        let ending = match order {
+            FreeValenceOrderV1::Single => "yl",
+            FreeValenceOrderV1::Double => "ylidene",
+            FreeValenceOrderV1::Triple => "ylidyne",
+        };
+        let unit = if locant==1 {format!("{stem}{ending}")} else {format!("{stem}an-{locant}-{ending}")};
+        if branches.is_empty() {
+            return Ok(unit);
+        }
+        let prefixes = branches
+            .iter()
+            .map(|b| {
+                let SubstituentStructure::Halogen { atomic_number, .. } = b.structure else {
+                    unreachable!("qualified halo branch")
+                };
+                Substituent {
+                    locant: atoms.iter().position(|a| a == &b.parent_atom).unwrap() + 1,
+                    base_name: halogen_word(atomic_number).into(),
+                    alphabet_key: halogen_word(atomic_number).into(),
+                    complex: false,
+                }
+            })
+            .collect::<Vec<_>>();
+        let groups = group_substituents(&prefixes);
+        // P-14.3.4.5/.6: full uniform replacement omits detachable
+        // prefix locants, while the parent's essential attachment stays typed.
+        // P-14.3.4.5/P-29.2: child atoms need not occur in the private
+        // mother reference graph. Count the H sites of this mapped path after
+        // reserving the actual external bond; do not consult mother H counts.
+        let external_order = match order {
+            FreeValenceOrderV1::Single => 1usize,
+            FreeValenceOrderV1::Double => 2,
+            FreeValenceOrderV1::Triple => 3,
+        };
+        let uniform = groups.len() == 1 && atoms.iter().enumerate().all(|(i,id)| {
+            let chain_bonds = usize::from(i > 0) + usize::from(i + 1 < atoms.len());
+            let external = if id == attachment { external_order } else { 0 };
+            4usize.checked_sub(chain_bonds + external).is_some_and(|capacity|
+                branches.iter().filter(|b| &b.parent_atom == id).count() == capacity)
+        });
+        let text = if atoms.len() == 1 || uniform {
+            groups
+                .iter()
+                .map(|g| {
+                    let text = render_prefix_groups(std::slice::from_ref(g))
+                        .ok_or_else(|| unsupported("child prefix multiplicity"))?;
+                    Ok(text.split_once('-').unwrap().1.to_owned())
+                })
+                .collect::<Result<Vec<_>, NamingFailure>>()?
+                .join("")
+        } else {
+            render_prefix_groups(&groups).ok_or_else(|| unsupported("child prefix multiplicity"))?
+        };
+        Ok(format!("{text}{unit}"))
+    }
+
+    // P-61.3.2.1/P-67.1.2.5.2/P-16.5.1.3.1: first/next and compound
+    // facts come from the selected parent and real child structures.
+    fn render_mononuclear(&self, atomic_number: u8) -> Result<NamingResult, NamingFailure> {
+        use super::orthography::{
+            Enclosure, MultipliedComponent, enclose, multiplicative_style,
+            render_multiplicative_prefix,
+        };
+        let parent = mononuclear_halogen_parent(atomic_number).expect("qualified parent");
+        let mut words = Vec::new();
+        for child in &self.substituents {
+            let (word, compound, has_locants) = match &child.structure {
+                SubstituentStructure::Halogen { atomic_number, .. } => {
+                    (halogen_word(*atomic_number).into(), false, false)
+                }
+                SubstituentStructure::Phenyl { .. } => ("phenyl".into(), false, false),
+                SubstituentStructure::Hydrocarbyl {
+                    atoms,
+                    order,
+                    branches,
+                } => (
+                    self.hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
+                    !branches.is_empty(),
+                    atoms.first()!=Some(&child.attachment_atom),
+                ),
+                _ => unreachable!("qualified mononuclear substituent"),
+            };
+            words.push((word, compound, has_locants));
+        }
+        // P-14.5.1/.2/.4: compare the complete unit before outer multiplication.
+        words.sort_by(|a, b| super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0));
+        let mut rendered = String::new();
+        let mut index = 0;
+        while index < words.len() {
+            let (word, compound, has_locants) = &words[index];
+            let count = words[index..]
+                .iter()
+                .take_while(|v| **v == words[index])
+                .count();
+            let numerical = super::alkane::MULTIPLIERS
+                .iter()
+                .filter(|s| !s.is_empty())
+                .any(|s| word.starts_with(s));
+            let kind = if *compound {
+                MultipliedComponent::CompoundOrComplexPrefix
+            } else if word.starts_with("dec") {
+                MultipliedComponent::SimpleBeginningWithDec
+            } else if numerical {
+                MultipliedComponent::SimpleBeginningWithMultiplicativePrefix
+            } else {
+                MultipliedComponent::SimpleSubstituent { has_locants: *has_locants }
+            };
+            let wrapped = *compound
+                || *has_locants
+                || index > 0
+                || (count > 1 && super::orthography::requires_parentheses(kind));
+            let component = if wrapped {
+                enclose(word, Enclosure::Round)
+                    .map_err(|message| NamingFailure::InvalidInput { message })?
+            } else {
+                word.clone()
+            };
+            if count > 1 {
+                rendered.push_str(
+                    &render_multiplicative_prefix(count, multiplicative_style(kind))
+                        .map_err(|message| NamingFailure::InvalidInput { message })?,
+                );
+            }
+            rendered.push_str(&component);
+            index += count;
+        }
+        let designation = self.mononuclear_designation();
+        let mut decisions = vec![
+            decision(
+                "P-61.3.2",
+                "selected the actual standard-valence mononuclear parent and its complete mapped halogen/carbon residues",
+            ),
+            decision(
+                "P-14.5.1",
+                "ordered complete substituent units before applying outer multiplicity",
+            ),
+            decision(
+                "P-16.5.1",
+                "enclosed later mononuclear substituents and compound first substituents, keeping the multiplier outside",
+            ),
+        ];
+        if self
+            .substituents
+            .iter()
+            .any(|s| matches!(s.structure, SubstituentStructure::Hydrocarbyl { .. }))
+        {
+            decisions.push(decision("P-29.3.2","named actual endpoint carbon residues from their single/double/triple attachments and mapped halo branches"));
+        }
+        if self
+            .substituents
+            .iter()
+            .any(|s| matches!(s.structure, SubstituentStructure::Phenyl { .. }))
+        {
+            let mut retained = decision(
+                "P-57.1.5",
+                "used the retained preferred phenyl prefix for the complete mapped C6H5 residue",
+            );
+            retained.source_section = "P-57.1.5.2".into();
+            decisions.push(retained);
+        }
+        if matches!(atomic_number, 5 | 14) {
+            // P-67.1.2.5.2: these acid-halide derivatives require the
+            // substitutive parent method rather than an acid-halide class name.
+            let mut method = decision(
+                "P-67.1.2.5",
+                "selected substitutive borane/silane naming for the actual parent halide derivative",
+            );
+            method.source_section = "P-67.1.2.5.2".into();
+            decisions.push(method);
+        }
+        if designation != super::general::NameDesignation::Preferred {
+            decisions.push(decision("P-12.2","kept carbon-free preselected parents and non-PIN Al/Ga/In/Tl derivatives outside organic PIN status"));
+        }
+        Ok(NamingResult {
+            name: format!("{rendered}{}", parent.name),
+            language: NamingLanguage::English,
+            kind: if designation == super::general::NameDesignation::Preferred {
+                NameKind::Preferred
+            } else {
+                NameKind::Systematic
+            },
+            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            decisions,
+            warnings: vec![],
+        })
+    }
+
+    // P-14.4(c,f,g): suffix, all prefix, then citation-order locants. This is a
+    // complete ordering criterion only for the explicitly validated simple parents here.
+    fn numbering_key(&self) -> (Vec<usize>, Vec<usize>, Vec<usize>) {
+        let mut suffix = self
+            .groups
+            .iter()
+            .filter(|g| g.role.is_principal())
+            .map(|g| self.locant(&g.parent_atom))
+            .collect::<Vec<_>>();
+        suffix.sort_unstable();
+        let prefixes = self.prefixes();
+        let mut all = prefixes.iter().map(|p| p.locant).collect::<Vec<_>>();
+        all.sort_unstable();
+        let cited = group_substituents(&prefixes)
+            .into_iter()
+            .flat_map(|g| g.locants)
+            .collect();
+        (suffix, all, cited)
+    }
+
+    fn prefixes(&self) -> Vec<Substituent> {
+        self.substituents
+            .iter()
+            .filter_map(|s| {
+                let word = match &s.structure {
+                    SubstituentStructure::Halogen { atomic_number, .. } => {
+                        halogen_word(*atomic_number).to_owned()
+                    }
+                    SubstituentStructure::HalogenChalcogen { halogen, ligands } => {
+                        halogen_chalcogen_word(&self.graph, halogen, ligands)
+                    }
+                    SubstituentStructure::Hydroxy { .. } => "hydroxy".into(),
+                    SubstituentStructure::Amino { .. } => "amino".into(),
+                    SubstituentStructure::SubstitutedAmino { children, .. } => self
+                        .substituted_amino_word(children).expect("validated mapped subordinate N residues"),
+                    SubstituentStructure::Carboxy { .. } => "carboxy".into(),
+                    SubstituentStructure::Alkoxy { atoms, .. } => {
+                        super::p63_chalcogen::name_p63_2_2_chalcogen_ether_substituent_group(
+                            atoms.len(),
+                            super::p63_chalcogen::P6322SubstituentChalcogen::Oxygen,
+                        )
+                        .expect("validated C1-C4 alkoxy residue")
+                        .substituent_name
+                    }
+                    SubstituentStructure::Hydrocarbyl { .. } | SubstituentStructure::Phenyl { .. } => return None,
+                };
+                // P-16.3.2/.6: multiply a chalcogen-modified group as a
+                // whole when bare di/tri would instead change its ligands.
+                let modified = matches!(&s.structure, SubstituentStructure::HalogenChalcogen { ligands, .. }
+                    if ligands.iter().any(|id| self.graph.atoms.iter().find(|a| &a.id == id).unwrap().atomic_number != 8));
+                // P-16.3.4(c): a simple dithio/diseleno/... unit instead
+                // uses the basic multiplier with parentheses.
+                let complex = modified && !word.starts_with("di") && !word.starts_with("tri") && self.substituents.iter().filter(|other| match &other.structure {
+                    SubstituentStructure::HalogenChalcogen { halogen, ligands } => halogen_chalcogen_word(&self.graph, halogen, ligands) == word,
+                    _ => false,
+                }).count() > 1;
+                Some(Substituent {
+                    locant: self.locant(&s.parent_atom),
+                    base_name: word.clone(),
+                    alphabet_key: word.clone(),
+                    complex: complex || matches!(&s.structure,
+                        SubstituentStructure::SubstitutedAmino { .. }) && word != "anilino",
+                })
+            })
+            .collect()
+    }
+
+    // P-14.4: tied candidates are interchangeable only if every numbered atom
+    // has the same element, H count and attached group roles. No isotope/stereo
+    // is admitted to this domain, so a tied pattern proves its reversal symmetry.
+    fn equivalent_pattern(&self) -> Vec<(u8, Vec<String>)> {
+        self.numbering
+            .iter()
+            .map(|entry| {
+                let atom = self
+                    .graph
+                    .atoms
+                    .iter()
+                    .find(|a| a.id == entry.atom)
+                    .unwrap();
+                let mut roles = self
+                    .groups
+                    .iter()
+                    .filter(|g| g.parent_atom == entry.atom)
+                    .map(|g| format!("{:?}", g.role))
+                    .collect::<Vec<_>>();
+                roles.extend(
+                    self.substituents
+                        .iter()
+                        .filter(|s| s.parent_atom == entry.atom)
+                        .map(|s| match &s.structure {
+                            SubstituentStructure::Halogen { atomic_number, .. } => {
+                                format!("element-{atomic_number}")
+                            }
+                            SubstituentStructure::HalogenChalcogen { halogen, ligands } => {
+                                halogen_chalcogen_word(&self.graph, halogen, ligands)
+                            }
+                            SubstituentStructure::Hydroxy { .. } => "hydroxy".into(),
+                            SubstituentStructure::Amino { .. } => "amino".into(),
+                            SubstituentStructure::SubstitutedAmino { children, .. } => self
+                                .substituted_amino_word(children).expect("validated mapped subordinate N residues"),
+                            SubstituentStructure::Carboxy { .. } => "carboxy".into(),
+                            SubstituentStructure::Alkoxy { atoms, .. } => {
+                                format!("alkoxy-{}", atoms.len())
+                            }
+                            SubstituentStructure::Phenyl { .. } => "phenyl".into(),
+                            SubstituentStructure::Hydrocarbyl { atoms, .. } => {
+                                format!("alkyl-{}", atoms.len())
+                            }
+                        }),
+                );
+                roles.sort();
+                (atom.implicit_hydrogens, roles)
+            })
+            .collect()
+    }
+
+    /// P-62.2.1/.3/P-63.1.2/P-65.1.1/P-65.6.3.2.1: render only after atom-role and numbering selection.
+    // P-103.1.1: common amino-diacid retained competition is a real
+    // candidate obligation, not proof that generic construction is a PIN.
+    pub(crate) fn polyacid_preference_pending(&self)->bool {
+        self.family==ParentFamily::SaturatedCarbonChain && matches!(self.numbering.len(),4|5)
+            && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).count()==2
+            && self.groups.iter().any(|g|g.role==GroupRole::AminoPrefix)
+    }
+    pub fn render(&self) -> Result<NamingResult, NamingFailure> {
+        if self.polyacid_preference_pending() {return Err(NamingFailure::Unresolved {
+            message:"common amino-diacid retained/systematic preferred comparison is unfinished; general construction remains available".into(),
+            rule_area:"P-65.1.2/P-103.1.1 amino-diacids".into(),causes:vec![]});}
+        self.render_with_n_substituents(&[])
+    }
+    // P-65.1.2/P-103.1.1.3: verified general construction is independent
+    // of whether the retained-parent preferred comparison is implemented.
+    pub(crate) fn render_general_polyacid(&self)->Result<NamingResult,NamingFailure> {
+        let mut result=self.render_with_n_substituents(&[])?;
+        if self.polyacid_preference_pending() {result.kind=NameKind::Systematic;}
+        Ok(result)
+    }
+
+    // P-62.2.2/P-14.5/P-16.6.2: bind N-child prefixes before realization,
+    // alongside carbon locants, rather than editing an already completed name.
+    fn render_with_n_substituents(
+        &self,
+        n_substituents: &[SubstituentAttachment],
+    ) -> Result<NamingResult, NamingFailure> {
+        self.render_with_n_context(n_substituents, None)
+    }
+
+    // P-14.3.4.5/.6/P-62.2.2/P-73.1.2.1: the private NH2 reference
+    // does not encode the original N-child count or cation's extra H capacity.
+    fn render_with_n_context(
+        &self,
+        n_substituents: &[SubstituentAttachment],
+        ionic_nitrogens: Option<&[String]>,
+    ) -> Result<NamingResult, NamingFailure> {
+        if let ParentFamily::MononuclearHydride { atomic_number } = self.family {
+            return self.render_mononuclear(atomic_number);
+        }
+        if let ParentFamily::HomogeneousHydride { atomic_number } = self.family {
+            return self.render_homogeneous_halide(atomic_number);
+        }
+        let principal = self.groups.iter().find(|g| g.role.is_principal());
+        let principal_role = principal.map(|g| g.role);
+        let mut principal_n_h = false;
+        for g in self.groups.iter().filter(|g| g.role == GroupRole::PrincipalAmine) {
+            if let FunctionalOccurrence::Amino { nitrogen, .. } = &g.occurrence {
+                let atom = self.graph.atoms.iter().find(|a| &a.id == nitrogen)
+                    .ok_or_else(|| unsupported("mapped principal nitrogen is absent"))?;
+                let capacity = usize::from(atom.implicit_hydrogens)
+                    + usize::from(ionic_nitrogens.is_some_and(|sites| sites.contains(nitrogen)));
+                let children = n_substituents.iter().filter(|s| &s.parent_atom == nitrogen).count();
+                principal_n_h |= capacity.checked_sub(children)
+                    .ok_or_else(|| unsupported("N attachments exceed mapped hydrogen capacity"))? > 0;
+            }
+        }
+        let mut result = match self.family {
+            ParentFamily::SaturatedCarbonChain if principal.is_none() => NamingResult {
+                name: format!("{}ane", ALKANE_ROOTS[self.numbering.len()]),
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: vec![decision(
+                    if self.numbering.len() == 1 {
+                        "P-21.1.1"
+                    } else {
+                        "P-21.2.1"
+                    },
+                    "constructed the validated saturated carbon parent hydride",
+                )],
+                warnings: vec![],
+            },
+            ParentFamily::SaturatedCarbonChain | ParentFamily::BenzeneParent
+                if principal_role == Some(GroupRole::PrincipalAmine) =>
+            {
+                // P-62.2.1.2: use the suffix on the selected carbon parent.
+                let n = self.numbering.len();
+                let locant = self.locant(&principal.unwrap().parent_atom);
+                let mut sites = self
+                    .groups
+                    .iter()
+                    .filter(|g| g.role == GroupRole::PrincipalAmine)
+                    .map(|g| self.locant(&g.parent_atom))
+                    .collect::<Vec<_>>();
+                sites.sort_unstable();
+                // P-62.2.4.1.2: every eligible NH2 is a suffix occurrence;
+                // preserve repeated locants and elide multiplier terminal a.
+                let name = if sites.len() > 1 {
+                    let parent = if self.family == ParentFamily::BenzeneParent {
+                        "benzene".into()
+                    } else {format!("{}ane", ALKANE_ROOTS[n])};
+                    let locants=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+                    if ionic_nitrogens.is_some() {
+                        // P-73.1.2.1/P-16.3.5(c): aminium is a cumulative
+                        // characteristic suffix; its own multiplicity is bis/tris.
+                        let term=super::fundamentals::complex_numerical_term(sites.len())
+                            .map_err(|_|unsupported("polyaminium suffix multiplicity"))?;
+                        format!("{parent}-{locants}-{term}(aminium)")
+                    } else {
+                        // P-62.2.4.1.2: neutral polyamine retains the basic
+                        // series and its parent locants, including mononuclear1.
+                        let term=super::fundamentals::basic_numerical_term(sites.len())
+                            .map_err(|_|unsupported("polyamine suffix multiplicity"))?;
+                        format!("{parent}-{locants}-{}amine",term.trim_end_matches('a'))
+                    }
+                } else if n <= 2 {
+                    format!("{}anamine", ALKANE_ROOTS[n])
+                } else {
+                    format!("{}an-{locant}-amine", ALKANE_ROOTS[n])
+                };
+                NamingResult {
+                    name,
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                    rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                    decisions: vec![decision(
+                        if sites.len() > 1 {
+                            "P-62.2.4"
+                        } else {
+                            "P-62.2.1"
+                        },
+                        "expressed all mapped principal NH2 occurrences by the amine suffix on the carbon parent",
+                    )],
+                    warnings: vec![],
+                }
+            }
+            ParentFamily::SaturatedCarbonChain => {
+                // P-65.1.2.1/.2.1: every actual suffix occurrence participates.
+                let acids=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).collect::<Vec<_>>();
+                if acids.len()>1 {
+                    let mut locants=acids.iter().map(|g|self.locant(&g.parent_atom)).collect::<Vec<_>>();locants.sort_unstable();
+                    let external=acids.iter().all(|g|matches!(&g.occurrence,FunctionalOccurrence::Carboxyl {carbon,..} if !self.numbering.iter().any(|n|&n.atom==carbon)));
+                    if external {
+                        // P-14.3.4.2(a): a single parent atom has no variable locant.
+                        let positions=if self.numbering.len()==1 {String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
+                        NamingResult {name:format!("{}ane{}{}carboxylic acid",ALKANE_ROOTS[self.numbering.len()],positions,super::fundamentals::basic_numerical_term(locants.len()).map_err(|e|unsupported(&e))?),
+                            language:NamingLanguage::English,kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                            decisions:vec![decision("P-65.1.2.2","P-65.1.2.2.1: expressed all actual external carboxyl groups by a counted and locanted suffix")],warnings:vec![]}
+                    } else {
+                        render_functional_result(OxygenFunctionClass::CarboxylicAcid,self.numbering.len(),&locants,&[],&[])?
+                    }
+                } else {
+                let class = if principal_role == Some(GroupRole::PrincipalAlcohol) {
+                    OxygenFunctionClass::Alcohol
+                } else {
+                    OxygenFunctionClass::CarboxylicAcid
+                };
+                render_functional_result(
+                    class,
+                    self.numbering.len(),
+                    &[self.locant(&principal.unwrap().parent_atom)],
+                    &[],
+                    &[],
+                )?
+                }
+            }
+            ParentFamily::MononuclearHydride { .. } | ParentFamily::HomogeneousHydride { .. } => {
+                unreachable!("handled before carbon-parent rendering")
+            }
+            ParentFamily::BenzeneParent => {
+                return Err(unsupported(
+                    "benzene parent suffix family is not represented",
+                ));
+            }
+            ParentFamily::AnilineParent => NamingResult {
+                name: "aniline".into(),
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: vec![decision(
+                    "P-62.2.1",
+                    "used the retained aniline functional parent on its actual C6 ring and amino site",
+                )],
+                warnings: vec![],
+            },
+            ParentFamily::PhenolParent => NamingResult {
+                name: "phenol".into(),
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: vec![decision("P-63.1.1",
+                    "used the retained phenol parent on its actual OH-anchored six-carbon cycle")],
+                warnings: vec![],
+            },
+            ParentFamily::BenzoicParent => NamingResult {
+                name: "benzoic acid".into(),
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+                rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+                decisions: vec![],
+                warnings: vec![],
+            },
+        };
+        if principal_role == Some(GroupRole::PrincipalEster) {
+            // P-65.6.3.2.1: acid-derived anion follows the O-bound organyl name.
+            result.name = match (self.family, self.numbering.len()) {
+                (ParentFamily::BenzoicParent, _) => "benzoate".into(),
+                (_, 1) => "formate".into(),
+                (_, 2) => "acetate".into(),
+                (_, n) => format!("{}anoate", ALKANE_ROOTS[n]),
+            };
+        }
+        let prefixes = self.prefixes();
+        let mut groups = group_substituents(&prefixes);
+        // P-16.5.2.4: these typed N groups contain derived (not intrinsic
+        // parent-hydride) enclosures; propagate that fact to realization.
+        for s in &self.substituents {
+            if let SubstituentStructure::SubstitutedAmino { children, .. } = &s.structure {
+                let word = self.substituted_amino_word(children)?;
+                if word.contains('(') {
+                    if let Some(g) = groups.iter_mut().find(|g| g.base_name == word) {
+                        g.use_square_brackets = true;
+                    }
+                }
+            }
+        }
+        if !groups.is_empty() || !n_substituents.is_empty() {
+            // P-14.3.4.6: in the retained acetic parent all skeletal
+            // substitutable H sites are carbon2 (acid O-H excluded). This
+            // property survives salt/ester functionalization of its OH.
+            let acetic_single_position = self.family == ParentFamily::SaturatedCarbonChain
+                && self.numbering.len() == 2
+                && matches!(
+                    principal_role,
+                    Some(GroupRole::PrincipalAcid | GroupRole::PrincipalEster)
+                );
+            // P-14.3.4.5/.6: omit unambiguous C1 locants, or locants for complete
+            // uniform halogen substitution. Acid/alcohol O-H is not substitutable here.
+            // P-14.3.4.3, originalPDF69: chloropropanedioic acid has
+            // one carbon substitution position; no scalar acid guess is used.
+            let polyacid_single_position=self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()==3
+                && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).count()==2
+                && groups.len()==1 && groups[0].locants.len()==1;
+            let omit = acetic_single_position || polyacid_single_position
+                || (self.family == ParentFamily::SaturatedCarbonChain
+                    && ((self.numbering.len() == 1 && !principal_n_h)
+                        || (principal.is_none()
+                            && self.numbering.len() == 2
+                            && prefixes.len() == 1)))
+                || (groups.len() == 1
+                    // P-14.3.3/.4.5: N locants remain essential, and N-H
+                    // on a principal amino suffix is substitutable too.
+                    // Carbon saturation alone cannot prove uniform replacement.
+                    && n_substituents.is_empty()
+                    && !principal_n_h
+                    && self.numbering.iter().all(|n| {
+                        self.graph
+                            .atoms
+                            .iter()
+                            .find(|a| a.id == n.atom)
+                            .unwrap()
+                            .implicit_hydrogens
+                            == 0
+                    }));
+            // P-14.3.3, PDF p.67 explicitly contrasts the general name
+            // 2-chloroethanol with the PIN 2-chloroethan-1-ol. Essential
+            // prefix locants require the alcohol suffix locant as well.
+            if !groups.is_empty()
+                && !omit
+                && self.family == ParentFamily::SaturatedCarbonChain
+                && self.numbering.len() == 2
+                && principal_role == Some(GroupRole::PrincipalAlcohol)
+            {
+                result.name = format!("ethan-{}-ol", self.locant(&principal.unwrap().parent_atom));
+            }
+            // P-14.3.3/P-62.2.1: essential prefix locants retain the C2
+            // parent-unit suffix locant, as for the alcohol parent.
+            if !groups.is_empty()
+                && !omit
+                && self.family == ParentFamily::SaturatedCarbonChain
+                && self.numbering.len() == 2
+                && principal_role == Some(GroupRole::PrincipalAmine)
+                && self
+                    .groups
+                    .iter()
+                    .filter(|g| g.role == GroupRole::PrincipalAmine)
+                    .count()
+                    == 1
+            {
+                result.name = format!(
+                    "ethan-{}-amine",
+                    self.locant(&principal.unwrap().parent_atom)
+                );
+            }
+            let prefix = if !n_substituents.is_empty() {
+                let mut units = self.n_prefix_units(n_substituents)?;
+                for g in &groups {
+                    let rendered =
+                        render_prefix_groups(std::slice::from_ref(g)).ok_or_else(|| {
+                            unsupported("prefix multiplicity exceeds the migrated renderer")
+                        })?;
+                    let rendered = if omit {
+                        rendered.split_once('-').unwrap().1.to_owned()
+                    } else {
+                        rendered
+                    };
+                    units.push((g.base_name.clone(), rendered));
+                }
+                units.sort_by(|a, b| {
+                    super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0)
+                });
+                units
+                    .into_iter()
+                    .map(|(_, word)| word)
+                    .collect::<Vec<_>>()
+                    .join("-")
+            } else if omit {
+                groups
+                    .iter()
+                    .map(|g| {
+                        // P-14.3.4/P-16.3: omit only the locant token at
+                        // final realization. Preserve the shared renderer's
+                        // outer multiplier and complete group enclosures.
+                        let rendered =
+                            render_prefix_groups(std::slice::from_ref(g)).ok_or_else(|| {
+                                unsupported("prefix multiplicity exceeds the migrated renderer")
+                            })?;
+                        Ok(rendered
+                            .split_once('-')
+                            .expect("renderer emits numeric locants")
+                            .1
+                            .to_owned())
+                    })
+                    .collect::<Result<Vec<_>, NamingFailure>>()?
+                    .join("")
+            } else {
+                render_prefix_groups(&groups).ok_or_else(|| {
+                    unsupported("prefix multiplicity exceeds the migrated renderer")
+                })?
+            };
+            result.name = format!("{prefix}{}", result.name);
+        }
+        if principal_role == Some(GroupRole::PrincipalEster) {
+            let alkyl = self
+                .substituents
+                .iter()
+                .find_map(|s| {
+                    if let SubstituentStructure::Hydrocarbyl { atoms, .. } = &s.structure {
+                        Some(atoms.len())
+                    } else {
+                        None
+                    }
+                })
+                .unwrap();
+            result.name = format!("{}yl {}", ALKANE_ROOTS[alkyl], result.name);
+        }
+        result.kind = if matches!(self.family, ParentFamily::AnilineParent | ParentFamily::PhenolParent)
+            && prefixes.is_empty()
+            && n_substituents.is_empty()
+        {
+            NameKind::Retained
+        } else if principal_role == Some(GroupRole::PrincipalAcid)
+            && prefixes.is_empty()
+            && (self.family == ParentFamily::BenzoicParent || self.numbering.len() <= 2)
+        {
+            NameKind::Retained
+        } else {
+            NameKind::Preferred
+        };
+        for (section, summary) in [
+            (
+                "P-14.4",
+                "compared every direction of the validated parent using suffix, prefix and citation-order locants",
+            ),
+            (
+                "P-14.3.3",
+                "retained every required parent-unit locant when a detachable prefix makes locants essential",
+            ),
+            (
+                "P-14.5.1",
+                "grouped structured prefixes alphabetically only during final rendering",
+            ),
+        ] {
+            result.decisions.push(decision(section, summary));
+        }
+        if self.family == ParentFamily::BenzoicParent
+            || matches!(
+                principal_role,
+                Some(GroupRole::PrincipalAcid | GroupRole::PrincipalEster)
+            )
+        {
+            result.decisions.push(decision(
+                "P-65.1.1",
+                "applied retained acid parent policy to the mapped acid component",
+            ));
+        }
+        if principal_role == Some(GroupRole::PrincipalEster) {
+            result.decisions.push(decision(
+                "P-65.6.3.2",
+                "rendered the original O-bound organyl component before the acid-derived anion",
+            ));
+            result.decisions.push(decision("P-65.6.3.3.1", "constructed a monoester from one monobasic acid component and one monohydroxylic organyl component"));
+        }
+        if self
+            .groups
+            .iter()
+            .any(|g| g.role == GroupRole::HydroxyPrefix)
+        {
+            result.decisions.push(decision("P-63.1.4", "expressed the separately mapped hydroxy group as a prefix below the senior acid or ester group"));
+        }
+        if self
+            .groups
+            .iter()
+            .any(|g| g.role == GroupRole::CarboxyPrefix)
+        {
+            result.decisions.push(decision("P-65.6.2","kept complete free carboxyl groups as mapped prefixes in the private partial-salt reference"));
+        }
+        if self.groups.iter().any(|g| g.role == GroupRole::AminoPrefix) {
+            result.decisions.push(decision("P-62.2.3", "expressed separately mapped NH2 occurrences as amino prefixes below the senior characteristic group"));
+        }
+        if principal.is_some() {
+            result.decisions.push(decision("P-41", "assigned principal and subordinate roles to actual, possibly overlapping functional occurrences"));
+        }
+        if self
+            .substituents
+            .iter()
+            .any(|s| matches!(s.structure, SubstituentStructure::Halogen { .. }))
+        {
+            result.decisions.push(decision("P-61.3.1", "expressed standard-valence carbon-bound halogens by substitutive prefixes rather than skeletal replacement"));
+        }
+        if self
+            .substituents
+            .iter()
+            .any(|s| matches!(s.structure, SubstituentStructure::HalogenChalcogen { .. }))
+        {
+            result.decisions.push(decision("P-67.1.4.5", "formed a compulsory halogen/chalcogen prefix from its mapped center and terminal ligand atoms and attached it to the selected parent"));
+        }
+        if self
+            .substituents
+            .iter()
+            .any(|s| matches!(s.structure, SubstituentStructure::Alkoxy { .. }))
+        {
+            result.decisions.push(decision("P-51.1.1", "selected substitutive nomenclature over functional-class ether nomenclature using the P-51.2 exception policy"));
+            result.decisions.push(decision("P-63.2.4", "selected a substitutive ether name from the complete mapped carbon parent and actual O-bound alkyl residues"));
+            result.decisions.push(decision("P-51.4.1", "excluded skeletal replacement because fewer than four isolated ether heterounits occur in the validated unbranched C/O chain"));
+        }
+        Ok(result)
+    }
+}
+
+pub(crate) fn decision(section: &str, summary: &str) -> RuleDecision {
+    let record = crate::rules::ENGLISH_HYDROCARBON_RULES
+        .iter()
+        .find(|r| r.source_section == section)
+        .expect("reviewed section is registered");
+    RuleDecision {
+        rule_id: record.rule_id.into(),
+        source_section: section.into(),
+        summary: summary.into(),
+    }
+}
+
+// P-29.3.2.2/P-14.4: for one free-valence site, its locant is senior
+// to detachable-prefix sets and then citation-order locants.
+pub(super) fn carbon_attachment_numbering_key(
+    root: usize,
+    prefixes: &[Substituent],
+) -> (usize, Vec<usize>, Vec<usize>) {
+    let (_,all,cited)=carbon_attachments_numbering_key(&[root],prefixes);
+    (root,all,cited)
+}
+// P-14.4(c,f,g): all actual free-valence suffix sites precede the common
+// detachable-prefix set and then citation locants.
+pub(super) fn carbon_attachments_numbering_key(sites:&[usize],prefixes:&[Substituent])->(Vec<usize>,Vec<usize>,Vec<usize>){
+    let mut suffix=sites.to_vec();suffix.sort_unstable();
+    let mut all=prefixes.iter().map(|p|p.locant).collect::<Vec<_>>();all.sort_unstable();
+    let cited=group_substituents(prefixes).into_iter().flat_map(|g|g.locants).collect();
+    (suffix,all,cited)
+}
+fn unsupported(feature: &str) -> NamingFailure {
+    NamingFailure::Unsupported {
+        feature: feature.into(),
+        rule_area: "P-14.4/P-41/P-62/P-63.1.2/P-65 mapped organic domain".into(),
+    }
+}
+fn halogen_word(z: u8) -> &'static str {
+    match z {
+        9 => "fluoro",
+        17 => "chloro",
+        35 => "bromo",
+        53 => "iodo",
+        _ => unreachable!(),
+    }
+}
+// P-61.3.2.3/P-67.1.4.5: realization consumes the actual mapped group,
+// sharing the compulsory prefix policy with the open-group helper.
+fn halogen_chalcogen_word(graph: &ChemicalGraphV1, center: &str, ligands: &[String]) -> String {
+    let z = |id: &str| {
+        graph
+            .atoms
+            .iter()
+            .find(|a| a.id == id)
+            .unwrap()
+            .atomic_number
+    };
+    super::p67_prefixes::halogen_chalcogen_prefix_name(
+        z(center),
+        &ligands.iter().map(|id| z(id)).collect::<Vec<_>>(),
+    )
+    .expect("qualified halogen/chalcogen occurrence")
+}
+fn neighbors<'a>(graph: &'a ChemicalGraphV1, id: &str) -> Vec<(&'a str, BondKind)> {
+    graph
+        .bonds
+        .iter()
+        .filter_map(|b| {
+            if b.atoms[0] == id {
+                Some((b.atoms[1].as_str(), b.kind))
+            } else if b.atoms[1] == id {
+                Some((b.atoms[0].as_str(), b.kind))
+            } else {
+                None
+            }
+        })
+        .collect()
+}
+
+// P-44.3.2/P-14.4: linear carbon parents have exactly two orientations. This
+// traversal checks the complete set without enumerating arbitrary graph paths.
+fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option<Vec<String>> {
+    if atoms.is_empty() || atoms.len() > 20 {
+        return None;
+    }
+    if atoms.len() == 1 {
+        return Some(atoms.iter().cloned().collect());
+    }
+    let adjacent = |id: &str| {
+        neighbors(graph, id)
+            .into_iter()
+            .filter(|(a, _)| atoms.contains(*a))
+            .collect::<Vec<_>>()
+    };
+    let ends = atoms
+        .iter()
+        .filter(|a| adjacent(a).len() == 1)
+        .collect::<Vec<_>>();
+    if ends.len() != 2
+        || atoms.iter().any(|a| {
+            adjacent(a).len() > 2 || adjacent(a).iter().any(|(_, k)| *k != BondKind::Single)
+        })
+    {
+        return None;
+    }
+    let mut path = vec![ends[0].clone()];
+    while let Some(next) = adjacent(path.last().unwrap())
+        .into_iter()
+        .find(|(a, _)| !path.iter().any(|p| p == a))
+    {
+        path.push(next.0.to_owned());
+    }
+    (path.len() == atoms.len()).then_some(path)
+}
+
+// P-22.1.2/P-65.1.1: the carbon bearing the carboxyl component is ring position
+// one. Recognize a connected C6 cycle using actual aromatic or alternating bonds.
+pub(crate) fn benzene_cycle(
+    graph: &ChemicalGraphV1,
+    atoms: &BTreeSet<String>,
+    start: &str,
+) -> Option<Vec<String>> {
+    if atoms.len() != 6 || !atoms.contains(start) {
+        return None;
+    }
+    let adjacent = |id: &str| {
+        neighbors(graph, id)
+            .into_iter()
+            .filter(|(a, _)| atoms.contains(*a))
+            .collect::<Vec<_>>()
+    };
+    if atoms.iter().any(|a| adjacent(a).len() != 2) {
+        return None;
+    }
+    let mut path = vec![start.to_owned()];
+    while path.len() < 6 {
+        let next = adjacent(path.last()?)
+            .into_iter()
+            .find(|(a, _)| !path.iter().any(|p| p == a))?;
+        path.push(next.0.to_owned());
+    }
+    let mut kinds = Vec::new();
+    for i in 0..6 {
+        kinds.push(
+            adjacent(&path[i])
+                .into_iter()
+                .find(|(a, _)| *a == path[(i + 1) % 6])?
+                .1,
+        );
+    }
+    let aromatic = kinds.iter().all(|k| *k == BondKind::Aromatic);
+    let kekule = kinds.iter().enumerate().all(|(i, k)| {
+        *k == if i % 2 == 0 {
+            BondKind::Single
+        } else {
+            BondKind::Double
+        }
+    }) || kinds.iter().enumerate().all(|(i, k)| {
+        *k == if i % 2 == 0 {
+            BondKind::Double
+        } else {
+            BondKind::Single
+        }
+    });
+    (aromatic || kekule).then_some(path)
+}
+
+/// `None` means outside the migrated domain. Once recognized, invalid chemistry or
+/// an unresolved comparison is an error and must not silently fall back to an old route.
+pub fn plan_organic_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    plan_organic_graph_for_ionic_site(graph, None)
+}
+
+// P-72.2.2.2.2/P-63.8.3: a designated anionic suffix site outranks
+// remaining neutral hydroxy prefixes. The reference graph stays neutral;
+// only the ionic plan may consume this private precursor operation.
+pub(crate) fn plan_organic_graph_for_ionic_site(
+    graph: &ChemicalGraphV1,
+    ionic_oxygen: Option<&str>,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    plan_organic_graph_for_ionic_sites(graph, ionic_oxygen, None)
+}
+
+// P-73.1.2.1/P-77.1.2: an actual protonated amino site is the suffix;
+// the neutral reference cannot choose a different NH2 merely by storage order.
+pub(crate) fn plan_organic_graph_for_aminium_site(
+    graph: &ChemicalGraphV1,
+    nitrogen: &str,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    plan_organic_graph_for_aminium_sites(graph, &[nitrogen.to_owned()])
+}
+// P-73.1.2.1/P-62.2.4: the complete designated N set supplies suffix
+// seniority; carbon topology and all numbering criteria remain shared.
+pub(crate) fn plan_organic_graph_for_aminium_sites(
+    graph: &ChemicalGraphV1,
+    nitrogens: &[String],
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    if nitrogens.is_empty() {
+        return Ok(None);
+    }
+    plan_organic_graph_for_ionic_sites(graph, None, Some(nitrogens))
+}
+
+fn plan_organic_graph_for_ionic_sites(
+    graph: &ChemicalGraphV1,
+    ionic_oxygen: Option<&str>,
+    ionic_nitrogens: Option<&[String]>,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    crate::engine::validate_public_graph_semantics(graph)?;
+    // P-12.4/P-29.2/P-56.4: a typed open attachment belongs to a
+    // substituent graph, not the closed molecular plan migrated here.
+    if !graph
+        .free_valence_topology()
+        .map_err(|message| NamingFailure::InvalidInput { message })?
+        .sites
+        .is_empty()
+    {
+        return Ok(None);
+    }
+    if let Some(plan) = plan_homogeneous_halogen_graph(graph)? {
+        return Ok(Some(plan));
+    }
+    if let Some(plan) = plan_mononuclear_halogen_graph(graph)? {
+        return Ok(Some(plan));
+    }
+    // P-62/P-63/P-65: only neutral, isotope-free, stereo-free closed single molecules in this
+    // migration. Other domains retain their existing separately bounded routes.
+    // Implementation-domain bound, not a chemical naming rule: the largest
+    // migrated residue has at most 40 C atoms and up to four atoms per
+    // carbon-bound halogen/chalcogen group. A conservative 256-atom cap
+    // declines larger graphs before local perception; otherwise a 9999-C
+    // legacy parent would pay repeated full adjacency scans for an inapplicable route.
+    if graph.atoms.len() > 256
+        || graph.components.len() != 1
+        || graph.components[0].count != 1
+        || !graph.stereo.is_empty()
+        || graph.atoms.iter().any(|a| {
+            a.isotope.is_some()
+                || a.formal_charge != 0
+                || a.radical != RadicalState::None
+                || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53)
+        })
+    {
+        return Ok(None);
+    }
+    if let Some(plan) = plan_acyclic_ether(graph)? {
+        return Ok(Some(plan));
+    }
+    let facts =
+        functional_occurrences(graph).map_err(|message| NamingFailure::InvalidInput { message })?;
+    let acids = facts
+        .iter()
+        .filter(|f| matches!(f, FunctionalOccurrence::Carboxyl { .. }))
+        .collect::<Vec<_>>();
+    let esters = facts
+        .iter()
+        .filter(|f| matches!(f, FunctionalOccurrence::Ester { .. }))
+        .collect::<Vec<_>>();
+    // P-65.1.2.1/.2.1: keep every neutral principal acid; ionic partial
+    // acid references retain their separate actual site operation.
+    let neutral_polyacids=acids.len()>1 && esters.is_empty() && ionic_oxygen.is_none() && ionic_nitrogens.is_none();
+    if acids.len() + esters.len() > 1 && !neutral_polyacids {
+        // P-65.6.2.3.1: only the private ionic reference may select one
+        // actual charged acid site and keep the remaining neutral acids as
+        // prefixes. Ordinary neutral polyacid suffix selection is unchanged.
+        if !esters.is_empty()
+            || !ionic_oxygen.is_some_and(|site| {
+                acids.iter().any(
+                    |f| matches!(f, FunctionalOccurrence::Carboxyl {hydroxy,..} if hydroxy==site),
+                )
+            })
+        {
+            return Ok(None);
+        }
+    }
+    // P-41 Table4.1: reuse the existing class order, not route success.
+    // Unrecognized overlapping functions still fail complete atom accounting.
+    let principal_class = facts
+        .iter()
+        .filter_map(|f| match f {
+            FunctionalOccurrence::Carboxyl { .. } => Some("acids"),
+            FunctionalOccurrence::Ester { .. } => Some("esters"),
+            FunctionalOccurrence::Hydroxy { .. } => Some("hydroxy compounds"),
+            FunctionalOccurrence::Amino { .. } => Some("amines"),
+            _ => None,
+        })
+        .min_by_key(|label| {
+            super::preferred::p41_seniority_class_rank(label).expect("registered P-41 class")
+        });
+    let mut excluded = BTreeSet::new();
+    let mut groups = Vec::new();
+    let mut substituents = Vec::new();
+    let mut acid_carbon = None;
+    let principal = if matches!(principal_class, Some("acids" | "esters")) {
+        let fact = if let Some(site) = ionic_oxygen {
+            acids
+                .iter()
+                .copied()
+                .find(|f| matches!(f,FunctionalOccurrence::Carboxyl {hydroxy,..} if hydroxy==site))
+                .or_else(|| acids.first().copied())
+                .or_else(|| esters.first().copied())
+                .unwrap()
+        } else {
+            *acids.first().or(esters.first()).unwrap()
+        };
+        let (carbon, oxo, oxygen, organyl) = match fact {
+            FunctionalOccurrence::Carboxyl {
+                carbon,
+                oxo,
+                hydroxy,
+            } => (carbon, oxo, hydroxy, None),
+            FunctionalOccurrence::Ester {
+                carbon,
+                oxo,
+                oxygen,
+                organyl,
+            } => (carbon, oxo, oxygen, Some(organyl)),
+            _ => unreachable!(),
+        };
+        excluded.extend([oxo.clone(), oxygen.clone()]);
+        if let Some(organyl) = organyl {
+            // P-65.6.3.2.1: cut the actual ester O-C bond, never synthesize an
+            // acid graph. The isolated alcohol residue must be an unsubstituted
+            // saturated unbranched alkyl group attached through an endpoint.
+            let mut pending = vec![organyl.clone()];
+            let mut alkyl = BTreeSet::new();
+            while let Some(a) = pending.pop() {
+                if a == *oxygen || !alkyl.insert(a.clone()) {
+                    continue;
+                }
+                for (next, _) in neighbors(graph, &a) {
+                    if next != oxygen {
+                        pending.push(next.to_owned());
+                    }
+                }
+            }
+            if alkyl.iter().any(|id| {
+                graph
+                    .atoms
+                    .iter()
+                    .find(|a| &a.id == id)
+                    .unwrap()
+                    .atomic_number
+                    != 6
+            }) {
+                return Ok(None);
+            }
+            let Some(mut path) = chain(graph, &alkyl) else {
+                return Ok(None);
+            };
+            if path.last() == Some(organyl) {
+                path.reverse();
+            }
+            if path.first() != Some(organyl) {
+                return Ok(None);
+            }
+            excluded.extend(alkyl);
+            substituents.push(SubstituentAttachment {
+                parent_atom: oxygen.clone(),
+                attachment_atom: organyl.clone(),
+                structure: SubstituentStructure::Hydrocarbyl {
+                    atoms: path,
+                    order: FreeValenceOrderV1::Single,
+                    branches: vec![],
+                },
+            });
+        }
+        acid_carbon = Some(carbon.clone());
+        Some(GroupAssignment {
+            occurrence: fact.clone(),
+            role: if organyl.is_some() {
+                GroupRole::PrincipalEster
+            } else {
+                GroupRole::PrincipalAcid
+            },
+            parent_atom: carbon.clone(),
+        })
+    } else if principal_class == Some("hydroxy compounds") {
+        let hydroxy = facts
+            .iter()
+            .filter(|f| matches!(f, FunctionalOccurrence::Hydroxy { .. }))
+            .collect::<Vec<_>>();
+        let selected = if let Some(id) = ionic_oxygen {
+            hydroxy
+                .iter()
+                .find(|f| matches!(f,FunctionalOccurrence::Hydroxy{oxygen,..} if oxygen==id))
+                .copied()
+        } else if hydroxy.len() == 1 {
+            Some(hydroxy[0])
+        } else {
+            None
+        };
+        let Some(selected) = selected else {
+            return Ok(None);
+        };
+        let FunctionalOccurrence::Hydroxy { carbon, oxygen } = selected else {
+            unreachable!()
+        };
+        excluded.insert(oxygen.clone());
+        Some(GroupAssignment {
+            occurrence: selected.clone(),
+            role: GroupRole::PrincipalAlcohol,
+            parent_atom: carbon.clone(),
+        })
+    } else if principal_class == Some("amines") {
+        // P-62.2.4.1.2: retain the complete primary-amino suffix set.
+        let amino = facts
+            .iter()
+            .filter(|f| matches!(f, FunctionalOccurrence::Amino { .. }))
+            .collect::<Vec<_>>();
+        // P-73.1.2.1/P-77.1.2: the private ionic reference designates
+        // the complete charged suffix set among the neutral amino groups.
+        let selected = match ionic_nitrogens {
+            Some(sites) => amino
+                .iter()
+                .copied()
+                .filter(|f| {
+                    matches!(f,
+                FunctionalOccurrence::Amino { nitrogen, .. } if sites.contains(nitrogen))
+                })
+                .collect::<Vec<_>>(),
+            None => amino,
+        };
+        if selected.is_empty() {
+            return Ok(None);
+        }
+        for fact in selected {
+            let FunctionalOccurrence::Amino {
+                attached_atom,
+                nitrogen,
+            } = fact
+            else {
+                unreachable!()
+            };
+            excluded.insert(nitrogen.clone());
+            groups.push(GroupAssignment {
+                occurrence: fact.clone(),
+                role: GroupRole::PrincipalAmine,
+                parent_atom: attached_atom.clone(),
+            });
+        }
+        None
+    } else {
+        None
+    };
+    groups.extend(principal);
+    if neutral_polyacids {
+        for fact in &acids {
+            let FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy}=fact else {unreachable!()};
+            if acid_carbon.as_ref()==Some(carbon) {continue;}
+            excluded.extend([oxo.clone(),hydroxy.clone()]);
+            groups.push(GroupAssignment {occurrence:(**fact).clone(),role:GroupRole::PrincipalAcid,parent_atom:carbon.clone()});
+        }
+        // P-65.1.2.2.1: above two, every carboxyl carbon is external.
+        if acids.len()>2 {
+            for g in groups.iter_mut().filter(|g|g.role==GroupRole::PrincipalAcid) {
+                let FunctionalOccurrence::Carboxyl {carbon,..}=&g.occurrence else {unreachable!()};
+                let attached=neighbors(graph,carbon).into_iter().filter(|(id,k)|*k==BondKind::Single
+                    && graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==6)).collect::<Vec<_>>();
+                let [(anchor,_)]=attached.as_slice() else {return Ok(None);};
+                excluded.insert(carbon.clone());g.parent_atom=(*anchor).to_owned();
+            }
+            acid_carbon=None;
+        }
+    }
+    // P-65.6.2.3.1/P-77.3.2: the known remaining free acids are complete
+    // carboxy attachments, not extra atoms silently included in the suffix parent.
+    for fact in &acids {
+        let FunctionalOccurrence::Carboxyl {
+            carbon,
+            oxo,
+            hydroxy,
+        } = fact
+        else {
+            unreachable!()
+        };
+        if neutral_polyacids || acid_carbon.as_ref() == Some(carbon) {
+            continue;
+        }
+        let attachments = neighbors(graph, carbon)
+            .into_iter()
+            .filter(|(id, kind)| {
+                *kind == BondKind::Single
+                    && graph
+                        .atoms
+                        .iter()
+                        .any(|a| &a.id == *id && a.atomic_number == 6)
+            })
+            .collect::<Vec<_>>();
+        let [(attached, _)] = attachments.as_slice() else {
+            return Ok(None);
+        };
+        excluded.extend([carbon.clone(), oxo.clone(), hydroxy.clone()]);
+        groups.push(GroupAssignment {
+            occurrence: (**fact).clone(),
+            role: GroupRole::CarboxyPrefix,
+            parent_atom: (*attached).to_owned(),
+        });
+        substituents.push(SubstituentAttachment {
+            parent_atom: (*attached).to_owned(),
+            attachment_atom: carbon.clone(),
+            structure: SubstituentStructure::Carboxy {
+                carbon: carbon.clone(),
+                oxo: oxo.clone(),
+                hydroxy: hydroxy.clone(),
+            },
+        });
+    }
+    // P-41/P-62.2.3: first select the senior functional mother. Its C-C
+    // component determines the attachment; other N-bound C residues are
+    // mapped children, not extra atoms competing to form the mother chain.
+    if let Some(anchor) = groups.first().filter(|g| matches!(g.role,
+        GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalAlcohol)) {
+        let mut mother = BTreeSet::new();
+        let mut todo = vec![anchor.parent_atom.clone()];
+        while let Some(id) = todo.pop() {
+            if !mother.insert(id.clone()) { continue; }
+            for (next, _) in neighbors(graph, &id) {
+                if graph.atoms.iter().any(|a| a.id == next && a.atomic_number == 6) {
+                    todo.push(next.to_owned());
+                }
+            }
+        }
+        for fact in &facts {
+            let FunctionalOccurrence::SubstitutedAmino { nitrogen, attached_atoms } = fact else { continue; };
+            let attached = attached_atoms.iter().filter(|id| mother.contains(*id)).collect::<Vec<_>>();
+            if attached.is_empty() { continue; }
+            // P-62.2.3/P-66: carbonyl-bound N is not an ordinary amine;
+            // a reconnecting/cyclic N is not a detachable amino prefix.
+            if attached.len() != 1 || attached_atoms.iter().any(|id| facts.iter().any(|f|
+                matches!(f, FunctionalOccurrence::Carbonyl { carbon, .. } if carbon == id))) {
+                return Ok(None);
+            }
+            let Some((children, atoms)) = super::amine_plan::subordinate_amino_children(
+                graph, nitrogen, attached[0])? else { return Ok(None); };
+            if !excluded.is_disjoint(&atoms) { return Ok(None); }
+            excluded.extend(atoms);
+            groups.push(GroupAssignment { occurrence: fact.clone(), role: GroupRole::AminoPrefix,
+                parent_atom: attached[0].clone() });
+            substituents.push(SubstituentAttachment { parent_atom: attached[0].clone(),
+                attachment_atom: nitrogen.clone(), structure: SubstituentStructure::SubstitutedAmino {
+                    nitrogen: nitrogen.clone(), children,
+                }});
+        }
+    }
+    let carbons = graph
+        .atoms
+        .iter()
+        .filter(|a| a.atomic_number == 6 && !excluded.contains(&a.id))
+        .map(|a| a.id.clone())
+        .collect::<BTreeSet<_>>();
+    let (family, path) = if let Some(path) = chain(graph, &carbons) {
+        // P-65.1.2.1: incorporated acid carbons are actual endpoints.
+        if neutral_polyacids && acids.len()==2 && groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid)
+            .any(|g|path.first()!=Some(&g.parent_atom)&&path.last()!=Some(&g.parent_atom)) {return Ok(None);}
+        if acid_carbon
+            .as_ref()
+            .is_some_and(|a| path.first() != Some(a) && path.last() != Some(a))
+        {
+            return Ok(None);
+        }
+        (ParentFamily::SaturatedCarbonChain, path)
+    } else if neutral_polyacids {
+        // P-65.1.2.2.2: cyclic polyacids require their own parent family.
+        return Ok(None);
+    } else if let Some(acid_c) = &acid_carbon {
+        let mut ring = carbons.clone();
+        ring.remove(acid_c);
+        let attached = neighbors(graph, acid_c)
+            .into_iter()
+            .filter(|(a, k)| ring.contains(*a) && *k == BondKind::Single)
+            .collect::<Vec<_>>();
+        if attached.len() != 1 {
+            return Ok(None);
+        }
+        let Some(path) = benzene_cycle(graph, &ring, attached[0].0) else {
+            return Ok(None);
+        };
+        excluded.insert(acid_c.clone());
+        groups[0].parent_atom = path[0].clone();
+        (ParentFamily::BenzoicParent, path)
+    } else if let Some(group) = groups.first().filter(|g| g.role == GroupRole::PrincipalAlcohol) {
+        // P-63.1.1.1/P-14.4: phenol anchors the OH-bearing C at1;
+        // actual cycle adjacency supplies both candidate directions.
+        let Some(path) = benzene_cycle(graph, &carbons, &group.parent_atom) else { return Ok(None); };
+        (ParentFamily::PhenolParent, path)
+    } else if let Some(group) = groups
+        .first()
+        .filter(|g| g.role == GroupRole::PrincipalAmine)
+    {
+        // P-62.2.1.1/P-14.4: aniline fixes the amino-bearing carbon as1;
+        // only actual adjacency supplies the two possible ring directions.
+        let Some(path) = benzene_cycle(graph, &carbons, &group.parent_atom) else {
+            return Ok(None);
+        };
+        (
+            if groups.len() > 1 {
+                ParentFamily::BenzeneParent
+            } else {
+                ParentFamily::AnilineParent
+            },
+            path,
+        )
+    } else {
+        return Ok(None);
+    };
+    let parent = path.iter().cloned().collect::<BTreeSet<_>>();
+    if groups
+        .iter()
+        .any(|g| g.role == GroupRole::CarboxyPrefix && !parent.contains(&g.parent_atom))
+    {
+        return Ok(None);
+    }
+    let mut accounted = excluded.clone();
+    accounted.extend(parent.iter().cloned());
+    for fact in &facts {
+        match fact {
+            FunctionalOccurrence::HalogenChalcogen {
+                carbon,
+                halogen,
+                ligands,
+            } if parent.contains(carbon) => {
+                // P-61.3.2.3/P-67.1.4.5/Table 5.1: this is always a
+                // prefix; every real ligand atom is part of its attachment.
+                accounted.insert(halogen.clone());
+                accounted.extend(ligands.iter().cloned());
+                substituents.push(SubstituentAttachment {
+                    parent_atom: carbon.clone(),
+                    attachment_atom: halogen.clone(),
+                    structure: SubstituentStructure::HalogenChalcogen {
+                        halogen: halogen.clone(),
+                        ligands: ligands.clone(),
+                    },
+                });
+            }
+            FunctionalOccurrence::Halogen {
+                carbon,
+                atom,
+                atomic_number,
+            } if parent.contains(carbon) => {
+                if neighbors(graph, atom).len() != 1 {
+                    return Ok(None);
+                }
+                accounted.insert(atom.clone());
+                substituents.push(SubstituentAttachment {
+                    parent_atom: carbon.clone(),
+                    attachment_atom: atom.clone(),
+                    structure: SubstituentStructure::Halogen {
+                        atomic_number: *atomic_number,
+                        atom: atom.clone(),
+                    },
+                });
+            }
+            FunctionalOccurrence::Amino {
+                attached_atom,
+                nitrogen,
+            } if parent.contains(attached_atom) && !excluded.contains(nitrogen) => {
+                // P-41/P-62.2.3: an actual NH2 remains subordinate to acid,
+                // ester or alcohol; it is not a second principal suffix.
+                if groups
+                    .first()
+                    .is_none_or(|g| g.role == GroupRole::PrincipalAmine && ionic_nitrogens.is_none())
+                {
+                    return Ok(None);
+                }
+                accounted.insert(nitrogen.clone());
+                groups.push(GroupAssignment {
+                    occurrence: fact.clone(),
+                    role: GroupRole::AminoPrefix,
+                    parent_atom: attached_atom.clone(),
+                });
+                substituents.push(SubstituentAttachment {
+                    parent_atom: attached_atom.clone(),
+                    attachment_atom: nitrogen.clone(),
+                    structure: SubstituentStructure::Amino {
+                        nitrogen: nitrogen.clone(),
+                    },
+                });
+            }
+            FunctionalOccurrence::Hydroxy { carbon, oxygen }
+                if parent.contains(carbon) && !excluded.contains(oxygen) =>
+            {
+                // P-41/P-63.1.2: a separate OH remains a hydroxy prefix; the acid
+                // OH already consumed above must not become a second group.
+                if groups
+                    .first()
+                    .is_none_or(|g| g.role == GroupRole::PrincipalAlcohol && ionic_oxygen.is_none())
+                {
+                    return Ok(None);
+                }
+                accounted.insert(oxygen.clone());
+                groups.push(GroupAssignment {
+                    occurrence: fact.clone(),
+                    role: GroupRole::HydroxyPrefix,
+                    parent_atom: carbon.clone(),
+                });
+                substituents.push(SubstituentAttachment {
+                    parent_atom: carbon.clone(),
+                    attachment_atom: oxygen.clone(),
+                    structure: SubstituentStructure::Hydroxy {
+                        oxygen: oxygen.clone(),
+                    },
+                });
+            }
+            _ => (),
+        }
+    }
+    if accounted.len() != graph.atoms.len() {
+        return Ok(None);
+    }
+    // P-65.1.8/P-65.2: halogen replacement at the formyl hydrogen changes the
+    // applicable carbonic-acid derivative family; it is not a substituted formic PIN.
+    if family == ParentFamily::SaturatedCarbonChain
+        && path.len() == 1
+        && acid_carbon.is_some()
+        && substituents
+            .iter()
+            .any(|s| !matches!(s.structure, SubstituentStructure::Hydrocarbyl { .. }))
+    {
+        return Ok(None);
+    }
+    // P-62/P-63/P-65: validate exact supported valences (including aromatic carbon)
+    // after topology recognition. Bad chemistry in this domain is not a route miss.
+    for atom in &graph.atoms {
+        let ns = neighbors(graph, &atom.id);
+        let aromatic = ns.iter().filter(|(_, k)| *k == BondKind::Aromatic).count();
+        let valence = ns
+            .iter()
+            .map(|(_, k)| match k {
+                BondKind::Single => 2,
+                BondKind::Double => 4,
+                BondKind::Aromatic => 3,
+                _ => 100,
+            })
+            .sum::<usize>()
+            + 2 * usize::from(atom.implicit_hydrogens);
+        let expected = match atom.atomic_number {
+            6 => 8,
+            7 => 6,
+            8 | 16 | 34 | 52 => 4,
+            9 | 17 | 35 | 53 => substituents
+                .iter()
+                .find_map(|s| match &s.structure {
+                    SubstituentStructure::HalogenChalcogen { halogen, ligands }
+                        if *halogen == atom.id =>
+                    {
+                        Some(2 + 4 * ligands.len())
+                    }
+                    _ => None,
+                })
+                .unwrap_or(2),
+            _ => 2,
+        };
+        if valence != expected || (aromatic != 0 && aromatic != 2) {
+            return Err(NamingFailure::InvalidInput {
+                message: format!("unsupported valence at mapped atom {}", atom.id),
+            });
+        }
+    }
+    let make = |path: Vec<String>| MappedNamePlan {
+        graph: graph.clone(),
+        family,
+        numbering: path
+            .into_iter()
+            .enumerate()
+            .map(|(i, atom)| AtomLocant {
+                atom,
+                locant: Locant::Arabic(i + 1),
+            })
+            .collect(),
+        groups: groups.clone(),
+        substituents: substituents.clone(),
+        selection: SelectionState::Unique,
+    };
+    // P-62.2.3/P-16: validate each typed child realization before the
+    // otherwise infallible numbering-key construction uses its citation word.
+    let validated = make(path.clone());
+    for s in &substituents {
+        if let SubstituentStructure::SubstitutedAmino { children, .. } = &s.structure {
+            validated.substituted_amino_word(children)?;
+        }
+    }
+    let mut reverse = path.clone();
+    if matches!(
+        family,
+        ParentFamily::BenzoicParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
+    ) {
+        reverse[1..].reverse();
+    } else {
+        reverse.reverse();
+    }
+    let mut candidates = vec![make(path.clone())];
+    if reverse != path {
+        candidates.push(make(reverse));
+    }
+    // P-14.4/P-62.2.4: a polyamine benzene has no retained fixed site1.
+    // Enumerate the12 traversals of this actual adjacency-derived six-cycle.
+    if family == ParentFamily::BenzeneParent {
+        candidates.clear();
+        for offset in 0..path.len() {
+            let mut cycle = path.clone();
+            cycle.rotate_left(offset);
+            candidates.push(make(cycle.clone()));
+            cycle[1..].reverse();
+            candidates.push(make(cycle));
+        }
+    }
+    candidates.sort_by_key(MappedNamePlan::numbering_key);
+    let mut selected = candidates.remove(0);
+    let tied = candidates
+        .iter()
+        .filter(|p| p.numbering_key() == selected.numbering_key())
+        .collect::<Vec<_>>();
+    if !tied.is_empty() {
+        if tied
+            .iter()
+            .any(|p| p.equivalent_pattern() != selected.equivalent_pattern())
+        {
+            return Err(NamingFailure::Ambiguous {
+                message: "P-14.4 criteria leave nonequivalent mapped parent candidates".into(),
+            });
+        }
+        selected.selection = SelectionState::SymmetryEquivalent {
+            candidates: tied.len() + 1,
+        };
+    }
+    Ok(Some(NameConstructionPlan {
+        structure: Some(selected),
+        stereodescriptors: vec![],
+        prefixes: vec![],
+        parent: String::new(),
+        unsaturation: None,
+        suffix: None,
+    }))
+}
+
+fn plan_acyclic_ether(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    // P-51.4.1.1/P-63.2.4.1: this migrated substitutive domain has one or
+    // two isolated ether O atoms, no principal characteristic group, an
+    // unbranched saturated topology, and simple C1-C4 alkoxy residues.
+    // More complex recursive residues remain a distinct unimplemented domain.
+    if graph
+        .atoms
+        .iter()
+        .any(|a| !matches!(a.atomic_number, 6 | 8))
+        || graph.bonds.iter().any(|b| b.kind != BondKind::Single)
+        || graph.bonds.len() + 1 != graph.atoms.len()
+    {
+        return Ok(None);
+    }
+    // P-51.1.1/P-51.2.2: ordinary ethers are not a functional-class PIN
+    // exception. This policy is the same one used in candidate comparison.
+    if super::preferred::p51_functional_class_is_preferred("ethers") {
+        return Err(NamingFailure::Unsupported {
+            feature: "functional-class ether construction is not represented by this plan".into(),
+            rule_area: "P-51.1.1".into(),
+        });
+    }
+    let oxygen = graph
+        .atoms
+        .iter()
+        .filter(|a| a.atomic_number == 8)
+        .collect::<Vec<_>>();
+    if !(1..=2).contains(&oxygen.len()) {
+        return Ok(None);
+    }
+    let by_id = graph
+        .atoms
+        .iter()
+        .map(|a| (a.id.as_str(), a))
+        .collect::<std::collections::HashMap<_, _>>();
+    for atom in &graph.atoms {
+        let ns = neighbors(graph, &atom.id);
+        if ns.len() > 2 {
+            return Ok(None);
+        }
+        if atom.atomic_number == 8
+            && (ns.len() != 2 || ns.iter().any(|(id, _)| by_id[id].atomic_number != 6))
+        {
+            return Ok(None);
+        }
+        if ns.len() + usize::from(atom.implicit_hydrogens)
+            != if atom.atomic_number == 6 { 4 } else { 2 }
+        {
+            return Err(NamingFailure::InvalidInput {
+                message: format!("invalid saturated ether valence at {}", atom.id),
+            });
+        }
+    }
+    let mut unseen = graph
+        .atoms
+        .iter()
+        .filter(|a| a.atomic_number == 6)
+        .map(|a| a.id.clone())
+        .collect::<BTreeSet<_>>();
+    let mut runs = Vec::new();
+    while let Some(start) = unseen.iter().next().cloned() {
+        let mut todo = vec![start];
+        let mut members = BTreeSet::new();
+        while let Some(id) = todo.pop() {
+            if !members.insert(id.clone()) {
+                continue;
+            }
+            unseen.remove(&id);
+            for (next, _) in neighbors(graph, &id) {
+                if by_id[next].atomic_number == 6 {
+                    todo.push(next.to_owned());
+                }
+            }
+        }
+        let Some(path) = chain(graph, &members) else {
+            return Ok(None);
+        };
+        runs.push(path);
+    }
+    // P-44.3.2: longest eligible carbon chain. For multiple ethers we admit
+    // only a uniquely longest run; a later substituent-seniority criterion
+    // must not be invented to settle non-equivalent equal-length parents.
+    let longest = runs.iter().map(Vec::len).max().unwrap();
+    let parents = runs
+        .iter()
+        .filter(|p| p.len() == longest)
+        .collect::<Vec<_>>();
+    if oxygen.len() > 1 && parents.len() != 1 {
+        return Ok(None);
+    }
+    let mut candidates = Vec::new();
+    for parent in parents {
+        let mut substituents = Vec::new();
+        let mut accounted = parent.iter().cloned().collect::<BTreeSet<_>>();
+        for atom in &oxygen {
+            let ns = neighbors(graph, &atom.id);
+            let Some((attachment, _)) = ns.iter().find(|(id, _)| parent.iter().any(|p| p == id))
+            else {
+                return Ok(None);
+            };
+            let other = ns.iter().find(|(id, _)| id != attachment).unwrap().0;
+            let Some(residue) = runs.iter().find(|p| p.iter().any(|id| id == other)) else {
+                return Ok(None);
+            };
+            if !(1..=4).contains(&residue.len()) {
+                return Ok(None);
+            }
+            let mut residue = residue.clone();
+            if residue.last().map(String::as_str) == Some(other) {
+                residue.reverse();
+            }
+            if residue.first().map(String::as_str) != Some(other) {
+                return Ok(None);
+            }
+            accounted.insert(atom.id.clone());
+            accounted.extend(residue.clone());
+            substituents.push(SubstituentAttachment {
+                parent_atom: (*attachment).to_owned(),
+                attachment_atom: atom.id.clone(),
+                structure: SubstituentStructure::Alkoxy {
+                    oxygen: atom.id.clone(),
+                    atoms: residue,
+                },
+            });
+        }
+        if accounted.len() != graph.atoms.len() {
+            return Ok(None);
+        }
+        for reverse in [false, true] {
+            let mut path = (*parent).clone();
+            if reverse {
+                path.reverse();
+            }
+            candidates.push(MappedNamePlan {
+                graph: graph.clone(),
+                family: ParentFamily::SaturatedCarbonChain,
+                numbering: path
+                    .into_iter()
+                    .enumerate()
+                    .map(|(i, atom)| AtomLocant {
+                        atom,
+                        locant: Locant::Arabic(i + 1),
+                    })
+                    .collect(),
+                groups: vec![],
+                substituents: substituents.clone(),
+                selection: SelectionState::Unique,
+            });
+        }
+    }
+    candidates.sort_by_key(MappedNamePlan::numbering_key);
+    let mut selected = candidates.remove(0);
+    let tied = candidates
+        .iter()
+        .filter(|p| p.numbering_key() == selected.numbering_key())
+        .collect::<Vec<_>>();
+    if tied
+        .iter()
+        .any(|p| p.equivalent_pattern() != selected.equivalent_pattern())
+    {
+        return Err(NamingFailure::Ambiguous {
+            message: "ether parent criteria leave non-equivalent mapped candidates".into(),
+        });
+    }
+    if !tied.is_empty() {
+        selected.selection = SelectionState::SymmetryEquivalent {
+            candidates: tied.len() + 1,
+        };
+    }
+    Ok(Some(NameConstructionPlan {
+        structure: Some(selected),
+        stereodescriptors: vec![],
+        prefixes: vec![],
+        parent: String::new(),
+        unsaturation: None,
+        suffix: None,
+    }))
+}
+
+// P-61.3.2.1: parent eligibility is a chemical family rule, not a name table.
+pub(crate) const MONONUCLEAR_HALOGEN_ELEMENTS: [u8; 10] = [5, 13, 31, 49, 81, 14, 32, 50, 82, 83];
+pub(crate) fn mononuclear_halogen_parent(
+    z: u8,
+) -> Option<super::parent_hydrides::MononuclearHydride> {
+    if !MONONUCLEAR_HALOGEN_ELEMENTS.contains(&z) {
+        return None;
+    }
+    Some(super::parent_hydrides::standard_mononuclear_hydride(
+        super::parent_graph::element_from_atomic_number(z).ok()?,
+    ))
+}
+
+// P-61.3.2.1/P-67.1.2.5.2/P-29.3.2.1: one parent atom, terminal standard
+// halogens, and endpoint unbranched saturated carbon residues. The parent is
+// unique by topology; no spelling/first-success comparison chooses it.
+pub(crate) fn plan_mononuclear_halogen_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    crate::engine::validate_public_graph_semantics(graph)?;
+    if graph.atoms.len() > 256
+        || graph.components.len() != 1
+        || graph.components[0].count != 1
+        || !graph.stereo.is_empty()
+        || !graph
+            .free_valence_topology()
+            .map_err(|message| NamingFailure::InvalidInput { message })?
+            .sites
+            .is_empty()
+        || graph
+            .atoms
+            .iter()
+            .any(|a| a.isotope.is_some() || a.formal_charge != 0 || a.radical != RadicalState::None)
+    {
+        return Ok(None);
+    }
+    let centers = graph
+        .atoms
+        .iter()
+        .filter_map(|a| mononuclear_halogen_parent(a.atomic_number).map(|p| (a, p)))
+        .collect::<Vec<_>>();
+    let [(center, parent)] = centers.as_slice() else {
+        return Ok(None);
+    };
+    // P-21.1.2.1: lambda parents are outside this standard-hydride
+    // generator. Their different bonding number is not itself bad chemistry.
+    let parent_bonding = neighbors(graph, &center.id)
+        .iter()
+        .map(|(_, b)| match b {
+            BondKind::Single => 1,
+            BondKind::Double => 2,
+            BondKind::Triple => 3,
+            _ => 100,
+        })
+        .sum::<usize>()
+        + usize::from(center.implicit_hydrogens);
+    if parent_bonding != usize::from(parent.hydrogen_count) {
+        return Ok(None);
+    }
+
+    let mut covered = BTreeSet::from([center.id.clone()]);
+    let mut children = Vec::new();
+    let mut halogen_count = 0;
+    for (id, bond) in neighbors(graph, &center.id) {
+        let atom = graph.atoms.iter().find(|a| a.id == id).unwrap();
+        if matches!(atom.atomic_number, 9 | 17 | 35 | 53)
+            && bond == BondKind::Single
+            && neighbors(graph, id).len() == 1
+            && atom.implicit_hydrogens == 0
+        {
+            covered.insert(id.to_owned());
+            halogen_count += 1;
+            children.push(SubstituentAttachment {
+                parent_atom: center.id.clone(),
+                attachment_atom: id.into(),
+                structure: SubstituentStructure::Halogen {
+                    atomic_number: atom.atomic_number,
+                    atom: id.into(),
+                },
+            });
+            continue;
+        }
+        if atom.atomic_number != 6
+            || !matches!(bond, BondKind::Single | BondKind::Double | BondKind::Triple)
+        {
+            return Ok(None);
+        }
+        let mut residue = BTreeSet::new();
+        let mut pending = vec![id.to_owned()];
+        while let Some(next) = pending.pop() {
+            if next == center.id || !residue.insert(next.clone()) {
+                continue;
+            }
+            pending.extend(
+                neighbors(graph, &next)
+                    .into_iter()
+                    .filter(|(a, _)| *a != center.id)
+                    .map(|(a, _)| a.to_owned()),
+            );
+        }
+        if !covered.is_disjoint(&residue)
+            || residue
+                .iter()
+                .map(|a| {
+                    neighbors(graph, a)
+                        .iter()
+                        .filter(|(n, _)| *n == center.id)
+                        .count()
+                })
+                .sum::<usize>()
+                != 1
+        {
+            return Ok(None);
+        }
+        let carbons = residue
+            .iter()
+            .filter(|id| {
+                graph
+                    .atoms
+                    .iter()
+                    .find(|a| &a.id == *id)
+                    .unwrap()
+                    .atomic_number
+                    == 6
+            })
+            .cloned()
+            .collect::<BTreeSet<_>>();
+        let Some(mut path) = chain(graph, &carbons) else {
+            // P-57.1.5.2/P-29.6.1: recognize the retained phenyl group
+            // from its complete real cycle and one parent attachment.
+            if bond == BondKind::Single && residue == carbons {
+                if let Some(ring) = benzene_cycle(graph, &carbons, id) {
+                    covered.extend(residue);
+                    children.push(SubstituentAttachment {
+                        parent_atom: center.id.clone(),
+                        attachment_atom: id.into(),
+                        structure: SubstituentStructure::Phenyl { atoms: ring },
+                    });
+                    continue;
+                }
+            }
+            return Ok(None);
+        };
+        if path.last().is_some_and(|a| a == id) {
+            path.reverse();
+        }
+        let mut branches = Vec::new();
+        for leaf in residue.difference(&carbons) {
+            let a = graph.atoms.iter().find(|a| &a.id == leaf).unwrap();
+            let ns = neighbors(graph, leaf);
+            if !matches!(a.atomic_number, 9 | 17 | 35 | 53)
+                || a.implicit_hydrogens != 0
+                || ns.len() != 1
+                || ns[0].1 != BondKind::Single
+                || !carbons.contains(ns[0].0)
+            {
+                return Ok(None);
+            }
+            branches.push(SubstituentAttachment {
+                parent_atom: ns[0].0.into(),
+                attachment_atom: leaf.clone(),
+                structure: SubstituentStructure::Halogen {
+                    atomic_number: a.atomic_number,
+                    atom: leaf.clone(),
+                },
+            });
+        }
+        // P-29.3.2.2: compare actual attachment before the halo prefixes;
+        // neither endpoint storage order nor a closed-hydrocarbon key suffices.
+        let key=|path:&[String]| {
+            let root=path.iter().position(|a|a==id).expect("root belongs to chain")+1;
+            let prefixes=branches.iter().map(|b| {
+                let SubstituentStructure::Halogen {atomic_number,..}=b.structure else {unreachable!("validated halo leaf")};
+                Substituent {locant:path.iter().position(|a|a==&b.parent_atom).unwrap()+1,
+                    base_name:halogen_word(atomic_number).into(),alphabet_key:halogen_word(atomic_number).into(),complex:false}
+            }).collect::<Vec<_>>();carbon_attachment_numbering_key(root,&prefixes)
+        };
+        let mut reversed=path.clone();reversed.reverse();if key(&reversed)<key(&path){path=reversed;}
+        covered.extend(residue);
+        children.push(SubstituentAttachment {
+            parent_atom: center.id.clone(),
+            attachment_atom: id.into(),
+            structure: SubstituentStructure::Hydrocarbyl {
+                atoms: path,
+                branches,
+                order: match bond {
+                    BondKind::Single => FreeValenceOrderV1::Single,
+                    BondKind::Double => FreeValenceOrderV1::Double,
+                    BondKind::Triple => FreeValenceOrderV1::Triple,
+                    _ => unreachable!(),
+                },
+            },
+        });
+    }
+    if halogen_count == 0 || covered.len() != graph.atoms.len() {
+        return Ok(None);
+    }
+    // P-14.1.2/P-21.1.1: exact ordinary valence after complete topology accounting.
+    for a in &graph.atoms {
+        let bonded = neighbors(graph, &a.id)
+            .iter()
+            .map(|(_, b)| match b {
+                BondKind::Single => 2,
+                BondKind::Double => 4,
+                BondKind::Triple => 6,
+                BondKind::Aromatic => 3,
+                _ => 100,
+            })
+            .sum::<usize>();
+        let capacity = if a.id == center.id {
+            usize::from(parent.hydrogen_count)
+        } else if a.atomic_number == 6 {
+            4
+        } else {
+            1
+        };
+        if bonded + 2 * usize::from(a.implicit_hydrogens) != 2 * capacity {
+            return Err(NamingFailure::InvalidInput {
+                message: format!("invalid valence at mononuclear mapped atom {}", a.id),
+            });
+        }
+    }
+    Ok(Some(NameConstructionPlan {
+        structure: Some(MappedNamePlan {
+            graph: graph.clone(),
+            family: ParentFamily::MononuclearHydride {
+                atomic_number: center.atomic_number,
+            },
+            numbering: vec![AtomLocant {
+                atom: center.id.clone(),
+                locant: Locant::Arabic(1),
+            }],
+            groups: vec![],
+            substituents: children,
+            selection: SelectionState::Unique,
+        }),
+        stereodescriptors: vec![],
+        prefixes: vec![],
+        parent: String::new(),
+        unsaturation: None,
+        suffix: None,
+    }))
+}
+
+// P-21.2.2/P-61.3.2/P-68.3.2.1: homogeneous standard-valence chains,
+// excluding N/chalcogen halides and any acid-bearing or carbon-bearing graph.
+// Expanding this eligibility needs the corresponding class-priority algorithm.
+pub(crate) const HOMOGENEOUS_HALIDE_ELEMENTS: [u8; 8] = [14, 32, 50, 82, 15, 33, 51, 83];
+
+impl MappedNamePlan {
+    // P-14.3.4.2(b)/.5: omission is proved from parent topology and complete
+    // uniform substitution, not simply the absence of a found alternative.
+    fn homogeneous_omits_locants(&self) -> bool {
+        (self.numbering.len()==2 && self.substituents.len()==1)
+        || (!self.substituents.is_empty()
+            && self.graph.atoms.iter().all(|a| a.implicit_hydrogens==0)
+            && self.substituents.iter().all(|s| s.structure==self.substituents[0].structure
+                || matches!((&s.structure,&self.substituents[0].structure),
+                    (SubstituentStructure::Halogen{atomic_number:a,..},SubstituentStructure::Halogen{atomic_number:b,..}) if a==b)))
+    }
+    // P-21.2.2/P-14.4(f,g)/P-61.3.2: only final realization uses text.
+    fn render_homogeneous_halide(&self, z: u8) -> Result<NamingResult, NamingFailure> {
+        let e = super::parent_graph::element_from_atomic_number(z).unwrap();
+        let parent = super::parent_hydrides::homogeneous_acyclic_parent(e, self.numbering.len())
+            .map_err(|message| NamingFailure::InvalidInput { message })?;
+        let subs = self
+            .substituents
+            .iter()
+            .map(|s| {
+                let SubstituentStructure::Halogen { atomic_number, .. } = s.structure else {
+                    unreachable!()
+                };
+                let word = halogen_word(atomic_number).to_string();
+                Substituent {
+                    locant: self.locant(&s.parent_atom),
+                    base_name: word.clone(),
+                    alphabet_key: word,
+                    complex: false,
+                }
+            })
+            .collect::<Vec<_>>();
+        let groups = group_substituents(&subs);
+        let omit = self.homogeneous_omits_locants();
+        let mut parts = Vec::new();
+        for group in groups {
+            let mut text = render_prefix_groups(std::slice::from_ref(&group))
+                .ok_or_else(|| unsupported("homogeneous chain prefix multiplicity"))?;
+            if omit {
+                text = text.split_once('-').unwrap().1.into();
+            }
+            parts.push(text);
+        }
+        Ok(NamingResult {
+            name: format!("{}{parent}", parts.join("-")),
+            language: NamingLanguage::English,
+            kind: NameKind::Systematic,
+            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            decisions: vec![
+                decision(
+                    "P-21.2.2",
+                    "constructed the mapped homogeneous standard-valence chain",
+                ),
+                decision(
+                    "P-14.4",
+                    "compared both real endpoint numberings by whole prefix locants then citation-order locants",
+                ),
+                decision(
+                    "P-61.3.2",
+                    "applied halogen prefixes to the qualified carbon-free homogeneous parent without acid-class competitors",
+                ),
+                decision(
+                    "P-12.2",
+                    "kept this carbon-free parent derivative preselected rather than an organic PIN",
+                ),
+            ],
+            warnings: vec![],
+        })
+    }
+}
+
+// P-21.2.2/P-14.4: adjacency establishes the chain; a storage permutation
+// never becomes an alternative chemical numbering.
+pub(crate) fn plan_homogeneous_halogen_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<NameConstructionPlan>, NamingFailure> {
+    graph
+        .validate()
+        .map_err(|message| NamingFailure::InvalidInput { message })?;
+    crate::engine::validate_public_graph_semantics(graph)?;
+    // P-12.4/P-21.1.2/P-41: preserve unsupported descriptors and class domains.
+    if graph.atoms.len() > 256
+        || graph.components.len() != 1
+        || graph.components[0].count != 1
+        || !graph.stereo.is_empty()
+        || graph
+            .atoms
+            .iter()
+            .any(|a| a.isotope.is_some() || a.formal_charge != 0 || a.radical != RadicalState::None)
+        || !graph
+            .free_valence_topology()
+            .map_err(|message| NamingFailure::InvalidInput { message })?
+            .sites
+            .is_empty()
+        || graph.bonds.iter().any(|b| b.kind != BondKind::Single)
+    {
+        return Ok(None);
+    }
+    let centers = graph
+        .atoms
+        .iter()
+        .filter(|a| HOMOGENEOUS_HALIDE_ELEMENTS.contains(&a.atomic_number))
+        .collect::<Vec<_>>();
+    if centers.len() < 2 {
+        return Ok(None);
+    }
+    let z = centers[0].atomic_number;
+    if centers.iter().any(|a| a.atomic_number != z) {
+        return Ok(None);
+    }
+    let capacity = super::parent_hydrides::standard_mononuclear_hydride(
+        super::parent_graph::element_from_atomic_number(z).unwrap(),
+    )
+    .hydrogen_count as usize;
+    let ids = centers
+        .iter()
+        .map(|a| a.id.as_str())
+        .collect::<BTreeSet<_>>();
+    let mut children = Vec::new();
+    for a in &graph.atoms {
+        let ns = neighbors(graph, &a.id);
+        if ids.contains(a.id.as_str()) {
+            // P-21.1.2: a different bonding number belongs to lambda scope,
+            // and is not evidence that the graph itself is invalid.
+            if ns.len() + a.implicit_hydrogens as usize != capacity {
+                return Ok(None);
+            }
+            if ns.iter().filter(|(id, _)| ids.contains(id)).count() > 2 {
+                return Ok(None);
+            }
+        } else {
+            // P-61.3.2: every nonparent atom must be an actual terminal halo.
+            if !matches!(a.atomic_number, 9 | 17 | 35 | 53)
+                || ns.len() != 1
+                || a.implicit_hydrogens != 0
+                || !ids.contains(ns[0].0)
+            {
+                return Ok(None);
+            }
+            children.push(SubstituentAttachment {
+                parent_atom: ns[0].0.into(),
+                attachment_atom: a.id.clone(),
+                structure: SubstituentStructure::Halogen {
+                    atomic_number: a.atomic_number,
+                    atom: a.id.clone(),
+                },
+            });
+        }
+    }
+    if children.is_empty() {
+        return Ok(None);
+    }
+    let ends = centers
+        .iter()
+        .filter(|a| {
+            neighbors(graph, &a.id)
+                .iter()
+                .filter(|(id, _)| ids.contains(id))
+                .count()
+                == 1
+        })
+        .collect::<Vec<_>>();
+    if ends.len() != 2 {
+        return Ok(None);
+    }
+    let mut chain = vec![ends[0].id.clone()];
+    loop {
+        let next = neighbors(graph, chain.last().unwrap())
+            .into_iter()
+            .find(|(id, _)| ids.contains(id) && !chain.iter().any(|a| a == id));
+        match next {
+            Some((id, _)) => chain.push(id.into()),
+            None => break,
+        }
+    }
+    if chain.len() != centers.len() {
+        return Ok(None);
+    }
+    // P-14.4(f): all locants first. P-14.4(g): prefix citation order
+    // resolves any remaining difference, never atom id or output-string order.
+    let key = |path: &[String]| {
+        let mut all = Vec::new();
+        let mut cited = std::collections::BTreeMap::<String, Vec<usize>>::new();
+        for s in &children {
+            let loc = path.iter().position(|id| id == &s.parent_atom).unwrap() + 1;
+            let SubstituentStructure::Halogen { atomic_number, .. } = s.structure else {
+                unreachable!()
+            };
+            all.push(loc);
+            cited
+                .entry(halogen_word(atomic_number).into())
+                .or_default()
+                .push(loc);
+        }
+        all.sort_unstable();
+        let mut secondary = Vec::new();
+        for v in cited.values_mut() {
+            v.sort_unstable();
+            secondary.extend(v.iter().copied());
+        }
+        (all, secondary)
+    };
+    let reverse = chain.iter().rev().cloned().collect::<Vec<_>>();
+    let a = key(&chain);
+    let b = key(&reverse);
+    let selection = if a == b {
+        SelectionState::SymmetryEquivalent { candidates: 2 }
+    } else {
+        SelectionState::Unique
+    };
+    if b < a {
+        chain = reverse
+    }
+    Ok(Some(NameConstructionPlan {
+        structure: Some(MappedNamePlan {
+            graph: graph.clone(),
+            family: ParentFamily::HomogeneousHydride { atomic_number: z },
+            numbering: chain
+                .into_iter()
+                .enumerate()
+                .map(|(i, atom)| AtomLocant {
+                    atom,
+                    locant: Locant::Arabic(i + 1),
+                })
+                .collect(),
+            groups: vec![],
+            substituents: children,
+            selection,
+        }),
+        stereodescriptors: vec![],
+        prefixes: vec![],
+        parent: String::new(),
+        unsaturation: None,
+        suffix: None,
+    }))
+}
+
+impl MappedNamePlan {
+    // P-72.2.2.2.2/P-63.8.1/.3/P-77.2.2: one structural eligibility
+    // predicate serves both word formation and standalone name properties.
+    // Remaining neutral hydroxy groups require the partial-polyol suffix.
+    pub(crate) fn retained_alkoxide_root(&self, oxygen: &str) -> Option<&'static str> {
+        let principal = self.groups.iter().find(|g| {
+            g.role == GroupRole::PrincipalAlcohol
+                && matches!(&g.occurrence, FunctionalOccurrence::Hydroxy { oxygen: site, .. } if site == oxygen)
+        })?;
+        (self.family == ParentFamily::SaturatedCarbonChain
+            && (1..=4).contains(&self.numbering.len())
+            && self.locant(&principal.parent_atom) == 1
+            && !self
+                .groups
+                .iter()
+                .any(|g| g.role == GroupRole::HydroxyPrefix))
+        .then(|| ["", "methoxide", "ethoxide", "propoxide", "butoxide"][self.numbering.len()])
+    }
+
+    // P-72.2.2.2.1/.2/P-63.8.1: functional suffix formation acts after
+    // structural selection; no name string determines parent or attachment.
+    pub(crate) fn render_oxygen_anion(
+        &self,
+        oxygen: &str,
+        systematic: bool,
+    ) -> Result<(String, Vec<RuleDecision>), NamingFailure> {
+        let principal = self
+            .groups
+            .iter()
+            .find(|g| g.role.is_principal())
+            .ok_or_else(|| unsupported("no ionic suffix group"))?;
+        let actual = match &principal.occurrence {
+            FunctionalOccurrence::Carboxyl { hydroxy, .. } => hydroxy,
+            FunctionalOccurrence::Hydroxy { oxygen, .. } => oxygen,
+            _ => {
+                return Err(unsupported(
+                    "ionic suffix outside oxygen acid/alcohol groups",
+                ));
+            }
+        };
+        if actual != oxygen {
+            return Err(unsupported(
+                "deprotonated site is not the selected principal group",
+            ));
+        }
+        let named = self.render()?;
+        if principal.role == GroupRole::PrincipalAcid {
+            if systematic {
+                // P-12.1/P-65.6.1: select the actual systematic acid basis;
+                // its general/selected status is determined after construction.
+                let alternative = match (self.family, self.numbering.len()) {
+                    (ParentFamily::BenzoicParent, _) => Some("benzenecarboxylate"),
+                    (ParentFamily::SaturatedCarbonChain, 1) => Some("methanoate"),
+                    (ParentFamily::SaturatedCarbonChain, 2) => Some("ethanoate"),
+                    _ => None,
+                };
+                if let Some(base) = alternative {
+                    // P-14.3.4.6 is not restricted to retained names. This
+                    // explicit-locant general form is our current spelling
+                    // choice, not proof an omitted-locant systematic input is
+                    // illegal. Its wider inverse grammar remains unimplemented.
+                    let prefix = render_prefix_groups(&group_substituents(&self.prefixes()))
+                        .ok_or_else(|| unsupported("systematic anion prefix multiplicity"))?;
+                    return Ok((format!("{prefix}{base}"), named.decisions));
+                }
+            }
+            let root = named
+                .name
+                .strip_suffix("ic acid")
+                .ok_or_else(|| unsupported("carboxylic acid suffix"))?;
+            return Ok((format!("{root}ate"), named.decisions));
+        }
+        if principal.role != GroupRole::PrincipalAlcohol {
+            return Err(unsupported("ionic suffix class"));
+        }
+        // P-63.8.1: the unsubstitutable isopropoxide root remains a
+        // general retained alternative; it never replaces the preferred suffix.
+        if systematic
+            && self.family == ParentFamily::SaturatedCarbonChain
+            && self.numbering.len() == 3
+            && self.locant(&principal.parent_atom) == 2
+            && self.substituents.is_empty()
+            && self.groups.len() == 1
+        {
+            return Ok(("isopropoxide".into(), named.decisions));
+        }
+        // P-63.8.3: partial polyol salts use the substitutive anion suffix.
+        if let Some(root) = (!systematic)
+            .then(|| self.retained_alkoxide_root(oxygen))
+            .flatten()
+        {
+            let groups = group_substituents(&self.prefixes());
+            let prefix = if self.numbering.len() == 1 {
+                groups
+                    .iter()
+                    .map(|g| {
+                        render_prefix_groups(std::slice::from_ref(g))
+                            .map(|s| s.split_once('-').unwrap().1.to_owned())
+                    })
+                    .collect::<Option<Vec<_>>>()
+                    .ok_or_else(|| unsupported("anion prefix multiplicity"))?
+                    .join("")
+            } else {
+                render_prefix_groups(&groups)
+                    .ok_or_else(|| unsupported("anion prefix multiplicity"))?
+            };
+            Ok((format!("{prefix}{root}"), named.decisions))
+        } else {
+            Ok((format!("{}ate", named.name), named.decisions))
+        }
+    }
+}
+
+impl MappedNamePlan {
+    // P-73.1.2.1/P-62.2.4: actual multiple cationic characteristic
+    // groups share the existing parent/role/numbering realization.
+    pub(crate) fn render_polyaminium(
+        &self,
+        nitrogens: &[String],
+    ) -> Result<NamingResult, NamingFailure> {
+        let sites = self
+            .groups
+            .iter()
+            .filter(|g| g.role == GroupRole::PrincipalAmine)
+            .collect::<Vec<_>>();
+        if nitrogens.len()<2 || sites.len()!=nitrogens.len() || sites.iter().any(|g|
+            !matches!(&g.occurrence,FunctionalOccurrence::Amino{nitrogen,..} if nitrogens.contains(nitrogen))) {
+            return Err(unsupported("polycation sites differ from mapped principal N occurrences"));
+        }
+        let mut result = self.render_with_n_context(&[], Some(nitrogens))?;
+        result.kind = NameKind::Preferred;
+        result.decisions.push(decision(
+            "P-73.1.2.1",
+            "formed cumulative aminium suffixes at every actual mapped protonated N site",
+        ));
+        result.decisions.push(decision("P-16.3.5","used complex multiplication for the cumulative cationic suffix, independent of component counts"));
+        Ok(result)
+    }
+
+    // P-73.1.2.1/Table7.4: modify the actual mapped amine suffix, not an
+    // arbitrary final substring or whole-molecule answer. This private reference
+    // remains neutral; the ionic plan retains the original N(+1)/H3 graph.
+    pub(crate) fn render_aminium_with_substituents(
+        &self,
+        nitrogen: &str,
+        children: &[SubstituentAttachment],
+    ) -> Result<NamingResult, NamingFailure> {
+        if !self.groups.iter().any(|g| g.role == GroupRole::PrincipalAmine
+            && matches!(&g.occurrence, FunctionalOccurrence::Amino { nitrogen: n, .. } if n == nitrogen)) {
+            return Err(unsupported("cationic nitrogen is not the mapped principal amino site"));
+        }
+        if children.iter().any(|s| s.parent_atom != nitrogen) {
+            return Err(NamingFailure::Internal {
+                message: "N-child attachment is not the principal nitrogen".into(),
+            });
+        }
+        let mut result = self.render_with_n_context(children, Some(&[nitrogen.to_owned()]))?;
+        // P-73.1.2.1: retained neutral names retain their own stem, with
+        // vowel elision at final realization; aniline gives anilinium.
+        let (ending, replacement) = if self.family == ParentFamily::AnilineParent {
+            ("aniline", "anilinium")
+        } else {
+            ("amine", "aminium")
+        };
+        let Some(stem) = result.name.strip_suffix(ending) else {
+            return Err(NamingFailure::Internal {
+                message: "mapped neutral amine omitted its promised parent suffix".into(),
+            });
+        };
+        result.name = format!("{stem}{replacement}");
+        result.kind = NameKind::Preferred;
+        Ok(result)
+    }
+
+    // P-16.3/P-16.6.2: simple mapped N-carbon chains use typed N locants;
+    // their whole word, before multiplication, supplies the citation key.
+    fn n_prefix_units(
+        &self,
+        children: &[SubstituentAttachment],
+    ) -> Result<Vec<(String, String)>, NamingFailure> {
+        use super::orthography::{MultipliedComponent, multiply_component};
+        let mut words = std::collections::BTreeMap::<(String, bool, bool), Vec<Locant>>::new();
+        for child in children {
+            let word = match &child.structure {
+                SubstituentStructure::Hydrocarbyl {
+                    atoms,
+                    order,
+                    branches,
+                } => (
+                    self.hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
+                    !branches.is_empty(),
+                    atoms.first()!=Some(&child.attachment_atom),
+                ),
+                // P-62.2.2.1/P-57.1.5.2: a qualified real unsubstituted ring residue.
+                SubstituentStructure::Phenyl { .. } => ("phenyl".into(), false, false),
+                _ => return Err(unsupported("unmigrated N-child structure")),
+            };
+            words
+                .entry(word)
+                .or_default()
+                .push(Locant::ItalicElement("N".into()));
+        }
+        words
+            .into_iter()
+            .map(|((word, compound, has_locants), locants)| {
+                let count = locants.len();
+                let class = if compound {
+                    // P-16.3.5/P-16.5.1.1: actual substitution, not its
+                    // leading letters, determines compound multiplication.
+                    MultipliedComponent::CompoundOrComplexPrefix
+                } else if word.starts_with("dec") {
+                    MultipliedComponent::SimpleBeginningWithDec
+                } else if super::alkane::MULTIPLIERS
+                    .iter()
+                    .filter(|p| !p.is_empty())
+                    .any(|p| word.starts_with(p))
+                {
+                    MultipliedComponent::SimpleBeginningWithMultiplicativePrefix
+                } else {
+                    MultipliedComponent::SimpleSubstituent { has_locants }
+                };
+                let term = if count == 1 {
+                    if compound || has_locants {
+                        format!("({word})")
+                    } else {
+                        word.clone()
+                    }
+                } else {
+                    multiply_component(count, &word, class)
+                        .map_err(|message| NamingFailure::InvalidInput { message })?
+                };
+                let locants = locants
+                    .iter()
+                    .map(|l| {
+                        l.render()
+                            .map(|s| s.plain_text())
+                            .map_err(|message| NamingFailure::InvalidInput { message })
+                    })
+                    .collect::<Result<Vec<_>, _>>()?
+                    .join(",");
+                Ok((word, format!("{locants}-{term}")))
+            })
+            .collect()
+    }
+}
+
+impl MappedNamePlan {
+    // P-65.6.2.3.1: only an unmodified symmetric terminal straight-chain
+    // diacid has an unlocalized hydrogen description that determines the same
+    // single represented structure. No proton site is guessed on an asymmetric
+    // or substituted multiacid. Other general grammars remain separate.
+    pub(crate) fn hydrogen_diacid_anion(
+        &self,
+        retained: bool,
+    ) -> Result<Option<String>, NamingFailure> {
+        if self.family != ParentFamily::SaturatedCarbonChain
+            || self.substituents.len() != 1
+            || !self
+                .groups
+                .iter()
+                .any(|g| g.role == GroupRole::PrincipalAcid)
+        {
+            return Ok(None);
+        }
+        let free = self
+            .groups
+            .iter()
+            .filter(|g| g.role == GroupRole::CarboxyPrefix)
+            .collect::<Vec<_>>();
+        let [free] = free.as_slice() else {
+            return Ok(None);
+        };
+        if !matches!(
+            self.substituents[0].structure,
+            SubstituentStructure::Carboxy { .. }
+        ) || self.locant(&free.parent_atom) != self.numbering.len()
+        {
+            return Ok(None);
+        }
+        let n = self.numbering.len() + 1;
+        if !(3..=20).contains(&n) {
+            return Err(unsupported(
+                "hydrogen-diacid word outside current C3-C20 interpretation",
+            ));
+        }
+        let word = if retained {
+            // P-65.1.1.2.2/P-65.6.2.1: retained parent words allow salt
+            // functionalization, but this operation never substitutes them.
+            match n {
+                3 => "malonate",
+                4 => "succinate",
+                5 => "glutarate",
+                6 => "adipate",
+                _ => {
+                    return Err(unsupported(
+                        "no reviewed retained general diacid basis in this lexical vocabulary",
+                    ));
+                }
+            }
+            .to_owned()
+        } else {
+            format!("{}anedioate", ALKANE_ROOTS[n])
+        };
+        Ok(Some(format!("hydrogen {word}")))
+    }
+}

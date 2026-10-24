@@ -6,8 +6,8 @@ use chemsema_nomenclature::rules::{
     ENGLISH_HYDROCARBON_RULES, RuleDirection, RuleStatus, validate_decision_trace,
 };
 use chemsema_nomenclature::{
-    NameInput, NameKind, NamingLanguage, NamingOptions, RuleDecision, name_to_structure,
-    structure_to_name,
+    NameInput, NameInterpretationContext, NameKind, NamingLanguage, NamingOptions, RuleDecision,
+    name_to_structure, name_to_structure_with_context, structure_to_name,
 };
 
 fn options(kind: NameKind) -> NamingOptions {
@@ -100,11 +100,22 @@ fn assert_public_graph_roundtrip_cites(
         named.decisions
     );
 
-    let parsed = name_to_structure(&NameInput {
+    let input = NameInput {
         name: expected.into(),
         language: NamingLanguage::English,
         kind: Some(kind),
-    })
+    };
+    // P-70.1/P-71: these source targets are molecular radicals, not P-29
+    // attachment groups. Keep the original full-graph and trace assertions.
+    let parsed = if graph
+        .atoms
+        .iter()
+        .any(|a| a.radical != chemsema_nomenclature::graph::RadicalState::None)
+    {
+        name_to_structure_with_context(&input, NameInterpretationContext::Molecular)
+    } else {
+        name_to_structure(&input)
+    }
     .unwrap();
     assert_eq!(parsed.canonical_name, expected);
     assert_eq!(parsed.kind, kind);
@@ -188,12 +199,25 @@ fn en052_p_73_0_cation_family_entry_is_public_roundtrip() {
 }
 
 #[test]
-fn en052_p_73_1_1_parent_hydride_cation_center_is_public_roundtrip() {
+fn en052_p_73_1_1_hydron_addition_is_not_claimed_for_hydride_removal() {
     assert_public_graph_roundtrip_cites(
-        "P-73.1.1",
+        "P-73.2.2.1",
         simple_suffix_graph("propane", 2, SimpleSuffix::CationYlium),
         "propan-2-ylium",
         NameKind::Preferred,
+    );
+    // Frozen PDF810 vs814–815: C3H7(+) is a hydride-removal ion,
+    // not a hydron-added C3H9(+) parent. Preserve that operation distinction.
+    let named = structure_to_name(
+        &simple_suffix_graph("propane", 2, SimpleSuffix::CationYlium),
+        &options(NameKind::Preferred),
+    )
+    .unwrap();
+    assert!(
+        named
+            .decisions
+            .iter()
+            .all(|d| d.source_section != "P-73.1.1")
     );
 }
 
@@ -208,12 +232,24 @@ fn en052_p_73_2_2_1_substitutive_parent_hydride_cation_is_public_roundtrip() {
 }
 
 #[test]
-fn en052_p_73_3_1_ylium_suffix_is_public_roundtrip() {
+fn en052_p_73_3_1_lambda_heterocycle_rule_is_not_claimed_for_carbon_chain() {
     assert_public_graph_roundtrip_cites(
-        "P-73.3.1",
+        "P-73.2.2.1",
         simple_suffix_graph("propane", 2, SimpleSuffix::CationYlium),
         "propan-2-ylium",
         NameKind::Preferred,
+    );
+    // Frozen PDF819: this rule needs a nonstandard heterocyclic heteroatom.
+    let named = structure_to_name(
+        &simple_suffix_graph("propane", 2, SimpleSuffix::CationYlium),
+        &options(NameKind::Preferred),
+    )
+    .unwrap();
+    assert!(
+        named
+            .decisions
+            .iter()
+            .all(|d| d.source_section != "P-73.3.1")
     );
 }
 

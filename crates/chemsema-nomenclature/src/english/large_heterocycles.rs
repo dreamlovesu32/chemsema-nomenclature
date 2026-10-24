@@ -4,11 +4,11 @@ use std::collections::BTreeMap;
 
 use crate::graph::{BondKind, ChemicalGraphV1};
 
-use super::fundamentals::{Element, basic_numerical_term};
+use super::fundamentals::{Element, basic_numerical_term, parse_basic_numerical_term};
 use super::parent_graph::{ParentHydrideAtom, ParentHydrideSkeleton};
 use super::parent_hydrides::{
-    a_prefix, acyclic_hydrocarbon_parent, homogeneous_monocycle, repeating_heterounit_monocycle,
-    standard_mononuclear_hydride,
+    a_prefix, acyclic_hydrocarbon_parent, homogeneous_monocycle, parse_acyclic_hydrocarbon_parent,
+    repeating_heterounit_monocycle, standard_mononuclear_hydride,
 };
 use super::polycycles::heteroatom_seniority;
 
@@ -31,6 +31,9 @@ pub struct LargeMonocycleName {
 }
 
 pub fn name_large_heteromonocycle(graph: &ChemicalGraphV1) -> Result<LargeMonocycleName, String> {
+    // P-22.2.3/P-22.2.4: rings with eleven or more members use skeletal replacement for
+    // saturated and mancude heteromonocycles; mancude component names ending in `ine` are retained
+    // as fusion components, while polyene names remain preferred for standalone structures.
     let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
     let (atoms, bonds) = canonical_cycle(&skeleton)?;
     if atoms.len() < 11 {
@@ -101,6 +104,11 @@ pub fn name_large_heteromonocycle(graph: &ChemicalGraphV1) -> Result<LargeMonocy
 }
 
 pub fn parse_large_heteromonocycle(name: &str) -> Result<LargeMonocycleName, String> {
+    // P-22.2.3-P-22.2.7 inverse: parse skeletal-replacement, mancude-component, homogeneous
+    // `cyclo` + chain, and repeating-unit alternatives, then validate by graph canonicalization.
+    if let Some(result) = parse_homogeneous_preferred_large_ring(name)? {
+        return Ok(result);
+    }
     if let Some(result) = parse_alternative_large_ring(name)? {
         return Ok(result);
     }
@@ -166,6 +174,70 @@ pub fn parse_large_heteromonocycle(name: &str) -> Result<LargeMonocycleName, Str
         }
     }
     Err("P-22.2.3/P-22.2.4 name is not canonical or has incompatible valence".into())
+}
+
+fn parse_homogeneous_preferred_large_ring(
+    name: &str,
+) -> Result<Option<LargeMonocycleName>, String> {
+    // P-22.2.3/P-52.1.5.1, PDF pp. 439-440: when every skeletal atom is the same
+    // heteroatom, the preferred replacement name may omit the otherwise redundant locant set,
+    // as in dodecasilacyclododecane. Parse that construction generically rather than as a fixture.
+    let Some(cycle_at) = name.rfind("cyclo") else {
+        return Ok(None);
+    };
+    let prefix = &name[..cycle_at];
+    let parent = &name[cycle_at + "cyclo".len()..];
+    let Ok(ring_size) = parse_acyclic_hydrocarbon_parent(parent) else {
+        return Ok(None);
+    };
+    if ring_size < 11 {
+        return Ok(None);
+    }
+    for element in [
+        Element::B,
+        Element::Al,
+        Element::Ga,
+        Element::In,
+        Element::Tl,
+        Element::Si,
+        Element::Ge,
+        Element::Sn,
+        Element::Pb,
+        Element::N,
+        Element::P,
+        Element::As,
+        Element::Sb,
+        Element::Bi,
+        Element::O,
+        Element::S,
+        Element::Se,
+        Element::Te,
+        Element::Po,
+        Element::F,
+        Element::Cl,
+        Element::Br,
+        Element::I,
+        Element::At,
+    ] {
+        let replacement = a_prefix(element);
+        let Some(multiplier) = prefix.strip_suffix(replacement) else {
+            continue;
+        };
+        let Ok(count) = parse_basic_numerical_term(multiplier) else {
+            continue;
+        };
+        if count != ring_size {
+            continue;
+        }
+        let atoms = vec![standard_atom(element); ring_size];
+        let graph = ParentHydrideSkeleton::cycle(&atoms, &vec![BondKind::Single; ring_size])?
+            .to_chemical_graph()?;
+        let result = name_large_heteromonocycle(&graph)?;
+        if result.preferred_name == name {
+            return Ok(Some(result));
+        }
+    }
+    Ok(None)
 }
 
 fn parse_alternative_large_ring(name: &str) -> Result<Option<LargeMonocycleName>, String> {
@@ -300,6 +372,8 @@ type CycleKey = (
 );
 
 fn cycle_key(atoms: &[ParentHydrideAtom], bonds: &[BondKind]) -> CycleKey {
+    // P-22.2.3.2/P-22.2.7.2: numbering starts at the senior heteroatom, gives low locants to
+    // heteroatoms as a set, then applies seniority, λ bonding-number, and unsaturation tie-breaks.
     let hetero_set = atoms
         .iter()
         .enumerate()
@@ -339,6 +413,8 @@ fn render_replacement_prefix(
     atoms: &[ParentHydrideAtom],
     force_single_locant: bool,
 ) -> Result<String, String> {
+    // P-22.2.3.1/P-22.2.7.1: cite skeletal-replacement prefixes in decreasing seniority order;
+    // add λ immediately after the heteroatom locant when the bonding number is nonstandard.
     let hetero_count = atoms
         .iter()
         .filter(|atom| atom.element != Element::C)
@@ -360,10 +436,21 @@ fn render_replacement_prefix(
             .1
             .push(locant);
     }
+    let standard_bonding = atoms.iter().all(|atom| {
+        atom.bonding_number == standard_mononuclear_hydride(atom.element).hydrogen_count
+    });
+    let homogeneous_all_hetero =
+        hetero_count == atoms.len() && atoms.iter().all(|atom| atom.element == atoms[0].element);
     let mut output = String::new();
     for (_, (element, locants)) in groups {
         let token = format!("{}{}", multiplier(locants.len())?, a_prefix(element));
-        if hetero_count == 1 && !force_single_locant {
+        // P-22.2.3.2.1/P-22.2.7.1: locant 1 may disappear for a single ordinary heteroatom,
+        // but it is retained when it carries λ or when an indicated-hydrogen locant is required.
+        if ((hetero_count == 1 && !force_single_locant) || homogeneous_all_hetero)
+            && standard_bonding
+        {
+            // P-22.2.3/P-52.1.5.1: locants are also redundant for a homogeneous
+            // all-heteroatom ring, e.g. dodecasilacyclododecane.
             output.push_str(&token);
         } else {
             output.push_str(&format!("{}-{token}", locants.join(",")));
@@ -431,7 +518,16 @@ fn alternative_ring_name(
     atoms: &[ParentHydrideAtom],
     saturation: LargeMonocycleSaturation,
 ) -> Result<Option<String>, String> {
+    // P-22.2.5/P-22.2.6: homogeneous and repeating-unit `cyclo` names are recorded as
+    // alternatives for saturated rings, while the skeletal-replacement name remains preferred.
     if saturation != LargeMonocycleSaturation::Saturated {
+        return Ok(None);
+    }
+    // P-22.2.5/P-22.2.6 alternatives are constructed from the standard parent-hydride names.
+    // P-22.2.7 λ descriptors must not be silently lost by emitting an undecorated alternative.
+    if atoms.iter().any(|atom| {
+        atom.bonding_number != standard_mononuclear_hydride(atom.element).hydrogen_count
+    }) {
         return Ok(None);
     }
     if atoms.iter().all(|atom| atom.element == atoms[0].element) {
@@ -915,5 +1011,17 @@ mod tests {
         let lambda = name_large_heteromonocycle(&graph(lambda_atoms, &[])).unwrap();
         assert_eq!(lambda.preferred_name, "1-oxa-4λ4-thiacyclododecane");
         assert!(parse_large_heteromonocycle(&lambda.preferred_name).is_ok());
+
+        let mut single_lambda_atoms = vec![standard_atom(Element::C); 12];
+        single_lambda_atoms[0] = ParentHydrideAtom {
+            element: Element::S,
+            bonding_number: 4,
+        };
+        let single_lambda = name_large_heteromonocycle(&graph(single_lambda_atoms, &[])).unwrap();
+        // P-22.2.7.1: λ belongs immediately after the heteroatom locant, so locant 1 is not
+        // omitted even though this is the only heteroatom.
+        assert_eq!(single_lambda.preferred_name, "1λ4-thiacyclododecane");
+        assert!(single_lambda.alternative_name.is_none());
+        assert!(parse_large_heteromonocycle(&single_lambda.preferred_name).is_ok());
     }
 }

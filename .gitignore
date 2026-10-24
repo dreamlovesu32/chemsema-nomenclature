@@ -15,3 +15,6 @@ Thumbs.db
 # Local normative reference books. Keep them in the working tree for research,
 # but do not redistribute copyrighted PDFs through Git.
 /reference/normative/**/*.pdf
+
+# Locally retained cross-authority books are not publication artifacts.
+/sources/**/*.pdf

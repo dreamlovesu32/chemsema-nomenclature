@@ -14,6 +14,7 @@ fn assert_public_name_unsupported(section: &str, name: &str) {
         NamingFailure::InvalidInput { message } => {
             panic!("{section} probe {name:?} was invalid rather than unsupported: {message}")
         }
+        other @ (NamingFailure::Unresolved { .. } | NamingFailure::ResourceLimit { .. } | NamingFailure::Internal { .. }) => panic!("{section} probe {name:?} had a distinct failure: {other:?}"),
         NamingFailure::Ambiguous { message } => {
             panic!("{section} probe {name:?} was ambiguous rather than unsupported: {message}")
         }

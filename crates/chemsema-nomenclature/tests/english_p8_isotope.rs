@@ -2,11 +2,13 @@ use std::collections::BTreeMap;
 
 use chemsema_nomenclature::english::{
     P8IsotopeSectionRule, p8_isotope_rule_analysis, p8_isotope_rule_for_section,
+    parse_isotopic_name,
 };
 use chemsema_nomenclature::graph::ChemicalGraphV1;
 use chemsema_nomenclature::rules::validate_decision_trace;
 use chemsema_nomenclature::{
-    NameInput, NameKind, NamingLanguage, NamingOptions, name_to_structure, structure_to_name,
+    NameInput, NameKind, NamingFailure, NamingLanguage, NamingOptions, name_to_structure,
+    structure_to_name,
 };
 
 fn options() -> NamingOptions {
@@ -116,21 +118,32 @@ fn p82_2_1_heavy_atom_isotope_descriptor_is_graph_semantic() {
 }
 
 #[test]
-fn p82_2_3_deuterium_descriptor_preserves_implicit_hydrogen_label() {
-    let graph = assert_isotope_roundtrip("(2-2H1)propan-1-ol", "P-82.2.3");
-    assert!(graph.assumptions.iter().any(|assumption| {
-        assumption.code == "iupac-p8-isotope-hydrogen"
-            && assumption.detail.as_deref() == Some("2-2H1")
-    }));
+fn p82_2_3_deuterium_descriptor_preserves_implicit_hydrogen_label_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "(2-2H1)propan-1-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn p83_1_2_square_bracket_labeling_stays_distinct_from_substitution() {
-    let graph = assert_isotope_roundtrip("[1-13C]propan-1-ol", "P-83.1.2");
-    assert!(graph.atoms.iter().all(|atom| atom.isotope.is_none()));
-    assert!(graph.assumptions.iter().any(|assumption| {
-        assumption.code == "iupac-p8-isotope-label" && assumption.detail.as_deref() == Some("1-13C")
-    }));
+fn p83_1_2_square_bracket_labeling_stays_distinct_from_substitution_requires_typed_graph_semantics()
+{
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[1-13C]propan-1-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
@@ -148,33 +161,31 @@ fn evidence_v2_p_82_2_1_isotopically_substituted_compound_roundtrips() {
 }
 
 #[test]
-fn evidence_v2_p_82_2_2_isotopically_modified_compound_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-82.2.2").unwrap(),
-        P8IsotopeSectionRule::IsotopicallyModifiedCompound
-    );
-    assert_p8_rule_boundary("(1-13C,2-2H1)ethan-1-ol", "P-82.2.2", "P-82.2.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "(1-13C,2-2H1)ethan-1-ol",
-        "P-82.2.2",
-    );
+fn p_82_2_2_isotopically_modified_compound_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "(1-13C,2-2H1)ethan-1-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_82_2_3_hydrogen_hydro_prefix_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-82.2.3").unwrap(),
-        P8IsotopeSectionRule::HydrogenHydroPrefix
-    );
-    assert_p8_rule_boundary("(2-2H1)propan-1-ol", "P-82.2.3", "P-82.2.1");
-    let graph = assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "(2-2H1)propan-1-ol",
-        "P-82.2.3",
-    );
-    assert!(graph.assumptions.iter().any(|assumption| {
-        assumption.code == "iupac-p8-isotope-hydrogen"
-            && assumption.detail.as_deref() == Some("2-2H1")
-    }));
+fn p_82_2_3_hydrogen_hydro_prefix_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "(2-2H1)propan-1-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
@@ -224,16 +235,17 @@ fn evidence_v2_p_82_3_2_orders_nuclides_of_the_same_element() {
 }
 
 #[test]
-fn evidence_v2_p_82_4_1_isotopic_substitution_can_create_stereoisomerism() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-82.4.1").unwrap(),
-        P8IsotopeSectionRule::IsotopicStereoisomerism
-    );
-    assert_p8_rule_boundary("(R)-(1-2H1)ethan-1-ol", "P-82.4.1", "P-82.3.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "(R)-(1-2H1)ethan-1-ol",
-        "P-82.4.1",
-    );
+fn p_82_4_1_isotopic_substitution_can_create_stereoisomerism() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "(R)-(1-2H1)ethan-1-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
@@ -266,7 +278,20 @@ fn evidence_v2_p_82_5_2_isotopic_atoms_affect_numbering_priority() {
         P8IsotopeSectionRule::IsotopicPriorityForNumbering
     );
     assert_p8_rule_boundary("(1-13C)butane", "P-82.5.2", "P-82.5.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("(1-13C)butane", "P-82.5.2");
+    let _graph = assert_public_structure_to_name_and_name_to_structure_roundtrip(
+        "(1-13C)butane",
+        "P-82.5.2",
+    );
+    let semantic = parse_isotopic_name("(1-13C)butane").unwrap();
+    let named = structure_to_name(&semantic.graph, &options()).unwrap();
+    assert!(
+        named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-44.4.1.11"),
+        "the P-8 host must preserve isotope data through the real P-44 parent-selection path: {:?}",
+        named.decisions
+    );
 }
 
 #[test]
@@ -313,159 +338,197 @@ fn evidence_v2_p_82_6_4_disambiguates_same_element_nuclides_with_italic_symbols(
 }
 
 #[test]
-fn evidence_v2_p_83_1_1_specific_label_structure_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.1.1").unwrap(),
-        P8IsotopeSectionRule::SpecificallyLabeledStructure
-    );
-    assert_p8_rule_boundary("[1-13C]ethanol", "P-83.1.1", "P-83.1.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[1-13C]ethanol", "P-83.1.1");
+fn p_83_1_1_specific_label_structure_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[1-13C]ethanol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_1_2_specific_label_name_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.1.2").unwrap(),
-        P8IsotopeSectionRule::SpecificallyLabeledName
-    );
-    assert_p8_rule_boundary("[1-13C]ethan-1-ol", "P-83.1.2", "P-83.1.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "[1-13C]ethan-1-ol",
-        "P-83.1.2",
-    );
+fn p_83_1_2_specific_label_name_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[1-13C]ethan-1-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_2_1_selectively_labeled_structure_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.2.1").unwrap(),
-        P8IsotopeSectionRule::SelectivelyLabeledStructure
-    );
-    assert_p8_rule_boundary("[13C]methane", "P-83.2.1", "P-83.2.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[13C]methane", "P-83.2.1");
+fn p_83_2_1_selectively_labeled_structure_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[13C]methane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_2_2_selectively_labeled_name_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.2.2").unwrap(),
-        P8IsotopeSectionRule::SelectivelyLabeledName
-    );
-    assert_p8_rule_boundary("[13C]benzene", "P-83.2.2", "P-83.2.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[13C]benzene", "P-83.2.2");
+fn p_83_2_2_selectively_labeled_name_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[13C]benzene".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_3_1_nonselectively_labeled_compound_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.3.1").unwrap(),
-        P8IsotopeSectionRule::NonselectivelyLabeledCompound
-    );
-    assert_p8_rule_boundary("[2H]water", "P-83.3.1", "P-83.3.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[2H]water", "P-83.3.1");
+fn p_83_3_1_nonselectively_labeled_compound_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[2H]water".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_3_2_nonselectively_labeled_structure_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.3.2").unwrap(),
-        P8IsotopeSectionRule::NonselectivelyLabeledStructure
-    );
-    assert_p8_rule_boundary("[2H]chloroform", "P-83.3.2", "P-83.3.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[2H]chloroform", "P-83.3.2");
+fn p_83_3_2_nonselectively_labeled_structure_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[2H]chloroform".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_3_3_nonselectively_labeled_name_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.3.3").unwrap(),
-        P8IsotopeSectionRule::NonselectivelyLabeledName
-    );
-    assert_p8_rule_boundary("[2H]methanol", "P-83.3.3", "P-83.3.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[2H]methanol", "P-83.3.3");
+fn p_83_3_3_nonselectively_labeled_name_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[2H]methanol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_4_1_isotopically_deficient_compound_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.4.1").unwrap(),
-        P8IsotopeSectionRule::IsotopicallyDeficientCompound
-    );
-    assert_p8_rule_boundary("[10B-deficient]diborane", "P-83.4.1", "P-83.4.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "[10B-deficient]diborane",
-        "P-83.4.1",
-    );
+fn p_83_4_1_isotopically_deficient_compound_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[10B-deficient]diborane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_4_2_isotopically_deficient_structure_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.4.2").unwrap(),
-        P8IsotopeSectionRule::IsotopicallyDeficientStructure
-    );
-    assert_p8_rule_boundary("[13C-deficient]methane", "P-83.4.2", "P-83.4.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "[13C-deficient]methane",
-        "P-83.4.2",
-    );
+fn p_83_4_2_isotopically_deficient_structure_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[13C-deficient]methane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_4_3_isotopically_deficient_name_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.4.3").unwrap(),
-        P8IsotopeSectionRule::IsotopicallyDeficientName
-    );
-    assert_p8_rule_boundary("[2H-deficient]water", "P-83.4.3", "P-83.4.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "[2H-deficient]water",
-        "P-83.4.3",
-    );
+fn p_83_4_3_isotopically_deficient_name_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[2H-deficient]water".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_5_1_general_all_position_label_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.5.1").unwrap(),
-        P8IsotopeSectionRule::GeneralLabeledAllPositions
-    );
-    assert_p8_rule_boundary("[G-13C]glucose", "P-83.5.1", "P-83.5.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[G-13C]glucose", "P-83.5.1");
+fn p_83_5_1_general_all_position_label_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[G-13C]glucose".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_5_2_uniform_all_position_label_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.5.2").unwrap(),
-        P8IsotopeSectionRule::UniformLabeledAllPositions
-    );
-    assert_p8_rule_boundary("[U-13C]glucose", "P-83.5.2", "P-83.5.1");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip("[U-13C]glucose", "P-83.5.2");
+fn p_83_5_2_uniform_all_position_label_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[U-13C]glucose".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_83_5_3_uniform_specified_position_label_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-83.5.3").unwrap(),
-        P8IsotopeSectionRule::UniformLabeledSpecifiedPositions
-    );
-    assert_p8_rule_boundary("[1,6-13C2]glucose", "P-83.5.3", "P-83.5.2");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "[1,6-13C2]glucose",
-        "P-83.5.3",
-    );
+fn p_83_5_3_uniform_specified_position_label_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[1,6-13C2]glucose".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_84_comparative_formula_and_name_roundtrips() {
-    assert_eq!(
-        p8_isotope_rule_for_section("P-84").unwrap(),
-        P8IsotopeSectionRule::ComparativeFormulaName
-    );
-    assert_p8_rule_boundary("[1-13C,2,2,2-2H3]ethanol", "P-84", "P-83.5.3");
-    assert_public_structure_to_name_and_name_to_structure_roundtrip(
-        "[1-13C,2,2,2-2H3]ethanol",
-        "P-84",
-    );
+fn p_84_comparative_formula_and_name_requires_typed_graph_semantics() {
+    // ChemicalGraphV1 sections 3.1/3.5: these former roundtrips retained
+    // isotope semantics only in assumptions, so they are not implemented.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "[1-13C,2,2,2-2H3]ethanol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
 }

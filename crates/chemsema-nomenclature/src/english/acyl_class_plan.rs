@@ -1,0 +1,595 @@
+//! P-65.5/Table6.3: actual leaving-class occurrences composed with mapped acyl parents.
+use super::p65_acyl_classes::{
+    AcylLeavingClass, MappedCarboacyl, TABLE_6_3_CLASSES, attach_classes_to_free_valences,
+    parse_class_words, parse_mapped_carboacyl, plan_mapped_carboacyl, render_class_words,
+};
+use super::plan::{MappedNamePlan, ParentFamily};
+use crate::graph::*;
+use crate::{
+    NameInput, NameInterpretationContext as Context, NameKind, NameParseResult, NamingFailure,
+    NamingLanguage, NamingResult, RuleSetId,
+};
+use std::collections::BTreeSet;
+
+#[derive(Debug, Clone)]
+pub struct AcylClassOccurrence {
+    pub carbonyl_carbon: String,
+    pub carbonyl_oxygen: String,
+    pub attachment_bond: String,
+    pub proximal: String,
+    pub atoms: Vec<String>,
+    class: AcylLeavingClass,
+}
+impl AcylClassOccurrence {
+    pub fn class_word(&self) -> &str {
+        self.class.class_word()
+    }
+}
+#[derive(Debug, Clone)]
+pub struct AcylClassPlan {
+    graph: ChemicalGraphV1,
+    occurrences: Vec<AcylClassOccurrence>,
+    fragment: ChemicalGraphV1,
+    parent: MappedCarboacyl,
+}
+impl AcylClassPlan {
+    pub fn graph(&self) -> &ChemicalGraphV1 {
+        &self.graph
+    }
+    pub fn occurrences(&self) -> &[AcylClassOccurrence] {
+        &self.occurrences
+    }
+    pub fn fragment(&self) -> &ChemicalGraphV1 {
+        &self.fragment
+    }
+    /// Private acid reference; graph() remains the authoritative molecule.
+    pub fn parent(&self) -> &MappedNamePlan {
+        &self.parent.parent
+    }
+    pub fn pin_is_resolved(&self) -> bool {
+        self.parent.pin_is_resolved()
+    }
+    pub(crate) fn has_pseudohalide(&self) -> bool {
+        self.occurrences.iter().any(|o| !o.class.is_halide())
+    }
+    // P-65.1.7.2.1/.3.1/.4.1: real parent selection precedes stem realization.
+    fn word(&self, kind: NameKind) -> Result<(String, bool), NamingFailure> {
+        // P-65.1.7.3.1: bare retained General roots are vocabulary;
+        // the underlying actual acid parent and site count remain structural.
+        if kind == NameKind::Systematic
+            && self.parent.parent.substituents().is_empty()
+            && self.parent.parent.parent_family() == ParentFamily::SaturatedCarbonChain
+        {
+            let n = self.parent.parent.numbering().len();
+            let general = match (self.parent.sites.len(), n) {
+                (1, 3) => Some("propionyl"),
+                (1, 4) => Some("butyryl"),
+                (2, 2) => Some("ethanedioyl"),
+                (2, 3) => Some("malonyl"),
+                (2, 4) => Some("succinyl"),
+                (2, 5) => Some("glutaryl"),
+                _ => None,
+            };
+            if let Some(word) = general {
+                return Ok((word.into(), true));
+            }
+        }
+        Ok((self.parent.word()?, false))
+    }
+    // P-65.5.1/.2.1: citation is alphabetical, distinct from class seniority.
+    pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
+        if kind == NameKind::Retained {
+            return Err(unsupported(
+                "retained identity of the complete acyl-class name is not established",
+            ));
+        }
+        if kind == NameKind::Preferred && !self.pin_is_resolved() {
+            return Err(unresolved());
+        }
+        let (acyl, general) = self.word(kind)?;
+        let classes = self.occurrences.iter().map(|o| o.class).collect::<Vec<_>>();
+        let section = if self.has_pseudohalide() {
+            "P-65.5.2"
+        } else {
+            "P-65.5.1"
+        };
+        let mut decisions = vec![
+            super::plan::decision(
+                section,
+                "identified actual carbonyl/class attachment patterns and cited counted class words alphabetically after the mapped acyl parent",
+            ),
+            super::plan::decision(
+                "P-65.1.7.1",
+                "constructed the acyl parent from actual mapped carbonyl attachment sites rather than enumerated complete molecule candidates",
+            ),
+            super::plan::decision(
+                "P-51.2.1",
+                "used the source-required functional-class construction for actual acyl halides and pseudohalides",
+            ),
+        ];
+        if classes.contains(&AcylLeavingClass::Cyanide) {
+            decisions.push(super::plan::decision("P-66.5.1","P-66.5.1.3.1: the actual alpha-oxo nitrile uses the senior acyl-cyanide functional class"));
+        }
+        Ok(NamingResult {
+            name: format!("{acyl} {}", render_class_words(&classes)?),
+            kind: if general || !self.pin_is_resolved() {
+                NameKind::Systematic
+            } else {
+                NameKind::Preferred
+            },
+            language: NamingLanguage::English,
+            rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            decisions,
+            warnings: vec![],
+        })
+    }
+}
+
+// Table6.3: traverse only the actual side of one carbonyl bond. The bound
+// is the largest reviewed class topology, not a molecular-size restriction.
+fn leaving_side(
+    graph: &ChemicalGraphV1,
+    carbon: &str,
+    root: &str,
+    max: usize,
+) -> Option<BTreeSet<String>> {
+    let mut seen = BTreeSet::new();
+    let mut pending = vec![root.to_owned()];
+    while let Some(id) = pending.pop() {
+        if id == carbon || !seen.insert(id.clone()) {
+            continue;
+        }
+        if seen.len() > max {
+            return None;
+        }
+        for b in graph.bonds.iter().filter(|b| b.atoms.contains(&id)) {
+            for next in &b.atoms {
+                if next != &id && next != carbon {
+                    pending.push(next.clone());
+                }
+            }
+        }
+    }
+    Some(seen)
+}
+
+// P-65.5.1/.2.1: only the real proximal class root carries the free
+// attachment in this private pattern view. All atom attributes are retained.
+fn match_class(
+    graph: &ChemicalGraphV1,
+    carbon: &str,
+    root: &str,
+    patterns: &[(AcylLeavingClass, ChemicalGraphV1)],
+) -> Result<Option<(AcylLeavingClass, Vec<String>)>, NamingFailure> {
+    let max = patterns
+        .iter()
+        .map(|(_, g)| g.atoms.len())
+        .max()
+        .ok_or_else(|| invalid("empty Table6.3 vocabulary"))?;
+    let Some(ids) = leaving_side(graph, carbon, root, max) else {
+        return Ok(None);
+    };
+    let mut group = ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: graph
+            .atoms
+            .iter()
+            .filter(|a| ids.contains(&a.id))
+            .cloned()
+            .collect(),
+        bonds: graph
+            .bonds
+            .iter()
+            .filter(|b| b.atoms.iter().all(|a| ids.contains(a)))
+            .cloned()
+            .collect(),
+        components: vec![ComponentV1 {
+            id: "class-view".into(),
+            atoms: ids.iter().cloned().collect(),
+            count: 1,
+        }],
+        stereo: vec![],
+        assumptions: vec![],
+    };
+    group
+        .set_free_valence_topology(FreeValenceTopologyV1 {
+            sites: vec![FreeValenceSiteV1 {
+                atom: root.into(),
+                order: FreeValenceOrderV1::Single,
+            }],
+        })
+        .map_err(invalid)?;
+    for (class, pattern) in patterns {
+        if group.is_isomorphic_to(pattern).map_err(invalid)? {
+            return Ok(Some((*class, ids.into_iter().collect())));
+        }
+    }
+    Ok(None)
+}
+
+// Table6.3: actual occurrences independent of parent/name selection;
+// all bindings reference the original chemical graph.
+pub fn acyl_class_occurrences(
+    graph: &ChemicalGraphV1,
+) -> Result<Vec<AcylClassOccurrence>, NamingFailure> {
+    graph.validate().map_err(invalid)?;
+    // Table6.3 templates are constructed once per perception call;
+    // template errors propagate instead of masquerading as nonmatches.
+    let patterns = TABLE_6_3_CLASSES
+        .iter()
+        .map(|c| Ok((*c, c.free_valence_graph()?)))
+        .collect::<Result<Vec<_>, NamingFailure>>()?;
+    let mut occurrences = Vec::new();
+    for c in graph
+        .atoms
+        .iter()
+        .filter(|a| a.atomic_number == 6 && a.formal_charge == 0)
+    {
+        let adjacent = graph
+            .bonds
+            .iter()
+            .filter(|b| b.atoms.contains(&c.id))
+            .collect::<Vec<_>>();
+        let oxo = adjacent
+            .iter()
+            .filter_map(|b| {
+                let id = b.atoms.iter().find(|a| *a != &c.id)?;
+                graph.atoms.iter().find(|a| {
+                    &a.id == id
+                        && a.atomic_number == 8
+                        && a.formal_charge == 0
+                        && a.implicit_hydrogens == 0
+                        && b.kind == BondKind::Double
+                })
+            })
+            .collect::<Vec<_>>();
+        let [oxo] = oxo.as_slice() else {
+            continue;
+        };
+        for b in adjacent.into_iter().filter(|b| b.kind == BondKind::Single) {
+            let root = b.atoms.iter().find(|a| *a != &c.id).unwrap();
+            if let Some((class, atoms)) = match_class(graph, &c.id, root, &patterns)? {
+                occurrences.push(AcylClassOccurrence {
+                    carbonyl_carbon: c.id.clone(),
+                    carbonyl_oxygen: oxo.id.clone(),
+                    attachment_bond: b.id.clone(),
+                    proximal: root.clone(),
+                    atoms,
+                    class,
+                });
+            }
+        }
+    }
+    Ok(occurrences)
+}
+
+// P-65.5/P-65.1.7: occurrences are actual chemical roles, not one
+// exclusive molecular category. Original graph/bonds/counts remain untouched.
+pub fn plan_acyl_class(graph: &ChemicalGraphV1) -> Result<Option<AcylClassPlan>, NamingFailure> {
+    graph.validate().map_err(invalid)?;
+    crate::engine::validate_public_graph_semantics(graph)?;
+    if graph.components.len() != 1
+        || graph.components[0].count != 1
+        || !graph.stereo.is_empty()
+        || graph
+            .atoms
+            .iter()
+            .any(|a| a.isotope.is_some() || a.radical != RadicalState::None)
+        || !graph
+            .free_valence_topology()
+            .map_err(invalid)?
+            .sites
+            .is_empty()
+    {
+        return Ok(None);
+    }
+    let occurrences = acyl_class_occurrences(graph)?;
+    if occurrences.is_empty() {
+        return Ok(None);
+    }
+    // P-41 Table4.1/P-65.5.4: real acids and esters are senior to
+    // acyl halides. Keep their class occurrences, but let the senior-group
+    // construction own the complete name instead of a class-only suffix.
+    if crate::chemistry::functional_occurrences(graph)
+        .map_err(invalid)?
+        .iter()
+        .any(|f| {
+            matches!(
+                f,
+                crate::chemistry::FunctionalOccurrence::Carboxyl { .. }
+                    | crate::chemistry::FunctionalOccurrence::Ester { .. }
+            )
+        })
+    {
+        return Ok(None);
+    }
+    let sites = occurrences
+        .iter()
+        .map(|o| o.carbonyl_carbon.clone())
+        .collect::<BTreeSet<_>>();
+    // P-65.5.3: two leaving classes on one carbonyl are carbonic-derived,
+    // not a dicarboxylic acyl. They belong to the separate source profile.
+    if sites.len() != occurrences.len() {
+        return Ok(None);
+    }
+    let removed = occurrences
+        .iter()
+        .flat_map(|o| o.atoms.iter().cloned())
+        .collect::<BTreeSet<_>>();
+    if removed.len() != occurrences.iter().map(|o| o.atoms.len()).sum::<usize>() {
+        return Ok(None);
+    }
+    let mut fragment = graph.clone();
+    fragment.atoms.retain(|a| !removed.contains(&a.id));
+    fragment
+        .bonds
+        .retain(|b| b.atoms.iter().all(|a| !removed.contains(a)));
+    fragment.components[0]
+        .atoms
+        .retain(|a| !removed.contains(a));
+    fragment
+        .set_free_valence_topology(FreeValenceTopologyV1 {
+            sites: occurrences
+                .iter()
+                .map(|o| FreeValenceSiteV1 {
+                    atom: o.carbonyl_carbon.clone(),
+                    order: FreeValenceOrderV1::Single,
+                })
+                .collect(),
+        })
+        .map_err(invalid)?;
+    let Some(mut parent) = plan_mapped_carboacyl(&fragment)? else {
+        return Ok(None);
+    };
+    // P-65.5.2.1/P-12.4: unmarked different classes must not encode
+    // a silently chosen nonisomorphic site assignment.
+    let classes = occurrences.iter().map(|o| o.class).collect::<Vec<_>>();
+    if classes.iter().any(|c| *c != classes[0]) {
+        if classes.len() > 2 {
+            return Err(NamingFailure::Unresolved {
+                message: "mixed polyacyl class-site grammar is unimplemented".into(),
+                rule_area: "P-65.5.2.1 class-site assignment".into(),
+                causes: vec![],
+            });
+        }
+        let swapped = attach_classes_to_free_valences(&fragment, &[classes[1], classes[0]])?;
+        if !graph.is_isomorphic_to(&swapped).map_err(invalid)? {
+            return Err(NamingFailure::Unresolved {
+                message:
+                    "different actual class placements need explicit site-qualified nomenclature"
+                        .into(),
+                rule_area: "P-65.5.2.1 class-site assignment".into(),
+                causes: vec![],
+            });
+        }
+        // Only the two equivalent inline acid ends enter this comparison.
+        // Equal class sites share one category, never arbitrary individual priorities.
+        let mut ranked = std::collections::BTreeMap::new();
+        for o in &occurrences {
+            ranked
+                .entry(o.class.site_seniority_key())
+                .or_insert_with(Vec::new)
+                .push(o.carbonyl_carbon.clone());
+        }
+        parent.parent = parent
+            .parent
+            .with_site_numbering(&ranked.values().map(|v| v.as_slice()).collect::<Vec<_>>())?;
+    }
+    Ok(Some(AcylClassPlan {
+        graph: graph.clone(),
+        occurrences,
+        fragment,
+        parent,
+    }))
+}
+
+#[derive(Debug, Clone)]
+pub enum AcylParentAst {
+    Mono(super::organic_parser::OrganicNameAst),
+    Polyacid(super::organic_parser::OrganicNameAst),
+}
+#[derive(Debug, Clone)]
+pub struct ParsedAcylClassName {
+    pub graph: ChemicalGraphV1,
+    pub occurrences: Vec<AcylClassOccurrence>,
+    pub parent_ast: AcylParentAst,
+    pub syntax_qualified: bool,
+    pub general_form: bool,
+    pub general_use_proven: bool,
+}
+
+// P-65.5.1/.2.1: preserve source class order as syntax evidence. An
+// independently selected correct output cannot qualify wrong source citation.
+pub fn parse_acyl_class_structure(
+    name: &str,
+) -> Result<Option<ParsedAcylClassName>, NamingFailure> {
+    let Some((word, class_words)) = name.split_once(' ') else {
+        return Ok(None);
+    };
+    let mut classes = Vec::new();
+    for token in class_words.split_whitespace() {
+        let Ok(mut one) = parse_class_words(token) else {
+            return Ok(None);
+        };
+        classes.append(&mut one);
+    }
+    if classes.is_empty() {
+        return Ok(None);
+    }
+    let Some(p) = parse_mapped_carboacyl(word)? else {
+        return Ok(None);
+    };
+    let mixed = p
+        .acid_ast
+        .prefixes
+        .iter()
+        .any(|p| matches!(p, super::organic_parser::OrganicPrefixAst::Carboxy { .. }));
+    let parent_ast = if p.sites.len() == 1 {
+        AcylParentAst::Mono(p.acid_ast)
+    } else {
+        AcylParentAst::Polyacid(p.acid_ast)
+    };
+    let (fragment, general, qualified, general_use_proven) =
+        (p.fragment, p.general, p.qualified, !mixed);
+    if fragment
+        .free_valence_topology()
+        .map_err(invalid)?
+        .sites
+        .len()
+        != classes.len()
+    {
+        return Err(invalid(
+            "explicit class count disagrees with actual acyl attachment count",
+        ));
+    }
+    let graph = attach_classes_to_free_valences(&fragment, &classes)?;
+    // P-65.5.2.1/P-12.4: compare actual interpretations, never the namer.
+    if classes.iter().any(|c| *c != classes[0]) {
+        if classes.len() > 2 {
+            return Err(NamingFailure::Unresolved {
+                message:
+                    "unmarked mixed polyacyl class sites have no implemented unique interpretation"
+                        .into(),
+                rule_area: "P-65.5.2.1 class-site assignment".into(),
+                causes: vec![],
+            });
+        }
+        let swapped = attach_classes_to_free_valences(&fragment, &[classes[1], classes[0]])?;
+        if !graph.is_isomorphic_to(&swapped).map_err(invalid)? {
+            return Err(NamingFailure::Unresolved {
+                message: "different nonisomorphic class placements require explicit site grammar"
+                    .into(),
+                rule_area: "P-65.5.2.1 class-site assignment".into(),
+                causes: vec![],
+            });
+        }
+    }
+    let syntax_qualified = qualified && render_class_words(&classes)? == class_words;
+    let occurrences = acyl_class_occurrences(&graph)?;
+    Ok(Some(ParsedAcylClassName {
+        graph,
+        occurrences,
+        parent_ast,
+        syntax_qualified,
+        general_form: general,
+        general_use_proven,
+    }))
+}
+
+// P-12.4: optional parent/name selection never admits or erases the
+// independently interpreted complete molecular graph.
+pub(crate) fn parse_public(
+    input: &NameInput,
+    context: Context,
+    evidence: &mut Option<crate::name_analysis::NameEvidence>,
+) -> Result<Option<NameParseResult>, NamingFailure> {
+    let Some(parsed) = parse_acyl_class_structure(&input.name)? else {
+        return Ok(None);
+    };
+    if context == Context::Substituent {
+        return Err(unsupported(
+            "complete acyl-class compound is Molecular, not a substituent attachment",
+        ));
+    }
+    let (selected, resolved) = match plan_acyl_class(&parsed.graph) {
+        Ok(Some(p)) => {
+            let r = p.pin_is_resolved();
+            (
+                p.render(if r {
+                    NameKind::Preferred
+                } else {
+                    NameKind::Systematic
+                }),
+                r,
+            )
+        }
+        Ok(None) => (
+            Err(unsupported(
+                "preferred acyl-class parent selection unavailable for independently parsed structure",
+            )),
+            false,
+        ),
+        Err(e) => (Err(e), false),
+    };
+    let designation = if !parsed.syntax_qualified {
+        None
+    } else if parsed.general_form {
+        Some(super::general::NameDesignation::GeneralSystematic)
+    } else if resolved {
+        Some(super::general::NameDesignation::Preferred)
+    } else {
+        None
+    };
+    let mut proof = crate::name_analysis::NameEvidence::from_selection(
+        &input.name,
+        designation,
+        Some(false),
+        &selected,
+        "P-65.1.7/P-65.5",
+    );
+    if parsed.syntax_qualified && parsed.general_use_proven {
+        proof.supplied.general_use = Some(true);
+        if !resolved && !parsed.general_form {
+            proof.supplied.qualification_issue = Some(unresolved());
+        }
+    }
+    if selected.is_ok() && !resolved {
+        proof.canonical.general_use = Some(true);
+        proof.canonical.qualification_issue = Some(unresolved());
+    }
+    proof.supplied.check(input.kind)?;
+    *evidence = Some(proof);
+    let (canonical_name, kind, decisions, warnings) = match selected {
+        Ok(n) => (n.name, n.kind, n.decisions, n.warnings),
+        Err(e) => (
+            input.name.clone(),
+            NameKind::Systematic,
+            vec![super::plan::decision(
+                "P-65.1.7.1",
+                "interpreted actual acyl/class attachments before unavailable preferred analysis",
+            )],
+            vec![format!(
+                "Canonical analysis unavailable: {e:?}; structure retained"
+            )],
+        ),
+    };
+    Ok(Some(NameParseResult {
+        graph: parsed.graph,
+        canonical_name,
+        kind,
+        language: NamingLanguage::English,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings,
+    }))
+}
+pub(crate) fn supplied_designation(name: &str) -> Option<Option<super::general::NameDesignation>> {
+    let parsed = parse_acyl_class_structure(name).ok()??;
+    if !parsed.syntax_qualified {
+        return Some(None);
+    }
+    if parsed.general_form {
+        return Some(Some(super::general::NameDesignation::GeneralSystematic));
+    }
+    Some(
+        plan_acyl_class(&parsed.graph)
+            .ok()
+            .flatten()
+            .filter(|p| p.pin_is_resolved())
+            .map(|_| super::general::NameDesignation::Preferred),
+    )
+}
+fn invalid(message: impl Into<String>) -> NamingFailure {
+    NamingFailure::InvalidInput {
+        message: message.into(),
+    }
+}
+fn unsupported(feature: &str) -> NamingFailure {
+    NamingFailure::Unsupported {
+        feature: feature.into(),
+        rule_area: "P-65.1.7/P-65.5 mapped acyl-class composition".into(),
+    }
+}
+fn unresolved() -> NamingFailure {
+    NamingFailure::Unresolved {message:"preferred common amino-acyl comparison remains unfinished; verified General construction is available".into(),rule_area:"P-65.1.7/P-103.2.5 acyl profiles".into(),causes:vec![]}
+}

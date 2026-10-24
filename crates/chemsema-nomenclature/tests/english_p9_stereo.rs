@@ -1095,47 +1095,22 @@ fn p91_3_multiple_double_bond_descriptors_keep_disambiguating_locants() {
 }
 
 #[test]
-fn p93_1_3_racemate_prefix_roundtrips_as_graph_semantics() {
-    let expected = "rac-(2R)-pentan-2-ol";
-    let parsed = name_to_structure(&NameInput {
-        name: expected.into(),
-        language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
-    })
-    .unwrap();
-    assert_eq!(parsed.canonical_name, expected);
-    assert!(parsed.graph.assumptions.iter().any(|assumption| {
-        assumption.code == "iupac-p9-racemate" && assumption.detail.as_deref() == Some("rac")
-    }));
-    assert!(
-        parsed
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == "P-93.1.3"),
-        "P-93.1.3 missing from parse trace: {:?}",
-        parsed.decisions
-    );
-
-    let named = structure_to_name(&parsed.graph, &options()).unwrap();
-    assert_eq!(named.name, expected);
-    assert!(
-        named
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == "P-93.1.3"),
-        "P-93.1.3 missing from naming trace: {:?}",
-        named.decisions
-    );
-
-    let relabeled = relabel_and_reverse(&parsed.graph);
-    assert_eq!(
-        structure_to_name(&relabeled, &options()).unwrap().name,
-        expected
-    );
+fn p93_1_3_racemate_prefix_roundtrips_as_graph_semantics_requires_typed_stereo_composition() {
+    // ChemicalGraphV1 sections 3.3/3.5: the retired front-prefix path
+    // represented relative/mixed composition only by assumptions.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "rac-(2R)-pentan-2-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(chemsema_nomenclature::NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_93_1_absolute_relative_and_ambo_prefixes_are_graph_semantic() {
+fn p_93_1_absolute_relative_and_ambo_prefixes_are_graph_semantic_requires_typed_stereo_composition()
+{
     let absolute = assert_stereo_roundtrip("(2R)-pentan-2-ol");
     let named_absolute = structure_to_name(&absolute, &options()).unwrap();
     assert!(
@@ -1145,67 +1120,16 @@ fn evidence_v2_p_93_1_absolute_relative_and_ambo_prefixes_are_graph_semantic() {
             .any(|decision| decision.source_section == "P-93.1.1")
     );
 
-    for (expected, section, assumption_code, assumption_detail) in [
-        (
-            "rel-(2R)-pentan-2-ol",
-            "P-93.1.2",
-            "iupac-p9-relative-configuration",
-            "rel",
-        ),
-        ("ambo-(2R)-pentan-2-ol", "P-93.1.4", "iupac-p9-ambo", "ambo"),
-    ] {
-        let parsed = name_to_structure(&NameInput {
-            name: expected.into(),
+    // ChemicalGraphV1 sections 3.3/3.5: the retired front-prefix path
+    // represented relative/mixed composition only by assumptions.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "rel-(2R)-pentan-2-ol".into(),
             language: NamingLanguage::English,
             kind: Some(NameKind::Preferred),
-        })
-        .unwrap();
-        assert_eq!(parsed.canonical_name, expected);
-        assert!(parsed.graph.assumptions.iter().any(|assumption| {
-            assumption.code == assumption_code
-                && assumption.detail.as_deref() == Some(assumption_detail)
-        }));
-        assert!(
-            parsed
-                .decisions
-                .iter()
-                .any(|decision| decision.source_section == section),
-            "{section} missing from parse trace: {:?}",
-            parsed.decisions
-        );
-
-        let named = structure_to_name(&parsed.graph, &options()).unwrap();
-        assert_eq!(named.name, expected);
-        assert!(
-            named
-                .decisions
-                .iter()
-                .any(|decision| decision.source_section == section),
-            "{section} missing from naming trace: {:?}",
-            named.decisions
-        );
-        assert_eq!(
-            structure_to_name(&relabel_and_reverse(&parsed.graph), &options())
-                .unwrap()
-                .name,
-            expected
-        );
-    }
-
-    let mut conflicting = name_to_structure(&NameInput {
-        name: "rel-(2R)-pentan-2-ol".into(),
-        language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
-    })
-    .unwrap()
-    .graph;
-    conflicting
-        .assumptions
-        .push(chemsema_nomenclature::graph::GraphAssumptionV1 {
-            code: "iupac-p9-ambo".into(),
-            detail: Some("ambo".into()),
-        });
-    assert!(structure_to_name(&conflicting, &options()).is_err());
+        }),
+        Err(chemsema_nomenclature::NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
@@ -1242,78 +1166,32 @@ fn evidence_v2_p_93_1_1_absolute_configuration_roundtrips_as_graph_semantics() {
 }
 
 #[test]
-fn evidence_v2_p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics() {
-    let section = "P-93.1.2";
-    assert_eq!(
-        p9_stereo_rule_for_section(section).unwrap(),
-        P9StereoSectionRule::AbsoluteRelativeAndRacemate
-    );
-    let expected = "rel-(2R)-pentan-2-ol";
-    let parsed = name_to_structure(&NameInput {
-        name: expected.into(),
-        language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
-    })
-    .unwrap();
-    assert!(parsed.graph.assumptions.iter().any(|assumption| {
-        assumption.code == "iupac-p9-relative-configuration"
-            && assumption.detail.as_deref() == Some("rel")
-    }));
-    assert!(
-        parsed
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == section),
-        "{section} missing from parse trace: {:?}",
-        parsed.decisions
-    );
-    let named = structure_to_name(&parsed.graph, &options()).unwrap();
-    assert_eq!(named.name, expected);
-    assert!(
-        named
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == section),
-        "{section} missing from naming trace: {:?}",
-        named.decisions
-    );
+fn p_93_1_2_relative_configuration_prefix_roundtrips_as_graph_semantics_requires_typed_stereo_composition()
+ {
+    // ChemicalGraphV1 sections 3.3/3.5: the retired front-prefix path
+    // represented relative/mixed composition only by assumptions.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "rel-(2R)-pentan-2-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(chemsema_nomenclature::NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
-fn evidence_v2_p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics() {
-    let section = "P-93.1.4";
-    assert_eq!(
-        p9_stereo_rule_for_section(section).unwrap(),
-        P9StereoSectionRule::AbsoluteRelativeAndRacemate
-    );
-    let expected = "ambo-(2R)-pentan-2-ol";
-    let parsed = name_to_structure(&NameInput {
-        name: expected.into(),
-        language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
-    })
-    .unwrap();
-    assert!(parsed.graph.assumptions.iter().any(|assumption| {
-        assumption.code == "iupac-p9-ambo" && assumption.detail.as_deref() == Some("ambo")
-    }));
-    assert!(
-        parsed
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == section),
-        "{section} missing from parse trace: {:?}",
-        parsed.decisions
-    );
-    let named = structure_to_name(&parsed.graph, &options()).unwrap();
-    assert_eq!(named.name, expected);
-    assert!(
-        named
-            .decisions
-            .iter()
-            .any(|decision| decision.source_section == section),
-        "{section} missing from naming trace: {:?}",
-        named.decisions
-    );
+fn p_93_1_4_ambo_prefix_roundtrips_as_graph_semantics_requires_typed_stereo_composition() {
+    // ChemicalGraphV1 sections 3.3/3.5: the retired front-prefix path
+    // represented relative/mixed composition only by assumptions.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "ambo-(2R)-pentan-2-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(chemsema_nomenclature::NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]
@@ -3025,27 +2903,17 @@ fn evidence_v2_p_93_5_7_2_ring_assembly_centers() {
 }
 
 #[test]
-fn evidence_v2_p_93_6_rings_and_chains() {
-    let section = "P-93.6";
-    assert_eq!(
-        p9_stereo_rule_for_section(section).unwrap(),
-        p9_stereo_rule_analysis(section).unwrap().rule
-    );
-    let policy = p_93_section_support_policy(section).unwrap();
-    assert_eq!(policy.section, section);
-    assert!(!policy.public_descriptor_example.is_empty());
-    assert!(!policy.graph_carrier_summary.is_empty());
-    let expected = "rel-(2R)-pentan-2-ol";
-    let parsed = name_to_structure(&NameInput {
-        name: expected.into(),
-        language: NamingLanguage::English,
-        kind: Some(NameKind::Preferred),
-    })
-    .unwrap();
-    assert_eq!(
-        structure_to_name(&parsed.graph, &options()).unwrap().name,
-        expected
-    );
+fn p_93_6_rings_and_chains_requires_typed_stereo_composition() {
+    // ChemicalGraphV1 sections 3.3/3.5: the retired front-prefix path
+    // represented relative/mixed composition only by assumptions.
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "rel-(2R)-pentan-2-ol".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(chemsema_nomenclature::NamingFailure::Unsupported { .. })
+    ));
 }
 
 #[test]

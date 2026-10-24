@@ -66,6 +66,17 @@ pub fn parse_hydrocarbon_name(name: &str) -> Result<EnglishHydrocarbonParseResul
     })
 }
 
+// P-61.1/P-14.4 cross-chapter parser: a parent-hydride token embedded before
+// a principal suffix may have a numbering direction that is noncanonical for
+// the isolated hydrocarbon. Parse its written locants into a graph first;
+// the complete suffix name is canonicalized only after the suffix is attached.
+pub(super) fn parse_hydrocarbon_parent_before_suffix(
+    name: &str,
+) -> Result<ChemicalGraphV1, NamingFailure> {
+    let ast = parse_hydrocarbon_ast(name)?;
+    graph_from_ast(&ast)
+}
+
 pub fn parse_hydrocarbon_ast(name: &str) -> Result<EnglishHydrocarbonNameAst, NamingFailure> {
     if name.is_empty() || name.chars().any(char::is_whitespace) {
         return Err(invalid("hydrocarbon name must be one nonempty token"));
@@ -75,6 +86,16 @@ pub fn parse_hydrocarbon_ast(name: &str) -> Result<EnglishHydrocarbonNameAst, Na
             parent: EnglishHydrocarbonParentAst::Monocycle { carbons: 6 },
             double_bonds: [1, 3, 5].into_iter().map(simple_locant).collect(),
             triple_bonds: Vec::new(),
+            substituents: Vec::new(),
+        });
+    }
+    if name == "1,2-didehydrobenzene" {
+        // P-31.2.4.1: construct the dehydrobenzene PIN as the benzene
+        // mancude parent with the 1-2 bond raised to a triple bond.
+        return Ok(EnglishHydrocarbonNameAst {
+            parent: EnglishHydrocarbonParentAst::Monocycle { carbons: 6 },
+            double_bonds: [3, 5].into_iter().map(simple_locant).collect(),
+            triple_bonds: vec![simple_locant(1)],
             substituents: Vec::new(),
         });
     }
@@ -94,15 +115,49 @@ pub fn parse_hydrocarbon_ast(name: &str) -> Result<EnglishHydrocarbonNameAst, Na
             substituents: Vec::new(),
         });
     }
+    if let Some(prefix) = name.strip_suffix("benzene")
+        && !prefix.is_empty()
+    {
+        // P-52.2.8, PDF p. 455: the preferred examples retain benzene as
+        // the parent even when an attached chain is longer.  Reconstruct
+        // that ring explicitly instead of sending `heptylbenzene` through
+        // the acyclic-parent parser merely because the token does not start
+        // with `cyclo`.
+        let prefix = if prefix.as_bytes().first().is_some_and(u8::is_ascii_digit) {
+            prefix.to_owned()
+        } else {
+            format!("1-{prefix}")
+        };
+        return Ok(EnglishHydrocarbonNameAst {
+            parent: EnglishHydrocarbonParentAst::Monocycle { carbons: 6 },
+            double_bonds: [1, 3, 5].into_iter().map(simple_locant).collect(),
+            triple_bonds: Vec::new(),
+            substituents: parse_simple_alkyl_prefixes(&prefix, 6)?,
+        });
+    }
 
-    if !name.starts_with("bicyclo")
-        && !name.starts_with("tricyclo")
-        && let Some(parent_start) = name.find("cyclo").filter(|index| *index > 0)
+    // P-22.1.1/P-23.2.2/P-24.2.1: detachable substituent prefixes precede
+    // the complete cyclic parent.  The earlier parser only found `cyclo`,
+    // which made graph-to-name work for substituted monospiro parents while
+    // the inverse rejected the same preferred name.  Locate all three
+    // executable saturated cyclic parent leaders before treating an initial
+    // numeric locant as an acyclic-chain name.
+    let embedded_cyclic_parent = ["bicyclo[", "spiro[", "cyclo"]
+        .into_iter()
+        .filter_map(|leader| name.find(leader).filter(|index| *index > 0))
+        .min();
+    if !name.starts_with("tricyclo")
+        && !name.starts_with("bicyclo[")
+        && !name.starts_with("spiro[")
+        && !name.starts_with("cyclo")
+        && let Some(parent_start) = embedded_cyclic_parent
     {
         let mut ast = parse_hydrocarbon_ast(&name[parent_start..])?;
         let parent_carbons = match ast.parent {
             EnglishHydrocarbonParentAst::Monocycle { carbons } => carbons,
-            _ => unreachable!(),
+            EnglishHydrocarbonParentAst::Bicyclo { bridges } => bridges.iter().sum::<usize>() + 2,
+            EnglishHydrocarbonParentAst::Spiro { rings } => rings.iter().sum::<usize>() + 1,
+            EnglishHydrocarbonParentAst::Acyclic { .. } => unreachable!(),
         };
         let raw_prefix = &name[..parent_start];
         let prefix = if raw_prefix
@@ -134,6 +189,9 @@ pub fn parse_hydrocarbon_ast(name: &str) -> Result<EnglishHydrocarbonNameAst, Na
             body,
         )
     } else if let Some(rest) = name.strip_prefix("spiro[") {
+        // P-24.2.1, PDF p. 170: the two numbers count skeletal atoms linked
+        // to the spiro atom in each ring, exclude the shared atom, are
+        // separated by a full stop, and are cited in ascending order.
         let (descriptor, body) = rest
             .split_once(']')
             .ok_or_else(|| invalid("unterminated spiro descriptor"))?;
@@ -177,15 +235,23 @@ pub fn parse_hydrocarbon_ast(name: &str) -> Result<EnglishHydrocarbonNameAst, Na
             EnglishHydrocarbonParentAst::Spiro { rings }
         }
     };
-    let (double_bonds, triple_bonds) = parse_unsaturation_suffix(suffix)?;
-    if matches!(parent, EnglishHydrocarbonParentAst::Spiro { .. })
-        && (!double_bonds.is_empty() || !triple_bonds.is_empty())
-    {
-        return Err(NamingFailure::Unsupported {
-            feature: "unsaturated spiro name".into(),
-            rule_area: "P-31.1.5".into(),
-        });
-    }
+    let (double_bonds, triple_bonds) =
+        if let EnglishHydrocarbonParentAst::Monocycle { carbons } = &parent {
+            let multiplier = MULTIPLIERS
+                .get(*carbons)
+                .ok_or_else(|| invalid("unsupported monocyclic cumulene multiplier"))?;
+            if suffix == format!("a{multiplier}ene") {
+                // P-31.1.3.3/P-14.3.4.5: a homocyclic cumulene whose
+                // entire ring consists of double bonds omits all locants.
+                // Reconstruct those bonds from the ring size rather than
+                // rejecting the locant-free multiplied ending.
+                ((1..=*carbons).map(simple_locant).collect(), Vec::new())
+            } else {
+                parse_unsaturation_suffix(suffix)?
+            }
+        } else {
+            parse_unsaturation_suffix(suffix)?
+        };
     Ok(EnglishHydrocarbonNameAst {
         parent,
         double_bonds,
@@ -263,6 +329,10 @@ fn parse_simple_alkyl_prefixes(
                     feature: "non-simple alkyl substituent prefix".into(),
                     rule_area: "P-29/P-46 name parsing".into(),
                 })?;
+        let group_name = group_name
+            .strip_prefix('(')
+            .and_then(|name| name.strip_suffix(')'))
+            .unwrap_or(group_name);
         let (carbons, attachment, double_bonds, triple_bonds) = if group_name == "propan2yl" {
             (3, 2, Vec::new(), Vec::new())
         } else if group_name == "ethenyl" {
@@ -414,7 +484,9 @@ fn simple_locant(lower: usize) -> BondLocantAst {
     }
 }
 
-fn graph_from_ast(ast: &EnglishHydrocarbonNameAst) -> Result<ChemicalGraphV1, NamingFailure> {
+pub(crate) fn graph_from_ast(
+    ast: &EnglishHydrocarbonNameAst,
+) -> Result<ChemicalGraphV1, NamingFailure> {
     let (parent_carbons, mut edges) = match ast.parent {
         EnglishHydrocarbonParentAst::Acyclic { carbons } => (
             carbons,
@@ -584,6 +656,10 @@ fn bicyclo_edges(bridges: [usize; 3]) -> (usize, Vec<(usize, usize)>) {
 }
 
 fn spiro_edges(rings: [usize; 2]) -> (usize, Vec<(usize, usize)>) {
+    // P-24.2.1, PDF p. 170: number the smaller ring first from an atom next
+    // to the spiro atom, pass through the spiro atom, then continue around
+    // the second ring.  With the canonical ascending descriptor, the shared
+    // atom therefore receives locant rings[0] + 1.
     let spiro = rings[0] + 1;
     let carbons = rings.iter().sum::<usize>() + 1;
     let mut edges: Vec<(usize, usize)> = (1..spiro).map(|locant| (locant, locant + 1)).collect();

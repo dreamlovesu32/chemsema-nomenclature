@@ -1,0 +1,239 @@
+{
+  "schema": "chemsema-nomenclature/chemical-graph/2",
+  "atoms": [
+    {
+      "id": "a1",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a2",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a3",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a4",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a5",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a6",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a7",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a8",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a9",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a10",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a11",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    },
+    {
+      "id": "a12",
+      "atomicNumber": 6,
+      "isotope": null,
+      "formalCharge": 0,
+      "radical": "none",
+      "implicitHydrogens": 1
+    }
+  ],
+  "bonds": [
+    {
+      "id": "b1",
+      "atoms": [
+        "a1",
+        "a2"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b2",
+      "atoms": [
+        "a2",
+        "a3"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b3",
+      "atoms": [
+        "a3",
+        "a4"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b4",
+      "atoms": [
+        "a4",
+        "a5"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b5",
+      "atoms": [
+        "a5",
+        "a6"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b6",
+      "atoms": [
+        "a6",
+        "a7"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b7",
+      "atoms": [
+        "a7",
+        "a8"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b8",
+      "atoms": [
+        "a8",
+        "a9"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b9",
+      "atoms": [
+        "a9",
+        "a10"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b10",
+      "atoms": [
+        "a10",
+        "a11"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    },
+    {
+      "id": "b11",
+      "atoms": [
+        "a11",
+        "a12"
+      ],
+      "kind": "double",
+      "dativeDirection": null
+    },
+    {
+      "id": "b12",
+      "atoms": [
+        "a1",
+        "a12"
+      ],
+      "kind": "single",
+      "dativeDirection": null
+    }
+  ],
+  "stereo": [],
+  "components": [
+    {
+      "id": "c1",
+      "atoms": [
+        "a1",
+        "a10",
+        "a11",
+        "a12",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8",
+        "a9"
+      ],
+      "count": 1
+    }
+  ],
+  "assumptions": [
+    {
+      "code": "chemsema-nomenclature-smiles-parser",
+      "detail": "SMILES was parsed by the independent nomenclature crate parser"
+    }
+  ],
+  "interactions": []
+}

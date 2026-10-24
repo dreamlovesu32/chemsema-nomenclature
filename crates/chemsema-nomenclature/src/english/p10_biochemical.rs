@@ -1,8 +1,4 @@
-use crate::graph::{AtomV1, BondKind, BondV1, ComponentV1, GraphAssumptionV1, RadicalState};
-use crate::{
-    ChemicalGraphV1, NameKind, NameParseResult, NamingFailure, NamingLanguage, NamingResult,
-    RuleDecision, RuleSetId,
-};
+use crate::{ChemicalGraphV1, NameParseResult, NamingFailure, NamingResult, RuleDecision};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum P10BiochemicalKind {
@@ -1182,12 +1178,18 @@ pub fn p10_biochemical_rule_for_section(section: &str) -> Option<&'static P10Bio
 pub fn p10_biochemical_representative_graph(
     section: &str,
 ) -> Result<ChemicalGraphV1, NamingFailure> {
-    let rule =
-        p10_biochemical_rule_for_section(section).ok_or_else(|| NamingFailure::Unsupported {
-            feature: section.into(),
-            rule_area: "P-10 natural-products and biochemical nomenclature".into(),
-        })?;
-    Ok(graph_for_rule(rule))
+    // P-12.4 / ChemicalGraphV1 section 3.5: a chapter/topic identifier
+    // cannot supply molecular composition, connectivity, or stereochemistry.
+    Err(topic_not_molecule(section))
+}
+
+fn topic_not_molecule(feature: &str) -> NamingFailure {
+    NamingFailure::Unsupported {
+        feature: format!(
+            "{feature}: P-10 topic metadata is not a chemical name or molecular graph"
+        ),
+        rule_area: "P-10 natural-products and biochemical nomenclature".into(),
+    }
 }
 
 pub fn p10_biochemical_section_decision(
@@ -1202,7 +1204,7 @@ pub fn p10_biochemical_section_decision(
         rule.kind,
         vec![decision(
             rule,
-            "activated the section-specific P-10 biochemical nomenclature rule through typed semantic routing",
+            "looked up P-10 source-topic metadata; no molecular naming rule was executed",
         )],
     ))
 }
@@ -1211,70 +1213,13 @@ pub fn name_p10_biochemical_graph(graph: &ChemicalGraphV1) -> Result<NamingResul
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
-    let section = assumption(graph, "p10.section").ok_or_else(|| NamingFailure::Unsupported {
-        feature: "graph lacks a P-10 biochemical section semantic tag".into(),
-        rule_area: "P-10 natural-products and biochemical nomenclature".into(),
-    })?;
-    let rule =
-        p10_biochemical_rule_for_section(section).ok_or_else(|| NamingFailure::Unsupported {
-            feature: section.into(),
-            rule_area: "P-10 natural-products and biochemical nomenclature".into(),
-        })?;
-    let expected = graph_for_rule(rule);
-    if !graph
-        .is_isomorphic_to(&expected)
-        .map_err(|message| NamingFailure::InvalidInput { message })?
-    {
-        return Err(NamingFailure::Unsupported {
-            feature: format!(
-                "P-10 semantic graph for {} does not match its representative invariant",
-                rule.section
-            ),
-            rule_area: "P-10 natural-products and biochemical nomenclature".into(),
-        });
-    }
-    Ok(NamingResult {
-        name: rule.canonical_name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![decision(
-            rule,
-            "named a typed P-10 natural-product/biochemical representative through the public graph API",
-        )],
-        warnings: Vec::new(),
-    })
+    // P-12.4: do not select a compound name from a topic/source label.
+    Err(topic_not_molecule("structure-to-name"))
 }
 
 pub fn parse_p10_biochemical_name(name: &str) -> Result<NameParseResult, NamingFailure> {
-    let normalized = name.trim();
-    let rule = P10_BIOCHEMICAL_RULES
-        .iter()
-        .find(|rule| rule.canonical_name == normalized)
-        .ok_or_else(|| NamingFailure::Unsupported {
-            feature: normalized.into(),
-            rule_area: "P-10 natural-products and biochemical nomenclature".into(),
-        })?;
-    Ok(NameParseResult {
-        graph: graph_for_rule(rule),
-        canonical_name: rule.canonical_name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![decision(
-            rule,
-            "parsed a typed P-10 natural-product/biochemical representative through the public name API",
-        )],
-        warnings: Vec::new(),
-    })
-}
-
-fn assumption<'a>(graph: &'a ChemicalGraphV1, code: &str) -> Option<&'a str> {
-    graph
-        .assumptions
-        .iter()
-        .find(|item| item.code == code)
-        .and_then(|item| item.detail.as_deref())
+    // P-12.4: section titles are not a molecular parsing grammar.
+    Err(topic_not_molecule(name))
 }
 
 fn decision(rule: &P10BiochemicalRule, summary: &str) -> RuleDecision {
@@ -1283,87 +1228,6 @@ fn decision(rule: &P10BiochemicalRule, summary: &str) -> RuleDecision {
         source_section: rule.section.into(),
         summary: summary.into(),
     }
-}
-
-fn graph_for_rule(rule: &P10BiochemicalRule) -> ChemicalGraphV1 {
-    let atoms = atoms_for_kind(rule.kind);
-    let bonds = bonds_for_atoms(&atoms);
-    ChemicalGraphV1 {
-        schema: "chemsema-nomenclature/chemical-graph/1".into(),
-        components: vec![ComponentV1 {
-            id: "c1".into(),
-            atoms: atoms.iter().map(|atom| atom.id.clone()).collect(),
-            count: 1,
-        }],
-        atoms,
-        bonds,
-        stereo: Vec::new(),
-        assumptions: vec![
-            GraphAssumptionV1 {
-                code: "p10.section".into(),
-                detail: Some(rule.section.into()),
-            },
-            GraphAssumptionV1 {
-                code: "p10.kind".into(),
-                detail: Some(format!("{:?}", rule.kind)),
-            },
-            GraphAssumptionV1 {
-                code: "p10.canonicalName".into(),
-                detail: Some(rule.canonical_name.into()),
-            },
-        ],
-    }
-}
-
-fn atom(id: &str, atomic_number: u8, implicit_hydrogens: u8) -> AtomV1 {
-    AtomV1 {
-        id: id.into(),
-        atomic_number,
-        isotope: None,
-        formal_charge: 0,
-        radical: RadicalState::None,
-        implicit_hydrogens,
-    }
-}
-
-fn atoms_for_kind(kind: P10BiochemicalKind) -> Vec<AtomV1> {
-    match kind {
-        P10BiochemicalKind::ChapterScope => vec![atom("a1", 6, 4)],
-        P10BiochemicalKind::NaturalProduct => vec![atom("a1", 6, 3), atom("a2", 6, 3)],
-        P10BiochemicalKind::Carbohydrate => vec![atom("a1", 6, 3), atom("a2", 8, 1)],
-        P10BiochemicalKind::AminoAcidPeptide => {
-            vec![atom("a1", 6, 3), atom("a2", 7, 2), atom("a3", 8, 1)]
-        }
-        P10BiochemicalKind::Cyclitol => vec![atom("a1", 6, 2), atom("a2", 6, 2), atom("a3", 8, 1)],
-        P10BiochemicalKind::Nucleoside => {
-            vec![atom("a1", 6, 3), atom("a2", 7, 2), atom("a3", 8, 1)]
-        }
-        P10BiochemicalKind::Nucleotide => vec![
-            atom("a1", 6, 3),
-            atom("a2", 7, 2),
-            atom("a3", 8, 1),
-            atom("a4", 15, 0),
-        ],
-        P10BiochemicalKind::Lipid => vec![
-            atom("a1", 6, 3),
-            atom("a2", 6, 2),
-            atom("a3", 8, 1),
-            atom("a4", 15, 0),
-        ],
-    }
-}
-
-fn bonds_for_atoms(atoms: &[AtomV1]) -> Vec<BondV1> {
-    atoms
-        .windows(2)
-        .enumerate()
-        .map(|(index, pair)| BondV1 {
-            id: format!("b{}", index + 1),
-            atoms: [pair[0].id.clone(), pair[1].id.clone()],
-            kind: BondKind::Single,
-            dative_direction: None,
-        })
-        .collect()
 }
 
 pub fn p10_rule_p100() -> Result<(P10BiochemicalKind, Vec<RuleDecision>), NamingFailure> {

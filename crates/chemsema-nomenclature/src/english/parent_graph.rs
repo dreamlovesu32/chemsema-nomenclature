@@ -10,7 +10,7 @@ use crate::graph::{
 
 use super::fundamentals::Element;
 use super::parent_hydrides::standard_mononuclear_hydride;
-use super::polycycles::{PolyspiroDescriptor, VonBaeyerDescriptor};
+use super::polycycles::{PolyspiroDescriptor, VonBaeyerDescriptor, order_secondary_bridges};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ParentHydrideAtom {
@@ -188,13 +188,15 @@ impl ParentHydrideSkeleton {
 
     pub fn from_chemical_graph(graph: &ChemicalGraphV1) -> Result<Self, String> {
         graph.validate()?;
-        if graph.components.len() != 1
-            || graph.components[0].count != 1
-            || !graph.stereo.is_empty()
-            || !graph.assumptions.is_empty()
+        if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty()
         {
             return Err("parent hydride requires one ordinary, nonstereochemical component".into());
         }
+        // ChemicalGraphV1 contract: assumptions are audit/provenance metadata,
+        // not molecular topology (graph isomorphism deliberately ignores
+        // them). In particular, the public SMILES adapter records its parser
+        // provenance here. P-21/P-23 parent recognition preserves but does
+        // not use assumptions when constructing a parent hydride.
         let by_id = graph
             .atoms
             .iter()
@@ -280,11 +282,20 @@ impl ParentHydrideSkeleton {
             descriptor.main_bridges[2],
             next,
         );
-        for bridge in &descriptor.secondary_bridges {
+        // P-23.2.6.3: descriptor citation order and atom-numbering order are
+        // not interchangeable.  Number independent secondary bridges first,
+        // beginning with the bridge linked to the highest numbered
+        // bridgehead, and traverse each bridge from its higher-numbered
+        // attachment.  This is why atom 18 in the P-31.1.4 tetracyclic source
+        // example belongs to the 11,15 bridge although the 3,7 field is cited
+        // first in the descriptor.
+        let mut numbering_bridges = descriptor.secondary_bridges.clone();
+        order_secondary_bridges(&mut numbering_bridges);
+        for bridge in &numbering_bridges {
             next = add_new_path(
                 &mut bonds,
-                bridge.attachments.0 - 1,
-                bridge.attachments.1 - 1,
+                bridge.attachments.0.max(bridge.attachments.1) - 1,
+                bridge.attachments.0.min(bridge.attachments.1) - 1,
                 bridge.atom_count,
                 next,
             );

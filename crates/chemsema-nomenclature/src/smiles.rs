@@ -629,6 +629,12 @@ impl<'a> SmilesParser<'a> {
                 if atom.bracketed {
                     return Ok(0);
                 }
+                // Daylight SMILES 3.4.1/3.4.3: bare aromatic n does not
+                // carry pyrrolic H. [nH] was handled explicitly above; an
+                // external H atom is already represented by its own bond.
+                if atom.aromatic && atom.atomic_number == 7 {
+                    return Ok(0);
+                }
                 let Some(default_valence) =
                     default_valence(atom.atomic_number, atom.aromatic, atom.formal_charge)
                 else {
@@ -808,7 +814,10 @@ fn default_valence(atomic_number: u8, aromatic: bool, charge: i16) -> Option<usi
         (6, true) => Some(3),
         (7, true) => Some(3),
         (8, true) => Some(2),
-        (15 | 16 | 33 | 34, true) => Some(3),
+        // OpenSMILES 3.1.5/3.5.2: thiophene sulfur has two aromatic
+        // neighbours and no implicit H; do not use a trivalent S default.
+        (16, true) => Some(2),
+        (15 | 33 | 34, true) => Some(3),
         (5, false) => Some(3),
         (6, false) => Some(4),
         (7, false) => Some(3),

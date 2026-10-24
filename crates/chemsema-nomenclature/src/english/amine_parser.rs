@@ -1,0 +1,537 @@
+//! Shared English N-group grammar. Interpretation and PIN selection are separate.
+use super::organic_parser::{
+    MononuclearSubstituentAst, OrganicNameAst, OrganicPrefixAst, OrganicPrincipalAst,
+};
+use super::plan::ParentFamily;
+use crate::{NamingFailure, graph::FreeValenceOrderV1};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AmineNSubstituentAst {
+    Alkyl {
+        carbons: usize,
+    },
+    Phenyl,
+    Hydrocarbyl {
+        carbons: usize,
+        attachment_locant: usize,
+        prefixes: Vec<OrganicPrefixAst>,
+    },
+}
+fn invalid(message: &str) -> NamingFailure {
+    NamingFailure::InvalidInput {
+        message: message.into(),
+    }
+}
+fn unsupported(message: &str) -> NamingFailure {
+    NamingFailure::Unsupported {
+        feature: message.into(),
+        rule_area: "P-62/P-16 N-residue grammar".into(),
+    }
+}
+// P-29.3.2.1/P-62.2.2: the same actual carbon-prefix vocabulary is used
+// on N and mononuclear parents; unsupported free-valence orders are not erased.
+struct ResidueWord {
+    node: AmineNSubstituentAst,
+    general_form: bool,
+    syntax_qualified: bool,
+}
+fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
+    let Some(parsed) = super::organic_parser::parse_carbon_residue_word(word)? else {
+        return Ok(None);
+    };
+    let node = match parsed.unit {
+        MononuclearSubstituentAst::Phenyl => AmineNSubstituentAst::Phenyl,
+        MononuclearSubstituentAst::Hydrocarbyl {
+            carbons,
+            attachment_locant,
+            order: FreeValenceOrderV1::Single,
+            prefixes,
+        } => {
+            if prefixes.is_empty() && attachment_locant == 1 {
+                AmineNSubstituentAst::Alkyl { carbons }
+            } else {
+                AmineNSubstituentAst::Hydrocarbyl {
+                    carbons,
+                    attachment_locant,
+                    prefixes,
+                }
+            }
+        }
+        _ => return Ok(None),
+    };
+    Ok(Some(ResidueWord {
+        node,
+        general_form: parsed.general_form,
+        syntax_qualified: parsed.syntax_qualified,
+    }))
+}
+fn simple_head(text: &str) -> Option<&str> {
+    let mut best = None;
+    let mut consider = |size| {
+        if best.is_none_or(|n| size > n) {
+            best = Some(size);
+        }
+    };
+    for word in ["phenyl", "isopropyl", "methanyl"] {
+        if text.starts_with(word) {
+            consider(word.len());
+        }
+    }
+    for n in 1..=20 {
+        let word = format!("{}yl", super::alkane::ALKANE_ROOTS[n]);
+        if text.starts_with(&word) {
+            consider(word.len());
+        }
+        let stem = format!("{}an-", super::alkane::ALKANE_ROOTS[n]);
+        if let Some(tail) = text.strip_prefix(&stem) {
+            if let Some((number, _)) = tail.split_once("-yl") {
+                if !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit()) {
+                    consider(stem.len() + number.len() + 3);
+                }
+            }
+        }
+    }
+    best.map(|len| &text[..len])
+}
+fn enclosed(text: &str) -> Result<(&str, &str), NamingFailure> {
+    let mut depth = 0usize;
+    for (i, c) in text.char_indices() {
+        if c == '(' {
+            depth += 1
+        }
+        if c == ')' {
+            depth = depth
+                .checked_sub(1)
+                .ok_or_else(|| invalid("unmatched N-group enclosure"))?;
+            if depth == 0 {
+                return Ok((&text[1..i], &text[i + 1..]));
+            }
+        }
+    }
+    Err(invalid("unterminated N-group enclosure"))
+}
+fn multiplier(text: &str) -> Option<(usize, &str, &str)> {
+    // P-16.3.4/.5: tris precedes tri lexically, while a full tridecyl
+    // token is recognized as a single simple root before this function.
+    (2..=4)
+        .flat_map(|n| {
+            [
+                super::fundamentals::complex_numerical_term(n),
+                super::fundamentals::basic_numerical_term(n),
+            ]
+            .into_iter()
+            .filter_map(move |s| s.ok().map(|s| (n, s)))
+        })
+        .filter_map(|(n, s)| text.strip_prefix(&s).map(|tail| (s.len(), n, tail)))
+        .max_by_key(|(len, _, _)| *len)
+        .map(|(len, n, tail)| (n, &text[..len], tail))
+}
+// P-16.3.4/.5/P-16.5: a multiplier is source syntax, not merely a count.
+// Keep the original term and enclosure until typed residue qualification.
+fn qualified_group_word(
+    node: &AmineNSubstituentAst,
+    word: &str,
+    count: usize,
+    term: Option<&str>,
+    framed: bool,
+) -> bool {
+    let compound =
+        matches!(node, AmineNSubstituentAst::Hydrocarbyl { prefixes, .. } if !prefixes.is_empty());
+    super::orthography::qualified_carbon_group_word(word, compound, count, term, framed)
+}
+// P-16.6.2/P-62.2.2: a typed N-locant list with simple or enclosed
+// compound residues. A source count error is distinct from unsupported grammar.
+pub(crate) struct ParsedNPrefixUnits<'a> {
+    pub tail: &'a str,
+    pub nodes: Vec<AmineNSubstituentAst>,
+    pub citation_words: Vec<String>,
+    pub syntax_qualified: bool,
+    pub general_form: bool,
+}
+// P-14.5.1/.2/.4: return the supplied complete group words, before outer
+// multiplication, alongside their typed chemical nodes. The caller keeps the
+// N and carbon units in one original citation sequence.
+pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFailure> {
+    let mut nodes = Vec::new();
+    let mut citation_words = Vec::new();
+    let mut qualified = true;
+    let mut general_form = false;
+    while body.starts_with("N-") || body.starts_with("N,") {
+        let (locants, mut rest) = body
+            .split_once('-')
+            .ok_or_else(|| invalid("N locants lack separator"))?;
+        let locants = locants.split(',').collect::<Vec<_>>();
+        let count = locants.len();
+        if locants.iter().any(|a| *a != "N") {
+            return Err(unsupported(
+                "multiple N-site identities require polyamine grammar",
+            ));
+        }
+        if count > 3 || nodes.len() + count > 3 {
+            return Err(invalid("N-child count exceeds three additional valences"));
+        }
+        let mut term = None;
+        if count > 1 {
+            let Some((n, token, tail)) = multiplier(rest) else {
+                return Err(invalid("N locants lack their matching multiplier"));
+            };
+            if n != count {
+                return Err(invalid("N locants and multiplier count disagree"));
+            }
+            term = Some(token);
+            rest = tail;
+        }
+        let framed = rest.starts_with('(');
+        let (word, tail) = if rest.starts_with('(') {
+            enclosed(rest)?
+        } else {
+            let Some(word) = simple_head(rest) else {
+                return Err(unsupported(
+                    "N residue outside the migrated carbon-prefix grammar",
+                ));
+            };
+            (word, &rest[word.len()..])
+        };
+        let Some(source) = residue_word(word)? else {
+            return Err(unsupported(
+                "N residue is not a supported actual single-valence carbon group",
+            ));
+        };
+        general_form |= source.general_form;
+        qualified &= source.syntax_qualified
+            && qualified_group_word(&source.node, word, count, term, framed);
+        let node = source.node;
+        citation_words.push(word.into());
+        nodes.extend((0..count).map(|_| node.clone()));
+        // P-16.2.4.1(a/b)/P-16.6.2: a following locant needs a
+        // separator. An unlocanted prefix (including exhaustive substitution)
+        // joins directly, even after an enclosed N group. A final '-' dangles.
+        // These source properties cannot invalidate known connectivity.
+        if !tail.is_empty() {
+            let next = tail.strip_prefix('-').unwrap_or(tail);
+            let locanted = next.as_bytes().first().is_some_and(u8::is_ascii_digit)
+                || next.starts_with("N-")
+                || next.starts_with("N,");
+            qualified &= !next.is_empty() && (tail.starts_with('-') == locanted);
+        }
+        body = tail.strip_prefix("-N").map(|_| &tail[1..]).unwrap_or(tail);
+    }
+    Ok(ParsedNPrefixUnits {
+        tail: body,
+        nodes,
+        citation_words,
+        syntax_qualified: qualified,
+        general_form,
+    })
+}
+// P-62.2.1.2/.2.1/P-62.6.1: all supplied groups are interpreted before
+// any senior-parent decision. The chosen reference only assembles connectivity.
+// P-62.2.2/P-16: common source group stream for N parents and amino
+// prefixes, with actual R nodes and separate source qualifications.
+struct ParsedGroupUnits {
+    nodes: Vec<AmineNSubstituentAst>,
+    syntax_qualified: bool,
+    general_form: bool,
+}
+fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnits>, NamingFailure> {
+    let mut groups = Vec::new();
+    let mut general_form = false;
+    let mut known = true;
+    let mut previous: Option<String> = None;
+    let mut units = 0;
+    while !rest.is_empty() {
+        let mut count = 1;
+        let mut term = None;
+        if !rest.starts_with('(') && simple_head(rest).is_none() {
+            let Some((n, token, tail)) = multiplier(rest) else {
+                return Ok(None);
+            };
+            count = n;
+            term = Some(token);
+            rest = tail;
+        }
+        let framed = rest.starts_with('(');
+        let (word, tail) = if framed {
+            enclosed(rest)?
+        } else {
+            let Some(word) = simple_head(rest) else {
+                return Ok(None);
+            };
+            (word, &rest[word.len()..])
+        };
+        let Some(source) = residue_word(word)? else {
+            return Ok(None);
+        };
+        if groups.len() + count > capacity {
+            return Err(invalid(
+                "general N-group count exceeds actual nitrogen valence",
+            ));
+        }
+        general_form |= source.general_form;
+        known &= source.syntax_qualified
+            && qualified_group_word(&source.node, word, count, term, framed);
+        let node = source.node;
+        // P-62.2.2/P-16.5.1.3/.5: preserve interpretable but unqualified
+        // noncanonical order/enclosure separately from allowed general forms.
+        if units > 0 && !framed {
+            known = false
+        }
+        if previous
+            .as_ref()
+            .is_some_and(|p| super::preferred::compare_iupac_alphanumerical_names(p, word).is_gt())
+        {
+            known = false
+        }
+        previous = Some(word.into());
+        groups.extend((0..count).map(|_| node.clone()));
+        units += 1;
+        rest = tail;
+    }
+    if groups.is_empty() {
+        return Ok(None);
+    }
+    Ok(Some(ParsedGroupUnits {
+        nodes: groups,
+        syntax_qualified: known,
+        general_form,
+    }))
+}
+pub(crate) fn general_amine_ast(
+    name: &str,
+    charge: i16,
+) -> Result<Option<OrganicNameAst>, NamingFailure> {
+    let (mut rest, parent_amine, quaternary) = if charge == 0 {
+        if let Some(s) = name.strip_suffix("azane") {
+            (s, false, false)
+        } else if let Some(s) = name.strip_suffix("amine") {
+            (s, true, false)
+        } else {
+            return Ok(None);
+        }
+    } else {
+        if let Some(s) = name.strip_suffix("azanium") {
+            (s, false, false)
+        } else if let Some(s) = name.strip_suffix("ammonium") {
+            (s, false, true)
+        } else {
+            return Ok(None);
+        }
+    };
+    let original = rest;
+    let mut outer = false;
+    if parent_amine && rest.starts_with('(') {
+        if let Ok((word, tail)) = enclosed(rest) {
+            if tail.is_empty() && residue_word(word)?.is_none() {
+                rest = word;
+                outer = true;
+            }
+        }
+    }
+    let Some(parsed) = group_units(rest, if charge == 0 { 3 } else { 4 })? else {
+        return Ok(None);
+    };
+    let mut groups = parsed.nodes;
+    let mut known = parsed.syntax_qualified;
+    if groups.is_empty() || (quaternary && groups.len() != 4) {
+        return Ok(None);
+    }
+    // P-62.2.2.1: bare diethylamine/triethylamine are deprecated; structure
+    // may still be read but it is not awarded general-use qualification.
+    if parent_amine && groups.len() > 1 && !outer && !original.contains('(') {
+        known = false
+    }
+    let index = groups
+        .iter()
+        .position(|g| matches!(g, AmineNSubstituentAst::Phenyl))
+        .unwrap_or(0);
+    let parent = groups.remove(index);
+    let (family, carbons, prefixes, locant) = match parent {
+        AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1),
+        AmineNSubstituentAst::Alkyl { carbons } => {
+            (ParentFamily::SaturatedCarbonChain, carbons, vec![], 1)
+        }
+        AmineNSubstituentAst::Hydrocarbyl {
+            carbons,
+            attachment_locant,
+            prefixes,
+        } => (
+            ParentFamily::SaturatedCarbonChain,
+            carbons,
+            prefixes,
+            attachment_locant,
+        ),
+    };
+    Ok(Some(OrganicNameAst {
+        family,
+        carbons,
+        principal: OrganicPrincipalAst::Amine { locant },
+        prefixes,
+        nitrogen_children: groups,
+        general_form: known,
+        unqualified_syntax: !known,
+    }))
+}
+
+pub(crate) struct ParsedAminoPrefix<'a> {
+    pub tail: &'a str,
+    pub count: usize,
+    pub children: Vec<AmineNSubstituentAst>,
+    pub citation_word: String,
+    pub syntax_qualified: bool,
+    pub general_form: bool,
+}
+
+// P-16.5: read balanced nested source enclosures; their contents are
+// interpreted by the shared residue grammar, never by a name generator.
+fn amino_enclosure(text: &str) -> Result<Option<(&str, &str)>, NamingFailure> {
+    let Some(first) = text.chars().next().filter(|c| matches!(c, '(' | '[' | '{')) else {
+        return Ok(None);
+    };
+    let mut stack = vec![first];
+    for (i, c) in text.char_indices().skip(1) {
+        match c {
+            '(' | '[' | '{' => stack.push(c),
+            ')' | ']' | '}' => {
+                let expected = match c {
+                    ')' => '(',
+                    ']' => '[',
+                    _ => '{',
+                };
+                if stack.pop() != Some(expected) {
+                    return Err(invalid("mismatched amino prefix enclosure"));
+                }
+                if stack.is_empty() {
+                    return Ok(Some((&text[1..i], &text[i + 1..])));
+                }
+            }
+            _ => (),
+        }
+    }
+    Err(invalid("unterminated amino prefix enclosure"))
+}
+
+// P-62.2.3/P-16.3.5/P-16.5.1.1: source groups before amino carry
+// their own typed residues. Anilino is preferred; phenylamino/azanyl are
+// General alternatives. Source spelling qualification stays independent.
+pub(crate) fn amino_prefix_token(
+    text: &str,
+) -> Result<Option<ParsedAminoPrefix<'_>>, NamingFailure> {
+    for count in 1..=20 {
+        let terms = if count == 1 {
+            vec![String::new()]
+        } else {
+            vec![
+                super::fundamentals::complex_numerical_term(count)
+                    .map_err(|_| unsupported("amino multiplicity"))?,
+                super::fundamentals::basic_numerical_term(count)
+                    .map_err(|_| unsupported("amino multiplicity"))?,
+            ]
+        };
+        for term in terms {
+            let Some(rest) = text.strip_prefix(&term) else {
+                continue;
+            };
+            let framed = amino_enclosure(rest)?;
+            let (word, tail) = if let Some(pair) = framed {
+                pair
+            } else {
+                let end = ["anilino", "amino", "azanyl"]
+                    .iter()
+                    .filter_map(|suffix| rest.find(suffix).map(|i| i + suffix.len()))
+                    // P-16.3/.5: a suffix inside an outer bis(...) unit
+                    // is not the end of an unframed count1 component.
+                    .filter(|&end| {
+                        let s = &rest[..end];
+                        s.matches('(').count() == s.matches(')').count()
+                            && s.matches('[').count() == s.matches(']').count()
+                            && s.matches('{').count() == s.matches('}').count()
+                    })
+                    .min();
+                let Some(end) = end else {
+                    continue;
+                };
+                (&rest[..end], &rest[end..])
+            };
+            if word == "amino" {
+                continue;
+            }
+            let (children, mut qualified, general) =
+                if let Some(before) = word.strip_suffix("anilino") {
+                    if before.is_empty() {
+                        (vec![AmineNSubstituentAst::Phenyl], true, false)
+                    } else {
+                        let parsed = match n_units(before) {
+                            Ok(p) => p,
+                            Err(NamingFailure::Unsupported { .. }) => continue,
+                            Err(e) => return Err(e),
+                        };
+                        if !parsed.tail.is_empty() {
+                            continue;
+                        }
+                        let mut nodes = parsed.nodes;
+                        nodes.push(AmineNSubstituentAst::Phenyl);
+                        (nodes, parsed.syntax_qualified, parsed.general_form)
+                    }
+                } else {
+                    let (before, azanyl) = if let Some(s) = word.strip_suffix("amino") {
+                        (s, false)
+                    } else if let Some(s) = word.strip_suffix("azanyl") {
+                        (s, true)
+                    } else {
+                        continue;
+                    };
+                    if before.is_empty() {
+                        (vec![], true, azanyl)
+                    } else {
+                        let Some(parsed) = group_units(before, 2)? else {
+                            continue;
+                        };
+                        let general = azanyl
+                            || parsed.general_form
+                            || parsed
+                                .nodes
+                                .iter()
+                                .any(|n| matches!(n, AmineNSubstituentAst::Phenyl));
+                        (parsed.nodes, parsed.syntax_qualified, general)
+                    }
+                };
+            if children.len() > 2 {
+                return Err(invalid(
+                    "subordinate amino R groups exceed actual N valence",
+                ));
+            }
+            let compound = !children.is_empty() && word != "anilino";
+            // P-16.3.5: outer multiplicity belongs to the complete amino
+            // component, distinct from inner dimethyl etc.
+            let expected = if count == 1 {
+                String::new()
+            } else if compound {
+                super::fundamentals::complex_numerical_term(count).unwrap()
+            } else {
+                super::fundamentals::basic_numerical_term(count).unwrap()
+            };
+            qualified &= term == expected && (!compound && count == 1 || framed.is_some());
+            // P-16.5.2.4: these residue enclosures are derived prefixes,
+            // not intrinsic ring-name punctuation. Their outer level is square.
+            if framed.is_some() && word.contains('(') {
+                qualified &= rest.starts_with('[');
+            }
+            if !tail.is_empty() {
+                let next = tail.strip_prefix('-').unwrap_or(tail);
+                let locanted = next.as_bytes().first().is_some_and(u8::is_ascii_digit)
+                    || next.starts_with("N-")
+                    || next.starts_with("N,");
+                qualified &= !next.is_empty() && tail.starts_with('-') == locanted;
+            }
+            return Ok(Some(ParsedAminoPrefix {
+                tail,
+                count,
+                children,
+                citation_word: word.to_owned(),
+                syntax_qualified: qualified,
+                general_form: general,
+            }));
+        }
+    }
+    Ok(None)
+}

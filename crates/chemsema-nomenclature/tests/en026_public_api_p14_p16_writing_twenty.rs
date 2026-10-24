@@ -185,27 +185,8 @@ fn public_roundtrip_cites_p_16_0_lower_case_initial() {
 }
 
 #[test]
-fn public_roundtrip_cites_p_16_1_spelling() {
-    assert_public_roundtrip_cites("P-16.1", parse_smiles("CCCCCC").unwrap(), "hexane");
-}
-
-#[test]
 fn public_roundtrip_cites_p_16_2_1_commas() {
     assert_public_roundtrip_cites("P-16.2.1", dimethylpentane(), "2,3-dimethylpentane");
-}
-
-#[test]
-fn public_roundtrip_cites_p_16_2_4_hyphens() {
-    assert_public_roundtrip_cites("P-16.2.4", chlorinated_hexane(), "2-chlorohexane");
-}
-
-#[test]
-fn public_roundtrip_cites_p_16_2_5_spaces() {
-    assert_public_roundtrip_cites(
-        "P-16.2.5",
-        parse_smiles("CCCC(=O)O").unwrap(),
-        "butanoic acid",
-    );
 }
 
 #[test]

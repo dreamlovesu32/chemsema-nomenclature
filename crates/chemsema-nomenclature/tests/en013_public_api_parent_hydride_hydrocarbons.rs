@@ -142,4 +142,25 @@ fn evidence_v2_p_21_2_1() {
         NamingFailure::Unsupported { rule_area, .. }
             if rule_area == "English alkane stem table beyond Table 1.4"
     ));
+
+}
+
+#[test]
+fn page_141_heptane_and_icosane_public_paths() {
+    assert_public_roundtrip(7, "heptane");
+    assert_public_roundtrip(20, "icosane");
+    assert!(matches!(
+        name_to_structure(&NameInput {
+            name: "eicosane".into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        }),
+        Err(NamingFailure::Unsupported { .. })
+    ));
+}
+
+#[test]
+fn page_142_tricosane_and_heptacontane_public_paths() {
+    assert_public_roundtrip(23, "tricosane");
+    assert_public_roundtrip(70, "heptacontane");
 }

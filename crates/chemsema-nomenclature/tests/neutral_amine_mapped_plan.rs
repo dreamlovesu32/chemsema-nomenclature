@@ -1,0 +1,329 @@
+//! Actual C/N/H/halogen connectivity, independently specified without a name parser.
+use chemsema_nomenclature::english::{
+    amine_plan::plan_neutral_amine_graph, organic_parser::parse_organic_name,
+};
+use chemsema_nomenclature::{graph::*, *};
+
+fn target(
+    chains: &[usize],
+    rings: usize,
+    halos: &[(usize, usize, u8)],
+    charge: i16,
+    kekule: bool,
+) -> ChemicalGraphV1 {
+    let mut atoms = vec![AtomV1 {
+        id: "n".into(),
+        atomic_number: 7,
+        isotope: None,
+        formal_charge: charge,
+        implicit_hydrogens: ((if charge == 0 { 3 } else { 4 }) - chains.len() - rings) as u8,
+        radical: RadicalState::None,
+    }];
+    let mut bonds = vec![];
+    for (arm, &length) in chains.iter().enumerate() {
+        let mut previous = "n".to_owned();
+        for i in 0..length {
+            let id = format!("chain{arm}-{i}");
+            atoms.push(AtomV1 {
+                id: id.clone(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                implicit_hydrogens: if i + 1 == length { 3 } else { 2 },
+                radical: RadicalState::None,
+            });
+            bonds.push(BondV1 {
+                id: format!("chain-b{arm}-{i}"),
+                atoms: [previous, id.clone()],
+                kind: BondKind::Single,
+                dative_direction: None,
+            });
+            previous = id;
+        }
+    }
+    for ring in 0..rings {
+        for i in 0..6 {
+            let id = format!("ring{ring}-{i}");
+            atoms.push(AtomV1 {
+                id: id.clone(),
+                atomic_number: 6,
+                isotope: None,
+                formal_charge: 0,
+                implicit_hydrogens: if i == 0
+                    || halos.iter().any(|(r, p, _)| *r == ring && *p == i + 1)
+                {
+                    0
+                } else {
+                    1
+                },
+                radical: RadicalState::None,
+            });
+            bonds.push(BondV1 {
+                id: format!("ring-b{ring}-{i}"),
+                atoms: [id, format!("ring{ring}-{}", (i + 1) % 6)],
+                kind: if kekule {
+                    if i % 2 == 0 {
+                        BondKind::Double
+                    } else {
+                        BondKind::Single
+                    }
+                } else {
+                    BondKind::Aromatic
+                },
+                dative_direction: None,
+            });
+        }
+        bonds.push(BondV1 {
+            id: format!("ring-n{ring}"),
+            atoms: ["n".into(), format!("ring{ring}-0")],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+    }
+    for (index, &(ring, position, z)) in halos.iter().enumerate() {
+        let id = format!("halo{index}");
+        atoms.push(AtomV1 {
+            id: id.clone(),
+            atomic_number: z,
+            isotope: None,
+            formal_charge: 0,
+            implicit_hydrogens: 0,
+            radical: RadicalState::None,
+        });
+        bonds.push(BondV1 {
+            id: format!("halo-b{index}"),
+            atoms: [format!("ring{ring}-{}", position - 1), id],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+    }
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        components: vec![ComponentV1 {
+            id: "molecule".into(),
+            atoms: atoms.iter().map(|a| a.id.clone()).collect(),
+            count: 1,
+        }],
+        atoms,
+        bonds,
+        stereo: vec![],
+        assumptions: vec![],
+    }
+}
+fn input(name: &str, kind: Option<NameKind>) -> NameInput {
+    NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind,
+    }
+}
+fn options(kind: NameKind) -> NamingOptions {
+    NamingOptions {
+        language: NamingLanguage::English,
+        kind,
+    }
+}
+fn permute(g: &ChemicalGraphV1, seed: usize) -> ChemicalGraphV1 {
+    let mut g = g.clone();
+    let ids = g
+        .atoms
+        .iter()
+        .enumerate()
+        .map(|(i, a)| {
+            (
+                a.id.clone(),
+                format!("changed-{}", (i * 37 + seed * 19) % 997),
+            )
+        })
+        .collect::<std::collections::BTreeMap<_, _>>();
+    for a in &mut g.atoms {
+        a.id = ids[&a.id].clone();
+    }
+    for b in &mut g.bonds {
+        b.atoms = [ids[&b.atoms[0]].clone(), ids[&b.atoms[1]].clone()];
+    }
+    for c in &mut g.components {
+        c.atoms = c.atoms.iter().rev().map(|id| ids[id].clone()).collect();
+    }
+    let n = g.atoms.len();
+    g.atoms.sort_by_key(|a| a.id.clone());
+    g.atoms.rotate_left(seed % n);
+    g.bonds.reverse();
+    g
+}
+#[test]
+fn neutral_secondary_tertiary_and_identical_aromatic_residues_share_the_actual_plan() {
+    for (chains, rings, halos, name) in [
+        (vec![1, 2], 0, vec![], "N-methylethanamine"),
+        (vec![1, 2, 4], 0, vec![], "N-ethyl-N-methylbutan-1-amine"),
+        (vec![2, 2, 2], 0, vec![], "N,N-diethylethanamine"),
+        (vec![1], 1, vec![], "N-methylaniline"),
+        (vec![1, 1], 1, vec![], "N,N-dimethylaniline"),
+        (vec![2], 1, vec![(0, 4, 9)], "N-ethyl-4-fluoroaniline"),
+        (
+            vec![1, 1],
+            1,
+            vec![(0, 4, 17)],
+            "4-chloro-N,N-dimethylaniline",
+        ),
+        (vec![], 2, vec![], "N-phenylaniline"),
+        (vec![], 3, vec![], "N,N-diphenylaniline"),
+        (vec![1], 2, vec![], "N-methyl-N-phenylaniline"),
+        (vec![20], 1, vec![], "N-icosylaniline"),
+    ] {
+        let expected = target(&chains, rings, &halos, 0, false);
+        let parsed = name_to_structure(&input(name, Some(NameKind::Preferred)))
+            .unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|d| d.source_section == "P-62.2.2"),
+            "{name}"
+        );
+        assert!(
+            parsed.graph.is_isomorphic_to(&expected).unwrap(),
+            "independent graph {name}"
+        );
+        for k in [false, true] {
+            let g = target(&chains, rings, &halos, 0, k);
+            for seed in 0..8 {
+                for kind in [NameKind::Preferred, NameKind::Systematic] {
+                    let named = structure_to_name(&permute(&g, seed), &options(kind))
+                        .unwrap_or_else(|e| panic!("{name}: {e:?}"));
+                    assert_eq!(named.name, name);
+                }
+            }
+            assert_eq!(
+                structure_v2_to_name(&ChemicalGraphV2::from_v1(&g), &options(NameKind::Preferred))
+                    .unwrap()
+                    .name,
+                name
+            );
+        }
+    }
+}
+#[test]
+fn shared_cation_factory_keeps_aromatic_children_and_real_zero_h_nitrogen() {
+    for (chains, rings, name) in [
+        (vec![], 2, "N-phenylanilinium"),
+        (vec![1], 3, "N-methyl-N,N-diphenylanilinium"),
+        (vec![1, 1], 2, "N,N-dimethyl-N-phenylanilinium"),
+    ] {
+        let expected = target(&chains, rings, &[], 1, false);
+        let parsed = name_to_structure(&input(name, Some(NameKind::Preferred)))
+            .unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        assert!(parsed.graph.is_isomorphic_to(&expected).unwrap(), "{name}");
+        for k in [false, true] {
+            let g = target(&chains, rings, &[], 1, k);
+            assert_eq!(
+                structure_to_name(&permute(&g, 7), &options(NameKind::Preferred))
+                    .unwrap()
+                    .name,
+                name
+            );
+        }
+    }
+}
+#[test]
+fn general_polyphenyl_azanium_and_quaternary_ammonium_construct_real_independent_graphs() {
+    for (general, rings, pin) in [
+        ("diphenylazanium", 2, "N-phenylanilinium"),
+        ("triphenylazanium", 3, "N,N-diphenylanilinium"),
+        ("tetraphenylammonium", 4, "N,N,N-triphenylanilinium"),
+    ] {
+        let g = target(&[], rings, &[], 1, false);
+        let a = analyze_name(
+            &input(general, Some(NameKind::Systematic)),
+            &NameAnalysisOptions {
+                context: NameInterpretationContext::Molecular,
+                output_request: Some(NameKind::Preferred),
+            },
+        )
+        .unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_ok());
+        assert_eq!(
+            a.supplied.designation,
+            Some(english::general::NameDesignation::GeneralSystematic)
+        );
+        assert_eq!(a.requested_output.unwrap().unwrap().name, pin);
+        assert!(name_to_structure(&input(general, Some(NameKind::Preferred))).is_err());
+    }
+}
+#[test]
+fn original_neutral_site_and_n_child_maps_are_separate_from_the_private_reference() {
+    let g = target(&[1], 2, &[], 0, false);
+    let p = plan_neutral_amine_graph(&g).unwrap().unwrap();
+    assert_eq!(p.graph(), &g);
+    assert_eq!(
+        g.atoms
+            .iter()
+            .find(|a| a.id == p.nitrogen())
+            .unwrap()
+            .implicit_hydrogens,
+        0
+    );
+    assert_eq!(
+        p.parent()
+            .graph()
+            .atoms
+            .iter()
+            .find(|a| a.id == p.nitrogen())
+            .unwrap()
+            .implicit_hydrogens,
+        2
+    );
+    let mut accounted = p
+        .parent()
+        .graph()
+        .atoms
+        .iter()
+        .map(|a| a.id.clone())
+        .collect::<std::collections::BTreeSet<_>>();
+    for child in p.nitrogen_children() {
+        assert_eq!(child.parent_atom, p.nitrogen());
+        assert!(
+            g.bonds.iter().any(|b| b.atoms.contains(&child.parent_atom)
+                && b.atoms.contains(&child.attachment_atom))
+        );
+        match &child.structure {
+            english::plan::SubstituentStructure::Phenyl { atoms }
+            | english::plan::SubstituentStructure::Hydrocarbyl { atoms, .. } => {
+                accounted.extend(atoms.iter().cloned())
+            }
+            _ => panic!("unexpected residue"),
+        }
+    }
+    assert_eq!(accounted, g.atoms.iter().map(|a| a.id.clone()).collect());
+}
+#[test]
+fn supplied_neutral_reference_is_parsed_without_requiring_the_same_selected_parent() {
+    let expected = target(&[2], 1, &[], 0, false);
+    let source = "N-phenylethanamine";
+    let direct = parse_organic_name(source).unwrap().unwrap();
+    assert!(direct.graph.is_isomorphic_to(&expected).unwrap());
+    let a = analyze_name(
+        &input(source, Some(NameKind::Preferred)),
+        &NameAnalysisOptions::default(),
+    )
+    .unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&expected).unwrap());
+    assert!(a.input_requirement.is_err());
+    assert_eq!(a.parsed.canonical_name, "N-ethylaniline");
+}
+#[test]
+fn unequal_aromatic_candidates_preserve_the_structure_and_report_an_unresolved_comparison() {
+    let g = target(&[], 2, &[(0, 4, 17)], 0, false);
+    assert!(matches!(
+        structure_to_name(&g, &options(NameKind::Preferred)),
+        Err(NamingFailure::Unresolved { .. })
+    ));
+    let a = analyze_name(
+        &input("4-chloro-N-phenylaniline", None),
+        &NameAnalysisOptions::default(),
+    )
+    .unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+    assert!(a.canonical.qualification_issue.is_some());
+}

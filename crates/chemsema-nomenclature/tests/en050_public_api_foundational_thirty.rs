@@ -220,12 +220,15 @@ fn en050_p_13_4_1_subtractive_suffix_operation_is_not_a_characteristic_suffix() 
 }
 
 #[test]
-fn en050_p_13_4_2_parent_ending_change_is_public_roundtrip() {
-    assert_public_roundtrip_cites(
-        "P-13.4.2",
-        butane_diol(),
-        "butane-1,3-diol",
-        NameKind::Preferred,
+fn en050_p_13_4_2_is_not_inferred_from_an_ordinary_suffix() {
+    let named = structure_to_name(&butane_diol(), &options(NameKind::Preferred)).unwrap();
+    assert_eq!(named.name, "butane-1,3-diol");
+    assert!(
+        !named
+            .decisions
+            .iter()
+            .any(|decision| decision.source_section == "P-13.4.2"),
+        "P-13.4.2 requires an actual subtractive ending change"
     );
 }
 
@@ -233,7 +236,7 @@ fn en050_p_13_4_2_parent_ending_change_is_public_roundtrip() {
 fn en050_p_13_6_multiplicative_operation_is_not_an_ordinary_di_prefix() {
     assert_eq!(
         multiplicative_parent_name("benzene", "methanediyl", &["1", "1'"]).unwrap(),
-        "1,1'-methanediyl(benzene)"
+        "1,1'-methanediyldibenzene"
     );
 
     let named = structure_to_name(&dimethylpentane(), &options(NameKind::Preferred)).unwrap();
@@ -314,7 +317,7 @@ fn en050_p_15_1_5_prefix_component_order_is_public_roundtrip() {
 
 #[test]
 fn en050_p_15_1_7_public_component_assembly_is_public_roundtrip() {
-    assert_public_roundtrip_cites("P-15.1.7", hexane(), "hexane", NameKind::Preferred);
+    assert_public_roundtrip_cites("P-15.1.7.1", hexane(), "hexane", NameKind::Preferred);
 }
 
 #[test]

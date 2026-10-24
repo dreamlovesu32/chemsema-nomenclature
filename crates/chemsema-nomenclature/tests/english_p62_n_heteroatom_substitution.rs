@@ -20,10 +20,74 @@ fn p62_4_n_oxygen_substituted_amine_slice_is_bidirectional() {
 
 #[test]
 fn p62_4_rejects_names_senior_to_other_classes_or_outside_slice() {
+    // P-62.4: these are outside the local preferred-amine parser because the
+    // public dispatcher must resolve them through P-41/P-67/P-68 instead.
     assert!(parse_p62_amine("N-chloroethanamine").is_err());
     assert!(parse_p62_amine("N-nitrosomethanamine").is_err());
     assert!(parse_p62_amine("N,N-dinitromethanamine").is_err());
     assert!(parse_p62_amine("N-bromosylmethanamine").is_err());
+}
+
+#[test]
+fn p62_4_printed_preferred_and_general_pairs_use_the_public_cross_chapter_route() {
+    for (preferred, general) in [
+        ("N-hydroxyethanamine", Some("N-ethylhydroxylamine")),
+        ("ethylhypochlorous amide", Some("N-chloroethanamine")),
+        ("methylnitrous amide", Some("N-nitrosomethanamine")),
+        ("methyl(nitro)nitramide", Some("N,N-dinitromethanamine")),
+        ("methylbromous amide", Some("N-bromosylmethanamine")),
+        ("N-methoxyethanamine", None),
+    ] {
+        let preferred_parsed = name_to_structure(&NameInput {
+            name: preferred.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap_or_else(|error| panic!("{preferred}: {error:?}"));
+        assert_eq!(
+            structure_to_name(
+                &preferred_parsed.graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap()
+            .name,
+            preferred
+        );
+        assert!(preferred_parsed.decisions.iter().any(|decision| {
+            decision.source_section == "P-62.4"
+                && decision.summary.contains("characteristic-class seniority")
+        }));
+
+        if let Some(general) = general {
+            let general_parsed = name_to_structure(&NameInput {
+                name: general.into(),
+                language: NamingLanguage::English,
+                kind: Some(NameKind::Systematic),
+            })
+            .unwrap_or_else(|error| panic!("{general}: {error:?}"));
+            assert!(
+                preferred_parsed
+                    .graph
+                    .is_isomorphic_to(&general_parsed.graph)
+                    .unwrap()
+            );
+            assert_eq!(
+                structure_to_name(
+                    &general_parsed.graph,
+                    &NamingOptions {
+                        language: NamingLanguage::English,
+                        kind: NameKind::Systematic,
+                    },
+                )
+                .unwrap()
+                .name,
+                general
+            );
+        }
+    }
 }
 
 #[test]

@@ -74,6 +74,8 @@ pub fn parse_p61_5_2_hetero_nitro(
 }
 
 fn n_methyl_n_nitrosourea_graph() -> ChemicalGraphV1 {
+    // P-61.5.2: N-methyl-N-nitrosourea demonstrates that N-attached nitroso remains a prefix
+    // and does not lengthen the nitrogen chain.
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms: vec![
@@ -104,6 +106,8 @@ fn n_methyl_n_nitrosourea_graph() -> ChemicalGraphV1 {
 }
 
 fn nitrooxy_butanoic_acid_graph() -> ChemicalGraphV1 {
+    // P-61.5.2: a senior carboxylic-acid parent controls the name, while heteroatom-attached
+    // nitro is expressed as the nitrooxy prefix.
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms: vec![

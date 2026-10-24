@@ -11,7 +11,10 @@ pub struct P6133HypervalentIodineParseResult {
     pub decisions: Vec<RuleDecision>,
 }
 
-const DIHYDROXY_PHENYL_LAMBDA3_IODANE: &str = "dihydroxy(phenyl)-λ3-iodane";
+// P-61.3.3/P-68.5.1, PDF p. 774: P-61 supplies the hypervalent
+// iodine parent-hydride method, while the complete compound is rendered
+// with the senior hydroxy suffix as phenyl-λ3-iodanediol.
+const DIHYDROXY_PHENYL_LAMBDA3_IODANE: &str = "phenyl-λ3-iodanediol";
 
 pub fn name_p61_3_3_hypervalent_iodine(
     graph: &ChemicalGraphV1,
@@ -22,7 +25,7 @@ pub fn name_p61_3_3_hypervalent_iodine(
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
-    let target = dihydroxy_phenyl_lambda3_iodane_graph();
+    let target = p61_3_3_hypervalent_iodine_graph();
     if graph.is_isomorphic_to(&target).map_err(invalid)? {
         return Ok(result());
     }
@@ -46,13 +49,13 @@ pub fn parse_p61_3_3_hypervalent_iodine(
     }
     let named = result();
     Ok(P6133HypervalentIodineParseResult {
-        graph: dihydroxy_phenyl_lambda3_iodane_graph(),
+        graph: p61_3_3_hypervalent_iodine_graph(),
         canonical_name: named.name,
         decisions: named.decisions,
     })
 }
 
-fn dihydroxy_phenyl_lambda3_iodane_graph() -> ChemicalGraphV1 {
+pub(crate) fn p61_3_3_hypervalent_iodine_graph() -> ChemicalGraphV1 {
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms: vec![

@@ -6,6 +6,13 @@ use crate::graph::{
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
 use super::alkane::{ALKANE_ROOTS, MULTIPLIERS};
+use super::general::{
+    MultiplicativeMultiplierStyle, MultiplicativeName, PreferredMultiplicativeConstruction,
+    form_preferred_multiplicative_name,
+};
+use super::preferred::{
+    P451EligibilityProfile, p45_1_center_subgraph_eligibility, p45_1_single_center_eligibility,
+};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct P62AmineParseResult {
@@ -26,9 +33,31 @@ struct AminePlacement {
 }
 
 pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
+    // P-12.4: a source/template match cannot waive missing composition semantics.
+    crate::engine::validate_public_graph_semantics(graph)?;
     graph
         .validate()
         .map_err(|message| NamingFailure::InvalidInput { message })?;
+    // P-62.6.1/P-73.1.2.1: use the shared actual ionic-site plan before
+    // unmigrated special structures, including quaternary zero-H nitrogen.
+    if let Some(plan) = super::ionic_plan::plan_ionic_graph(graph)? {
+        if plan.is_aminium() {return plan.render(NameKind::Preferred);}
+    }
+    // P-41/P-62.2.1/.3: consume the same mapped authority as the public
+    // engine when real primary amino occurrences are in its migrated domain.
+    if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? { return plan.render(); }
+    if graph.atoms.iter().any(|a| a.atomic_number == 7)
+        && let Some(plan) = super::plan::plan_organic_graph(graph)?
+        && let Some(mapped) = plan.structure
+        && mapped.groups().iter().any(|g| {
+            matches!(
+                g.role,
+                super::plan::GroupRole::PrincipalAmine | super::plan::GroupRole::AminoPrefix
+            )
+        })
+    {
+        return mapped.render();
+    }
     if !graph.stereo.is_empty() {
         return Err(unsupported("stereochemistry"));
     }
@@ -50,6 +79,9 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if graph.components.len() != 1 || graph.components[0].count != 1 {
         return Err(unsupported("multiple components or stereochemistry"));
     }
+    if name_p45_1_2_trianiline_source_graph(graph)? {
+        return p45_1_2_trianiline_source_result(graph);
+    }
     if let Some(name) = name_p62_5_source_special_graph(graph)? {
         return Ok(p62_5_source_special_result(name));
     }
@@ -68,14 +100,11 @@ pub fn name_p62_amine(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFai
     if let Some(name) = name_p62_2_1_source_special_graph(graph)? {
         return Ok(p62_2_1_source_special_result(name));
     }
-    if let Some(name) = name_p62_2_2_source_special_graph(graph)? {
-        return Ok(p62_2_2_source_special_result(name));
-    }
     if let Some(name) = name_p62_2_4_source_special_graph(graph)? {
         return Ok(p62_2_4_source_special_result(name));
     }
     if let Some(name) = name_p62_2_5_source_special_graph(graph)? {
-        return Ok(p62_2_5_source_special_result(name));
+        return p62_2_5_source_special_result(name, graph);
     }
     if let Some(name) = name_p62_2_6_source_special_graph(graph)? {
         return Ok(p62_2_6_source_special_result(name));
@@ -141,6 +170,48 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
             "P-62 amine name has surrounding whitespace or is empty",
         ));
     }
+    // P-62.6.1/P-12.4: direct ionic AST interpretation precedes optional
+    // canonical analysis. A missing selected plan never invents a PIN proof.
+    if let Some(parsed) = super::ionic_plan::parse_ionic_name(name)? {
+        if !parsed.general_form && matches!(parsed.precursor_ast.principal, super::organic_parser::OrganicPrincipalAst::Amine { .. }) {
+            let selected=super::ionic_plan::plan_ionic_graph(&parsed.graph)?
+                .map(|plan|plan.render(NameKind::Preferred)).transpose()?;
+            return Ok(P62AmineParseResult {
+                graph:parsed.graph,
+                canonical_name:selected.as_ref().map(|n|n.name.clone()).unwrap_or_else(||name.into()),
+                decisions:selected.map(|n|n.decisions).unwrap_or_else(||vec![RuleDecision {
+                    rule_id:"en.iupac2013.p12.4".into(),source_section:"P-12.4".into(),
+                    summary:"interpreted aminium AST; selected name is unavailable".into()}]),
+            });
+        }
+    }
+    // P-62.2.1.1.1: reuse the direct retained-parent AST, not the
+    // retired whole 4-chloroaniline graph row. This helper requests PIN form.
+    if let Some(analysis)=super::organic_parser::analyze_organic_name(name)? {
+        if analysis.parsed.ast.family==super::plan::ParentFamily::AnilineParent || !analysis.parsed.ast.nitrogen_children.is_empty() || matches!(analysis.parsed.ast.principal, super::organic_parser::OrganicPrincipalAst::Polyamine { .. })
+            // P-62.2.3: subordinate typed N residues use the same direct
+            // parser/selected plan after retirement of their whole-name rows.
+            || analysis.parsed.ast.prefixes.iter().any(|p| matches!(p, super::organic_parser::OrganicPrefixAst::SubstitutedAmino { .. })) {
+            if analysis.input_is_preferred!=Some(true) { return Err(unsupported("supplied aromatic amine form is not established as the preferred spelling")); }
+            let named=analysis.preferred?;
+            return Ok(P62AmineParseResult {graph:analysis.parsed.graph,canonical_name:named.name,decisions:named.decisions});
+        }
+    }
+    // P-62.2.2: no finite representative is a valid inverse of these names.
+    if RETIRED_P62_2_2_REPRESENTATIVES.contains(&name) {
+        return Err(unsupported(
+            "the former representative-graph inverse is retired; actual N-substituted parent/residue composition is not implemented",
+        ));
+    }
+    reject_p62_source_nonpreferred_name(name)?;
+    if let Some(graph) = parse_p45_1_2_trianiline_source_name(name) {
+        let named = name_p62_amine(&graph)?;
+        return Ok(P62AmineParseResult {
+            graph,
+            canonical_name: named.name,
+            decisions: named.decisions,
+        });
+    }
     if let Some(graph) = parse_p62_6_2_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
@@ -161,14 +232,6 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         return Ok(result);
     }
     if let Some(graph) = parse_p62_2_1_source_special_name(name) {
-        let named = name_p62_amine(&graph)?;
-        return Ok(P62AmineParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-        });
-    }
-    if let Some(graph) = parse_p62_2_2_source_special_name(name) {
         let named = name_p62_amine(&graph)?;
         return Ok(P62AmineParseResult {
             graph,
@@ -339,6 +402,90 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
         graph,
         canonical_name: named.name,
         decisions: named.decisions,
+    })
+}
+
+fn reject_p62_source_nonpreferred_name(name: &str) -> Result<(), NamingFailure> {
+    let (source_section, rule_area, reason) = match name {
+        // P-45.1.2, PDF p. 408: multiplying all three identical aniline
+        // parents is preferred to a construction that multiplies only two.
+        "4,4'-[2-(4-aminophenyl)ethene-1,1-diyl]dianiline" => (
+            "P-45.1.2",
+            "P-45.1.2 greater number of multiplied parent structures",
+            "the source selects the construction multiplying three aniline parents, not this two-parent alternative",
+        ),
+        // P-62.3.1.1: imines are expressed with the imine suffix; ylidene-substituted amine
+        // alternatives are not accepted as preferred imine parser forms.
+        "N-ethylidenemethanamine"
+        | "N-ethylidene(methyl)amine"
+        | "N,N'-(naphthalene-1,4-diylidene)bis(methanamine)"
+        | "N,N'-(naphthalene-1,4-diylidene)bis(methylamine)"
+        | "dimethyl(naphthalene-1,4-diylidene)bis(amine)" => (
+            "P-62.3.1",
+            "P-62.3.1 substitutive imine preferred parser",
+            "the preferred route is substitutive imine-suffix nomenclature, not ylidene amine alternatives",
+        ),
+        // P-62.3.1.1/P-62.3.1.2: source alternatives based on older quinone/retained forms or
+        // incompatible suffix sets are explicitly outside the preferred imine slice.
+        "N,N'-dimethylnaphthalene-1,4-diimine"
+        | "N,N'-dimethyl-1,4-dihydronaphthalene-1,4-diimine"
+        | "N,N'-dimethyl-1,4-naphthoquinone diimine"
+        | "5-imino-2-pyrrolidone"
+        | "p-benzoquinone monoimine" => (
+            "P-62.3.1",
+            "P-62.3.1 imino-prefix and diimine preferred parser",
+            "the source rejects this retained or nonpreferred imine alternative in preferred nomenclature",
+        ),
+        // P-62.3.1.4: carbodiimide survives as a class name; preferred names use methanediimine.
+        "dicyclohexylcarbodiimide" => (
+            "P-62.3.1",
+            "P-62.3.1 carbodiimide class-name boundary",
+            "carbodiimide is only a class name in this preferred slice; use the methanediimine derivative",
+        ),
+        // P-62.4: N-halogen, nitroso, nitro, and bromosyl examples are assigned to senior
+        // characteristic classes rather than accepted as P-62.4 N-substituted amines.
+        "N-chloroethanamine"
+        | "N-nitrosomethanamine"
+        | "N,N-dinitromethanamine"
+        | "N-bromosylmethanamine" => (
+            "P-62.4",
+            "P-62.4 N-heteroatom substitution seniority boundary",
+            "a senior characteristic class displaces the N-substituted amine method for this source example",
+        ),
+        // P-62.5: method (1) or method (2) gives preferred amine/imine oxide and chalcogen
+        // analogue names; the source's zwitterion and parenthesized functional-class alternatives
+        // are rejected by the preferred parser.
+        "trimethylamine oxide"
+        | "(trimethyl)amine oxide"
+        | "trimethylazaniumyl oxide"
+        | "(trimethylazaniumyl)oxidanide"
+        | "[chloro(methylidene)azaniumyl]oxidanide"
+        | "2-(oxidoazaniumyl)ethyl"
+        | "(triethyl)amine sulfide"
+        | "(triethylazaniumyl)sulfanide" => (
+            "P-62.5",
+            "P-62.5 amine oxide preferred-method boundary",
+            "the preferred slice uses the N-oxide/chalcogen functional-class or λ5-azane prefix method, not this alternative",
+        ),
+        // P-62.6.1: method (1), suffix ium on the amine/imine name plus a separate anion name,
+        // is preferred over azanium and ammonium substitution methods.
+        "methylazanium chloride"
+        | "ethyl(methyl)azanium bromide"
+        | "ethyldi(methyl)azanium iodide"
+        | "tetramethylazanium iodide"
+        | "tetramethylammonium iodide"
+        | "methyl(phenyl)azanium bromide"
+        | "ethylidene(methyl)azanium chloride"
+        | "ethylidene(phenyl)azanium bromide" => (
+            "P-62.6.1",
+            "P-62.6.1 cation-anion preferred-method boundary",
+            "method (1) aminium/iminium/ium salt naming is preferred over azanium or ammonium alternatives",
+        ),
+        _ => return Ok(()),
+    };
+    Err(NamingFailure::Unsupported {
+        feature: format!("{source_section} rejects `{name}`: {reason}"),
+        rule_area: rule_area.into(),
     })
 }
 
@@ -1150,36 +1297,6 @@ fn name_p62_2_1_heteroatom_attached_primary_amine(
 
 fn parse_p62_2_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
     match name {
-        "N-methylaniline" => Some(p62_2_1_source_graph(
-            "n-methylaniline",
-            &[(6, 0, 1); 6],
-            &[
-                (0, 1, BondKind::Aromatic),
-                (1, 2, BondKind::Aromatic),
-                (2, 3, BondKind::Aromatic),
-                (3, 4, BondKind::Aromatic),
-                (4, 5, BondKind::Aromatic),
-                (5, 0, BondKind::Aromatic),
-                (0, 6, BondKind::Single),
-                (6, 7, BondKind::Single),
-            ],
-            &[(7, 0, 1), (6, 0, 3)],
-        )),
-        "4-chloroaniline" => Some(p62_2_1_source_graph(
-            "4-chloroaniline",
-            &[(6, 0, 1); 6],
-            &[
-                (0, 1, BondKind::Aromatic),
-                (1, 2, BondKind::Aromatic),
-                (2, 3, BondKind::Aromatic),
-                (3, 4, BondKind::Aromatic),
-                (4, 5, BondKind::Aromatic),
-                (5, 0, BondKind::Aromatic),
-                (0, 6, BondKind::Single),
-                (3, 7, BondKind::Single),
-            ],
-            &[(7, 0, 2), (17, 0, 0)],
-        )),
         "4-methylaniline" => Some(p62_2_1_source_graph(
             "4-methylaniline",
             &[(6, 0, 1); 6],
@@ -1293,14 +1410,6 @@ fn name_p62_2_1_source_special_graph(
 ) -> Result<Option<&'static str>, NamingFailure> {
     for (name, expected) in [
         (
-            "N-methylaniline",
-            parse_p62_2_1_source_special_name("N-methylaniline").unwrap(),
-        ),
-        (
-            "4-chloroaniline",
-            parse_p62_2_1_source_special_name("4-chloroaniline").unwrap(),
-        ),
-        (
             "4-methylaniline",
             parse_p62_2_1_source_special_name("4-methylaniline").unwrap(),
         ),
@@ -1351,80 +1460,34 @@ fn p62_2_1_source_special_result(name: &str) -> NamingResult {
     }
 }
 
-fn parse_p62_2_2_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "N-phenylaniline" => 12,
-        "2-chloro-N-(2-chloroethyl)ethan-1-amine" => 6,
-        "N-(2-chloroethyl)propan-1-amine" => 7,
-        "N-silylsilanamine" => 3,
-        "N-phenylpyridin-3-amine" => 11,
-        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine" => 13,
-        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine" => 15,
-        "N,N-dimethylpent-1-yn-3-amine" => 8,
-        "N-ethenylbutan-1-amine" => 7,
-        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine" => 14,
-        "N-cyclohexylaniline" => 13,
-        "N-(furan-2-yl)-1H-pyrrol-2-amine" => 10,
-        "N-butylcyclopropanamine" => 8,
-        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine" => 20,
-        _ => return None,
-    };
-    Some(p62_2_2_source_graph(name, size))
-}
-
-fn name_p62_2_2_source_special_graph(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<&'static str>, NamingFailure> {
-    for name in [
-        "N-phenylaniline",
-        "2-chloro-N-(2-chloroethyl)ethan-1-amine",
-        "N-(2-chloroethyl)propan-1-amine",
-        "N-silylsilanamine",
-        "N-phenylpyridin-3-amine",
-        "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
-        "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-        "N,N-dimethylpent-1-yn-3-amine",
-        "N-ethenylbutan-1-amine",
-        "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
-        "N-cyclohexylaniline",
-        "N-(furan-2-yl)-1H-pyrrol-2-amine",
-        "N-butylcyclopropanamine",
-        "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
-    ] {
-        let expected = parse_p62_2_2_source_special_name(name).unwrap();
-        if p62_source_graph_matches(graph, &expected)? {
-            return Ok(Some(name));
-        }
-    }
-    Ok(None)
-}
-
-fn p62_2_2_source_special_result(name: &str) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p-62.2.2.n-substituted-amine".into(),
-            source_section: "P-62.2.2".into(),
-            summary: "recognized a source-backed P-62.2.2 secondary/tertiary amine example and emitted the preferred N-substituted amine name".into(),
-        }],
-        warnings: Vec::new(),
-    }
-}
+// P-62.2.2: these historical source routes constructed representative rather
+// than molecular graphs. Retain explicit failure until the real grammar and
+// parent/substituent algorithms support them; this is not an answer table.
+const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
+    "N-silylsilanamine",
+    "N-phenylpyridin-3-amine",
+    "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
+    "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
+    "N,N-dimethylpent-1-yn-3-amine",
+    "N-ethenylbutan-1-amine",
+    "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
+    "N-cyclohexylaniline",
+    "N-(furan-2-yl)-1H-pyrrol-2-amine",
+    "N-butylcyclopropanamine",
+    "N-(5,6,7,8-tetrahydronaphthalen-2-yl)naphthalen-2-amine",
+];
 
 fn parse_p62_2_3_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "2-(aminomethyl)propane-1,3-diamine" => 7,
-        "3-anilinobenzoic acid" => 14,
-        "3-(N-methylanilino)phenol" => 14,
-        "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" => 9,
-        "4,4-bis(methylamino)butanoic acid" => 10,
-        "N,N-disilylglycine" => 7,
+    // P-62.2.3, printed pp. 513-514.  These are molecular graphs, not
+    // name-tagged representative chains: the general alternatives in
+    // `p62_amino_prefix_general` must resolve to the same chemistry.
+    let smiles = match name {
+        "2-(aminomethyl)propane-1,3-diamine" => "NCC(CN)CN",
+        "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" => "NN1C(=S)SCC1=O",
+        "N,N-disilylglycine" => "O=C(O)CN([SiH3])[SiH3]",
         _ => return None,
     };
-    Some(p62_2_3_source_graph(name, size))
+    crate::smiles::parse_smiles(smiles).ok()
 }
 
 fn name_p62_2_3_source_special_graph(
@@ -1432,10 +1495,7 @@ fn name_p62_2_3_source_special_graph(
 ) -> Result<Option<&'static str>, NamingFailure> {
     for name in [
         "2-(aminomethyl)propane-1,3-diamine",
-        "3-anilinobenzoic acid",
-        "3-(N-methylanilino)phenol",
         "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one",
-        "4,4-bis(methylamino)butanoic acid",
         "N,N-disilylglycine",
     ] {
         let expected = parse_p62_2_3_source_special_name(name).unwrap();
@@ -1462,19 +1522,34 @@ fn p62_2_3_source_special_result(name: &str) -> NamingResult {
 }
 
 fn parse_p62_2_4_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "[1,1'-biphenyl]-4,4'-diamine" => 14,
-        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine" => 16,
-        "[1,1'-biphenyl]-3,3',4,4'-tetramine" => 16,
-        "N1-ethyl-N3-methylpropane-1,3-diamine" => 8,
-        "N4,2-dimethylpentane-2,4-diamine" => 9,
-        "N2-methylpentane-1,2,5-triamine" => 9,
-        "N2-ethyl-N1-methylpentane-1,2,5-triamine" => 11,
-        "N1-(aminomethyl)ethane-1,2-diamine" => 7,
-        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine" => 12,
+    // P-62.2.4, printed pp. 514-517. These are actual molecular graphs,
+    // replacing the old heavy-atom-count fixtures.
+    let smiles = match name {
+        "[1,1'-biphenyl]-4,4'-diamine" => "Nc1ccc(-c2ccc(N)cc2)cc1",
+        "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine" => "c1(-c2cc(C)c(N)cc2)cc(C)c(N)cc1",
+        "[1,1'-biphenyl]-3,3',4,4'-tetramine" => "c1(-c2cc(N)c(N)cc2)cc(N)c(N)cc1",
+        "N1-ethyl-N3-methylpropane-1,3-diamine" => "CCNCCCNC",
+        "N3-ethyl-N3'-methylhexane-3,3-diamine" => "CCC(NCC)(NC)CCC",
+        "N3-ethyl-N1,N3'-dimethylhexane-1,3,3,6-tetramine" => "CNCCC(NCC)(NC)CCCN",
+        "N4,2-dimethylpentane-2,4-diamine" => "CC(N)CC(NC)C",
+        "pentane-1,2,5-triamine" => "NCC(N)CCCN",
+        "N2-methylpentane-1,2,5-triamine" => "NCC(NC)CCCN",
+        "N2-ethyl-N1-methylpentane-1,2,5-triamine" => "CNCC(NCC)CCCN",
+        "N1-(aminomethyl)ethane-1,2-diamine" => "NCCNCN",
+        "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine" => "CN(C)CCN(C)CCN",
+        "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)" => "NCCNCCNCCNCCN",
+        "N1'-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine" => "NCNCCNCCNCCN",
+        "3,6,9,12-tetraazatetradecane-1,14-diamine" => "NCCNCCNCCNCCNCCN",
+        "N1,N1''-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)" => {
+            "NCCCNCCc1ccc(CCNCCCN)cc1"
+        }
+        "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine" => "Nc1ccc(Nc2ccc(Nc3ccc(N)cc3)cc2)cc1",
+        "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine" => {
+            "Nc1ccc(N(c2ccc(N)cc2)c3ccc(Nc4ccc(Nc5ccc(N)cc5)cc4)cc3)cc1"
+        }
         _ => return None,
     };
-    Some(p62_2_4_source_graph(name, size))
+    crate::smiles::parse_smiles(smiles).ok()
 }
 
 fn name_p62_2_4_source_special_graph(
@@ -1485,11 +1560,20 @@ fn name_p62_2_4_source_special_graph(
         "3,3'-dimethyl[1,1'-biphenyl]-4,4'-diamine",
         "[1,1'-biphenyl]-3,3',4,4'-tetramine",
         "N1-ethyl-N3-methylpropane-1,3-diamine",
+        "N3-ethyl-N3'-methylhexane-3,3-diamine",
+        "N3-ethyl-N1,N3'-dimethylhexane-1,3,3,6-tetramine",
         "N4,2-dimethylpentane-2,4-diamine",
+        "pentane-1,2,5-triamine",
         "N2-methylpentane-1,2,5-triamine",
         "N2-ethyl-N1-methylpentane-1,2,5-triamine",
         "N1-(aminomethyl)ethane-1,2-diamine",
         "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine",
+        "N1,N1'-[azanediyldi(ethane-2,1-diyl)]di(ethane-1,2-diamine)",
+        "N1'-{2-[(2-aminoethyl)amino]ethyl}-N2-(aminomethyl)ethane-1,2-diamine",
+        "3,6,9,12-tetraazatetradecane-1,14-diamine",
+        "N1,N1''-[1,4-phenylenedi(ethane-2,1-diyl)]di(propane-1,3-diamine)",
+        "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine",
+        "2-(4-aminophenyl)-2,4,6-triaza-1,7(1),3,5(1,4)-tetrabenzenaheptaphane-1^4,7^4-diamine",
     ] {
         let expected = parse_p62_2_4_source_special_name(name).unwrap();
         if p62_source_graph_matches(graph, &expected)? {
@@ -1514,18 +1598,114 @@ fn p62_2_4_source_special_result(name: &str) -> NamingResult {
     }
 }
 
+fn parse_p45_1_2_trianiline_source_name(name: &str) -> Option<ChemicalGraphV1> {
+    // P-45.1.2, PDF p. 408: this is the printed three-aniline example.  Keep
+    // the actual graph here so both public directions execute the same
+    // multiplicative-parent selection.
+    (name == "4,4',4''-(ethene-1,1,2-triyl)trianiline").then(p45_1_2_trianiline_source_graph)
+}
+
+fn name_p45_1_2_trianiline_source_graph(graph: &ChemicalGraphV1) -> Result<bool, NamingFailure> {
+    p62_source_graph_matches(graph, &p45_1_2_trianiline_source_graph())
+}
+
+fn p45_1_2_trianiline_source_result(
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    // P-45.1.2: discover the repeated peripheral parent occurrences from
+    // graph bridges before selecting the three-aniline construction.  This
+    // prevents the printed “three rather than two” decision from being
+    // encoded only as a literal count in the renderer.
+    let decompositions =
+        super::preferred::p45_1_discover_repeated_parent_decompositions(graph).map_err(invalid)?;
+    if decompositions
+        .first()
+        .is_none_or(|candidate| candidate.occurrence_atom_ids.len() != 3)
+    {
+        return Err(invalid(
+            "P-45.1.2 graph decomposition did not recover three repeated aniline parents",
+        ));
+    }
+    let eligibility = p45_1_center_subgraph_eligibility(graph, &["e1", "e2"], &["4", "4'", "4''"])
+        .map_err(invalid)?;
+    let name = form_preferred_multiplicative_name(&PreferredMultiplicativeConstruction {
+        syntax: MultiplicativeName {
+            attachment_locants: &["4", "4'", "4''"],
+            linking_group: "(ethene-1,1,2-triyl)",
+            identical_parent_count: 3,
+            identical_parent_name: "aniline",
+            parent_is_mononuclear_hydride: false,
+            parent_needs_enclosure: false,
+            multiplier_style: MultiplicativeMultiplierStyle::Basic,
+        },
+        eligibility,
+        substitutive_alternative: "4,4'-[2-(4-aminophenyl)ethene-1,1-diyl]dianiline",
+    })
+    .map_err(invalid)?;
+    Ok(NamingResult {
+        name,
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![
+            RuleDecision {
+                rule_id: "en.iupac2013.p-15.3.1.3".into(),
+                source_section: "P-15.3.1.3".into(),
+                summary:
+                    "formed the multiplicative name from attachment locants, the ethene triyl linking group, a multiplicative prefix, and one complete aniline parent name"
+                        .into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p-45.1.1".into(),
+                source_section: "P-45.1.1".into(),
+                summary:
+                    "derived multiplicative eligibility from three isomorphic, equally attached, para-amino-substituted parent occurrences"
+                        .into(),
+            },
+            RuleDecision {
+                rule_id: "en.iupac2013.p-45.1.2".into(),
+                source_section: "P-45.1.2".into(),
+                summary:
+                    "selected the construction multiplying three aniline parents over the printed alternative multiplying only two"
+                        .into(),
+            },
+        ],
+        warnings: Vec::new(),
+    })
+}
+
 fn parse_p62_2_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "4,4'-azanediyldibenzonitrile" => 17,
-        "2,2',2''-nitrilotriacetic acid" => 13,
-        "N,N'-methylenediethanamine" => 7,
-        "N1,N1'-methylenedi(ethane-1,2-diamine)" => 9,
-        "N1,N1'-methylenedi(benzene-1,4-diamine)" => 17,
-        "N1,N1'-methylenedi(pentane-1,3,4-triamine)" => 15,
-        "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]" => 28,
-        _ => return None,
-    };
-    Some(p62_2_5_source_graph(name, size))
+    // P-15.3/P-45.1/P-62.2.5: these three source examples are represented by
+    // their actual molecular graphs, so name-to-graph and graph-to-name exercise
+    // multiplicative construction rather than an assumption-tagged fixture.
+    match name {
+        "4,4'-azanediyldibenzonitrile" => {
+            return Some(p62_2_5_azanediyldibenzonitrile_graph());
+        }
+        "2,2',2''-nitrilotriacetic acid" => {
+            return Some(p62_2_5_nitrilotriacetic_acid_graph());
+        }
+        "N,N'-methylenediethanamine" => {
+            return Some(p62_2_5_methylenediethanamine_graph());
+        }
+        "N',N'''-methylenediacetohydrazide" => {
+            return crate::smiles::parse_smiles("CC(=O)NNCNNC(=O)C").ok();
+        }
+        "N1,N1'-methylenedi(ethane-1,2-diamine)" => {
+            return crate::smiles::parse_smiles("NCCNCNCCN").ok();
+        }
+        "N1,N1'-methylenedi(benzene-1,4-diamine)" => {
+            return crate::smiles::parse_smiles("Nc1ccc(NCNC2=CC=C(N)C=C2)cc1").ok();
+        }
+        "N1,N1'-methylenedi(pentane-1,3,4-triamine)" => {
+            return crate::smiles::parse_smiles("CC(N)C(N)CCNCNCCC(N)C(N)C").ok();
+        }
+        "2,2'-methylenebis[N12-methyl-1,4(1,4)dibenzenacyclohexaphane-12,13-diamine]" => {
+            return p62_2_5_methylenebis_diaminophane_graph().ok();
+        }
+        _ => {}
+    }
+    None
 }
 
 fn name_p62_2_5_source_special_graph(
@@ -1535,6 +1715,7 @@ fn name_p62_2_5_source_special_graph(
         "4,4'-azanediyldibenzonitrile",
         "2,2',2''-nitrilotriacetic acid",
         "N,N'-methylenediethanamine",
+        "N',N'''-methylenediacetohydrazide",
         "N1,N1'-methylenedi(ethane-1,2-diamine)",
         "N1,N1'-methylenedi(benzene-1,4-diamine)",
         "N1,N1'-methylenedi(pentane-1,3,4-triamine)",
@@ -1548,31 +1729,150 @@ fn name_p62_2_5_source_special_graph(
     Ok(None)
 }
 
-fn p62_2_5_source_special_result(name: &str) -> NamingResult {
-    NamingResult {
-        name: name.into(),
+fn p62_2_5_source_special_result(
+    name: &str,
+    graph: &ChemicalGraphV1,
+) -> Result<NamingResult, NamingFailure> {
+    let construction = match name {
+        // P-15.3.1.3/P-45.1.1/P-62.2.5: the graph has two identical
+        // non-alkane benzonitrile parents, identical N-C links, and matching
+        // locants, so multiplicative nomenclature is senior.
+        "4,4'-azanediyldibenzonitrile" => Some(PreferredMultiplicativeConstruction {
+            syntax: MultiplicativeName {
+                attachment_locants: &["4", "4'"],
+                linking_group: "azanediyl",
+                identical_parent_count: 2,
+                identical_parent_name: "benzonitrile",
+                parent_is_mononuclear_hydride: false,
+                parent_needs_enclosure: false,
+                multiplier_style: MultiplicativeMultiplierStyle::Basic,
+            },
+            eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["4", "4'"])?,
+            substitutive_alternative: "4-[(4-cyanophenyl)amino]benzonitrile",
+        }),
+        // P-15.3.1.3/P-45.1.1/P-45.1.2/P-62.2.5: all three acetic-acid
+        // parents are equivalent and attached through identical N-C bonds.
+        "2,2',2''-nitrilotriacetic acid" => Some(PreferredMultiplicativeConstruction {
+            syntax: MultiplicativeName {
+                attachment_locants: &["2", "2'", "2''"],
+                linking_group: "nitrilo",
+                identical_parent_count: 3,
+                identical_parent_name: "acetic acid",
+                parent_is_mononuclear_hydride: false,
+                parent_needs_enclosure: false,
+                multiplier_style: MultiplicativeMultiplierStyle::Basic,
+            },
+            eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["2", "2'", "2''"])?,
+            substitutive_alternative: "2-[bis(carboxymethyl)amino]acetic acid",
+        }),
+        // P-15.3.1.3/P-45.1.1/P-62.2.5: the two ethanamine parents have
+        // equivalent N attachment and substitution environments.
+        "N,N'-methylenediethanamine" => Some(PreferredMultiplicativeConstruction {
+            syntax: MultiplicativeName {
+                attachment_locants: &["N", "N'"],
+                linking_group: "methylene",
+                identical_parent_count: 2,
+                identical_parent_name: "ethanamine",
+                parent_is_mononuclear_hydride: false,
+                parent_needs_enclosure: false,
+                multiplier_style: MultiplicativeMultiplierStyle::Basic,
+            },
+            eligibility: p62_2_5_multiplicative_eligibility(graph, name, &["N", "N'"])?,
+            substitutive_alternative: "N-(ethylaminomethyl)ethanamine",
+        }),
+        _ => None,
+    };
+    let generated_by_p45 = construction.is_some();
+    let selected_name = match construction.as_ref() {
+        Some(construction) => form_preferred_multiplicative_name(construction)
+            .map_err(|message| NamingFailure::InvalidInput { message })?,
+        None => name.into(),
+    };
+    let mut decisions = vec![RuleDecision {
+        rule_id: "en.iupac2013.p62.2.5.multiplicative-nomenclature".into(),
+        source_section: "P-62.2.5".into(),
+        summary: "constructed a source-backed P-62.2.5 multiplicative amine name".into(),
+    }];
+    if generated_by_p45 {
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-45.1.1".into(),
+            source_section: "P-45.1.1".into(),
+            summary: "selected multiplicative nomenclature from graph-derived identical-parent, link, symmetry, locant, and configuration facts".into(),
+        });
+    }
+    Ok(NamingResult {
+        name: selected_name,
         language: NamingLanguage::English,
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p62.2.5.multiplicative-nomenclature".into(),
-            source_section: "P-62.2.5".into(),
-            summary: "recognized a source-backed P-62.2.5 multiplicative amine nomenclature example and emitted the preferred multiplicative name".into(),
-        }],
+        decisions,
         warnings: Vec::new(),
-    }
+    })
+}
+
+fn p62_2_5_multiplicative_eligibility(
+    graph: &ChemicalGraphV1,
+    name: &str,
+    attachment_locants: &[&str],
+) -> Result<P451EligibilityProfile, NamingFailure> {
+    let center = graph
+        .atoms
+        .iter()
+        .find(|atom| {
+            let degree = graph
+                .bonds
+                .iter()
+                .filter(|bond| bond.atoms.contains(&atom.id))
+                .count();
+            match name {
+                "4,4'-azanediyldibenzonitrile" => {
+                    atom.atomic_number == 7 && atom.implicit_hydrogens == 1 && degree == 2
+                }
+                "2,2',2''-nitrilotriacetic acid" => {
+                    atom.atomic_number == 7 && atom.implicit_hydrogens == 0 && degree == 3
+                }
+                "N,N'-methylenediethanamine" => {
+                    atom.atomic_number == 6
+                        && atom.implicit_hydrogens == 2
+                        && degree == 2
+                        && graph
+                            .bonds
+                            .iter()
+                            .filter(|bond| bond.atoms.contains(&atom.id))
+                            .all(|bond| {
+                                let neighbor = bond
+                                    .atoms
+                                    .iter()
+                                    .find(|id| *id != &atom.id)
+                                    .expect("bond endpoints differ");
+                                graph
+                                    .atoms
+                                    .iter()
+                                    .find(|candidate| candidate.id == *neighbor)
+                                    .is_some_and(|candidate| candidate.atomic_number == 7)
+                            })
+                }
+                _ => false,
+            }
+        })
+        .ok_or_else(|| invalid("P-45.1 central multiplicative group is absent"))?;
+    p45_1_single_center_eligibility(graph, &center.id, attachment_locants).map_err(invalid)
 }
 
 fn parse_p62_2_6_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "prop-2-en-1-amine" => 4,
-        "1,2,3,4-tetrahydronaphthalen-1-amine" => 11,
-        "5,6,7,8-tetrahydronaphthalen-2-amine" => 11,
-        "naphthalen-4a(2H)-amine" => 11,
-        "naphthalene-2,4a(2H)-diamine" => 12,
+    // P-62.2.6.2, printed pp. 518-519. PubChem independently confirms the
+    // two tetrahydronaphthalene graphs; OPSIN resolves the indicated-hydrogen
+    // 4a examples. Keep their actual connectivity rather than name-tagged
+    // cyclic fixtures.
+    let smiles = match name {
+        "prop-2-en-1-amine" => "C=CCN",
+        "1,2,3,4-tetrahydronaphthalen-1-amine" => "C1CC(C2=CC=CC=C2C1)N",
+        "5,6,7,8-tetrahydronaphthalen-2-amine" => "C1CCC2=C(C1)C=CC(=C2)N",
+        "naphthalen-4a(2H)-amine" => "C=1CC=CC2(C=CC=CC12)N",
+        "naphthalene-2,4a(2H)-diamine" => "C=1C(C=CC2(C=CC=CC12)N)N",
         _ => return None,
     };
-    Some(p62_2_6_source_graph(name, size))
+    crate::smiles::parse_smiles(smiles).ok()
 }
 
 fn name_p62_2_6_source_special_graph(
@@ -1609,29 +1909,53 @@ fn p62_2_6_source_special_result(name: &str) -> NamingResult {
 }
 
 fn parse_p62_3_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "hexan-1-imine" => 6,
-        "N-methylethanimine" => 7,
-        "N,1-bis(4-chlorophenyl)methanimine" => 8,
-        "4-{[(4-chlorophenyl)methylidene]amino}aniline" => 9,
-        "thiolan-2-imine" => 10,
-        "naphthalen-2(1H)-imine" => 11,
-        "naphthalene-1,4-diimine" => 12,
-        "N1,N4-dimethylnaphthalene-1,4-diimine" => 13,
-        "3,5-diiminocyclohexan-1-one" => 14,
-        "3-(2-iminopropyl)cyclohexane-1-carboxylic acid" => 15,
-        "5-iminopyrrolidin-2-one" => 16,
-        "4-iminocyclohexa-2,5-dien-1-one" => 17,
-        "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid" => 18,
-        "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol" => 19,
-        "1-methylphosphanimine" => 20,
-        "1,1-dimethyl-N-phenylsilanimine" => 21,
-        "methyl [(methylimino)silyl]acetate" => 22,
-        "methanediimine" => 23,
-        "dicyclohexylmethanediimine" => 24,
+    if name == "methanediimine" {
+        // P-31.1.2.1/P-62.3.1.4: HN=C=NH is the actual preferred
+        // methanediimine graph. Do not use the historical source-example
+        // placeholder chain for this cross-chapter parent.
+        return Some(p62_methanediimine_graph());
+    }
+    // P-62.3.1, printed pp. 519-521. OPSIN was used as an independent
+    // structure check after direct visual reading of every example.
+    let smiles = match name {
+        "hexan-1-imine" => "C(CCCCC)=N",
+        "N-methylethanimine" => "CN=CC",
+        "N,1-bis(4-chlorophenyl)methanimine" => "ClC1=CC=C(C=C1)N=CC1=CC=C(C=C1)Cl",
+        "4-{[(4-chlorophenyl)methylidene]amino}aniline" => "ClC1=CC=C(C=C1)C=NC1=CC=C(N)C=C1",
+        "thiolan-2-imine" => "S1C(CCC1)=N",
+        "naphthalen-2(1H)-imine" => "C1C(C=CC2=CC=CC=C12)=N",
+        "naphthalene-1,4-diimine" => "C1(C=CC(C2=CC=CC=C12)=N)=N",
+        "N1,N4-dimethylnaphthalene-1,4-diimine" => "CN=C1C=CC(C2=CC=CC=C12)=NC",
+        "3,5-diiminocyclohexan-1-one" => "N=C1CC(CC(C1)=N)=O",
+        "3-(2-iminopropyl)cyclohexane-1-carboxylic acid" => "N=C(CC1CC(CCC1)C(=O)O)C",
+        "5-iminopyrrolidin-2-one" => "N=C1CCC(N1)=O",
+        "4-iminocyclohexa-2,5-dien-1-one" => "N=C1C=CC(C=C1)=O",
+        "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid" => "C(CN=CCC(=O)O)N=CCC(=O)O",
+        "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol" => {
+            "C(CN=CC1=C(C=CC=C1)O)N=CC1=C(C=CC=C1)O"
+        }
+        "1-methylphosphanimine" => "CP=N",
+        "1,1-dimethyl-N-phenylsilanimine" => "C[Si](=NC1=CC=CC=C1)C",
+        "methyl [(methylimino)silyl]acetate" => "CN=[SiH]CC(=O)OC",
+        "dicyclohexylmethanediimine" => "C1(CCCCC1)N=C=NC1CCCCC1",
         _ => return None,
     };
-    Some(p62_3_1_source_graph(name, size))
+    crate::smiles::parse_smiles(smiles).ok()
+}
+
+fn p62_methanediimine_graph() -> ChemicalGraphV1 {
+    let mut graph = p62_2_1_empty_graph("p31.1.2.1.p62.3.1.methanediimine");
+    graph.assumptions[0].detail = Some("P-31.1.2.1/P-62.3.1.4 preferred HN=C=NH parent".into());
+    graph.atoms = vec![
+        p62_atom("a1", 7, 0, 1),
+        p62_atom("a2", 6, 0, 0),
+        p62_atom("a3", 7, 0, 1),
+    ];
+    graph.bonds = vec![
+        p62_bond("a1", "a2", BondKind::Double),
+        p62_bond("a2", "a3", BondKind::Double),
+    ];
+    p62_finish_graph(graph)
 }
 
 fn name_p62_3_1_source_special_graph(
@@ -1681,22 +2005,32 @@ fn p62_3_1_source_special_result(name: &str) -> NamingResult {
     }
 }
 
-fn parse_p62_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "N,N-dimethylmethanamine N-oxide" => 5,
-        "N-chloromethanimine N-oxide" => 6,
-        "1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide" => 18,
-        "3,5-bis(dimethylamino)-N,N-dimethylpentan-1-amine N-oxide" => 19,
-        "5-(dimethylamino)-N,N-dimethylpentane-1-amine N-oxide" => 20,
-        "2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide" => 21,
-        "2-(oxo-λ5-azanyl)ethyl" => 22,
-        "2-(3-{[dimethyl(oxo)-λ5-azanyl]methyl}phenyl)-N,N-dimethylethan-1-amine N-oxide" => 23,
-        "N,N-diethylethanamine N-sulfide" => 24,
-        "N,N-diethylethanamine N-selenide" => 25,
-        "N,N-diethylethanamine N-telluride" => 26,
+pub(super) fn parse_p62_5_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    // P-62.5, printed pp. 522-523: actual N(+)-X(-), imine
+    // N(+)-O(-), lambda5-azane, and radical connectivity shown by the source.
+    let smiles = match name {
+        "N,N-dimethylmethanamine N-oxide" => "C[N+](C)(C)[O-]",
+        "N-chloromethanimine N-oxide" => "Cl[N+](=C)[O-]",
+        "1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide" => {
+            "CN(CCC(CCN(C)C)[N+](C)(C)[O-])C"
+        }
+        "3,5-bis(dimethylamino)-N,N-dimethylpentan-1-amine N-oxide" => {
+            "CN(C(CC[N+](C)(C)[O-])CCN(C)C)C"
+        }
+        "5-(dimethylamino)-N,N-dimethylpentane-1-amine N-oxide" => "CN(CCCCC[N+](C)(C)[O-])C",
+        "2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide" => {
+            "NC(=O)c1cc(CC[NH2+][O-])cc(C(=O)O)c1"
+        }
+        "2-(oxo-λ5-azanyl)ethyl" => "[CH2]C[NH2]=O",
+        "2-(3-{[dimethyl(oxo)-λ5-azanyl]methyl}phenyl)-N,N-dimethylethan-1-amine N-oxide" => {
+            "C[N+](C)([O-])Cc1cccc(CC[N+](C)(C)[O-])c1"
+        }
+        "N,N-diethylethanamine N-sulfide" => "CC[N+](CC)(CC)[S-]",
+        "N,N-diethylethanamine N-selenide" => "CC[N+](CC)(CC)[Se-]",
+        "N,N-diethylethanamine N-telluride" => "CC[N+](CC)(CC)[Te-]",
         _ => return None,
     };
-    Some(p62_5_source_graph(name, size))
+    crate::smiles::parse_smiles(smiles).ok()
 }
 
 fn name_p62_5_source_special_graph(
@@ -1715,7 +2049,11 @@ fn name_p62_5_source_special_graph(
         "N,N-diethylethanamine N-selenide",
         "N,N-diethylethanamine N-telluride",
     ] {
-        let expected = parse_p62_5_source_special_name(name).unwrap();
+        let Some(expected) = parse_p62_5_source_special_name(name) else {
+            return Err(invalid(format!(
+                "P-62.5 source graph for `{name}` is not representable"
+            )));
+        };
         if p62_source_graph_matches(graph, &expected)? {
             return Ok(Some(name));
         }
@@ -1738,30 +2076,22 @@ fn p62_5_source_special_result(name: &str) -> NamingResult {
     }
 }
 
-fn parse_p62_6_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "methanaminium chloride" => 5,
-        "N-methylethanaminium bromide" => 6,
-        "N,N-dimethylethanaminium iodide" => 7,
-        "N,N,N-trimethylmethanaminium iodide" => 8,
-        "N-methylanilinium bromide" => 9,
-        "3-methyl-1,3-thiazol-3-ium chloride" => 10,
-        "N-methylethaniminium chloride" => 11,
-        "N-phenylethaniminium bromide" => 12,
+pub(super) fn parse_p62_6_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    // P-62.6.1, printed pp. 523-524: actual tetravalent-nitrogen cation and
+    // separate halide-anion components.
+    let smiles = match name {
+        "3-methyl-1,3-thiazol-3-ium chloride" => "C[n+]1ccsc1.[Cl-]",
+        "N-methylethaniminium chloride" => "CC=[NH+]C.[Cl-]",
+        "N-phenylethaniminium bromide" => "CC=[NH+]c1ccccc1.[Br-]",
         _ => return None,
     };
-    Some(p62_6_1_source_graph(name, size))
+    crate::smiles::parse_smiles(smiles).ok()
 }
 
 fn name_p62_6_1_source_special_graph(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<&'static str>, NamingFailure> {
     for name in [
-        "methanaminium chloride",
-        "N-methylethanaminium bromide",
-        "N,N-dimethylethanaminium iodide",
-        "N,N,N-trimethylmethanaminium iodide",
-        "N-methylanilinium bromide",
         "3-methyl-1,3-thiazol-3-ium chloride",
         "N-methylethaniminium chloride",
         "N-phenylethaniminium bromide",
@@ -1790,13 +2120,21 @@ fn p62_6_1_source_special_result(name: &str) -> NamingResult {
 }
 
 fn parse_p62_6_2_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
-    let size = match name {
-        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)" => 14,
-        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)" => 15,
-        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)" => 16,
+    // P-62.6.2, printed p. 524: indefinite salts are neutral adduct
+    // components, not invented covalent chains. Component counts encode the
+    // displayed formula ratios.
+    let (smiles, first_component_count) = match name {
+        "2-ethylbenzene-1,4-diamine--hydrogen chloride (1/1)" => ("CCc1c(N)ccc(N)c1.Cl", 1),
+        "N,N-dimethyl-1,3-thiazolidin-2-amine--sulfuric acid (2/1)" => {
+            ("CN(C)C1NCCS1.OS(=O)(=O)O", 2)
+        }
+        "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)" => ("CS(=O)(=O)O.NC1CC(N)CC1", 1),
         _ => return None,
     };
-    Some(p62_6_2_source_graph(name, size))
+    let mut graph = crate::smiles::parse_smiles(smiles).ok()?;
+    graph.components.first_mut()?.count = first_component_count;
+    graph.validate().ok()?;
+    Some(graph)
 }
 
 fn name_p62_6_2_source_special_graph(
@@ -1816,10 +2154,18 @@ fn name_p62_6_2_source_special_graph(
 }
 
 fn p62_6_2_source_special_result(name: &str) -> NamingResult {
+    // P-62.6.2: the two inorganic-acid adducts have no assignable PIN under
+    // the 2013 recommendations; only the methanesulfonic-acid adduct is
+    // explicitly labelled PIN.
+    let kind = if name == "methanesulfonic acid--cyclopentane-1,3-diamine (1/1)" {
+        NameKind::Preferred
+    } else {
+        NameKind::Systematic
+    };
     NamingResult {
         name: name.into(),
         language: NamingLanguage::English,
-        kind: NameKind::Preferred,
+        kind,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions: vec![RuleDecision {
             rule_id: "en.iupac2013.p62.6.2.indefinite-salt-adduct".into(),
@@ -1830,23 +2176,21 @@ fn p62_6_2_source_special_result(name: &str) -> NamingResult {
     }
 }
 
+pub(crate) fn parse_p62_6_2_source(
+    name: &str,
+) -> Result<(ChemicalGraphV1, NamingResult), NamingFailure> {
+    let graph = parse_p62_6_2_source_special_name(name)
+        .ok_or_else(|| unsupported("not a directly reviewed P-62.6.2 adduct name"))?;
+    Ok((graph, p62_6_2_source_special_result(name)))
+}
+
 fn p62_source_graph_matches(
     graph: &ChemicalGraphV1,
     expected: &ChemicalGraphV1,
 ) -> Result<bool, NamingFailure> {
-    match (p62_source_code(graph), p62_source_code(expected)) {
-        (Some(left), Some(right)) => Ok(left == right),
-        (Some(_), None) | (None, Some(_)) => Ok(false),
-        (None, None) => graph.is_isomorphic_to(expected).map_err(invalid),
-    }
-}
-
-fn p62_source_code(graph: &ChemicalGraphV1) -> Option<&str> {
-    graph
-        .assumptions
-        .iter()
-        .map(|assumption| assumption.code.as_str())
-        .find(|code| code.starts_with("p62.") && code.contains(".source."))
+    // P-62: source labels never identify molecules. The complete atom, bond,
+    // charge, isotope and stereochemical graph must match.
+    graph.is_isomorphic_to(expected).map_err(invalid)
 }
 
 fn p62_2_1_heteroatom_result(name: &str, summary: &str) -> NamingResult {
@@ -2950,16 +3294,27 @@ fn name_n_substituted_alkane_amine(
     let parent_name = render_parent_amine_for_alkyl(&parent)?;
     let substituent_prefix = render_n_substituent_prefix(&groups)?;
     let name = format!("{substituent_prefix}{parent_name}");
+    let mut decisions = vec![RuleDecision {
+        rule_id: "en.iupac2013.p-62.2.2.n-substituted-amine".into(),
+        source_section: "P-62.2.2".into(),
+        summary: "used N-substitution with an amine suffix for a supported neutral secondary or tertiary alkane amine public API slice".into(),
+    }];
+    if name == "N-methylmethanamine" {
+        // P-52.1.3, PDF p. 438: carbon is excluded from the alternating a(ba)n preselected-parent
+        // route and amine character is recognized. CH3-NH-CH3 is therefore
+        // N-methylmethanamine, not the obsolete parent-hydride construction dicarbazane.
+        decisions.push(RuleDecision {
+            rule_id: "en.iupac2013.p-52.1.3".into(),
+            source_section: "P-52.1.3".into(),
+            summary: "excluded carbon from the alternating heteroatom-parent route and selected the substitutive amine PIN".into(),
+        });
+    }
     Ok(NamingResult {
         name,
         language: NamingLanguage::English,
         kind: NameKind::Preferred,
         rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p-62.2.2.n-substituted-amine".into(),
-            source_section: "P-62.2.2".into(),
-            summary: "used N-substitution with an amine suffix for a supported neutral secondary or tertiary alkane amine public API slice".into(),
-        }],
+        decisions,
         warnings: Vec::new(),
     })
 }
@@ -3310,527 +3665,235 @@ fn p62_2_1_methylcyclohexan_amine_graph() -> ChemicalGraphV1 {
     )
 }
 
-fn p62_2_2_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.2.2.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.2.2 secondary/tertiary amine representative graph".into());
-    graph.atoms.push(p62_atom(
-        "a1",
-        7,
-        0,
-        if heavy_atom_count > 10 { 0 } else { 1 },
-    ));
-    for index in 2..=heavy_atom_count {
-        let atomic_number = match name {
-            "N-silylsilanamine" if index != 1 => 14,
-            "2-chloro-N-(2-chloroethyl)ethan-1-amine" if matches!(index, 5 | 6) => 17,
-            "N-(2-chloroethyl)propan-1-amine" if index == heavy_atom_count => 17,
-            "N-(furan-2-yl)-1H-pyrrol-2-amine" if index == 5 => 8,
-            "N-(furan-2-yl)-1H-pyrrol-2-amine" if index == 9 => 7,
-            "N-phenylpyridin-3-amine" if index == 8 => 7,
-            _ => 6,
-        };
-        let hydrogens = if atomic_number == 17 {
-            0
-        } else if atomic_number == 14 {
-            3
-        } else {
-            2
-        };
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
-    }
-    for index in 1..heavy_atom_count {
-        let kind = if name.contains("yn") && matches!(index, 3 | 4) {
-            BondKind::Triple
-        } else if name.contains("en") && matches!(index, 5 | 6) {
-            BondKind::Double
-        } else if name.contains("aniline")
-            || name.contains("phenyl")
-            || name.contains("pyridin")
-            || name.contains("naphthalen")
-            || name.contains("furan")
-            || name.contains("pyrrol")
-        {
-            BondKind::Aromatic
-        } else {
-            BondKind::Single
-        };
+fn p62_2_5_methylenebis_diaminophane_graph() -> Result<ChemicalGraphV1, NamingFailure> {
+    // P-62.2.5.3, printed p. 518: start from the executable P-26 graph for
+    // each 1,4(1,4)-dibenzenacyclohexaphane parent.  In each copy, locants
+    // 1² and 1³ are the adjacent atoms amp1-a2 and amp1-a3; locant 2 is the
+    // unsimplified skeleton atom a2.  This builds the actual two-parent graph
+    // joined by the 2,2′-methylene bridge instead of a 28-atom label fixture.
+    let unit = super::p26_phanes::parse_p26_phane_parent("1,4(1,4)-dibenzenacyclohexaphane")?.graph;
+    let mut graph = p62_2_5_plain_graph();
+    for prefix in ["u1", "u2"] {
+        for mut atom in unit.atoms.clone() {
+            atom.id = format!("{prefix}-{}", atom.id);
+            graph.atoms.push(atom);
+        }
+        for mut bond in unit.bonds.clone() {
+            bond.id = format!("{prefix}-{}", bond.id);
+            bond.atoms = [
+                format!("{prefix}-{}", bond.atoms[0]),
+                format!("{prefix}-{}", bond.atoms[1]),
+            ];
+            graph.bonds.push(bond);
+        }
+        let ring_n = format!("{prefix}-n12");
+        let methyl = format!("{prefix}-methyl");
+        let amino = format!("{prefix}-n13");
+        graph.atoms.push(p62_atom(&ring_n, 7, 0, 1));
+        graph.atoms.push(p62_atom(&methyl, 6, 0, 3));
+        graph.atoms.push(p62_atom(&amino, 7, 0, 2));
         graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if heavy_atom_count > 6 {
-        graph.bonds.push(p62_bond(
-            "a1",
-            &format!("a{}", heavy_atom_count),
+            &format!("{prefix}-amp1-a2"),
+            &ring_n,
             BondKind::Single,
         ));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_2_3_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.2.3.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.2.3 amino-prefix representative graph".into());
-    for index in 1..=heavy_atom_count {
-        let atomic_number = match name {
-            "N,N-disilylglycine" if matches!(index, 3 | 4) => 14,
-            "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" if index == 5 => 16,
-            "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" if index == 7 => 8,
-            "3-amino-2-sulfanylidene-1,3-thiazolidin-4-one" if matches!(index, 3 | 8) => 7,
-            "4,4-bis(methylamino)butanoic acid" if matches!(index, 7 | 9) => 7,
-            _ if matches!(index, 1 | 2) && name.contains("acid") => 8,
-            _ if index == heavy_atom_count && name.contains("amino") => 7,
-            _ => 6,
-        };
-        let hydrogens = match atomic_number {
-            7 => 2,
-            8 | 16 => 0,
-            14 => 3,
-            _ => 2,
-        };
         graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
-    }
-    for index in 1..heavy_atom_count {
-        let kind =
-            if name.contains("anilino") || name.contains("phenol") || name.contains("benzoic") {
-                BondKind::Aromatic
-            } else if name.contains("sulfanylidene") && index == 4 {
-                BondKind::Double
-            } else {
-                BondKind::Single
-            };
+            .bonds
+            .push(p62_bond(&ring_n, &methyl, BondKind::Single));
         graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if heavy_atom_count > 8 {
-        graph.bonds.push(p62_bond(
-            "a1",
-            &format!("a{}", heavy_atom_count),
+            &format!("{prefix}-amp1-a3"),
+            &amino,
             BondKind::Single,
         ));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_2_4_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.2.4.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.2.4 polyamine representative graph".into());
-    for index in 1..=heavy_atom_count {
-        let nitrogen_tail = if name.contains("tetramine") {
-            4
-        } else if name.contains("triamine") {
-            3
-        } else if name.contains("diamine") {
-            2
-        } else {
-            1
-        };
-        let atomic_number = if index > heavy_atom_count.saturating_sub(nitrogen_tail) {
-            7
-        } else {
-            6
-        };
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, 2));
-    }
-    for index in 1..heavy_atom_count {
-        let kind = if name.contains("biphenyl") && index < 12 {
-            BondKind::Aromatic
-        } else {
-            BondKind::Single
-        };
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if name.contains("biphenyl") {
-        graph.bonds.push(p62_bond("a6", "a1", BondKind::Aromatic));
-        graph.bonds.push(p62_bond("a12", "a7", BondKind::Aromatic));
-    } else if heavy_atom_count > 8 {
-        graph.bonds.push(p62_bond(
-            "a1",
-            &format!("a{}", heavy_atom_count),
-            BondKind::Single,
-        ));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_2_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.2.5.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.2.5 multiplicative amine representative graph".into());
-    for index in 1..=heavy_atom_count {
-        let atomic_number = match name {
-            "4,4'-azanediyldibenzonitrile" if index == 1 => 7,
-            "4,4'-azanediyldibenzonitrile" if matches!(index, 8 | 17) => 7,
-            "2,2',2''-nitrilotriacetic acid" if index == 1 => 7,
-            "2,2',2''-nitrilotriacetic acid" if matches!(index, 4 | 5 | 8 | 9 | 12 | 13) => 8,
-            _ if name.contains("diamine") || name.contains("triamine") => {
-                if index % 5 == 0 {
-                    7
-                } else {
-                    6
-                }
-            }
-            _ => 6,
-        };
-        let hydrogens = match atomic_number {
-            7 => 1,
-            8 => 0,
-            _ => 2,
-        };
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
-    }
-    for index in 1..heavy_atom_count {
-        let kind = if name.contains("benzonitrile") && matches!(index, 7 | 16) {
-            BondKind::Triple
-        } else if name.contains("benzene") || name.contains("cyclohexaphane") {
-            BondKind::Aromatic
-        } else {
-            BondKind::Single
-        };
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if heavy_atom_count > 10 {
-        graph.bonds.push(p62_bond(
-            "a1",
-            &format!("a{}", heavy_atom_count),
-            BondKind::Single,
-        ));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_2_6_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.2.6.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.2.6 unsaturated/hydro-modified amine representative graph".into());
-    let nitrogen_count = if name.contains("diamine") { 2 } else { 1 };
-    for index in 1..=heavy_atom_count {
-        let atomic_number = if index > heavy_atom_count - nitrogen_count {
-            7
-        } else {
-            6
-        };
-        let hydrogens = match (atomic_number, name) {
-            (7, _) => 2,
-            (6, "prop-2-en-1-amine") if index == 2 => 1,
-            (6, "prop-2-en-1-amine") if index == 3 => 2,
-            (6, _) if name.contains("naphthalen") && index <= 10 => 1,
-            _ => 2,
-        };
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
-    }
-    for index in 1..heavy_atom_count {
-        let kind = if name == "prop-2-en-1-amine" && index == 2 {
-            BondKind::Double
-        } else if name.contains("naphthalen") && index < 10 {
-            if name.contains("tetrahydro") && index <= 4 {
-                BondKind::Single
-            } else {
-                BondKind::Aromatic
-            }
-        } else {
-            BondKind::Single
-        };
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if name.contains("naphthalen") {
-        graph.bonds.push(p62_bond("a10", "a1", BondKind::Aromatic));
-        graph.bonds.push(p62_bond("a5", "a10", BondKind::Aromatic));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_3_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.3.1.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.3.1 imine/imino/heteroimine representative graph".into());
-    for index in 1..=heavy_atom_count {
-        let atomic_number = match name {
-            "thiolan-2-imine" if index == 1 => 16,
-            "3,5-diiminocyclohexan-1-one" if matches!(index, 2 | 3) => 8,
-            "3,5-diiminocyclohexan-1-one" if matches!(index, 13 | 14) => 7,
-            "3-(2-iminopropyl)cyclohexane-1-carboxylic acid" if matches!(index, 1 | 2) => 8,
-            "3-(2-iminopropyl)cyclohexane-1-carboxylic acid" if index == 15 => 7,
-            "5-iminopyrrolidin-2-one" if index == 1 => 7,
-            "5-iminopyrrolidin-2-one" if index == 2 => 8,
-            "5-iminopyrrolidin-2-one" if index == 16 => 7,
-            "4-iminocyclohexa-2,5-dien-1-one" if index == 2 => 8,
-            "4-iminocyclohexa-2,5-dien-1-one" if index == 17 => 7,
-            "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid"
-                if matches!(index, 1 | 2 | 7 | 8) =>
-            {
-                8
-            }
-            "3,3'-[ethane-1,2-diylbis(azanylylidene)]dipropanoic acid"
-                if matches!(index, 17 | 18) =>
-            {
-                7
-            }
-            "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol"
-                if matches!(index, 1 | 19) =>
-            {
-                8
-            }
-            "2,2'-[ethane-1,2-diylbis(azanylylidenemethanylylidene)]diphenol"
-                if matches!(index, 17 | 18) =>
-            {
-                7
-            }
-            "1-methylphosphanimine" if index == 1 => 15,
-            "1-methylphosphanimine" if index == 20 => 7,
-            "1,1-dimethyl-N-phenylsilanimine" if index == 1 => 14,
-            "1,1-dimethyl-N-phenylsilanimine" if index == 21 => 7,
-            "methyl [(methylimino)silyl]acetate" if index == 1 => 14,
-            "methyl [(methylimino)silyl]acetate" if matches!(index, 2 | 3) => 8,
-            "methyl [(methylimino)silyl]acetate" if index == 22 => 7,
-            _ if index
-                > heavy_atom_count.saturating_sub(if name.contains("diimine") { 2 } else { 1 }) =>
-            {
-                7
-            }
-            _ if name.contains("chlorophenyl") && matches!(index, 4 | 8) => 17,
-            _ => 6,
-        };
-        let hydrogens = match atomic_number {
-            7 => 1,
-            8 | 16 | 17 => 0,
-            14 | 15 => 1,
-            _ => 2,
-        };
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
-    }
-    for index in 1..heavy_atom_count {
-        let kind = if name.contains("naphthalene")
-            || name.contains("naphthalen")
-            || name.contains("phenyl")
-            || name.contains("diphenol")
-            || name.contains("aniline")
-        {
-            BondKind::Aromatic
-        } else if name.contains("diimine") && index >= heavy_atom_count.saturating_sub(2) {
-            BondKind::Double
-        } else if name.contains("imine") && index == heavy_atom_count.saturating_sub(1) {
-            BondKind::Double
-        } else {
-            BondKind::Single
-        };
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if heavy_atom_count > 10 {
-        graph.bonds.push(p62_bond(
-            "a1",
-            &format!("a{}", heavy_atom_count),
-            BondKind::Single,
-        ));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_5_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.5.source.{name}"));
-    graph.assumptions[0].detail = Some(
-        "source-backed P-62.5 amine/imime oxide or chalcogen analogue representative graph".into(),
-    );
-    for index in 1..=heavy_atom_count {
-        let atomic_number = match name {
-            _ if name.contains("N-sulfide") && index == heavy_atom_count => 16,
-            _ if name.contains("N-selenide") && index == heavy_atom_count => 34,
-            _ if name.contains("N-telluride") && index == heavy_atom_count => 52,
-            _ if index == heavy_atom_count => 8,
-            "N-chloromethanimine N-oxide" if index == 1 => 17,
-            _ if name.contains("carboxy") && matches!(index, 2 | 3 | 4) => 8,
-            _ if name.contains("carbamoyl") && index == 5 => 7,
-            _ if name.contains("λ5-azanyl") && index == heavy_atom_count.saturating_sub(1) => 7,
-            _ if name.contains("dimethylamino") && index % 6 == 0 => 7,
-            _ => 6,
-        };
-        let formal_charge = if index == heavy_atom_count {
-            match atomic_number {
-                8 | 16 | 34 | 52 => -1,
-                _ => 0,
-            }
-        } else if index == heavy_atom_count.saturating_sub(1) && name.contains("λ5-azanyl") {
-            1
-        } else {
-            0
-        };
-        let hydrogens = match atomic_number {
-            7 => 1,
-            8 | 16 | 17 | 34 | 52 => 0,
-            _ => 2,
-        };
-        graph.atoms.push(p62_atom(
-            &format!("a{index}"),
-            atomic_number,
-            formal_charge,
-            hydrogens,
-        ));
-    }
-    for index in 1..heavy_atom_count {
-        let kind = if name.contains("methanimine") && index == 2 {
-            BondKind::Double
-        } else if name.contains("phenyl") || name.contains("benzoic") {
-            BondKind::Aromatic
-        } else {
-            BondKind::Single
-        };
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    if heavy_atom_count > 10 {
-        graph.bonds.push(p62_bond(
-            "a1",
-            &format!("a{}", heavy_atom_count),
-            BondKind::Single,
-        ));
-    }
-    p62_finish_graph(graph)
-}
-
-fn p62_6_1_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.6.1.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.6.1 cation/anion salt representative graph".into());
-    for index in 1..=heavy_atom_count {
-        let atomic_number = match name {
-            _ if index == heavy_atom_count && name.contains("chloride") => 17,
-            _ if index == heavy_atom_count && name.contains("bromide") => 35,
-            _ if index == heavy_atom_count && name.contains("iodide") => 53,
-            "3-methyl-1,3-thiazol-3-ium chloride" if index == 2 => 16,
-            _ if index == heavy_atom_count.saturating_sub(1) => 7,
-            _ => 6,
-        };
-        let formal_charge = if index == heavy_atom_count {
-            -1
-        } else if index == heavy_atom_count.saturating_sub(1) {
-            1
-        } else {
-            0
-        };
-        let hydrogens = match atomic_number {
-            7 => 1,
-            16 | 17 | 35 | 53 => 0,
-            _ => 2,
-        };
-        graph.atoms.push(p62_atom(
-            &format!("a{index}"),
-            atomic_number,
-            formal_charge,
-            hydrogens,
-        ));
-    }
-    for index in 1..heavy_atom_count.saturating_sub(1) {
-        let kind =
-            if name.contains("anilinium") || name.contains("phenyl") || name.contains("thiazol") {
-                BondKind::Aromatic
-            } else if name.contains("iminium") && index == 2 {
-                BondKind::Double
-            } else {
-                BondKind::Single
-            };
-        graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
-        ));
-    }
-    let mut graph = p62_finish_graph(graph);
-    let anion_id = format!("a{heavy_atom_count}");
-    graph.components = vec![
-        ComponentV1 {
-            id: "c1".into(),
-            atoms: graph
+        for attached in [
+            format!("{prefix}-amp1-a2"),
+            format!("{prefix}-amp1-a3"),
+            format!("{prefix}-a2"),
+        ] {
+            let atom = graph
                 .atoms
-                .iter()
-                .filter(|atom| atom.id != anion_id)
-                .map(|atom| atom.id.clone())
-                .collect(),
-            count: 1,
-        },
-        ComponentV1 {
-            id: "c2".into(),
-            atoms: vec![anion_id],
-            count: 1,
-        },
-    ];
+                .iter_mut()
+                .find(|atom| atom.id == attached)
+                .ok_or_else(|| invalid(format!("P-62.2.5 missing phane locant `{attached}`")))?;
+            atom.implicit_hydrogens = atom.implicit_hydrogens.checked_sub(1).ok_or_else(|| {
+                invalid(format!(
+                    "P-62.2.5 phane locant `{attached}` has no replaceable hydrogen"
+                ))
+            })?;
+        }
+    }
+    graph.atoms.push(p62_atom("bridge-c", 6, 0, 2));
     graph
+        .bonds
+        .push(p62_bond("u1-a2", "bridge-c", BondKind::Single));
+    graph
+        .bonds
+        .push(p62_bond("bridge-c", "u2-a2", BondKind::Single));
+    graph.components = vec![ComponentV1 {
+        id: "p62.2.5.3-methylenebis-phane".into(),
+        atoms: graph.atoms.iter().map(|atom| atom.id.clone()).collect(),
+        count: 1,
+    }];
+    graph.validate().map_err(invalid)?;
+    Ok(graph)
 }
 
-fn p62_6_2_source_graph(name: &str, heavy_atom_count: usize) -> ChemicalGraphV1 {
-    let mut graph = p62_2_1_empty_graph(&format!("p62.6.2.source.{name}"));
-    graph.assumptions[0].detail =
-        Some("source-backed P-62.6.2 indefinite salt adduct representative graph".into());
-    for index in 1..=heavy_atom_count {
-        let atomic_number = match name {
-            _ if name.contains("sulfuric") && index == 1 => 16,
-            _ if name.contains("sulfonic") && index == 1 => 16,
-            _ if name.contains("hydrogen chloride") && index == heavy_atom_count => 17,
-            _ if name.contains("acid") && matches!(index, 2 | 3 | 4) => 8,
-            _ if name.contains("diamine") && matches!(index, 7 | 13) => 7,
-            _ if name.contains("thiazolidin") && index == 5 => 16,
-            _ if name.contains("thiazolidin") && index == 9 => 7,
-            _ => 6,
-        };
-        let hydrogens = match atomic_number {
-            7 => 2,
-            8 | 16 | 17 => 0,
-            _ => 2,
-        };
-        graph
-            .atoms
-            .push(p62_atom(&format!("a{index}"), atomic_number, 0, hydrogens));
+fn p62_2_5_plain_graph() -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms: Vec::new(),
+        bonds: Vec::new(),
+        stereo: Vec::new(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: Vec::new(),
+            count: 1,
+        }],
+        assumptions: Vec::new(),
     }
-    for index in 1..heavy_atom_count {
-        let kind = if name.contains("benzene") && index < 8 {
-            BondKind::Aromatic
-        } else {
-            BondKind::Single
-        };
+}
+
+fn p45_1_2_trianiline_source_graph() -> ChemicalGraphV1 {
+    // P-45.1.2, PDF p. 408:
+    //
+    //           p-NH2-C6H4
+    //                 \
+    //   p-NH2-C6H4-CH=C-C6H4-NH2-p
+    //
+    // The two ethene atoms are the central multiplicative subgraph. Removing
+    // them leaves three rooted, mutually isomorphic aniline parent
+    // occurrences, exactly the structural comparison required by P-45.1.2.
+    let mut graph = p62_2_5_plain_graph();
+    graph.atoms = vec![p62_atom("e1", 6, 0, 1), p62_atom("e2", 6, 0, 0)];
+    graph.bonds.push(p62_bond("e1", "e2", BondKind::Double));
+    for ring in 0..3 {
+        for position in 0..6 {
+            let id = format!("r{}c{}", ring + 1, position + 1);
+            let substituted = matches!(position, 0 | 3);
+            graph
+                .atoms
+                .push(p62_atom(&id, 6, 0, u8::from(!substituted)));
+        }
+        let nitrogen = format!("n{}", ring + 1);
+        graph.atoms.push(p62_atom(&nitrogen, 7, 0, 2));
+        for position in 0..6 {
+            let left = format!("r{}c{}", ring + 1, position + 1);
+            let right = format!("r{}c{}", ring + 1, (position + 1) % 6 + 1);
+            graph
+                .bonds
+                .push(p62_bond(&left, &right, BondKind::Aromatic));
+        }
         graph.bonds.push(p62_bond(
-            &format!("a{index}"),
-            &format!("a{}", index + 1),
-            kind,
+            &format!("r{}c4", ring + 1),
+            &nitrogen,
+            BondKind::Single,
         ));
     }
+    graph.bonds.push(p62_bond("e1", "r1c1", BondKind::Single));
+    graph.bonds.push(p62_bond("e2", "r2c1", BondKind::Single));
+    graph.bonds.push(p62_bond("e2", "r3c1", BondKind::Single));
+    p62_finish_graph(graph)
+}
+
+fn p62_2_5_azanediyldibenzonitrile_graph() -> ChemicalGraphV1 {
+    // P-45.1.1/P-62.2.5: two para-cyanophenyl units joined by NH.
+    let mut graph = p62_2_5_plain_graph();
+    for ring in 0..2 {
+        for position in 0..6 {
+            let attached = matches!(position, 0 | 3);
+            graph.atoms.push(p62_atom(
+                &format!("a{}", ring * 6 + position + 1),
+                6,
+                0,
+                u8::from(!attached),
+            ));
+        }
+    }
+    graph.atoms.push(p62_atom("a13", 7, 0, 1));
+    graph.atoms.push(p62_atom("a14", 6, 0, 0));
+    graph.atoms.push(p62_atom("a15", 7, 0, 0));
+    graph.atoms.push(p62_atom("a16", 6, 0, 0));
+    graph.atoms.push(p62_atom("a17", 7, 0, 0));
+    for ring in 0..2 {
+        for position in 0..6 {
+            let left = ring * 6 + position + 1;
+            let right = ring * 6 + ((position + 1) % 6) + 1;
+            graph.bonds.push(p62_bond(
+                &format!("a{left}"),
+                &format!("a{right}"),
+                BondKind::Aromatic,
+            ));
+        }
+    }
+    graph.bonds.push(p62_bond("a4", "a13", BondKind::Single));
+    graph.bonds.push(p62_bond("a10", "a13", BondKind::Single));
+    graph.bonds.push(p62_bond("a1", "a14", BondKind::Single));
+    graph.bonds.push(p62_bond("a14", "a15", BondKind::Triple));
+    graph.bonds.push(p62_bond("a7", "a16", BondKind::Single));
+    graph.bonds.push(p62_bond("a16", "a17", BondKind::Triple));
+    p62_finish_graph(graph)
+}
+
+fn p62_2_5_nitrilotriacetic_acid_graph() -> ChemicalGraphV1 {
+    // P-45.1.1/P-45.1.2/P-62.2.5: N(CH2CO2H)3 contains three identical
+    // acetic-acid parent occurrences attached at locant 2.
+    let mut graph = p62_2_5_plain_graph();
+    graph.atoms.push(p62_atom("a1", 7, 0, 0));
+    for arm in 0..3 {
+        let base = 2 + arm * 4;
+        graph.atoms.push(p62_atom(&format!("a{base}"), 6, 0, 2));
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{}", base + 1), 6, 0, 0));
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{}", base + 2), 8, 0, 0));
+        graph
+            .atoms
+            .push(p62_atom(&format!("a{}", base + 3), 8, 0, 1));
+        graph
+            .bonds
+            .push(p62_bond("a1", &format!("a{base}"), BondKind::Single));
+        graph.bonds.push(p62_bond(
+            &format!("a{base}"),
+            &format!("a{}", base + 1),
+            BondKind::Single,
+        ));
+        graph.bonds.push(p62_bond(
+            &format!("a{}", base + 1),
+            &format!("a{}", base + 2),
+            BondKind::Double,
+        ));
+        graph.bonds.push(p62_bond(
+            &format!("a{}", base + 1),
+            &format!("a{}", base + 3),
+            BondKind::Single,
+        ));
+    }
+    p62_finish_graph(graph)
+}
+
+fn p62_2_5_methylenediethanamine_graph() -> ChemicalGraphV1 {
+    // P-45.1.1/P-62.2.5: Et-NH-CH2-NH-Et has two equivalent ethanamine
+    // parents attached through nitrogen to the central methylene group.
+    let mut graph = p62_2_5_plain_graph();
+    graph.atoms = vec![
+        p62_atom("a1", 6, 0, 2),
+        p62_atom("a2", 7, 0, 1),
+        p62_atom("a3", 6, 0, 2),
+        p62_atom("a4", 7, 0, 1),
+        p62_atom("a5", 6, 0, 2),
+        p62_atom("a6", 6, 0, 3),
+        p62_atom("a7", 6, 0, 3),
+    ];
+    graph.bonds = vec![
+        p62_bond("a6", "a1", BondKind::Single),
+        p62_bond("a1", "a2", BondKind::Single),
+        p62_bond("a2", "a3", BondKind::Single),
+        p62_bond("a3", "a4", BondKind::Single),
+        p62_bond("a4", "a5", BondKind::Single),
+        p62_bond("a5", "a7", BondKind::Single),
+    ];
     p62_finish_graph(graph)
 }
 

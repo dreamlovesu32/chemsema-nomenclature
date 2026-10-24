@@ -22,6 +22,8 @@ pub enum RetainedSubstitutionPolicy {
 
 impl RetainedHydrocarbonParent {
     pub const fn name(self) -> &'static str {
+        // P-22.1.3: toluene and the three locanted xylene isomers are preferred retained parent
+        // hydrides; mesitylene is retained for general nomenclature only.
         match self {
             Self::Toluene => "toluene",
             Self::OrthoXylene => "1,2-xylene",
@@ -36,6 +38,8 @@ impl RetainedHydrocarbonParent {
     }
 
     pub const fn substitution_policy(self) -> RetainedSubstitutionPolicy {
+        // P-22.1.3/P-15.1.8: retained hydrocarbon parents in this set are not freely
+        // substitutable; toluene's listed-substitution allowance is general nomenclature only.
         match self {
             Self::Toluene => RetainedSubstitutionPolicy::ListedGroupsGeneralNomenclatureOnly,
             Self::OrthoXylene | Self::MetaXylene | Self::ParaXylene | Self::Mesitylene => {
@@ -56,6 +60,8 @@ impl RetainedHydrocarbonParent {
     }
 
     pub fn parse(name: &str) -> Result<Self, String> {
+        // P-22.1.3: o-, m-, and p-xylene are accepted general-name aliases for the preferred
+        // locanted xylene names, but cumene and cymene are deliberately absent.
         match name {
             "toluene" => Ok(Self::Toluene),
             "1,2-xylene" | "o-xylene" => Ok(Self::OrthoXylene),

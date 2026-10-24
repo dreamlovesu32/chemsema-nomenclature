@@ -1,0 +1,261 @@
+//! Language-independent local connectivity facts. No suffix or parent priority is assigned here.
+use crate::graph::{BondKind, ChemicalGraphV1};
+
+/// Daylight SMILES 3.4.2/3.4.3: aromatic notation and a valid Kekule
+/// assignment can represent the same neutral mancude monocycle. This is a
+/// representation comparison, not parent selection or tautomer normalization.
+pub fn same_mancude_monocycle_representation(
+    left: &ChemicalGraphV1,
+    right: &ChemicalGraphV1,
+) -> Result<bool, String> {
+    if left.is_isomorphic_to(right)? {
+        return Ok(true);
+    }
+    let (Some(left), Some(right)) = (
+        aromatic_monocycle_reference(left)?,
+        aromatic_monocycle_reference(right)?,
+    ) else {
+        return Ok(false);
+    };
+    left.is_isomorphic_to(&right)
+}
+
+fn aromatic_monocycle_reference(graph: &ChemicalGraphV1) -> Result<Option<ChemicalGraphV1>, String> {
+    graph.validate()?;
+    // Daylight SMILES 3.4.2: this certificate covers a complete simple ring,
+    // not fused/bridged systems, salts, stereo carriers or exocyclic bonds.
+    if graph.components.len() != 1
+        || graph.components[0].count != 1
+        || !graph.stereo.is_empty()
+        || graph.atoms.len() < 3
+        || graph.bonds.len() != graph.atoms.len()
+    {
+        return Ok(None);
+    }
+    let aromatic = graph.bonds.iter().all(|b| b.kind == BondKind::Aromatic);
+    let kekule = graph.bonds.iter().all(|b| matches!(b.kind, BondKind::Single | BondKind::Double));
+    if !aromatic && !kekule {
+        return Ok(None);
+    }
+    let mut electrons = 0usize;
+    for atom in &graph.atoms {
+        if atom.formal_charge != 0 || atom.radical != crate::graph::RadicalState::None {
+            return Ok(None);
+        }
+        let incident: Vec<_> = graph.bonds.iter().filter(|b| b.atoms.contains(&atom.id)).collect();
+        if incident.len() != 2 {
+            return Ok(None);
+        }
+        // P-22.2.1 Table 2.2 / Daylight 3.4.2--3: pyridyl N contributes
+        // one electron; pyrrolic NH and divalent chalcogens contribute a pair.
+        // H counts remain attributes: no proton transfer or inferred H repair.
+        let contribution = match (atom.atomic_number, atom.implicit_hydrogens) {
+            (6, 1) | (7, 0) => 1,
+            (7, 1) | (8 | 16 | 34 | 52, 0) => 2,
+            _ => return Ok(None),
+        };
+        if kekule && incident.iter().filter(|b| b.kind == BondKind::Double).count()
+            != usize::from(contribution == 1)
+        {
+            return Ok(None);
+        }
+        electrons += contribution;
+    }
+    // Daylight SMILES 3.4.2: only a complete 4n+2 system receives this
+    // certificate; saturated/sp3 or antiaromatic cycles are not collapsed.
+    if electrons < 2 || electrons % 4 != 2 {
+        return Ok(None);
+    }
+    let mut reference = graph.clone();
+    for bond in &mut reference.bonds {
+        bond.kind = BondKind::Aromatic;
+    }
+    Ok(Some(reference))
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FunctionalOccurrence {
+    /// Local neutral N(H)0..1 with single bonds to carbon; not a naming role.
+    /// Carbonyl overlap and cyclic reconnection remain consumer decisions.
+    SubstitutedAmino {
+        nitrogen: String,
+        attached_atoms: Vec<String>,
+    },
+    /// Local NH2 connectivity, including overlaps such as amide nitrogen.
+    /// Language-specific role assignment must account for the complete graph.
+    Amino {
+        attached_atom: String,
+        nitrogen: String,
+    },
+    Hydroxy {
+        carbon: String,
+        oxygen: String,
+    },
+    Carbonyl {
+        carbon: String,
+        oxygen: String,
+    },
+    Carboxyl {
+        carbon: String,
+        oxo: String,
+        hydroxy: String,
+    },
+    Ester {
+        carbon: String,
+        oxo: String,
+        oxygen: String,
+        organyl: String,
+    },
+    Halogen {
+        carbon: String,
+        atom: String,
+        atomic_number: u8,
+    },
+    /// Local neutral covalent C-X(=Ch)1..3 topology, Ch = O/S/Se/Te.
+    /// The occurrence preserves atoms; it is not a complete-molecule class.
+    HalogenChalcogen {
+        carbon: String,
+        halogen: String,
+        ligands: Vec<String>,
+    },
+}
+
+/// Detects local C/N/O/halogen connectivity, including overlapping acid and hydroxy facts.
+/// A consumer must still check valence, account for the whole graph and assign naming roles.
+pub fn functional_occurrences(
+    graph: &ChemicalGraphV1,
+) -> Result<Vec<FunctionalOccurrence>, String> {
+    graph.validate()?;
+    let mut facts = Vec::new();
+    let neighbors = |id: &str| {
+        graph
+            .bonds
+            .iter()
+            .filter_map(|b| {
+                let other = if b.atoms[0] == id {
+                    &b.atoms[1]
+                } else if b.atoms[1] == id {
+                    &b.atoms[0]
+                } else {
+                    return None;
+                };
+                Some((graph.atoms.iter().find(|a| &a.id == other).unwrap(), b.kind))
+            })
+            .collect::<Vec<_>>()
+    };
+    for carbon in graph.atoms.iter().filter(|a| a.atomic_number == 6) {
+        let adjacent = neighbors(&carbon.id);
+        for &(atom, kind) in &adjacent {
+            if atom.atomic_number == 8
+                && kind == BondKind::Single
+                && atom.implicit_hydrogens == 1
+                && neighbors(&atom.id).len() == 1
+            {
+                facts.push(FunctionalOccurrence::Hydroxy {
+                    carbon: carbon.id.clone(),
+                    oxygen: atom.id.clone(),
+                });
+            }
+            if matches!(atom.atomic_number, 9 | 17 | 35 | 53) && kind == BondKind::Single {
+                let attached = neighbors(&atom.id);
+                let ligands = attached
+                    .iter()
+                    .filter(|(a, _)| a.id != carbon.id)
+                    .collect::<Vec<_>>();
+                // Neutral terminal chalcogens have bonding number two in this
+                // representation. Language-specific consumers assign prefixes.
+                if (1..=3).contains(&ligands.len())
+                    && atom.implicit_hydrogens == 0
+                    && atom.formal_charge == 0
+                    && atom.radical == crate::graph::RadicalState::None
+                    && ligands.iter().all(|(a, bond)| {
+                        matches!(a.atomic_number, 8 | 16 | 34 | 52)
+                            && *bond == BondKind::Double
+                            && neighbors(&a.id).len() == 1
+                            && a.implicit_hydrogens == 0
+                            && a.formal_charge == 0
+                            && a.radical == crate::graph::RadicalState::None
+                    })
+                {
+                    facts.push(FunctionalOccurrence::HalogenChalcogen {
+                        carbon: carbon.id.clone(),
+                        halogen: atom.id.clone(),
+                        ligands: ligands.iter().map(|(a, _)| a.id.clone()).collect(),
+                    });
+                }
+                if attached.len() != 1 {
+                    continue;
+                }
+                facts.push(FunctionalOccurrence::Halogen {
+                    carbon: carbon.id.clone(),
+                    atom: atom.id.clone(),
+                    atomic_number: atom.atomic_number,
+                });
+            }
+            if atom.atomic_number != 8 || kind != BondKind::Double {
+                continue;
+            }
+            facts.push(FunctionalOccurrence::Carbonyl {
+                carbon: carbon.id.clone(),
+                oxygen: atom.id.clone(),
+            });
+            for &(single_o, single) in &adjacent {
+                if single_o.atomic_number != 8 || single != BondKind::Single {
+                    continue;
+                }
+                let others = neighbors(&single_o.id);
+                if single_o.implicit_hydrogens == 1 && others.len() == 1 {
+                    facts.push(FunctionalOccurrence::Carboxyl {
+                        carbon: carbon.id.clone(),
+                        oxo: atom.id.clone(),
+                        hydroxy: single_o.id.clone(),
+                    });
+                } else if single_o.implicit_hydrogens == 0 && others.len() == 2 {
+                    if let Some((organyl, BondKind::Single)) =
+                        others.iter().find(|(a, _)| a.id != carbon.id)
+                    {
+                        if organyl.atomic_number == 6 {
+                            facts.push(FunctionalOccurrence::Ester {
+                                carbon: carbon.id.clone(),
+                                oxo: atom.id.clone(),
+                                oxygen: single_o.id.clone(),
+                                organyl: organyl.id.clone(),
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // Local standard-valence NH2 topology; not a whole-molecule amine label.
+    // A carbonyl-bound NH2 can also belong to an amide occurrence.
+    for nitrogen in graph.atoms.iter().filter(|a| a.atomic_number == 7) {
+        let adjacent = neighbors(&nitrogen.id);
+        if nitrogen.formal_charge == 0
+            && nitrogen.radical == crate::graph::RadicalState::None
+            && nitrogen.implicit_hydrogens < 2
+            && adjacent.len() + usize::from(nitrogen.implicit_hydrogens) == 3
+            && adjacent
+                .iter()
+                .all(|(a, k)| a.atomic_number == 6 && *k == BondKind::Single)
+        {
+            facts.push(FunctionalOccurrence::SubstitutedAmino {
+                nitrogen: nitrogen.id.clone(),
+                attached_atoms: adjacent.iter().map(|(a, _)| a.id.clone()).collect(),
+            });
+        }
+        if nitrogen.formal_charge == 0
+            && nitrogen.radical == crate::graph::RadicalState::None
+            && nitrogen.implicit_hydrogens == 2
+            && adjacent.len() == 1
+            && adjacent[0].1 == BondKind::Single
+            && adjacent[0].0.atomic_number != 1
+        {
+            facts.push(FunctionalOccurrence::Amino {
+                attached_atom: adjacent[0].0.id.clone(),
+                nitrogen: nitrogen.id.clone(),
+            });
+        }
+    }
+    Ok(facts)
+}

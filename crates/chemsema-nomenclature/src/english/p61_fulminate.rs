@@ -74,7 +74,14 @@ pub fn parse_p61_10_fulminate(name: &str) -> Result<P6110FulminateParseResult, N
 fn formonitrile_oxide_graph() -> ChemicalGraphV1 {
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
-        atoms: vec![atom("c1", 6, 1), atom("n1", 7, 0), atom("o1", 8, 0)],
+        // P-61.10 names HCNO as formonitrile oxide; the later, more
+        // structure-specific P-66.5.4.1 nitrile-oxide rule supplies the
+        // charge-separated C#[N+][O-] graph used by the shared public API.
+        atoms: vec![
+            atom("c1", 6, 1),
+            charged_atom("n1", 7, 1, 0),
+            charged_atom("o1", 8, -1, 0),
+        ],
         bonds: vec![
             bond("b_c_n", "c1", "n1", BondKind::Triple),
             bond("b_n_o", "n1", "o1", BondKind::Single),
@@ -108,11 +115,15 @@ fn n_hydroxy_lambda2_methanamine_graph() -> ChemicalGraphV1 {
 }
 
 fn atom(id: &str, atomic_number: u8, implicit_hydrogens: u8) -> AtomV1 {
+    charged_atom(id, atomic_number, 0, implicit_hydrogens)
+}
+
+fn charged_atom(id: &str, atomic_number: u8, formal_charge: i16, implicit_hydrogens: u8) -> AtomV1 {
     AtomV1 {
         id: id.into(),
         atomic_number,
         isotope: None,
-        formal_charge: 0,
+        formal_charge,
         radical: RadicalState::None,
         implicit_hydrogens,
     }

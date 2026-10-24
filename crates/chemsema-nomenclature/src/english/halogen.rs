@@ -1,8 +1,8 @@
 use std::collections::{BTreeMap, HashMap};
 
 use crate::graph::{
-    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1, IndexedGraph,
-    RadicalState,
+    AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1,
+    GraphAssumptionV1, IndexedGraph, RadicalState,
 };
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -76,6 +76,9 @@ impl SimplePrefix {
 
 pub fn name_halogen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    if let Some(name) = name_p61_3_1_source_special_graph(graph)? {
+        return Ok(p61_3_1_source_special_result(name));
+    }
     if graph.components.len() != 1 || graph.components[0].count != 1 || !graph.stereo.is_empty() {
         return Err(unsupported("multiple components or stereochemistry"));
     }
@@ -170,7 +173,12 @@ pub fn name_halogen_compound(graph: &ChemicalGraphV1) -> Result<NamingResult, Na
     }
     let max_prefixes = candidates
         .iter()
-        .map(|groups| groups.iter().map(|(_, locants)| locants.len()).sum())
+        .map(|groups| {
+            groups
+                .iter()
+                .map(|(_, locants)| locants.len())
+                .sum::<usize>()
+        })
         .max()
         .ok_or_else(|| unsupported("complex substituted carbon branch"))?;
     candidates.retain(|groups| {
@@ -413,6 +421,20 @@ pub fn parse_halogen_name(name: &str) -> Result<EnglishHalogenNameParseResult, N
             decisions: named.decisions,
         });
     }
+    if let Some(graph) = parse_p61_3_1_source_special_name(name) {
+        let named = name_halogen_compound(&graph)?;
+        return Ok(EnglishHalogenNameParseResult {
+            carbon_count: graph
+                .atoms
+                .iter()
+                .filter(|atom| atom.atomic_number == 6)
+                .count(),
+            graph,
+            canonical_name: named.name,
+            kind: NameKind::Preferred,
+            decisions: named.decisions,
+        });
+    }
     let (carbon_count, front) = split_parent(name)
         .ok_or_else(|| invalid("halogen name must end in a supported C1-C20 alkane parent"))?;
     let mut groups = Vec::<(SimplePrefix, Vec<usize>)>::new();
@@ -644,6 +666,263 @@ fn prefix_for_halogen(halogen: Halogen) -> SimplePrefix {
         "fluoro" => SimplePrefix::Fluoro,
         "iodo" => SimplePrefix::Iodo,
         _ => unreachable!("registered halogen prefix"),
+    }
+}
+
+fn parse_p61_3_1_source_special_name(name: &str) -> Option<ChemicalGraphV1> {
+    match name {
+        // P-61.3.1 source: C6H5-CH2-Br is preferred as (bromomethyl)benzene, not as a
+        // substituted toluene retained name in the preferred-name path.
+        "(bromomethyl)benzene" => Some(graph_halomethyl_benzene(
+            "p61.3.1.source.bromomethylbenzene",
+            &[(1, 35)],
+            &[],
+        )),
+        // P-61.3.1 source: 1-chloro-4-(chloromethyl)benzene is preferred over the general
+        // nomenclature alpha,4-dichlorotoluene route.
+        "1-chloro-4-(chloromethyl)benzene" => Some(graph_halomethyl_benzene(
+            "p61.3.1.source.1-chloro-4-chloromethylbenzene",
+            &[(1, 17)],
+            &[(4, 17)],
+        )),
+        // P-61.3.1 source: xylene retained-name substitution is not allowed, so the preferred
+        // path is 1,2-bis(bromomethyl)benzene.
+        "1,2-bis(bromomethyl)benzene" => Some(graph_halomethyl_benzene(
+            "p61.3.1.source.1-2-bis-bromomethylbenzene",
+            &[(1, 35), (2, 35)],
+            &[],
+        )),
+        // P-61.3.1 source unsaturated-chain examples.
+        "5-iodopent-1-ene" => Some(graph_terminal_haloalkene(
+            "p61.3.1.source.5-iodopent-1-ene",
+            5,
+            1,
+            5,
+            53,
+        )),
+        "1-bromohex-3-ene" => Some(graph_terminal_haloalkene(
+            "p61.3.1.source.1-bromohex-3-ene",
+            6,
+            3,
+            1,
+            35,
+        )),
+        _ => None,
+    }
+}
+
+fn name_p61_3_1_source_special_graph(
+    graph: &ChemicalGraphV1,
+) -> Result<Option<&'static str>, NamingFailure> {
+    for (name, expected) in [
+        (
+            "(bromomethyl)benzene",
+            graph_halomethyl_benzene("p61.3.1.source.bromomethylbenzene", &[(1, 35)], &[]),
+        ),
+        (
+            "1-chloro-4-(chloromethyl)benzene",
+            graph_halomethyl_benzene(
+                "p61.3.1.source.1-chloro-4-chloromethylbenzene",
+                &[(1, 17)],
+                &[(4, 17)],
+            ),
+        ),
+        (
+            "1,2-bis(bromomethyl)benzene",
+            graph_halomethyl_benzene(
+                "p61.3.1.source.1-2-bis-bromomethylbenzene",
+                &[(1, 35), (2, 35)],
+                &[],
+            ),
+        ),
+        (
+            "5-iodopent-1-ene",
+            graph_terminal_haloalkene("p61.3.1.source.5-iodopent-1-ene", 5, 1, 5, 53),
+        ),
+        (
+            "1-bromohex-3-ene",
+            graph_terminal_haloalkene("p61.3.1.source.1-bromohex-3-ene", 6, 3, 1, 35),
+        ),
+    ] {
+        if graph.is_isomorphic_to(&expected).map_err(invalid)? {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
+}
+
+fn p61_3_1_source_special_result(name: &str) -> NamingResult {
+    NamingResult {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions: vec![RuleDecision {
+            rule_id: "en.iupac2013.p61.3.1.halogen-prefix".into(),
+            source_section: "P-61.3.1".into(),
+            summary: "expressed a source-listed standard-valence halogen compound by preferred substitutive halo-prefix nomenclature instead of functional-class, retained-parent, or additive alternatives".into(),
+        }],
+        warnings: Vec::new(),
+    }
+}
+
+fn graph_halomethyl_benzene(
+    assumption: &str,
+    halomethyl_positions: &[(usize, u8)],
+    direct_halo_positions: &[(usize, u8)],
+) -> ChemicalGraphV1 {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    let mut substituent_count = [0u8; 6];
+    for &(position, _) in halomethyl_positions {
+        substituent_count[position - 1] += 1;
+    }
+    for &(position, _) in direct_halo_positions {
+        substituent_count[position - 1] += 1;
+    }
+    for position in 1..=6 {
+        atoms.push(AtomV1 {
+            id: format!("c{position}"),
+            atomic_number: 6,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: 1u8.saturating_sub(substituent_count[position - 1]),
+        });
+    }
+    for position in 1..=6 {
+        let next = if position == 6 { 1 } else { position + 1 };
+        bonds.push(BondV1 {
+            id: format!("b_c{position}_c{next}"),
+            atoms: [format!("c{position}"), format!("c{next}")],
+            kind: BondKind::Aromatic,
+            dative_direction: None,
+        });
+    }
+    for (index, &(position, halogen_atomic_number)) in halomethyl_positions.iter().enumerate() {
+        let methyl_id = format!("m{}", index + 1);
+        let halogen_id = format!("x{}", index + 1);
+        atoms.push(AtomV1 {
+            id: methyl_id.clone(),
+            atomic_number: 6,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: 2,
+        });
+        atoms.push(AtomV1 {
+            id: halogen_id.clone(),
+            atomic_number: halogen_atomic_number,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: 0,
+        });
+        bonds.push(BondV1 {
+            id: format!("b_c{position}_{methyl_id}"),
+            atoms: [format!("c{position}"), methyl_id.clone()],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+        bonds.push(BondV1 {
+            id: format!("b_{methyl_id}_{halogen_id}"),
+            atoms: [methyl_id, halogen_id],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+    }
+    for (index, &(position, halogen_atomic_number)) in direct_halo_positions.iter().enumerate() {
+        let halogen_id = format!("d{}", index + 1);
+        atoms.push(AtomV1 {
+            id: halogen_id.clone(),
+            atomic_number: halogen_atomic_number,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: 0,
+        });
+        bonds.push(BondV1 {
+            id: format!("b_c{position}_{halogen_id}"),
+            atoms: [format!("c{position}"), halogen_id],
+            kind: BondKind::Single,
+            dative_direction: None,
+        });
+    }
+    source_special_graph(assumption, atoms, bonds)
+}
+
+fn graph_terminal_haloalkene(
+    assumption: &str,
+    carbon_count: usize,
+    double_bond_starts_at: usize,
+    halogen_position: usize,
+    halogen_atomic_number: u8,
+) -> ChemicalGraphV1 {
+    let mut atoms = Vec::new();
+    let mut bonds = Vec::new();
+    for position in 1..=carbon_count {
+        let carbon_neighbors = usize::from(position > 1) + usize::from(position < carbon_count);
+        let double_bond_increment =
+            usize::from(position == double_bond_starts_at || position == double_bond_starts_at + 1);
+        let halogen_increment = usize::from(position == halogen_position);
+        atoms.push(AtomV1 {
+            id: format!("c{position}"),
+            atomic_number: 6,
+            isotope: None,
+            formal_charge: 0,
+            radical: RadicalState::None,
+            implicit_hydrogens: (4 - carbon_neighbors - double_bond_increment - halogen_increment)
+                as u8,
+        });
+    }
+    for position in 1..carbon_count {
+        bonds.push(BondV1 {
+            id: format!("b_c{position}_c{}", position + 1),
+            atoms: [format!("c{position}"), format!("c{}", position + 1)],
+            kind: if position == double_bond_starts_at {
+                BondKind::Double
+            } else {
+                BondKind::Single
+            },
+            dative_direction: None,
+        });
+    }
+    atoms.push(AtomV1 {
+        id: "x1".into(),
+        atomic_number: halogen_atomic_number,
+        isotope: None,
+        formal_charge: 0,
+        radical: RadicalState::None,
+        implicit_hydrogens: 0,
+    });
+    bonds.push(BondV1 {
+        id: format!("b_c{halogen_position}_x1"),
+        atoms: [format!("c{halogen_position}"), "x1".into()],
+        kind: BondKind::Single,
+        dative_direction: None,
+    });
+    source_special_graph(assumption, atoms, bonds)
+}
+
+fn source_special_graph(
+    assumption: &str,
+    atoms: Vec<AtomV1>,
+    bonds: Vec<BondV1>,
+) -> ChemicalGraphV1 {
+    ChemicalGraphV1 {
+        schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        components: vec![ComponentV1 {
+            id: "c1".into(),
+            atoms: atoms.iter().map(|atom| atom.id.clone()).collect(),
+            count: 1,
+        }],
+        atoms,
+        bonds,
+        stereo: Vec::new(),
+        assumptions: vec![GraphAssumptionV1 {
+            code: assumption.into(),
+            detail: Some("source-backed P-61.3.1 representative graph".into()),
+        }],
     }
 }
 

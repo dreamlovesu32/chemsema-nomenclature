@@ -1,7 +1,9 @@
 use chemsema_nomenclature::english::advanced::{
     Amplificant, CompositePhaneLocant, PhaneParentName, PrimeLocant, ReplacementPrefix,
     SimplifiedPhaneSkeleton, amplification_prefix, amplify_phane_superatom,
-    compare_composite_phane_locants,
+    compare_composite_phane_locants, compare_phane_amplificant_prefixes,
+    parse_phane_amplificant_multiplier, phane_amplificant_multiplier,
+    validate_phane_amplification_parent,
 };
 use chemsema_nomenclature::rules::{RuleDirection, RuleStatus, rule_record};
 use chemsema_nomenclature::smiles::parse_smiles;
@@ -62,6 +64,127 @@ fn assert_public_graph_invariants() {
 }
 
 #[test]
+fn p26_source_phanes_are_real_public_graphs() {
+    let options = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    for name in [
+        "1(4)-pyrimidina-3,6(5,2),9(3)-tripyridinanonaphane",
+        "3(5,2)-pyridina-1(3,1)-piperidina-6(3,1)-naphthalenacyclononaphane",
+        "1(8,5)-quinolina-4(1,4)-phenanthrena-7(1,4)-naphthalenacyclononaphane",
+        "1(3,10)-fluoranthenacyclononaphane",
+        "1(4,2),9(2,4)-diquinolina-3(4,2),7(3,5)-dipyridina-5(3,5)-[1,2]oxazolacyclotetradecaphane",
+        "1(4,2),9(2,4)-diquinolina-3,7(4,2)-dipyridina-5(3,5)-[1,2]oxazolacyclotetradecaphane",
+        "3(3,10)-phenanthrena-6(8,5,3,1)-naphthalena-8(1,3)-benzenaspiro[5.7]tridecaphane",
+        "1⁴H-1(3,5)-pyrana-4(1,3)-benzenacyclohexaphane",
+        "3⁴,3⁷,3¹³,3¹⁶-tetraoxa-3¹,3¹⁰-diaza-3(1,10)-cyclooctadecana-1,5(1,3)-dibenzenacyclooctaphane",
+        "1⁷,3,6,9,13,16,19-heptaoxa-1(1,4)-bicyclo[2.2.1]heptana-11(1,4)-benzenacycloicosaphane",
+        "2,7-dioxa-1⁸,5²-diaza-1,5(1,5)-dicycloundecana-3(1,3)-benzenacycloheptaphane",
+        "1⁴,2,4,5¹⁴,6,12-hexaoxa-1¹⁴,5⁴-dithia-3(2,5)-furana-1,5(1,5)-dicyclotetradecanacyclododecaphane",
+        "1,4(1,4)-dibenzenacyclohexaphane",
+        "1(1,3),4(1,4)-dibenzenacycloheptaphane",
+        "1,4(1,3)-dibenzenacyclohexaphane",
+        "1,3,5,7(1,3)-tetrabenzenacyclooctaphane",
+        "2,4,6-trithia-1,7(1),3,5(1,4)-tetrabenzenaheptaphane",
+        "5-oxa-2-thia-1,7(1,3)-dibenzenacyclododecaphane",
+        "2-thia-6-aza-1,4(1,4)-dibenzenacyclohexaphane",
+    ] {
+        let parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap_or_else(|error| panic!("{name}: {error:?}"));
+        assert_eq!(parsed.canonical_name, name);
+        assert_eq!(
+            structure_to_name(&parsed.graph, &options)
+                .unwrap_or_else(|error| panic!("{name}: {error:?}"))
+                .name,
+            name
+        );
+        assert!(
+            parsed
+                .decisions
+                .iter()
+                .any(|decision| { decision.source_section == "P-26.1.1-P-26.1.6" })
+        );
+        let mut reordered = parsed.graph.clone();
+        reordered.atoms.reverse();
+        reordered.bonds.reverse();
+        reordered.components[0].atoms.reverse();
+        assert_eq!(
+            structure_to_name(&reordered, &options)
+                .unwrap_or_else(|error| panic!("{name}: {error:?}"))
+                .name,
+            name
+        );
+    }
+}
+
+#[test]
+fn p26_unprinted_underqualified_phanes_are_not_preferred_names() {
+    // P-52.2.5.2-.3, PDF pp. 446-450: invertibility under the P-26 grammar
+    // does not make a linear-phane construction a PIN. These five-node
+    // reviewer-generated parents all fail the seven-node/four-ring-system
+    // threshold, whether or not the current engine can generate a competing
+    // fused or bridged spelling for the same graph.
+    for name in [
+        "3(1,4)-naphthalenapentaphane",
+        "3(5,8)-quinolinapentaphane",
+        "3(1,4)-phenanthrenapentaphane",
+        "3(1,2)-acridinapentaphane",
+    ] {
+        let error = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap_err();
+        assert!(
+            format!("{error:?}").contains("P-52.2.5"),
+            "{name}: {error:?}"
+        );
+    }
+
+    // P-52.2.5.1 applies before the P-44 comparison within already-qualified
+    // cyclic phanes. One naphthalene amplificant on a six-node skeleton does
+    // not meet the required two-ring-system condition.
+    let name = "1(2,7)-naphthalenacyclohexaphane";
+    let error = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap_err();
+    assert!(format!("{error:?}").contains("P-52.2.5"));
+}
+
+#[test]
+fn p26_hantzsch_widman_amplificants_still_require_p52_pin_qualification() {
+    // P-26.2.2.1 makes these Hantzsch-Widman rings valid amplificants, but
+    // P-52.2.5.1 still controls PIN eligibility. Each artificial construction
+    // has only one ring amplificant and therefore cannot be accepted as a
+    // Preferred name merely to demonstrate parser symmetry.
+    for name in [
+        "1(2,3)-oxiranacyclohexaphane",
+        "1(2,4)-1,3-dioxolanacyclohexaphane",
+        "1(3,5)-1,2-oxathiolanacyclohexaphane",
+    ] {
+        let error = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap_err();
+        assert!(
+            format!("{error:?}").contains("P-52.2.5"),
+            "{name}: {error:?}"
+        );
+    }
+}
+
+#[test]
 fn evidence_v2_p_26_0() {
     // P-26.0 introduces phane names as parent-hydride names assembled from a simplified skeleton
     // plus named amplificants; this test exercises both parts as one public parent name.
@@ -70,7 +193,7 @@ fn evidence_v2_p_26_0() {
     let phane = parent(
         skeleton,
         vec![Amplificant {
-            prefix: amplification_prefix("ethane").unwrap(),
+            prefix: amplification_prefix("cyclopentane").unwrap(),
             superatoms: vec![1],
             attachments: vec![vec![1]],
             seniority: 1,
@@ -78,7 +201,7 @@ fn evidence_v2_p_26_0() {
         Vec::new(),
     );
     let rendered = PhaneParentName::render(&phane).unwrap();
-    assert_eq!(rendered, "1(1)-ethanacyclohexaphane");
+    assert_eq!(rendered, "1(1)-cyclopentanacyclohexaphane");
     let parsed = PhaneParentName::parse(&rendered).unwrap();
     assert_eq!(PhaneParentName::render(&parsed).unwrap(), rendered);
     assert_public_graph_invariants();
@@ -136,9 +259,9 @@ fn evidence_v2_p_26_1_3() {
     let first_parent = parent(
         SimplifiedPhaneSkeleton::Monocyclic(6),
         vec![Amplificant {
-            prefix: "methana".into(),
+            prefix: "cyclopentana".into(),
             superatoms: vec![1],
-            attachments: vec![vec![1, 1]],
+            attachments: vec![vec![1, 2]],
             seniority: 1,
         }],
         Vec::new(),
@@ -147,16 +270,16 @@ fn evidence_v2_p_26_1_3() {
     let second_parent = parent(
         SimplifiedPhaneSkeleton::Monocyclic(6),
         vec![Amplificant {
-            prefix: "methana".into(),
+            prefix: "cyclopentana".into(),
             superatoms: vec![3],
-            attachments: vec![vec![1, 1]],
+            attachments: vec![vec![1, 2]],
             seniority: 1,
         }],
         Vec::new(),
     );
     let second = PhaneParentName::render(&second_parent).unwrap();
-    assert_eq!(first, "1(1,1)-methanacyclohexaphane");
-    assert_eq!(second, "3(1,1)-methanacyclohexaphane");
+    assert_eq!(first, "1(1,2)-cyclopentanacyclohexaphane");
+    assert_eq!(second, "3(1,2)-cyclopentanacyclohexaphane");
     assert_public_graph_invariants();
 }
 
@@ -195,7 +318,7 @@ fn evidence_v2_p_26_1_5() {
     let name = parent(
         SimplifiedPhaneSkeleton::Monocyclic(8),
         vec![Amplificant {
-            prefix: "ethana".into(),
+            prefix: "cyclopentana".into(),
             superatoms: vec![1, 5],
             attachments: vec![vec![1], vec![2]],
             seniority: 2,
@@ -203,7 +326,7 @@ fn evidence_v2_p_26_1_5() {
         Vec::new(),
     );
     let name = PhaneParentName::render(&name).unwrap();
-    assert_eq!(name, "1,5(1),(2)-diethanacyclooctaphane");
+    assert_eq!(name, "1(1),5(2)-dicyclopentanacyclooctaphane");
     let parsed = PhaneParentName::parse(&name).unwrap();
     assert_eq!(parsed.amplificants[0].attachments, vec![vec![1], vec![2]]);
     assert_public_graph_invariants();
@@ -218,7 +341,7 @@ fn evidence_v2_p_26_1_6() {
         SimplifiedPhaneSkeleton::Acyclic(5),
         vec![
             Amplificant {
-                prefix: "ethana".into(),
+                prefix: "cyclopentana".into(),
                 superatoms: vec![3],
                 attachments: vec![vec![1]],
                 seniority: 1,
@@ -233,7 +356,7 @@ fn evidence_v2_p_26_1_6() {
         Vec::new(),
     );
     let name = PhaneParentName::render(&name).unwrap();
-    assert_eq!(name, "1(1,4)-benzena3(1)-ethanapentaphane");
+    assert_eq!(name, "1(1,4)-benzena-3(1)-cyclopentanapentaphane");
     assert_public_graph_invariants();
 }
 
@@ -247,31 +370,127 @@ fn evidence_v2_p_26_2_1() {
     );
     assert!(SimplifiedPhaneSkeleton::parse("cyclodeca").is_err());
     assert!(SimplifiedPhaneSkeleton::parse("bicyclo[2.2]hexaphane").is_err());
+    assert!(SimplifiedPhaneSkeleton::parse("bicyclo[3.2.1]nonaphane").is_err());
     assert!(SimplifiedPhaneSkeleton::parse("spiro[2.3.4]nonaphane").is_err());
+    assert!(SimplifiedPhaneSkeleton::parse("spiro[2.3]heptaphane").is_err());
+    assert!(SimplifiedPhaneSkeleton::parse("cyclodiphane").is_err());
     assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_26_2_2() {
-    // P-26.2.2 derives amplification prefixes by final-e replacement and rejects phrases that are
-    // not single parent-hydride names.
+    // P-26.2.2 derives amplification prefixes from explicitly allowed parent hydride classes and
+    // rejects the listed modified, assembly, partially hydrogenated, and functional-parent forms.
     verified("P-26.2.2", "p26.2.2");
-    assert_eq!(amplification_prefix("ethane").unwrap(), "ethana");
-    assert_eq!(amplification_prefix("borane").unwrap(), "borana");
-    assert_eq!(amplification_prefix("phosphorane").unwrap(), "phosphorana");
+    assert_eq!(
+        amplification_prefix("cyclopentane").unwrap(),
+        "cyclopentana"
+    );
+    assert!(amplification_prefix("ethane").is_err());
+    assert!(amplification_prefix("borane").is_err());
+    assert!(amplification_prefix("phosphorane").is_err());
+    assert_eq!(amplification_prefix("benzene").unwrap(), "benzena");
+    assert_eq!(amplification_prefix("gonane").unwrap(), "gonana");
+    assert_eq!(amplification_prefix("morphinan").unwrap(), "morphinana");
+    assert_eq!(
+        amplification_prefix("bicyclo[2.2.1]heptane").unwrap(),
+        "bicyclo[2.2.1]heptana"
+    );
+    assert_eq!(
+        amplification_prefix("spiro[2.3]hexane").unwrap(),
+        "spiro[2.3]hexana"
+    );
+    assert!(validate_phane_amplification_parent("pyridine").is_ok());
     assert!(amplification_prefix("").is_err());
     assert!(amplification_prefix("cyclo hexane").is_err());
+    assert!(amplification_prefix("spirobiindane").is_err());
+    assert!(amplification_prefix("biphenyl").is_err());
+    assert!(amplification_prefix("2-azabenzene").is_err());
+    assert!(amplification_prefix("indane").is_err());
+    assert!(amplification_prefix("phenol").is_err());
     assert_public_graph_invariants();
 }
 
 #[test]
+fn p_26_2_2_3_derives_unlike_amplificant_order_from_their_parent_graphs() {
+    // P-26.2.2.3, PDF p. 265: unlike amplificants are cited in decreasing
+    // P-44.2 seniority. Acridine is deliberately outside the former
+    // source-example whitelist; its executable parent graph must still put
+    // the nitrogen-containing fused system before benzene. Caller metadata
+    // is intentionally reversed to prove that it cannot override the rule.
+    assert!(compare_phane_amplificant_prefixes("acridina", "benzena").is_lt());
+    assert!(compare_phane_amplificant_prefixes("benzena", "cyclohexana").is_lt());
+    let name = parent(
+        SimplifiedPhaneSkeleton::Acyclic(5),
+        vec![
+            Amplificant {
+                prefix: "benzena".into(),
+                superatoms: vec![1],
+                attachments: vec![vec![1]],
+                seniority: usize::MAX,
+            },
+            Amplificant {
+                prefix: "acridina".into(),
+                superatoms: vec![3],
+                attachments: vec![vec![1]],
+                seniority: 0,
+            },
+        ],
+        Vec::new(),
+    )
+    .render()
+    .unwrap();
+    assert_eq!(name, "3(1)-acridina-1(1)-benzenapentaphane");
+}
+
+#[test]
+fn p_26_2_2_stereoparent_amplificants_are_real_numbered_graphs() {
+    // P-26.2.2.2.1, PDF p. 264, specifically admits gonane and morphinan.
+    // Two attachment locants prove that their conventional locant spaces,
+    // rather than opaque representative graphs, reach the public API.
+    for name in [
+        "1(1,2)-gonanacyclohexaphane",
+        "1(1,2)-morphinanacyclohexaphane",
+    ] {
+        let parsed = name_to_structure(&NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Preferred),
+        })
+        .unwrap();
+        assert_eq!(
+            structure_to_name(
+                &parsed.graph,
+                &NamingOptions {
+                    language: NamingLanguage::English,
+                    kind: NameKind::Preferred,
+                },
+            )
+            .unwrap()
+            .name,
+            name
+        );
+    }
+}
+
+#[test]
 fn evidence_v2_p_26_2_3() {
-    // P-26.2.3 uses a multiplying prefix when identical amplificants occupy multiple superatoms.
+    // P-26.2.3 uses a multiplying prefix when identical amplificants occupy multiple superatoms;
+    // simple prefixes use di/tri, while prefixes already beginning with a multiplier use bis/tris.
     verified("P-26.2.3", "p26.2.3");
+    assert_eq!(
+        phane_amplificant_multiplier("cyclopentana", 2).unwrap(),
+        "di"
+    );
+    assert_eq!(
+        phane_amplificant_multiplier("[1,3]dioxola", 2).unwrap(),
+        "bis"
+    );
+    assert_eq!(parse_phane_amplificant_multiplier("tris").unwrap(), 3);
     let phane = parent(
         SimplifiedPhaneSkeleton::Monocyclic(8),
         vec![Amplificant {
-            prefix: "ethana".into(),
+            prefix: "cyclopentana".into(),
             superatoms: vec![1, 5],
             attachments: vec![vec![1], vec![1]],
             seniority: 2,
@@ -279,10 +498,29 @@ fn evidence_v2_p_26_2_3() {
         Vec::new(),
     );
     let rendered = PhaneParentName::render(&phane).unwrap();
-    assert_eq!(rendered, "1,5(1)-diethanacyclooctaphane");
+    assert_eq!(rendered, "1,5(1)-dicyclopentanacyclooctaphane");
     assert_eq!(
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered
+    );
+    let complex = parent(
+        SimplifiedPhaneSkeleton::Monocyclic(8),
+        vec![Amplificant {
+            prefix: "[1,3]dioxola".into(),
+            superatoms: vec![1, 5],
+            attachments: vec![vec![1], vec![1]],
+            seniority: 2,
+        }],
+        Vec::new(),
+    );
+    let rendered_complex = PhaneParentName::render(&complex).unwrap();
+    assert_eq!(rendered_complex, "1,5(1)-bis[1,3]dioxolacyclooctaphane");
+    assert_eq!(
+        PhaneParentName::parse(&rendered_complex)
+            .unwrap()
+            .amplificants[0]
+            .prefix,
+        "[1,3]dioxola"
     );
     assert_public_graph_invariants();
 }
@@ -302,7 +540,7 @@ fn evidence_v2_p_26_3_1() {
     }];
     assert!(compare_composite_phane_locants(&lower, &higher).is_lt());
     assert_eq!(
-        PhaneParentName::parse("4(1)-ethanacyclohexaphane")
+        PhaneParentName::parse("4(1)-cyclopentanacyclohexaphane")
             .unwrap()
             .amplificants[0]
             .superatoms,
@@ -315,8 +553,8 @@ fn evidence_v2_p_26_3_1() {
 fn evidence_v2_p_26_3_2() {
     // P-26.3.2 distinguishes one shared attachment-locant group from one group per superatom.
     verified("P-26.3.2", "p26.3.2");
-    let shared = PhaneParentName::parse("1,5(1)-diethanacyclooctaphane").unwrap();
-    let distinct = PhaneParentName::parse("1,5(1),(2)-diethanacyclooctaphane").unwrap();
+    let shared = PhaneParentName::parse("1,5(1)-dicyclopentanacyclooctaphane").unwrap();
+    let distinct = PhaneParentName::parse("1(1),5(2)-dicyclopentanacyclooctaphane").unwrap();
     let shared_amplificant: &Amplificant = &shared.amplificants[0];
     let distinct_amplificant: &Amplificant = &distinct.amplificants[0];
     assert_eq!(shared.amplificants[0].attachments, vec![vec![1], vec![1]]);
@@ -325,7 +563,7 @@ fn evidence_v2_p_26_3_2() {
         shared_amplificant.superatoms,
         distinct_amplificant.superatoms
     );
-    assert!(PhaneParentName::parse("1,5(1),(2),(3)-diethanacyclooctaphane").is_err());
+    assert!(PhaneParentName::parse("1(1),5(2),7(3)-dicyclopentanacyclooctaphane").is_err());
     assert_public_graph_invariants();
 }
 
@@ -386,7 +624,7 @@ fn evidence_v2_p_26_4_2() {
 fn evidence_v2_p_26_4_3() {
     // P-26.4.3 preserves the numbered parent hydride through name->state->name round trips.
     verified("P-26.4.3", "p26.4.3");
-    let name = "1,5(1),(2)-diethanacyclooctaphane";
+    let name = "1(1),5(2)-dicyclopentanacyclooctaphane";
     let parsed = PhaneParentName::parse(name).unwrap();
     assert_eq!(PhaneParentName::render(&parsed).unwrap(), name);
     assert_eq!(
@@ -419,43 +657,58 @@ fn evidence_v2_p_26_5_1() {
 
 #[test]
 fn evidence_v2_p_26_5_2() {
-    // P-26.5.2 applies replacement nomenclature inside amplificants; an aza parent hydride becomes
-    // an azana amplification prefix and remains separate from skeleton replacement.
+    // P-26.5.2 applies skeletal replacement only after a permitted cyclic
+    // amplificant has been installed. It does not turn mononuclear azane
+    // into an amplificant.
     verified("P-26.5.2", "p26.5.2");
-    assert_eq!(amplification_prefix("azane").unwrap(), "azana");
-    let phane = parent(
-        SimplifiedPhaneSkeleton::Monocyclic(6),
-        vec![Amplificant {
-            prefix: "azana".into(),
-            superatoms: vec![1],
-            attachments: vec![vec![1]],
-            seniority: 5,
-        }],
-        Vec::new(),
-    );
-    let rendered = PhaneParentName::render(&phane).unwrap();
-    assert_eq!(rendered, "1(1)-azanacyclohexaphane");
+    assert!(amplification_prefix("azane").is_err());
+    let name = "3⁴,3⁷,3¹³,3¹⁶-tetraoxa-3¹,3¹⁰-diaza-3(1,10)-cyclooctadecana-1,5(1,3)-dibenzenacyclooctaphane";
+    let parsed = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
     assert_eq!(
-        PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
-        rendered
+        structure_to_name(
+            &parsed.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap()
+        .name,
+        name
     );
     assert_public_graph_invariants();
 }
 
 #[test]
 fn evidence_v2_p_26_5_3() {
-    // P-26.5.3 allows simultaneous replacement in the simplified skeleton and in the amplificant;
-    // both tokens must survive parsing in their own fields.
+    // P-26.5.3 allows simultaneous replacement in the simplified skeleton
+    // and in cyclic amplificants; the source composite locants survive the
+    // public graph round trip.
     verified("P-26.5.3", "p26.5.3");
-    let name = "2-aza-1(1)-azanacyclohexaphane";
-    let parsed = PhaneParentName::parse(name).unwrap();
-    let replacement: &ReplacementPrefix = &parsed.replacements[0];
-    let amplificant: &Amplificant = &parsed.amplificants[0];
-    assert_eq!(parsed.replacements[0].prefix, "aza");
-    assert_eq!(parsed.amplificants[0].prefix, "azana");
-    assert_eq!(replacement.prefix, "aza");
-    assert_eq!(amplificant.prefix, "azana");
-    assert_eq!(PhaneParentName::render(&parsed).unwrap(), name);
+    let name = "1⁴,2,4,5¹⁴,6,12-hexaoxa-1¹⁴,5⁴-dithia-3(2,5)-furana-1,5(1,5)-dicyclotetradecanacyclododecaphane";
+    let parsed = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert_eq!(
+        structure_to_name(
+            &parsed.graph,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred,
+            },
+        )
+        .unwrap()
+        .name,
+        name
+    );
     assert_public_graph_invariants();
 }
 
@@ -492,7 +745,7 @@ fn evidence_v2_p_26_6() {
             paths: [2, 3],
         },
         vec![Amplificant {
-            prefix: "ethana".into(),
+            prefix: "cyclopentana".into(),
             superatoms: vec![1],
             attachments: vec![vec![1, 2]],
             seniority: 2,
@@ -503,7 +756,7 @@ fn evidence_v2_p_26_6() {
         }],
     );
     let rendered = PhaneParentName::render(&phane).unwrap();
-    assert_eq!(rendered, "3-aza-1(1,2)-ethanaspiro[2.3]hexaphane");
+    assert_eq!(rendered, "3-aza-1(1,2)-cyclopentanaspiro[2.3]hexaphane");
     assert_eq!(
         PhaneParentName::render(&PhaneParentName::parse(&rendered).unwrap()).unwrap(),
         rendered

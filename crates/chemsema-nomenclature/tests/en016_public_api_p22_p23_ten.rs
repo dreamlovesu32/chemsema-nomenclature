@@ -338,9 +338,11 @@ fn evidence_v2_p_23_5_1() {
         "P-23.5.1",
         von_graph(&descriptor, &atoms),
         "bicyclo[3.3.1]tetrasiloxane",
-        NameKind::Systematic,
+        // P-52.1.6.2 promotes the P-23.5.1 alternating-family construction to the
+        // preselected name for an all-hetero graph.
+        NameKind::Preferred,
     );
-    assert_name_rejected("bicyclo[3.3.1]siloxane", NameKind::Systematic);
+    assert_name_rejected("bicyclo[3.3.1]siloxane", NameKind::Preferred);
 }
 
 #[test]
@@ -364,13 +366,15 @@ fn evidence_v2_p_23_5_2() {
         .alternative_name
         .unwrap();
     assert!(expected.starts_with("1Si-") || expected.starts_with("1N-"));
-    assert_public_roundtrip("P-23.5.2", graph, &expected, NameKind::Systematic);
+    // P-52.1.6.2 supplies the cross-chapter name status: the bridgehead-qualified
+    // alternating-family form is preselected, not merely a general alternative.
+    assert_public_roundtrip("P-23.5.2", graph, &expected, NameKind::Preferred);
     assert_name_rejected(
         expected
             .strip_prefix("1Si-")
             .or_else(|| expected.strip_prefix("1N-"))
             .unwrap_or(&expected),
-        NameKind::Systematic,
+        NameKind::Preferred,
     );
 }
 
@@ -390,9 +394,9 @@ fn evidence_v2_p_23_6_1() {
     atoms[2] = atom(Element::S, 4);
     let graph = von_graph(&descriptor, &atoms);
     let expected = name_von_baeyer_parent(&graph).unwrap().preferred_name;
-    assert!(expected.contains('位') || expected.contains('λ'));
+    assert!(expected.contains("3λ4-"));
     assert_public_roundtrip("P-23.6.1", graph, &expected, NameKind::Preferred);
-    assert_name_rejected("3位2-thiabicyclo[3.2.1]octane", NameKind::Preferred);
+    assert_name_rejected("3λ2-thiabicyclo[3.2.1]octane", NameKind::Preferred);
 }
 
 #[test]

@@ -28,7 +28,7 @@ fn evidence_v2_p_54_4_2() {
     verified("en.iupac2013.p-54.4.2", "P-54.4.2");
     assert_eq!(
         classify_preferred_rule_topic("P-54.4.2").unwrap(),
-        PreferredRuleTopic::RetainedFunctionalParent
+        PreferredRuleTopic::HydrogenationMethodSelection
     );
     assert_eq!(
         retained_functional_parent_class("benzoic acid").unwrap(),
@@ -41,7 +41,7 @@ fn evidence_v2_p_54_4_3() {
     verified("en.iupac2013.p-54.4.3", "P-54.4.3");
     assert_eq!(
         classify_preferred_rule_topic("P-54.4.3").unwrap(),
-        PreferredRuleTopic::RetainedFunctionalParent
+        PreferredRuleTopic::HydrogenationMethodSelection
     );
     assert!(classify_preferred_rule_topic("").is_err());
 }
@@ -51,7 +51,7 @@ fn evidence_v2_p_54_4_4() {
     verified("en.iupac2013.p-54.4.4", "P-54.4.4");
     assert_eq!(
         classify_preferred_rule_topic("P-54.4.4").unwrap(),
-        PreferredRuleTopic::RetainedFunctionalParent
+        PreferredRuleTopic::HydrogenationMethodSelection
     );
     assert!(classify_preferred_rule_topic("").is_err());
 }
@@ -61,7 +61,7 @@ fn evidence_v2_p_55() {
     verified("en.iupac2013.p-55", "P-55");
     assert_eq!(
         classify_preferred_rule_topic("P-55").unwrap(),
-        PreferredRuleTopic::ReplacementOrModification
+        PreferredRuleTopic::RetainedFunctionalParent
     );
     let mut value = profile();
     value.replacement = true;
@@ -76,7 +76,7 @@ fn evidence_v2_p_56_1() {
     verified("en.iupac2013.p-56.1", "P-56.1");
     assert_eq!(
         classify_preferred_rule_topic("P-56.1").unwrap(),
-        PreferredRuleTopic::ReplacementOrModification
+        PreferredRuleTopic::SuffixPrincipalName
     );
     assert!(classify_preferred_rule_topic("").is_err());
 }
@@ -86,7 +86,7 @@ fn evidence_v2_p_56_2() {
     verified("en.iupac2013.p-56.2", "P-56.2");
     assert_eq!(
         classify_preferred_rule_topic("P-56.2").unwrap(),
-        PreferredRuleTopic::ReplacementOrModification
+        PreferredRuleTopic::SuffixPrincipalName
     );
     assert!(classify_preferred_rule_topic("").is_err());
 }
@@ -96,7 +96,7 @@ fn evidence_v2_p_56_3() {
     verified("en.iupac2013.p-56.3", "P-56.3");
     assert_eq!(
         classify_preferred_rule_topic("P-56.3").unwrap(),
-        PreferredRuleTopic::ReplacementOrModification
+        PreferredRuleTopic::SuffixPrincipalName
     );
     assert!(classify_preferred_rule_topic("").is_err());
 }
@@ -106,7 +106,7 @@ fn evidence_v2_p_56_4() {
     verified("en.iupac2013.p-56.4", "P-56.4");
     assert_eq!(
         classify_preferred_rule_topic("P-56.4").unwrap(),
-        PreferredRuleTopic::ReplacementOrModification
+        PreferredRuleTopic::SuffixPrincipalName
     );
     assert!(classify_preferred_rule_topic("").is_err());
 }

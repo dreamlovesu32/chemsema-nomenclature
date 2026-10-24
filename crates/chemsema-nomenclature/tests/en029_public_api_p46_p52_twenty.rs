@@ -72,12 +72,8 @@ fn evidence_v2_p_46_3_2() {
 fn evidence_v2_p_50() {
     verified("en.iupac2013.p-50", "P-50");
     assert_eq!(
-        select_principal_group(&[
-            CharacteristicGroup::Alcohol,
-            CharacteristicGroup::CarboxylicAcid
-        ])
-        .unwrap(),
-        CharacteristicGroup::CarboxylicAcid
+        classify_preferred_rule_topic("P-50").unwrap(),
+        PreferredRuleTopic::PreferredNameMethodSelection
     );
 }
 
@@ -86,7 +82,7 @@ fn evidence_v2_p_51_0() {
     verified("en.iupac2013.p-51.0", "P-51.0");
     assert_eq!(
         classify_preferred_rule_topic("P-51.0").unwrap(),
-        PreferredRuleTopic::CharacteristicGroupSeniority
+        PreferredRuleTopic::PreferredNameMethodSelection
     );
 }
 
@@ -227,7 +223,7 @@ fn evidence_v2_p_52_1_1() {
     verified("en.iupac2013.p-52.1.1", "P-52.1.1");
     assert_eq!(
         classify_preferred_rule_topic("P-52.1.1").unwrap(),
-        PreferredRuleTopic::SuffixPrincipalName
+        PreferredRuleTopic::ParentHydrideNameSelection
     );
 }
 

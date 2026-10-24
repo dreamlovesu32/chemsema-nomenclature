@@ -11,6 +11,8 @@ pub struct P616HeteroneParseResult {
     pub decisions: Vec<RuleDecision>,
 }
 
+// P-61.6: source-cache review confirmed the lambda descriptor in λ5-phosphanedione despite
+// mojibake in the extracted text.
 const PHENYL_LAMBDA5_PHOSPHANEDIONE: &str = "phenyl-λ5-phosphanedione";
 const ISOBUTYLAMINO_ARSANONE: &str = "[(2-methylpropyl)amino]arsanone";
 const OXOPHOSPHANYL_PROPANOIC_ACID: &str = "3-(oxophosphanyl)propanoic acid";
@@ -82,6 +84,8 @@ pub fn parse_p61_6_heterone(name: &str) -> Result<P616HeteroneParseResult, Namin
 }
 
 fn phenyl_lambda5_phosphanedione_graph() -> ChemicalGraphV1 {
+    // P-61.6 source: phenyl-λ5-phosphanedione is the preferred heterone name; the source
+    // explicitly rejects obsolete phosphobenzene/phospho-style wording.
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms: vec![
@@ -120,6 +124,8 @@ fn phenyl_lambda5_phosphanedione_graph() -> ChemicalGraphV1 {
 }
 
 fn isobutylamino_arsanone_graph() -> ChemicalGraphV1 {
+    // P-61.6 source: [(2-methylpropyl)amino]arsanone is preferred over the arsenoso-style
+    // alternative.
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms: vec![
@@ -153,6 +159,8 @@ fn isobutylamino_arsanone_graph() -> ChemicalGraphV1 {
 }
 
 fn oxophosphanyl_propanoic_acid_graph() -> ChemicalGraphV1 {
+    // P-61.6: when a senior suffix controls the parent, the heterone group is expressed as
+    // an oxophosphanyl/dioxo-lambda5-phosphanyl-type prefix.
     ChemicalGraphV1 {
         schema: CHEMICAL_GRAPH_V1_SCHEMA.into(),
         atoms: vec![

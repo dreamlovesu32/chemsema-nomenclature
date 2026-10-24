@@ -9,6 +9,7 @@ use chemsema_nomenclature::english::preferred::{
     p41_class_senior_atom_rank, select_parent_by_tie_breaks, select_principal_group,
     select_senior_parent,
 };
+use chemsema_nomenclature::rules::{RuleStatus, rule_record};
 
 fn parent_candidate(name: &str, heteroatoms: Vec<u8>, skeletal_atoms: usize) -> ParentCandidate {
     ParentCandidate {
@@ -175,6 +176,26 @@ fn evidence_v2_p_45_5_1_chooses_earlier_alphanumerical_name_when_prior_locants_t
     assert_eq!(
         compare_iupac_alphanumerical_names("bromo-2-parent", "bromo-4-parent"),
         Ordering::Less
+    );
+}
+
+#[test]
+fn evidence_v2_p_45_artifact_records_are_not_independent_fourth_chapter_rules() {
+    let p4552 = rule_record("en.iupac2013.p-45.5.2").expect("P-45.5.2 record exists");
+    assert_eq!(p4552.source_section, "P-45.5.2");
+    assert_eq!(p4552.status, RuleStatus::ExtractionArtifact);
+
+    let p4564 = rule_record("en.iupac2013.p-45.6.4").expect("P-45.6.4 record exists");
+    assert_eq!(p4564.source_section, "P-45.6.4");
+    assert_eq!(p4564.status, RuleStatus::ExtractionArtifact);
+
+    assert!(
+        !matches!(p4552.status, RuleStatus::Verified),
+        "P-45.5.2 duplicates the P-45.5 body and must not be counted as a separate verified rule"
+    );
+    assert!(
+        !matches!(p4564.status, RuleStatus::Verified),
+        "P-45.6.4 aggregates P-45.6.1-P-45.6.3 and must not be counted as a separate verified rule"
     );
 }
 

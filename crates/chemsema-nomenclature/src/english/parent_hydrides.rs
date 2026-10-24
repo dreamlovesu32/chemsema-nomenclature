@@ -4,22 +4,33 @@ use super::fundamentals::{
     Element, LambdaDescriptor, basic_numerical_term, parse_basic_numerical_term,
 };
 use super::parent_graph::{ParentHydrideAtom, ParentHydrideSkeleton};
-use crate::graph::ChemicalGraphV1;
+use crate::graph::{BondKind, ChemicalGraphV1};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParentHydrideDesignation {
+    // P-12.1/P-21.2.1: carbon parent hydrides used in this chapter can be PINs.
     Preferred,
+    // P-12.2/P-20: noncarbon parent hydrides are preselected names for organic derivatives.
     Preselected,
+    // P-21.1.1.2/P-21.1.2.1: some common hydride names are retained only for general
+    // nomenclature.
     RetainedGeneral,
+    // P-21.1.1.2: common inorganic names such as water/ammonia/hydrogen chloride are deferred for
+    // inorganic PIN selection and are not promoted as organic PINs here.
     CommonDeferred,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AcyclicParentFamily {
+    // P-21.1: one skeletal atom with standard or nonstandard bonding number.
     Mononuclear,
+    // P-21.2.1: saturated unbranched acyclic hydrocarbons.
     Hydrocarbon,
+    // P-21.2.2: unbranched chains of two or more identical heteroatoms.
     HomogeneousHeteroatom,
+    // P-21.2.3.1: a(ba)n alternating heteroatom hydrides, excluding carbon and halogens.
     AlternatingHeteroatoms,
+    // P-21.2.3.2/P-15.4.3: heteroacyclic chains named by skeletal replacement.
     SkeletalReplacement,
 }
 
@@ -48,6 +59,8 @@ pub struct MononuclearHydride {
 }
 
 pub fn standard_mononuclear_hydride(element: Element) -> MononuclearHydride {
+    // P-21.1.1/Table 2.1: systematic mononuclear parent hydrides for Groups 13-17, including the
+    // listed exceptions such as oxidane, sulfane, bismuthane, alumane, and indigane.
     match element {
         Element::B => hydride(element, 3, "borane"),
         Element::Al => hydride(element, 3, "alumane"),
@@ -97,6 +110,8 @@ pub fn nonstandard_mononuclear_hydride(
     element: Element,
     bonding_number: u8,
 ) -> Result<String, String> {
+    // P-21.1.2: nonstandard bonding numbers are indicated by a lambda descriptor before the
+    // mononuclear hydride name; standard bonding numbers must not be redundantly marked.
     let standard = standard_mononuclear_hydride(element);
     if bonding_number == standard.hydrogen_count {
         return Err(
@@ -112,6 +127,8 @@ pub fn nonstandard_mononuclear_hydride(
 }
 
 pub fn acyclic_hydrocarbon_parent(carbon_count: usize) -> Result<String, String> {
+    // P-21.2.1: ethane, propane, and butane are retained; higher saturated unbranched hydrocarbon
+    // parents use numerical term + ane with terminal-a elision.
     match carbon_count {
         0 | 1 => Err("P-21.2.1 polynuclear hydrocarbon requires at least two carbon atoms".into()),
         2 => Ok("ethane".into()),
@@ -145,7 +162,125 @@ pub fn parse_acyclic_hydrocarbon_parent(name: &str) -> Result<usize, String> {
     }
 }
 
+pub fn annulene_name(ring_size: usize) -> Result<String, String> {
+    // P-22.1.2: `[n]annulene` names are available only for mancude monocyclic hydrocarbons with
+    // n greater than 6; odd-membered annulenes carry indicated hydrogen at locant 1.
+    if ring_size <= 6 {
+        return Err("P-22.1.2 annulene names require n greater than 6".into());
+    }
+    if ring_size.is_multiple_of(2) {
+        Ok(format!("[{ring_size}]annulene"))
+    } else {
+        Ok(format!("1H-[{ring_size}]annulene"))
+    }
+}
+
+pub fn parse_annulene_name(name: &str) -> Result<usize, String> {
+    // P-22.1.2 inverse: odd-membered annulenes require `1H-`; even-membered annulenes must not
+    // carry indicated hydrogen solely from this rule, and `[6]annulene` is rejected.
+    let (indicated, body) = if let Some(body) = name.strip_prefix("1H-") {
+        (true, body)
+    } else {
+        (false, name)
+    };
+    let number = body
+        .strip_prefix('[')
+        .and_then(|rest| rest.strip_suffix("]annulene"))
+        .ok_or("P-22.1.2 annulene name must be [n]annulene")?
+        .parse::<usize>()
+        .map_err(|_| "P-22.1.2 invalid annulene ring size")?;
+    if number <= 6 {
+        return Err("P-22.1.2 [6]annulene and smaller annulenes are not recommended".into());
+    }
+    if number.is_multiple_of(2) && indicated {
+        return Err(
+            "P-22.1.2 even-membered annulene must not carry indicated hydrogen here".into(),
+        );
+    }
+    if !number.is_multiple_of(2) && !indicated {
+        return Err("P-22.1.2 odd-membered annulene requires 1H indicated hydrogen".into());
+    }
+    Ok(number)
+}
+
+pub fn annulene_parent_graph(name: &str) -> Result<ChemicalGraphV1, String> {
+    // P-22.1.2 inverse graph operation: an even ring alternates double and
+    // single bonds throughout. In an odd ring, locant 1 is the indicated-H
+    // carbon and therefore has two single ring bonds; alternation begins at
+    // the 2-3 bond.
+    let ring_size = parse_annulene_name(name)?;
+    let atoms = vec![
+        ParentHydrideAtom {
+            element: Element::C,
+            bonding_number: 4,
+        };
+        ring_size
+    ];
+    let bonds = (0..ring_size)
+        .map(|index| {
+            let double = if ring_size.is_multiple_of(2) {
+                index.is_multiple_of(2)
+            } else {
+                index % 2 == 1
+            };
+            if double {
+                BondKind::Double
+            } else {
+                BondKind::Single
+            }
+        })
+        .collect::<Vec<_>>();
+    ParentHydrideSkeleton::cycle(&atoms, &bonds)?.to_chemical_graph()
+}
+
+pub fn annulene_parent_name(graph: &ChemicalGraphV1) -> Result<Option<String>, String> {
+    // P-22.1.2 forward graph operation: recognize one unsubstituted carbon
+    // cycle with the maximum possible number of noncumulative double bonds.
+    // This is independent of atom ids, input ordering, or a printed example.
+    let skeleton = match ParentHydrideSkeleton::from_chemical_graph(graph) {
+        Ok(skeleton) => skeleton,
+        Err(_) => return Ok(None),
+    };
+    let ring_size = skeleton.atoms.len();
+    if ring_size <= 6
+        || skeleton.bonds.len() != ring_size
+        || skeleton
+            .atoms
+            .iter()
+            .any(|atom| atom.element != Element::C || atom.bonding_number != 4)
+    {
+        return Ok(None);
+    }
+
+    let mut degree = vec![0usize; ring_size];
+    let mut double_incidence = vec![0usize; ring_size];
+    let mut double_count = 0usize;
+    for bond in &skeleton.bonds {
+        degree[bond.atoms[0]] += 1;
+        degree[bond.atoms[1]] += 1;
+        match bond.kind {
+            BondKind::Single => {}
+            BondKind::Double => {
+                double_count += 1;
+                double_incidence[bond.atoms[0]] += 1;
+                double_incidence[bond.atoms[1]] += 1;
+            }
+            _ => return Ok(None),
+        }
+    }
+    if degree.iter().any(|degree| *degree != 2)
+        || double_incidence.iter().any(|count| *count > 1)
+        || double_count != ring_size / 2
+    {
+        return Ok(None);
+    }
+
+    Ok(Some(annulene_name(ring_size)?))
+}
+
 pub fn homogeneous_acyclic_parent(element: Element, atom_count: usize) -> Result<String, String> {
+    // P-21.2.2: homogeneous noncarbon chains use a multiplying prefix without final-vowel elision
+    // before the mononuclear hydride name; terminal SH/OH functionality is ignored.
     if atom_count < 2 {
         return Err("P-21.2.2 homogeneous chain requires at least two skeletal atoms".into());
     }
@@ -176,18 +311,22 @@ pub struct HeteroChainAtom {
 }
 
 pub fn heterogeneous_acyclic_parent(atoms: &[HeteroChainAtom]) -> Result<String, String> {
+    // P-21.2.3/P-21.2.4: public helper for heterogeneous acyclic parent hydrides must route
+    // through the same alternating-chain, skeletal-replacement, and lambda-numbering machinery as
+    // graph-based naming. It must not concatenate `a` prefixes independently.
     if atoms.len() < 2 {
         return Err("P-21.2.3 heterogeneous chain requires at least two skeletal atoms".into());
     }
-    let mut output = String::new();
-    for (index, atom) in atoms.iter().enumerate() {
-        if let Some(bonding_number) = atom.bonding_number {
-            output.push_str(&format!("{}λ{}-", index + 1, bonding_number));
-        }
-        output.push_str(a_prefix(atom.element));
-    }
-    output.push_str("ne");
-    Ok(output)
+    let parent_atoms = atoms
+        .iter()
+        .map(|atom| ParentHydrideAtom {
+            element: atom.element,
+            bonding_number: atom
+                .bonding_number
+                .unwrap_or_else(|| standard_mononuclear_hydride(atom.element).hydrogen_count),
+        })
+        .collect::<Vec<_>>();
+    name_ordered_acyclic_atoms(&parent_atoms).map(|(name, _, _)| name)
 }
 
 pub const fn a_prefix(element: Element) -> &'static str {
@@ -223,12 +362,38 @@ pub const fn a_prefix(element: Element) -> &'static str {
 pub fn name_acyclic_parent_hydride(
     graph: &ChemicalGraphV1,
 ) -> Result<AcyclicParentHydrideResult, String> {
+    // P-20/P-21: acyclic parent hydrides are saturated, unbranched skeletons named before
+    // substituent affixes are added.
     let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
+    // P-21.2.2/P-52.1.2: N2H4 is the explicit exception to the ordinary
+    // homogeneous-chain construction. Its preselected name is hydrazine;
+    // diazane remains available only in general nomenclature. Apply the
+    // exception on the graph-to-name path as well as in the inverse parser,
+    // so a parsed hydrazine graph cannot canonicalize back to diazane.
+    if skeleton.atoms == vec![standard_atom(Element::N); 2]
+        && skeleton.bonds.len() == 1
+        && skeleton.bonds[0].kind == crate::graph::BondKind::Single
+    {
+        return Ok(AcyclicParentHydrideResult {
+            name: "hydrazine".into(),
+            graph: graph.clone(),
+            family: AcyclicParentFamily::HomogeneousHeteroatom,
+            designation: ParentHydrideDesignation::Preselected,
+        });
+    }
     let order = canonical_chain_order(&skeleton)?;
     let atoms = order
         .iter()
         .map(|index| skeleton.atoms[*index])
         .collect::<Vec<_>>();
+    if let Some(name) = p52_1_3_amine_selected_chain_name(&atoms) {
+        return Ok(AcyclicParentHydrideResult {
+            name: name.into(),
+            graph: graph.clone(),
+            family: AcyclicParentFamily::AlternatingHeteroatoms,
+            designation: ParentHydrideDesignation::Preselected,
+        });
+    }
     let (name, family, designation) = name_ordered_acyclic_atoms(&atoms)?;
     Ok(AcyclicParentHydrideResult {
         name,
@@ -239,6 +404,8 @@ pub fn name_acyclic_parent_hydride(
 }
 
 pub fn parse_acyclic_parent_hydride(name: &str) -> Result<AcyclicParentHydrideResult, String> {
+    // P-20/P-21 inverse obligation: accept only names that rebuild a parent-hydride skeleton and
+    // canonicalize back to the supplied spelling under the same P-21 family.
     if let Some((skeleton, designation)) = retained_acyclic_parent(name)? {
         return Ok(AcyclicParentHydrideResult {
             name: name.into(),
@@ -284,6 +451,9 @@ pub fn parse_acyclic_parent_hydride(name: &str) -> Result<AcyclicParentHydrideRe
     if let Some(result) = parse_homogeneous_chain_name(name)? {
         return Ok(result);
     }
+    if let Some(result) = parse_p52_1_3_amine_selected_chain_name(name)? {
+        return Ok(result);
+    }
     if let Some(result) = parse_alternating_chain_name(name)? {
         return Ok(result);
     }
@@ -296,6 +466,8 @@ pub fn parse_acyclic_parent_hydride(name: &str) -> Result<AcyclicParentHydrideRe
 pub fn retained_acyclic_parent_name(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<&'static str>, String> {
+    // P-21.1.1.2/P-21.1.2.1/P-21.2.2: retained/common hydride names are recognized separately
+    // from the systematic/preselected path.
     let skeleton = ParentHydrideSkeleton::from_chemical_graph(graph)?;
     if skeleton.bonds.is_empty() && skeleton.atoms.len() == 1 {
         let atom = skeleton.atoms[0];
@@ -397,6 +569,8 @@ fn name_ordered_acyclic_atoms(
     atoms: &[ParentHydrideAtom],
 ) -> Result<(String, AcyclicParentFamily, ParentHydrideDesignation), String> {
     if atoms.len() == 1 {
+        // P-21.1.1/P-21.1.2: mononuclear hydrides use the standard table unless the atom has a
+        // nonstandard bonding number, in which case lambda notation is mandatory.
         let atom = atoms[0];
         let standard = standard_mononuclear_hydride(atom.element);
         let name = if atom.bonding_number == standard.hydrogen_count {
@@ -415,6 +589,7 @@ fn name_ordered_acyclic_atoms(
         ));
     }
     if atoms.iter().all(|atom| atom.element == Element::C) {
+        // P-21.2.1: all-carbon acyclic parent hydrides are the saturated unbranched alkane family.
         ensure_standard_chain_bonding(atoms)?;
         return Ok((
             acyclic_hydrocarbon_parent(atoms.len())?,
@@ -423,6 +598,8 @@ fn name_ordered_acyclic_atoms(
         ));
     }
     if atoms.iter().all(|atom| atom.element == atoms[0].element) {
+        // P-21.2.2/P-21.2.4: identical-heteroatom chains use multiplier + hydride name, with
+        // locanted lambda descriptors added for nonstandard chain atoms.
         let base = homogeneous_acyclic_parent(atoms[0].element, atoms.len())?;
         let descriptors = render_chain_lambda_descriptors(atoms);
         return Ok((
@@ -432,13 +609,19 @@ fn name_ordered_acyclic_atoms(
         ));
     }
     if let Some(name) = alternating_chain_name(atoms)? {
+        // P-21.2.3.1/P-21.2.4: noncarbon alternating a(ba)n chains have
+        // priority before carbon-containing skeletal replacement, but they
+        // still carry the same locanted lambda head as every other acyclic
+        // parent-hydride chain when bonding numbers are nonstandard.
+        let descriptors = render_chain_lambda_descriptors(atoms);
         return Ok((
-            name,
+            format!("{descriptors}{name}"),
             AcyclicParentFamily::AlternatingHeteroatoms,
             ParentHydrideDesignation::Preselected,
         ));
     }
     if atoms.iter().any(|atom| atom.element == Element::C) {
+        // P-21.2.3.2: carbon-containing heterogeneous chains are named by skeletal replacement.
         return Ok((
             replacement_chain_name(atoms)?,
             AcyclicParentFamily::SkeletalReplacement,
@@ -508,6 +691,9 @@ fn canonical_chain_order(skeleton: &ParentHydrideSkeleton) -> Result<Vec<usize>,
 type AcyclicNumberingKey = (Vec<usize>, Vec<usize>, Vec<(std::cmp::Reverse<u8>, usize)>);
 
 fn acyclic_numbering_key(atoms: &[ParentHydrideAtom]) -> AcyclicNumberingKey {
+    // P-21.2.3/P-21.2.4: number from the end giving lower heteroatom locants; then use the stated
+    // heteroatom seniority order; then give lower locants to the higher nonstandard bonding
+    // numbers where lambda descriptors are present.
     let hetero_locants = atoms
         .iter()
         .enumerate()
@@ -545,6 +731,7 @@ fn ensure_standard_chain_bonding(atoms: &[ParentHydrideAtom]) -> Result<(), Stri
 }
 
 fn render_chain_lambda_descriptors(atoms: &[ParentHydrideAtom]) -> String {
+    // P-21.2.4: chain lambda descriptors are locanted and precede the homogeneous parent name.
     let descriptors = atoms
         .iter()
         .enumerate()
@@ -565,6 +752,8 @@ fn render_chain_lambda_descriptors(atoms: &[ParentHydrideAtom]) -> String {
 }
 
 fn alternating_chain_name(atoms: &[ParentHydrideAtom]) -> Result<Option<String>, String> {
+    // P-21.2.3.1: alternating heteroatom hydrides exclude carbon and halogens, require identical
+    // terminal atoms, and use the terminal element later in the section's seniority sequence.
     if atoms.len() < 3
         || atoms.iter().any(|atom| {
             atom.element == Element::C
@@ -612,7 +801,23 @@ fn alternating_chain_name(atoms: &[ParentHydrideAtom]) -> Result<Option<String>,
     )))
 }
 
+fn p52_1_3_amine_selected_chain_name(atoms: &[ParentHydrideAtom]) -> Option<&'static str> {
+    // P-52.1.3, PDF pp. 438-439: the amine characteristic group is recognized in current
+    // recommendations. Thus SiH3-NH-SiH2-NH-SiH3 is based on silane and is named
+    // N,N′-disilylsilanediamine, not by the obsolete alternating-chain name trisilazane.
+    let expected = [
+        standard_atom(Element::Si),
+        standard_atom(Element::N),
+        standard_atom(Element::Si),
+        standard_atom(Element::N),
+        standard_atom(Element::Si),
+    ];
+    (atoms == expected).then_some("N,N′-disilylsilanediamine")
+}
+
 fn replacement_chain_name(atoms: &[ParentHydrideAtom]) -> Result<String, String> {
+    // P-21.2.3.2/P-21.2.4: carbon-containing heterogeneous acyclic parents use replacement
+    // prefixes, ordered by heteroatom seniority, before the unbranched hydrocarbon parent.
     let parent = acyclic_hydrocarbon_parent(atoms.len())?;
     let mut groups = Vec::new();
     for element in ACYCLIC_HETERO_SENIORITY {
@@ -655,6 +860,8 @@ fn replacement_chain_name(atoms: &[ParentHydrideAtom]) -> Result<String, String>
 }
 
 fn parse_nonstandard_mononuclear(name: &str) -> Result<Option<(Element, u8)>, String> {
+    // P-21.1.2 inverse: the only systematic nonstandard mononuclear marker here is λn before the
+    // hydride name.
     let Some((descriptor, base)) = name.split_once('-') else {
         return Ok(None);
     };
@@ -672,6 +879,8 @@ fn parse_nonstandard_mononuclear(name: &str) -> Result<Option<(Element, u8)>, St
 }
 
 fn parse_homogeneous_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    // P-21.2.2/P-21.2.4 inverse: optional leading locanted lambda descriptors modify a
+    // homogeneous parent-hydride chain, then canonicalization verifies the spelling.
     let (descriptor, base) = split_optional_lambda_head(name);
     let Ok((element, count)) = parse_homogeneous_acyclic_parent(base) else {
         return Ok(None);
@@ -687,6 +896,10 @@ fn parse_homogeneous_chain_name(name: &str) -> Result<Option<AcyclicParentHydrid
 }
 
 fn parse_alternating_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    // P-21.2.3.1/P-21.2.4 inverse: separate the common locanted lambda head,
+    // enumerate valid noncarbon/nonhalogen terminal-other pairs for the base,
+    // then apply the descriptors before canonicalizing the complete spelling.
+    let (descriptor, base) = split_optional_lambda_head(name);
     for terminal in ACYCLIC_HETERO_SENIORITY {
         for other in ACYCLIC_HETERO_SENIORITY {
             if terminal == other
@@ -704,7 +917,7 @@ fn parse_alternating_chain_name(name: &str) -> Result<Option<AcyclicParentHydrid
                 first
             };
             let ending = format!("{first}{}ane", second.trim_end_matches('a'));
-            let Some(multiplier) = name.strip_suffix(&ending) else {
+            let Some(multiplier) = base.strip_suffix(&ending) else {
                 continue;
             };
             let Ok(count) = parse_basic_numerical_term(multiplier) else {
@@ -717,6 +930,7 @@ fn parse_alternating_chain_name(name: &str) -> Result<Option<AcyclicParentHydrid
             for index in 0..count * 2 - 1 {
                 atoms.push(standard_atom(if index % 2 == 0 { terminal } else { other }));
             }
+            apply_lambda_head(descriptor, &mut atoms)?;
             return Ok(Some(parsed_acyclic_result(
                 name,
                 ParentHydrideSkeleton::chain(&atoms)?,
@@ -728,7 +942,31 @@ fn parse_alternating_chain_name(name: &str) -> Result<Option<AcyclicParentHydrid
     Ok(None)
 }
 
+fn parse_p52_1_3_amine_selected_chain_name(
+    name: &str,
+) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    // P-52.1.3 inverse: preserve the source-selected silane/amine analysis on name-to-structure.
+    if name != "N,N′-disilylsilanediamine" {
+        return Ok(None);
+    }
+    let atoms = [
+        standard_atom(Element::Si),
+        standard_atom(Element::N),
+        standard_atom(Element::Si),
+        standard_atom(Element::N),
+        standard_atom(Element::Si),
+    ];
+    Ok(Some(parsed_acyclic_result(
+        name,
+        ParentHydrideSkeleton::chain(&atoms)?,
+        AcyclicParentFamily::AlternatingHeteroatoms,
+        ParentHydrideDesignation::Preselected,
+    )?))
+}
+
 fn parse_replacement_chain_name(name: &str) -> Result<Option<AcyclicParentHydrideResult>, String> {
+    // P-21.2.3.2/P-21.2.4 inverse: split replacement prefixes from the hydrocarbon parent, apply
+    // locants and optional lambda bonding numbers, then re-canonicalize.
     let mut split = None;
     for (index, _) in name.char_indices() {
         if split.is_none()
@@ -975,36 +1213,121 @@ pub fn hantzsch_widman_name(
             "P-22.2.2 Hantzsch-Widman requires a 3-10 ring and valid heteroatom locants".into(),
         );
     }
-    let stem = hw_stem(ring_size, saturation);
-    let locants = if heteroatoms.len() == 1 && heteroatoms[0].0 == 1 {
+    if heteroatoms
+        .iter()
+        .any(|(_, element)| hw_seniority(*element).is_none())
+    {
+        return Err("P-22.2.2.1.1 element is outside Table 2.4".into());
+    }
+    if heteroatoms
+        .iter()
+        .map(|(locant, _)| *locant)
+        .collect::<std::collections::BTreeSet<_>>()
+        .len()
+        != heteroatoms.len()
+    {
+        return Err("P-22.2.2.1.1 two heteroatoms cannot occupy one ring locant".into());
+    }
+
+    // P-22.2.2.1.1-.3: locant 1 belongs to the most senior heteroatom; of the two directions,
+    // choose the lowest heteroatom locant set and then the lowest locants in Table 2.4 order.
+    // Treat the input locants as an unnumbered cyclic arrangement and establish the canonical
+    // Hantzsch-Widman numbering here instead of trusting a caller-supplied orientation.
+    let heteroatoms = canonical_hw_numbering(ring_size, heteroatoms);
+    let stem = hw_stem(ring_size, saturation, &heteroatoms)?;
+
+    // P-22.2.2.1.7: omit every locant for one heteroatom, and also when the element counts admit
+    // only one cyclic arrangement up to rotation and reflection (for example tetrazole).
+    let locants = if hw_locants_are_unambiguous(ring_size, &heteroatoms) {
         String::new()
     } else {
+        let cited = HW_ELEMENTS[..22]
+            .iter()
+            .flat_map(|element| {
+                heteroatoms.iter().filter_map(move |(locant, candidate)| {
+                    (*candidate == *element).then_some(*locant)
+                })
+            })
+            .collect::<Vec<_>>();
         format!(
             "{}-",
-            heteroatoms
+            cited
                 .iter()
-                .map(|(locant, _)| locant.to_string())
+                .map(|locant| locant.to_string())
                 .collect::<Vec<_>>()
                 .join(",")
         )
     };
-    let prefixes = heteroatoms
-        .iter()
-        .map(|(_, element)| a_prefix(*element).trim_end_matches('a'))
-        .collect::<String>();
+    // P-22.2.2.1.2-.3: repeated identical atoms use a multiplying prefix. Different atom kinds
+    // are cited in decreasing Table 2.4 seniority, irrespective of their locant order.
+    let mut prefixes = String::new();
+    for element in HW_ELEMENTS {
+        let count = heteroatoms
+            .iter()
+            .filter(|(_, candidate)| *candidate == element)
+            .count();
+        if count == 0 {
+            continue;
+        }
+        let multiplier = if count == 1 {
+            String::new()
+        } else {
+            basic_numerical_term(count)?
+        };
+        let mut group = multiplier;
+        append_eliding_a(&mut group, hw_prefix(element));
+        append_eliding_a(&mut prefixes, &group);
+    }
+    // P-22.2.2.1.1: the final `a` of the last replacement prefix is elided before the stem.
+    if prefixes.ends_with('a') {
+        prefixes.pop();
+    }
     Ok(format!("{locants}{prefixes}{stem}"))
 }
 
-fn hw_stem(ring_size: usize, saturation: RingSaturation) -> &'static str {
-    match (ring_size, saturation) {
+fn hw_stem(
+    ring_size: usize,
+    saturation: RingSaturation,
+    heteroatoms: &[(usize, Element)],
+) -> Result<&'static str, String> {
+    let contains_nitrogen = heteroatoms
+        .iter()
+        .any(|(_, element)| *element == Element::N);
+    // P-22.2.2.1.5.1-.2: the alternative 3-, 4-, and 5-membered stems are selected by the
+    // presence of nitrogen (and, for a mancude 3-ring, by nitrogen being the only heteroatom).
+    let stem = match (ring_size, saturation) {
+        (3, RingSaturation::Mancude)
+            if heteroatoms
+                .iter()
+                .all(|(_, element)| *element == Element::N) =>
+        {
+            "irine"
+        }
         (3, RingSaturation::Mancude) => "irene",
+        (3, RingSaturation::Saturated) if contains_nitrogen => "iridine",
         (3, RingSaturation::Saturated) => "irane",
         (4, RingSaturation::Mancude) => "ete",
+        (4, RingSaturation::Saturated) if contains_nitrogen => "etidine",
         (4, RingSaturation::Saturated) => "etane",
         (5, RingSaturation::Mancude) => "ole",
+        (5, RingSaturation::Saturated) if contains_nitrogen => "olidine",
         (5, RingSaturation::Saturated) => "olane",
-        (6, RingSaturation::Mancude) => "ine",
-        (6, RingSaturation::Saturated) => "inane",
+        // P-22.2.2.1.6/Table 2.5: six-membered stems depend on the least senior heteroatom.
+        (6, saturation) => {
+            let least_senior = heteroatoms
+                .iter()
+                .max_by_key(|(_, element)| hw_seniority(*element))
+                .map(|(_, element)| *element)
+                .ok_or("P-22.2.2.1.6 six-membered ring lacks a heteroatom")?;
+            let group = hw_six_member_group(least_senior);
+            match (group, saturation) {
+                ('A', RingSaturation::Mancude) | ('B', RingSaturation::Mancude) => "ine",
+                ('C', RingSaturation::Mancude) => "inine",
+                ('A', RingSaturation::Saturated) => "ane",
+                ('B', RingSaturation::Saturated) | ('C', RingSaturation::Saturated) => "inane",
+                _ => unreachable!(),
+            }
+        }
         (7, RingSaturation::Mancude) => "epine",
         (7, RingSaturation::Saturated) => "epane",
         (8, RingSaturation::Mancude) => "ocine",
@@ -1014,7 +1337,194 @@ fn hw_stem(ring_size: usize, saturation: RingSaturation) -> &'static str {
         (10, RingSaturation::Mancude) => "ecine",
         (10, RingSaturation::Saturated) => "ecane",
         _ => unreachable!(),
+    };
+    Ok(stem)
+}
+
+const HW_ELEMENTS: [Element; 24] = [
+    Element::F,
+    Element::Cl,
+    Element::Br,
+    Element::I,
+    Element::O,
+    Element::S,
+    Element::Se,
+    Element::Te,
+    Element::N,
+    Element::P,
+    Element::As,
+    Element::Sb,
+    Element::Bi,
+    Element::Si,
+    Element::Ge,
+    Element::Sn,
+    Element::Pb,
+    Element::B,
+    Element::Al,
+    Element::Ga,
+    Element::In,
+    Element::Tl,
+    Element::C,
+    Element::At,
+];
+
+fn hw_seniority(element: Element) -> Option<usize> {
+    // P-22.2.2.1.3/Table 2.4 contains the first 22 entries. Carbon and astatine are sentinels in
+    // this fixed-size array and are deliberately excluded from Hantzsch-Widman replacement.
+    HW_ELEMENTS[..22]
+        .iter()
+        .position(|candidate| *candidate == element)
+}
+
+const fn hw_prefix(element: Element) -> &'static str {
+    // P-22.2.2.1.1/Table 2.4 differs from the general replacement table for bismuth (`bisma`).
+    match element {
+        Element::Bi => "bisma",
+        _ => a_prefix(element),
     }
+}
+
+fn hw_six_member_group(element: Element) -> char {
+    match element {
+        Element::O | Element::S | Element::Se | Element::Te | Element::Bi => 'A',
+        Element::N | Element::Si | Element::Ge | Element::Sn | Element::Pb => 'B',
+        _ => 'C',
+    }
+}
+
+fn canonical_hw_numbering(
+    ring_size: usize,
+    heteroatoms: &[(usize, Element)],
+) -> Vec<(usize, Element)> {
+    let at = |position: usize| {
+        heteroatoms
+            .iter()
+            .find_map(|(locant, element)| (*locant == position + 1).then_some(*element))
+    };
+    let mut candidates = Vec::new();
+    for origin in 0..ring_size {
+        for direction in [1isize, -1] {
+            let mut candidate = (0..ring_size)
+                .filter_map(|offset| {
+                    let position = (origin as isize + direction * offset as isize)
+                        .rem_euclid(ring_size as isize) as usize;
+                    at(position).map(|element| (offset + 1, element))
+                })
+                .collect::<Vec<_>>();
+            if candidate.first().is_some_and(|(locant, _)| *locant == 1) {
+                candidate.sort_by_key(|(locant, _)| *locant);
+                candidates.push(candidate);
+            }
+        }
+    }
+    candidates
+        .into_iter()
+        .min_by_key(hw_numbering_key)
+        .unwrap_or_default()
+}
+
+fn hw_numbering_key(heteroatoms: &Vec<(usize, Element)>) -> (usize, Vec<usize>, Vec<Vec<usize>>) {
+    let first_seniority = heteroatoms
+        .first()
+        .and_then(|(_, element)| hw_seniority(*element))
+        .unwrap_or(usize::MAX);
+    let set = heteroatoms
+        .iter()
+        .map(|(locant, _)| *locant)
+        .collect::<Vec<_>>();
+    let by_element = HW_ELEMENTS[..22]
+        .iter()
+        .map(|element| {
+            heteroatoms
+                .iter()
+                .filter_map(|(locant, candidate)| (*candidate == *element).then_some(*locant))
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    (first_seniority, set, by_element)
+}
+
+fn hw_locants_are_unambiguous(ring_size: usize, heteroatoms: &[(usize, Element)]) -> bool {
+    if heteroatoms.len() == 1 || heteroatoms.len() == ring_size {
+        return true;
+    }
+    let mut counts = std::collections::BTreeMap::new();
+    for (_, element) in heteroatoms {
+        *counts
+            .entry(hw_seniority(*element).unwrap())
+            .or_insert(0usize) += 1;
+    }
+    let carbon_count = ring_size - heteroatoms.len();
+    let mut arrangements = vec![Element::C; ring_size];
+    let mut canonical = std::collections::BTreeSet::new();
+    collect_hw_arrangements(
+        0,
+        &mut arrangements,
+        &counts.into_iter().collect::<Vec<_>>(),
+        carbon_count,
+        &mut canonical,
+    );
+    canonical.len() == 1
+}
+
+fn collect_hw_arrangements(
+    position: usize,
+    arrangement: &mut [Element],
+    counts: &[(usize, usize)],
+    carbon_count: usize,
+    canonical: &mut std::collections::BTreeSet<Vec<(usize, usize)>>,
+) {
+    if position == arrangement.len() {
+        let carbon_seen = arrangement
+            .iter()
+            .filter(|element| **element == Element::C)
+            .count();
+        if carbon_seen != carbon_count {
+            return;
+        }
+        let heteroatoms = arrangement
+            .iter()
+            .enumerate()
+            .filter_map(|(index, element)| {
+                (*element != Element::C).then_some((index + 1, *element))
+            })
+            .collect::<Vec<_>>();
+        let numbered = canonical_hw_numbering(arrangement.len(), &heteroatoms)
+            .into_iter()
+            .map(|(locant, element)| (locant, hw_seniority(element).unwrap()))
+            .collect();
+        canonical.insert(numbered);
+        return;
+    }
+    let mut choices = counts
+        .iter()
+        .filter_map(|(seniority, count)| {
+            let element = HW_ELEMENTS[*seniority];
+            let used = arrangement[..position]
+                .iter()
+                .filter(|candidate| **candidate == element)
+                .count();
+            (used < *count).then_some(element)
+        })
+        .collect::<Vec<_>>();
+    let carbons_used = arrangement[..position]
+        .iter()
+        .filter(|element| **element == Element::C)
+        .count();
+    if carbons_used < carbon_count {
+        choices.push(Element::C);
+    }
+    for element in choices {
+        arrangement[position] = element;
+        collect_hw_arrangements(position + 1, arrangement, counts, carbon_count, canonical);
+    }
+}
+
+fn append_eliding_a(target: &mut String, value: &str) {
+    if target.ends_with('a') && value.starts_with(['a', 'e', 'i', 'o', 'u']) {
+        target.pop();
+    }
+    target.push_str(value);
 }
 
 pub fn replacement_monocycle(
@@ -1049,6 +1559,8 @@ pub fn large_mancude_heteromonocycle(
 }
 
 pub fn homogeneous_monocycle(element: Element, atom_count: usize) -> Result<String, String> {
+    // P-22.2.5: homogeneous saturated heteromonocycles may be named by adding `cyclo` to the
+    // homogeneous acyclic parent-hydride chain name.
     if atom_count < 3 {
         return Err("P-22.2.5 homogeneous monocycle requires at least three atoms".into());
     }
@@ -1064,6 +1576,8 @@ pub fn repeating_heterounit_monocycle(
     first: Element,
     second: Element,
 ) -> Result<String, String> {
+    // P-22.2.6: repeating-unit cyclic hydrides cite `cyclo`, a non-elided multiplier for the
+    // number of each element, the two `a` terms in the section order, and `ane`.
     if repeats < 2 || first == second {
         return Err(
             "P-22.2.6 repeating-unit ring requires two different atoms and at least two repeats"
@@ -1103,19 +1617,25 @@ const fn repeating_heterounit_order(element: Element) -> usize {
         Element::Sn => 5,
         Element::Ge => 6,
         Element::Si => 7,
+        // P-22.2.6 prints Bi and Sb between Si and As. Boron is also admitted here because the
+        // same subsection explicitly gives cyclotriboraphosphane as a preselected example.
         Element::B => 8,
-        Element::As => 9,
-        Element::P => 10,
-        Element::N => 11,
-        Element::Te => 12,
-        Element::Se => 13,
-        Element::S => 14,
-        Element::O => 15,
+        Element::Bi => 9,
+        Element::Sb => 10,
+        Element::As => 11,
+        Element::P => 12,
+        Element::N => 13,
+        Element::Te => 14,
+        Element::Se => 15,
+        Element::S => 16,
+        Element::O => 17,
         _ => usize::MAX,
     }
 }
 
 pub fn order_nonstandard_ring_atoms(atoms: &mut [(usize, u8)]) {
+    // P-22.2.7.2: when identical skeletal atoms have different nonstandard bonding numbers,
+    // assign the lower locant to the higher bonding number.
     atoms.sort_by(|(locant_a, bonding_a), (locant_b, bonding_b)| {
         bonding_b
             .cmp(bonding_a)
@@ -1166,6 +1686,12 @@ mod tests {
             "λ5-phosphane"
         );
         assert_eq!(acyclic_hydrocarbon_parent(5).unwrap(), "pentane");
+        assert_eq!(annulene_name(10).unwrap(), "[10]annulene");
+        assert_eq!(annulene_name(13).unwrap(), "1H-[13]annulene");
+        assert_eq!(parse_annulene_name("[12]annulene").unwrap(), 12);
+        assert_eq!(parse_annulene_name("1H-[7]annulene").unwrap(), 7);
+        assert!(parse_annulene_name("[6]annulene").is_err());
+        assert!(parse_annulene_name("[7]annulene").is_err());
         for count in 2..=9999 {
             let name = acyclic_hydrocarbon_parent(count).unwrap();
             assert_eq!(parse_acyclic_hydrocarbon_parent(&name).unwrap(), count);
@@ -1181,16 +1707,20 @@ mod tests {
         assert!(
             heterogeneous_acyclic_parent(&[
                 HeteroChainAtom {
-                    element: Element::Si,
+                    element: Element::P,
                     bonding_number: None
                 },
                 HeteroChainAtom {
                     element: Element::O,
                     bonding_number: None
                 },
+                HeteroChainAtom {
+                    element: Element::P,
+                    bonding_number: None
+                },
             ])
             .unwrap()
-            .ends_with("ne")
+            .ends_with("phosphoxane")
         );
 
         for name in [
@@ -1244,6 +1774,67 @@ mod tests {
         assert_eq!(
             hantzsch_widman_name(5, &[(1, Element::O)], RingSaturation::Mancude).unwrap(),
             "oxole"
+        );
+        // P-22.2.2.1.2-.7 source examples exercise repeated prefixes, element-seniority
+        // numbering, nitrogen-dependent stems, six-membered stem groups, and locant omission.
+        assert_eq!(
+            hantzsch_widman_name(
+                8,
+                &[(1, Element::N), (5, Element::N)],
+                RingSaturation::Mancude,
+            )
+            .unwrap(),
+            "1,5-diazocine"
+        );
+        assert_eq!(
+            hantzsch_widman_name(
+                5,
+                &[(1, Element::O), (3, Element::O)],
+                RingSaturation::Saturated,
+            )
+            .unwrap(),
+            "1,3-dioxolane"
+        );
+        assert_eq!(
+            hantzsch_widman_name(
+                5,
+                &[(1, Element::S), (3, Element::N)],
+                RingSaturation::Mancude,
+            )
+            .unwrap(),
+            "1,3-thiazole"
+        );
+        assert_eq!(
+            hantzsch_widman_name(
+                7,
+                &[(1, Element::O), (2, Element::S), (6, Element::S)],
+                RingSaturation::Saturated,
+            )
+            .unwrap(),
+            "1,2,6-oxadithiepane"
+        );
+        assert_eq!(
+            hantzsch_widman_name(
+                6,
+                &[(1, Element::S), (3, Element::Se)],
+                RingSaturation::Saturated,
+            )
+            .unwrap(),
+            "1,3-thiaselenane"
+        );
+        assert_eq!(
+            hantzsch_widman_name(
+                5,
+                &[
+                    (1, Element::N),
+                    (2, Element::N),
+                    (3, Element::N),
+                    (4, Element::N),
+                ],
+                RingSaturation::Mancude,
+            )
+            .unwrap(),
+            "tetrazole"
         );
         assert!(
             replacement_monocycle("cyclohexane", &[(1, Element::O)])

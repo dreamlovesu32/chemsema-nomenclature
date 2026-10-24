@@ -153,11 +153,8 @@ fn evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope() {
         ("phosphorous acid", "retained heteroacid"),
         ("6-hydroxyheptan-2-one", "hydroxy-prefix"),
         ("ethanethiol", "chalcogenol analogue"),
-        ("methyl hydroperoxide", "hydroperoxide"),
-        (
-            "methyl hydrothiosulfide",
-            "chalcogen hydroperoxide analogue",
-        ),
+        ("methaneperoxol", "hydroperoxide"),
+        ("methane-SO-thioperoxol", "chalcogen hydroperoxide analogue"),
     ] {
         let public_parsed = name_to_structure(&NameInput {
             name: name.into(),
@@ -221,7 +218,7 @@ fn evidence_v2_p_63_0_introduction_routes_hydroxy_and_chalcogen_scope() {
     );
     assert!(
         name_p63_4_chalcogen_hydroperoxide_analogue(
-            &parse_p63_4_chalcogen_hydroperoxide_analogue_name("methyl hydroperoxide")
+            &parse_p63_4_chalcogen_hydroperoxide_analogue_name("methaneperoxol")
                 .unwrap()
                 .graph,
         )
@@ -349,7 +346,7 @@ fn evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families() 
         );
         assert_public_roundtrip_cites(section, name);
     }
-    for name in ["methyl ethyl sulfide", "methyl propyl selenide"] {
+    for name in ["(methylsulfanyl)ethane", "(methylselanyl)propane"] {
         let parsed = parse_p63_2_5_chalcogen_ether_analogue_name(name).unwrap();
         assert!(
             name_p63_2_5_chalcogen_ether_analogue(&parsed.graph)
@@ -362,7 +359,7 @@ fn evidence_v2_p_63_2_1_definitions_general_methodology_routes_ether_families() 
     }
     assert!(
         !name_to_structure(&NameInput {
-            name: "methyl ethyl peroxide".into(),
+            name: "(methylperoxy)ethane".into(),
             language: NamingLanguage::English,
             kind: Some(NameKind::Preferred),
         })
@@ -556,12 +553,12 @@ fn evidence_v2_p_63_2_4_systematic_ethers_use_alkoxy_parent_route() {
 }
 
 #[test]
-fn evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route() {
+fn evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_substitutive_prefix_route() {
     let section = "P-63.2.5";
     for name in [
-        "methyl ethyl sulfide",
-        "methyl propyl selenide",
-        "ethyl propyl telluride",
+        "(methylsulfanyl)ethane",
+        "(methylselanyl)propane",
+        "(ethyltellanyl)propane",
     ] {
         let parsed = parse_p63_2_5_chalcogen_ether_analogue_name(name).unwrap();
         assert!(
@@ -581,13 +578,13 @@ fn evidence_v2_p_63_2_5_chalcogen_ether_analogues_use_functional_class_route() {
 }
 
 #[test]
-fn evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_functional_class_route() {
+fn evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_substitutive_route() {
     let section = "P-63.3.1";
     for name in [
-        "methyl ethyl peroxide",
-        "methyl ethyl disulfide",
-        "methyl propyl diselenide",
-        "ethyl propyl ditelluride",
+        "(methylperoxy)ethane",
+        "(methyldisulfanyl)methane",
+        "(methyldiselanyl)propane",
+        "(ethylditellanyl)propane",
     ] {
         let parsed = parse_p63_3_chalcogen_peroxide_analogue_name(name).unwrap();
         assert!(
@@ -610,9 +607,9 @@ fn evidence_v2_p_63_3_1_same_chalcogen_peroxide_analogues_use_functional_class_r
 fn evidence_v2_p_63_3_2_mixed_chalcogen_peroxide_analogues_use_mixed_route() {
     let section = "P-63.3.2";
     for name in [
-        "methyl ethyl oxysulfide",
-        "methyl ethyl thioselenide",
-        "ethyl propyl selenotelluride",
+        "[(methylsulfanyl)oxy]ethane",
+        "[(methylselanyl)sulfanyl]ethane",
+        "[(ethylselanyl)tellanyl]propane",
     ] {
         let parsed = parse_p63_3_chalcogen_peroxide_analogue_name(name).unwrap();
         assert!(
@@ -634,7 +631,7 @@ fn evidence_v2_p_63_3_2_mixed_chalcogen_peroxide_analogues_use_mixed_route() {
 #[test]
 fn evidence_v2_p_63_4_1_hydroperoxides_use_terminal_hydro_route() {
     let section = "P-63.4.1";
-    for name in ["methyl hydroperoxide", "ethyl hydroperoxide"] {
+    for name in ["methaneperoxol", "ethaneperoxol", "propane-1-peroxol"] {
         let parsed = parse_p63_4_chalcogen_hydroperoxide_analogue_name(name).unwrap();
         assert!(
             parsed
@@ -656,9 +653,9 @@ fn evidence_v2_p_63_4_1_hydroperoxides_use_terminal_hydro_route() {
 fn evidence_v2_p_63_4_2_chalcogen_hydroperoxide_analogues_use_terminal_hydro_route() {
     let section = "P-63.4.2";
     for name in [
-        "methyl hydrothiosulfide",
-        "ethyl hydrothioselenide",
-        "propyl hydroselenotelluride",
+        "methane-SO-thioperoxol",
+        "ethanedithioperoxol",
+        "propane-1-SeTe-selenotelluroperoxol",
     ] {
         let parsed = parse_p63_4_chalcogen_hydroperoxide_analogue_name(name).unwrap();
         assert!(
@@ -914,23 +911,31 @@ fn p63_2_5_rejects_oxygen_ether_and_double_chalcogen_boundaries() {
         "R-E-E-R compounds belong to P-63.3, not P-63.2.5"
     );
     assert!(
-        parse_p63_2_5_chalcogen_ether_analogue_name("ethyl methyl sulfide").is_err(),
-        "P-63.2.5 parser rejects noncanonical alkyl ordering"
+        parse_p63_2_5_chalcogen_ether_analogue_name("methyl ethyl sulfide").is_err(),
+        "functional-class sulfide names are not preferred P-63.2.5 method (1) names"
+    );
+    assert!(
+        parse_p63_2_5_chalcogen_ether_analogue_name("(ethylsulfanyl)methane").is_err(),
+        "P-63.2.5 parser rejects noncanonical parent/substituent ordering"
     );
 }
 
 #[test]
 fn p63_3_and_p63_4_reject_cross_family_boundaries() {
     assert!(
-        parse_p63_3_chalcogen_peroxide_analogue_name("ethyl hydroperoxide").is_err(),
+        parse_p63_3_chalcogen_peroxide_analogue_name("ethane-1-peroxol").is_err(),
         "terminal hydroperoxides belong to P-63.4, not P-63.3"
     );
     assert!(
-        parse_p63_4_chalcogen_hydroperoxide_analogue_name("methyl ethyl disulfide").is_err(),
+        parse_p63_4_chalcogen_hydroperoxide_analogue_name("(methyldisulfanyl)ethane").is_err(),
         "R-E-E-R compounds belong to P-63.3, not P-63.4"
     );
     assert!(
-        parse_p63_3_chalcogen_peroxide_analogue_name("ethyl methyl disulfide").is_err(),
+        parse_p63_3_chalcogen_peroxide_analogue_name("methyl ethyl disulfide").is_err(),
+        "functional-class disulfide names are not preferred P-63.3.1 method (1) names"
+    );
+    assert!(
+        parse_p63_3_chalcogen_peroxide_analogue_name("(ethyldisulfanyl)methane").is_err(),
         "P-63.3 parser rejects noncanonical alkyl ordering"
     );
 }
@@ -1007,7 +1012,13 @@ fn assert_public_roundtrip_cites(section: &str, name: &str) {
         parsed
             .decisions
             .iter()
-            .any(|decision| decision.source_section == section),
+            .any(|decision| {
+                decision.source_section == section
+                    || decision
+                        .source_section
+                        .strip_prefix(section)
+                        .is_some_and(|suffix| suffix.starts_with('.'))
+            }),
         "{section} missing from parse trace for {name}: {:?}",
         parsed.decisions
     );
@@ -1019,7 +1030,13 @@ fn assert_public_roundtrip_cites(section: &str, name: &str) {
         named
             .decisions
             .iter()
-            .any(|decision| decision.source_section == section),
+            .any(|decision| {
+                decision.source_section == section
+                    || decision
+                        .source_section
+                        .strip_prefix(section)
+                        .is_some_and(|suffix| suffix.starts_with('.'))
+            }),
         "{section} missing from naming trace for {name}: {:?}",
         named.decisions
     );
