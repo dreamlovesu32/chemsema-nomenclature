@@ -437,3 +437,124 @@ fn cyclic_child_does_not_enter_the_acyclic_residue_algorithm() {
             .is_none()
     );
 }
+
+#[test]
+fn general_parent_cannot_qualify_a_child_with_a_higher_free_valence_locant() {
+    use BondKind::*;
+    let target = graph(
+        &[(7, 0), (6, 0), (6, 2), (16, 0), (6, 2), (6, 2), (6, 3)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+        ],
+    );
+    // P-29.2/P-29.3.2.2: propan-1-yl is a general method2 form of
+    // propyl; propan-3-yl violates the lowest free-valence locant rule.
+    for (word, allowed) in [("propan-1-yl", true), ("propan-3-yl", false)] {
+        let input = NameInput {
+            name: format!("2-[({word})sulfanyl]acetonitrile"),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        };
+        let result = analyze_name(
+            &input,
+            &NameAnalysisOptions {
+                context: NameInterpretationContext::Molecular,
+                output_request: None,
+            },
+        )
+        .unwrap();
+        assert!(result.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert_eq!(
+            result.input_requirement.is_ok(),
+            allowed,
+            "{word}: {:?}",
+            result.supplied
+        );
+    }
+}
+
+#[test]
+fn child_chain_selection_is_not_overridden_by_general_mother_status() {
+    use BondKind::*;
+    // Rooted 2-methylbutyl: the source parent chain must have four atoms,
+    // even though a shorter written propyl+ethyl construction is parseable.
+    let target = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 2),
+            (16, 0),
+            (6, 2),
+            (6, 1),
+            (6, 3),
+            (6, 2),
+            (6, 3),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (5, 7, Single),
+            (7, 8, Single),
+        ],
+    );
+    for (word, allowed) in [("2-methylbutan-1-yl", true), ("2-ethylpropan-1-yl", false)] {
+        let input = NameInput {
+            name: format!("2-[({word})sulfanyl]acetonitrile"),
+            language: NamingLanguage::English,
+            kind: Some(NameKind::Systematic),
+        };
+        let result = analyze_name(
+            &input,
+            &NameAnalysisOptions {
+                context: NameInterpretationContext::Molecular,
+                output_request: None,
+            },
+        )
+        .unwrap();
+        assert!(result.parsed.graph.is_isomorphic_to(&target).unwrap());
+        assert_eq!(
+            result.input_requirement.is_ok(),
+            allowed,
+            "{word}: {:?}",
+            result.supplied
+        );
+    }
+}
+
+#[test]
+fn mononuclear_child_locant_exception_is_not_masked_by_general_status() {
+    use BondKind::*;
+    let target = graph(
+        &[(7, 0), (6, 0), (6, 2), (16, 0), (6, 3)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Single),
+        ],
+    );
+    let input = NameInput {
+        name: "2-[(methan-1-yl)sulfanyl]acetonitrile".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Systematic),
+    };
+    let result = analyze_name(
+        &input,
+        &NameAnalysisOptions {
+            context: NameInterpretationContext::Molecular,
+            output_request: None,
+        },
+    )
+    .unwrap();
+    assert!(result.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(result.input_requirement.is_err());
+}

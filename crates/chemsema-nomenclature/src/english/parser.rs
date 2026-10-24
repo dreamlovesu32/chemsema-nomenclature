@@ -41,7 +41,7 @@ pub struct SimpleAlkylSubstituentAst {
 // P-29.2/P-31/P-46: interpret the written carbon parent and free-valence
 // position independently; an embedded parent need not be its standalone PIN.
 pub(crate) fn carbon_attachment_ast(word:&str)->Result<Option<(EnglishHydrocarbonNameAst,usize)>,NamingFailure> {
-    // P-63.2.2.2/P-57.1.3: retain the actual branched tert-butyl parent,
+    // P-63.2.2.2/P-57.1.2: retain the actual branched tert-butyl parent,
     // never interpret its four-carbon formula as an unbranched butyl group.
     let (parent,site)=if word=="tert-butyl" {("2-methylpropane".to_owned(),2)}
         else if word=="ethenyl" {("ethene".to_owned(),1)}

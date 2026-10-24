@@ -248,8 +248,19 @@ pub(crate) fn parse_token(word: &str) -> Result<Option<ParsedToken<'_>>, NamingF
     // P-16/P-63.2.2: inner locanted carbon groups are enclosed; the
     // compound outer enclosure advances when the inner parentheses exist.
     let expected = if inner { '[' } else { '(' };
-    let qualified =
-        outer == expected && (inner || !residue.contains('-') || residue == "tert-butyl");
+    // P-29.2/P-46.1.2/.8/.9: a legal General mother cannot confer
+    // chain/numbering eligibility on its child. Interpretation is preserved
+    // even when this independent structural qualification is unavailable.
+    let child_qualified =
+        super::super::alkane::carbon_attachment_source_qualified(&parent, attachment);
+    let forbidden_mono_locant = matches!(
+        parent.parent,
+        super::super::EnglishHydrocarbonParentAst::Acyclic { carbons: 1 }
+    ) && residue.ends_with("-1-yl");
+    let qualified = outer == expected
+        && (inner || !residue.contains('-') || residue == "tert-butyl")
+        && child_qualified
+        && !forbidden_mono_locant;
     Ok(Some(ParsedToken {
         tail,
         citation_word: unit,
