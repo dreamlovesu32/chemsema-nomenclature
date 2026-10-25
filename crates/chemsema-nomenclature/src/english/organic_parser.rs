@@ -231,7 +231,9 @@ pub(crate) fn parse_organic_name_for_ionic_anion(
     let Some(ast) = parse_organic_ast(name)? else {
         return Ok(None);
     };
-    interpret_parsed_organic_ast(ast)
+    // P-72.2.2.2.1/.2/P-63.8.3: the neutral graph is a structural
+    // reference for the mapped anion operation, not a complete neutral PIN.
+    interpret_mapped_organic_ast_in_context(ast, OrganicParentContext::OxygenAnion).map(Some)
 }
 fn interpret_parsed_organic_ast(
     ast: OrganicNameAst,
@@ -241,7 +243,17 @@ fn interpret_parsed_organic_ast(
 // P-65.6.2.3.1: structural reference assembly is not a claim that this
 // formal neutral reference is a selected complete neutral-compound name.
 pub(crate) fn interpret_mapped_organic_ast(
+    ast: OrganicNameAst,
+) -> Result<ParsedOrganicName, NamingFailure> {
+    interpret_mapped_organic_ast_in_context(ast, OrganicParentContext::Neutral)
+}
+// P-12.4/P-72.2.2.2: source construction and parent eligibility use the
+// enclosing operation. Syntax/child qualification remains on the original AST.
+#[derive(Clone, Copy)]
+enum OrganicParentContext { Neutral, OxygenAnion }
+fn interpret_mapped_organic_ast_in_context(
     mut ast: OrganicNameAst,
+    context: OrganicParentContext,
 ) -> Result<ParsedOrganicName, NamingFailure> {
     // P-12.4/P-14.4: carbonyl/phenol site locants determine connectivity even
     // when their numbering is nonpreferred; preserve that real graph.
@@ -253,7 +265,17 @@ pub(crate) fn interpret_mapped_organic_ast(
     // P-44/P-45/P-12: construct first, then assess the written parent
     // mapping. An unproved/inferior source choice never destroys the graph.
     if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..})) {
-        ast.unqualified_syntax |= !super::plan::source_parent_path_qualified(&graph,ast.carbons);
+        // P-72.2.2.2/P-77.2.2: force only the actual suffix-mapped O;
+        // another neutral OH cannot preselect this ionic source parent.
+        let parent_qualified=match context {
+            OrganicParentContext::Neutral=>super::plan::source_parent_path_qualified(&graph,ast.carbons),
+            OrganicParentContext::OxygenAnion=>match &principal_group {
+                Some(OrganicPrincipalGroupAtoms::Alcohol {oxygen,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,oxygen),
+                Some(OrganicPrincipalGroupAtoms::Acid {hydroxy,..})=>super::plan::source_parent_path_qualified_for_ionic_site(&graph,ast.carbons,hydroxy),
+                _=>false,
+            },
+        };
+        ast.unqualified_syntax |= !parent_qualified;
     }
     Ok(ParsedOrganicName {
         ast,

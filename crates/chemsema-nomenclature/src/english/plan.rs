@@ -1474,7 +1474,6 @@ fn unsupported(feature: &str) -> NamingFailure {
 pub(crate) fn ordinary_carbon_ring_domain(g:&ChemicalGraphV1)->bool {ring_aldehyde_parent::applicable(g)}
 
 pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)->bool {
-    let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
     fn selected(graph:&ChemicalGraphV1)->Result<Option<MappedNamePlan>,NamingFailure> {
         if let Some(p)=super::amide_plan::plan_substituted_amide(graph)? {return Ok(Some(p.parent().clone()));}
         let sites=graph.atoms.iter().filter(|a|a.atomic_number==7).collect::<Vec<_>>();
@@ -1488,10 +1487,22 @@ pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)
     // Qualification failure keeps the interpreted graph and stays unknown;
     // an owning unresolved/error result cannot lose to a later successful route.
     let selected=selected(graph).ok().flatten();
-    selected.is_some_and(|p|if p.family==ParentFamily::PhenolParent || matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
+    selected.is_some_and(|p|source_parent_plan_qualified(&p,graph,carbons))
+}
+// P-72.2.2.2.1/.2/P-63.8.3/P-77.2.2: use the same actual suffix-site
+// parent decision as ionic construction, without rendering or matching names.
+pub(crate) fn source_parent_path_qualified_for_ionic_site(graph:&ChemicalGraphV1,carbons:usize,oxygen:&str)->bool {
+    plan_organic_graph_for_ionic_site(graph,Some(oxygen)).ok().flatten()
+        .and_then(|p|p.structure).is_some_and(|p|source_parent_plan_qualified(&p,graph,carbons))
+}
+// P-14.4/P-44/P-45: both source contexts consume one complete numbered
+// equivalence certificate; the enclosing operation alone chooses its parent.
+fn source_parent_plan_qualified(p:&MappedNamePlan,graph:&ChemicalGraphV1,carbons:usize)->bool {
+    let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
+    if p.family==ParentFamily::PhenolParent || matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
         && p.groups.iter().any(|g|g.role==GroupRole::PrincipalAldehyde) {
-        ring_aldehyde_parent::numbered_equivalent(&p,&written)
-    }else{carbon_parent::written_path_qualified(&p,&written)})
+        ring_aldehyde_parent::numbered_equivalent(p,&written)
+    }else{carbon_parent::written_path_qualified(p,&written)}
 }
 fn halogen_word(z: u8) -> &'static str {
     match z {

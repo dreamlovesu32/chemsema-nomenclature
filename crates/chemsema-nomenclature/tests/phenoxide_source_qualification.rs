@@ -114,6 +114,35 @@ fn complete_carbon_children_keep_their_own_ether_nitrogen_and_attachment_roles()
 }
 
 #[test]
+fn ionic_side_chain_hydroxy_uses_the_mapped_anion_parent_context() {
+    // P-63.8.1/.3/P-72.2.2.2.2/P-77.2.2: these structures are supplied
+    // independently of the name interpreter; the charged O remains on the ring.
+    for (smiles,name,neutral,inferior) in [
+        ("[Li+].[O-]c1ccccc1CO","lithium 2-(hydroxymethyl)phenoxide","2-(hydroxymethyl)phenol","lithium 6-(hydroxymethyl)phenoxide"),
+        ("[Li+].[O-]c1ccccc1CCO","lithium 2-(2-hydroxyethyl)phenoxide","2-(2-hydroxyethyl)phenol","lithium 6-(2-hydroxyethyl)phenoxide"),
+    ] {
+        let g=chemsema_nomenclature::smiles::parse_smiles(smiles).unwrap();
+        let reference=english::organic_parser::parse_organic_name(neutral).unwrap().unwrap();
+        // This operation must not grant the separate neutral source a PIN.
+        assert!(reference.ast.unqualified_syntax,"neutral qualification unexpectedly changed: {neutral}");
+        let a=analyze_name(&input(name,NameKind::Preferred),&Default::default()).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert!(a.input_requirement.is_ok(),"{name}: {:?}",a.supplied);
+        assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::Preferred));
+        let n=structure_to_name(&g,&options(NameKind::Preferred)).unwrap();
+        assert_eq!(n.name,name);assert_eq!(n.iupac_designation(),a.supplied.designation);
+        assert!(name_to_structure(&input(name,NameKind::Preferred)).unwrap().graph.is_isomorphic_to(&g).unwrap());
+        assert!(name_to_structure_v2(&input(name,NameKind::Preferred)).unwrap().graph.is_isomorphic_to(&ChemicalGraphV2::from_v1(&g)).unwrap());
+        // P-14.4: changing the operation context does not excuse an inferior
+        // source numbering; its graph survives while qualification stays Unknown.
+        let wrong=analyze_name(&input(inferior,NameKind::Preferred),&Default::default()).unwrap();
+        assert!(wrong.parsed.graph.is_isomorphic_to(&g).unwrap());
+        assert_eq!(wrong.supplied.designation,None);assert!(wrong.input_requirement.is_err());
+        assert!(name_to_structure(&input(inferior,NameKind::Preferred)).is_err());
+    }
+}
+
+#[test]
 fn partial_aromatic_polyol_keeps_actual_site_and_general_graph_without_invented_pin() {
     let g=target(&[],4,false,Some((3,1,1)));
     let failure=structure_to_name(&g,&options(NameKind::Preferred)).unwrap_err();assert!(matches!(failure,NamingFailure::Unresolved {..}));
