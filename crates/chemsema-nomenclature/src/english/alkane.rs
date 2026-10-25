@@ -2835,7 +2835,7 @@ fn branch_component(
     component
 }
 
-fn paths_containing(
+pub(super) fn paths_containing(
     required: usize,
     component: &HashSet<usize>,
     adjacency: &[Vec<usize>],

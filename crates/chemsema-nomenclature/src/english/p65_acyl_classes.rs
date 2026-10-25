@@ -155,7 +155,7 @@ pub(crate) struct MappedCarboacyl {
 }
 impl MappedCarboacyl {
     pub fn pin_is_resolved(&self) -> bool {
-        !self.parent.polyacid_preference_pending()
+        !self.parent.retained_amino_parent_preference_pending()
             && !(self.sites.len() == 1
                 && self.parent.parent_family() == super::plan::ParentFamily::SaturatedCarbonChain
                 && self.parent.numbering().len() <= 3

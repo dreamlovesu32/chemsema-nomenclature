@@ -2700,8 +2700,8 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
                 let structure = plan.structure.as_ref().ok_or_else(|| NamingFailure::Internal { message: "owning organic/mononuclear plan omitted its mapped structure".into() })?;
                 // P-65.1.2/P-103.1.1: General construction survives an
                 // unresolved preferred retained-parent competition.
-                if options.kind==NameKind::Systematic && structure.polyacid_preference_pending() {
-                    return finish_verified_name_result(structure.render_general_polyacid()?);
+                if options.kind==NameKind::Systematic && structure.retained_amino_parent_preference_pending() {
+                    return finish_verified_name_result(structure.render_general_amino_parent()?);
                 }
                 let result = structure.render()?;
                 // P-12.3: a retained PIN is the same result for either request.
@@ -3608,7 +3608,7 @@ impl EnglishIupac2013Engine {
         // optional PIN analysis. A legal general spelling is not rejected just
         // because the generator prefers the retained or fully locanted name.
         if let Some(analysis) = crate::english::organic_parser::analyze_organic_name(&input.name)? {
-            let polyacid_pending=crate::english::organic_parser::polyacid_ast_preference_pending(&analysis.parsed.ast);
+            let retained_amino_pending=crate::english::organic_parser::retained_amino_ast_preference_pending(&analysis.parsed.ast);
             // P-12/P-14.3.3/P-65.1.1: only exact selected spelling inherits
             // the selected designation; a distinct admitted general AST does not.
             let designation = if analysis.parsed.ast.unqualified_syntax {
@@ -3625,7 +3625,7 @@ impl EnglishIupac2013Engine {
                 &input.name, designation, retained, &analysis.preferred, "P-12.1/P-14.3.3/P-65.1.1"));
             // P-12.4/P-65.1.2/P-103: known General use and unknown PIN
             // are different properties of this independently interpreted graph.
-            if polyacid_pending && !analysis.parsed.ast.unqualified_syntax {
+            if retained_amino_pending && !analysis.parsed.ast.unqualified_syntax {
                 if let Some(proof)=evidence.as_mut() {
                     proof.supplied.general_use=Some(true);proof.supplied.is_retained=Some(false);
                     proof.supplied.qualification_issue=analysis.preferred.as_ref().err().cloned();

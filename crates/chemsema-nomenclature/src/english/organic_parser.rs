@@ -221,10 +221,15 @@ fn interpret_parsed_organic_ast(
 // P-65.6.2.3.1: structural reference assembly is not a claim that this
 // formal neutral reference is a selected complete neutral-compound name.
 pub(crate) fn interpret_mapped_organic_ast(
-    ast: OrganicNameAst,
+    mut ast: OrganicNameAst,
 ) -> Result<ParsedOrganicName, NamingFailure> {
     let (graph, principal_group) =
         interpret_organic_ast_with_group(&ast, OrganicNumberingDomain::CompleteParent)?;
+    // P-44/P-45/P-12: construct first, then assess the written parent
+    // mapping. An unproved/inferior source choice never destroys the graph.
+    if ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..})) {
+        ast.unqualified_syntax |= !super::plan::source_parent_path_qualified(&graph,ast.carbons);
+    }
     Ok(ParsedOrganicName {
         ast,
         graph,
@@ -334,6 +339,15 @@ fn parse_organic_ast_with_suffix_sites(
     // stream is subsequently read by the common organic grammar below.
     if parent.is_none() && alkyl.is_none() {
         let written=body.strip_suffix("dinitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Dinitrile))
+            // P-31/P-62.2.4.1.2: preserve the complete amine suffix
+            // locant vector while reading the actual unsaturated parent.
+            .or_else(||(2..=20).find_map(|count| {
+                let ending=format!("-{}amine",MULTIPLIERS[count].trim_end_matches('a'));
+                let stem=body.strip_suffix(&ending)?;
+                let (parent,numbers)=stem.rsplit_once('-')?;
+                let locants=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>().ok()?;
+                (locants.len()==count).then_some((parent.to_owned(),OrganicPrincipalAst::Polyamine {locants}))
+            }))
             .or_else(||body.strip_suffix("nitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Nitrile)))
             .or_else(||body.strip_suffix("diamide").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Amide {count:2})))
             .or_else(||body.strip_suffix("amide").map(|stem|(format!("{stem}e"),OrganicPrincipalAst::Amide {count:1})))
@@ -683,15 +697,22 @@ fn parse_organic_ast_with_suffix_sites(
         // P-46.0/P-16: parse a complete carbon branch before simple
         // characteristic prefixes. Explicit parent locants remain structural.
         if let Some((tail,count,unit,citation_word,child_qualified,child_general))=carbon_branch_token(word)? {
-            // P-46/P-29: this migration owns rooted substituent words,
-            // where suffix-site constraints explicitly reserve the free valence.
-            // Do not seize whole branched parent grammars before their
-            // candidate/qualification migration is implemented.
-            if removed_h_sites.is_none() || principal!=OrganicPrincipalAst::Hydride {return Ok(None);}
+            // P-44/P-46/P-29: rooted hydrides carry explicit free-valence
+            // constraints; functional acyclic mothers have mapping-based source
+            // qualification. Unsuffixed hydrides and ring grammars remain separate.
+            if principal==OrganicPrincipalAst::Hydride && removed_h_sites.is_none()
+                || !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) {return Ok(None);}
             // P-66.1.1.3: retained dimethylformamide and related source
             // grammars must retain applicability; this numeric C-prefix
             // grammar cannot seize their unlocanted retained N words.
-            let Some(positions)=locants else {return Ok(None);};
+            let positions=if let Some(positions)=locants {
+                if sole_parent_prefix_position(&principal,carbons).is_some() {general_form=true;}
+                positions
+            } else if let Some(position)=sole_parent_prefix_position(&principal,carbons) {
+                // P-14.3.4.6: e.g. methylpropanedinitrile has one
+                // substitutable skeletal position; keep the actual attachment.
+                vec![position;count]
+            } else {return Ok(None);};
             if positions.len()!=count || positions.iter().any(|l|*l==0||*l>carbons) {return Err(invalid("carbon branch count or locants outside parent"));}
             citation_words.push(citation_word.clone());
             for locant in positions {prefixes.push(OrganicPrefixAst::CarbonChild {locant,unit:Box::new(unit.clone()),citation_word:citation_word.clone()});}
@@ -1153,7 +1174,7 @@ fn interpret_organic_ast_with_group(
         }
     }
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..})
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
             // P-32.1.1: a rooted carbon hydride AST has an actual free
             // valence operation; it is not a closed unsaturated molecule route.
             && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
@@ -1647,6 +1668,16 @@ pub(crate) fn amide_name_designation(name:&str)->Option<Option<super::general::N
         || plan.parent_family()==ParentFamily::SaturatedCarbonChain
             && ((count==1&&plan.numbering().len()<=2)||(count==2&&plan.numbering().len()==2)));
     Some(Some(if retained {D::RetainedPreferred}else{D::Preferred}))
+}
+
+// P-12/P-44/P-45: migrated branched source properties follow actual
+// written parent maps, independently of re-rendered name-string equality.
+pub(crate) fn branched_parent_name_designation(name:&str)->Option<Option<super::general::NameDesignation>> {
+    let ast=parse_organic_ast(name).ok()??;
+    if ast.principal==OrganicPrincipalAst::Hydride || !ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..})) {return None;}
+    let parsed=interpret_mapped_organic_ast(ast).ok()?;
+    if parsed.ast.unqualified_syntax || retained_amino_ast_preference_pending(&parsed.ast) {return Some(None);}
+    Some(Some(if parsed.ast.general_form {super::general::NameDesignation::GeneralSystematic}else{super::general::NameDesignation::Preferred}))
 }
 
 /// P-12.4/P-14.3.3: optional preferred-form analysis consumes the graph from
@@ -2330,17 +2361,25 @@ pub(crate) fn carbon_residue_graph_at(
 pub(crate) fn polyacid_name_designation(name:&str)->Option<Option<super::general::NameDesignation>> {
     let p=parse_organic_name(name).ok()??;
     if !matches!(p.ast.principal,OrganicPrincipalAst::Polyacid {..}) {return None;}
-    if p.ast.unqualified_syntax || polyacid_ast_preference_pending(&p.ast) {return Some(None);}
+    if p.ast.unqualified_syntax || retained_amino_ast_preference_pending(&p.ast) {return Some(None);}
     if p.ast.general_form {return Some(Some(super::general::retained_acid_designation(name)
         .unwrap_or(super::general::NameDesignation::GeneralSystematic)));}
     Some(Some(if name=="oxalic acid" {super::general::NameDesignation::RetainedPreferred}else{super::general::NameDesignation::Preferred}))
 }
 
 // P-103.1.1: AST-level source property; no generated name decides parsing.
-pub(crate) fn polyacid_ast_preference_pending(ast:&OrganicNameAst)->bool {
-    ast.family==ParentFamily::SaturatedCarbonChain && matches!(ast.carbons,4|5)
+pub(crate) fn retained_amino_ast_preference_pending(ast:&OrganicNameAst)->bool {
+    let diacid=ast.family==ParentFamily::SaturatedCarbonChain && matches!(ast.carbons,4|5)
         && matches!(ast.principal,OrganicPrincipalAst::Polyacid {external:false,..})
-        && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
+        && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}));
+    // P-103.1.1.1: source status is separate from the independently
+    // interpreted carbon-branch graph and its ordinary P44/P45 numbering.
+    let mono=ast.family==ParentFamily::SaturatedCarbonChain && matches!(ast.carbons,4|5)
+        && ast.principal==OrganicPrincipalAst::Acid && ast.prefixes.len()==2
+        && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {locant:2}))
+        && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..}
+            if (*locant==3 || ast.carbons==5&&*locant==4) && matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {carbons:1,parent_multiple_bonds,prefixes,order:crate::graph::FreeValenceOrderV1::Single,..} if parent_multiple_bonds.is_empty()&&prefixes.is_empty())));
+    diacid || mono
 }
 
 // P-32.1.1/P-29: recognize one supplied unsaturated root and its own

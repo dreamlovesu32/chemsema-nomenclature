@@ -78,6 +78,9 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    // P-12/P-44/P-45: the migrated branched parent has direct mapping
+    // qualification; a compatibility category cannot fill an unknown choice.
+    if let Some(designation)=super::organic_parser::branched_parent_name_designation(name) {return designation;}
     // P-66.1.1.1.2/P-12: use the typed structural amide source properties,
     // including retained PIN versus an admitted general systematic spelling.
     if let Some(designation)=super::organic_parser::amide_name_designation(name) {return designation;}
