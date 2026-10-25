@@ -182,6 +182,14 @@ impl OrganicIonicComponentPlan {
         let IonicPrincipal::OxygenAnion { oxygen, alcohol } = &self.principal else {
             unreachable!()
         };
+        // P-63.8.1/.3/P-12.4: the current aromatic partial-polyol join
+        // has no proved retained-versus-suffix parent choice. General source
+        // construction survives; the neutral phenol word is not PIN evidence.
+        let aromatic_polyol=*alcohol && self.precursor.parent_family()==super::plan::ParentFamily::PhenolParent
+            && self.precursor.groups().iter().any(|g|g.role==super::plan::GroupRole::HydroxyPrefix);
+        if aromatic_polyol && kind==NameKind::Preferred {
+            return Err(NamingFailure::Unresolved {message:"preferred retained/suffix parent selection for this partial aromatic polyol salt remains unimplemented; General graph construction is preserved".into(),rule_area:"P-63.8.1/P-63.8.3".into(),causes:vec![]});
+        }
         let hydrogen_word = if matches!(kind, NameKind::Systematic | NameKind::Retained) {
             self.precursor
                 .hydrogen_diacid_anion(kind == NameKind::Retained)?
@@ -203,6 +211,7 @@ impl OrganicIonicComponentPlan {
         // P-12.1: a system-constructed PIN does not become a general-only
         // name just because the request asked for systematic construction.
         let output_kind = if kind == NameKind::Systematic
+            && !aromatic_polyol
             && self.precursor.render_oxygen_anion(oxygen, false)?.0 == word
         {
             NameKind::Preferred
@@ -1493,6 +1502,7 @@ fn parse_ionic_anion_word(word: &str) -> Result<Option<ParsedAnionWord>, NamingF
     for (root, alcohol, substitutable,retained_preferred) in [
         ("tert-butoxide", "2-methylpropan-2-ol", false,true),
         ("isopropoxide", "propan-2-ol", false,false),
+        ("phenoxide", "phenol", true,true),
         ("methoxide", "methan-1-ol", true,true),
         ("ethoxide", "ethan-1-ol", true,true),
         ("propoxide", "propan-1-ol", true,true),

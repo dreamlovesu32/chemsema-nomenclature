@@ -243,12 +243,13 @@ fn interpret_parsed_organic_ast(
 pub(crate) fn interpret_mapped_organic_ast(
     mut ast: OrganicNameAst,
 ) -> Result<ParsedOrganicName, NamingFailure> {
-    // P-12.4/P-14.4: carbonyl site locants determine connectivity even
+    // P-12.4/P-14.4: carbonyl/phenol site locants determine connectivity even
     // when their numbering is nonpreferred; preserve that real graph.
     let carbonyl=matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::ExternalAldehyde {..});
+    let mapped_numbering=carbonyl||ast.family==ParentFamily::PhenolParent;
     let (graph, principal_group) = interpret_organic_ast_with_group(&ast,
-        if carbonyl {OrganicNumberingDomain::SuffixOperationParent}else{OrganicNumberingDomain::CompleteParent})?;
-    if carbonyl {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
+        if mapped_numbering {OrganicNumberingDomain::SuffixOperationParent}else{OrganicNumberingDomain::CompleteParent})?;
+    if mapped_numbering {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
     // P-44/P-45/P-12: construct first, then assess the written parent
     // mapping. An unproved/inferior source choice never destroys the graph.
     if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..})) {
@@ -878,7 +879,8 @@ fn parse_organic_ast_with_suffix_sites(
             // P-66.6.1.1.3/.1.3: external-aldehyde ring mothers now
             // own the same typed carbon children and physical map proof.
             let mapped_ring=matches!(principal,OrganicPrincipalAst::ExternalAldehyde {..})
-                && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent);
+                && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
+                ||family==ParentFamily::PhenolParent&&principal==(OrganicPrincipalAst::Alcohol {locant:1});
             if principal==OrganicPrincipalAst::Hydride && removed_h_sites.is_none()
                 || !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!mapped_ring {return Ok(None);}
             // P-66.1.1.3: retained dimethylformamide and related source

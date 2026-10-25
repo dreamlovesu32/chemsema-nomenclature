@@ -325,6 +325,13 @@ impl MappedNamePlan {
     // Structural prefix records remain mapped until the final realization.
     pub(super) fn suffix_operation_prefix_records(&self)->Vec<Substituent>{self.prefixes()}
 
+    // P-16.5.2.4/P-16.5.4: suffix/retained-root operations reuse the
+    // same typed ordinary derived-prefix nesting as the complete plan.
+    fn render_mapped_prefix_groups(&self,groups:&[super::alkane::PrefixGroup])->Result<String,NamingFailure> {
+        let words=self.substituents.iter().filter(|b|residue_branch_complex(b)).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+        render_derived_residue_groups(groups,&words).ok_or_else(||unsupported("mapped prefix multiplicity or enclosing marks"))
+    }
+
     // P-61.3.1/P-14.4: realize already selected mapped prefixes at the end
     // of structural decisions; this helper makes no chemical choices.
     // P-14.3.4.5: caller proves uniform replacement of every remaining
@@ -1481,7 +1488,7 @@ pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)
     // Qualification failure keeps the interpreted graph and stays unknown;
     // an owning unresolved/error result cannot lose to a later successful route.
     let selected=selected(graph).ok().flatten();
-    selected.is_some_and(|p|if matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
+    selected.is_some_and(|p|if p.family==ParentFamily::PhenolParent || matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
         && p.groups.iter().any(|g|g.role==GroupRole::PrincipalAldehyde) {
         ring_aldehyde_parent::numbered_equivalent(&p,&written)
     }else{carbon_parent::written_path_qualified(&p,&written)})
@@ -1621,6 +1628,25 @@ pub(crate) fn benzene_cycle(
         }
     });
     (aromatic || kekule).then_some(path)
+}
+
+// P-22.1.2/P-63.1.1.1: retain the actual anchored benzene component
+// while pendant carbon trees remain complete substituent candidates. A second
+// carbon cycle or a saturated core cannot obtain a guessed benzene parent.
+fn anchored_benzene_cycle(graph:&ChemicalGraphV1,start:&str)->Option<Vec<String>> {
+    let mut core=BTreeSet::new();let mut pending=vec![start.to_owned()];
+    while let Some(id)=pending.pop() {
+        if !graph.atoms.iter().any(|a|a.id==id&&a.atomic_number==6)||!core.insert(id.clone()) {continue;}
+        for (next,_) in neighbors(graph,&id) {
+            if graph.atoms.iter().any(|a|a.id==next&&a.atomic_number==6) {pending.push(next.to_owned());}
+        }
+    }
+    loop {
+        let leaves=core.iter().filter(|id|neighbors(graph,id).iter().filter(|(n,_)|core.contains(*n)).count()<2).cloned().collect::<Vec<_>>();
+        if leaves.is_empty() {break;}
+        for leaf in leaves {core.remove(&leaf);}
+    }
+    benzene_cycle(graph,&core,start)
 }
 
 /// `None` means outside the migrated domain. Once recognized, invalid chemistry or
@@ -2076,6 +2102,11 @@ fn plan_organic_graph_on_path(
             },
         });
     }
+    // P-63.1.1.1/P-63.8.1: known ring membership prevents an off-ring
+    // O/N carrier from being stolen from a complete carbon child.
+    let phenol_ring=groups.first().filter(|g|g.role==GroupRole::PrincipalAlcohol)
+        .and_then(|g|anchored_benzene_cycle(graph,&g.parent_atom));
+    let attachment_path=forced_path.or(phenol_ring.as_deref());
     // P-41/P-62.2.3: first select the senior functional mother. Its C-C
     // component determines the attachment; other N-bound C residues are
     // mapped children, not extra atoms competing to form the mother chain.
@@ -2095,7 +2126,7 @@ fn plan_organic_graph_on_path(
             let FunctionalOccurrence::SubstitutedAmino { nitrogen, attached_atoms } = fact else { continue; };
             let attached = attached_atoms.iter().filter(|id| mother.contains(*id)).collect::<Vec<_>>();
             if attached.is_empty() { continue; }
-            if forced_path.is_some_and(|path|!path.contains(attached[0])) {continue;}
+            if attachment_path.is_some_and(|path|!path.contains(attached[0])) {continue;}
             // P-62.2.3/P-66: carbonyl-bound N is not an ordinary amine;
             // a reconnecting/cyclic N is not a detachable amino prefix.
             if attached.len() != 1 || attached_atoms.iter().any(|id| facts.iter().any(|f|
@@ -2117,7 +2148,7 @@ fn plan_organic_graph_on_path(
     // P-63.2.2/P-41: the principal occurrence fixes the mother component;
     // rooted chalcogen children remain mapped attachments, not parent carbons.
     if let Some(anchor)=groups.first().map(|g|g.parent_atom.clone()) {
-        let Some(children)=chalcogen_residue::attachments(graph,&anchor,&excluded,forced_path)? else {return Ok(None);};
+        let Some(children)=chalcogen_residue::attachments(graph,&anchor,&excluded,attachment_path)? else {return Ok(None);};
         for child in children {
             if let SubstituentStructure::ChalcogenEther {chalcogen,atoms,..}=&child.structure {
                 excluded.insert(chalcogen.clone());excluded.extend(atoms.iter().cloned());
@@ -2185,7 +2216,7 @@ fn plan_organic_graph_on_path(
     } else if let Some(group) = groups.first().filter(|g| g.role == GroupRole::PrincipalAlcohol) {
         // P-63.1.1.1/P-14.4: phenol anchors the OH-bearing C at1;
         // actual cycle adjacency supplies both candidate directions.
-        let Some(path) = benzene_cycle(graph, &carbons, &group.parent_atom) else { return Ok(None); };
+        let Some(path) = phenol_ring.or_else(||benzene_cycle(graph, &carbons, &group.parent_atom)) else { return Ok(None); };
         (ParentFamily::PhenolParent, path)
     } else if let Some(group) = groups
         .first()
@@ -2227,7 +2258,7 @@ fn plan_organic_graph_on_path(
     accounted.extend(parent.iter().cloned());
     // P-44/P-46: all actual off-path components are mapped branches.
     // The ester O-side organyl remains outside the numbered carbon parent.
-    if forced_path.is_some() {
+    if forced_path.is_some() || family==ParentFamily::PhenolParent {
         let allowed=graph.atoms.iter().map(|a|a.id.clone()).filter(|id|!parent.contains(id)&&!excluded.contains(id)).collect::<BTreeSet<_>>();
         for carbon in &path {
             for (root,kind) in neighbors(graph,carbon) {
@@ -3192,6 +3223,10 @@ impl MappedNamePlan {
             g.role == GroupRole::PrincipalAlcohol
                 && matches!(&g.occurrence, FunctionalOccurrence::Hydroxy { oxygen: site, .. } if site == oxygen)
         })?;
+        // P-63.8.1/P-72.2.2.2.2: the retained aromatic parent is
+        // substitutable; partial-polyol parent selection is a separate join.
+        if self.family==ParentFamily::PhenolParent && self.locant(&principal.parent_atom)==1
+            && !self.groups.iter().any(|g|g.role==GroupRole::HydroxyPrefix) {return Some("phenoxide");}
         (self.family == ParentFamily::SaturatedCarbonChain
             && (1..=4).contains(&self.numbering.len())
             && self.locant(&principal.parent_atom) == 1
@@ -3244,8 +3279,7 @@ impl MappedNamePlan {
                     // explicit-locant general form is our current spelling
                     // choice, not proof an omitted-locant systematic input is
                     // illegal. Its wider inverse grammar remains unimplemented.
-                    let prefix = render_prefix_groups(&group_substituents(&self.prefixes()))
-                        .ok_or_else(|| unsupported("systematic anion prefix multiplicity"))?;
+                    let prefix = self.render_mapped_prefix_groups(&group_substituents(&self.prefixes()))?;
                     return Ok((format!("{prefix}{base}"), named.decisions));
                 }
             }
@@ -3282,15 +3316,13 @@ impl MappedNamePlan {
                 groups
                     .iter()
                     .map(|g| {
-                        render_prefix_groups(std::slice::from_ref(g))
+                        self.render_mapped_prefix_groups(std::slice::from_ref(g))
                             .map(|s| s.split_once('-').unwrap().1.to_owned())
                     })
-                    .collect::<Option<Vec<_>>>()
-                    .ok_or_else(|| unsupported("anion prefix multiplicity"))?
+                    .collect::<Result<Vec<_>,_>>()?
                     .join("")
             } else {
-                render_prefix_groups(&groups)
-                    .ok_or_else(|| unsupported("anion prefix multiplicity"))?
+                self.render_mapped_prefix_groups(&groups)?
             };
             Ok((format!("{prefix}{root}"), named.decisions))
         } else {

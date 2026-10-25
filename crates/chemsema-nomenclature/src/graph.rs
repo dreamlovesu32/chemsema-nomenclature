@@ -680,11 +680,20 @@ impl ChemicalGraphV1 {
     /// Exact attributed-graph isomorphism. Atom ids, array order, bond ids, and component ids are
     /// intentionally ignored; chemical attributes and bond kinds are preserved.
     pub fn is_isomorphic_to(&self, other: &Self) -> Result<bool, String> {
+        self.is_isomorphic_to_with_atom_colors(other,&HashMap::new(),&HashMap::new())
+    }
+
+    /// Exact chemical attributes plus independent mapped-position colors.
+    /// Internal naming certificates use this without changing elements,
+    /// isotope/charge/H, bonds, components or stereo to encode a locant.
+    pub(crate) fn is_isomorphic_to_with_atom_colors(&self,other:&Self,left_colors:&HashMap<String,usize>,right_colors:&HashMap<String,usize>)->Result<bool,String> {
+        if left_colors.keys().any(|id|!self.atoms.iter().any(|a|&a.id==id))
+            ||right_colors.keys().any(|id|!other.atoms.iter().any(|a|&a.id==id)) {return Err("mapped-position color references an unknown atom".into());}
         // Source-backed naming routes frequently compare a graph with the
         // exact graph object reconstructed by the inverse parser. Avoid the
         // combinatorial search in that common case; the general ID-agnostic
         // isomorphism path below remains authoritative for reordered graphs.
-        if self == other {
+        if self == other && left_colors==right_colors {
             return Ok(true);
         }
         let left = IndexedGraph::from_chemical_graph(self)?;
@@ -764,6 +773,8 @@ impl ChemicalGraphV1 {
             let matches: Vec<usize> = (0..right.atoms.len())
                 .filter(|right_node| {
                     same_atom(&left.atoms[left_node], &right.atoms[*right_node])
+                        && left_colors.get(&left.atoms[left_node].id).copied().unwrap_or(0)
+                            ==right_colors.get(&right.atoms[*right_node].id).copied().unwrap_or(0)
                         && left_components[left.atoms[left_node].id.as_str()]
                             == right_components[right.atoms[*right_node].id.as_str()]
                         && left_free_valences[left.atoms[left_node].id.as_str()]

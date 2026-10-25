@@ -34,18 +34,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     pin(
-        "lithium phenoxide",
-        "[O-]C1=CC=CC=C1.[Li+]",
-        "P-63.8.1",
-        "preferred retained anion",
-    ),
-    general(
-        "lithium phenolate",
-        "[O-]C1=CC=CC=C1.[Li+]",
-        "P-63.8.1",
-        "systematic compound-suffix alternative",
-    ),
-    pin(
         "disodium benzene-1,2-bis(olate)",
         "[O-]C1=C([O-])C=CC=C1.[Na+].[Na+]",
         "P-63.8.1",
@@ -93,12 +81,20 @@ pub(crate) fn parse_p63_8_source(
     name: &str,
     requested_kind: Option<NameKind>,
 ) -> Result<(ChemicalGraphV1, NamingResult), NamingFailure> {
-    if let Some(parsed) = super::ionic_plan::parse_ionic_name(name)? {
-        if let Some(plan) = super::ionic_plan::plan_ionic_graph(&parsed.graph)?
+    // P-12.1/P-63.8.1: the compatibility consumer uses the same source
+    // evidence as public interpretation. A selected PIN cannot qualify a
+    // different General or unproved supplied spelling.
+    if let Some(analysis) = super::ionic_plan::analyze_ionic_name(name)? {
+        if let Some(plan) = super::ionic_plan::plan_ionic_graph(&analysis.parsed.graph)?
             && plan.is_alcohol()
         {
+            if let Some(kind)=requested_kind {
+                let qualified=analysis.supplied_designation.is_some_and(|d|d.satisfies(kind))
+                    ||kind==NameKind::Systematic&&analysis.supplied_general_use==Some(true);
+                if !qualified {return Err(unsupported("supplied hydroxy-salt spelling does not meet its requested source designation"));}
+            }
             let named = plan.render(requested_kind.unwrap_or(NameKind::Preferred))?;
-            return Ok((parsed.graph, named));
+            return Ok((analysis.parsed.graph, named));
         }
     }
     ensure_traditional_anions()?;
@@ -200,21 +196,6 @@ const fn pin(
     }
 }
 
-const fn general(
-    name: &'static str,
-    smiles: &'static str,
-    section: &'static str,
-    rule: &'static str,
-) -> SourceName {
-    SourceName {
-        name,
-        smiles,
-        kind: NameKind::Systematic,
-        section,
-        rule,
-    }
-}
-
 fn invalid(message: impl ToString) -> NamingFailure {
     NamingFailure::InvalidInput {
         message: message.to_string(),
@@ -243,6 +224,19 @@ mod tests {
                 .count(),
             6
         );
+    }
+
+    #[test]
+    fn migrated_owner_keeps_source_requirement_separate_from_selected_output() {
+        // PDF547/P63.8.1 and800-801/P72: the alternative remains a
+        // complete real structure but does not meet a Preferred source request.
+        let expected=crate::smiles::parse_smiles("[Li+].[O-]c1ccccc1").unwrap();
+        let (graph,named)=parse_p63_8_source("lithium phenolate",Some(NameKind::Systematic)).unwrap();
+        assert!(graph.is_isomorphic_to(&expected).unwrap());assert_eq!(named.name,"lithium phenolate");
+        assert!(parse_p63_8_source("lithium phenolate",Some(NameKind::Preferred)).is_err());
+        assert!(parse_p63_8_source("lithium 6-methylphenoxide",Some(NameKind::Preferred)).is_err());
+        let (graph,named)=parse_p63_8_source("lithium phenoxide",Some(NameKind::Preferred)).unwrap();
+        assert!(graph.is_isomorphic_to(&expected).unwrap());assert_eq!(named.name,"lithium phenoxide");
     }
 
     #[test]

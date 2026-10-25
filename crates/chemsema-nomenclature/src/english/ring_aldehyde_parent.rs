@@ -370,8 +370,9 @@ pub(super) fn plan(
     }))
 }
 
-// P-44/P-45: numbered physical ring plus every pendant atom proves
-// equivalence. Strings are structural signatures, never generated names.
+// P-14.4/P-44/P-45: numbered physical ring plus every pendant atom
+// proves equivalence. Full colored-graph comparison also retains cyclic
+// side groups; it does not recursively assume every pendant is a tree.
 pub(super) fn numbered_equivalent(p: &MappedNamePlan, written: &[String]) -> bool {
     let selected = p
         .numbering
@@ -384,41 +385,15 @@ pub(super) fn numbered_equivalent(p: &MappedNamePlan, written: &[String]) -> boo
         return false;
     }
     let core = selected.iter().cloned().collect::<BTreeSet<_>>();
-    fn branch(g: &ChemicalGraphV1, id: &str, from: &str, core: &BTreeSet<String>) -> String {
-        let a = g.atoms.iter().find(|a| a.id == id).unwrap();
-        let mut children = neighbors(g, id)
-            .into_iter()
-            .filter(|(n, _)| *n != from && !core.contains(*n))
-            .map(|(n, k)| format!("{k:?}{}", branch(g, n, id, core)))
-            .collect::<Vec<_>>();
-        children.sort();
-        format!(
-            "{}:{}:{:?}:{}:{:?}:{children:?}",
-            a.atomic_number, a.implicit_hydrogens, a.isotope, a.formal_charge, a.radical
-        )
+    let mut reference=p.graph.clone();
+    // P-22.1.2: only a validated actual benzene core receives the private
+    // encoding certificate. Neither H/charge nor original edges are repaired.
+    if matches!(p.family,ParentFamily::BenzeneParent|ParentFamily::PhenolParent) {
+        if benzene_cycle(&reference,&core,&selected[0]).is_none() {return false;}
+        for bond in &mut reference.bonds {if bond.atoms.iter().all(|a|core.contains(a)) {bond.kind=BondKind::Aromatic;}}
     }
-    let signature = |path: &[String]| {
-        path.iter()
-            .enumerate()
-            .map(|(i, id)| {
-                let next = &path[(i + 1) % path.len()];
-                let edge = neighbors(&p.graph, id)
-                    .into_iter()
-                    .find(|(n, _)| *n == next)
-                    .map(|(_, k)| k);
-                // P-22.1.2: the fully validated benzene cycle's aromatic and
-                // alternate Kekule edges have one chemical parent identity. Original
-                // graph bonds stay untouched; only this equivalence certificate uses it.
-                let edge = if edge.is_some() && p.family == ParentFamily::BenzeneParent {
-                    Some(BondKind::Aromatic)
-                } else {
-                    edge
-                };
-                (edge, branch(&p.graph, id, "", &core))
-            })
-            .collect::<Vec<_>>()
-    };
-    signature(&selected) == signature(written)
+    let colors=|path:&[String]|path.iter().enumerate().map(|(i,id)|(id.clone(),i+1)).collect();
+    reference.is_isomorphic_to_with_atom_colors(&reference,&colors(&selected),&colors(written)).unwrap_or(false)
 }
 
 // P-66.6.1.1.3/.1.2.1: the selected mapped ring and original CHO
