@@ -403,6 +403,12 @@ impl MappedNamePlan {
         branches: &[SubstituentAttachment],
     ) -> Result<String, NamingFailure> {
         let locant=atoms.iter().position(|a| a==attachment).ok_or_else(||unsupported("carbon attachment is outside residue"))?+1;
+        // P-57.1.2, PDF463: this complete unsubstituted retained
+        // prefix takes priority over its systematic compound-prefix form.
+        if atoms.len()==3 && locant==2 && order==FreeValenceOrderV1::Single && parent_multiple_bonds.is_empty() && branches.len()==1 && branches[0].parent_atom==atoms[1]
+            && matches!(&branches[0].structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,order:FreeValenceOrderV1::Single,branches} if atoms.len()==1 && parent_multiple_bonds.is_empty() && branches.is_empty()) {
+            return Ok("tert-butyl".into());
+        }
         let stem=ALKANE_ROOTS.get(atoms.len()).ok_or_else(||unsupported("carbon residue exceeds root vocabulary"))?;
         let ending = match order {
             FreeValenceOrderV1::Single => "yl",
@@ -426,11 +432,11 @@ impl MappedNamePlan {
                     locant: atoms.iter().position(|a| a == &b.parent_atom).unwrap() + 1,
                     base_name: word.clone(),
                     alphabet_key: word,
-                    complex: matches!(b.structure,SubstituentStructure::SubstitutedAmino {..}),
+                    complex: residue_branch_complex(b),
                 })
             })
             .collect::<Result<Vec<_>,NamingFailure>>()?;
-        let words=branches.iter().filter(|b|matches!(b.structure,SubstituentStructure::SubstitutedAmino {..})).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+        let words=branches.iter().filter(|b|residue_branch_complex(b)).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
         let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_amino_groups(groups,&words);
         let mut groups = group_substituents(&prefixes);
         // P-16.5: enclosing a compound group containing round marks uses square marks.
@@ -500,6 +506,7 @@ impl MappedNamePlan {
                 ),
                 _ => unreachable!("qualified mononuclear substituent"),
             };
+            let (compound,has_locants)=if word=="tert-butyl" {(false,false)}else{(compound,has_locants)};
             words.push((word, compound, has_locants));
         }
         // P-14.5.1/.2/.4: compare the complete unit before outer multiplication.
@@ -1035,6 +1042,9 @@ impl MappedNamePlan {
         // P-32.1.1: the actual child bond map is retained through final realization.
         if self.substituents.iter().chain(n_substituents).any(has_unsaturated_child) {
             result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p32.1.1.mapped-child".into(),source_section:"P-32.1.1".into(),summary:"retained actual ene/yne child bonds and assigned free-valence locants before unsaturation and detachable prefixes".into()});
+        }
+        if self.substituents.iter().chain(n_substituents).any(has_branched_child) {
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p46.1.2".into(),source_section:"P-46.1.2".into(),summary:"retained the selected root-containing principal carbon path and recursively mapped every off-path carbon component before realization".into()});
         }
         let prefixes = self.prefixes();
         let words=self.substituents.iter().filter(|b|matches!(b.structure,SubstituentStructure::SubstitutedAmino {..})).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
@@ -3129,6 +3139,7 @@ impl MappedNamePlan {
                 SubstituentStructure::Phenyl { .. } => ("phenyl".into(), false, false),
                 _ => return Err(unsupported("unmigrated N-child structure")),
             };
+            let word=if word.0=="tert-butyl" {(word.0,false,false)}else{word};
             words
                 .entry(word)
                 .or_default()
@@ -3243,6 +3254,15 @@ impl MappedNamePlan {
     }
 }
 
+// P-16.3.5/P-46.0: recursive compound carbon branches share derived marks.
+fn residue_branch_complex(b:&SubstituentAttachment)->bool {
+    match &b.structure {
+        SubstituentStructure::SubstitutedAmino {..}=>true,
+        SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,branches,..}=>
+            (!branches.is_empty() || atoms.first()!=Some(&b.attachment_atom) || !parent_multiple_bonds.is_empty() && atoms.len()>2) && residue_branch_word(b).is_ok_and(|w|w!="tert-butyl"),
+        _=>false,
+    }
+}
 // P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
 pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
     Ok(match &branch.structure {
@@ -3250,6 +3270,8 @@ pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,
         SubstituentStructure::Hydroxy {..}=>"hydroxy".into(),
         SubstituentStructure::Amino {..}=>"amino".into(),
         SubstituentStructure::SubstitutedAmino {children,..}=>MappedNamePlan::substituted_amino_word(children)?,
+        // P-46.0/P-29.2: actual recursively mapped carbon branches.
+        SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,order,branches}=>MappedNamePlan::hydrocarbyl_word_at(atoms,&branch.attachment_atom,*order,parent_multiple_bonds,branches)?,
         _=>return Err(unsupported("rooted carbon prefix outside migrated class")),
     })
 }
@@ -3292,5 +3314,12 @@ fn has_unsaturated_child(child:&SubstituentAttachment)->bool {
     match &child.structure {
         SubstituentStructure::Hydrocarbyl {parent_multiple_bonds,branches,..}=>!parent_multiple_bonds.is_empty()||branches.iter().any(has_unsaturated_child),
         SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_unsaturated_child),_=>false,
+    }
+}
+// P-46.0/.1.2: observe the actual recursive plan, not the name's spelling.
+fn has_branched_child(child:&SubstituentAttachment)->bool {
+    match &child.structure {
+        SubstituentStructure::Hydrocarbyl {branches,..}=>branches.iter().any(|b|matches!(b.structure,SubstituentStructure::Hydrocarbyl {..})||has_branched_child(b)),
+        SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_branched_child),_=>false,
     }
 }

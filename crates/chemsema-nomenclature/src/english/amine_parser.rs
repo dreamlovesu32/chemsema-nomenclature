@@ -75,7 +75,7 @@ fn simple_head(text: &str) -> Option<&str> {
             best = Some(size);
         }
     };
-    for word in ["phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl"] {
+    for word in ["tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
@@ -126,7 +126,7 @@ fn qualified_group_word(
     framed: bool,
 ) -> bool {
     let compound =
-        matches!(node, AmineNSubstituentAst::Hydrocarbyl { prefixes, .. } if !prefixes.is_empty());
+        word!="tert-butyl" && matches!(node, AmineNSubstituentAst::Hydrocarbyl { prefixes, .. } if !prefixes.is_empty());
     super::orthography::qualified_carbon_group_word(word, compound, count, term, framed)
 }
 // P-16.6.2/P-62.2.2: a typed N-locant list with simple or enclosed

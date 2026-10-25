@@ -40,7 +40,7 @@ pub(super) fn component(
 
 // P-29.3.2/P-32.1.1/P-62.2.3/P-41: the attachment supplies the substituent
 // suffix; OH and N are prefix roles even when they would win in a closed molecule.
-// This bounded family represents complete linear carbon components with actual single/double/triple bonds.
+// This bounded family represents complete carbon trees with actual single/double/triple bonds, recursively mapped branches and a typed single external attachment.
 pub(super) fn carbon_child(
     g: &ChemicalGraphV1,
     carrier: &str,
@@ -78,9 +78,254 @@ pub(super) fn carbon_child(
             }
         }
     }
-    let Some(mut path) = super::plan::carbon_chain(g, &carbons, true) else {
+    // P-46.1.2/.4: this neutral standard-valence carbon-tree family has
+    // no skeletal heteroatom criterion. Compare length and actual multiple
+    // bond counts before constructing the lower-priority prefix candidates.
+    if carbons.len() > 20 {
+        return Ok(None);
+    }
+    let edges = carbons
+        .iter()
+        .map(|id| {
+            neighbors(g, id)
+                .iter()
+                .filter(|(n, _)| carbons.contains(*n))
+                .count()
+        })
+        .sum::<usize>();
+    if edges != 2 * carbons.len().saturating_sub(1) {
+        return Ok(None);
+    }
+    let leaves = carbons
+        .iter()
+        .filter(|id| {
+            neighbors(g, id)
+                .iter()
+                .filter(|(n, _)| carbons.contains(*n))
+                .count()
+                <= 1
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    let mut paths = Vec::new();
+    for start in &leaves {
+        let mut todo = vec![(start.clone(), Vec::<String>::new())];
+        while let Some((id, mut path)) = todo.pop() {
+            if path.contains(&id) {
+                continue;
+            }
+            path.push(id.clone());
+            if leaves.contains(&id)
+                && (path.len() > 1 || carbons.len() == 1)
+                && path.iter().any(|n| n == root)
+            {
+                paths.push(path.clone());
+            }
+            for (next, _) in neighbors(g, &id) {
+                if carbons.contains(next) && !path.iter().any(|n| n == next) {
+                    todo.push((next.into(), path.clone()));
+                }
+            }
+        }
+    }
+    let rank = |path: &Vec<String>| {
+        let bonds = path
+            .windows(2)
+            .map(|p| {
+                neighbors(g, &p[0])
+                    .into_iter()
+                    .find(|(n, _)| *n == p[1])
+                    .unwrap()
+                    .1
+            })
+            .collect::<Vec<_>>();
+        (
+            path.len(),
+            bonds
+                .iter()
+                .filter(|k| matches!(k, BondKind::Double | BondKind::Triple))
+                .count(),
+            bonds.iter().filter(|k| **k == BondKind::Double).count(),
+        )
+    };
+    let Some(best) = paths.iter().map(&rank).max() else {
         return Ok(None);
     };
+    let mut candidates = Vec::new();
+    for path in paths.into_iter().filter(|p| rank(p) == best) {
+        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path)? else {
+            return Ok(None);
+        };
+        candidates.push(candidate);
+    }
+    // P-46.1.8-.13: reuse the reviewed profile comparator, not raw spelling.
+    let profile = |a: &Attachment| -> Result<_, NamingFailure> {
+        use super::preferred::*;
+        let Structure::Hydrocarbyl {
+            atoms,
+            parent_multiple_bonds,
+            branches,
+            ..
+        } = &a.structure
+        else {
+            unreachable!()
+        };
+        let site = atoms.iter().position(|n| n == root).unwrap() + 1;
+        Ok(P46PrincipalSubstituentChainProfile {
+            name: String::new(),
+            method: if site == 1 {
+                P46SubstituentMethod::AlkylMethod1
+            } else {
+                P46SubstituentMethod::AlkanylMethod2
+            },
+            skeletal_atoms: atoms.len(),
+            heteroatoms: vec![],
+            multiple_bonds: parent_multiple_bonds.len(),
+            double_bonds: parent_multiple_bonds
+                .iter()
+                .filter(|(_, k)| *k == BondKind::Double)
+                .count(),
+            multiple_bond_locants: parent_multiple_bonds.iter().map(|(l, _)| *l).collect(),
+            double_bond_locants: parent_multiple_bonds
+                .iter()
+                .filter_map(|(l, k)| (*k == BondKind::Double).then_some(*l))
+                .collect(),
+            free_valences: vec![FreeValence {
+                locant: site,
+                order: FreeValenceOrder::Single,
+            }],
+            nonstandard_bonding_atoms: vec![],
+            substituents: branches
+                .iter()
+                .map(|b| {
+                    Ok(SubstituentLocant {
+                        name: super::plan::residue_branch_word(b)?,
+                        locant: atoms.iter().position(|n| n == &b.parent_atom).unwrap() + 1,
+                    })
+                })
+                .collect::<Result<Vec<_>, NamingFailure>>()?,
+            high_bonding_number_substituents: vec![],
+            isotopic_units: vec![],
+            z_double_bonds: 0,
+            r_chirality_centers: 0,
+        })
+    };
+    let profiles = candidates
+        .iter()
+        .map(profile)
+        .collect::<Result<Vec<_>, _>>()?;
+    let compare = |a: usize, b: usize| {
+        super::preferred::P46_PRINCIPAL_CHAIN_CRITERIA
+            .iter()
+            .map(|c| {
+                super::preferred::compare_p46_principal_chain_profiles(
+                    &profiles[a],
+                    &profiles[b],
+                    *c,
+                )
+            })
+            .find(|o| !o.is_eq())
+            .unwrap_or(std::cmp::Ordering::Equal)
+    };
+    let mut winner = 0;
+    for i in 1..candidates.len() {
+        if compare(i, winner).is_lt() {
+            winner = i;
+        }
+    }
+    // P-46 has no final lexical fallback. A tree automorphism respecting
+    // every numbered parent position proves equivalence of tied mappings.
+    fn signature(
+        g: &ChemicalGraphV1,
+        id: &str,
+        from: &str,
+        allowed: &BTreeSet<String>,
+        path: &[String],
+    ) -> String {
+        let atom = g.atoms.iter().find(|a| a.id == id).unwrap();
+        let mut children = neighbors(g, id)
+            .into_iter()
+            .filter(|(n, _)| *n != from && allowed.contains(*n))
+            .map(|(n, k)| format!("{k:?}{}", signature(g, n, id, allowed, path)))
+            .collect::<Vec<_>>();
+        children.sort();
+        format!(
+            "{}:{}:{}:{children:?}",
+            atom.atomic_number,
+            atom.implicit_hydrogens,
+            path.iter()
+                .position(|n| n == id)
+                .map(|i| i + 1)
+                .unwrap_or(0)
+        )
+    }
+    fn path(a: &Attachment) -> &[String] {
+        match &a.structure {
+            Structure::Hydrocarbyl { atoms, .. } => atoms.as_slice(),
+            _ => unreachable!(),
+        }
+    }
+    for i in 0..candidates.len() {
+        if i != winner
+            && compare(i, winner).is_eq()
+            && signature(g, root, carrier, allowed, path(&candidates[i]))
+                != signature(g, root, carrier, allowed, path(&candidates[winner]))
+        {
+            return Err(NamingFailure::Unresolved {
+                message:
+                    "non-equivalent rooted carbon paths remain tied under implemented P-46 criteria"
+                        .into(),
+                rule_area: "P-46.1".into(),
+                causes: vec![],
+            });
+        }
+    }
+    Ok(Some(candidates.swap_remove(winner)))
+}
+
+// P-46.1/P-12.4: source qualification checks the written atom mapping,
+// not whether a generated string reproduces the source word. Interpretation
+// has already constructed this real ordinary tree independently.
+pub(super) fn source_path_qualified(g: &ChemicalGraphV1, root: &str, written: &[String]) -> bool {
+    let allowed = g.atoms.iter().map(|a| a.id.clone()).collect();
+    let Ok(Some(selected)) = carbon_child(g, "__external__", root, &allowed, 0) else {
+        return false;
+    };
+    let Structure::Hydrocarbyl { atoms, .. } = &selected.structure else {
+        return false;
+    };
+    fn signature(g: &ChemicalGraphV1, id: &str, from: &str, path: &[String]) -> String {
+        let a = g.atoms.iter().find(|a| a.id == id).unwrap();
+        let mut children = neighbors(g, id)
+            .into_iter()
+            .filter(|(n, _)| *n != from)
+            .map(|(n, k)| format!("{k:?}{}", signature(g, n, id, path)))
+            .collect::<Vec<_>>();
+        children.sort();
+        format!(
+            "{}:{}:{}:{children:?}",
+            a.atomic_number,
+            a.implicit_hydrogens,
+            path.iter()
+                .position(|n| n == id)
+                .map(|i| i + 1)
+                .unwrap_or(0)
+        )
+    }
+    signature(g, root, "__external__", written) == signature(g, root, "__external__", atoms)
+}
+
+// P-46.0/P-29.2: construct all actual off-path components recursively.
+fn carbon_child_on_path(
+    g: &ChemicalGraphV1,
+    carrier: &str,
+    root: &str,
+    allowed: &BTreeSet<String>,
+    depth: usize,
+    mut path: Vec<String>,
+) -> Result<Option<Attachment>, NamingFailure> {
+    let atom = |id: &str| g.atoms.iter().find(|a| a.id == id).unwrap();
+    let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
     let mut covered = carbons.clone();
     let mut branches = Vec::new();
     for carbon in &carbons {
@@ -100,6 +345,19 @@ pub(super) fn carbon_child(
             let a = atom(id);
             let links = neighbors(g, id);
             let structure = match a.atomic_number {
+                6 => {
+                    let set = component(g, id, carbon, allowed);
+                    if !set.is_disjoint(&carbons)
+                        || set.iter().any(|n| n != id && covered.contains(n))
+                    {
+                        return Ok(None);
+                    }
+                    let Some(child) = carbon_child(g, carbon, id, &set, depth + 1)? else {
+                        return Ok(None);
+                    };
+                    covered.extend(set);
+                    child.structure
+                }
                 8 if links.len() == 1 && a.implicit_hydrogens == 1 => {
                     Structure::Hydroxy { oxygen: id.into() }
                 }
