@@ -460,12 +460,13 @@ fn exact_n_child_maps_include_every_halo_atom_and_the_original_neutral_zero_h_si
     assert_eq!(ids, g.atoms.iter().map(|a| a.id.clone()).collect());
 }
 #[test]
-fn unequal_parent_ties_do_not_prevent_valid_general_structure_interpretation() {
+fn joint_prefix_rules_resolve_old_parent_tie_without_changing_general_source_structure() {
     let g = target(&[arm(2, &[(2, 17)]), arm(2, &[])], 0, &[], 0, false, false);
-    assert!(matches!(
-        structure_to_name(&g, &options(NameKind::Preferred)),
-        Err(NamingFailure::Unresolved { .. })
-    ));
+    // P-45.2.1: chloro plus N-ethyl are two prefix substituents, while
+    // N-(2-chloroethyl) is one. Prefix count precedes any locant comparison.
+    // The complete independent graph is unchanged from the former tie test.
+    let expected="2-chloro-N-ethylethan-1-amine";
+    assert_eq!(structure_to_name(&g,&options(NameKind::Preferred)).unwrap().name,expected);
     let a = analyze_name(
         &input("(2-chloroethyl)(ethyl)azane", Some(NameKind::Systematic)),
         &NameAnalysisOptions {
@@ -476,11 +477,8 @@ fn unequal_parent_ties_do_not_prevent_valid_general_structure_interpretation() {
     .unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
     assert!(a.input_requirement.is_ok());
-    assert!(a.canonical.qualification_issue.is_some());
-    assert!(matches!(
-        a.requested_output.unwrap(),
-        Err(NamingFailure::Unresolved { .. })
-    ));
+    assert!(a.canonical.qualification_issue.is_none());
+    assert_eq!(a.requested_output.unwrap().unwrap().name,expected);
 }
 #[test]
 fn nonqualified_order_and_deprecated_parent_names_keep_structure_without_general_status() {

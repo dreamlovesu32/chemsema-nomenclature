@@ -135,11 +135,14 @@ and a persistent progress bar. For subsequent work under that plan, read
 `AGENTS.md`, and `progress.json` before implementation. Chinese development is deferred for this
 phase; the long-term bilingual architecture remains intact.
 
-Use that plan's fixed 60-step acceptance denominator and report generator. This is execution
-tracking, not a percentage of chemical correctness or chapter implementation. Do not inherit the
-historical 772/1098 or 70.310% claims. Partial work receives no full-step acceptance credit; an
-accepted step must be reopened if counterexamples invalidate it. Correcting false acceptance takes
-precedence over older documentation that describes rule statuses as monotonically increasing.
+Keep the fixed 60-step / 500-point full scope and complete-step acceptance requirements.
+Current progress is independently assessed by Astra in the work-folder 独立进度评估.md
+and independent-progress/current.json, with assessment time, code/evidence identities,
+method and limitations. Retire old self-assigned percentages and accepted-only scoring
+as current progress; preserve raw historical evidence. Partial behavior may be assessed
+only from explicit evidence and a defensible denominator. Do not force an overall
+percentage when it cannot be reliably quantified. Repeated equal numeric displays add
+one decimal place without fabricating growth or measurement precision.
 
 Preserve all existing user changes. ChemRecords access is read-only. ChemDraw reference calls must use local hidden COM exclusively, in a hidden worker. ChemSema prepares
 structures; PubChem is supplementary. If local COM is unavailable, an existing user session is present,
@@ -153,19 +156,15 @@ integration, source review and retirement of replaced paths remain mandatory.
 The user authorizes evidence-backed horizontal development without premature step acceptance.
 Quota checks belong only to the independent monitor subagent, every30 minutes.
 At60% weekly remaining it alerts main to wrap safely. Main/other agents must not
-check quota. The user explicitly permits a priority exception only for quota_monitor
-(gpt-6-luna); that monitor has started. Other agents retain Standard-only policy.
+check quota. The user explicitly permits priority exceptions for quota_monitor (gpt-6-luna)
+and independent Astra progress assessment only. All other work retains Standard-only policy.
 
-Main-line implementation uses Sol in Standard mode. All conversations and
-subagents must avoid Fast/priority/Ultrafast; reasoning effort is separate.
-After substantial concrete progress, use occasional focused read-only Astra
-Standard reviews for evidence, direction and technical adjustment; do not review
-frequently or use review as chemical acceptance. Main verifies findings and keeps
-the full scope and acceptance standard. Do not start an agent through a tool that
-only offers priority or cannot establish Standard mode. Record that tool limitation
-and continue independently verifiable Sol work; no unrelated parallel implementation
-or automatic further delegation is authorized.
-
+Main-line implementation uses Sol in Standard mode. Avoid Fast/priority/Ultrafast
+except for the two explicitly authorized exceptions above. Independent Astra progress
+assessment is occasional, reads code/evidence, and may write the designated assessment
+files; it must not check quota, change implementation, or spawn further agents.
+Other reviews remain Standard-only. Review does not establish chemical acceptance.
+No unrelated parallel implementation or further automatic delegation is authorized.
 
 The user requests periodic Git commits and GitHub pushes during this goal.
 Publish verified, coherent development checkpoints with explicit partial status
@@ -177,6 +176,6 @@ The work-folder publication script/record identifies the current branch and
 snapshot; a push does not imply chapter or product acceptance.
 
 
-## 2026-10-25 额度监控例外
+## 2026-10-25 明确授权的priority例外
 
-用户明确允许仅独立 quota_monitor（gpt-6-luna）例外使用子代理工具的 priority 档位。仅该代理每30分钟检查周额度，剩余到60%时提醒主代理安全收尾；主代理和其他代理不得检查额度，不以监控例外改变开发或审核的普通模式要求。
+主线由Sol普通模式顺序推进，禁用Fast/priority/Ultrafast。仅两项已获用户明确授权的priority例外：独立quota_monitor（gpt-6-luna）和独立Astra进度评估；不得扩展为主线开发或其他审核的例外。独立Astra评估低频、只读代码与证据，可写指定评估文件，不检查额度、不自动派生代理。其他调用不能保证普通模式时记录限制并继续可独立验证的主线工作。 额度仅由quota_monitor每30分钟检查，周剩余到60%提醒安全收尾。

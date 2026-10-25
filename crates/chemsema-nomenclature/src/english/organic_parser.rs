@@ -69,7 +69,14 @@ struct ParsedCarbonPrefixUnit {
     amino_children: Option<(Vec<super::amine_parser::AmineNSubstituentAst>, String)>,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub enum OrganicSourceMethod {
+    Substitutive,
+    /// P-62.2.2.1 methods (2)/(3): all R units are source prefixes.
+    NitrogenParentPrefixes,
+}
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OrganicNameAst {
+    pub source_method: OrganicSourceMethod,
     pub family: ParentFamily,
     pub carbons: usize,
     /// P-31.1.1: lower locant and actual parent-edge order, independent of suffix.
@@ -227,7 +234,7 @@ pub(crate) fn interpret_mapped_organic_ast(
         interpret_organic_ast_with_group(&ast, OrganicNumberingDomain::CompleteParent)?;
     // P-44/P-45/P-12: construct first, then assess the written parent
     // mapping. An unproved/inferior source choice never destroys the graph.
-    if ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..})) {
+    if ast.source_method==OrganicSourceMethod::Substitutive && ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..})) {
         ast.unqualified_syntax |= !super::plan::source_parent_path_qualified(&graph,ast.carbons);
     }
     Ok(ParsedOrganicName {
@@ -1060,6 +1067,7 @@ fn parse_organic_ast_with_suffix_sites(
         general_form=true;
     }
     let ast = OrganicNameAst {
+        source_method:OrganicSourceMethod::Substitutive,
         family,
         carbons,
         parent_multiple_bonds,
@@ -2316,6 +2324,7 @@ pub(crate) fn carbon_residue_graph_at(
         ));
     }
     let ast = OrganicNameAst {
+        source_method:OrganicSourceMethod::Substitutive,
         family: if parent_multiple_bonds.is_empty() {ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain},
         carbons,
         parent_multiple_bonds:parent_multiple_bonds.to_vec(),

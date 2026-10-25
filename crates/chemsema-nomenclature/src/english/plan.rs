@@ -1392,8 +1392,19 @@ fn unsupported(feature: &str) -> NamingFailure {
 // preserving source atom IDs and the enclosing N-child operation.
 pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)->bool {
     let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
-    let selected=if let Ok(Some(p))=super::amide_plan::plan_substituted_amide(graph) {Some(p.parent().clone())}
-        else {plan_organic_graph(graph).ok().flatten().and_then(|p|p.structure)};
+    fn selected(graph:&ChemicalGraphV1)->Result<Option<MappedNamePlan>,NamingFailure> {
+        if let Some(p)=super::amide_plan::plan_substituted_amide(graph)? {return Ok(Some(p.parent().clone()));}
+        let sites=graph.atoms.iter().filter(|a|a.atomic_number==7).collect::<Vec<_>>();
+        if let [n]=sites.as_slice() {
+            if matches!(n.formal_charge,0|1) {
+                if let Some(p)=super::amine_plan::plan_amine_site(graph,n.formal_charge)? {return Ok(Some(p.parent().clone()));}
+            }
+        }
+        Ok(plan_organic_graph(graph)?.and_then(|p|p.structure))
+    }
+    // Qualification failure keeps the interpreted graph and stays unknown;
+    // an owning unresolved/error result cannot lose to a later successful route.
+    let selected=selected(graph).ok().flatten();
     selected.is_some_and(|p|carbon_parent::written_path_qualified(&p,&written))
 }
 fn halogen_word(z: u8) -> &'static str {

@@ -1451,6 +1451,7 @@ fn parse_ionic_anion_word(word: &str) -> Result<Option<ParsedAnionWord>, NamingF
         // P-65.6.2.3.1: the unmodified terminal acid ends are exchanged by
         // symmetry. No distinct proton-location structure is invented.
         let ast = super::organic_parser::OrganicNameAst {
+            source_method:super::organic_parser::OrganicSourceMethod::Substitutive,
             family: super::plan::ParentFamily::SaturatedCarbonChain,
             carbons: total - 1,
             parent_multiple_bonds: vec![],

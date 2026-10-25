@@ -1,7 +1,7 @@
 //! Shared P-62.2.2 N-residue selection; original graph and private precursor stay distinct.
 use super::plan::{
     MappedNamePlan, SubstituentAttachment, SubstituentStructure,
-    plan_organic_graph_for_aminium_site,
+    plan_organic_graph_for_aminium_site, plan_organic_graph,
 };
 use crate::graph::{BondKind, ChemicalGraphV1, FreeValenceOrderV1, RadicalState};
 use crate::{NamingFailure, NamingResult};
@@ -154,7 +154,7 @@ pub(crate) fn plan_amine_site(
     // actual deprotonation of a zero-H quaternary nitrogen; input stays intact.
     site.formal_charge = 0;
     site.implicit_hydrogens = 2;
-    let Some(plan) = plan_organic_graph_for_aminium_site(&reference, &nitrogen.id)? else {
+    let Some(plan) = primary_amine_parent(&reference, &nitrogen.id)? else {
         return Ok(None);
     };
     let precursor = plan.structure.unwrap();
@@ -243,12 +243,30 @@ fn select_amine_residues(
         ));
     }
     let plans = plans.into_iter().map(Option::unwrap).collect::<Vec<_>>();
+    // P-29/P-46/P-62: build every complete R unit from its actual root,
+    // independently of which primary-amine reference eventually wins.
+    let mut all_children=Vec::new();
+    for (i,p) in plans.iter().enumerate() {
+        let root=p.groups()[0].parent_atom.clone();
+        let child=if p.parent_family()==ParentFamily::AnilineParent {
+            // P-29/P-46/P-62: the selected aromatic parent can retain its
+            // own prefixes, but a losing modified aryl R needs a complete
+            // child representation. Keep absence explicit, never bare-Phenyl it.
+            if !p.substituents().is_empty() || p.groups().len()!=1 {None}
+            else {Some(SubstituentAttachment {parent_atom:nitrogen.into(),attachment_atom:root,structure:SubstituentStructure::Phenyl {atoms:p.numbering().iter().map(|a|a.atom.clone()).collect()}})}
+        } else {
+            let allowed=residues[i].atoms.iter().filter(|a|a.id!=nitrogen).map(|a|a.id.clone()).collect();
+            let Some(child)=super::rooted_residue::carbon_child(g,nitrogen,&root,&allowed,0)? else {return Err(unresolved("classified amine residue has no complete rooted carbon-child plan"));};
+            Some(child)
+        };
+        all_children.push(child);
+    }
     // P-62.2.2.2/P-44: the existing common comparison program
     // preserves all equal survivors and records actual criterion effects.
     let entries = plans
         .iter()
         .enumerate()
-        .map(|(index, plan)| AmineParentCandidate { index, plan })
+        .map(|(index, plan)| AmineParentCandidate { index, plan, p45:super::preferred::P45NameSelectionProfile {name:String::new(),prefix_substituents:vec![]} })
         .collect::<Vec<_>>();
     use crate::rules::DecisionCriterion as Criterion;
     let criteria = [
@@ -308,11 +326,28 @@ fn select_amine_residues(
                     .cmp(&amine_parent_profile(b.plan).6)
             },
         },
+        // P-45.2.1-.3: all remaining N prefixes and actual carbon
+        // prefixes participate together, with typed N/numeric locants.
+        Criterion {rule_id:"en.iupac2013.p45.2.1",compare:|a,b|super::preferred::compare_p45_name_selection_profiles(&a.p45,&b.p45,super::preferred::P45NameSelectionCriterion::MaximumPrefixSubstituents)},
+        Criterion {rule_id:"en.iupac2013.p45.2.2",compare:|a,b|super::preferred::compare_p45_name_selection_profiles(&a.p45,&b.p45,super::preferred::P45NameSelectionCriterion::LowerPrefixSubstituentLocants)},
+        Criterion {rule_id:"en.iupac2013.p45.2.3",compare:|a,b|super::preferred::compare_p45_name_selection_profiles(&a.p45,&b.p45,super::preferred::P45NameSelectionCriterion::LowerPrefixSubstituentLocantsInCitationOrder)},
     ];
-    let selected = crate::rules::run_decision_program(&entries, &criteria)
+    // P-62/P-44 precede P-45. Do not require a rooted representation of
+    // the winning parent as though it were its own N child. Only actual
+    // later competitors need full C/N prefix profiles.
+    let early = crate::rules::run_decision_program(&entries, &criteria[..7])
         .map_err(|message| NamingFailure::Internal { message })?;
-    let candidates = selected.winners.iter().map(|c| c.index).collect::<Vec<_>>();
-    let steps = selected.steps;
+    let mut candidates=early.winners.iter().map(|c|c.index).collect::<Vec<_>>();
+    let mut steps=early.steps;
+    if candidates.len()>1 {
+        let finalists=candidates.iter().map(|&index|Ok(AmineParentCandidate {
+            index,plan:&plans[index],p45:amine_p45_profile(&plans[index],&all_children,index)?
+        })).collect::<Result<Vec<_>,NamingFailure>>()?;
+        let selected=crate::rules::run_decision_program(&finalists,&criteria[7..])
+            .map_err(|message|NamingFailure::Internal {message})?;
+        candidates=selected.winners.iter().map(|c|c.index).collect();
+        steps.extend(selected.steps);
+    }
     let chosen = candidates[0];
     for &other in &candidates[1..] {
         let equivalent = if plans[chosen].parent_family() == ParentFamily::AnilineParent {
@@ -333,39 +368,19 @@ fn select_amine_residues(
             ));
         }
     }
-    let mut children = Vec::new();
-    for (i, p) in plans.iter().enumerate() {
-        if i == chosen {
-            continue;
-        }
-        let atoms = p
-            .numbering()
-            .iter()
-            .map(|n| n.atom.clone())
-            .collect::<Vec<_>>();
-        let structure = if p.parent_family() == ParentFamily::AnilineParent {
-            SubstituentStructure::Phenyl {
-                atoms: atoms.clone(),
-            }
-        } else {
-            SubstituentStructure::Hydrocarbyl {
-                atoms: atoms.clone(),
-                parent_multiple_bonds: p.parent_multiple_bonds(),
-                order: FreeValenceOrderV1::Single,
-                branches: p.substituents().to_vec(),
-            }
-        };
-        children.push(SubstituentAttachment {
-            parent_atom: nitrogen.into(),
-            // P-29.3.2.2/P-62.2.2: the actual N-bound carbon need not
-            // be an endpoint of the chosen residue chain.
-            attachment_atom: p.groups()[0].parent_atom.clone(),
-            structure,
-        });
-    }
+    let children=all_children.into_iter().enumerate().filter_map(|(i,c)|(i!=chosen).then_some(c))
+        .map(|c|c.ok_or_else(||unresolved("losing aromatic N residue requires a complete rooted aryl child")))
+        .collect::<Result<Vec<_>,_>>()?;
     Ok(Some((residues.remove(chosen), children, steps)))
 }
 
+// P-62.2.2/P-73.1.2: a unique neutral NH2 carrier is a real primary
+// reference; the ordinary functional carbon-tree parent is shared with ions.
+fn primary_amine_parent(graph:&ChemicalGraphV1,nitrogen:&str)->Result<Option<super::preferred::NameConstructionPlan>,NamingFailure> {
+    if graph.atoms.iter().filter(|a|a.atomic_number==7).count()==1 {
+        plan_organic_graph(graph)
+    } else {plan_organic_graph_for_aminium_site(graph,nitrogen)}
+}
 // P-29.3.2.1/P-62.2.2/.3: the same endpoint-chain/ring residue
 // classification serves a principal N and a subordinate amino attachment.
 fn classified_n_residue(
@@ -373,7 +388,7 @@ fn classified_n_residue(
     nitrogen: &str,
 ) -> Result<Option<MappedNamePlan>, NamingFailure> {
     use super::plan::{GroupRole, ParentFamily};
-    Ok(plan_organic_graph_for_aminium_site(graph, nitrogen)?
+    Ok(primary_amine_parent(graph, nitrogen)?
         .and_then(|p| p.structure)
         .filter(|p| {
             p.parent_family() == ParentFamily::AnilineParent
@@ -384,7 +399,7 @@ fn classified_n_residue(
                     && p.groups()[0].role == GroupRole::PrincipalAmine
                     && p.substituents()
                         .iter()
-                        .all(|s| matches!(s.structure, SubstituentStructure::Halogen { .. })))
+                        .all(|s| matches!(s.structure, SubstituentStructure::Halogen { .. }|SubstituentStructure::Hydrocarbyl { .. })))
         }))
 }
 
@@ -639,6 +654,7 @@ pub(crate) fn append_n_children(
 struct AmineParentCandidate<'a> {
     index: usize,
     plan: &'a MappedNamePlan,
+    p45:super::preferred::P45NameSelectionProfile,
 }
 // P-62.2.2.2/P-44.3.2/P-44.4.1(a,b,h,j)/P-14.4(e):
 // c-g/k-l are equal by this carbon-only standard-valence, no-isotope/stereo
@@ -687,4 +703,30 @@ pub(super) fn selection_decisions(
   let record=crate::rules::rule_record(step.rule_id).expect("comparison program validated its rule IDs");
   crate::RuleDecision {rule_id:step.rule_id.into(),source_section:if step.rule_id=="en.iupac2013.p-62.2.2" {"P-62.2.2.2".into()}else{record.source_section.into()},summary:format!("compared actual N-bound parent candidates by this applicable criterion: {} survivors before, {} after",step.survivors_before,step.survivors_after)}
  }).collect()
+}
+
+// P-45.2/P-14.3.5/P-14.5: compare real typed prefix occurrences, not
+// complete rendered names. Internal R-group words supply citation order;
+// outer multipliers never change that word or collapse occurrence counts.
+fn amine_p45_profile(plan:&MappedNamePlan,children:&[Option<SubstituentAttachment>],parent:usize)->Result<super::preferred::P45NameSelectionProfile,NamingFailure> {
+ use super::preferred::{P45NameSelectionProfile,P45PrefixSubstituent,compare_iupac_alphanumerical_names};
+ use super::fundamentals::Locant;
+ let prefix=|name:String,locant:Locant|P45PrefixSubstituent {name,locant,citation_index:0,directly_attached_bonding_number:None,isotopic_units:vec![],stereodescriptors:vec![],hydro_or_dehydro:false};
+ let mut prefixes=Vec::new();
+ for child in plan.substituents() {
+  let Some(locant)=plan.numbering().iter().find(|a|a.atom==child.parent_atom).map(|a|a.locant.clone()) else {return Err(NamingFailure::Internal {message:"amine C-prefix lies outside its selected parent numbering".into()});};
+  prefixes.push(prefix(super::plan::residue_branch_word(child)?,locant));
+ }
+ for (i,child) in children.iter().enumerate() {if i!=parent {
+  let child=child.as_ref().ok_or_else(||unresolved("modified aromatic N residue needs its complete child for P45 competition"))?;
+  let word=if matches!(child.structure,SubstituentStructure::Phenyl {..}) {"phenyl".into()}else{super::plan::residue_branch_word(child)?};
+  prefixes.push(prefix(word,Locant::ItalicElement("N".into())));
+ }}
+ prefixes.sort_by(|a,b|compare_iupac_alphanumerical_names(&a.name,&b.name));
+ let mut rank=0;let mut previous:Option<String>=None;
+ for p in &mut prefixes {
+  if previous.as_ref().is_some_and(|name|!compare_iupac_alphanumerical_names(name,&p.name).is_eq()) {rank+=1;}
+  p.citation_index=rank;previous=Some(p.name.clone());
+ }
+ Ok(P45NameSelectionProfile {name:String::new(),prefix_substituents:prefixes})
 }

@@ -2,7 +2,8 @@
 
 > 2026-10-23：英文完整开发按 EN-PLAN-1 的60步执行，中文暂缓。当前状态入口为
 > `D:\Projects\work\nomenclature-english-development\进度报告.md`。
-> 下文 772/1098、70.310% 及历史批次记录保留作旧研究索引，均不是当前已核验完成度。
+> 旧自评总比例及accepted-only计分已退役；历史批次仅保留行为和验证索引。
+> 当前进度以独立Astra的带时间/代码基线评估为准，工作目录内为`独立进度评估.md`。
 > 英文产品范围与冻结资料以 `docs/PROJECT_BRIEF.zh-CN.md` 的当前实施合同及 `docs/SOURCES.md`
 > 为准；既有实现逐步核验后才接受，不继承历史“完成”标签。
 
@@ -15,9 +16,9 @@ Unspecified 对这类同词异角色返回 Ambiguous。原无语境入口暂用 
 `structure_to_name_with_context` 可核对图的明确角色。其他母体、支化、多价自由基和
 全部调用方迁移仍未完成，不据此宣称公共解析合同或 P-29/P-71 已全量实现。
 
-2026-10-24 开发检查点（仍为部分实现）：新验收为3/60步、15/500点（3%），不是命名正确率。实际 nitrile/cyano 角色与带原子映射的 O/S/Se/Te 碳子结构已接入共享有机计划，覆盖已验证的腈、酸、醇组合及独立逆向构图。一般母体不再替未取最低自由价位次或未选足够长母链的子前缀授予一般名资格；合法一般形式及结构解析仍保留。退役单腈枚举和对应答案行；删除少一碳的酸答案及丢失D/L构型的糖腈映射。当前87项针对性集成及全工作区全目标编译通过，并非全测试通过。此前冻结构建的200条观察仍为130不支持、63超时、4误报输入非法、3名称候选；超时受并行测试负载影响，不能作为当前成功率。200条入口图中171普通图一致，29立体信息未独立核验。完整环状/递归子结构、母体不饱和、立体/同位素和跨方法选择仍开放；既有P-67广测超时及一般名称请求断言失败保留。数据库、原始参考响应及规范PDF仅本地保留，不纳入公开快照。
+2026-10-24 开发检查点（仍为部分实现）：当时的自评计分现已退役。实际 nitrile/cyano 角色与带原子映射的 O/S/Se/Te 碳子结构已接入共享有机计划，覆盖已验证的腈、酸、醇组合及独立逆向构图。一般母体不再替未取最低自由价位次或未选足够长母链的子前缀授予一般名资格；合法一般形式及结构解析仍保留。退役单腈枚举和对应答案行；删除少一碳的酸答案及丢失D/L构型的糖腈映射。当前87项针对性集成及全工作区全目标编译通过，并非全测试通过。此前冻结构建的200条观察仍为130不支持、63超时、4误报输入非法、3名称候选；超时受并行测试负载影响，不能作为当前成功率。200条入口图中171普通图一致，29立体信息未独立核验。完整环状/递归子结构、母体不饱和、立体/同位素和跨方法选择仍开放；既有P-67广测超时及一般名称请求断言失败保留。数据库、原始参考响应及规范PDF仅本地保留，不纳入公开快照。
 
-2026-10-25 开发检查点（部分实现）：共享有机计划新增真实不饱和单/二腈母链，后缀位次、多重键集合、双键、前缀依次比较；真实CN端点及各前缀原子保留，直接AST独立构图。退役直链二腈枚举及三条整分子首选答案行。93项相关集成检查通过，包含任意存储/ID重排及Kekulé苯甲酸回归；不等于全测试或整步完成。新验收仍3/60、15/500（3%）。额度仅由独立监控代理每30分钟检查周窗口，到60%提醒收尾，其他代理不查询。
+2026-10-25 开发检查点（部分实现）：共享有机计划新增真实不饱和单/二腈母链，后缀位次、多重键集合、双键、前缀依次比较；真实CN端点及各前缀原子保留，直接AST独立构图。退役直链二腈枚举及三条整分子首选答案行。93项相关集成检查通过，包含任意存储/ID重排及Kekulé苯甲酸回归；不等于全测试或整步完成。旧自评数字已退役。额度仅由独立监控代理每30分钟检查周窗口，到60%提醒收尾，其他代理不查询。
 
 2026-10-25 从属羰基组合（部分实现）：真实C=O作为映射oxo节点与腈、酸、酯及既有羟基/卤素等组合，支持已验证的不饱和醛腈、酮二腈和羟基酮腈；α-羰基仍由酰基氰化物类别选择，oxo-nitrile一般名与该PIN分开。旧独立OH/NH2/oxo单基团腈分支及5-oxohexanenitrile整例行退役，仅imino旧分支保留。97项相关集成及2项源码测试通过；完整步骤、立体/同位素、全母体和跨类别选择仍未验收。
 
@@ -36,20 +37,12 @@ C=C/C≡C 的醇/酮/醛/羧酸 mono/di 子域，以及带当前简单甲基支�
 输入与往返验证，不参与命名决策。其他规则族仍处于研究或 unsupported 状态，当前覆盖
 边界见 [覆盖报告](docs/COVERAGE.zh-CN.md)。
 
-严格的全文口径不是原先的工程里程碑百分数。Blue Book 2013 V3 已冻结为 1,098 个叶子节；
-目前 556 节保留历史实现映射，其中 511 节曾是 evidence-v1/历史口径下的完成声明；经
-2026-07-20 严格审计，这些记录不能证明逐节全规则实现，曾统一列为待重审，现按叶子节
-逐条升级。只有
-`coverage/blue-book-2013-v3-evidence-v2.json` 中满足逐命题、双向、公开入口、正反边界和
-图不变量门禁的记录才计分。当前英文全文严格进度为 **772/1,098（70.310%）**，原 511 条
-历史完成声明中已有 312 条升级、尚余 **39/1,098 待重审**。最新严格 20 节批次完成
-P-14/P-16 名称书写基础；第三个严格重审批次完成 P-10 至 P-15.3.2 的 50 个通则叶子；
-第四个严格重审批次 `en-010-public-api-foundation-5` 只接受五个能由公开 API 真实触发的环系
-叶子：P-22.1.1、P-22.1.2、P-23.2.2、P-23.2.3 和 P-24.2.1。此前生成的 100 节 en010 草稿
-已降级为未接受研究草稿，不计入严格完成；
-第四批以150节规模建立P-24.2.4至P-32.0中的高级螺环、稠合环、phane、fullerene、环集合、取代基前缀与氢化度修改资产；第五批以200节规模建立P-32.1.2至P-63.4.2中的取代基、特征基团、母体选择、PIN方法、胺/亚胺及硫属元素功能团资产；另有P-16.5.1和P-61.3.4作为批次外历史声明。
-这不表示其他程序没有功能，而表示不能用纵切样例冒充
-整节完成。机器台账位于 `coverage/`，可用 `chemsema-casegen validate-coverage` 复核。
+历史覆盖台账与章节完成声明仅作旧研究索引，不能证明逐节规范实现或当前英文完成度。
+Blue Book全文目标及EN-PLAN-1完整60步骤保持不变。当前应核验真实源码路径、独立
+目标结构和同身份执行证据；目录归属、门禁和测试数均不能替代化学验收。
+2026-10-25独立Astra首轮评估EN-IPR-20261025-01（19:43:37+08:00）以481a8826/c59693f5
+为基线，明确总工程进度暂不能可靠量化；A03旧验收撤回，已有部分算法仍逐项保留。
+该评估不是全规范或全测试重跑，也不包含其后尚在验证的N竞争工作树。
 
 第三批保留了有价值的描述符和图操作实现：P-20至P-24所选叶子现有独立的
 `ChemicalGraphV1 -> 名称` 与 `名称 -> ChemicalGraphV1` 入口，覆盖保留杂环、
@@ -134,6 +127,9 @@ implemented, or roundtrip verified.
 
 2026-10-25 principal-amine checkpoint: the prior mixed saturated/unsaturated N-residue gap is closed in the declared linear domain. Actual shared decision-program criteria select the parent and carry survivor steps through neutral/aminium naming; independent native N-ethenylbutan-1-amine now names correctly. A source recheck also corrected the C2 modifier false PIN to N-(2-chloroethen-1-yl)acetamide while preserving independent General parsing. Registered trace gaps in three mapped child operations are repaired with Partial records. Current188 checks/22 modules,3 existing P62 interface regressions,1 comparison unit and all-target compilation pass. Full P62/P44/P45/English scope remains incomplete.
 
-2026-10-25 branched N-child checkpoint (partial): actual root-containing carbon-tree paths and recursive off-path atom maps now compose through the shared residue plan and direct CarbonChild inverse AST. Four independent native inputs previously Unsupported now name correctly; nested carbon branches,16 ID/storage permutations, exact atom coverage, and the real tert-butyl retained/General distinction are checked. Two discovered applicability regressions were repaired without weakening assertions. Final23-module regression passes183 checks; all-target compilation and seven rebuilt native complete inputs pass on the same code identity. Whole branched mother migration, full candidate protocol/step traces and full English scope remain open; EN-PLAN-1 stays3/60,15/500(3%).
+2026-10-25 branched N-child checkpoint (partial): actual root-containing carbon-tree paths and recursive off-path atom maps now compose through the shared residue plan and direct CarbonChild inverse AST. Four independent native inputs previously Unsupported now name correctly; nested carbon branches,16 ID/storage permutations, exact atom coverage, and the real tert-butyl retained/General distinction are checked. Two discovered applicability regressions were repaired without weakening assertions. Final23-module regression passes183 checks; all-target compilation and seven rebuilt native complete inputs pass on the same code identity. Whole branched mother migration, full candidate protocol/step traces and full English scope remain open; Current progress follows the dated independent Astra assessment; legacy self-scoring is retired.
 
-2026-10-25 functional carbon-tree parent checkpoint (partial): actual suffix anchors now constrain shared P44/P45 parent candidates, off-path carbon groups remain recursive mapped children, and real survivor steps reach public results. Two former native Unsupported amide/nitrile combinations now name correctly; three prior acid/alcohol selection controls and a separate N-ethyl join remain correct. Direct CarbonChild inverse grammar qualifies the written parent mapping independently of regenerated strings. A common-amino retained-parent counterexample remains PIN-Unresolved while verified General construction and parsing remain available. The inherited P103 strict card claim was corrected; full retained/configuration rules remain open. Branched dinitrile and unsaturated diamine joins preserve all suffix sites and actual double bonds in both directions. Final26-module regression passes208 checks, all-target compilation passes, and14 rebuilt native full-input targets match expected behavior (13 names,1 expected Unresolved) on one code identity. Whole English scope remains incomplete; EN-PLAN-1 stays3/60,15/500(3%).
+2026-10-25 functional carbon-tree parent checkpoint (partial): actual suffix anchors now constrain shared P44/P45 parent candidates, off-path carbon groups remain recursive mapped children, and real survivor steps reach public results. Two former native Unsupported amide/nitrile combinations now name correctly; three prior acid/alcohol selection controls and a separate N-ethyl join remain correct. Direct CarbonChild inverse grammar qualifies the written parent mapping independently of regenerated strings. A common-amino retained-parent counterexample remains PIN-Unresolved while verified General construction and parsing remain available. The inherited P103 strict card claim was corrected; full retained/configuration rules remain open. Branched dinitrile and unsaturated diamine joins preserve all suffix sites and actual double bonds in both directions. Final26-module regression passes208 checks, all-target compilation passes, and16 rebuilt native full-input targets match expected behavior (15 names,1 expected Unresolved) on one code identity. Whole English scope remains incomplete; Current progress follows the dated independent Astra assessment; legacy self-scoring is retired.
+
+
+2026-10-25 branched amine parent checkpoint (partial): real carbon-tree primary references and complete rooted N children now share neutral/charged public paths. P62/P44 seniority precedes full typed C/N P45 prefix comparison; modified aromatic winners keep their own prefixes, while unrepresented losing aryl groups remain unresolved. General all-prefix nitrogen-parent construction is tracked independently of the chosen substitutive source projection. Final27-module regression passes212 checks; workspace all-target compilation and seven rebuilt native complete ordinary targets pass, including charge/H and zero-H quaternary nitrogen. Regressions discovered during integration were fixed without removing original aromatic positive/negative targets. Whole-English limits remain open; independent assessment EN-IPR-20261025-01 predates this batch, and old self-assigned percentages are retired.
