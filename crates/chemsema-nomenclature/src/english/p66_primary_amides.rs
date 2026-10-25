@@ -169,6 +169,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     // P-66.1.1.1/P-66.1.7: migrated primary-amide domains use the same
     // actual mapped suffix/prefix authority as public graph naming.
     if kind==NameKind::Preferred {
+        if let Some(plan)=super::amide_plan::plan_substituted_amide(graph)? {return plan.render();}
         if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
             if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalAmide) {return plan.render();}
         }

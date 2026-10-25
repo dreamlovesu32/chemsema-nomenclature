@@ -43,17 +43,15 @@ const SOURCE_NAMES: &[SourceName] = &[
     // P-66.1.7/P-66.1.1.3.1.1, PDF658/640: the fourth source example
     // uses plain N on its single amide. Retire the wrong N4 answer row;
     // functionalized N-child composition must supply the actual name.
-    SourceName {
-        name: "2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide",
-        smiles: "NCC(=O)N(C)CC(CO)O",
-        summary: "kept acetamide as the senior suffix and cited amino, hydroxy, and N-methyl substitution with their proper locants",
-    },
+
 ];
 
 pub(crate) fn name_p66_1_7_preferred(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-66.1.7: common actual N-child operation precedes source material.
+    if let Some(plan)=super::amide_plan::plan_substituted_amide(graph)? {return plan.render();}
     for source in SOURCE_NAMES {
         if graph
             .is_isomorphic_to(&source_graph(source)?)

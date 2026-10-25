@@ -627,9 +627,6 @@ fn parse_organic_ast_with_suffix_sites(
     let Some((prefix, family, carbons, principal, mut general_form)) = parent else {
         return Ok(None);
     };
-    // P-66.1.1.3: this primary slice has no N-substitution grammar yet;
-    // keep those names in the existing owning parser, not the amine N stream.
-    if matches!(principal,OrganicPrincipalAst::Amide {..}) && (prefix.contains("N-")||prefix.contains("N,")) {return Ok(None);}
     // P-14.5/P-62.2.2/P-16.6.2: directly interpret one supplied prefix
     // stream. Removing all N units first would destroy their order relative
     // to carbon prefixes, allowing a general parent to mask invalid citation.
@@ -813,7 +810,7 @@ fn parse_organic_ast_with_suffix_sites(
     syntax_qualified &= citation_words.windows(2).all(|pair| {
         !super::preferred::compare_iupac_alphanumerical_names(&pair[0], &pair[1]).is_gt()
     });
-    if !nitrogen_children.is_empty() && !matches!(principal, OrganicPrincipalAst::Amine { .. }) {
+    if !nitrogen_children.is_empty() && !matches!(principal, OrganicPrincipalAst::Amine { .. }|OrganicPrincipalAst::Amide {count:1}) {
         return Err(unsupported(
             "N-substituted polyamine or non-amine suffix requires site-specific grammar",
         ));
@@ -821,7 +818,7 @@ fn parse_organic_ast_with_suffix_sites(
     // P-62.2.2/P-62.6.1/P-14.3.4.5: keep the complete mother N
     // substitution state. R groups have their own already-bound source units.
     let nitrogen_hydrogens = match &principal {
-        OrganicPrincipalAst::Amide {count}=>2*count,
+        OrganicPrincipalAst::Amide {count}=>(2*count).checked_sub(nitrogen_children.len()).ok_or_else(||invalid("amide N children exceed actual hydrogen capacity"))?,
         OrganicPrincipalAst::Amine { .. } => (2 + amine_charge)
             .checked_sub(nitrogen_children.len())
             .ok_or_else(|| invalid("N-child count exceeds its actual valence"))?,
@@ -1288,8 +1285,11 @@ fn interpret_organic_ast_with_group(
     }
     let mut halogen_centers = std::collections::BTreeMap::new();
     if !ast.nitrogen_children.is_empty() {
-        let Some(OrganicPrincipalGroupAtoms::Amine { nitrogen, .. }) = &principal_group else {
-            return Err(unsupported("N children lack their actual monoamine site"));
+        // P-66.1.1.3.1.1/P-62: single N site is identified structurally.
+        let nitrogen=match &principal_group {
+            Some(OrganicPrincipalGroupAtoms::Amine {nitrogen,..})=>nitrogen,
+            Some(OrganicPrincipalGroupAtoms::Amide {sites}) if sites.len()==1=>&sites[0].2,
+            _=>return Err(unsupported("N children lack their actual single suffix site")),
         };
         super::amine_plan::append_n_children(&mut g, nitrogen, &ast.nitrogen_children, 0)?;
     }
@@ -1594,6 +1594,9 @@ pub(crate) fn amide_name_designation(name:&str)->Option<Option<super::general::N
     if ast.unqualified_syntax {return Some(None);}
     if ast.general_form {return Some(Some(D::GeneralSystematic));}
     let parsed=match interpret_mapped_organic_ast(ast) {Ok(p)=>p,Err(_)=>return Some(None)};
+    if !parsed.ast.nitrogen_children.is_empty() {
+        return Some(super::amide_plan::plan_substituted_amide(&parsed.graph).ok().flatten().and_then(|p|p.render().ok()).filter(|r|r.name==name).map(|_|D::Preferred));
+    }
     let plan=match plan_organic_graph(&parsed.graph) {Ok(Some(p))=>p.structure.unwrap(),_=>return Some(None)};
     if !plan.render().is_ok_and(|r|r.name==name) {return Some(None);}
     let count=plan.groups().iter().filter(|g|g.role==super::plan::GroupRole::PrincipalAmide).count();
@@ -1614,6 +1617,8 @@ pub(super) fn analyze_parsed_organic_name(
     // the owning class after construction, without changing parser admission.
     let preferred = if alpha_oxo_nitrile(&parsed.ast.principal,parsed.ast.carbons,&parsed.ast.prefixes) {
         super::p66_nitriles::name_p66_5_preferred(&parsed.graph)
+    } else if matches!(parsed.ast.principal,OrganicPrincipalAst::Amide {count:1}) && !parsed.ast.nitrogen_children.is_empty() {
+        super::amide_plan::plan_substituted_amide(&parsed.graph).and_then(|p|p.ok_or_else(||unsupported("amide parent selection remains outside migrated domain"))).and_then(|p|p.render())
     } else {match super::amine_plan::plan_neutral_amine_graph(&parsed.graph) {
         Ok(Some(plan)) => plan.render(),
         Err(error) => Err(error),
@@ -1720,7 +1725,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
     let sites=vec![attachment_locant;removed];
     let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",ALKANE_ROOTS[carbons]),Some(&sites),0)? else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
-        || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::Halogen{..})) {return Ok(None);}
+        || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     Ok(Some(ParsedCarbonResidueWord {unit:MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,order,prefixes:ast.prefixes},
         general_form,syntax_qualified:qualified && !ast.unqualified_syntax}))
 }
@@ -2160,7 +2165,7 @@ pub(crate) fn carbon_residue_graph_at(
     if attachment_locant == 0 || attachment_locant > carbons { return Err(invalid("carbon residue attachment outside parent")); }
     if prefixes
         .iter()
-        .any(|p| !matches!(p, OrganicPrefixAst::Halogen { .. }))
+        .any(|p| !matches!(p, OrganicPrefixAst::Halogen { .. }|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
     {
         return Err(unsupported(
             "carbon residue prefix class outside migrated attachment grammar",
@@ -2184,9 +2189,8 @@ pub(crate) fn carbon_residue_graph_at(
     // for the free-valence site's own priority.
     let mut source_prefixes = Vec::new();
     for p in prefixes {
-        let OrganicPrefixAst::Halogen {locant,atomic_number}=p else {unreachable!("validated halo prefix")};
-        let word=match atomic_number {9=>"fluoro",17=>"chloro",35=>"bromo",53=>"iodo",_=>return Err(invalid("invalid residue halogen"))};
-        source_prefixes.push(super::alkane::Substituent {locant:*locant,base_name:word.into(),alphabet_key:word.into(),complex:false});
+        let (word,locant)=organic_prefix_word_locant(p);
+        source_prefixes.push(super::alkane::Substituent {locant,base_name:word.clone(),alphabet_key:word,complex:matches!(p,OrganicPrefixAst::SubstitutedAmino {..})});
     }
     let key=super::plan::carbon_attachment_numbering_key(attachment_locant,&source_prefixes);
     let mut reversed=source_prefixes.clone();for p in &mut reversed {p.locant=carbons+1-p.locant;}

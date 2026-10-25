@@ -332,7 +332,7 @@ pub(crate) fn subordinate_amino_children(
     let mut children = Vec::new();
     for start in starts {
         let mut atoms = BTreeSet::new();
-        let mut todo = vec![start];
+        let mut todo = vec![start.clone()];
         while let Some(id) = todo.pop() {
             // P-62.2.3: no cyclic reconnection or repeated residue may be cut
             // into independent substituents by dropping its other attachment.
@@ -352,6 +352,11 @@ pub(crate) fn subordinate_amino_children(
                     }
                 }
             }
+        }
+        // P-29/P-62.2.3: classify an actual rooted child before any
+        // closed-molecule principal group could displace its attachment.
+        if let Some(child)=super::rooted_residue::carbon_child(g,nitrogen,&start,&atoms,0)? {
+            children.push(child);continue;
         }
         atoms.insert(nitrogen.into());
         let mut reference = g.clone();

@@ -113,7 +113,7 @@ pub enum SubstituentStructure {
         oxygen: String,
         atoms: Vec<String>,
     },
-    /// Actual saturated carbon residue, ordered from its attachment endpoint.
+    /// Actual saturated carbon residue, ordered by its own free-valence numbering.
     /// Single/double/triple free valence is part of the structure, not a word tag.
     /// P-57.1.5.2 retained phenyl prefix; substitution migration is separate.
     Phenyl {
@@ -154,7 +154,6 @@ impl MappedNamePlan {
     // P-62.2.3/P-16.3.4/.5/P-16.5.1.1: subordinate R groups are
     // expressed on amino; retained anilino keeps its own N locants.
     fn substituted_amino_word(
-        &self,
         children: &[SubstituentAttachment],
     ) -> Result<String, NamingFailure> {
         if children.is_empty() || children.len() > 2 {
@@ -163,18 +162,18 @@ impl MappedNamePlan {
         if let Some(index) = children.iter().position(|c| matches!(c.structure, SubstituentStructure::Phenyl { .. })) {
             let others = children.iter().enumerate().filter(|(i, _)| *i != index)
                 .map(|(_, c)| c.clone()).collect::<Vec<_>>();
-            let units = self.n_prefix_units(&others)?;
+            let units = Self::n_prefix_units(&others)?;
             return Ok(format!("{}anilino", units.into_iter().map(|(_, w)| w).collect::<Vec<_>>().join("-")));
         }
-        let mut units = self.n_prefix_units(children)?;
+        let mut units = Self::n_prefix_units(children)?;
         units.sort_by(|a, b| super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0));
         let mut word = String::new();
         for (i, (_, unit)) in units.into_iter().enumerate() {
             let term = unit.split_once('-').ok_or_else(|| unsupported("mapped N prefix lacks locants"))?.1;
-            if i == 0 || term.starts_with('(') {
+            if i == 0 || term.starts_with(['(', '[', '{']) {
                 word.push_str(term);
             } else {
-                word.push_str(&format!("({term})"));
+                word.push_str(&enclose_derived_residue(term));
             }
         }
         Ok(format!("{word}amino"))
@@ -197,6 +196,27 @@ impl MappedNamePlan {
             });
         }
         self.render_with_n_substituents(children)
+    }
+    // P-66.1.1.3.1.1: one amide site uses plain N; actual children
+    // replace its formal precursor H without altering the original input graph.
+    pub(crate) fn render_amide_with_substituents(&self,nitrogen:&str,children:&[SubstituentAttachment])->Result<NamingResult,NamingFailure> {
+        if self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAmide).count()!=1
+            || !self.groups.iter().any(|g|matches!(&g.occurrence,FunctionalOccurrence::PrimaryCarboxamide {nitrogen:n,..} if n==nitrogen))
+            || children.len()>2 || children.iter().any(|c|c.parent_atom!=nitrogen) {
+            return Err(unsupported("N children require their unique actual amide site"));
+        }
+        let mut result=self.render_with_n_substituents(children)?;
+        // P-66.1.1.3.1.1, PDF640: preserve the explicitly illustrated
+        // dimethylformamide PIN; do not infer arbitrary retained amide names.
+        let simple=children.iter().all(|c|matches!(&c.structure,SubstituentStructure::Hydrocarbyl {branches,..} if branches.is_empty()));
+        if self.family==ParentFamily::SaturatedCarbonChain && simple {
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p66.1.1.3.linear-n-alkyl-amide.mapped".into(),source_section:"P-66.1.1.3.1.1".into(),summary:"realized the migrated linear N-alkyl amide from mapped parent and children".into()});
+            if self.numbering.len()==1 && children.len()==2 && children.iter().all(|c|matches!(&c.structure,SubstituentStructure::Hydrocarbyl {atoms,..} if atoms.len()==1)) {
+                result.name="dimethylformamide".into();
+            }
+        }
+        result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p66.1.1.3.mapped-n-children".into(),source_section:"P-66.1.1.3.1.1".into(),summary:"cited the complete rooted carbon children on the unique actual amide nitrogen with plain N locants".into()});
+        Ok(result)
     }
     // P-74.1.1/P-72.7/P-73.7/P-14.4: select numbering using actual
     // ion sites before detachable prefixes. Topology is still supplied by
@@ -374,7 +394,6 @@ impl MappedNamePlan {
     // P-29.3.2.1/.2/P-57.1.1.1: terminal alkyl and internal alkanyl
     // forms share one actual chain; its attachment atom determines the word.
     pub(crate) fn hydrocarbyl_word_at(
-        &self,
         atoms: &[String],
         attachment: &str,
         order: FreeValenceOrderV1,
@@ -394,18 +413,20 @@ impl MappedNamePlan {
         let prefixes = branches
             .iter()
             .map(|b| {
-                let SubstituentStructure::Halogen { atomic_number, .. } = b.structure else {
-                    unreachable!("qualified halo branch")
-                };
-                Substituent {
+                let word=residue_branch_word(b)?;
+                Ok(Substituent {
                     locant: atoms.iter().position(|a| a == &b.parent_atom).unwrap() + 1,
-                    base_name: halogen_word(atomic_number).into(),
-                    alphabet_key: halogen_word(atomic_number).into(),
-                    complex: false,
-                }
+                    base_name: word.clone(),
+                    alphabet_key: word,
+                    complex: matches!(b.structure,SubstituentStructure::SubstitutedAmino {..}),
+                })
             })
-            .collect::<Vec<_>>();
-        let groups = group_substituents(&prefixes);
+            .collect::<Result<Vec<_>,NamingFailure>>()?;
+        let words=branches.iter().filter(|b|matches!(b.structure,SubstituentStructure::SubstitutedAmino {..})).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+        let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_amino_groups(groups,&words);
+        let mut groups = group_substituents(&prefixes);
+        // P-16.5: enclosing a compound group containing round marks uses square marks.
+        for group in &mut groups {if group.base_name.contains('(') {group.use_square_brackets=true;}}
         // P-14.3.4.5/.6: full uniform replacement omits detachable
         // prefix locants, while the parent's essential attachment stays typed.
         // P-14.3.4.5/P-29.2: child atoms need not occur in the private
@@ -426,14 +447,14 @@ impl MappedNamePlan {
             groups
                 .iter()
                 .map(|g| {
-                    let text = render_prefix_groups(std::slice::from_ref(g))
+                    let text = render_groups(std::slice::from_ref(g))
                         .ok_or_else(|| unsupported("child prefix multiplicity"))?;
                     Ok(text.split_once('-').unwrap().1.to_owned())
                 })
                 .collect::<Result<Vec<_>, NamingFailure>>()?
                 .join("")
         } else {
-            render_prefix_groups(&groups).ok_or_else(|| unsupported("child prefix multiplicity"))?
+            render_groups(&groups).ok_or_else(|| unsupported("child prefix multiplicity"))?
         };
         Ok(format!("{text}{unit}"))
     }
@@ -458,7 +479,7 @@ impl MappedNamePlan {
                     order,
                     branches,
                 } => (
-                    self.hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
+                    Self::hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
                     !branches.is_empty(),
                     atoms.first()!=Some(&child.attachment_atom),
                 ),
@@ -674,8 +695,7 @@ impl MappedNamePlan {
                     }
                     SubstituentStructure::Hydroxy { .. } => "hydroxy".into(),
                     SubstituentStructure::Amino { .. } => "amino".into(),
-                    SubstituentStructure::SubstitutedAmino { children, .. } => self
-                        .substituted_amino_word(children).expect("validated mapped subordinate N residues"),
+                    SubstituentStructure::SubstitutedAmino { children, .. } => Self::substituted_amino_word(children).expect("validated mapped subordinate N residues"),
                     SubstituentStructure::Carboxy { .. } => "carboxy".into(),
                     SubstituentStructure::Alkoxy { atoms, .. } => {
                         super::p63_chalcogen::name_p63_2_2_chalcogen_ether_substituent_group(
@@ -744,8 +764,7 @@ impl MappedNamePlan {
                             }
                             SubstituentStructure::Hydroxy { .. } => "hydroxy".into(),
                             SubstituentStructure::Amino { .. } => "amino".into(),
-                            SubstituentStructure::SubstitutedAmino { children, .. } => self
-                                .substituted_amino_word(children).expect("validated mapped subordinate N residues"),
+                            SubstituentStructure::SubstitutedAmino { children, .. } => Self::substituted_amino_word(children).expect("validated mapped subordinate N residues"),
                             SubstituentStructure::Carboxy { .. } => "carboxy".into(),
                             SubstituentStructure::Alkoxy { atoms, .. } => {
                                 format!("alkoxy-{}", atoms.len())
@@ -987,6 +1006,9 @@ impl MappedNamePlan {
             };
         }
         let prefixes = self.prefixes();
+        let words=self.substituents.iter().filter(|b|matches!(b.structure,SubstituentStructure::SubstitutedAmino {..})).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+        let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_amino_groups(groups,&words);
+
         let mut groups = group_substituents(&prefixes);
         // P-16.5.2.4: these typed N groups contain derived (not intrinsic
         // parent-hydride) enclosures; propagate that fact to realization.
@@ -1000,7 +1022,7 @@ impl MappedNamePlan {
                 }
             }
             if let SubstituentStructure::SubstitutedAmino { children, .. } = &s.structure {
-                let word = self.substituted_amino_word(children)?;
+                let word = Self::substituted_amino_word(children)?;
                 if word.contains('(') {
                     if let Some(g) = groups.iter_mut().find(|g| g.base_name == word) {
                         g.use_square_brackets = true;
@@ -1079,10 +1101,10 @@ impl MappedNamePlan {
                 );
             }
             let prefix = if !n_substituents.is_empty() {
-                let mut units = self.n_prefix_units(n_substituents)?;
+                let mut units = Self::n_prefix_units(n_substituents)?;
                 for g in &groups {
                     let rendered =
-                        render_prefix_groups(std::slice::from_ref(g)).ok_or_else(|| {
+                        render_groups(std::slice::from_ref(g)).ok_or_else(|| {
                             unsupported("prefix multiplicity exceeds the migrated renderer")
                         })?;
                     let rendered = if omit {
@@ -1108,7 +1130,7 @@ impl MappedNamePlan {
                         // final realization. Preserve the shared renderer's
                         // outer multiplier and complete group enclosures.
                         let rendered =
-                            render_prefix_groups(std::slice::from_ref(g)).ok_or_else(|| {
+                            render_groups(std::slice::from_ref(g)).ok_or_else(|| {
                                 unsupported("prefix multiplicity exceeds the migrated renderer")
                             })?;
                         Ok(rendered
@@ -1120,7 +1142,7 @@ impl MappedNamePlan {
                     .collect::<Result<Vec<_>, NamingFailure>>()?
                     .join("")
             } else {
-                render_prefix_groups(&groups).ok_or_else(|| {
+                render_groups(&groups).ok_or_else(|| {
                     unsupported("prefix multiplicity exceeds the migrated renderer")
                 })?
             };
@@ -1334,7 +1356,7 @@ fn neighbors<'a>(graph: &'a ChemicalGraphV1, id: &str) -> Vec<(&'a str, BondKind
 
 // P-44.3.2/P-14.4: linear carbon parents have exactly two orientations. This
 // traversal checks the complete set without enumerating arbitrary graph paths.
-fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option<Vec<String>> {
+pub(super) fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option<Vec<String>> {
     carbon_chain(graph,atoms,false)
 }
 
@@ -2142,10 +2164,9 @@ fn plan_organic_graph_for_ionic_sites(
     };
     // P-62.2.3/P-16: validate each typed child realization before the
     // otherwise infallible numbering-key construction uses its citation word.
-    let validated = make(path.clone());
     for s in &substituents {
         if let SubstituentStructure::SubstitutedAmino { children, .. } = &s.structure {
-            validated.substituted_amino_word(children)?;
+            MappedNamePlan::substituted_amino_word(children)?;
         }
     }
     let mut reverse = path.clone();
@@ -3049,7 +3070,6 @@ impl MappedNamePlan {
     // P-16.3/P-16.6.2: simple mapped N-carbon chains use typed N locants;
     // their whole word, before multiplication, supplies the citation key.
     fn n_prefix_units(
-        &self,
         children: &[SubstituentAttachment],
     ) -> Result<Vec<(String, String)>, NamingFailure> {
         use super::orthography::{MultipliedComponent, multiply_component};
@@ -3061,7 +3081,7 @@ impl MappedNamePlan {
                     order,
                     branches,
                 } => (
-                    self.hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
+                    Self::hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
                     !branches.is_empty(),
                     atoms.first()!=Some(&child.attachment_atom),
                 ),
@@ -3095,10 +3115,14 @@ impl MappedNamePlan {
                 };
                 let term = if count == 1 {
                     if compound || has_locants {
-                        format!("({word})")
+                        enclose_derived_residue(&word)
                     } else {
                         word.clone()
                     }
+                } else if compound {
+                    // P-16.3.5/P-16.5.4: multiplicity does not reset nesting depth.
+                    let prefix=super::orthography::render_multiplicative_prefix(count,super::orthography::multiplicative_style(class)).map_err(|message|NamingFailure::InvalidInput {message})?;
+                    format!("{prefix}{}",enclose_derived_residue(&word))
                 } else {
                     multiply_component(count, &word, class)
                         .map_err(|message| NamingFailure::InvalidInput { message })?
@@ -3177,4 +3201,40 @@ impl MappedNamePlan {
         };
         Ok(Some(format!("hydrogen {word}")))
     }
+}
+
+// P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
+pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
+    Ok(match &branch.structure {
+        SubstituentStructure::Halogen {atomic_number,..}=>halogen_word(*atomic_number).into(),
+        SubstituentStructure::Hydroxy {..}=>"hydroxy".into(),
+        SubstituentStructure::Amino {..}=>"amino".into(),
+        SubstituentStructure::SubstitutedAmino {children,..}=>MappedNamePlan::substituted_amino_word(children)?,
+        _=>return Err(unsupported("rooted carbon prefix outside migrated class")),
+    })
+}
+
+// P-16.5.4: all marks in the migrated acyclic/phenyl N residues are
+// derived enclosing marks; their maximum nesting depth cycles outward.
+// Intrinsic fused/spiro/indicated-H marks are outside this residue family.
+pub(super) fn derived_residue_marks(word:&str)->(char,char) {
+    let mut depth=0usize;let mut maximum=0;
+    for ch in word.chars() {match ch {
+        '('|'['|'{'=>{depth+=1;maximum=maximum.max(depth);},
+        ')'|']'|'}'=>depth=depth.saturating_sub(1),_=>(),
+    }}
+    match maximum%3 {0=>('(',')'),1=>('[',']'),_=>('{','}')}
+}
+fn enclose_derived_residue(word:&str)->String {
+    let (open,close)=derived_residue_marks(word);format!("{open}{word}{close}")
+}
+// P-16.3.5/P-16.5.4: only the explicitly typed amino residue words
+// use this derived-mark rule. Other prefix families keep their own semantics.
+fn render_derived_amino_groups(groups:&[super::alkane::PrefixGroup],words:&BTreeSet<String>)->Option<String> {
+    groups.iter().map(|g| {
+        if !g.complex || !words.contains(&g.base_name) {return render_prefix_groups(std::slice::from_ref(g));}
+        let count=g.locants.len();let term=if count==1 {""} else {*super::alkane::COMPLEX_MULTIPLIERS.get(count)?};
+        let locants=g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+        Some(format!("{locants}-{term}{}",enclose_derived_residue(&g.base_name)))
+    }).collect::<Option<Vec<_>>>().map(|v|v.join("-"))
 }

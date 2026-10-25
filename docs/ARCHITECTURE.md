@@ -508,3 +508,11 @@ qualification; those obligations remain in the full English plan.
 ## Primary amide join, 2026-10-25
 
 PrimaryCarboxamide is a local actual C/O/N occurrence, not a molecule-wide family tag. PrincipalAmide keeps actual suffix atoms and N-H accounting in MappedNamePlan; cyano and existing subordinate groups retain their own mappings. The direct Amide AST constructs actual atoms before preferred analysis. Primary-amide composition is bounded; functionalized N children still require a rooted recursive plan. Retiring a wrong whole-compound answer exposes Unsupported and preserves the corrected source-positive failure until that composition is implemented.
+
+## Rooted functional N children, 2026-10-25
+
+A rooted carbon child represents its actual atoms, chain numbering, attachment carbon and typed hydroxy/halo/amino branches. Closed-molecule seniority does not replace the attachment role with an alcohol suffix. Each carbon component is accounted completely; N-separated child components must be disjoint and may not reconnect to the enclosing parent. Nested subordinate amino groups use the same child classifier.
+
+MappedAmidePlan retains the original full graph separately from its primary-amide reference. The existing parent planner selects the corresponding acid-derived parent and ordinary prefix roles; final rendering adds actual N children with single-amide N locants. Direct Amide AST construction supplies actual N-C links and hydrogen counts before optional preferred analysis. Public V1/V2 paths and the owning section wrappers consume this same operation.
+
+Derived enclosing depth is shared between rendering and supplied-word qualification in the bounded acyclic/phenyl N family. Round/square/curly cycles and outer multiplicity preserve nesting. Intrinsic fused/spiro/added-H punctuation is outside this family and must not be counted as ordinary derived marks. Parent and child bond maps retain their identities; unknown child functions, reconnecting rings, isotope/stereo/charge domains and larger graphs are not silently projected into this family. Branched/unsaturated rooted children, multiple amide N sites and remaining complex amide families still require migration; this is not full P-66 implementation.

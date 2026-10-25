@@ -5,6 +5,8 @@ pub mod functional_acyl;
 pub mod acyl_class_plan;
 mod alkane;
 pub mod amine_plan;
+pub mod amide_plan;
+mod rooted_residue;
 pub mod amine_parser;
 mod appendix_reference;
 pub mod carbon_ion;

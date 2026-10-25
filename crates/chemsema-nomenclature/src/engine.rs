@@ -2677,6 +2677,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         }
         // P-62.2.2: neutral and ionic N residues share parent selection;
         // the original neutral graph never becomes a fictitious cation.
+        // P-66.1.1.3/P-41: actual amide N substitution retains the acid-derived
+        // parent and all rooted children before legacy whole-name routes.
+        if let Some(plan)=crate::english::amide_plan::plan_substituted_amide(graph)? {
+            return finish_public_name_result(plan.render()?,options.kind);
+        }
         if let Some(plan)=crate::english::amine_plan::plan_neutral_amine_graph(graph)? {
             return finish_public_name_result(plan.render()?,options.kind);
         }

@@ -41,7 +41,10 @@ fn check(g: &ChemicalGraphV1, name: &str) {
         kind: NameKind::Preferred,
     };
     assert!(
-        english::plan::plan_organic_graph(g).unwrap().is_some(),
+        english::plan::plan_organic_graph(g).unwrap().is_some()
+            || english::amide_plan::plan_substituted_amide(g)
+                .unwrap()
+                .is_some(),
         "shared plan missing for {name}"
     );
     let mut reordered = g.clone();
@@ -134,23 +137,49 @@ fn a_stored_n4_answer_must_not_be_returned_for_the_single_amide_n() {
             (14, 15, Single),
         ],
     );
+    let correct = "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide";
+    let plan = english::amide_plan::plan_substituted_amide(&target)
+        .unwrap()
+        .expect("actual amide and rooted children");
+    assert_eq!(plan.graph(), &target);
+    check(&target, correct);
     let opts = NamingOptions {
         language: NamingLanguage::English,
         kind: NameKind::Preferred,
     };
-    let correct = "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide";
-    for result in [
-        structure_to_name(&target, &opts),
-        EnglishIupac2013GraphV2Engine.name_graph_v2(&ChemicalGraphV2::from_v1(&target), &opts),
-    ] {
-        match result {
-            Ok(named) => assert_eq!(named.name, correct),
-            // Temporary no-false-PIN boundary only. The existing positive
-            // P6617 source test still requires the correct name and must pass
-            // before this functionalized N-child join can be accepted.
-            Err(NamingFailure::Unsupported { .. } | NamingFailure::Unresolved { .. }) => {}
-            Err(other) => panic!("valid independent graph misclassified: {other:?}"),
+    for seed in 1..=8u64 {
+        let mut changed = target.clone();
+        let mut state = seed;
+        for i in (1..changed.atoms.len()).rev() {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+            changed.atoms.swap(i, state as usize % (i + 1));
         }
+        let ids = changed
+            .atoms
+            .iter()
+            .enumerate()
+            .map(|(i, a)| (a.id.clone(), format!("child{seed}_{i}")))
+            .collect::<std::collections::HashMap<_, _>>();
+        for a in &mut changed.atoms {
+            a.id = ids[&a.id].clone();
+        }
+        for b in &mut changed.bonds {
+            for a in &mut b.atoms {
+                *a = ids[a].clone();
+            }
+            b.atoms.reverse();
+        }
+        changed
+            .bonds
+            .rotate_left(seed as usize % target.bonds.len());
+        for c in &mut changed.components {
+            for a in &mut c.atoms {
+                *a = ids[a].clone();
+            }
+            c.atoms.reverse();
+        }
+        assert!(changed.is_isomorphic_to(&target).unwrap());
+        assert_eq!(structure_to_name(&changed, &opts).unwrap().name, correct);
     }
 }
 #[test]
@@ -373,4 +402,220 @@ fn two_suffix_sites_keep_citation_numbering_under_arbitrary_atom_and_bond_order(
             "2-chloro-4-hydroxypentanediamide"
         );
     }
+}
+
+#[test]
+fn independent_functional_children_retain_all_oh_atoms_and_n_hydrogens() {
+    use BondKind::*;
+    let target = graph(
+        &[
+            (7, 2),
+            (6, 2),
+            (6, 0),
+            (8, 0),
+            (7, 0),
+            (6, 3),
+            (6, 2),
+            (6, 1),
+            (8, 1),
+            (6, 2),
+            (8, 1),
+        ],
+        &[
+            (0, 1, Single),
+            (1, 2, Single),
+            (2, 3, Double),
+            (2, 4, Single),
+            (4, 5, Single),
+            (4, 6, Single),
+            (6, 7, Single),
+            (7, 8, Single),
+            (7, 9, Single),
+            (9, 10, Single),
+        ],
+    );
+    let plan = english::amide_plan::plan_substituted_amide(&target)
+        .unwrap()
+        .expect("mapped two actual N residues");
+    assert_eq!(plan.nitrogen_children().len(), 2);
+    assert_eq!(plan.graph(), &target);
+    check(&target, "2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide");
+    let simple = graph(
+        &[(6, 0), (8, 0), (7, 1), (6, 3), (6, 2), (6, 2), (8, 1)],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (2, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+        ],
+    );
+    check(&simple, "N-(2-hydroxyethyl)acetamide");
+}
+
+#[test]
+fn the_same_functional_child_composes_under_acid_and_distinguishes_its_oh_site() {
+    use BondKind::*;
+    let acid = graph(
+        &[
+            (6, 0),
+            (8, 0),
+            (8, 1),
+            (6, 2),
+            (6, 2),
+            (7, 1),
+            (6, 2),
+            (6, 2),
+            (8, 1),
+        ],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Single),
+            (7, 8, Single),
+        ],
+    );
+    check(&acid, "3-[(2-hydroxyethyl)amino]propanoic acid");
+    let at_root = graph(
+        &[(6, 0), (8, 0), (7, 1), (6, 3), (6, 1), (6, 3), (8, 1)],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (2, 4, Single),
+            (4, 5, Single),
+            (4, 6, Single),
+        ],
+    );
+    check(&at_root, "N-(1-hydroxyethyl)acetamide");
+}
+
+#[test]
+fn n_residue_reconnection_cannot_be_silently_cut_into_two_children() {
+    use BondKind::*;
+    let ring = graph(
+        &[
+            (6, 0),
+            (8, 0),
+            (6, 3),
+            (7, 0),
+            (6, 2),
+            (6, 2),
+            (6, 2),
+            (6, 2),
+        ],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Single),
+            (7, 3, Single),
+        ],
+    );
+    assert!(
+        english::amide_plan::plan_substituted_amide(&ring)
+            .unwrap()
+            .is_none()
+    );
+}
+
+#[test]
+fn recursive_n_children_cycle_all_three_derived_enclosing_levels() {
+    use BondKind::*;
+    let target = graph(
+        &[
+            (6, 0),
+            (8, 0),
+            (7, 1),
+            (6, 3),
+            (6, 2),
+            (6, 2),
+            (7, 1),
+            (6, 2),
+            (6, 2),
+            (7, 1),
+            (6, 2),
+            (6, 2),
+            (8, 1),
+        ],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (2, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Single),
+            (7, 8, Single),
+            (8, 9, Single),
+            (9, 10, Single),
+            (10, 11, Single),
+            (11, 12, Single),
+        ],
+    );
+    check(
+        &target,
+        "N-[2-({2-[(2-hydroxyethyl)amino]ethyl}amino)ethyl]acetamide",
+    );
+    let dmf = graph(
+        &[(6, 1), (8, 0), (7, 0), (6, 3), (6, 3)],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (2, 3, Single),
+            (2, 4, Single),
+        ],
+    );
+    check(&dmf, "dimethylformamide");
+}
+
+#[test]
+fn repeated_recursive_children_keep_outer_multiplicity_and_actual_zero_n_h() {
+    use BondKind::*;
+    let target = graph(
+        &[
+            (6, 0),
+            (8, 0),
+            (7, 0),
+            (6, 3),
+            (6, 2),
+            (6, 2),
+            (7, 1),
+            (6, 2),
+            (6, 2),
+            (8, 1),
+            (6, 2),
+            (6, 2),
+            (7, 1),
+            (6, 2),
+            (6, 2),
+            (8, 1),
+        ],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (2, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Single),
+            (7, 8, Single),
+            (8, 9, Single),
+            (2, 10, Single),
+            (10, 11, Single),
+            (11, 12, Single),
+            (12, 13, Single),
+            (13, 14, Single),
+            (14, 15, Single),
+        ],
+    );
+    check(&target, "N,N-bis{2-[(2-hydroxyethyl)amino]ethyl}acetamide");
 }

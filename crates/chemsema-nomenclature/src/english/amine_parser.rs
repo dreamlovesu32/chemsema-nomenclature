@@ -93,23 +93,10 @@ fn simple_head(text: &str) -> Option<&str> {
     }
     best.map(|len| &text[..len])
 }
-fn enclosed(text: &str) -> Result<(&str, &str), NamingFailure> {
-    let mut depth = 0usize;
-    for (i, c) in text.char_indices() {
-        if c == '(' {
-            depth += 1
-        }
-        if c == ')' {
-            depth = depth
-                .checked_sub(1)
-                .ok_or_else(|| invalid("unmatched N-group enclosure"))?;
-            if depth == 0 {
-                return Ok((&text[1..i], &text[i + 1..]));
-            }
-        }
-    }
-    Err(invalid("unterminated N-group enclosure"))
+fn enclosed(text:&str)->Result<(&str,&str),NamingFailure> {
+    amino_enclosure(text)?.ok_or_else(||invalid("missing N group enclosure"))
 }
+
 fn multiplier(text: &str) -> Option<(usize, &str, &str)> {
     // P-16.3.4/.5: tris precedes tri lexically, while a full tridecyl
     // token is recognized as a single simple root before this function.
@@ -181,8 +168,8 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             term = Some(token);
             rest = tail;
         }
-        let framed = rest.starts_with('(');
-        let (word, tail) = if rest.starts_with('(') {
+        let framed = rest.starts_with(['(', '[', '{']);
+        let (word, tail) = if framed {
             enclosed(rest)?
         } else {
             let Some(word) = simple_head(rest) else {
@@ -198,6 +185,8 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             ));
         };
         general_form |= source.general_form;
+        // P-16.5: nested marks increase round -> square -> curly.
+        if framed {qualified &= rest.starts_with(super::plan::derived_residue_marks(word).0);}
         qualified &= source.syntax_qualified
             && qualified_group_word(&source.node, word, count, term, framed);
         let node = source.node;
@@ -242,7 +231,7 @@ fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnit
     while !rest.is_empty() {
         let mut count = 1;
         let mut term = None;
-        if !rest.starts_with('(') && simple_head(rest).is_none() {
+        if !rest.starts_with(['(', '[', '{']) && simple_head(rest).is_none() {
             let Some((n, token, tail)) = multiplier(rest) else {
                 return Ok(None);
             };
@@ -250,7 +239,7 @@ fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnit
             term = Some(token);
             rest = tail;
         }
-        let framed = rest.starts_with('(');
+        let framed = rest.starts_with(['(', '[', '{']);
         let (word, tail) = if framed {
             enclosed(rest)?
         } else {
@@ -268,6 +257,7 @@ fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnit
             ));
         }
         general_form |= source.general_form;
+        if framed {known &= rest.starts_with(super::plan::derived_residue_marks(word).0);}
         known &= source.syntax_qualified
             && qualified_group_word(&source.node, word, count, term, framed);
         let node = source.node;
@@ -514,9 +504,7 @@ pub(crate) fn amino_prefix_token(
             qualified &= term == expected && (!compound && count == 1 || framed.is_some());
             // P-16.5.2.4: these residue enclosures are derived prefixes,
             // not intrinsic ring-name punctuation. Their outer level is square.
-            if framed.is_some() && word.contains('(') {
-                qualified &= rest.starts_with('[');
-            }
+            if framed.is_some() {qualified &= rest.starts_with(super::plan::derived_residue_marks(word).0);}
             if !tail.is_empty() {
                 let next = tail.strip_prefix('-').unwrap_or(tail);
                 let locanted = next.as_bytes().first().is_some_and(u8::is_ascii_digit)

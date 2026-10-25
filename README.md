@@ -127,3 +127,5 @@ implemented, or roundtrip verified.
 未迁移分支的输入性质在新分析中明确未知，完整错误合同和所有解析器迁移尚未完成。
 
 2026-10-25 primary-amide checkpoint: actual NH2 carboxamide facts and direct AST now compose with mapped cyano/hydroxy/halo/oxo and eligible unsaturated/aromatic parents. Current41 targeted checks and all-target compilation pass. Independent source review exposed and retired a wrong stored N4 PIN; the corrected functionalized-N source-positive test remains failing. Historical120-check green results precede that correction. Full amide scope and EN-PLAN-1 remain incomplete.
+
+2026-10-25 functional N-child checkpoint: original amide graphs and formal primary precursors remain distinct. Rooted hydroxy/halo/amino carbon children now compose recursively under amide and subordinate amino roles, including acids, fourth-level enclosing marks and repeated children with zero amide N-H. The corrected plain-N P-66.1.7 positive now passes against an independent literal target and the rebuilt public native probe. Four further whole-compound rows and linear N-alkyl candidate-graph enumeration were retired. Current13-module regression passes126 checks; full section/English scope remains incomplete.

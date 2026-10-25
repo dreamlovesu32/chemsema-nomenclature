@@ -30,21 +30,9 @@ struct SourceName {
 const SOURCE_NAMES: &[SourceName] = &[
     // P-66.1.1.3.1.1: N identifies substitution on one amide nitrogen.
     source("dimethylformamide", "CN(C=O)C", Method::SingleAmideNLocant),
-    source(
-        "N-(propan-2-yl)acetamide",
-        "CC(C)NC(=O)C",
-        Method::SingleAmideNLocant,
-    ),
-    source(
-        "N,N-dimethylpropanamide",
-        "CCC(=O)N(C)C",
-        Method::SingleAmideNLocant,
-    ),
-    source(
-        "N-methylbenzamide",
-        "c1ccccc1C(=O)NC",
-        Method::SingleAmideNLocant,
-    ),
+
+
+
     source(
         "N,N-diethylfuran-2-carboxamide",
         "c1ccoc1C(=O)N(CC)CC",
@@ -112,6 +100,9 @@ pub(crate) fn name_p66_1_1_3_preferred(
     graph: &ChemicalGraphV1,
 ) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-66.1.1.3.1.1: actual mapped operation replaces linear enumeration.
+    if let Some(plan)=super::amide_plan::plan_substituted_amide(graph)? {return plan.render();}
+
     // Inverse source parsing returns the exact reviewed graph. Preserve
     // special retained spellings (notably dimethylformamide) without first
     // invoking graph isomorphism against every source example.
@@ -119,14 +110,6 @@ pub(crate) fn name_p66_1_1_3_preferred(
         if graph == &source_graph(source)? {
             return Ok(result(source));
         }
-    }
-    if let Some(name) = generated_linear_n_alkyl_amide_name(graph)? {
-        return Ok(generated_result(
-            &name,
-            "P-66.1.1.3.1.1",
-            "linear-n-alkyl-amide",
-            "cited one or two linear alkyl substituents on the sole amide nitrogen with N locants",
-        ));
     }
     if let Some(name) = generated_n_hydroxy_amide_name(graph)? {
         return Ok(generated_result(
@@ -155,8 +138,15 @@ pub(crate) fn parse_p66_1_1_3(name: &str) -> Result<P66113ParseResult, NamingFai
             message: format!("{name} is explicitly displaced by P-66.1.1.3"),
         });
     }
-    if let Some(graph) = parse_generated_linear_n_alkyl_amide_name(name)?
-        .or(parse_generated_n_hydroxy_amide_name(name)?)
+    // P-12.4/P-66: construct the supplied AST before optional PIN validation.
+    if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
+        if !parsed.ast.nitrogen_children.is_empty() && matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Amide {count:1}) {
+            let named=name_p66_1_1_3_preferred(&parsed.graph)?;
+            if parsed.ast.unqualified_syntax || parsed.ast.general_form || named.name!=name {return Err(unsupported("amide source form is not established as preferred"));}
+            return Ok(P66113ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+        }
+    }
+    if let Some(graph) = parse_generated_n_hydroxy_amide_name(name)?
     {
         let named = name_p66_1_1_3_preferred(&graph)?;
         if named.name != name {
@@ -190,101 +180,6 @@ pub(crate) fn parse_p66_1_1_3(name: &str) -> Result<P66113ParseResult, NamingFai
 
 fn linear_parent_amide_name(parent_carbons: usize) -> String {
     super::p66_primary_amides::linear_primary_monoamide_name(parent_carbons)
-}
-
-fn alkyl_name(carbons: usize) -> String {
-    format!("{}yl", ALKANE_ROOTS[carbons])
-}
-
-fn linear_n_alkyl_amide_name(
-    parent_carbons: usize,
-    first_alkyl: usize,
-    second_alkyl: Option<usize>,
-) -> String {
-    let parent = linear_parent_amide_name(parent_carbons);
-    match second_alkyl {
-        None => format!("N-{}{parent}", alkyl_name(first_alkyl)),
-        Some(second) if second == first_alkyl => {
-            // The source-retained dimethylformamide record is considered
-            // before this generic spelling and therefore keeps its PIN.
-            format!("N,N-di{}{parent}", alkyl_name(first_alkyl))
-        }
-        Some(second) => {
-            let mut prefixes = [alkyl_name(first_alkyl), alkyl_name(second)];
-            prefixes.sort();
-            format!("N-{}-N-{}{parent}", prefixes[0], prefixes[1])
-        }
-    }
-}
-
-fn linear_n_alkyl_amide_graph(
-    parent_carbons: usize,
-    first_alkyl: usize,
-    second_alkyl: Option<usize>,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    let parent = "C".repeat(parent_carbons);
-    let first = "C".repeat(first_alkyl);
-    let smiles = match second_alkyl {
-        None => format!("{parent}(=O)N{first}"),
-        Some(second) => format!("{parent}(=O)N({first}){}", "C".repeat(second)),
-    };
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn generated_linear_n_alkyl_amide_name(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<String>, NamingFailure> {
-    let heavy_atoms = graph.atoms.len();
-    for parent_carbons in 1..ALKANE_ROOTS.len() {
-        for first in 1..ALKANE_ROOTS.len() {
-            if parent_carbons + first + 2 == heavy_atoms
-                && graph
-                    .is_isomorphic_to(&linear_n_alkyl_amide_graph(parent_carbons, first, None)?)
-                    .map_err(invalid)?
-            {
-                return Ok(Some(linear_n_alkyl_amide_name(parent_carbons, first, None)));
-            }
-            for second in first..ALKANE_ROOTS.len() {
-                if parent_carbons + first + second + 2 != heavy_atoms {
-                    continue;
-                }
-                if graph
-                    .is_isomorphic_to(&linear_n_alkyl_amide_graph(
-                        parent_carbons,
-                        first,
-                        Some(second),
-                    )?)
-                    .map_err(invalid)?
-                {
-                    return Ok(Some(linear_n_alkyl_amide_name(
-                        parent_carbons,
-                        first,
-                        Some(second),
-                    )));
-                }
-            }
-        }
-    }
-    Ok(None)
-}
-
-fn parse_generated_linear_n_alkyl_amide_name(
-    name: &str,
-) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
-    for parent_carbons in 1..ALKANE_ROOTS.len() {
-        for first in 1..ALKANE_ROOTS.len() {
-            if name == linear_n_alkyl_amide_name(parent_carbons, first, None) {
-                return linear_n_alkyl_amide_graph(parent_carbons, first, None).map(Some);
-            }
-            for second in first..ALKANE_ROOTS.len() {
-                if name == linear_n_alkyl_amide_name(parent_carbons, first, Some(second)) {
-                    return linear_n_alkyl_amide_graph(parent_carbons, first, Some(second))
-                        .map(Some);
-                }
-            }
-        }
-    }
-    Ok(None)
 }
 
 fn linear_n_hydroxy_amide_name(parent_carbons: usize) -> String {
