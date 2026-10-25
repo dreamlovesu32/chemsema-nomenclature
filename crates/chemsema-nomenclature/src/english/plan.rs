@@ -45,6 +45,7 @@ pub enum ParentFamily {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GroupRole {
+    AcylPrefix,
     PrincipalKetone,
     PrincipalAldehyde,
     PrincipalNitrile,
@@ -82,6 +83,7 @@ pub struct GroupAssignment {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SubstituentStructure {
+    Acyl { plan:Box<super::functional_acyl::AcylSubstituentPlan> },
     /// P-41/P-66.5.2: actual double-bonded oxygen, not a hydroxy token.
     Oxo {oxygen:String},
     Cyano {carbon:String,nitrogen:String},
@@ -713,6 +715,7 @@ impl MappedNamePlan {
             .iter()
             .filter_map(|s| {
                 let word = match &s.structure {
+                    SubstituentStructure::Acyl {plan} => plan.word().expect("validated mapped acyl child"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
                     SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
@@ -783,6 +786,7 @@ impl MappedNamePlan {
                         .iter()
                         .filter(|s| s.parent_atom == entry.atom)
                         .map(|s| match &s.structure {
+                            SubstituentStructure::Acyl {plan} => plan.word().expect("validated acyl child"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Cyano {..} => "cyano".into(),
                             SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
@@ -1343,6 +1347,9 @@ impl MappedNamePlan {
             && self.groups.iter().any(|g|matches!(g.role,GroupRole::HydroxyPrefix|GroupRole::AminoPrefix|GroupRole::OxoPrefix)) {
             result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed subordinate oxo/hydroxy/amino occurrences as mapped prefixes"));
         }
+        if self.groups.iter().any(|g|g.role==GroupRole::AcylPrefix) {
+            result.decisions.push(decision("P-64.5.1","named actual non-incorporated root carbonyl by its mapped preferred acyl prefix"));
+        }
         if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) {
             let mut trace=decision("P-66.5.1","kept actual CN atoms outside the senior acid/ester/amide parent and expressed them by cyano prefixes");
             trace.source_section="P-66.5.1.1.4".into();result.decisions.push(trace);
@@ -1886,6 +1893,9 @@ fn plan_organic_graph_on_path(
         if principal_class==Some("aldehydes") && sites.len()>2 {return Ok(None);}
         for fact in sites {
             let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {unreachable!()};
+            // P-44.1.1/P-64.5.1: an omitted ketone's O belongs to its
+            // actual side component, not the chosen suffix exclusion set.
+            if principal_class==Some("ketones") && forced_path.is_some_and(|p|!p.contains(carbon)) {continue;}
             excluded.insert(oxygen.clone());
             groups.push(GroupAssignment {occurrence:fact.clone(),role:if principal_class==Some("aldehydes") {GroupRole::PrincipalAldehyde}else{GroupRole::PrincipalKetone},parent_atom:carbon.clone()});
         }
@@ -2187,6 +2197,9 @@ fn plan_organic_graph_on_path(
                 let set=super::rooted_residue::component(graph,root,carbon,&allowed);
                 if !accounted.is_disjoint(&set) {return Ok(None);}
                 let Some(child)=super::rooted_residue::carbon_child(graph,carbon,root,&set,0)? else {return Ok(None);};
+                if let SubstituentStructure::Acyl {plan}=&child.structure {
+                    groups.push(GroupAssignment {occurrence:FunctionalOccurrence::Carbonyl {carbon:plan.carbon().into(),oxygen:plan.oxygen().into()},role:GroupRole::AcylPrefix,parent_atom:carbon.clone()});
+                }
                 accounted.extend(set);substituents.push(child);
             }
         }
@@ -3415,6 +3428,7 @@ impl MappedNamePlan {
 // P-16.3.5/P-46.0: recursive compound carbon branches share derived marks.
 fn residue_branch_complex(b:&SubstituentAttachment)->bool {
     match &b.structure {
+        SubstituentStructure::Acyl {plan}=>plan.complex(),
         // P-62.2.3/P-16.5: the existing retained anilino prefix remains
         // simple even though its graph contains a real N-bound phenyl child.
         SubstituentStructure::SubstitutedAmino {children,..}=>MappedNamePlan::substituted_amino_word(children).is_ok_and(|w|w!="anilino"),
@@ -3426,6 +3440,8 @@ fn residue_branch_complex(b:&SubstituentAttachment)->bool {
 // P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
 pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
     Ok(match &branch.structure {
+        SubstituentStructure::Acyl {plan}=>plan.word()?,
+        SubstituentStructure::Oxo {..}=>"oxo".into(),
         SubstituentStructure::Halogen {atomic_number,..}=>halogen_word(*atomic_number).into(),
         SubstituentStructure::Hydroxy {..}=>"hydroxy".into(),
         SubstituentStructure::Amino {..}=>"amino".into(),

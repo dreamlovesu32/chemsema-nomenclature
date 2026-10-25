@@ -63,6 +63,13 @@ pub(super) fn carbon_child(
     if atom(root).atomic_number != 6 {
         return Ok(None);
     }
+    // P-64.5.1/P-65.1.7: root C=O is acyl, not a 1-oxoalkyl PIN.
+    // Noncarbon carrier families retain their separately owned acyl operations.
+    if neighbors(g,root).iter().any(|(id,k)|*k==BondKind::Double&&atom(id).atomic_number==8) {
+        if !g.atoms.iter().any(|a|a.id==carrier&&a.atomic_number==6) {return Ok(None);}
+        let Some(plan)=super::functional_acyl::plan_acyl_substituent(g,root,allowed)? else {return Ok(None);};
+        return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:Structure::Acyl {plan:Box::new(plan)}}));
+    }
     let mut carbons = BTreeSet::new();
     let mut todo = vec![root.to_owned()];
     while let Some(id) = todo.pop() {
@@ -338,6 +345,13 @@ fn carbon_child_on_path(
                     return Ok(None);
                 }
                 continue;
+            }
+            // P-64.5.1/P-46: only an internal actual classical ketone
+            // becomes oxo here; unreviewed other carbonyl classes decline.
+            if kind==BondKind::Double && atom(id).atomic_number==8 {
+                let occurrence=crate::chemistry::FunctionalOccurrence::Carbonyl {carbon:carbon.clone(),oxygen:id.into()};
+                if !allowed.contains(id) || !covered.insert(id.into()) || super::plan::classical_carbonyl_class(g,&occurrence)!=Some("ketones") {return Ok(None);}
+                branches.push(Attachment {parent_atom:carbon.clone(),attachment_atom:id.into(),structure:Structure::Oxo {oxygen:id.into()}});continue;
             }
             if kind != BondKind::Single || !allowed.contains(id) || !covered.insert(id.into()) {
                 return Ok(None);

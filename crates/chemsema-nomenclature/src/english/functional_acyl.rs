@@ -80,7 +80,7 @@ impl FunctionalAcylKind {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct MappedFunctionalAcyl {
     /// Private all-oxide reference, not the original molecule.
     pub base: MappedCarboacyl,
@@ -329,9 +329,42 @@ pub(crate) fn plan_functional_acyl(
     Ok(Some(result))
 }
 
+/// P-64.5.1/P-65.1.7: recursive acyl with its selected reference parent
+/// and the complete original open fragment (no fictitious completed molecule).
+#[derive(Debug,Clone,PartialEq,Eq)]
+pub struct AcylSubstituentPlan { acyl: MappedFunctionalAcyl }
+impl AcylSubstituentPlan {
+    pub fn fragment(&self)->&ChemicalGraphV1 {&self.acyl.fragment}
+    pub fn carbon(&self)->&str {&self.acyl.sites[0].0}
+    pub fn oxygen(&self)->&str {&self.acyl.sites[0].1}
+    pub fn acid_reference_parent(&self)->&super::plan::MappedNamePlan {&self.acyl.base.parent}
+    pub fn word(&self)->Result<String,NamingFailure> {self.acyl.word()}
+    pub(crate) fn complex(&self)->bool {
+        !self.acyl.base.parent.substituents().is_empty() || self.acyl.fragment.bonds.iter().any(|b|
+            matches!(b.kind,BondKind::Double|BondKind::Triple) && b.atoms.iter().all(|id|
+                self.acyl.fragment.atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)))
+    }
+}
+// P-64.5.1/P-65.1.7.1: cutting the actual carrier bond exposes one
+// typed free valence. The established private OH reference selects its parent.
+pub(crate) fn plan_acyl_substituent(g:&ChemicalGraphV1,root:&str,allowed:&std::collections::BTreeSet<String>)
+    ->Result<Option<AcylSubstituentPlan>,NamingFailure> {
+    let mut fragment=ChemicalGraphV1 {
+        schema:CHEMICAL_GRAPH_V1_SCHEMA.into(),
+        atoms:g.atoms.iter().filter(|a|allowed.contains(&a.id)).cloned().collect(),
+        bonds:g.bonds.iter().filter(|b|b.atoms.iter().all(|a|allowed.contains(a))).cloned().collect(),
+        stereo:vec![],components:vec![ComponentV1 {id:"acyl-child".into(),atoms:allowed.iter().cloned().collect(),count:1}],assumptions:vec![],
+    };
+    fragment.set_free_valence_topology(FreeValenceTopologyV1 {sites:vec![FreeValenceSiteV1 {atom:root.into(),order:FreeValenceOrderV1::Single}]}).map_err(invalid)?;
+    let Some(acyl)=plan_functional_acyl(&fragment)? else {return Ok(None);};
+    if !acyl.all_oxo() || acyl.sites.len()!=1 {return Ok(None);}
+    if !acyl.pin_is_resolved() {return Err(NamingFailure::Unresolved {message:"attached acyl has an unresolved preferred parent".into(),rule_area:"P-65.1.7/P-44/P-45".into(),causes:vec![]});}
+    Ok(Some(AcylSubstituentPlan {acyl}))
+}
+
 /// Direct acid-reference AST plus actual functional replacements. The private
 /// oxide AST alone is never the interpreted chemical structure.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ParsedFunctionalAcyl {
     pub(crate) reference: ParsedCarboacyl,
     pub(crate) source_issue: Option<NamingFailure>,

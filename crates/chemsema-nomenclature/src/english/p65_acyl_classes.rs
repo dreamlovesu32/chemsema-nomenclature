@@ -147,7 +147,7 @@ pub(crate) fn complete_uniform_acyl_halogenation(
 }
 
 /// P-65.1.7: actual carbonyl sites and one shared neutral acid reference.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct MappedCarboacyl {
     pub fragment: ChemicalGraphV1,
     pub sites: Vec<(String, String)>,
@@ -392,7 +392,7 @@ pub(crate) struct ParsedMonoacyl {
 
 // P-65.1.7.1/.2.1/.3.1/.4.1: interpret a child suffix into the
 // existing acid AST, then remove its exact mapped OH. No forward-name gate.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct ParsedCarboacyl {
     pub acid_ast: super::organic_parser::OrganicNameAst,
     pub fragment: ChemicalGraphV1,

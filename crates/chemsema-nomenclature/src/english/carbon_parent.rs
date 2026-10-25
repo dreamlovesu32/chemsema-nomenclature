@@ -7,7 +7,8 @@ use std::collections::HashSet;
 
 // P-44.3/P-44.4: this ordinary acyclic carbon domain has no skeletal
 // heteroatoms, indicated H, fusion atoms, isotope, stereo or lambda competition.
-// Every represented principal occurrence remains on the candidate parent.
+// Ordinary ketones may become actual acyl/oxo children when they cannot all
+// share one maximum-count parent. Other suffix joins retain all-site ownership.
 pub(super) fn plan(
     g: &ChemicalGraphV1,
     carbons: &BTreeSet<String>,
@@ -23,6 +24,7 @@ pub(super) fn plan(
     if principals.is_empty() || principals.len() > 2 && principals.iter().any(|a|a.role!=GroupRole::PrincipalKetone) {
         return Ok(None);
     }
+    let partial_ketones=principals.iter().all(|a|a.role==GroupRole::PrincipalKetone);
     let index = IndexedGraph::from_chemical_graph(g)
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     let component = index
@@ -80,27 +82,18 @@ pub(super) fn plan(
     {
         return Ok(None);
     }
-    let paths = super::super::alkane::paths_containing(root, &component, &index.adjacency)
-        .into_iter()
-        .map(|p| {
-            p.into_iter()
-                .map(|i| index.atoms[i].id.clone())
-                .collect::<Vec<_>>()
-        })
-        .filter(|p| {
-            principals.iter().all(|a| {
-                p.contains(&a.parent_atom)
-                    && (!matches!(
-                        a.role,
-                        GroupRole::PrincipalAldehyde | GroupRole::PrincipalAcid
-                            | GroupRole::PrincipalEster
-                            | GroupRole::PrincipalAmide
-                            | GroupRole::PrincipalNitrile
-                    ) || p.first() == Some(&a.parent_atom)
-                        || p.last() == Some(&a.parent_atom))
-            })
-        })
-        .collect::<Vec<_>>();
+    // P-44.1.1: a maximum-count parent may omit the first stored
+    // principal. Enumerate the union containing any actual ketone occurrence.
+    let roots=if partial_ketones {principals.iter().map(|a|
+        index.atoms.iter().position(|atom|atom.id==a.parent_atom).unwrap()).collect::<Vec<_>>()}else{vec![root]};
+    let mut distinct=std::collections::BTreeSet::new();
+    for start in roots {distinct.extend(super::super::alkane::paths_containing(start,&component,&index.adjacency));}
+    let paths=distinct.into_iter().map(|p|p.into_iter().map(|i|index.atoms[i].id.clone()).collect::<Vec<_>>())
+        .filter(|p|if partial_ketones {principals.iter().any(|a|p.contains(&a.parent_atom))}else {
+            principals.iter().all(|a|p.contains(&a.parent_atom)
+                && (!matches!(a.role,GroupRole::PrincipalAldehyde|GroupRole::PrincipalAcid|GroupRole::PrincipalEster|GroupRole::PrincipalAmide|GroupRole::PrincipalNitrile)
+                    || p.first()==Some(&a.parent_atom)||p.last()==Some(&a.parent_atom)))
+        }).collect::<Vec<_>>();
     if paths.is_empty() {
         return Ok(None);
     }
@@ -118,6 +111,7 @@ pub(super) fn plan(
             })
             .collect::<Vec<_>>();
         (
+            principals.iter().filter(|a|p.contains(&a.parent_atom)).count(),
             p.len(),
             bonds
                 .iter()
@@ -128,7 +122,7 @@ pub(super) fn plan(
     };
     struct PathCandidate {
         path: Vec<String>,
-        rank: (usize, usize, usize),
+        rank: (usize, usize, usize, usize),
     }
     let profiled = paths
         .into_iter()
@@ -137,18 +131,19 @@ pub(super) fn plan(
             path,
         })
         .collect::<Vec<_>>();
-    let parent_criteria: [DecisionCriterion<PathCandidate>; 3] = [
+    let parent_criteria: [DecisionCriterion<PathCandidate>; 4] = [
+        DecisionCriterion {rule_id:"en.iupac2013.p-44.1.1",compare:|a,b|Reverse(a.rank.0).cmp(&Reverse(b.rank.0))},
         DecisionCriterion {
             rule_id: "en.iupac2013.p44.3.2",
-            compare: |a, b| Reverse(a.rank.0).cmp(&Reverse(b.rank.0)),
-        },
-        DecisionCriterion {
-            rule_id: "en.iupac2013.p44.4.1.1",
             compare: |a, b| Reverse(a.rank.1).cmp(&Reverse(b.rank.1)),
         },
         DecisionCriterion {
-            rule_id: "en.iupac2013.p44.4.1.2",
+            rule_id: "en.iupac2013.p44.4.1.1",
             compare: |a, b| Reverse(a.rank.2).cmp(&Reverse(b.rank.2)),
+        },
+        DecisionCriterion {
+            rule_id: "en.iupac2013.p44.4.1.2",
+            compare: |a, b| Reverse(a.rank.3).cmp(&Reverse(b.rank.3)),
         },
     ];
     let parent_outcome = run_decision_program(&profiled, &parent_criteria)
