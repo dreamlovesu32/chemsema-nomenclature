@@ -3257,6 +3257,12 @@ fn name_simple_monoester(
     graph: &ChemicalGraphV1,
     adjacency: &[Vec<(usize, BondKind)>],
 ) -> Result<Option<NamingResult>, NamingFailure> {
+    // P-41/P-65.6.3.2.3/.3.5: a remaining free acid is a senior
+    // characteristic group. It cannot disappear when an inferred acid
+    // reference is converted to a mono-organyl anion name.
+    let facts=crate::chemistry::functional_occurrences(graph)
+        .map_err(|message|NamingFailure::InvalidInput {message})?;
+    if facts.iter().any(|f|matches!(f,crate::chemistry::FunctionalOccurrence::Carboxyl {..})) {return Ok(None);}
     let mut ester_centers = Vec::new();
     for (carbon, atom) in graph.atoms.iter().enumerate() {
         if atom.atomic_number != 6 {

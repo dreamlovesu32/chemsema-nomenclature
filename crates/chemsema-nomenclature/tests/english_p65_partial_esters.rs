@@ -17,7 +17,7 @@ fn parse(name: &str, kind: NameKind) -> chemsema_nomenclature::ChemicalGraphV1 {
 fn p656335_all_preferred_source_names_are_publicly_bidirectional() {
     for name in [
         "6-ethoxy-6-oxohexanoic acid",
-        "7-propoxy-7-oxoheptanoic acid",
+        "7-oxo-7-propoxyheptanoic acid",
         "sodium 4-ethoxy-4-oxobutanoate",
         "lithium 4-(ethylsulfanyl)-4-oxobutanethioate",
         "potassium hydrogen 2-(2-ethoxy-2-oxoethyl)-2-hydroxybutanedioate",
@@ -54,7 +54,7 @@ fn p656335_general_and_retained_names_parse_to_the_same_source_graphs() {
             &[("ethyl hydrogen hexanedioate", NameKind::Systematic)],
         ),
         (
-            "7-propoxy-7-oxoheptanoic acid",
+            "7-oxo-7-propoxyheptanoic acid",
             &[("propyl hydrogen heptanedioate", NameKind::Systematic)],
         ),
         (

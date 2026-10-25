@@ -159,6 +159,13 @@ pub(crate) fn name_p65_6_3_3_5_retained(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-65.6.3.2.3/.3.5: covered neutral partial esters use the common
+    // mapped parent/occurrence/child plan, including this compatibility owner.
+    if kind==NameKind::Preferred {
+        if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
+            if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix) {return plan.render();}
+        }
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -167,16 +174,12 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
             return Ok(result(source));
         }
     }
-    if has_one_free_acid_and_one_ester(graph) {
+    if kind==NameKind::Systematic && has_one_free_acid_and_one_ester(graph) {
         for acid in 2..ALKANE_ROOTS.len() {
             for alcohol in 1..ALKANE_ROOTS.len() {
                 let candidate = linear_partial_ester_graph(acid, alcohol)?;
                 if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                    let name = match kind {
-                        NameKind::Preferred => preferred_linear_partial_name(acid, alcohol),
-                        NameKind::Systematic => general_linear_partial_name(acid, alcohol),
-                        NameKind::Retained => continue,
-                    };
+                    let name = general_linear_partial_name(acid, alcohol);
                     return Ok(generated_partial_result(&name, kind));
                 }
             }
@@ -191,18 +194,24 @@ pub(crate) fn parse_p65_6_3_3_5(
     name: &str,
     kind: NameKind,
 ) -> Result<P656335ParseResult, NamingFailure> {
-    let generated = match kind {
-        NameKind::Preferred => parse_preferred_linear_partial_name(name),
-        NameKind::Systematic => parse_general_linear_partial_name(name),
-        NameKind::Retained => None,
-    };
+    // P-12/P-65.6.3.3.5: construction uses the common direct AST.
+    // This explicitly Preferred compatibility API subsequently checks source
+    // properties; the public interpreter already preserves other real forms.
+    if kind==NameKind::Preferred {
+        if let Ok(Some(parsed))=super::organic_parser::parse_organic_name(name) {
+            if let Some(plan)=super::plan::plan_organic_graph(&parsed.graph)?.and_then(|p|p.structure) {
+                if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix) {
+                    let named=plan.render()?;
+                    if parsed.ast.general_form || parsed.ast.unqualified_syntax || named.name!=name {return Err(invalid("supplied partial ester form is not preferred"));}
+                    return Ok(P656335ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind});
+                }
+            }
+        }
+    }
+    let generated = if kind==NameKind::Systematic {parse_general_linear_partial_name(name)}else{None};
     if let Some((acid, alcohol)) = generated {
         let graph = linear_partial_ester_graph(acid, alcohol)?;
-        let canonical_name = match kind {
-            NameKind::Preferred => preferred_linear_partial_name(acid, alcohol),
-            NameKind::Systematic => general_linear_partial_name(acid, alcohol),
-            NameKind::Retained => unreachable!(),
-        };
+        let canonical_name = general_linear_partial_name(acid, alcohol);
         let named = generated_partial_result(&canonical_name, kind);
         return Ok(P656335ParseResult {
             graph,
@@ -233,14 +242,6 @@ fn alkyl_count(name: &str) -> Option<usize> {
         .filter(|count| *count > 0)
 }
 
-fn acid_count_from_anoic(name: &str) -> Option<usize> {
-    let root = name.strip_suffix("anoic acid")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count >= 2)
-}
-
 fn acid_count_from_dioate(name: &str) -> Option<usize> {
     let root = name.strip_suffix("anedioate")?;
     ALKANE_ROOTS
@@ -249,30 +250,11 @@ fn acid_count_from_dioate(name: &str) -> Option<usize> {
         .filter(|count| *count >= 2)
 }
 
-fn preferred_linear_partial_name(acid: usize, alcohol: usize) -> String {
-    format!(
-        "{acid}-{}oxy-{acid}-oxo{}anoic acid",
-        ALKANE_ROOTS[alcohol], ALKANE_ROOTS[acid]
-    )
-}
-
 fn general_linear_partial_name(acid: usize, alcohol: usize) -> String {
     format!(
         "{}yl hydrogen {}anedioate",
         ALKANE_ROOTS[alcohol], ALKANE_ROOTS[acid]
     )
-}
-
-fn parse_preferred_linear_partial_name(name: &str) -> Option<(usize, usize)> {
-    let (locant, rest) = name.split_once('-')?;
-    let acid = locant.parse::<usize>().ok()?;
-    let marker = format!("oxy-{acid}-oxo");
-    let (alkyl_root, acid_name) = rest.split_once(&marker)?;
-    let alcohol = ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == alkyl_root)
-        .filter(|count| *count > 0)?;
-    (acid_count_from_anoic(acid_name)? == acid).then_some((acid, alcohol))
 }
 
 fn parse_general_linear_partial_name(name: &str) -> Option<(usize, usize)> {
@@ -434,7 +416,9 @@ mod tests {
         for (preferred, general) in [
             ("6-ethoxy-6-oxohexanoic acid", "ethyl hydrogen hexanedioate"),
             (
-                "7-propoxy-7-oxoheptanoic acid",
+                // P-14.5.1: oxo precedes propoxy; the former fixed
+                // alkoxy-before-oxo builder did not preserve citation order.
+                "7-oxo-7-propoxyheptanoic acid",
                 "propyl hydrogen heptanedioate",
             ),
         ] {

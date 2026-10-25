@@ -60,6 +60,8 @@ pub enum GroupRole {
     PrincipalAmine,
     PrincipalAcid,
     PrincipalEster,
+    /// P-65.6.3.2.3/.3.5: subordinate real ester on a senior acid parent.
+    EsterPrefix,
     HydroxyPrefix,
     AminoPrefix,
     CarboxyPrefix,
@@ -1373,6 +1375,9 @@ impl MappedNamePlan {
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
         }
+        if self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix) {
+            result.decisions.push(decision("P-65.6.3.3.5","retained designated acid-reference suffix sites and represented incorporated ester carbons by their actual oxo and complete O-bound organyl prefixes"));
+        }
         // P-66.6.4: substituted aldehydes keep the chosen suffix while
         // the actual lower groups and carbon children are realized as prefixes.
         if principal_role==Some(GroupRole::PrincipalAldehyde) && !prefixes.is_empty()
@@ -1764,10 +1769,22 @@ fn plan_organic_graph_on_path(
         .iter()
         .filter(|f| matches!(f, FunctionalOccurrence::Ester { .. }))
         .collect::<Vec<_>>();
+    // P-65.6.3.3.7.2: overlapping acid/ester roles on one carbonyl
+    // carbon belong to a carbonic-acid owner, not separate carboxylic sites.
+    if acids.iter().any(|a|matches!(a,FunctionalOccurrence::Carboxyl {carbon,..}
+        if esters.iter().any(|e|matches!(e,FunctionalOccurrence::Ester {carbon:c,..} if c==carbon)))) {return Ok(None);}
     // P-65.1.2.1/.2.1: keep every neutral principal acid; ionic partial
     // acid references retain their separate actual site operation.
-    let neutral_polyacids=acids.len()>1 && esters.is_empty() && ionic_oxygen.is_none() && ionic_nitrogens.is_none();
-    if acids.len() + esters.len() > 1 && !neutral_polyacids {
+    let neutral_polyacids=acids.len()>1 && ionic_oxygen.is_none() && ionic_nitrogens.is_none();
+    // P-41/P-65.6.3.2.3/.3.5: free acid groups remain principal;
+    // ordinary ester occurrences are subordinate mapped operations.
+    // The existing one-acid ionic reference may participate only at its
+    // explicitly bound carboxylate oxygen. Other ionic acid sets retain
+    // their own method/parent owners; no proton transfer is inferred.
+    let partial_ester_roles=!acids.is_empty() && !esters.is_empty() && ionic_nitrogens.is_none()
+        && (ionic_oxygen.is_none() || acids.len()==1 && ionic_oxygen.is_some_and(|site|acids.iter().any(|f|
+            matches!(f,FunctionalOccurrence::Carboxyl {hydroxy,..} if hydroxy==site))));
+    if acids.len() + esters.len() > 1 && !neutral_polyacids && !partial_ester_roles {
         // P-65.6.2.3.1: only the private ionic reference may select one
         // actual charged acid site and keep the remaining neutral acids as
         // prefixes. Ordinary neutral polyacid suffix selection is unchanged.
@@ -1958,6 +1975,27 @@ fn plan_organic_graph_on_path(
         None
     };
     groups.extend(principal);
+    if partial_ester_roles {
+        // P-65.6.3.2.3: this incorporated-carbon join retains one actual
+        // C-C mother component. External acyloxy/alkoxycarbonyl owners are
+        // not replaced by an invented oxo on an unrelated parent atom.
+        let anchor=groups.iter().find(|g|g.role==GroupRole::PrincipalAcid).unwrap().parent_atom.clone();
+        let mut component=BTreeSet::new();let mut pending=vec![anchor];
+        while let Some(id)=pending.pop() {
+            if !component.insert(id.clone()) {continue;}
+            for (next,_) in neighbors(graph,&id) {if graph.atoms.iter().any(|a|a.id==next&&a.atomic_number==6) {pending.push(next.into());}}
+        }
+        for fact in &esters {
+            let FunctionalOccurrence::Ester {carbon,oxo,..}=fact else {unreachable!()};
+            if !component.contains(carbon) {return Ok(None);}
+            // P-44/P-46: an off-path ester remains in its complete carbon
+            // child. Failure to represent that child must still block PIN.
+            if forced_path.is_some_and(|path|!path.contains(carbon)) {continue;}
+            excluded.insert(oxo.clone());
+            groups.push(GroupAssignment {occurrence:(**fact).clone(),role:GroupRole::EsterPrefix,parent_atom:carbon.clone()});
+            substituents.push(SubstituentAttachment {parent_atom:carbon.clone(),attachment_atom:oxo.clone(),structure:SubstituentStructure::Oxo {oxygen:oxo.clone()}});
+        }
+    }
     // P-66.5.1.1.4/P-41: a senior acid/ester/amide keeps the CN carbon outside
     // its parent; the real nitrile occurrence becomes a cyano prefix.
     if matches!(principal_class,Some("acids"|"esters"|"amides")) {
