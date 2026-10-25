@@ -305,12 +305,7 @@ const SOURCE_NAMES: &[SourceName] = &[
         "chalcogen-acid-cyanide",
     ),
     // P-66.5.2 substituted nitriles and class seniority.
-    pin(
-        "5-oxohexanenitrile",
-        "CC(=O)CCCC#N",
-        "P-66.5.2/P-41",
-        "substituted-nitrile-pin",
-    ),
+
 
     pin(
         "3-amino-1H-pyrazole-4-carbonitrile",
@@ -637,18 +632,15 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
                 "recognized formal hydroxy-to-cyano replacement on a sulfur, selenium, or tellurium acid and retained the corresponding preferred acyl prefix",
             ));
         }
-        // P-66.5.2/P-41: nitrile is senior to ketone, hydroxy, amine, and
-        // imine characteristic groups.  Keep the nitrile carbon at locant 1
-        // of the parent chain and cite the subordinate group as oxo,
-        // hydroxy, amino, or imino.  This route follows the acyl-cyanide
-        // checks above because P-66.5.1.3.1 specifically makes an alpha-oxo
-        // nitrile an acyl cyanide PIN.
-        if let Some(name) = generated_substituted_linear_nitrile_name(graph)? {
+        // P-66.5.2/P-41: only the unmigrated imino family remains
+        // here. Oxo/hydroxy/amino use shared mapped occurrences above;
+        // alpha-oxo cases retain functional-class acyl-cyanide priority.
+        if let Some(name) = generated_imino_linear_nitrile_name(graph)? {
             return Ok(generated_special_nitrile_result(
                 &name,
                 "P-66.5.2/P-41/P-65.1.2.3",
                 "generated-substituted-linear-nitrile",
-                "kept nitrile as the senior suffix, numbered its carbon as locant 1, and cited the subordinate ketone, hydroxy, amine, or imine group by prefix",
+                "kept nitrile as the senior suffix and cited the remaining unmigrated imino group at its actual carbon locant",
             ));
         }
         // P-66.5.2/P-65.1.2.4: benzonitrile retains the nitrile-bearing
@@ -745,12 +737,16 @@ pub(crate) fn parse_p66_5(name: &str, kind: NameKind) -> Result<P665ParseResult,
     if matches!(kind,NameKind::Preferred|NameKind::Systematic) {
         if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
             if matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Nitrile|super::organic_parser::OrganicPrincipalAst::Dinitrile) {
-                let analysis=super::organic_parser::analyze_parsed_organic_name(name,parsed);
-                if analysis.parsed.ast.unqualified_syntax || (kind==NameKind::Preferred && analysis.input_is_preferred!=Some(true)) {
+                // P-41/P-66.5.1.3.1: the interpreted alpha-oxo graph
+                // may select an acyl-cyanide class outside the organic planner.
+                // Only requested preferred-form validation compares text here;
+                // the common direct interpreter never uses generator admission.
+                let named=name_with_kind(&parsed.graph,NameKind::Preferred)?;
+                if parsed.ast.unqualified_syntax || (kind==NameKind::Preferred
+                    && (parsed.ast.general_form || named.name!=name)) {
                     return Err(unsupported("supplied nitrile form lacks the requested source qualification"));
                 }
-                let named=analysis.preferred?;
-                return Ok(P665ParseResult {graph:analysis.parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+                return Ok(P665ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
             }
         }
     }
@@ -806,7 +802,7 @@ pub(crate) fn parse_p66_5(name: &str, kind: NameKind) -> Result<P665ParseResult,
             .or(parse_generated_linear_acyl_cyanide_name(name)?)
             .or(parse_generated_cycloalkane_acyl_cyanide_name(name)?)
             .or(parse_generated_chalcogen_acyl_cyanide_name(name)?)
-            .or(parse_generated_substituted_linear_nitrile_name(name)?)
+            .or(parse_generated_imino_linear_nitrile_name(name)?)
             .or(parse_generated_monosubstituted_benzonitrile_name(name)?)
             .or(parse_polycarbonic_dicyanide_via_acid(name)?)
             .or(parse_generated_polycarbonic_dicyanide_name(name)?)
@@ -2164,45 +2160,14 @@ fn parse_generated_chalcogen_acyl_cyanide_name(
 }
 
 #[derive(Clone, Copy)]
-enum SubordinateNitrileGroup {
-    Oxo,
-    Hydroxy,
-    Amino,
-    Imino,
-}
+enum SubordinateNitrileGroup { Imino }
 
 impl SubordinateNitrileGroup {
-    const ALL: [Self; 4] = [Self::Oxo, Self::Hydroxy, Self::Amino, Self::Imino];
-
-    fn prefix(self) -> &'static str {
-        match self {
-            Self::Oxo => "oxo",
-            Self::Hydroxy => "hydroxy",
-            Self::Amino => "amino",
-            Self::Imino => "imino",
-        }
-    }
-
-    fn smiles_branch(self) -> &'static str {
-        match self {
-            Self::Oxo => "(=O)",
-            Self::Hydroxy => "(O)",
-            Self::Amino => "(N)",
-            Self::Imino => "(=N)",
-        }
-    }
-
-    fn valid_locant(self, locant: usize, carbons: usize) -> bool {
-        match self {
-            // P-66.5.1.3.1 takes the locant-2 alpha-oxo case into the acyl
-            // cyanide family; a terminal carbonyl would be an aldehyde, not
-            // the ketone class subordinated by P-66.5.2.
-            Self::Oxo => locant > 2 && locant < carbons,
-            // An internal =NH or terminal -CH=NH is an imine cited by imino.
-            Self::Imino => locant > 1,
-            Self::Hydroxy | Self::Amino => locant > 1,
-        }
-    }
+    // P-66.5.2: only the not-yet-migrated imino branch remains here.
+    const ALL:[Self;1]=[Self::Imino];
+    fn prefix(self)->&'static str {"imino"}
+    fn smiles_branch(self)->&'static str {"(=N)"}
+    fn valid_locant(self,locant:usize,_carbons:usize)->bool {locant>1}
 }
 
 fn substituted_linear_nitrile_name(
@@ -2232,7 +2197,7 @@ fn substituted_linear_nitrile_graph(
     crate::smiles::parse_smiles(&smiles).map_err(invalid)
 }
 
-fn generated_substituted_linear_nitrile_name(
+fn generated_imino_linear_nitrile_name(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<String>, NamingFailure> {
     let atom_index: HashMap<&str, usize> = graph
@@ -2318,9 +2283,6 @@ fn generated_substituted_linear_nitrile_name(
             return Ok(None);
         }
         let group = match (graph.atoms[hetero].atomic_number, bond.kind) {
-            (8, BondKind::Double) => SubordinateNitrileGroup::Oxo,
-            (8, BondKind::Single) => SubordinateNitrileGroup::Hydroxy,
-            (7, BondKind::Single) => SubordinateNitrileGroup::Amino,
             (7, BondKind::Double) => SubordinateNitrileGroup::Imino,
             _ => return Ok(None),
         };
@@ -2372,7 +2334,7 @@ fn generated_substituted_linear_nitrile_name(
     )))
 }
 
-fn parse_generated_substituted_linear_nitrile_name(
+fn parse_generated_imino_linear_nitrile_name(
     name: &str,
 ) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
     for group in SubordinateNitrileGroup::ALL {

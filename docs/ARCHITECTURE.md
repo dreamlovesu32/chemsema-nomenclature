@@ -485,3 +485,22 @@ plus three migrated whole-compound answer rows, have been removed. Genuine
 retained parent vocabulary and nonmigrated ring/branched/class routes remain.
 Full branching, isotopes/stereo, budget generalization and complete method
 competition are still open; no new whole-step acceptance is claimed.
+
+
+### Carbonyl prefix roles under senior suffixes (2026-10-25, partial)
+
+Existing overlapping Carbonyl facts now become mapped OxoPrefix assignments
+under nitrile/acid/ester suffix parents, keeping actual C=O connectivity.
+Principal acid/ester oxygen is already consumed and never counted twice.
+Actual CN-adjacent carbonyl retains P41/P66 acyl-cyanide class priority;
+heteroatom-bound carbonyls with possible senior derivative ownership decline
+this nitrile suffix slice rather than receiving a false PIN. The separate
+SubordinateNitrileGroup fallback now retains only its unmigrated imino branch.
+
+The shared direct AST makes an oxo C=O bond independently of generation.
+Source-permitted alpha-oxo nitrile spellings retain GeneralSystematic status;
+subsequent class analysis can select the corresponding acyl cyanide. A generic
+oxygen inverse helper may not classify an amine/nitrile suffix as an acid
+merely because an alkoxy prefix is present. These changes do not implement
+all amides, chalcogen carbonyl analogues, arbitrary rings or full source-name
+qualification; those obligations remain in the full English plan.

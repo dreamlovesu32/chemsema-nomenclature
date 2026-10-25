@@ -22,6 +22,7 @@ pub enum OrganicPrincipalAst {
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrefixAst {
+    Oxo {locant:usize},
     Cyano {locant:usize},
     ChalcogenEther {locant:usize,atomic_number:u8,parent:super::EnglishHydrocarbonNameAst,attachment:usize,citation_word:String},
     Carboxy {
@@ -56,6 +57,7 @@ pub enum OrganicPrefixAst {
 // permission to allocate a prefix before later N attachments are known.
 struct ParsedCarbonPrefixUnit {
     cyano:bool,
+    oxo:bool,
     locants: Option<Vec<usize>>,
     count: usize,
     atomic_number: u8,
@@ -137,6 +139,14 @@ fn unsupported(feature: &str) -> NamingFailure {
 fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize)->Option<usize> {
     ((carbons==2 && matches!(principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}))
         || (carbons==3 && matches!(principal,OrganicPrincipalAst::Dinitrile))).then_some(2)
+}
+
+// P-66.5.1.3.1: alpha belongs to the actual CN endpoint, not a literal
+// spelling/whole-molecule row. Two-ended nitriles have two alpha positions.
+fn alpha_oxo_nitrile(principal:&OrganicPrincipalAst,carbons:usize,prefixes:&[OrganicPrefixAst])->bool {
+    prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Oxo {locant}
+        if (*locant==2 && matches!(principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile))
+            || (*locant+1==carbons && matches!(principal,OrganicPrincipalAst::Dinitrile))))
 }
 
 /// P-63.1.2/P-65.1.1/P-65.6.3.2: recognize parent/suffix tokens, interpret
@@ -639,6 +649,7 @@ fn parse_organic_ast_with_suffix_sites(
             citation_words.push(parsed.citation_word.clone());
             carbon_units.push(ParsedCarbonPrefixUnit {
                 cyano:false,
+                oxo:false,
                 locants, count: parsed.count, atomic_number: 7,
                 alkoxy_carbons: None, oxo_ligands: None,
                 amino_children: Some((parsed.children, parsed.citation_word)),
@@ -714,6 +725,7 @@ fn parse_organic_ast_with_suffix_sites(
             ("fluoro", 9, None),
             ("iodo", 53, None),
             ("hydroxy", 8, None),
+            ("oxo", 8, None),     // P-41/P-66.5.2: actual C=O below the suffix.
             ("amino", 7, None),   // P-62.2.3: subordinate NH2 attachment.
             ("carboxy", 6, None), // P-65.6.2.3.1: complete free COOH prefix.
             ("cyano", 6, None),   // P-66.5.1.1.4: complete external C#N.
@@ -742,6 +754,7 @@ fn parse_organic_ast_with_suffix_sites(
         citation_words.push(citation_word.to_owned());
         carbon_units.push(ParsedCarbonPrefixUnit {
             cyano:citation_word=="cyano",
+            oxo:citation_word=="oxo",
             locants,
             count,
             atomic_number: z,
@@ -784,6 +797,7 @@ fn parse_organic_ast_with_suffix_sites(
     for (index, unit) in carbon_units.into_iter().enumerate() {
         let ParsedCarbonPrefixUnit {
             cyano,
+            oxo,
             locants,
             count,
             atomic_number: z,
@@ -915,7 +929,8 @@ fn parse_organic_ast_with_suffix_sites(
             if locant == 0 || locant > carbons {
                 return Err(invalid("prefix locant outside the parent"));
             }
-            prefixes.push(if cyano {OrganicPrefixAst::Cyano {locant}}
+            prefixes.push(if oxo {OrganicPrefixAst::Oxo {locant}}
+            else if cyano {OrganicPrefixAst::Cyano {locant}}
             else if let Some((children, citation_word)) = &amino_children {
                 if children.is_empty() {
                     OrganicPrefixAst::Amino { locant }
@@ -954,6 +969,14 @@ fn parse_organic_ast_with_suffix_sites(
         && prefix.as_bytes().first().is_some_and(u8::is_ascii_digit)
     {
         general_form = true;
+    }
+    // P-66.5.1.3.1: oxo-nitrile forms remain legal general names even
+    // though class seniority selects an acyl cyanide PIN. Do not borrow that
+    // qualification for an unreviewed extra heteroattachment at the oxo site.
+    if alpha_oxo_nitrile(&principal,carbons,&prefixes)
+        && prefixes.iter().filter_map(|p|if let OrganicPrefixAst::Oxo {locant}=p {Some(*locant)}else{None})
+            .all(|site|prefixes.iter().all(|p|matches!(p,OrganicPrefixAst::Oxo {..}) || organic_prefix_word_locant(p).1!=site)) {
+        general_form=true;
     }
     let ast = OrganicNameAst {
         family,
@@ -1218,6 +1241,13 @@ fn interpret_organic_ast_with_group(
         super::amine_plan::append_n_children(&mut g, nitrogen, &ast.nitrogen_children, 0)?;
     }
     for prefix in &ast.prefixes {
+        if let OrganicPrefixAst::Oxo {locant}=*prefix {
+            // P-41/P-65.1.2.4/P-66.5.2: an oxo token makes a double
+            // bond to a real O; final valence checks reserve two H slots.
+            if locant==0 || locant>ast.carbons {return Err(invalid("oxo locant outside parent"));}
+            let oxygen=add(&mut g,8);bond(&mut g,locant-1,oxygen,BondKind::Double);
+            continue;
+        }
         if let OrganicPrefixAst::Cyano {locant}=prefix {
             // P-66.5.1.1.4: cyano carbon is additional to the parent atoms.
             if *locant==0 || *locant>ast.carbons {return Err(invalid("cyano locant outside parent"));}
@@ -1367,6 +1397,7 @@ fn interpret_organic_ast_with_group(
 // P-14.4/P-14.5: one typed prefix vocabulary for direct AST comparison.
 pub(crate) fn organic_prefix_word_locant(p:&OrganicPrefixAst)->(String,usize){
 match p {
+                    OrganicPrefixAst::Oxo {locant} => ("oxo".into(),*locant),
                     OrganicPrefixAst::Hydroxy { locant } => ("hydroxy".to_string(), *locant),
                     OrganicPrefixAst::Amino { locant } => ("amino".to_string(), *locant),
                     OrganicPrefixAst::SubstitutedAmino { locant, citation_word, .. } => (citation_word.clone(), *locant),
@@ -1505,7 +1536,12 @@ pub(super) fn analyze_parsed_organic_name(
     name: &str,
     parsed: ParsedOrganicName,
 ) -> OrganicNameAnalysis {
-    let preferred = match super::amine_plan::plan_neutral_amine_graph(&parsed.graph) {
+    // P-41/P-66.5.1.3.1: a legal oxo-nitrile AST may select a functional-
+    // class acyl cyanide rather than this substitutive suffix family. Resolve
+    // the owning class after construction, without changing parser admission.
+    let preferred = if alpha_oxo_nitrile(&parsed.ast.principal,parsed.ast.carbons,&parsed.ast.prefixes) {
+        super::p66_nitriles::name_p66_5_preferred(&parsed.graph)
+    } else {match super::amine_plan::plan_neutral_amine_graph(&parsed.graph) {
         Ok(Some(plan)) => plan.render(),
         Err(error) => Err(error),
         Ok(None) => plan_organic_graph(&parsed.graph)
@@ -1513,7 +1549,7 @@ pub(super) fn analyze_parsed_organic_name(
                 p.ok_or_else(|| unsupported("parsed structure is outside the preferred planner"))
             })
             .and_then(|p| p.structure.as_ref().unwrap().render()),
-    };
+    }};
     let input_is_preferred = preferred
         .as_ref()
         .ok()

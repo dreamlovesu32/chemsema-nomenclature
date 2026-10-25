@@ -89,6 +89,183 @@ fn actual_unsaturated_child_and_nitrile_compose_in_both_public_directions() {
 }
 
 #[test]
+fn subordinate_oxo_and_hydroxy_share_the_actual_nitrile_parent() {
+    use BondKind::*;
+    // N#C-CH2-CH(OH)-CH2-C(=O)-CH3; both O occurrences stay distinct.
+    let g = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 2),
+            (6, 1),
+            (6, 2),
+            (6, 0),
+            (6, 3),
+            (8, 1),
+            (8, 0),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (3, 7, Single),
+            (5, 8, Double),
+        ],
+    );
+    check(&g, "3-hydroxy-5-oxohexanenitrile");
+}
+
+#[test]
+fn aldehyde_oxo_and_dinitrile_oxo_compose_without_losing_cn_carbons() {
+    use BondKind::*;
+    let unsaturated = graph(
+        &[(7, 0), (6, 0), (6, 1), (6, 1), (6, 1), (8, 0)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Single),
+            (4, 5, Double),
+        ],
+    );
+    check(&unsaturated, "4-oxobut-2-enenitrile");
+    let dinitrile = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 2),
+            (6, 0),
+            (6, 2),
+            (6, 0),
+            (7, 0),
+            (8, 0),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Triple),
+            (3, 7, Double),
+        ],
+    );
+    check(&dinitrile, "3-oxopentanedinitrile");
+}
+
+#[test]
+fn oxo_prefix_preserves_acid_ester_roles_and_excludes_senior_amide() {
+    use BondKind::*;
+    let acid = graph(
+        &[
+            (6, 0),
+            (8, 0),
+            (8, 1),
+            (6, 2),
+            (6, 0),
+            (6, 2),
+            (6, 3),
+            (8, 0),
+        ],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (4, 7, Double),
+        ],
+    );
+    check(&acid, "3-oxopentanoic acid");
+    let ester = graph(
+        &[
+            (6, 0),
+            (8, 0),
+            (8, 0),
+            (6, 2),
+            (6, 0),
+            (6, 2),
+            (6, 3),
+            (8, 0),
+            (6, 3),
+        ],
+        &[
+            (0, 1, Double),
+            (0, 2, Single),
+            (0, 3, Single),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (4, 7, Double),
+            (2, 8, Single),
+        ],
+    );
+    check(&ester, "methyl 3-oxopentanoate");
+    // N#C-CH2-C(=O)-NH2 has a senior amide, not amino+oxo under a CN suffix.
+    let amide = graph(
+        &[(7, 0), (6, 0), (6, 2), (6, 0), (8, 0), (7, 2)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Double),
+            (3, 5, Single),
+        ],
+    );
+    assert!(english::plan::plan_organic_graph(&amide).unwrap().is_none());
+    for name in ["1-oxobutanenitrile", "3,3-dioxopentanenitrile"] {
+        assert!(
+            english::organic_parser::parse_organic_name(name).is_err(),
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn alpha_oxo_general_spelling_is_qualified_without_borrowing_its_class_pin() {
+    use BondKind::*;
+    let target = graph(
+        &[(7, 0), (6, 0), (6, 0), (8, 0), (6, 3)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (2, 4, Single),
+        ],
+    );
+    let input = NameInput {
+        name: "2-oxopropanenitrile".into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Systematic),
+    };
+    let analysis = analyze_name(
+        &input,
+        &NameAnalysisOptions {
+            context: NameInterpretationContext::Molecular,
+            output_request: Some(NameKind::Preferred),
+        },
+    )
+    .unwrap();
+    assert!(analysis.parsed.graph.is_isomorphic_to(&target).unwrap());
+    assert!(analysis.input_requirement.is_ok());
+    assert_eq!(analysis.supplied.general_use, Some(true));
+    assert_eq!(
+        analysis.supplied.designation,
+        Some(english::general::NameDesignation::GeneralSystematic)
+    );
+    assert_eq!(
+        analysis.requested_output.unwrap().unwrap().name,
+        "acetyl cyanide"
+    );
+    // An ether prefix cannot make a nitrile an oxygen-suffix acid class.
+    assert!(english::parse_oxygen_name("methoxyacetonitrile").is_err());
+}
+
+#[test]
 fn unsaturated_nitrile_parent_keeps_the_suffix_numbering_and_hydroxy_role() {
     use BondKind::*;
     // N#C-CH=CH-CH(OH)-CH3. The hydrocarbon alone would number differently.

@@ -42,6 +42,7 @@ pub enum ParentFamily {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GroupRole {
     PrincipalNitrile,
+    OxoPrefix,
     CyanoPrefix,
     PrincipalAlcohol,
     PrincipalAmine,
@@ -74,6 +75,8 @@ pub struct GroupAssignment {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SubstituentStructure {
+    /// P-41/P-66.5.2: actual double-bonded oxygen, not a hydroxy token.
+    Oxo {oxygen:String},
     Cyano {carbon:String,nitrogen:String},
     /// P-63.2.2: real divalent carrier and its rooted carbon component.
     ChalcogenEther { chalcogen: String, root: String, atoms: Vec<String> },
@@ -635,6 +638,7 @@ impl MappedNamePlan {
             .iter()
             .filter_map(|s| {
                 let word = match &s.structure {
+                    SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
                     SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
                         chalcogen_residue::render(&self.graph,chalcogen,root).expect("validated rooted chalcogen residue"),
@@ -704,6 +708,7 @@ impl MappedNamePlan {
                         .iter()
                         .filter(|s| s.parent_atom == entry.atom)
                         .map(|s| match &s.structure {
+                            SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Cyano {..} => "cyano".into(),
                             SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
                                 chalcogen_residue::render(&self.graph,chalcogen,root).expect("validated rooted chalcogen residue"),
@@ -1167,9 +1172,13 @@ impl MappedNamePlan {
         if self.groups.iter().any(|g| g.role == GroupRole::AminoPrefix) {
             result.decisions.push(decision("P-62.2.3", "expressed separately mapped NH2 occurrences as amino prefixes below the senior characteristic group"));
         }
+        if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix)
+            && principal_role!=Some(GroupRole::PrincipalNitrile) {
+            result.decisions.push(decision("P-65.1.2.4","expressed separately mapped carbonyl O as an oxo prefix below the senior acid/ester suffix"));
+        }
         if principal_role==Some(GroupRole::PrincipalNitrile)
-            && self.groups.iter().any(|g|matches!(g.role,GroupRole::HydroxyPrefix|GroupRole::AminoPrefix)) {
-            result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed subordinate hydroxy/amino occurrences as mapped prefixes"));
+            && self.groups.iter().any(|g|matches!(g.role,GroupRole::HydroxyPrefix|GroupRole::AminoPrefix|GroupRole::OxoPrefix)) {
+            result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed subordinate oxo/hydroxy/amino occurrences as mapped prefixes"));
         }
         if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) {
             let mut trace=decision("P-66.5.1","kept actual CN atoms outside the senior acid/ester parent and expressed them by cyano prefixes");
@@ -1597,11 +1606,23 @@ fn plan_organic_graph_for_ionic_sites(
             parent_atom: carbon.clone(),
         })
     } else if principal_class == Some("nitriles") {
-        // P-66.5.1.1/.2/P-66.5.2: this join migrates one incorporated
-        // nitrile; poly/ring and alpha-oxo functional-class candidates remain
+        // P-66.5.1.1/.2/P-66.5.2: this join migrates one/two incorporated
+        // nitriles; external poly/ring and alpha-oxo class candidates remain
         // in their existing owning routes rather than being guessed here.
         let nitriles=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::Nitrile {..})).collect::<Vec<_>>();
-        if !(1..=2).contains(&nitriles.len()) || facts.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {..})) {return Ok(None);}
+        if !(1..=2).contains(&nitriles.len()) {return Ok(None);}
+        // P-66.5.1.3.1/P-41: actual alpha-oxo CN has acyl-cyanide class
+        // priority. Senior amides/other acid derivatives cannot be admitted
+        // as nitrile suffixes merely because they also have a local C=O.
+        for fact in &facts {
+            let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {continue;};
+            let adjacent=neighbors(graph,carbon);
+            if nitriles.iter().any(|n|matches!(n,FunctionalOccurrence::Nitrile {carbon:cn,..}
+                if adjacent.iter().any(|(id,_)|*id==cn)))
+                || adjacent.iter().any(|(id,_)|*id!=oxygen && graph.atoms.iter().any(|a|a.id==*id && !matches!(a.atomic_number,1|6))) {
+                return Ok(None);
+            }
+        }
         for fact in nitriles {
             let FunctionalOccurrence::Nitrile {carbon,nitrogen}=fact else {unreachable!()};
             excluded.insert(nitrogen.clone());
@@ -1888,6 +1909,19 @@ fn plan_organic_graph_for_ionic_sites(
     accounted.extend(parent.iter().cloned());
     for fact in &facts {
         match fact {
+            FunctionalOccurrence::Carbonyl {carbon,oxygen}
+                if parent.contains(carbon) && !excluded.contains(oxygen)
+                    && matches!(principal_class,Some("nitriles"|"acids"|"esters")) => {
+                // P-41/P-65.1.2.4/P-66.5.2: lower aldehyde/ketone C=O
+                // retains its real oxygen; principal acid/ester O is excluded.
+                // Heteroatom-bound carbonyls need their own class roles.
+                if neighbors(graph,carbon).iter().any(|(id,_)|*id!=oxygen
+                    && graph.atoms.iter().any(|a|a.id==*id && !matches!(a.atomic_number,1|6))) {return Ok(None);}
+                accounted.insert(oxygen.clone());
+                groups.push(GroupAssignment {occurrence:fact.clone(),role:GroupRole::OxoPrefix,parent_atom:carbon.clone()});
+                substituents.push(SubstituentAttachment {parent_atom:carbon.clone(),attachment_atom:oxygen.clone(),
+                    structure:SubstituentStructure::Oxo {oxygen:oxygen.clone()}});
+            }
             FunctionalOccurrence::HalogenChalcogen {
                 carbon,
                 halogen,

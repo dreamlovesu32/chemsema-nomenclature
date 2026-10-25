@@ -4404,11 +4404,14 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         matches!(
             parsed.ast.principal,
             super::organic_parser::OrganicPrincipalAst::Amine { .. }
+                | super::organic_parser::OrganicPrincipalAst::Polyamine { .. }
+                | super::organic_parser::OrganicPrincipalAst::Nitrile
+                | super::organic_parser::OrganicPrincipalAst::Dinitrile
         )
     }) {
         return Err(unsupported(
-            "primary amine suffix belongs to the amine inverse grammar",
-            "P-62.2.1/P-63 inverse grammar ownership",
+            "nitrogen suffix belongs to its actual amine/nitrile inverse grammar",
+            "P-62.2.1/P-62.2.4/P-66.5/P-63 inverse grammar ownership",
         ));
     }
     if let Some(analysis) =
