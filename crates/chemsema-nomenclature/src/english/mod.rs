@@ -572,7 +572,7 @@ pub(crate) use p65_salts::{
     parse_p65_6_2_salt,
 };
 pub(crate) use p66_aldehydes::{
-    name_p66_6_preferred, name_p66_6_systematic, p66_6_rejected_name, parse_p66_6,
+    name_p66_6_preferred, name_p66_6_systematic, p66_6_rejected_name, parse_p66_6, parse_mapped_ring_chalcogen_source,
 };
 pub(crate) use p66_amide_prefixes_part1::{
     name_p66_1_1_4_1_2_preferred, name_p66_1_1_4_1_2_systematic, parse_p66_1_1_4_1_2,

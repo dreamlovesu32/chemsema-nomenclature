@@ -14,6 +14,8 @@ use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision,
 pub(crate) mod chalcogen_residue;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
+#[path = "ring_aldehyde_parent.rs"]
+mod ring_aldehyde_parent;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AtomLocant {
@@ -26,6 +28,8 @@ pub enum ParentFamily {
     SaturatedCarbonChain,
     /// P-31.1/P-66.5: actual acyclic C=C/C#C parent bonds, not a saturated projection.
     UnsaturatedCarbonChain,
+    /// P-22.1/P-66.6.1.1.3: one actual saturated carbon cycle.
+    SaturatedCarbonRing,
     BenzoicParent,
     /// P-66.1.1.1.2.1: retained real external carboxamide on a benzene ring.
     BenzamideParent,
@@ -1058,7 +1062,9 @@ impl MappedNamePlan {
             ParentFamily::MononuclearHydride { .. } | ParentFamily::HomogeneousHydride { .. } => {
                 unreachable!("handled before carbon-parent rendering")
             }
-            ParentFamily::BenzeneParent => {
+            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing
+                if principal_role==Some(GroupRole::PrincipalAldehyde) => ring_aldehyde_parent::render(self)?,
+            ParentFamily::BenzeneParent | ParentFamily::SaturatedCarbonRing => {
                 return Err(unsupported(
                     "benzene parent suffix family is not represented",
                 ));
@@ -1278,7 +1284,7 @@ impl MappedNamePlan {
         {
             NameKind::Retained
         } else if principal_role==Some(GroupRole::PrincipalAldehyde)
-            && self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()<=2
+            && (self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()<=2 || self.family==ParentFamily::BenzeneParent)
             && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAldehyde).count()==1
             && prefixes.is_empty() && n_substituents.is_empty() {
             // P-66.6.1.2.1: preserve the retained identity in legacy helpers;
@@ -1446,6 +1452,10 @@ fn unsupported(feature: &str) -> NamingFailure {
 // P-44/P-45/P-12: source interpretation and preferred-parent analysis
 // remain separate. Secondary amides use their existing primary precursor,
 // preserving source atom IDs and the enclosing N-child operation.
+// P-66.6.1.1.3: compatibility helpers use the same actual one-cycle
+// scope predicate before asking the migrated provider for an owning decision.
+pub(crate) fn ordinary_carbon_ring_domain(g:&ChemicalGraphV1)->bool {ring_aldehyde_parent::applicable(g)}
+
 pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)->bool {
     let written=graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
     fn selected(graph:&ChemicalGraphV1)->Result<Option<MappedNamePlan>,NamingFailure> {
@@ -1461,7 +1471,10 @@ pub(crate) fn source_parent_path_qualified(graph:&ChemicalGraphV1,carbons:usize)
     // Qualification failure keeps the interpreted graph and stays unknown;
     // an owning unresolved/error result cannot lose to a later successful route.
     let selected=selected(graph).ok().flatten();
-    selected.is_some_and(|p|carbon_parent::written_path_qualified(&p,&written))
+    selected.is_some_and(|p|if matches!(p.family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent)
+        && p.groups.iter().any(|g|g.role==GroupRole::PrincipalAldehyde) {
+        ring_aldehyde_parent::numbered_equivalent(&p,&written)
+    }else{carbon_parent::written_path_qualified(&p,&written)})
 }
 fn halogen_word(z: u8) -> &'static str {
     match z {
@@ -1900,7 +1913,6 @@ fn plan_organic_graph_on_path(
     } else if matches!(principal_class,Some("aldehydes"|"ketones")) {
         // P-64.2.2.1/P-66.6.1.1.1: retain every suffix C/O pair.
         let sites=facts.iter().filter(|f|classical_carbonyl_class(graph,f)==principal_class).collect::<Vec<_>>();
-        if principal_class==Some("aldehydes") && sites.len()>2 {return Ok(None);}
         for fact in sites {
             let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {unreachable!()};
             // P-44.1.1/P-64.5.1: an omitted ketone's O belongs to its
@@ -2113,6 +2125,11 @@ fn plan_organic_graph_on_path(
     // P-65.1.2.1/P-66.1.1.1/P-66.5/P-31: ordinary incorporated acid,
     // amide and nitrile parents retain actual multiple bonds. Ionic/ester
     // consumers still enforce their own projection and realization bounds.
+    // P-44.1.1/.1.2.2/P-66.6.1.1.3: actual ring/acyclic candidate
+    // comparison is owned by the mapped parent provider, before realization.
+    if forced_path.is_none() && ionic_oxygen.is_none() && ionic_nitrogens.is_none() && principal_class==Some("aldehydes") {
+        if let Some(plan)=ring_aldehyde_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
+    }
     let chain_path=forced_path.map(|path|path.to_vec()).or_else(||chain(graph,&carbons)).or_else(|| {
         (matches!(principal_class,Some("carboxylic acids"|"nitriles"|"amides"|"aldehydes"|"ketones")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
     });

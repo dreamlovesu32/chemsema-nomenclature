@@ -615,6 +615,23 @@ pub(crate) fn name_p66_6_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-44/P-66.6.1: the migrated ordinary carbon-ring preferred domain
+    // uses the same mapped parent/children as the public engine, before legacy
+    // source rows and standalone complete-name generators. Other methods stay owned here.
+    if kind == NameKind::Preferred && super::plan::ordinary_carbon_ring_domain(graph) {
+        let facts = crate::chemistry::functional_occurrences(graph).map_err(invalid)?;
+        if super::plan::principal_functional_class(graph, &facts) == Some("aldehydes") {
+            if let Some(plan) = super::plan::plan_organic_graph(graph)?.and_then(|p| p.structure) {
+                if matches!(
+                    plan.parent_family(),
+                    super::plan::ParentFamily::SaturatedCarbonRing
+                        | super::plan::ParentFamily::BenzeneParent
+                ) {
+                    return plan.render();
+                }
+            }
+        }
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -698,9 +715,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         // its `formyl` prefix by the preferred methanechalcogenoyl prefix.
         // Delegating the oxygen graph preserves every executable senior
         // parent instead of enumerating the two structures printed here.
-        if let Some((name, chalcogen)) =
-            generated_subordinate_chalcogen_aldehyde_name(graph)?
-        {
+        if let Some((name, chalcogen)) = generated_subordinate_chalcogen_aldehyde_name(graph)? {
             return Ok(generated_subordinate_chalcogen_aldehyde_result(
                 &name, chalcogen,
             ));
@@ -737,10 +752,7 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         // cycloalkanone is a spiro parent. Generate the directly evidenced
         // five-membered O,O and O,S/Se/Te heterocycle families.
         if let Some((name, pair)) = generated_cyclic_spiroketal_name(graph)? {
-            return Ok(generated_cyclic_spiroketal_result(
-                &name,
-                pair,
-            ));
+            return Ok(generated_cyclic_spiroketal_result(&name, pair));
         }
         // P-66.6.1.1.2: with more than two -CHO groups on an unbranched
         // alkane, the aldehyde carbons remain outside the parent and the
@@ -979,7 +991,170 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     ))
 }
 
+// P-66.6.3/Table6.4/P-66.6.4: interpreted oxide AST/site bindings
+// are structural references only. Actual source atoms are replaced before
+// optional preferred analysis, without generator acceptance of the input.
+pub(crate) fn parse_mapped_ring_chalcogen_source(
+    input: &crate::NameInput,
+    evidence: &mut Option<crate::name_analysis::NameEvidence>,
+) -> Result<Option<crate::NameParseResult>, NamingFailure> {
+    let Some((oxygen_name, chalcogen)) = oxygen_name_from_complete_chalcogen_name(&input.name)
+    else {
+        return Ok(None);
+    };
+    let Some(parsed) = super::organic_parser::parse_organic_name(&oxygen_name)? else {
+        return Ok(None);
+    };
+    if !matches!(
+        parsed.ast.principal,
+        super::organic_parser::OrganicPrincipalAst::ExternalAldehyde { .. }
+    ) || !super::plan::ordinary_carbon_ring_domain(&parsed.graph)
+    {
+        return Ok(None);
+    }
+    let Some(super::organic_parser::OrganicPrincipalGroupAtoms::Carbonyl { sites }) =
+        &parsed.principal_group
+    else {
+        return Ok(None);
+    };
+    let facts = crate::chemistry::functional_occurrences(&parsed.graph).map_err(invalid)?;
+    if super::plan::principal_functional_class(&parsed.graph, &facts) != Some("aldehydes")
+        || facts
+            .iter()
+            .filter(|f| {
+                matches!(f, crate::chemistry::FunctionalOccurrence::Carbonyl { .. })
+                    && super::plan::classical_carbonyl_class(&parsed.graph, f) == Some("aldehydes")
+            })
+            .count()
+            != sites.len()
+    {
+        return Ok(None);
+    }
+    let qualified = !parsed.ast.unqualified_syntax;
+    let general = parsed.ast.general_form;
+    let mut graph = parsed.graph.clone();
+    for (_, oxygen) in sites {
+        let atom = graph.atoms.iter_mut().find(|a| &a.id == oxygen).unwrap();
+        if atom.atomic_number != 8 {
+            return Err(invalid("mapped aldehyde reference site is not oxygen"));
+        }
+        atom.atomic_number = chalcogen_atomic_number(chalcogen);
+    }
+    graph.validate().map_err(invalid)?;
+    let selected = name_p66_6_preferred(&graph);
+    let designation = if !qualified {
+        None
+    } else if general {
+        Some(super::general::NameDesignation::GeneralSystematic)
+    } else if selected.as_ref().is_ok_and(|n| n.name == input.name) {
+        Some(super::general::NameDesignation::Preferred)
+    } else {
+        None
+    };
+    let mut proof = crate::name_analysis::NameEvidence::from_selection(
+        &input.name,
+        designation,
+        Some(false),
+        &selected,
+        "P-66.6.3/Table6.4/P-14.3.3",
+    );
+    // P-12.4: valid source use survives unavailable PIN selection. This
+    // property comes from grammar and the actual uniform replacement scope.
+    if qualified {
+        proof.supplied.general_use = Some(true);
+    }
+    let requirement = proof.supplied.check(input.kind);
+    *evidence = Some(proof);
+    requirement?;
+    let (canonical_name, mut decisions, kind, mut warnings) = match selected {
+        Ok(n) => (n.name, n.decisions, n.kind, n.warnings),
+        Err(reason) => (
+            input.name.clone(),
+            vec![],
+            NameKind::Systematic,
+            vec![format!(
+                "actual chalcogen aldehyde interpreted; preferred output unavailable: {reason:?}"
+            )],
+        ),
+    };
+    let mut trace=super::plan::decision("P-66.6.3","constructed actual uniform S/Se/Te external aldehyde sites from independent mapped source bindings before preferred analysis");
+    trace.source_section = "P-66.6.3/Table 6.4".into();
+    decisions.push(trace);
+    if general {
+        warnings.push("the supplied omitted-locant source is General; selected output qualification is separate".into());
+    }
+    Ok(Some(crate::NameParseResult {
+        graph,
+        canonical_name,
+        language: NamingLanguage::English,
+        kind,
+        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+        decisions,
+        warnings,
+    }))
+}
+
 pub(crate) fn parse_p66_6(name: &str, kind: NameKind) -> Result<P666ParseResult, NamingFailure> {
+    // P-66.6.3/P-14.3.3: this ordinary ring source has construction-
+    // carried properties; a general oxide spelling cannot become a PIN merely
+    // because a legacy replacement path requested Preferred during parsing.
+    let mut source_evidence = None;
+    if let Some(parsed) = parse_mapped_ring_chalcogen_source(
+        &crate::NameInput {
+            name: name.into(),
+            language: NamingLanguage::English,
+            kind: Some(kind),
+        },
+        &mut source_evidence,
+    )? {
+        return Ok(P666ParseResult {
+            graph: parsed.graph,
+            canonical_name: parsed.canonical_name,
+            decisions: parsed.decisions,
+            kind: parsed.kind,
+        });
+    }
+    // P-66.6.1/P-12: actual external-aldehyde AST is shared with the
+    // public interpreter. Optional PIN selection never supplies its graph.
+    if matches!(kind, NameKind::Preferred | NameKind::Systematic)
+        && (name.ends_with("carbaldehyde")
+            || name.ends_with("benzaldehyde")
+            || name.ends_with("phthalaldehyde"))
+    {
+        if let Some(parsed) = super::organic_parser::parse_organic_name(name)? {
+            if matches!(
+                parsed.ast.principal,
+                super::organic_parser::OrganicPrincipalAst::ExternalAldehyde { .. }
+            ) {
+                let source = super::organic_parser::carbonyl_name_designation(name).flatten();
+                let analysis = super::organic_parser::analyze_parsed_organic_name(name, parsed);
+                if kind == NameKind::Preferred && analysis.input_is_preferred != Some(true)
+                    || kind == NameKind::Systematic && source.is_none()
+                {
+                    return Err(unsupported(
+                        "external aldehyde source does not satisfy requested qualification",
+                    ));
+                }
+                let (canonical_name, decisions) = match analysis.preferred {
+                    Ok(n) => (
+                        if kind == NameKind::Systematic && analysis.parsed.ast.general_form {
+                            name.into()
+                        } else {
+                            n.name
+                        },
+                        n.decisions,
+                    ),
+                    Err(_) => (name.into(), vec![]),
+                };
+                return Ok(P666ParseResult {
+                    graph: analysis.parsed.graph,
+                    canonical_name,
+                    decisions,
+                    kind,
+                });
+            }
+        }
+    }
     if p66_6_rejected_name(name) {
         return Err(NamingFailure::InvalidInput {
             message: format!("{name} is explicitly displaced by P-66.6"),
@@ -1483,13 +1658,13 @@ fn polycarbonic_formaldehyde_name(units: usize) -> Result<String, NamingFailure>
         .ok_or_else(|| unsupported("P-66.6.2 retained polycarbonate parent above four units"))?;
     Ok(format!(
         "bis(oxomethyl) {}ate",
-        parent.strip_suffix("ic").expect("polycarbonic stem ends in ic")
+        parent
+            .strip_suffix("ic")
+            .expect("polycarbonic stem ends in ic")
     ))
 }
 
-fn polycarbonic_diformic_anhydride_graph(
-    units: usize,
-) -> Result<ChemicalGraphV1, NamingFailure> {
+fn polycarbonic_diformic_anhydride_graph(units: usize) -> Result<ChemicalGraphV1, NamingFailure> {
     // P-66.6.2/P-65.2.3: two terminal formyl carbons are linked through
     // the two acid OH sites of a retained carbonic/polycarbonic chain.
     if !(1..=4).contains(&units) {
@@ -1511,10 +1686,7 @@ fn generated_polycarbonic_diformic_anhydride_name(
             .is_isomorphic_to(&polycarbonic_diformic_anhydride_graph(units)?)
             .map_err(invalid)?
         {
-            return Ok(Some((
-                polycarbonic_diformic_anhydride_name(units)?,
-                units,
-            )));
+            return Ok(Some((polycarbonic_diformic_anhydride_name(units)?, units)));
         }
     }
     Ok(None)
@@ -1545,8 +1717,7 @@ fn parse_generated_polycarbonic_aldehyde_name(
             polycarbonic_formaldehyde_name(units)?
         };
         if name == canonical {
-            return polycarbonic_diformic_anhydride_graph(units)
-                .map(|graph| Some((graph, units)));
+            return polycarbonic_diformic_anhydride_graph(units).map(|graph| Some((graph, units)));
         }
     }
     Ok(None)
@@ -3610,10 +3781,13 @@ fn generated_cycloalkane_carbaldehyde_name(
             .filter(|neighbor| !ring.contains(neighbor))
         {
             let carbon = &indexed.atoms[external];
-            let oxygen = indexed.adjacency[external].iter().copied().find(|neighbor| {
-                indexed.atoms[*neighbor].atomic_number == 8
-                    && indexed.bond_kind(external, *neighbor) == Some(BondKind::Double)
-            });
+            let oxygen = indexed.adjacency[external]
+                .iter()
+                .copied()
+                .find(|neighbor| {
+                    indexed.atoms[*neighbor].atomic_number == 8
+                        && indexed.bond_kind(external, *neighbor) == Some(BondKind::Double)
+                });
             if carbon.atomic_number == 6
                 && carbon.implicit_hydrogens == 1
                 && indexed.bond_kind(*ring_atom, external) == Some(BondKind::Single)
@@ -3654,15 +3828,9 @@ fn generated_cycloalkane_carbaldehyde_name(
         while order.len() < ring.len() {
             let previous = order[order.len() - 2];
             let current = order[order.len() - 1];
-            let Some(next) = indexed.adjacency[current]
-                .iter()
-                .copied()
-                .find(|neighbor| {
-                    ring.contains(neighbor)
-                        && *neighbor != previous
-                        && !order.contains(neighbor)
-                })
-            else {
+            let Some(next) = indexed.adjacency[current].iter().copied().find(|neighbor| {
+                ring.contains(neighbor) && *neighbor != previous && !order.contains(neighbor)
+            }) else {
                 break;
             };
             order.push(next);
@@ -3700,7 +3868,10 @@ fn parse_generated_cycloalkane_carbaldehyde_name(
         };
         let mut placements = Vec::new();
         if !prefix_text.is_empty() {
-            let parts = prefix_text.trim_end_matches('-').split('-').collect::<Vec<_>>();
+            let parts = prefix_text
+                .trim_end_matches('-')
+                .split('-')
+                .collect::<Vec<_>>();
             if parts.len() < 2 || parts.len() % 2 != 0 {
                 return Ok(None);
             }
@@ -3716,7 +3887,10 @@ fn parse_generated_cycloalkane_carbaldehyde_name(
                 let Some(prefix) = parse_simple_aldehyde_prefix(&locants, pair[1]) else {
                     return Ok(None);
                 };
-                if locants.iter().any(|locant| !(1..=ring_size).contains(locant)) {
+                if locants
+                    .iter()
+                    .any(|locant| !(1..=ring_size).contains(locant))
+                {
                     return Ok(None);
                 }
                 placements.extend(locants.into_iter().map(|locant| (locant, prefix)));
@@ -3904,7 +4078,9 @@ fn simple_benzaldehyde_prefix_fragment(
     let one_atom = |prefix| Some((prefix, vec![attachment]));
     match atom.atomic_number {
         9 if indexed.adjacency[attachment].len() == 1 => one_atom(SimpleBenzaldehydePrefix::Fluoro),
-        17 if indexed.adjacency[attachment].len() == 1 => one_atom(SimpleBenzaldehydePrefix::Chloro),
+        17 if indexed.adjacency[attachment].len() == 1 => {
+            one_atom(SimpleBenzaldehydePrefix::Chloro)
+        }
         35 if indexed.adjacency[attachment].len() == 1 => one_atom(SimpleBenzaldehydePrefix::Bromo),
         53 if indexed.adjacency[attachment].len() == 1 => one_atom(SimpleBenzaldehydePrefix::Iodo),
         8 if atom.implicit_hydrogens == 1 && indexed.adjacency[attachment].len() == 1 => {
@@ -3928,12 +4104,12 @@ fn simple_benzaldehyde_prefix_fragment(
                 && indexed.atoms[oxygen].implicit_hydrogens == 1
                 && indexed.adjacency[oxygen].len() == 1
                 && indexed.bond_kind(attachment, oxygen) == Some(BondKind::Single))
-                .then(|| {
-                    (
-                        SimpleBenzaldehydePrefix::Hydroxymethyl,
-                        vec![attachment, oxygen],
-                    )
-                })
+            .then(|| {
+                (
+                    SimpleBenzaldehydePrefix::Hydroxymethyl,
+                    vec![attachment, oxygen],
+                )
+            })
         }
         7 if atom.formal_charge == 1 && indexed.adjacency[attachment].len() == 3 => {
             let oxygens = indexed.adjacency[attachment]
@@ -4022,11 +4198,7 @@ fn render_simple_aldehyde_prefix(
             5 => "pentakis",
             _ => return None,
         };
-        return Some(format!(
-            "{cited_locants}-{}({})",
-            multiplier,
-            prefix.name()
-        ));
+        return Some(format!("{cited_locants}-{}({})", multiplier, prefix.name()));
     }
     let multiplier = match locants.len() {
         1 => "",
@@ -4039,10 +4211,7 @@ fn render_simple_aldehyde_prefix(
     Some(format!("{cited_locants}-{multiplier}{}", prefix.name()))
 }
 
-fn parse_simple_aldehyde_prefix(
-    locants: &[usize],
-    term: &str,
-) -> Option<SimpleBenzaldehydePrefix> {
+fn parse_simple_aldehyde_prefix(locants: &[usize], term: &str) -> Option<SimpleBenzaldehydePrefix> {
     SimpleBenzaldehydePrefix::ALL
         .iter()
         .copied()
@@ -4082,7 +4251,9 @@ fn generated_substituted_benzaldehyde_name(
             indexed.atoms[*atom].atomic_number == 6
                 && indexed.adjacency[*atom]
                     .iter()
-                    .filter(|neighbor| indexed.bond_kind(*atom, **neighbor) == Some(BondKind::Aromatic))
+                    .filter(|neighbor| {
+                        indexed.bond_kind(*atom, **neighbor) == Some(BondKind::Aromatic)
+                    })
                     .count()
                     == 2
         })
@@ -4102,10 +4273,13 @@ fn generated_substituted_benzaldehyde_name(
             .filter(|neighbor| !ring_set.contains(neighbor))
         {
             let carbon = &indexed.atoms[external];
-            let oxygen = indexed.adjacency[external].iter().copied().find(|neighbor| {
-                indexed.atoms[*neighbor].atomic_number == 8
-                    && indexed.bond_kind(external, *neighbor) == Some(BondKind::Double)
-            });
+            let oxygen = indexed.adjacency[external]
+                .iter()
+                .copied()
+                .find(|neighbor| {
+                    indexed.atoms[*neighbor].atomic_number == 8
+                        && indexed.bond_kind(external, *neighbor) == Some(BondKind::Double)
+                });
             if carbon.atomic_number == 6
                 && carbon.implicit_hydrogens == 1
                 && indexed.bond_kind(*ring_atom, external) == Some(BondKind::Single)
@@ -4146,11 +4320,9 @@ fn generated_substituted_benzaldehyde_name(
         while order.len() < 6 {
             let previous = order[order.len() - 2];
             let current = order[order.len() - 1];
-            let Some(next) = indexed.adjacency[current]
-                .iter()
-                .copied()
-                .find(|neighbor| ring_set.contains(neighbor) && *neighbor != previous && !order.contains(neighbor))
-            else {
+            let Some(next) = indexed.adjacency[current].iter().copied().find(|neighbor| {
+                ring_set.contains(neighbor) && *neighbor != previous && !order.contains(neighbor)
+            }) else {
                 break;
             };
             order.push(next);
@@ -4161,7 +4333,12 @@ fn generated_substituted_benzaldehyde_name(
         let placements = order
             .iter()
             .enumerate()
-            .filter_map(|(offset, atom)| raw_prefixes.get(atom).copied().map(|prefix| (offset + 1, prefix)))
+            .filter_map(|(offset, atom)| {
+                raw_prefixes
+                    .get(atom)
+                    .copied()
+                    .map(|prefix| (offset + 1, prefix))
+            })
             .collect::<Vec<_>>();
         if let Some(name) = render_substituted_benzaldehyde_name(&placements) {
             candidates.push((substituted_benzaldehyde_numbering_key(&placements), name));
@@ -4177,7 +4354,10 @@ fn parse_generated_substituted_benzaldehyde_name(
     let Some(prefix_text) = name.strip_suffix("benzaldehyde") else {
         return Ok(None);
     };
-    let parts = prefix_text.trim_end_matches('-').split('-').collect::<Vec<_>>();
+    let parts = prefix_text
+        .trim_end_matches('-')
+        .split('-')
+        .collect::<Vec<_>>();
     if parts.len() < 2 || parts.len() % 2 != 0 {
         return Ok(None);
     }
@@ -4188,9 +4368,13 @@ fn parse_generated_substituted_benzaldehyde_name(
             .map(str::parse::<usize>)
             .collect::<Result<Vec<_>, _>>()
             .ok();
-        let Some(locants) = locants else { return Ok(None) };
+        let Some(locants) = locants else {
+            return Ok(None);
+        };
         let prefix = parse_simple_aldehyde_prefix(&locants, pair[1]);
-        let Some(prefix) = prefix else { return Ok(None) };
+        let Some(prefix) = prefix else {
+            return Ok(None);
+        };
         if locants.iter().any(|locant| !(2..=6).contains(locant)) {
             return Ok(None);
         }
@@ -4219,11 +4403,12 @@ fn parse_generated_substituted_benzaldehyde_name(
     let Some(canonical) = generated_substituted_benzaldehyde_name(&graph)? else {
         return Ok(None);
     };
-    (canonical == name).then_some(graph).map(Some).ok_or_else(|| {
-        NamingFailure::InvalidInput {
+    (canonical == name)
+        .then_some(graph)
+        .map(Some)
+        .ok_or_else(|| NamingFailure::InvalidInput {
             message: format!("noncanonical P-66.6.4 substituted benzaldehyde; use {canonical}"),
-        }
-    })
+        })
 }
 
 fn generated_substituted_benzaldehyde_result(name: &str) -> NamingResult {
@@ -4372,15 +4557,9 @@ fn generated_substituted_furan_carbaldehyde_name(
         while order.len() < 5 {
             let previous = order[order.len() - 2];
             let current = order[order.len() - 1];
-            let Some(next) = indexed.adjacency[current]
-                .iter()
-                .copied()
-                .find(|neighbor| {
-                    ring_set.contains(neighbor)
-                        && *neighbor != previous
-                        && !order.contains(neighbor)
-                })
-            else {
+            let Some(next) = indexed.adjacency[current].iter().copied().find(|neighbor| {
+                ring_set.contains(neighbor) && *neighbor != previous && !order.contains(neighbor)
+            }) else {
                 break;
             };
             order.push(next);
@@ -4405,8 +4584,7 @@ fn generated_substituted_furan_carbaldehyde_name(
                     .map(|prefix| (offset + 1, prefix))
             })
             .collect::<Vec<_>>();
-        if let Some(name) =
-            render_substituted_furan_carbaldehyde_name(aldehyde_locant, &placements)
+        if let Some(name) = render_substituted_furan_carbaldehyde_name(aldehyde_locant, &placements)
         {
             let prefix_key = substituted_benzaldehyde_numbering_key(&placements);
             candidates.push(((aldehyde_locant, prefix_key), name));
@@ -4426,7 +4604,10 @@ fn parse_generated_substituted_furan_carbaldehyde_name(
         };
         let mut placements = Vec::new();
         if !prefix_text.is_empty() {
-            let parts = prefix_text.trim_end_matches('-').split('-').collect::<Vec<_>>();
+            let parts = prefix_text
+                .trim_end_matches('-')
+                .split('-')
+                .collect::<Vec<_>>();
             if parts.len() < 2 || parts.len() % 2 != 0 {
                 return Ok(None);
             }
@@ -4566,10 +4747,7 @@ fn render_organyloxy_alkanal_name(parent_carbons: usize, locant: usize, term: &s
     if parent_carbons == 2 && locant == 2 {
         format!("{cited}acetaldehyde")
     } else {
-        format!(
-            "{locant}-{cited}{}anal",
-            ALKANE_ROOTS[parent_carbons]
-        )
+        format!("{locant}-{cited}{}anal", ALKANE_ROOTS[parent_carbons])
     }
 }
 
@@ -4589,14 +4767,17 @@ fn generated_organyloxy_alkanal_name(
     let path_set = path.iter().copied().collect::<HashSet<_>>();
     let mut matches = Vec::new();
     for (offset, carbon) in path.iter().copied().enumerate().skip(1) {
-        for oxygen in indexed.adjacency[carbon].iter().copied().filter(|neighbor| {
-            !path_set.contains(neighbor)
-                && *neighbor != aldehyde_oxygen
-                && indexed.atoms[*neighbor].atomic_number == 8
-                && indexed.bond_kind(carbon, *neighbor) == Some(BondKind::Single)
-        }) {
-            if indexed.atoms[oxygen].implicit_hydrogens != 0
-                || indexed.adjacency[oxygen].len() != 2
+        for oxygen in indexed.adjacency[carbon]
+            .iter()
+            .copied()
+            .filter(|neighbor| {
+                !path_set.contains(neighbor)
+                    && *neighbor != aldehyde_oxygen
+                    && indexed.atoms[*neighbor].atomic_number == 8
+                    && indexed.bond_kind(carbon, *neighbor) == Some(BondKind::Single)
+            })
+        {
+            if indexed.atoms[oxygen].implicit_hydrogens != 0 || indexed.adjacency[oxygen].len() != 2
             {
                 continue;
             }
@@ -4610,9 +4791,10 @@ fn generated_organyloxy_alkanal_name(
             )?;
             let prefix = match super::p66_polyfunctional_amides::name_detached_prefix(&fragment) {
                 Ok(prefix) => prefix,
-                Err(_) if fragment
-                    .is_isomorphic_to(&parse_p29_organyl_prefix_for_ether("phenyl")?)
-                    .map_err(invalid)? =>
+                Err(_)
+                    if fragment
+                        .is_isomorphic_to(&parse_p29_organyl_prefix_for_ether("phenyl")?)
+                        .map_err(invalid)? =>
                 {
                     "phenyl".into()
                 }
@@ -4675,11 +4857,8 @@ fn parse_generated_organyloxy_alkanal_name(
     let Ok(fragment) = parse_p29_organyl_prefix_for_ether(&prefix) else {
         return Ok(None);
     };
-    let mut graph = crate::smiles::parse_smiles(&format!(
-        "{}C=O",
-        "C".repeat(parent_carbons - 1)
-    ))
-    .map_err(invalid)?;
+    let mut graph = crate::smiles::parse_smiles(&format!("{}C=O", "C".repeat(parent_carbons - 1)))
+        .map_err(invalid)?;
     let indexed = IndexedGraph::from_chemical_graph(&graph).map_err(invalid)?;
     let Some((path, _)) = linear_alkanal_carbon_path(&indexed) else {
         return Err(invalid("P-66.6.4 generated alkanal lacks its carbon path"));
@@ -4729,9 +4908,7 @@ fn parse_generated_organyloxy_alkanal_name(
     Ok(Some(graph))
 }
 
-fn parse_p29_organyl_prefix_for_ether(
-    prefix: &str,
-) -> Result<ChemicalGraphV1, NamingFailure> {
+fn parse_p29_organyl_prefix_for_ether(prefix: &str) -> Result<ChemicalGraphV1, NamingFailure> {
     if prefix != "phenyl" {
         return super::p66_polyfunctional_amides::parse_detached_prefix(prefix);
     }
@@ -4780,7 +4957,13 @@ fn generated_organyloxy_alkanal_result(name: &str) -> NamingResult {
 fn generated_methylidene_alkanal_name(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<String>, NamingFailure> {
-    if graph.components.len() != 1 || !graph.stereo.is_empty() || graph.atoms.iter().any(|a| !matches!(a.atomic_number, 6 | 8)) {
+    if graph.components.len() != 1
+        || !graph.stereo.is_empty()
+        || graph
+            .atoms
+            .iter()
+            .any(|a| !matches!(a.atomic_number, 6 | 8))
+    {
         return Ok(None);
     }
     let indexed = IndexedGraph::from_chemical_graph(graph).map_err(invalid)?;
@@ -4829,26 +5012,33 @@ fn parse_generated_methylidene_alkanal_name(
 ) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
     for parent_carbons in 4..ALKANE_ROOTS.len() {
         let suffix = format!("-methylidene{}anal", ALKANE_ROOTS[parent_carbons]);
-        let Some(locant) = name.strip_suffix(&suffix).and_then(|v| v.parse::<usize>().ok()) else {
+        let Some(locant) = name
+            .strip_suffix(&suffix)
+            .and_then(|v| v.parse::<usize>().ok())
+        else {
             continue;
         };
         if !(2..=parent_carbons - 2).contains(&locant) {
             return Ok(None);
         }
-        let mut graph = crate::smiles::parse_smiles(&format!(
-            "{}C=O",
-            "C".repeat(parent_carbons - 1)
-        ))
-        .map_err(invalid)?;
+        let mut graph =
+            crate::smiles::parse_smiles(&format!("{}C=O", "C".repeat(parent_carbons - 1)))
+                .map_err(invalid)?;
         let indexed = IndexedGraph::from_chemical_graph(&graph).map_err(invalid)?;
         let Some((path, _)) = linear_alkanal_carbon_path(&indexed) else {
-            return Err(invalid("P-66.6.4 methylidene alkanal lacks its parent path"));
+            return Err(invalid(
+                "P-66.6.4 methylidene alkanal lacks its parent path",
+            ));
         };
         let center_id = indexed.atoms[path[locant - 1]].id.clone();
-        let center = graph.atoms.iter_mut().find(|atom| atom.id == center_id)
+        let center = graph
+            .atoms
+            .iter_mut()
+            .find(|atom| atom.id == center_id)
             .ok_or_else(|| invalid("P-66.6.4 methylidene locant disappeared"))?;
-        center.implicit_hydrogens = center.implicit_hydrogens.checked_sub(2)
-            .ok_or_else(|| invalid("P-66.6.4 methylidene locant lacks two replaceable hydrogens"))?;
+        center.implicit_hydrogens = center.implicit_hydrogens.checked_sub(2).ok_or_else(|| {
+            invalid("P-66.6.4 methylidene locant lacks two replaceable hydrogens")
+        })?;
         let atom_id = format!("p6664-methylidene-c-{locant}");
         graph.atoms.push(AtomV1 {
             id: atom_id.clone(),
@@ -4963,16 +5153,20 @@ fn benzene_carbachalcogenaldehyde_graph(
         AldehydeChalcogen::Selenium => "[Se]",
         AldehydeChalcogen::Tellurium => "[Te]",
     };
-    crate::smiles::parse_smiles(&format!("C1=CC=CC=C1C={atom}")).map_err(invalid)
+    // P-66.6.3/Table6.4 and Daylight SMILES3.4.2: canonical
+    // parsing uses aromatic benzene; the matcher retains valid Kekule inputs.
+    crate::smiles::parse_smiles(&format!("c1ccccc1C={atom}")).map_err(invalid)
 }
 
 fn generated_benzene_carbachalcogenaldehyde_name(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<(String, AldehydeChalcogen)>, NamingFailure> {
     for chalcogen in ALDEHYDE_CHALCOGENS {
-        if graph
-            .is_isomorphic_to(&benzene_carbachalcogenaldehyde_graph(chalcogen)?)
-            .map_err(invalid)?
+        if crate::chemistry::same_benzene_core_representation(
+            graph,
+            &benzene_carbachalcogenaldehyde_graph(chalcogen)?,
+        )
+        .map_err(invalid)?
         {
             return Ok(Some((
                 benzene_carbachalcogenaldehyde_name(chalcogen).into(),
@@ -5027,10 +5221,7 @@ fn chalcogen_atomic_number(chalcogen: AldehydeChalcogen) -> u8 {
     }
 }
 
-fn complete_chalcogen_suffix(
-    oxygen_name: &str,
-    chalcogen: AldehydeChalcogen,
-) -> Option<String> {
+fn complete_chalcogen_suffix(oxygen_name: &str, chalcogen: AldehydeChalcogen) -> Option<String> {
     // P-66.6.3/Table 6.4: included-carbon names replace the terminal `al`
     // by `ethial`, `eselenal`, or `etellanal`; an external aldehydic carbon
     // replaces the whole `carbaldehyde` suffix.
@@ -5066,9 +5257,7 @@ fn complete_chalcogen_suffix(
     Some(format!("{stem}{suffix}"))
 }
 
-fn oxygen_name_from_complete_chalcogen_name(
-    name: &str,
-) -> Option<(String, AldehydeChalcogen)> {
+fn oxygen_name_from_complete_chalcogen_name(name: &str) -> Option<(String, AldehydeChalcogen)> {
     for chalcogen in ALDEHYDE_CHALCOGENS {
         let benzene_suffix = match chalcogen {
             AldehydeChalcogen::Sulfur => "benzenecarbothialdehyde",
@@ -5136,9 +5325,7 @@ fn generated_complete_chalcogen_aldehyde_name(
         let Ok(base) = name_with_kind(&aldehyde, NameKind::Preferred) else {
             continue;
         };
-        if atoms.len() > 1
-            && !multiplicative_carbaldehyde_suffix_matches(&base.name, atoms.len())
-        {
+        if atoms.len() > 1 && !multiplicative_carbaldehyde_suffix_matches(&base.name, atoms.len()) {
             continue;
         }
         let Some(name) = complete_chalcogen_suffix(&base.name, chalcogen) else {
@@ -5572,8 +5759,16 @@ fn generated_chalcogen_aldehyde_prefix_result(name: &str) -> NamingResult {
 }
 
 const CYCLIC_ACETAL_PAIRS: [(u8, u8); 10] = [
-    (8, 8), (8, 16), (8, 34), (8, 52), (16, 16),
-    (16, 34), (16, 52), (34, 34), (34, 52), (52, 52),
+    (8, 8),
+    (8, 16),
+    (8, 34),
+    (8, 52),
+    (16, 16),
+    (16, 34),
+    (16, 52),
+    (34, 34),
+    (34, 52),
+    (52, 52),
 ];
 
 fn cyclic_acetal_parent(pair: (u8, u8)) -> Result<(String, &'static str), NamingFailure> {
@@ -5621,7 +5816,8 @@ fn generated_2_organyl_cyclic_acetal_name(
     let base = crate::smiles::parse_smiles(&cyclic_acetal_parent(pair)?.0).map_err(invalid)?;
     let mut matches = Vec::new();
     for center in 0..indexed.atoms.len() {
-        if indexed.atoms[center].atomic_number != 6 || indexed.atoms[center].implicit_hydrogens != 1 {
+        if indexed.atoms[center].atomic_number != 6 || indexed.atoms[center].implicit_hydrogens != 1
+        {
             continue;
         }
         let mut heteroatoms = indexed.adjacency[center]
@@ -5642,14 +5838,20 @@ fn generated_2_organyl_cyclic_acetal_name(
                 graph, &indexed, center, branch,
             )?;
             let mut residue = graph.clone();
-            let removed = selected.iter().map(|index| indexed.atoms[*index].id.clone()).collect::<HashSet<_>>();
+            let removed = selected
+                .iter()
+                .map(|index| indexed.atoms[*index].id.clone())
+                .collect::<HashSet<_>>();
             residue.atoms.retain(|atom| !removed.contains(&atom.id));
-            residue.bonds.retain(|bond| !removed.contains(&bond.atoms[0]) && !removed.contains(&bond.atoms[1]));
+            residue.bonds.retain(|bond| {
+                !removed.contains(&bond.atoms[0]) && !removed.contains(&bond.atoms[1])
+            });
             for component in &mut residue.components {
                 component.atoms.retain(|atom| !removed.contains(atom));
             }
             let center_id = &indexed.atoms[center].id;
-            let Some(center_atom) = residue.atoms.iter_mut().find(|atom| atom.id == *center_id) else {
+            let Some(center_atom) = residue.atoms.iter_mut().find(|atom| atom.id == *center_id)
+            else {
                 continue;
             };
             center_atom.implicit_hydrogens += 1;
@@ -5659,7 +5861,13 @@ fn generated_2_organyl_cyclic_acetal_name(
             }
             let prefix = match super::p66_polyfunctional_amides::name_detached_prefix(&fragment) {
                 Ok(prefix) => prefix,
-                Err(_) if fragment.is_isomorphic_to(&parse_p29_organyl_prefix_for_ether("phenyl")?).map_err(invalid)? => "phenyl".into(),
+                Err(_)
+                    if fragment
+                        .is_isomorphic_to(&parse_p29_organyl_prefix_for_ether("phenyl")?)
+                        .map_err(invalid)? =>
+                {
+                    "phenyl".into()
+                }
                 Err(_) => continue,
             };
             matches.push(render_2_organyl_cyclic_acetal(&prefix, pair)?);
@@ -5676,27 +5884,38 @@ fn parse_2_organyl_cyclic_acetal_name(
 ) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
     let parent = cyclic_acetal_parent(pair)?;
     let suffix = format!("-{}", parent.1);
-    let Some(prefix) = name.strip_prefix("2-").and_then(|value| value.strip_suffix(&suffix)) else {
+    let Some(prefix) = name
+        .strip_prefix("2-")
+        .and_then(|value| value.strip_suffix(&suffix))
+    else {
         return Ok(None);
     };
-    let prefix = prefix.strip_prefix('(').and_then(|value| value.strip_suffix(')')).unwrap_or(prefix);
+    let prefix = prefix
+        .strip_prefix('(')
+        .and_then(|value| value.strip_suffix(')'))
+        .unwrap_or(prefix);
     let Ok(fragment) = parse_p29_organyl_prefix_for_ether(prefix) else {
         return Ok(None);
     };
     let mut graph = crate::smiles::parse_smiles(&parent.0).map_err(invalid)?;
     let indexed = IndexedGraph::from_chemical_graph(&graph).map_err(invalid)?;
     let expected_heteroatoms = vec![pair.0, pair.1];
-    let centers = (0..indexed.atoms.len()).filter(|center| {
-        if indexed.atoms[*center].atomic_number != 6 || indexed.atoms[*center].implicit_hydrogens != 2 {
-            return false;
-        }
-        let mut heteroatoms = indexed.adjacency[*center].iter()
-            .map(|neighbor| indexed.atoms[*neighbor].atomic_number)
-            .filter(|atomic_number| ACETAL_HETEROATOMS.contains(atomic_number))
-            .collect::<Vec<_>>();
-        heteroatoms.sort_unstable();
-        heteroatoms == expected_heteroatoms
-    }).collect::<Vec<_>>();
+    let centers = (0..indexed.atoms.len())
+        .filter(|center| {
+            if indexed.atoms[*center].atomic_number != 6
+                || indexed.atoms[*center].implicit_hydrogens != 2
+            {
+                return false;
+            }
+            let mut heteroatoms = indexed.adjacency[*center]
+                .iter()
+                .map(|neighbor| indexed.atoms[*neighbor].atomic_number)
+                .filter(|atomic_number| ACETAL_HETEROATOMS.contains(atomic_number))
+                .collect::<Vec<_>>();
+            heteroatoms.sort_unstable();
+            heteroatoms == expected_heteroatoms
+        })
+        .collect::<Vec<_>>();
     if centers.len() != 1 {
         return Ok(None);
     }
@@ -5740,7 +5959,10 @@ fn generated_cyclic_acetal_result(name: &str) -> NamingResult {
 fn generated_2_alkyl_1_3_oxathiolane_name(
     graph: &ChemicalGraphV1,
 ) -> Result<Option<String>, NamingFailure> {
-    for pair in CYCLIC_ACETAL_PAIRS.into_iter().filter(|pair| *pair != (8, 8)) {
+    for pair in CYCLIC_ACETAL_PAIRS
+        .into_iter()
+        .filter(|pair| *pair != (8, 8))
+    {
         if let Some(name) = generated_2_organyl_cyclic_acetal_name(graph, pair)? {
             return Ok(Some(name));
         }
@@ -5751,7 +5973,10 @@ fn generated_2_alkyl_1_3_oxathiolane_name(
 fn parse_generated_2_alkyl_1_3_oxathiolane_name(
     name: &str,
 ) -> Result<Option<ChemicalGraphV1>, NamingFailure> {
-    for pair in CYCLIC_ACETAL_PAIRS.into_iter().filter(|pair| *pair != (8, 8)) {
+    for pair in CYCLIC_ACETAL_PAIRS
+        .into_iter()
+        .filter(|pair| *pair != (8, 8))
+    {
         if let Some(graph) = parse_2_organyl_cyclic_acetal_name(name, pair)? {
             return Ok(Some(graph));
         }
@@ -5804,7 +6029,9 @@ fn cyclic_spiroketal_name(
 ) -> Result<String, NamingFailure> {
     let total_atoms = carbon_contribution + hetero_contribution + 1;
     if total_atoms >= ALKANE_ROOTS.len() {
-        return Err(unsupported("P-24 spiro parent exceeds the current alkane-root vocabulary"));
+        return Err(unsupported(
+            "P-24 spiro parent exceeds the current alkane-root vocabulary",
+        ));
     }
     // P-24.1.2: number the smaller ring first.  When both contributions
     // are equal, the heteroatom locants decide in favor of the ketal ring,
@@ -5931,14 +6158,17 @@ fn classify_cyclic_spiroketal(
         if internal_edges + 1 != path.len() || center_neighbors.len() != 2 {
             return Ok(None);
         }
-        if path.iter().all(|atom| indexed.atoms[*atom].atomic_number == 6) {
+        if path
+            .iter()
+            .all(|atom| indexed.atoms[*atom].atomic_number == 6)
+        {
             carbon_contribution = Some(path.len());
             continue;
         }
         if path.len() < 4
-            || !center_neighbors.iter().all(|atom| {
-                ACETAL_HETEROATOMS.contains(&indexed.atoms[*atom].atomic_number)
-            })
+            || !center_neighbors
+                .iter()
+                .all(|atom| ACETAL_HETEROATOMS.contains(&indexed.atoms[*atom].atomic_number))
             || path.iter().any(|atom| {
                 !center_neighbors.contains(atom) && indexed.atoms[*atom].atomic_number != 6
             })
@@ -5972,8 +6202,7 @@ fn generated_cyclic_spiroketal_name(
     // P-66.6.5.1.2/P-24/P-66.6.5.3: cyclic ketals are spiro parents.  Cover
     // every simple carbon ring and O/S/Se/Te ketal ring representable by the
     // current C20 parent-root vocabulary, rather than only ethylene ketals.
-    let Some((carbon_contribution, hetero_contribution, pair)) =
-        classify_cyclic_spiroketal(graph)?
+    let Some((carbon_contribution, hetero_contribution, pair)) = classify_cyclic_spiroketal(graph)?
     else {
         return Ok(None);
     };
@@ -6771,7 +7000,12 @@ fn parse_p29_internal_acetal_name(name: &str) -> Result<Option<ChemicalGraphV1>,
                     return Err(invalid("P-66.6.5 internal acetal chalcogen mismatch"));
                 };
                 let (_, heteroatom_id) = heteroatom_ids.remove(index);
-                attach_p29_single_valence_fragment(&mut graph, &heteroatom_id, fragment, ordinal + 1)?;
+                attach_p29_single_valence_fragment(
+                    &mut graph,
+                    &heteroatom_id,
+                    fragment,
+                    ordinal + 1,
+                )?;
             }
             return Ok(Some(graph));
         }
@@ -8805,10 +9039,16 @@ mod tests {
         for source in SOURCE_NAMES {
             let parsed = parse_p66_6(source.name, source.kind)
                 .unwrap_or_else(|error| panic!("{}: {error:?}", source.name));
-            assert!(parsed
-                .graph
-                .is_isomorphic_to(&source_graph(source).unwrap())
-                .unwrap());
+            let target = source_graph(source).unwrap();
+            let same = parsed.graph.is_isomorphic_to(&target).unwrap();
+            if !same {
+                eprintln!(
+                    "current_graph={}",
+                    serde_json::to_string(&parsed.graph).unwrap()
+                );
+                eprintln!("target_graph={}", serde_json::to_string(&target).unwrap());
+            }
+            assert!(same, "source structure mismatch: {}", source.name);
         }
     }
 
@@ -8894,5 +9134,52 @@ mod tests {
                 name
             );
         }
+    }
+    // P-66.6.1/P-44/P-14.3.3: independent source structures exercise
+    // the P66 consumer directly, so the public early route cannot mask a
+    // remaining whole-example/generator path in this migrated parent family.
+    #[test]
+    fn mapped_ring_consumers_and_unmigrated_scope_are_explicit() {
+        for (name, smiles) in [
+            ("benzaldehyde", "O=Cc1ccccc1"),
+            ("cyclohexane-1,1-dicarbaldehyde", "O=CC1(C=O)CCCCC1"),
+            ("3-chlorocyclopentane-1-carbaldehyde", "O=CC1CC(Cl)CC1"),
+        ] {
+            let g = crate::smiles::parse_smiles(smiles).unwrap();
+            let named = name_p66_6_preferred(&g).unwrap();
+            assert_eq!(named.name, name);
+            assert!(named
+                .decisions
+                .iter()
+                .any(|d| d.source_section == "P-44.1.2.2"));
+            let parsed = parse_p66_6(name, NameKind::Preferred).unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&g).unwrap());
+        }
+        for (name, smiles) in [
+            ("pentanal", "CCCCC=O"),
+            ("furan-2-carbaldehyde", "O=Cc1ccco1"),
+            ("pyridine-2,6-dicarbaldehyde", "O=Cc1cccc(C=O)n1"),
+            ("phosphanecarbaldehyde", "[PH2]C=O"),
+        ] {
+            let g = crate::smiles::parse_smiles(smiles).unwrap();
+            assert!(!super::super::plan::ordinary_carbon_ring_domain(&g));
+            assert_eq!(name_p66_6_preferred(&g).unwrap().name, name);
+            assert!(parse_p66_6(name, NameKind::Preferred)
+                .unwrap()
+                .graph
+                .is_isomorphic_to(&g)
+                .unwrap());
+        }
+        let general = "3-chlorocyclopentanecarbaldehyde";
+        let target = crate::smiles::parse_smiles("O=CC1CC(Cl)CC1").unwrap();
+        assert!(parse_p66_6(general, NameKind::Systematic)
+            .unwrap()
+            .graph
+            .is_isomorphic_to(&target)
+            .unwrap());
+        assert!(matches!(
+            parse_p66_6(general, NameKind::Preferred),
+            Err(NamingFailure::Unsupported { .. })
+        ));
     }
 }

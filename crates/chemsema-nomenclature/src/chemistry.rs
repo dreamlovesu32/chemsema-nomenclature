@@ -73,6 +73,43 @@ fn aromatic_monocycle_reference(graph: &ChemicalGraphV1) -> Result<Option<Chemic
     Ok(Some(reference))
 }
 
+/// Daylight SMILES3.4.2: certificate for one ordinary benzene core,
+/// allowing pendant atoms. No H, charge, element, isotope or stereo is repaired.
+/// This is shared chemistry perception, never language-specific parent choice.
+pub fn benzene_core_atoms(graph:&ChemicalGraphV1)->Result<Option<std::collections::BTreeSet<String>>,String> {
+    use std::collections::BTreeSet;
+    graph.validate()?;
+    if graph.components.len()!=1 || graph.components[0].count!=1 || !graph.stereo.is_empty()
+        || graph.bonds.len()!=graph.atoms.len()
+        || graph.atoms.iter().any(|a|a.formal_charge!=0||a.isotope.is_some()||a.radical!=crate::graph::RadicalState::None) {return Ok(None);}
+    let adjacent=|id:&str|graph.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==id)).map(|b|(if b.atoms[0]==id {&b.atoms[1]}else{&b.atoms[0]},b.kind)).collect::<Vec<_>>();
+    let mut core=graph.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+    loop {let leaves=core.iter().filter(|id|adjacent(id).iter().filter(|(n,_)|core.contains(*n)).count()<2).cloned().collect::<Vec<_>>();if leaves.is_empty(){break;}for id in leaves{core.remove(&id);}}
+    if core.len()!=6 || core.iter().any(|id|adjacent(id).iter().filter(|(n,_)|core.contains(*n)).count()!=2){return Ok(None);}
+    let mut reached=BTreeSet::new();let mut pending=vec![core.iter().next().unwrap().clone()];
+    while let Some(id)=pending.pop(){if !reached.insert(id.clone()){continue;}pending.extend(adjacent(&id).iter().filter(|(n,_)|core.contains(*n)).map(|(n,_)|(*n).clone()));}
+    if reached!=core{return Ok(None);}
+    let ring=graph.bonds.iter().filter(|b|b.atoms.iter().all(|a|core.contains(a))).collect::<Vec<_>>();
+    let aromatic=ring.iter().all(|b|b.kind==BondKind::Aromatic);
+    let kekule=ring.iter().all(|b|matches!(b.kind,BondKind::Single|BondKind::Double))&&core.iter().all(|id|adjacent(id).iter().filter(|(n,k)|core.contains(*n)&&*k==BondKind::Double).count()==1);
+    if !aromatic&&!kekule{return Ok(None);}
+    for id in &core {
+        let a=graph.atoms.iter().find(|a|&a.id==id).unwrap();
+        let used=adjacent(id).iter().map(|(_,k)|match k {BondKind::Single=>2,BondKind::Double=>4,BondKind::Triple=>6,BondKind::Aromatic=>3,_=>100}).sum::<usize>()+2*usize::from(a.implicit_hydrogens);
+        if a.implicit_hydrogens>1||used!=8{return Ok(None);}
+    }
+    Ok(Some(core))
+}
+
+/// Daylight SMILES3.4.2: compare full substituted structures using the
+/// proved benzene ring's two encodings. Original graphs stay unchanged.
+pub fn same_benzene_core_representation(left:&ChemicalGraphV1,right:&ChemicalGraphV1)->Result<bool,String> {
+    if left.is_isomorphic_to(right)? {return Ok(true);}
+    let (Some(l),Some(r))=(benzene_core_atoms(left)?,benzene_core_atoms(right)?) else {return Ok(false);};
+    let normalize=|g:&ChemicalGraphV1,core:&std::collections::BTreeSet<String>|{let mut g=g.clone();for b in &mut g.bonds{if b.atoms.iter().all(|a|core.contains(a)){b.kind=BondKind::Aromatic;}}g};
+    normalize(left,&l).is_isomorphic_to(&normalize(right,&r))
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FunctionalOccurrence {
     /// Actual neutral C(=O)-NH2 connectivity; class/suffix ownership is a consumer decision.
@@ -277,4 +314,18 @@ pub fn functional_occurrences(
         }
     }
     Ok(facts)
+}
+
+#[cfg(test)]
+mod benzene_representation_tests {
+    use super::*;
+    #[test]
+    fn pendant_graph_and_properties_survive_benzene_representation_comparison() {
+        let aromatic=crate::smiles::parse_smiles("c1ccccc1C=S").unwrap();
+        let kekule=crate::smiles::parse_smiles("C1=CC=CC=C1C=S").unwrap();let before=kekule.clone();
+        assert!(same_benzene_core_representation(&aromatic,&kekule).unwrap());assert_eq!(kekule,before);
+        for text in ["c1ccccc1C=O","S=CC1=CC=CCC1"] {let other=crate::smiles::parse_smiles(text).unwrap();assert!(!same_benzene_core_representation(&aromatic,&other).unwrap());}
+        let mut changed=kekule.clone();changed.atoms[0].formal_charge=1;assert!(!same_benzene_core_representation(&aromatic,&changed).unwrap());
+        let mut changed=kekule.clone();changed.atoms[0].isotope=Some(13);assert!(!same_benzene_core_representation(&aromatic,&changed).unwrap());
+    }
 }

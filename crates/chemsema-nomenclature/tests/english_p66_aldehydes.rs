@@ -638,19 +638,19 @@ fn p666_generated_cycloalkane_carbaldehydes_are_publicly_bidirectional() {
         ("cycloheptanecarbaldehyde", "O=CC1CCCCCC1"),
         ("cyclodecanecarbaldehyde", "O=CC1CCCCCCCCC1"),
         (
-            "2-fluorocyclopentanecarbaldehyde",
+            "2-fluorocyclopentane-1-carbaldehyde",
             "O=CC1C(F)CCC1",
         ),
         (
-            "3-bromo-2-methylcyclohexanecarbaldehyde",
+            "3-bromo-2-methylcyclohexane-1-carbaldehyde",
             "O=CC1C(C)C(Br)CCC1",
         ),
         (
-            "1-hydroxy-3-(hydroxymethyl)cycloheptanecarbaldehyde",
+            "1-hydroxy-3-(hydroxymethyl)cycloheptane-1-carbaldehyde",
             "O=CC1(O)CC(CO)CCCC1",
         ),
         (
-            "2,4-difluorocyclooctanecarbaldehyde",
+            "2,4-difluorocyclooctane-1-carbaldehyde",
             "O=CC1C(F)CC(F)CCCC1",
         ),
     ] {
@@ -671,6 +671,16 @@ fn p666_generated_cycloalkane_carbaldehydes_are_publicly_bidirectional() {
             .decisions
             .iter()
             .any(|decision| decision.source_section.contains("P-66.6.1.1.3")));
+        // P-14.3.3: these formerly asserted PINs omit a required suffix
+        // locant. Preserve their General construction and complete target.
+        if name.contains("-1-carbaldehyde") {
+            let general = name.replace("-1-carbaldehyde", "carbaldehyde");
+            assert!(parse(&general, NameKind::Systematic).graph.is_isomorphic_to(&expected).unwrap());
+            assert!(EnglishIupac2013Engine.parse_name(&NameInput {
+                name: general, language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            }).is_err());
+        }
     }
     assert!(EnglishIupac2013Engine
         .parse_name(&NameInput {
@@ -942,7 +952,7 @@ fn p6663_chalcogen_suffix_keeps_the_complete_substituted_aldehyde_name() {
         ("3-aminopropaneselenal", "NCCC=[Se]"),
         ("4-oxopentanetellanal", "CC(=O)CCC=[Te]"),
         (
-            "3-bromo-2-methylcyclohexanecarboselenaldehyde",
+            "3-bromo-2-methylcyclohexane-1-carboselenaldehyde",
             "[Se]=CC1C(C)C(Br)CCC1",
         ),
         (
@@ -967,6 +977,16 @@ fn p6663_chalcogen_suffix_keeps_the_complete_substituted_aldehyde_name() {
             decision.source_section == "P-66.6.3/Table 6.4/P-66.6.4"
                 && decision.rule_id.contains("complete")
         }));
+        // P-14.3.3/P-66.6.3: replacement does not erase the oxide
+        // parent's required locant. The old General word retains its graph.
+        if name.contains("-1-carboselenaldehyde") {
+            let general = name.replace("-1-carboselenaldehyde", "carboselenaldehyde");
+            assert!(parse(&general, NameKind::Systematic).graph.is_isomorphic_to(&expected).unwrap());
+            assert!(EnglishIupac2013Engine.parse_name(&NameInput {
+                name: general, language: NamingLanguage::English,
+                kind: Some(NameKind::Preferred),
+            }).is_err());
+        }
     }
 }
 
@@ -1125,7 +1145,10 @@ fn p6664_substituted_benzaldehydes_are_structurally_numbered_and_composed() {
         assert_eq!(named.name, name);
         assert!(named.decisions.iter().any(|decision| {
             decision.source_section.contains("P-66.6.4")
-                && decision.rule_id.contains("substituted-benzaldehyde")
+                // Mapped ordinary rings use the registered rule identity;
+                // the charged nitro case remains a legacy consumer.
+                && (decision.rule_id == "en.iupac2013.p-66.6.4"
+                    || decision.rule_id.contains("substituted-benzaldehyde"))
         }));
     }
 }

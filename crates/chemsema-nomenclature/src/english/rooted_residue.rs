@@ -346,11 +346,12 @@ fn carbon_child_on_path(
                 }
                 continue;
             }
-            // P-64.5.1/P-46: only an internal actual classical ketone
-            // becomes oxo here; unreviewed other carbonyl classes decline.
+            // P-64.5.1/P-66.6.1.3/P-46: an actual internal ketone
+            // or terminal CHO becomes oxo in this numbered carbon branch;
+            // unreviewed other carbonyl classes decline.
             if kind==BondKind::Double && atom(id).atomic_number==8 {
                 let occurrence=crate::chemistry::FunctionalOccurrence::Carbonyl {carbon:carbon.clone(),oxygen:id.into()};
-                if !allowed.contains(id) || !covered.insert(id.into()) || super::plan::classical_carbonyl_class(g,&occurrence)!=Some("ketones") {return Ok(None);}
+                if !allowed.contains(id) || !covered.insert(id.into()) || !matches!(super::plan::classical_carbonyl_class(g,&occurrence),Some("ketones"|"aldehydes")) {return Ok(None);}
                 branches.push(Attachment {parent_atom:carbon.clone(),attachment_atom:id.into(),structure:Structure::Oxo {oxygen:id.into()}});continue;
             }
             if kind != BondKind::Single || !allowed.contains(id) || !covered.insert(id.into()) {

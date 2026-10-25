@@ -3604,6 +3604,10 @@ impl EnglishIupac2013Engine {
             });
         }
 
+        // P-66.6.3/P-12.4: actual external chalcogen source construction
+        // carries source properties independently of optional PIN output.
+        if let Some(parsed)=crate::english::parse_mapped_ring_chalcogen_source(input,evidence)? {return Ok(parsed);}
+
         // P-14.3.3/P-65.1.1: interpret the migrated inverse grammar before
         // optional PIN analysis. A legal general spelling is not rejected just
         // because the generator prefers the retained or fully locanted name.

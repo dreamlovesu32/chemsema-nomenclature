@@ -11,6 +11,8 @@ use crate::{NamingFailure, NamingResult};
 pub enum OrganicPrincipalAst {
     Ketone {locants:Vec<usize>},
     Aldehyde {locants:Vec<usize>},
+    /// P-66.6.1.1.3: CHO carbon lies outside the numbered ring.
+    ExternalAldehyde {locants:Vec<usize>},
     Amide {count:usize},
     Nitrile,
     Dinitrile,
@@ -80,7 +82,7 @@ pub enum OrganicSourceMethod {
 /// P-64.2.1.2/P-66.6.1.2.1: source parent vocabulary has its own
 /// retained/general policy, independent of the eventual preferred parent.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum CarbonylParentSpelling { Systematic, Acetone, Formaldehyde, Acetaldehyde }
+pub enum CarbonylParentSpelling { Systematic, Acetone, Formaldehyde, Acetaldehyde, Benzaldehyde, RetainedBenzeneDialdehyde }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OrganicNameAst {
     pub carbonyl_spelling: Option<CarbonylParentSpelling>,
@@ -241,7 +243,7 @@ pub(crate) fn interpret_mapped_organic_ast(
 ) -> Result<ParsedOrganicName, NamingFailure> {
     // P-12.4/P-14.4: carbonyl site locants determine connectivity even
     // when their numbering is nonpreferred; preserve that real graph.
-    let carbonyl=matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..});
+    let carbonyl=matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::ExternalAldehyde {..});
     let (graph, principal_group) = interpret_organic_ast_with_group(&ast,
         if carbonyl {OrganicNumberingDomain::SuffixOperationParent}else{OrganicNumberingDomain::CompleteParent})?;
     if carbonyl {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
@@ -390,6 +392,47 @@ fn parse_organic_ast_with_suffix_sites(
                 }
                 parent=Some((stem[..offset].into(),ParentFamily::UnsaturatedCarbonChain,carbons,principal,false));
                 break;
+            }
+        }
+    }
+    // P-66.6.1.1.3/.1.2.1/.2: source parent vocabulary and external
+    // suffixes build a real ring plus CHO atoms, independent of naming.
+    if parent.is_none() && alkyl.is_none() {
+        for (word,locants,general) in [("benzaldehyde",vec![1],false),("isophthalaldehyde",vec![1,3],true),("terephthalaldehyde",vec![1,4],true),("phthalaldehyde",vec![1,2],true)] {
+            if let Some(prefix)=body.strip_suffix(word) {
+                parent=Some((prefix.into(),ParentFamily::BenzeneParent,6,OrganicPrincipalAst::ExternalAldehyde {locants},general));
+                carbonyl_spelling=Some(if general {CarbonylParentSpelling::RetainedBenzeneDialdehyde}else{CarbonylParentSpelling::Benzaldehyde});break;
+            }
+        }
+        if parent.is_none() {
+            let mut vocabulary=(3..=20).map(|n|(format!("cyclo{}ane",ALKANE_ROOTS[n]),ParentFamily::SaturatedCarbonRing,n)).collect::<Vec<_>>();
+            vocabulary.push(("benzene".into(),ParentFamily::BenzeneParent,6));
+            vocabulary.sort_by_key(|(w,_,_)|std::cmp::Reverse(w.len()));
+            for count in (1..=20).rev() {
+                let ending=if count==1 {"carbaldehyde".into()}else{format!("-{}carbaldehyde",MULTIPLIERS[count])};
+                let Some(stem)=body.strip_suffix(&ending) else {continue;};
+                let (stem,locants,explicit)=if count==1 {
+                    if let Some((head,numbers))=stem.strip_suffix('-').and_then(|s|s.rsplit_once('-')) {
+                        if let Ok(n)=numbers.parse::<usize>() {(head,vec![n],true)}else{(stem,vec![1],false)}
+                    }else{(stem,vec![1],false)}
+                }else {
+                    let Some((head,numbers))=stem.rsplit_once('-') else {continue;};
+                    let Ok(locants)=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>() else {continue;};
+                    if locants.len()!=count {return Err(invalid("carbaldehyde multiplier and locants disagree"));}(head,locants,true)
+                };
+                for (word,family,n) in &vocabulary {
+                    if let Some(prefix)=stem.strip_suffix(word) {
+                        if locants.iter().any(|l|*l==0||*l>*n) {return Err(invalid("external aldehyde locant outside parent"));}
+                        // P-14.3.3/.4: a substituted generic ring cites1;
+                        // the unambiguous omitted/general form keeps its graph
+                        // and source status instead of inheriting the selected PIN.
+                        let general=*family==ParentFamily::BenzeneParent&&count==1
+                            || *family==ParentFamily::SaturatedCarbonRing&&count==1&&explicit!=!prefix.is_empty();
+                        parent=Some((prefix.into(),*family,*n,OrganicPrincipalAst::ExternalAldehyde {locants:locants.clone()},general));
+                        carbonyl_spelling=Some(CarbonylParentSpelling::Systematic);break;
+                    }
+                }
+                if parent.is_some(){break;}
             }
         }
     }
@@ -814,8 +857,12 @@ fn parse_organic_ast_with_suffix_sites(
             // P-44/P-46/P-29: rooted hydrides carry explicit free-valence
             // constraints; functional acyclic mothers have mapping-based source
             // qualification. Unsuffixed hydrides and ring grammars remain separate.
+            // P-66.6.1.1.3/.1.3: external-aldehyde ring mothers now
+            // own the same typed carbon children and physical map proof.
+            let mapped_ring=matches!(principal,OrganicPrincipalAst::ExternalAldehyde {..})
+                && matches!(family,ParentFamily::SaturatedCarbonRing|ParentFamily::BenzeneParent);
             if principal==OrganicPrincipalAst::Hydride && removed_h_sites.is_none()
-                || !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) {return Ok(None);}
+                || !matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)&&!mapped_ring {return Ok(None);}
             // P-66.1.1.3: retained dimethylformamide and related source
             // grammars must retain applicability; this numeric C-prefix
             // grammar cannot seize their unlocanted retained N words.
@@ -1085,6 +1132,7 @@ fn parse_organic_ast_with_suffix_sites(
                         usize::from(i != 1)
                     } else if family == ParentFamily::BenzeneParent {
                         1
+                    } else if family==ParentFamily::SaturatedCarbonRing {2
                     } else if carbons == 1 {
                         4
                     } else if i == 1 || i == carbons {
@@ -1092,6 +1140,9 @@ fn parse_organic_ast_with_suffix_sites(
                     } else {
                         2
                     };
+                    // P-66.6.1.1.3/P-14.3.4.5: each external CHO
+                    // consumes one actual ring-carbon H, not two ring valences.
+                    if let OrganicPrincipalAst::ExternalAldehyde {ref locants}=principal {h=h.saturating_sub(locants.iter().filter(|l|**l==i).count());}
                     // P-14.3.4.5/P-62.2.4.1.2: all principal NH2
                     // attachments consume carbon H before exhaustive prefixes.
                     if let OrganicPrincipalAst::Polyamine { ref locants } = principal {
@@ -1202,6 +1253,9 @@ fn parse_organic_ast_with_suffix_sites(
     if let OrganicPrincipalAst::Ketone {ref locants}|OrganicPrincipalAst::Aldehyde {ref locants}=principal {
         syntax_qualified &= locants.windows(2).all(|w|w[0]<w[1]);
     }
+    // P-66.6.1.1.3/P-14.3.5: repeated carrier locants are required
+    // for distinct external groups at the same saturated ring atom.
+    if let OrganicPrincipalAst::ExternalAldehyde {ref locants}=principal {syntax_qualified &= locants.windows(2).all(|w|w[0]<=w[1]);}
     let ast = OrganicNameAst {
         carbonyl_spelling,
         source_method:OrganicSourceMethod::Substitutive,
@@ -1269,6 +1323,7 @@ fn interpret_organic_ast_with_group(
     }
     if ast.carbons == 0
         || ast.carbons > 20
+        || ast.family==ParentFamily::SaturatedCarbonRing && ast.carbons<3
         || (matches!(
             ast.family,
             ParentFamily::BenzoicParent | ParentFamily::BenzamideParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent | ParentFamily::BenzeneParent
@@ -1284,7 +1339,9 @@ fn interpret_organic_ast_with_group(
         Some(CarbonylParentSpelling::Formaldehyde|CarbonylParentSpelling::Acetaldehyde)=>ast.family==ParentFamily::SaturatedCarbonChain
             && ast.carbons==if ast.carbonyl_spelling==Some(CarbonylParentSpelling::Formaldehyde) {1}else{2}
             && matches!(&ast.principal,OrganicPrincipalAst::Aldehyde {locants} if locants.as_slice()==[1]),
-        Some(CarbonylParentSpelling::Systematic)=>matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}),
+        Some(CarbonylParentSpelling::Benzaldehyde)=>ast.family==ParentFamily::BenzeneParent && matches!(&ast.principal,OrganicPrincipalAst::ExternalAldehyde {locants} if locants.as_slice()==[1]),
+        Some(CarbonylParentSpelling::RetainedBenzeneDialdehyde)=>ast.family==ParentFamily::BenzeneParent && matches!(&ast.principal,OrganicPrincipalAst::ExternalAldehyde {locants} if locants.len()==2),
+        Some(CarbonylParentSpelling::Systematic)=>matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::ExternalAldehyde {..}),
         None=>true,
     };
     if !spelling_valid {return Err(invalid("retained carbonyl spelling contradicts its typed parent and suffix"));}
@@ -1366,7 +1423,21 @@ fn interpret_organic_ast_with_group(
         bond(&mut g, 5, 0, BondKind::Aromatic);
     }
     let mut principal_group = None;
+    // P-22.1/P-66.6.1.1.3: preserve the actual saturated closure.
+    if ast.family==ParentFamily::SaturatedCarbonRing {bond(&mut g,ast.carbons-1,0,BondKind::Single);}
     match ast.principal {
+        OrganicPrincipalAst::ExternalAldehyde {ref locants} => {
+            let mut sites=Vec::new();
+            for &l in locants {
+                // P-66.6.1.1.3/P-14.3.5: two distinct CHO groups can
+                // share a saturated ring carrier. Ordinary valence validation
+                // limits multiplicity; source locants need not be unique.
+                if l==0||l>ast.carbons {return Err(invalid("out-of-range external aldehyde site"));}
+                let c=add(&mut g,6);let o=add(&mut g,8);bond(&mut g,l-1,c,BondKind::Single);bond(&mut g,c,o,BondKind::Double);
+                sites.push((g.atoms[c].id.clone(),g.atoms[o].id.clone()));
+            }
+            principal_group=Some(OrganicPrincipalGroupAtoms::Carbonyl {sites});
+        }
         OrganicPrincipalAst::Ketone {ref locants}|OrganicPrincipalAst::Aldehyde {ref locants} => {
             // P-64.1.1/P-64.2.2.1/P-66.6.1.1.1: only real classical
             // carbonyl sites on this acyclic parent; valence checked afterward.
@@ -1688,7 +1759,7 @@ fn interpret_organic_ast_with_group(
     // P-64.1.1/P-66.6.1.2.1: detachable prefixes must not replace
     // CHO hydrogen or turn a classical ketone suffix into an acyl heterone.
     if let Some(OrganicPrincipalGroupAtoms::Carbonyl {sites})=&principal_group {
-        let aldehyde=matches!(ast.principal,OrganicPrincipalAst::Aldehyde {..});
+        let aldehyde=matches!(ast.principal,OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::ExternalAldehyde {..});
         for (carbon,oxygen) in sites {
             let atom=g.atoms.iter().find(|a|&a.id==carbon).unwrap();
             let neighbors=g.bonds.iter().filter(|b|b.atoms.contains(carbon))
@@ -1782,7 +1853,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
     };
     let key = |offset: usize, reversed: bool| {
         let position = |n| {
-            if ast.family == ParentFamily::BenzeneParent {
+            if matches!(ast.family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {
                 ((if reversed { ast.carbons + 1 - n } else { n - 1 }) + offset) % ast.carbons + 1
             } else if reversed {
                 reverse(n)
@@ -1791,7 +1862,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
             }
         };
         let mut suffix = match ast.principal {
-            OrganicPrincipalAst::Ketone {ref locants}|OrganicPrincipalAst::Aldehyde {ref locants} => locants.iter().map(|&l|position(l)).collect(),
+            OrganicPrincipalAst::Ketone {ref locants}|OrganicPrincipalAst::Aldehyde {ref locants}|OrganicPrincipalAst::ExternalAldehyde {ref locants} => locants.iter().map(|&l|position(l)).collect(),
             OrganicPrincipalAst::Hydride => vec![],
             OrganicPrincipalAst::Alcohol { locant } | OrganicPrincipalAst::Amine { locant } => {
                 vec![position(locant)]
@@ -1830,7 +1901,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
     };
     // P-14.4/P-62.2.4: unanchored benzene needs all starts/directions;
     // no generator output is consulted for this topology-level constraint.
-    let offsets = if ast.family == ParentFamily::BenzeneParent {
+    let offsets = if matches!(ast.family,ParentFamily::BenzeneParent|ParentFamily::SaturatedCarbonRing) {
         ast.carbons
     } else {
         1
@@ -1884,9 +1955,13 @@ pub(crate) fn carbonyl_name_designation(name:&str)->Option<Option<super::general
     use super::general::NameDesignation as D;
     if !name.ends_with("one") && !name.ends_with("al") && !name.ends_with("aldehyde") {return None;}
     let ast=parse_organic_ast(name).ok()??;
-    if !matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}) {return None;}
+    if !matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::ExternalAldehyde {..}) {return None;}
     let parsed=interpret_mapped_organic_ast(ast).ok()?;
     if parsed.ast.unqualified_syntax {return Some(None);}
+    if parsed.ast.carbonyl_spelling==Some(CarbonylParentSpelling::RetainedBenzeneDialdehyde) {
+        let facts=crate::chemistry::functional_occurrences(&parsed.graph).ok()?;
+        return Some((super::plan::principal_functional_class(&parsed.graph,&facts)==Some("aldehydes")).then_some(D::RetainedGeneral));
+    }
     if parsed.ast.carbonyl_spelling==Some(CarbonylParentSpelling::Acetone) {
         // P-64.2.1.2/P-41: a retained source need not choose the PIN's
         // parent, but a senior suffix class cannot be hidden by this word.
@@ -1900,12 +1975,12 @@ pub(crate) fn carbonyl_name_designation(name:&str)->Option<Option<super::general
     let role=if matches!(parsed.ast.principal,OrganicPrincipalAst::Ketone {..}) {super::plan::GroupRole::PrincipalKetone}else{super::plan::GroupRole::PrincipalAldehyde};
     let Some(OrganicPrincipalGroupAtoms::Carbonyl {sites})=&parsed.principal_group else {return Some(None);};
     let expected=sites.iter().map(|(c,_)|c.clone()).collect::<std::collections::BTreeSet<_>>();
-    let actual=plan.groups().iter().filter(|g|g.role==role).map(|g|g.parent_atom.clone()).collect::<std::collections::BTreeSet<_>>();
+    let actual=plan.groups().iter().filter(|g|g.role==role).filter_map(|g|if let crate::chemistry::FunctionalOccurrence::Carbonyl {carbon,..}=&g.occurrence {Some(carbon.clone())}else{None}).collect::<std::collections::BTreeSet<_>>();
     // P-44/P-45/P-12: tied symmetric source paths may use different
     // actual atom IDs. A numbered whole-tree automorphism proves equivalence.
     if expected.len()!=actual.len() || expected!=actual && !super::plan::source_parent_path_qualified(&parsed.graph,parsed.ast.carbons) {return Some(None);}
     if parsed.ast.general_form {return Some(Some(D::GeneralSystematic));}
-    Some(Some(if matches!(name,"formaldehyde"|"acetaldehyde") {D::RetainedPreferred}else{D::Preferred}))
+    Some(Some(if matches!(name,"formaldehyde"|"acetaldehyde"|"benzaldehyde") {D::RetainedPreferred}else{D::Preferred}))
 }
 
 // P-12/P-44/P-45: migrated branched source properties follow actual
