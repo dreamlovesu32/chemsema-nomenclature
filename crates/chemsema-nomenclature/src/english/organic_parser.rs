@@ -1126,7 +1126,10 @@ fn interpret_organic_ast_with_group(
         }
     }
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..})) {
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..})
+            // P-32.1.1: a rooted carbon hydride AST has an actual free
+            // valence operation; it is not a closed unsaturated molecule route.
+            && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
         return Err(unsupported("parent multiple bonds require the reviewed nitrile/amide AST family"));
     }
     for _ in 0..ast.carbons {
@@ -1648,6 +1651,7 @@ pub enum MononuclearSubstituentAst {
     Hydrocarbyl {
         carbons: usize,
         attachment_locant: usize,
+        parent_multiple_bonds: Vec<(usize,BondKind)>,
         order: crate::graph::FreeValenceOrderV1,
         prefixes: Vec<OrganicPrefixAst>,
     },
@@ -1683,9 +1687,21 @@ pub(crate) fn parse_carbon_residue_word(unit: &str) -> Result<Option<ParsedCarbo
     // P-57.1.3: these retained words cannot carry further substitution.
     if matches!(unit,"isopropyl"|"isopropylidene") {
         return Ok(Some(ParsedCarbonResidueWord {unit:MononuclearSubstituentAst::Hydrocarbyl {
-            carbons:3,attachment_locant:2,order:if unit=="isopropyl" {crate::graph::FreeValenceOrderV1::Single}else{crate::graph::FreeValenceOrderV1::Double},prefixes:vec![]},
+            carbons:3,attachment_locant:2,parent_multiple_bonds:vec![],order:if unit=="isopropyl" {crate::graph::FreeValenceOrderV1::Single}else{crate::graph::FreeValenceOrderV1::Double},prefixes:vec![]},
             general_form:true,syntax_qualified:true}));
     }
+    // P-32.3, PDF339: retained vinyl/allyl allow prefix substitution
+    // without extending their carbon chain; isopropenyl is unsubstitutable.
+    // These source words are General even when their actual graph has a PIN.
+    if unit=="isopropenyl" {return parsed_carbon_residue(3,2,crate::graph::FreeValenceOrderV1::Single,&[(1,BondKind::Double)],"",true,true);}
+    for (word,carbons,bond) in [("vinyl",2,1),("allyl",3,2)] {
+        if let Some(prefix)=unit.strip_suffix(word) {
+            return parsed_carbon_residue(carbons,1,crate::graph::FreeValenceOrderV1::Single,&[(bond,BondKind::Double)],prefix,true,true);
+        }
+    }
+    // P-32.1.1: lexical parent interpretation preserves the written
+    // multiple bonds without applying standalone hydrocarbon PIN numbering.
+    if let Some(parsed)=parse_unsaturated_carbon_residue(unit)? {return Ok(Some(parsed));}
     let mut roots=(1..=20).collect::<Vec<_>>();roots.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
     for n in roots {
         for (ending,order) in [("ylidyne",crate::graph::FreeValenceOrderV1::Triple),("ylidene",crate::graph::FreeValenceOrderV1::Double),("yl",crate::graph::FreeValenceOrderV1::Single)] {
@@ -1696,13 +1712,13 @@ pub(crate) fn parse_carbon_residue_word(unit: &str) -> Result<Option<ParsedCarbo
                         // P-29.2/P-14.3.4.6: mononuclear and ylidyne
                         // endpoint locants are not restored by a General label.
                         let qualified=!(root==1 && (n==1 || order==crate::graph::FreeValenceOrderV1::Triple));
-                        return parsed_carbon_residue(n,root,order,prefix,root==1,qualified);
+                        return parsed_carbon_residue(n,root,order,&[],prefix,root==1,qualified);
                     }
                 }
             }
             if n==1 || order==crate::graph::FreeValenceOrderV1::Triple {
                 if let Some(prefix)=unit.strip_suffix(&format!("{}an{ending}",ALKANE_ROOTS[n])) {
-                    return parsed_carbon_residue(n,1,order,prefix,true,true);
+                    return parsed_carbon_residue(n,1,order,&[],prefix,true,true);
                 }
             }
             if let Some(prefix)=unit.strip_suffix(&format!("{}{ending}",ALKANE_ROOTS[n])) {
@@ -1710,7 +1726,7 @@ pub(crate) fn parse_carbon_residue_word(unit: &str) -> Result<Option<ParsedCarbo
                 // proves complete uniform substitution of this actual residue.
                 // Partial unlocanted modifiers still fail that proof; an
                 // unconditional numeric-prefix test would reject C2F5 itself.
-                return parsed_carbon_residue(n,1,order,prefix,false,true);
+                return parsed_carbon_residue(n,1,order,&[],prefix,false,true);
             }
         }
     }
@@ -1718,15 +1734,21 @@ pub(crate) fn parse_carbon_residue_word(unit: &str) -> Result<Option<ParsedCarbo
 }
 // P-14.3.4.5/P-29.2: reserve the actual free-valence H before
 // interpreting an exhaustive modifier; closed-hydrocarbon capacity is wrong.
-fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::graph::FreeValenceOrderV1,prefix:&str,general_form:bool,qualified:bool)
+fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::graph::FreeValenceOrderV1,parent_multiple_bonds:&[(usize,BondKind)],prefix:&str,general_form:bool,qualified:bool)
     ->Result<Option<ParsedCarbonResidueWord>,NamingFailure> {
     if attachment_locant==0 || attachment_locant>carbons {return Err(invalid("carbon attachment locant outside its parent"));}
     let removed=match order {crate::graph::FreeValenceOrderV1::Single=>1,crate::graph::FreeValenceOrderV1::Double=>2,crate::graph::FreeValenceOrderV1::Triple=>3};
-    let sites=vec![attachment_locant;removed];
+    let mut sites=vec![attachment_locant;removed];
+    // P-14.3.4.5/P-32: reserve each actual bond's additional valence
+    // before resolving unlocanted exhaustive modifiers in the source stream.
+    for (locant,kind) in parent_multiple_bonds {
+        if *locant==0 || *locant>=carbons || !matches!(kind,BondKind::Double|BondKind::Triple) {return Err(invalid("invalid rooted carbon multiple bond"));}
+        for _ in 0..if *kind==BondKind::Double {1}else{2} {sites.extend([*locant,locant+1]);}
+    }
     let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",ALKANE_ROOTS[carbons]),Some(&sites),0)? else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
         || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
-    Ok(Some(ParsedCarbonResidueWord {unit:MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,order,prefixes:ast.prefixes},
+    Ok(Some(ParsedCarbonResidueWord {unit:MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds:parent_multiple_bonds.to_vec(),order,prefixes:ast.prefixes},
         general_form,syntax_qualified:qualified && !ast.unqualified_syntax}))
 }
 
@@ -1896,6 +1918,7 @@ pub fn graph_from_mononuclear_ast(
             MononuclearSubstituentAst::Hydrocarbyl {
                 carbons,
                 attachment_locant,
+                parent_multiple_bonds,
                 order,
                 prefixes,
             } => {
@@ -1907,7 +1930,7 @@ pub fn graph_from_mononuclear_ast(
                         "non-halo branch in the migrated carbon residue",
                     ));
                 }
-                let (mut child, attachment) = carbon_residue_graph_at(*carbons, *attachment_locant, *order, prefixes)?;
+                let (mut child, attachment) = carbon_residue_graph_at(*carbons, *attachment_locant, *order, parent_multiple_bonds, prefixes)?;
                 for atom in &mut child.atoms {
                     atom.id = format!("child{i}:{}", atom.id);
                 }
@@ -2160,6 +2183,7 @@ pub(crate) fn carbon_residue_graph_at(
     carbons: usize,
     attachment_locant: usize,
     order: crate::graph::FreeValenceOrderV1,
+    parent_multiple_bonds: &[(usize,BondKind)],
     prefixes: &[OrganicPrefixAst],
 ) -> Result<(ChemicalGraphV1, String), NamingFailure> {
     if attachment_locant == 0 || attachment_locant > carbons { return Err(invalid("carbon residue attachment outside parent")); }
@@ -2172,9 +2196,9 @@ pub(crate) fn carbon_residue_graph_at(
         ));
     }
     let ast = OrganicNameAst {
-        family: ParentFamily::SaturatedCarbonChain,
+        family: if parent_multiple_bonds.is_empty() {ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain},
         carbons,
-        parent_multiple_bonds: vec![],
+        parent_multiple_bonds:parent_multiple_bonds.to_vec(),
         principal: OrganicPrincipalAst::Hydride,
         prefixes: prefixes.to_vec(),
         nitrogen_children: vec![],
@@ -2192,9 +2216,10 @@ pub(crate) fn carbon_residue_graph_at(
         let (word,locant)=organic_prefix_word_locant(p);
         source_prefixes.push(super::alkane::Substituent {locant,base_name:word.clone(),alphabet_key:word,complex:matches!(p,OrganicPrefixAst::SubstitutedAmino {..})});
     }
-    let key=super::plan::carbon_attachment_numbering_key(attachment_locant,&source_prefixes);
+    let key=super::plan::carbon_residue_numbering_key(attachment_locant,parent_multiple_bonds,&source_prefixes);
     let mut reversed=source_prefixes.clone();for p in &mut reversed {p.locant=carbons+1-p.locant;}
-    if super::plan::carbon_attachment_numbering_key(carbons+1-attachment_locant,&reversed)<key {
+    let reverse_bonds=parent_multiple_bonds.iter().map(|(l,k)|(carbons-l,*k)).collect::<Vec<_>>();
+    if super::plan::carbon_residue_numbering_key(carbons+1-attachment_locant,&reverse_bonds,&reversed)<key {
         return Err(invalid("carbon residue numbering is inferior for its actual attachment site"));
     }
     let removed = match order {
@@ -2227,4 +2252,29 @@ pub(crate) fn polyacid_ast_preference_pending(ast:&OrganicNameAst)->bool {
     ast.family==ParentFamily::SaturatedCarbonChain && matches!(ast.carbons,4|5)
         && matches!(ast.principal,OrganicPrincipalAst::Polyacid {external:false,..})
         && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..}))
+}
+
+// P-32.1.1/P-29: recognize one supplied unsaturated root and its own
+// detachable prefix stream, not an inventory of candidate molecular graphs.
+fn parse_unsaturated_carbon_residue(unit:&str)->Result<Option<ParsedCarbonResidueWord>,NamingFailure> {
+    use crate::graph::FreeValenceOrderV1 as Order;
+    let written=if let Some(prefix)=unit.strip_suffix("ethenyl") {Some((format!("{prefix}ethene"),1,Order::Single))}
+        else if let Some(prefix)=unit.strip_suffix("ethynyl") {Some((format!("{prefix}ethyne"),1,Order::Single))}
+        else {[("ylidyne",Order::Triple),("ylidene",Order::Double),("yl",Order::Single)].into_iter().find_map(|(ending,order)| {
+            let stem=unit.strip_suffix(&format!("-{ending}"))?;let (body,number)=stem.rsplit_once('-')?;
+            Some((format!("{body}e"),number.parse::<usize>().ok()?,order))
+        })};
+    let Some((written,root,order))=written else {return Ok(None);};
+    for (offset,_) in written.char_indices() {
+        let Ok(parent)=super::parser::parse_hydrocarbon_ast(&written[offset..]) else {continue;};
+        let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=parent.parent else {continue;};
+        if carbons>20 || !parent.substituents.is_empty() || parent.double_bonds.is_empty()&&parent.triple_bonds.is_empty() {continue;}
+        let mut bonds=Vec::new();
+        for (list,kind) in [(&parent.double_bonds,BondKind::Double),(&parent.triple_bonds,BondKind::Triple)] {
+            for locant in list {if locant.higher.is_some() {return Ok(None);}bonds.push((locant.lower,kind));}
+        }
+        bonds.sort_by_key(|(l,_)|*l);
+        return parsed_carbon_residue(carbons,root,order,&bonds,&written[..offset],false,true);
+    }
+    Ok(None)
 }

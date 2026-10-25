@@ -14,6 +14,7 @@ pub enum AmineNSubstituentAst {
     Hydrocarbyl {
         carbons: usize,
         attachment_locant: usize,
+        parent_multiple_bonds:Vec<(usize,crate::graph::BondKind)>,
         prefixes: Vec<OrganicPrefixAst>,
     },
 }
@@ -44,15 +45,17 @@ fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
         MononuclearSubstituentAst::Hydrocarbyl {
             carbons,
             attachment_locant,
+            parent_multiple_bonds,
             order: FreeValenceOrderV1::Single,
             prefixes,
         } => {
-            if prefixes.is_empty() && attachment_locant == 1 {
+            if prefixes.is_empty() && parent_multiple_bonds.is_empty() && attachment_locant == 1 {
                 AmineNSubstituentAst::Alkyl { carbons }
             } else {
                 AmineNSubstituentAst::Hydrocarbyl {
                     carbons,
                     attachment_locant,
+                    parent_multiple_bonds,
                     prefixes,
                 }
             }
@@ -72,7 +75,7 @@ fn simple_head(text: &str) -> Option<&str> {
             best = Some(size);
         }
     };
-    for word in ["phenyl", "isopropyl", "methanyl"] {
+    for word in ["phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
@@ -335,26 +338,28 @@ pub(crate) fn general_amine_ast(
         .position(|g| matches!(g, AmineNSubstituentAst::Phenyl))
         .unwrap_or(0);
     let parent = groups.remove(index);
-    let (family, carbons, prefixes, locant) = match parent {
-        AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1),
+    let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
+        AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         AmineNSubstituentAst::Alkyl { carbons } => {
-            (ParentFamily::SaturatedCarbonChain, carbons, vec![], 1)
+            (ParentFamily::SaturatedCarbonChain, carbons, vec![], 1, vec![])
         }
         AmineNSubstituentAst::Hydrocarbyl {
             carbons,
             attachment_locant,
+            parent_multiple_bonds,
             prefixes,
         } => (
-            ParentFamily::SaturatedCarbonChain,
+            if parent_multiple_bonds.is_empty() {ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain},
             carbons,
             prefixes,
             attachment_locant,
+            parent_multiple_bonds,
         ),
     };
     Ok(Some(OrganicNameAst {
         family,
         carbons,
-        parent_multiple_bonds: vec![],
+        parent_multiple_bonds,
         principal: OrganicPrincipalAst::Amine { locant },
         prefixes,
         nitrogen_children: groups,

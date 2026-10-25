@@ -2196,7 +2196,7 @@ fn render_p46_free_valence_stem(
     }
 }
 
-fn render_unsaturated_substituent_stem(
+pub(super) fn render_unsaturated_substituent_stem(
     carbons: usize,
     double_locants: &[usize],
     triple_locants: &[usize],

@@ -267,6 +267,7 @@ fn select_amine_residues(
         } else {
             SubstituentStructure::Hydrocarbyl {
                 atoms: atoms.clone(),
+                parent_multiple_bonds: vec![],
                 order: FreeValenceOrderV1::Single,
                 branches: p.substituents().to_vec(),
             }
@@ -393,6 +394,7 @@ pub(crate) fn subordinate_amino_children(
         } else {
             SubstituentStructure::Hydrocarbyl {
                 atoms: atoms.clone(),
+                parent_multiple_bonds: vec![],
                 order: FreeValenceOrderV1::Single,
                 branches: plan.substituents().to_vec(),
             }
@@ -451,6 +453,7 @@ pub(crate) fn append_n_children(
         if let Child::Hydrocarbyl {
             carbons,
             attachment_locant,
+            parent_multiple_bonds,
             prefixes,
         } = child
         {
@@ -460,6 +463,7 @@ pub(crate) fn append_n_children(
                 *carbons,
                 *attachment_locant,
                 FreeValenceOrderV1::Single,
+                parent_multiple_bonds,
                 prefixes,
             )?;
             let rename = |id: &str| format!("amine-{nitrogen}-N-{branch}:{id}");

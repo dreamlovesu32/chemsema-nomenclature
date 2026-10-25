@@ -113,7 +113,7 @@ pub enum SubstituentStructure {
         oxygen: String,
         atoms: Vec<String>,
     },
-    /// Actual saturated carbon residue, ordered by its own free-valence numbering.
+    /// Actual carbon residue, ordered by its own free-valence numbering.
     /// Single/double/triple free valence is part of the structure, not a word tag.
     /// P-57.1.5.2 retained phenyl prefix; substitution migration is separate.
     Phenyl {
@@ -121,6 +121,8 @@ pub enum SubstituentStructure {
     },
     Hydrocarbyl {
         atoms: Vec<String>,
+        /// P-32.1.1: actual adjacent parent bonds in this child's numbering.
+        parent_multiple_bonds: Vec<(usize,BondKind)>,
         order: FreeValenceOrderV1,
         branches: Vec<SubstituentAttachment>,
     },
@@ -208,7 +210,7 @@ impl MappedNamePlan {
         let mut result=self.render_with_n_substituents(children)?;
         // P-66.1.1.3.1.1, PDF640: preserve the explicitly illustrated
         // dimethylformamide PIN; do not infer arbitrary retained amide names.
-        let simple=children.iter().all(|c|matches!(&c.structure,SubstituentStructure::Hydrocarbyl {branches,..} if branches.is_empty()));
+        let simple=children.iter().all(|c|matches!(&c.structure,SubstituentStructure::Hydrocarbyl {branches,parent_multiple_bonds,..} if branches.is_empty() && parent_multiple_bonds.is_empty()));
         if self.family==ParentFamily::SaturatedCarbonChain && simple {
             result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p66.1.1.3.linear-n-alkyl-amide.mapped".into(),source_section:"P-66.1.1.3.1.1".into(),summary:"realized the migrated linear N-alkyl amide from mapped parent and children".into()});
             if self.numbering.len()==1 && children.len()==2 && children.iter().all(|c|matches!(&c.structure,SubstituentStructure::Hydrocarbyl {atoms,..} if atoms.len()==1)) {
@@ -397,6 +399,7 @@ impl MappedNamePlan {
         atoms: &[String],
         attachment: &str,
         order: FreeValenceOrderV1,
+        parent_multiple_bonds: &[(usize,BondKind)],
         branches: &[SubstituentAttachment],
     ) -> Result<String, NamingFailure> {
         let locant=atoms.iter().position(|a| a==attachment).ok_or_else(||unsupported("carbon attachment is outside residue"))?+1;
@@ -406,7 +409,12 @@ impl MappedNamePlan {
             FreeValenceOrderV1::Double => "ylidene",
             FreeValenceOrderV1::Triple => "ylidyne",
         };
-        let unit = if locant==1 {format!("{stem}{ending}")} else {format!("{stem}an-{locant}-{ending}")};
+        // P-32.1.1: reuse the existing source-backed unsaturated carbon stem.
+        let unit = if !parent_multiple_bonds.is_empty() {
+            let doubles=parent_multiple_bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
+            let triples=parent_multiple_bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
+            super::alkane::render_unsaturated_substituent_stem(atoms.len(),&doubles,&triples,locant,ending).ok_or_else(||unsupported("unsaturated child stem outside vocabulary"))?
+        } else if locant==1 {format!("{stem}{ending}")} else {format!("{stem}an-{locant}-{ending}")};
         if branches.is_empty() {
             return Ok(unit);
         }
@@ -438,7 +446,8 @@ impl MappedNamePlan {
             FreeValenceOrderV1::Triple => 3,
         };
         let uniform = groups.len() == 1 && atoms.iter().enumerate().all(|(i,id)| {
-            let chain_bonds = usize::from(i > 0) + usize::from(i + 1 < atoms.len());
+            let chain_bonds = usize::from(i > 0) + usize::from(i + 1 < atoms.len())
+                + parent_multiple_bonds.iter().filter(|(l,_)|*l==i || *l==i+1).map(|(_,k)|if *k==BondKind::Double {1}else{2}).sum::<usize>();
             let external = if id == attachment { external_order } else { 0 };
             4usize.checked_sub(chain_bonds + external).is_some_and(|capacity|
                 branches.iter().filter(|b| &b.parent_atom == id).count() == capacity)
@@ -476,12 +485,13 @@ impl MappedNamePlan {
                 SubstituentStructure::Phenyl { .. } => ("phenyl".into(), false, false),
                 SubstituentStructure::Hydrocarbyl {
                     atoms,
+                    parent_multiple_bonds,
                     order,
                     branches,
                 } => (
-                    Self::hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
+                    Self::hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, parent_multiple_bonds, branches)?,
                     !branches.is_empty(),
-                    atoms.first()!=Some(&child.attachment_atom),
+                    atoms.first()!=Some(&child.attachment_atom) || (!parent_multiple_bonds.is_empty() && atoms.len()>2),
                 ),
                 _ => unreachable!("qualified mononuclear substituent"),
             };
@@ -1005,6 +1015,10 @@ impl MappedNamePlan {
                 (_, n) => format!("{}anoate", ALKANE_ROOTS[n]),
             };
         }
+        // P-32.1.1: the actual child bond map is retained through final realization.
+        if self.substituents.iter().chain(n_substituents).any(has_unsaturated_child) {
+            result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p32.1.1.mapped-child".into(),source_section:"P-32.1.1".into(),summary:"retained actual ene/yne child bonds and assigned free-valence locants before unsaturation and detachable prefixes".into()});
+        }
         let prefixes = self.prefixes();
         let words=self.substituents.iter().filter(|b|matches!(b.structure,SubstituentStructure::SubstitutedAmino {..})).map(residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
         let render_groups=|groups:&[super::alkane::PrefixGroup]|render_derived_amino_groups(groups,&words);
@@ -1362,7 +1376,7 @@ pub(super) fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option
 
 // P-31.1.1/P-44.3.2: topology is independent of permitted parent-edge kinds.
 // Other saturated family callers keep their old all-single eligibility.
-fn carbon_chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>, allow_multiple:bool) -> Option<Vec<String>> {
+pub(super) fn carbon_chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>, allow_multiple:bool) -> Option<Vec<String>> {
     if atoms.is_empty() || atoms.len() > 20 {
         return None;
     }
@@ -1651,6 +1665,7 @@ fn plan_organic_graph_for_ionic_sites(
                 attachment_atom: organyl.clone(),
                 structure: SubstituentStructure::Hydrocarbyl {
                     atoms: path,
+                    parent_multiple_bonds: vec![],
                     order: FreeValenceOrderV1::Single,
                     branches: vec![],
                 },
@@ -2591,6 +2606,7 @@ pub(crate) fn plan_mononuclear_halogen_graph(
             attachment_atom: id.into(),
             structure: SubstituentStructure::Hydrocarbyl {
                 atoms: path,
+                parent_multiple_bonds: vec![],
                 branches,
                 order: match bond {
                     BondKind::Single => FreeValenceOrderV1::Single,
@@ -3078,12 +3094,13 @@ impl MappedNamePlan {
             let word = match &child.structure {
                 SubstituentStructure::Hydrocarbyl {
                     atoms,
+                    parent_multiple_bonds,
                     order,
                     branches,
                 } => (
-                    Self::hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, branches)?,
+                    Self::hydrocarbyl_word_at(atoms, &child.attachment_atom, *order, parent_multiple_bonds, branches)?,
                     !branches.is_empty(),
-                    atoms.first()!=Some(&child.attachment_atom),
+                    atoms.first()!=Some(&child.attachment_atom) || (!parent_multiple_bonds.is_empty() && atoms.len()>2),
                 ),
                 // P-62.2.2.1/P-57.1.5.2: a qualified real unsubstituted ring residue.
                 SubstituentStructure::Phenyl { .. } => ("phenyl".into(), false, false),
@@ -3237,4 +3254,20 @@ fn render_derived_amino_groups(groups:&[super::alkane::PrefixGroup],words:&BTree
         let locants=g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
         Some(format!("{locants}-{term}{}",enclose_derived_residue(&g.base_name)))
     }).collect::<Option<Vec<_>>>().map(|v|v.join("-"))
+}
+
+// P-32.1.1/P-14.4: the actual free-valence site precedes unsaturation,
+// then double-bond locants, then detachable/citation-order prefix locants.
+pub(super) fn carbon_residue_numbering_key(root:usize,bonds:&[(usize,BondKind)],prefixes:&[Substituent])->(usize,Vec<usize>,Vec<usize>,Vec<usize>,Vec<usize>) {
+    let (_,all,cited)=carbon_attachment_numbering_key(root,prefixes);
+    let mut multiple=bonds.iter().map(|(l,_)|*l).collect::<Vec<_>>();multiple.sort_unstable();
+    let mut double=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();double.sort_unstable();
+    (root,multiple,double,all,cited)
+}
+
+fn has_unsaturated_child(child:&SubstituentAttachment)->bool {
+    match &child.structure {
+        SubstituentStructure::Hydrocarbyl {parent_multiple_bonds,branches,..}=>!parent_multiple_bonds.is_empty()||branches.iter().any(has_unsaturated_child),
+        SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_unsaturated_child),_=>false,
+    }
 }

@@ -38,9 +38,9 @@ pub(super) fn component(
     seen
 }
 
-// P-29.3.2/P-62.2.3/P-41: the attachment supplies the substituent
+// P-29.3.2/P-32.1.1/P-62.2.3/P-41: the attachment supplies the substituent
 // suffix; OH and N are prefix roles even when they would win in a closed molecule.
-// This bounded family represents complete saturated linear carbon components.
+// This bounded family represents complete linear carbon components with actual single/double/triple bonds.
 pub(super) fn carbon_child(
     g: &ChemicalGraphV1,
     carrier: &str,
@@ -71,14 +71,14 @@ pub(super) fn carbon_child(
         }
         for (next, k) in neighbors(g, &id) {
             if next != carrier && allowed.contains(next) && atom(next).atomic_number == 6 {
-                if k != BondKind::Single {
+                if !matches!(k, BondKind::Single | BondKind::Double | BondKind::Triple) {
                     return Ok(None);
                 }
                 todo.push(next.into());
             }
         }
     }
-    let Some(mut path) = super::plan::chain(g, &carbons) else {
+    let Some(mut path) = super::plan::carbon_chain(g, &carbons, true) else {
         return Ok(None);
     };
     let mut covered = carbons.clone();
@@ -150,6 +150,20 @@ pub(super) fn carbon_child(
         return Ok(None);
     }
     // P-29.3.2.2/P-14.4: root locant, complete prefix locants, citation locants.
+    let bonds = |path: &[String]| {
+        path.windows(2)
+            .enumerate()
+            .filter_map(|(i, p)| {
+                let kind = g
+                    .bonds
+                    .iter()
+                    .find(|b| b.atoms.contains(&p[0]) && b.atoms.contains(&p[1]))
+                    .unwrap()
+                    .kind;
+                matches!(kind, BondKind::Double | BondKind::Triple).then_some((i + 1, kind))
+            })
+            .collect::<Vec<_>>()
+    };
     let key = |path: &[String]| -> Result<_, NamingFailure> {
         let root = path.iter().position(|id| id == root).unwrap() + 1;
         let prefixes = branches
@@ -164,19 +178,23 @@ pub(super) fn carbon_child(
                 })
             })
             .collect::<Result<Vec<_>, NamingFailure>>()?;
-        Ok(super::plan::carbon_attachment_numbering_key(
-            root, &prefixes,
+        Ok(super::plan::carbon_residue_numbering_key(
+            root,
+            &bonds(path),
+            &prefixes,
         ))
     };
     let reverse = path.iter().rev().cloned().collect::<Vec<_>>();
     if key(&reverse)? < key(&path)? {
         path = reverse;
     }
+    let parent_multiple_bonds = bonds(&path);
     Ok(Some(Attachment {
         parent_atom: carrier.into(),
         attachment_atom: root.into(),
         structure: Structure::Hydrocarbyl {
             atoms: path,
+            parent_multiple_bonds,
             order: FreeValenceOrderV1::Single,
             branches,
         },
