@@ -92,7 +92,7 @@ pub enum SubstituentStructure {
     Oxo {oxygen:String},
     Cyano {carbon:String,nitrogen:String},
     /// P-63.2.2: real divalent carrier and its rooted carbon component.
-    ChalcogenEther { chalcogen: String, root: String, atoms: Vec<String> },
+    ChalcogenEther { chalcogen: String, root: String, atoms: Vec<String>, atomic_number:u8, child:Box<SubstituentAttachment> },
     /// P-65.6.2.3.1: the complete actual free carboxy group is a prefix.
     Carboxy {
         carbon: String,
@@ -722,8 +722,8 @@ impl MappedNamePlan {
                     SubstituentStructure::Acyl {plan} => plan.word().expect("validated mapped acyl child"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
-                    SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
-                        chalcogen_residue::render(&self.graph,chalcogen,root).expect("validated rooted chalcogen residue"),
+                    SubstituentStructure::ChalcogenEther { atomic_number, child, .. } =>
+                        chalcogen_residue::render(*atomic_number,child).expect("validated rooted chalcogen residue"),
                     SubstituentStructure::Halogen { atomic_number, .. } => {
                         halogen_word(*atomic_number).to_owned()
                     }
@@ -793,8 +793,8 @@ impl MappedNamePlan {
                             SubstituentStructure::Acyl {plan} => plan.word().expect("validated acyl child"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Cyano {..} => "cyano".into(),
-                            SubstituentStructure::ChalcogenEther { chalcogen, root, .. } =>
-                                chalcogen_residue::render(&self.graph,chalcogen,root).expect("validated rooted chalcogen residue"),
+                            SubstituentStructure::ChalcogenEther { atomic_number, child, .. } =>
+                                chalcogen_residue::render(*atomic_number,child).expect("validated rooted chalcogen residue"),
                             SubstituentStructure::Halogen { atomic_number, .. } => {
                                 format!("element-{atomic_number}")
                             }
@@ -1121,8 +1121,8 @@ impl MappedNamePlan {
         // P-16.5.2.4: these typed N groups contain derived (not intrinsic
         // parent-hydride) enclosures; propagate that fact to realization.
         for s in &self.substituents {
-            if let SubstituentStructure::ChalcogenEther {chalcogen,root,..}=&s.structure {
-                let word=chalcogen_residue::render(&self.graph,chalcogen,root)?;
+            if let SubstituentStructure::ChalcogenEther {atomic_number,child,..}=&s.structure {
+                let word=chalcogen_residue::render(*atomic_number,child)?;
                 // P-16.5.2.4: compound child parentheses require square
                 // outer brackets for both a single group and bis/tris groups.
                 if word.contains('(') {
@@ -3422,8 +3422,9 @@ impl MappedNamePlan {
 }
 
 // P-16.3.5/P-46.0: recursive compound carbon branches share derived marks.
-fn residue_branch_complex(b:&SubstituentAttachment)->bool {
+pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
     match &b.structure {
+        SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child).is_ok_and(|w|!matches!(w.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"tert-butoxy")),
         SubstituentStructure::Acyl {plan}=>plan.complex(),
         // P-62.2.3/P-16.5: the existing retained anilino prefix remains
         // simple even though its graph contains a real N-bound phenyl child.
@@ -3436,6 +3437,7 @@ fn residue_branch_complex(b:&SubstituentAttachment)->bool {
 // P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
 pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
     Ok(match &branch.structure {
+        SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child)?,
         SubstituentStructure::Acyl {plan}=>plan.word()?,
         SubstituentStructure::Oxo {..}=>"oxo".into(),
         SubstituentStructure::Halogen {atomic_number,..}=>halogen_word(*atomic_number).into(),
@@ -3485,6 +3487,7 @@ pub(super) fn carbon_residue_numbering_key(root:usize,bonds:&[(usize,BondKind)],
 fn has_unsaturated_child(child:&SubstituentAttachment)->bool {
     match &child.structure {
         SubstituentStructure::Hydrocarbyl {parent_multiple_bonds,branches,..}=>!parent_multiple_bonds.is_empty()||branches.iter().any(has_unsaturated_child),
+        SubstituentStructure::ChalcogenEther {child,..}=>has_unsaturated_child(child),
         SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_unsaturated_child),_=>false,
     }
 }
@@ -3492,6 +3495,7 @@ fn has_unsaturated_child(child:&SubstituentAttachment)->bool {
 fn has_branched_child(child:&SubstituentAttachment)->bool {
     match &child.structure {
         SubstituentStructure::Hydrocarbyl {branches,..}=>branches.iter().any(|b|matches!(b.structure,SubstituentStructure::Hydrocarbyl {..})||has_branched_child(b)),
+        SubstituentStructure::ChalcogenEther {child,..}=>has_branched_child(child),
         SubstituentStructure::SubstitutedAmino {children,..}=>children.iter().any(has_branched_child),_=>false,
     }
 }

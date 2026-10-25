@@ -112,6 +112,9 @@ pub fn same_benzene_core_representation(left:&ChemicalGraphV1,right:&ChemicalGra
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FunctionalOccurrence {
+    /// Local neutral C-Ch-C connectivity, Ch = O/S/Se/Te; ester overlap is intentional.
+    /// Consumers assign roles and check whole components, including cyclic reconnection.
+    DivalentChalcogenBridge {chalcogen:String,carbons:[String;2]},
     /// Actual neutral C(=O)-NH2 connectivity; class/suffix ownership is a consumer decision.
     PrimaryCarboxamide {carbon:String,oxygen:String,nitrogen:String},
     /// Actual neutral terminal C#N connectivity; its naming role is not implied.
@@ -184,6 +187,16 @@ pub fn functional_occurrences(
             })
             .collect::<Vec<_>>()
     };
+    // Local connectivity only (P-63.2.2 consumers); no ether naming role is inferred.
+    for atom in &graph.atoms {
+        if matches!(atom.atomic_number,8|16|34|52) && atom.formal_charge==0
+            && atom.radical==crate::graph::RadicalState::None && atom.implicit_hydrogens==0 {
+            let ns=neighbors(&atom.id);
+            if ns.len()==2 && ns.iter().all(|(a,k)|a.atomic_number==6&&*k==BondKind::Single) {
+                facts.push(FunctionalOccurrence::DivalentChalcogenBridge {chalcogen:atom.id.clone(),carbons:[ns[0].0.id.clone(),ns[1].0.id.clone()]});
+            }
+        }
+    }
     for carbon in graph.atoms.iter().filter(|a| a.atomic_number == 6) {
         let adjacent = neighbors(&carbon.id);
         for &(atom, kind) in &adjacent {

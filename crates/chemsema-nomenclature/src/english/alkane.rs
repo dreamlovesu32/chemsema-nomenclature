@@ -1405,35 +1405,6 @@ pub(super) fn name_hydrocarbon_substituent(
     })
 }
 
-// P-29.2/P-46.1: source qualification compares the written chain and
-// numbering against structural candidates within an admitted method. It
-// never compares the input text with a preferred output or admits a graph.
-pub(super) fn carbon_attachment_source_qualified(
-    ast:&super::parser::EnglishHydrocarbonNameAst,attachment:usize,
-) -> bool {
-    let super::parser::EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {return false;};
-    let Ok(graph)=super::parser::graph_from_ast(ast) else {return false;};
-    if graph.atoms.len()>20 || attachment==0 || attachment>carbons {return false;}
-    let Ok(indexed)=IndexedGraph::from_chemical_graph(&graph) else {return false;};
-    let Some(written)=(1..=carbons).map(|i|indexed.atoms.iter().position(|a|a.id==format!("a{i}"))).collect::<Option<Vec<_>>>() else {return false;};
-    let site=written[attachment-1];
-    if indexed.atoms[site].implicit_hydrogens==0 {return false;}
-    let component=(0..indexed.atoms.len()).collect::<HashSet<_>>();
-    let paths=p46_paths_containing(site,&component,&indexed);
-    for method in [P46SubstituentMethod::AlkylMethod1,P46SubstituentMethod::AlkanylMethod2] {
-        let sites=[(site,FreeValenceOrder::Single)];
-        let Some(source)=build_hydrocarbon_substituent_candidate_for_source(&written,&sites,method,&component,&indexed,true) else {continue;};
-        let beaten=paths.iter().any(|path| {
-            [path.clone(),path.iter().rev().copied().collect()].into_iter().any(|p| {
-                build_hydrocarbon_substituent_candidate_for_source(&p,&sites,method,&component,&indexed,true)
-                    .is_some_and(|candidate|compare_hydrocarbon_substituent_candidates(&candidate,&source).is_lt())
-            })
-        });
-        if !beaten {return true;}
-    }
-    false
-}
-
 fn build_hydrocarbon_substituent_candidate(
     path: &[usize],
     free_sites: &[(usize, FreeValenceOrder)],

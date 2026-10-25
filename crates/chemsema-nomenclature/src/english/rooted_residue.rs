@@ -477,6 +477,15 @@ fn carbon_child_on_path(
                 8 if links.len() == 1 && a.implicit_hydrogens == 1 => {
                     Structure::Hydroxy { oxygen: id.into() }
                 }
+                // P-57.4/P-63.2.2: preserve a complete child beyond a real
+                // divalent carrier. Never cut a second parent connection.
+                8|16|34|52 if a.implicit_hydrogens==0 => {
+                    let Some(child)=super::plan::chalcogen_residue::attachment(g,carbon,id,allowed,depth+1)? else {return Ok(None);};
+                    let Structure::ChalcogenEther {atoms,..}=&child.structure else {unreachable!()};
+                    if atoms.iter().any(|n|covered.contains(n)) {return Ok(None);}
+                    covered.extend(atoms.iter().cloned());
+                    child.structure
+                }
                 z @ (9 | 17 | 35 | 53) if links.len() == 1 && a.implicit_hydrogens == 0 => {
                     Structure::Halogen {
                         atomic_number: z,
