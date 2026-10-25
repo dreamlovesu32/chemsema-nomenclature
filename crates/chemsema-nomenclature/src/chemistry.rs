@@ -150,6 +150,13 @@ pub enum FunctionalOccurrence {
         oxygen: String,
         organyl: String,
     },
+    /// Local C(=O)-Ch-C connectivity; the naming language chooses the role.
+    ChalcogenEster {
+        carbon: String,
+        oxo: String,
+        chalcogen: String,
+        organyl: String,
+    },
     Halogen {
         carbon: String,
         atom: String,
@@ -269,6 +276,18 @@ pub fn functional_occurrences(
                 }
             }
             for &(single_o, single) in &adjacent {
+                // P-65.6.3.3.5 consumers retain the actual neutral carrier;
+                // this fact alone does not select an ester suffix or PIN.
+                if matches!(single_o.atomic_number,16|34|52) && single==BondKind::Single
+                    && single_o.formal_charge==0 && single_o.implicit_hydrogens==0
+                    && single_o.radical==crate::graph::RadicalState::None {
+                    let carrier_neighbors=neighbors(&single_o.id);
+                    if carrier_neighbors.len()==2 && let Some((organyl,BondKind::Single))=
+                        carrier_neighbors.iter().find(|(a,_)|a.id!=carbon.id)
+                        && organyl.atomic_number==6 {
+                        facts.push(FunctionalOccurrence::ChalcogenEster {carbon:carbon.id.clone(),oxo:atom.id.clone(),chalcogen:single_o.id.clone(),organyl:organyl.id.clone()});
+                    }
+                }
                 if single_o.atomic_number != 8 || single != BondKind::Single {
                     continue;
                 }

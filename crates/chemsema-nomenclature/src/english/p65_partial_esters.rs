@@ -22,22 +22,10 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     source(
-        "sodium 4-ethoxy-4-oxobutanoate",
-        NameKind::Preferred,
-        "CCOC(=O)CCC(=O)[O-].[Na+]",
-        "anion-substitutive",
-    ),
-    source(
         "sodium ethyl succinate",
         NameKind::Systematic,
         "CCOC(=O)CCC(=O)[O-].[Na+]",
         "component-hydrogen",
-    ),
-    source(
-        "lithium 4-(ethylsulfanyl)-4-oxobutanethioate",
-        NameKind::Preferred,
-        "CCSC(=O)CCC(=O)[S-].[Li+]",
-        "anion-substitutive",
     ),
     source(
         "lithium S-ethyl butanebis(thioate)",
@@ -162,6 +150,12 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     // P-65.6.3.2.3/.3.5: covered neutral partial esters use the common
     // mapped parent/occurrence/child plan, including this compatibility owner.
     if kind==NameKind::Preferred {
+        // P-65.6.3.3.5/P-72: this compatibility owner consumes the same
+        // mapped ionic parent, original suffix site and complete ester child.
+        if let Some(plan)=super::ionic_plan::plan_ionic_graph(graph)? {
+            if plan.components().iter().any(|c|c.organic_plan().is_some_and(|p|
+                p.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix))) {return plan.render(kind);}
+        }
         if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
             if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix) {return plan.render();}
         }
@@ -198,6 +192,18 @@ pub(crate) fn parse_p65_6_3_3_5(
     // This explicitly Preferred compatibility API subsequently checks source
     // properties; the public interpreter already preserves other real forms.
     if kind==NameKind::Preferred {
+        if let Some(analysis)=super::ionic_plan::analyze_ionic_name(name)? {
+            if let Some(plan)=super::ionic_plan::plan_ionic_graph(&analysis.parsed.graph)? {
+                if plan.components().iter().any(|c|c.organic_plan().is_some_and(|p|
+                    p.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix))) {
+                    // P-12.1: exact-source eligibility is a subsequent check,
+                    // never a gate used while constructing the real graph.
+                    if !analysis.supplied_designation.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("supplied partial ester ionic form has no verified preferred status"));}
+                    let named=analysis.preferred?;
+                    return Ok(P656335ParseResult {graph:analysis.parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+                }
+            }
+        }
         if let Ok(Some(parsed))=super::organic_parser::parse_organic_name(name) {
             if let Some(plan)=super::plan::plan_organic_graph(&parsed.graph)?.and_then(|p|p.structure) {
                 if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::EsterPrefix) {

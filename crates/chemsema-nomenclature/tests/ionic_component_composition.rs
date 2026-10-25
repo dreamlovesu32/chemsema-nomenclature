@@ -376,6 +376,7 @@ fn independent_organic_sides_atomic_mixtures_and_single_anions_use_one_plan() {
             {
                 let sites = match site {
                     OrganicIonicSiteAst::Oxygen(id) => vec![(id, -1)],
+                    OrganicIonicSiteAst::ChalcogenAcid(site)=>vec![(site.single_chalcogen,-1)],
                     OrganicIonicSiteAst::Nitrogen(id) => vec![(id, 1)],
                     OrganicIonicSiteAst::Nitrogens(ids) => ids.into_iter().map(|id|(id,1)).collect(),
                 };

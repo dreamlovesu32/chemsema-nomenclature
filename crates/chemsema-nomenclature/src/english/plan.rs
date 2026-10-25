@@ -1376,7 +1376,7 @@ impl MappedNamePlan {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
         }
         if self.groups.iter().any(|g|g.role==GroupRole::EsterPrefix) {
-            result.decisions.push(decision("P-65.6.3.3.5","retained designated acid-reference suffix sites and represented incorporated ester carbons by their actual oxo and complete O-bound organyl prefixes"));
+            result.decisions.push(decision("P-65.6.3.3.5","retained designated acid-reference suffix sites and represented incorporated ester carbons by their actual oxo and complete chalcogen-bound organyl prefixes"));
         }
         // P-66.6.4: substituted aldehydes keep the chosen suffix while
         // the actual lower groups and carbon children are realized as prefixes.
@@ -1767,12 +1767,13 @@ fn plan_organic_graph_on_path(
         .collect::<Vec<_>>();
     let esters = facts
         .iter()
-        .filter(|f| matches!(f, FunctionalOccurrence::Ester { .. }))
+        .filter(|f| matches!(f, FunctionalOccurrence::Ester { .. })
+            || !acids.is_empty() && matches!(f,FunctionalOccurrence::ChalcogenEster {..}))
         .collect::<Vec<_>>();
     // P-65.6.3.3.7.2: overlapping acid/ester roles on one carbonyl
     // carbon belong to a carbonic-acid owner, not separate carboxylic sites.
     if acids.iter().any(|a|matches!(a,FunctionalOccurrence::Carboxyl {carbon,..}
-        if esters.iter().any(|e|matches!(e,FunctionalOccurrence::Ester {carbon:c,..} if c==carbon)))) {return Ok(None);}
+        if esters.iter().any(|e|matches!(e,FunctionalOccurrence::Ester {carbon:c,..}|FunctionalOccurrence::ChalcogenEster {carbon:c,..} if c==carbon)))) {return Ok(None);}
     // P-65.1.2.1/.2.1: keep every neutral principal acid; ionic partial
     // acid references retain their separate actual site operation.
     let neutral_polyacids=acids.len()>1 && ionic_oxygen.is_none() && ionic_nitrogens.is_none();
@@ -1986,7 +1987,10 @@ fn plan_organic_graph_on_path(
             for (next,_) in neighbors(graph,&id) {if graph.atoms.iter().any(|a|a.id==next&&a.atomic_number==6) {pending.push(next.into());}}
         }
         for fact in &esters {
-            let FunctionalOccurrence::Ester {carbon,oxo,..}=fact else {unreachable!()};
+            let (carbon,oxo)=match fact {
+                FunctionalOccurrence::Ester {carbon,oxo,..}|FunctionalOccurrence::ChalcogenEster {carbon,oxo,..}=>(carbon,oxo),
+                _=>unreachable!(),
+            };
             if !component.contains(carbon) {return Ok(None);}
             // P-44/P-46: an off-path ester remains in its complete carbon
             // child. Failure to represent that child must still block PIN.
@@ -2136,10 +2140,12 @@ fn plan_organic_graph_on_path(
         if let Some(plan)=ring_aldehyde_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
     }
     let chain_path=forced_path.map(|path|path.to_vec()).or_else(||chain(graph,&carbons)).or_else(|| {
-        (matches!(principal_class,Some("carboxylic acids"|"nitriles"|"amides"|"aldehydes"|"ketones")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
+        (matches!(principal_class,Some("acids"|"nitriles"|"amides"|"aldehydes"|"ketones")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
     });
-    if chain_path.is_none() && forced_path.is_none() && ionic_oxygen.is_none() && ionic_nitrogens.is_none() {
-        if let Some(plan)=carbon_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
+    if chain_path.is_none() && forced_path.is_none() && ionic_nitrogens.is_none() {
+        // P-72/P-44/P-45: keep the actual designated oxygen/oxide site
+        // through the shared candidate comparison instead of losing it.
+        if let Some(plan)=carbon_parent::plan(graph,&carbons,&groups,ionic_oxygen)? {return Ok(Some(plan));}
     }
     let (family, path) = if let Some(path) = chain_path {
         // P-66.6.1.1.1: incorporated CHO suffixes are chain endpoints.
@@ -3164,10 +3170,24 @@ pub(crate) fn plan_homogeneous_halogen_graph(
 }
 
 impl MappedNamePlan {
+    // P-63.8.1/P-72.2.2.2.2: the unsubstitutable retained parent is
+    // C(CH3)3-OH in the private neutral reference, checked by actual adjacency.
+    fn tert_butoxide_parent(&self,oxygen:&str)->bool {
+        if self.graph.atoms.len()!=5 || self.groups.len()!=1 {return false;}
+        let Some(group)=self.groups.iter().find(|g|g.role==GroupRole::PrincipalAlcohol
+            && matches!(&g.occurrence,FunctionalOccurrence::Hydroxy {oxygen:site,..} if site==oxygen)) else {return false;};
+        let Some(center)=self.graph.atoms.iter().find(|a|a.id==group.parent_atom) else {return false;};
+        let adjacent=neighbors(&self.graph,&center.id);
+        center.atomic_number==6&&center.implicit_hydrogens==0&&adjacent.len()==4
+            && adjacent.iter().all(|(id,k)|*k==BondKind::Single && self.graph.atoms.iter().any(|a|a.id==*id
+                && if a.id==oxygen {a.atomic_number==8&&a.implicit_hydrogens==1&&neighbors(&self.graph,id).len()==1}
+                else {a.atomic_number==6&&a.implicit_hydrogens==3&&neighbors(&self.graph,id).len()==1}))
+    }
     // P-72.2.2.2.2/P-63.8.1/.3/P-77.2.2: one structural eligibility
     // predicate serves both word formation and standalone name properties.
     // Remaining neutral hydroxy groups require the partial-polyol suffix.
     pub(crate) fn retained_alkoxide_root(&self, oxygen: &str) -> Option<&'static str> {
+        if self.tert_butoxide_parent(oxygen) {return Some("tert-butoxide");}
         let principal = self.groups.iter().find(|g| {
             g.role == GroupRole::PrincipalAlcohol
                 && matches!(&g.occurrence, FunctionalOccurrence::Hydroxy { oxygen: site, .. } if site == oxygen)
@@ -3254,6 +3274,9 @@ impl MappedNamePlan {
             .then(|| self.retained_alkoxide_root(oxygen))
             .flatten()
         {
+            // P-63.8.1: the three methyl arms are part of this complete
+            // retained parent; they must not be recited as extra prefixes.
+            if self.tert_butoxide_parent(oxygen) {return Ok((root.into(),named.decisions));}
             let groups = group_substituents(&self.prefixes());
             let prefix = if self.numbering.len() == 1 {
                 groups

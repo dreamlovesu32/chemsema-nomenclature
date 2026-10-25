@@ -324,8 +324,9 @@ fn independently_branched_tert_butoxide_cannot_receive_a_false_systematic_pin() 
         1,
     );
     // Frozen P63.8.1: the preferred retained anion cannot be silently replaced
-    // with a general systematic spelling. Unsupported is a pending obligation.
-    assert!(plan_ionic_graph(&g).unwrap().is_none());
+    // with a general systematic spelling. The independently supplied actual
+    // branched target now consumes the retained-parent operation (PDF547).
+    assert!(plan_ionic_graph(&g).unwrap().is_some());
     match structure_to_name(
         &g,
         &NamingOptions {
@@ -334,9 +335,14 @@ fn independently_branched_tert_butoxide_cannot_receive_a_false_systematic_pin() 
         },
     ) {
         Ok(named) => assert_eq!(named.name, "potassium tert-butoxide"),
-        Err(chemsema_nomenclature::NamingFailure::Unsupported { .. }) => (),
         other => panic!("unexpected tert-butoxide boundary: {other:?}"),
     }
+    let a=chemsema_nomenclature::analyze_name(&NameInput {name:"potassium tert-butoxide".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+    assert!(a.input_requirement.is_ok());assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+    let a=chemsema_nomenclature::analyze_name(&NameInput {name:"potassium 2-methylpropan-2-olate".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)},&Default::default()).unwrap();
+    assert!(a.input_requirement.is_err());assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
+    assert_eq!(a.supplied.designation,Some(chemsema_nomenclature::english::general::NameDesignation::GeneralSystematic));
+    assert!(name_to_structure(&NameInput {name:"potassium 1-chloro-tert-butoxide".into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
 }
 
 fn benzoate() -> ChemicalGraphV1 {

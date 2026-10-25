@@ -13,6 +13,7 @@ pub(super) fn plan(
     g: &ChemicalGraphV1,
     carbons: &BTreeSet<String>,
     groups: &[GroupAssignment],
+    ionic_oxygen:Option<&str>,
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
     if !(3..=20).contains(&carbons.len()) || g.bonds.len() + 1 != g.atoms.len() {
         return Ok(None);
@@ -159,7 +160,9 @@ pub(super) fn plan(
     let mut plans = Vec::new();
     for path in paths {
         let Some(candidate) =
-            plan_organic_graph_on_path(g, None, None, Some(&path))?.and_then(|p| p.structure)
+            // P-72/P-44: the designated suffix site is part of every
+            // candidate, not a fresh neutral-parent choice inside each path.
+            plan_organic_graph_on_path(g, ionic_oxygen, None, Some(&path))?.and_then(|p| p.structure)
         else {
             // P-12/P-44/P-45: an unrepresented possible winner blocks PIN.
             return Err(NamingFailure::Unresolved {message:"a senior functional carbon-parent candidate has an unsupported mapped side component".into(),rule_area:"P-44/P-45 parent composition".into(),causes:vec![]});

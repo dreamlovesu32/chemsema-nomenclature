@@ -12,6 +12,7 @@ mod appendix_reference;
 pub mod carbon_ion;
 pub mod carbon_radical;
 pub mod carbon_radical_ion;
+pub mod chalcogen_acid;
 mod context;
 mod cross_chapter;
 mod cyclic;

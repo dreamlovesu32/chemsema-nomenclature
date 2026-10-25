@@ -19,6 +19,8 @@ const CATIONS: &[(u8, i16, &str)] = &[
 // P-72/P-73: preserve the represented ionic site and its chemical role.
 #[derive(Debug, Clone)]
 enum IonicPrincipal {
+    // P-65.1.5/P-72: original localized roles beside the private oxide parent.
+    ChalcogenAcidAnion {site:super::chalcogen_acid::ChalcogenAcidAnionSite},
     OxygenAnion {
         oxygen: String,
         alcohol: bool,
@@ -79,7 +81,7 @@ impl OrganicIonicComponentPlan {
     fn is_acid(&self) -> bool {
         matches!(
             self.principal,
-            IonicPrincipal::OxygenAnion { alcohol: false, .. }
+            IonicPrincipal::OxygenAnion { alcohol: false, .. }|IonicPrincipal::ChalcogenAcidAnion {..}
         )
     }
     // P-12.3/P-72.2.2.2/P-65.6.2.1: standalone retention belongs to
@@ -128,6 +130,9 @@ impl OrganicIonicComponentPlan {
         Ok(None)
     }
     pub fn render(&self, kind: NameKind) -> Result<NamingResult, NamingFailure> {
+        if let IonicPrincipal::ChalcogenAcidAnion {site}=&self.principal {
+            return site.render(&self.precursor,kind);
+        }
         // P-12.3/P-63.8: retained anion identity does not make the entire
         // binary salt a retained name; general alcohol suffix remains separate.
         if kind == NameKind::Retained && !self.is_acid() {
@@ -301,6 +306,7 @@ impl IonicComponentPlan {
     /// private formal H/charge reference and is not the authoritative ion.
     pub fn ionic_site(&self) -> Option<&str> {
         match &self.kind {
+            IonicComponentKind::Organic(OrganicIonicComponentPlan {principal:IonicPrincipal::ChalcogenAcidAnion {site},..})=>Some(&site.single_chalcogen),
             IonicComponentKind::AcylNitrogen(p) => Some(p.nitrogen()),
             IonicComponentKind::Carbon(p) if p.sites().len() == 1 => Some(&p.sites()[0].atom),
             IonicComponentKind::CarbonRadicalIon(p) if p.ionic_parent().sites().len() == 1 => {
@@ -341,6 +347,13 @@ impl IonicComponentPlan {
                 ..
             }) => n_substituents,
             _ => &[],
+        }
+    }
+    /// P-65.1.5/P-72: original localized site, separate from the private oxide.
+    pub fn chalcogen_acid_site(&self)->Option<&super::chalcogen_acid::ChalcogenAcidAnionSite> {
+        match &self.kind {
+            IonicComponentKind::Organic(OrganicIonicComponentPlan {principal:IonicPrincipal::ChalcogenAcidAnion {site},..})=>Some(site),
+            _=>None,
         }
     }
     // P-72/P-73: expose every original N charge site; the legacy scalar
@@ -835,7 +848,10 @@ pub fn plan_ionic_graph(graph: &ChemicalGraphV1) -> Result<Option<IonicNamePlan>
             } else if let Some(p) = recognize_counteranion(&sub) {
                 IonicComponentKind::InorganicAnion(p)
             } else {
-                let Some(p) = plan_single_oxygen_component(&sub)? else {
+                let p=if let Some((precursor,site))=super::chalcogen_acid::plan_chalcogen_acid_anion(&sub)? {
+                    Some(OrganicIonicComponentPlan {precursor,principal:IonicPrincipal::ChalcogenAcidAnion {site}})
+                } else {plan_single_oxygen_component(&sub)?};
+                let Some(p) = p else {
                     return Ok(None);
                 };
                 IonicComponentKind::Organic(p)
@@ -1160,6 +1176,7 @@ pub use super::amine_parser::AmineNSubstituentAst;
 #[derive(Debug, Clone)]
 pub enum OrganicIonicSiteAst {
     Oxygen(String),
+    ChalcogenAcid(super::chalcogen_acid::ChalcogenAcidAnionSite),
     Nitrogen(String),
     // P-77.1.2/.3: a real multiply protonated base retains every site.
     Nitrogens(Vec<String>),
@@ -1259,6 +1276,7 @@ impl IonicComponentAst {
             Self::AtomicCation { atom, .. } => *atom = format!("{prefix}{atom}"),
             Self::Organic { site, atoms, .. } => {
                 match site {
+                    OrganicIonicSiteAst::ChalcogenAcid(site)=>site.prefix_atoms(prefix),
                     OrganicIonicSiteAst::Oxygen(id) | OrganicIonicSiteAst::Nitrogen(id) => {
                         *id = format!("{prefix}{id}")
                     }
@@ -1318,10 +1336,10 @@ pub struct IonicNameAnalysis {
 fn counted_source_form_supported(parsed:&ParsedIonicName)->bool {
     if matches!(parsed.component_asts.as_slice(),[
         IonicComponentAst::Organic{site:OrganicIonicSiteAst::Nitrogen(_)|OrganicIonicSiteAst::Nitrogens(_),..},
-        IonicComponentAst::InorganicAnion{..}|IonicComponentAst::Organic{site:OrganicIonicSiteAst::Oxygen(_),..}|IonicComponentAst::AcylNitrogen{..}]){return true;}
+        IonicComponentAst::InorganicAnion{..}|IonicComponentAst::Organic{site:OrganicIonicSiteAst::Oxygen(_)|OrganicIonicSiteAst::ChalcogenAcid(_),..}|IonicComponentAst::AcylNitrogen{..}]){return true;}
     let mut oxygen_components=0;let mut atomic_cations=0;
     for ast in &parsed.component_asts {
-        match ast {IonicComponentAst::Organic{site:OrganicIonicSiteAst::Oxygen(_),..}=>oxygen_components+=1,
+        match ast {IonicComponentAst::Organic{site:OrganicIonicSiteAst::Oxygen(_)|OrganicIonicSiteAst::ChalcogenAcid(_),..}=>oxygen_components+=1,
             IonicComponentAst::AtomicCation{..}=>atomic_cations+=1,_=>return false}
     }
     oxygen_components==1 && atomic_cations>0
@@ -1472,19 +1490,20 @@ fn parse_ionic_anion_word(word: &str) -> Result<Option<ParsedAnionWord>, NamingF
     }
     let mut precursor = None;
     let mut form = AnionWordForm::Acid;
-    for (root, alcohol, substitutable) in [
-        ("isopropoxide", "propan-2-ol", false),
-        ("methoxide", "methan-1-ol", true),
-        ("ethoxide", "ethan-1-ol", true),
-        ("propoxide", "propan-1-ol", true),
-        ("butoxide", "butan-1-ol", true),
+    for (root, alcohol, substitutable,retained_preferred) in [
+        ("tert-butoxide", "2-methylpropan-2-ol", false,true),
+        ("isopropoxide", "propan-2-ol", false,false),
+        ("methoxide", "methan-1-ol", true,true),
+        ("ethoxide", "ethan-1-ol", true,true),
+        ("propoxide", "propan-1-ol", true,true),
+        ("butoxide", "butan-1-ol", true,true),
     ] {
         if let Some(prefix) = word.strip_suffix(root) {
             // P-63.8.1: isopropoxide cannot itself be substituted.
             if !substitutable && !prefix.is_empty() {
                 return Ok(None);
             }
-            form = if substitutable {
+            form = if retained_preferred {
                 AnionWordForm::RetainedAlcoholPreferred
             } else {
                 AnionWordForm::RetainedAlcoholGeneral
@@ -1516,6 +1535,19 @@ fn parse_organic_anion_component(
     count: usize,
 ) -> Result<Option<ParsedIonicName>, NamingFailure> {
     if let Some(parsed)=parse_acyl_n_component(word,count)? {return Ok(Some(parsed));}
+    // P-65.1.5/P-72: construct the typed chalcogen suffix directly. An
+    // unavailable preferred parent must not erase this structural result.
+    if let Some((parsed,site))=super::chalcogen_acid::parse_chalcogen_acid_anion(word)? {
+        let precursor_ast=parsed.ast;
+        let general_form=precursor_ast.general_form;
+        let mut graph=parsed.graph;graph.components[0].count=count as u32;
+        return Ok(Some(ParsedIonicName {
+            whole_syntax_qualified:true,hydrohalide_adduct:None,
+            component_asts:vec![IonicComponentAst::Organic {precursor:precursor_ast.clone(),site:OrganicIonicSiteAst::ChalcogenAcid(site),supplied_designation:None,nitrogen_substituents:vec![],atoms:graph.components[0].atoms.clone(),count:count as u32}],
+            graph,input_name:word.into(),precursor_ast,general_form,
+            retained_general_anion:false,systematic_alcohol:false,nitrogen_substituents:vec![],hydrogen_acid_form:false,retained_acid_basis:false,
+        }));
+    }
     let Some(ParsedAnionWord {
         precursor: parsed,
         form,

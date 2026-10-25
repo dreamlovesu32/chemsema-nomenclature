@@ -3453,6 +3453,15 @@ impl EnglishIupac2013Engine {
                     )
                 }
             };
+            // P-72.2.2.2.1.1: inverse construction explicitly chooses a
+            // localized contributor, even if selected naming is unavailable.
+            if analysis.parsed.component_asts.iter().any(|ast|matches!(ast,
+                crate::english::ionic_plan::IonicComponentAst::Organic {
+                    site:crate::english::ionic_plan::OrganicIonicSiteAst::ChalcogenAcid(site),..
+                } if site.is_mixed())) {
+                let warning=crate::english::chalcogen_acid::LOCALIZED_ANION_WARNING;
+                if !warnings.iter().any(|w|w==warning) {warnings.push(warning.into());}
+            }
             if canonical_name != input.name
                 || !input_designation.is_some_and(|d| d.satisfies(NameKind::Preferred))
             {
