@@ -1,5 +1,21 @@
 //! Executable English name-writing rules from Blue Book P-16.
 
+// P-16.5.1/.2/.3/.4: consume one balanced source group and retain its
+// actual outer mark. Chemical interpretation and mark qualification are
+// caller decisions; this lexical scan never compares a generated name.
+pub(crate) fn split_source_enclosure(text:&str)->Result<Option<(&str,&str,char)>,String> {
+    let Some(first)=text.chars().next().filter(|c|matches!(c,'('|'['|'{')) else {return Ok(None);};
+    let mut stack=Vec::new();
+    for (i,ch) in text.char_indices() {match ch {
+        '('=>stack.push(')'), '['=>stack.push(']'), '{'=>stack.push('}'),
+        ')'|']'|'}'=>{
+            if stack.pop()!=Some(ch) {return Err("mismatched source group enclosure".into());}
+            if stack.is_empty() {return Ok(Some((&text[1..i],&text[i+1..],first)));}
+        },_=>(),
+    }}
+    Err("unterminated source group enclosure".into())
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MultiplicativeStyle {
     Basic,

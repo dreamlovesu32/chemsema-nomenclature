@@ -497,7 +497,7 @@ impl MappedNamePlan {
     // facts come from the selected parent and real child structures.
     fn render_mononuclear(&self, atomic_number: u8) -> Result<NamingResult, NamingFailure> {
         use super::orthography::{
-            Enclosure, MultipliedComponent, enclose, multiplicative_style,
+            MultipliedComponent, multiplicative_style,
             render_multiplicative_prefix,
         };
         let parent = mononuclear_halogen_parent(atomic_number).expect("qualified parent");
@@ -551,8 +551,9 @@ impl MappedNamePlan {
                 || index > 0
                 || (count > 1 && super::orthography::requires_parentheses(kind));
             let component = if wrapped {
-                enclose(word, Enclosure::Round)
-                    .map_err(|message| NamingFailure::InvalidInput { message })?
+                // P-16.5.4: the migrated ordinary child marks are derived,
+                // so the mononuclear wrapper advances the same nesting cycle.
+                enclose_derived_residue(word)
             } else {
                 word.clone()
             };
@@ -2074,7 +2075,7 @@ fn plan_organic_graph_on_path(
     // P-63.2.2/P-41: the principal occurrence fixes the mother component;
     // rooted chalcogen children remain mapped attachments, not parent carbons.
     if let Some(anchor)=groups.first().map(|g|g.parent_atom.clone()) {
-        let Some(children)=chalcogen_residue::attachments(graph,&anchor,&excluded)? else {return Ok(None);};
+        let Some(children)=chalcogen_residue::attachments(graph,&anchor,&excluded,forced_path)? else {return Ok(None);};
         for child in children {
             if let SubstituentStructure::ChalcogenEther {chalcogen,atoms,..}=&child.structure {
                 excluded.insert(chalcogen.clone());excluded.extend(atoms.iter().cloned());
@@ -2619,6 +2620,14 @@ fn plan_acyclic_ether(
 
 // P-61.3.2.1: parent eligibility is a chemical family rule, not a name table.
 pub(crate) const MONONUCLEAR_HALOGEN_ELEMENTS: [u8; 10] = [5, 13, 31, 49, 81, 14, 32, 50, 82, 83];
+
+// P-61.3.2.1/.2/P-41: this standard heterohydride owner covers ordinary
+// carbon/ether/halo prefixes. A suffix-bearing or unrepresented local class
+// must retain its own parent selection rather than inherit this one.
+pub(crate) fn mononuclear_prefix_only_domain(g:&ChemicalGraphV1)->bool {
+    functional_occurrences(g).is_ok_and(|facts|facts.iter().all(|f|matches!(f,
+        FunctionalOccurrence::DivalentChalcogenBridge {..}|FunctionalOccurrence::Halogen {..})))
+}
 pub(crate) fn mononuclear_halogen_parent(
     z: u8,
 ) -> Option<super::parent_hydrides::MononuclearHydride> {
@@ -2680,6 +2689,7 @@ pub(crate) fn plan_mononuclear_halogen_graph(
         return Ok(None);
     }
 
+    if !mononuclear_prefix_only_domain(graph) {return Ok(None);}
     let mut covered = BTreeSet::from([center.id.clone()]);
     let mut children = Vec::new();
     let mut halogen_count = 0;
@@ -2733,6 +2743,14 @@ pub(crate) fn plan_mononuclear_halogen_graph(
                 != 1
         {
             return Ok(None);
+        }
+        // P-61.3.2.1/P-29/P-46/P-63.2.2: use the same complete typed
+        // single-bond carbon child as organic and N consumers. Cyclic and
+        // higher-order parent operations retain their existing owners below.
+        if bond==BondKind::Single {
+            if let Some(child)=super::rooted_residue::carbon_child(graph,&center.id,id,&residue,0)? {
+                covered.extend(residue);children.push(child);continue;
+            }
         }
         let carbons = residue
             .iter()
@@ -2832,11 +2850,9 @@ pub(crate) fn plan_mononuclear_halogen_graph(
             .sum::<usize>();
         let capacity = if a.id == center.id {
             usize::from(parent.hydrogen_count)
-        } else if a.atomic_number == 6 {
-            4
-        } else {
-            1
-        };
+        } else {match a.atomic_number {
+            6=>4,7=>3,8|16|34|52=>2,9|17|35|53=>1,_=>return Ok(None),
+        }};
         if bonded + 2 * usize::from(a.implicit_hydrogens) != 2 * capacity {
             return Err(NamingFailure::InvalidInput {
                 message: format!("invalid valence at mononuclear mapped atom {}", a.id),

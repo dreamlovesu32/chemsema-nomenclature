@@ -49,7 +49,7 @@ pub(crate) fn attachment(g:&ChemicalGraphV1,parent:&str,carrier:&str,allowed:&BT
         structure:SubstituentStructure::ChalcogenEther {chalcogen:carrier.into(),root:root.clone(),atoms:atoms.into_iter().collect(),atomic_number:atom.atomic_number,child:Box::new(child)}}))
 }
 
-pub(super) fn attachments(g:&ChemicalGraphV1,anchor:&str,excluded:&BTreeSet<String>)
+pub(super) fn attachments(g:&ChemicalGraphV1,anchor:&str,excluded:&BTreeSet<String>,numbered_path:Option<&[String]>)
     ->Result<Option<Vec<SubstituentAttachment>>,NamingFailure> {
     let mut mother=BTreeSet::new();let mut todo=vec![anchor.to_owned()];
     while let Some(id)=todo.pop() {
@@ -65,6 +65,9 @@ pub(super) fn attachments(g:&ChemicalGraphV1,anchor:&str,excluded:&BTreeSet<Stri
         let inner=carbons.iter().filter(|id|mother.contains(*id)).collect::<Vec<_>>();
         if inner.is_empty() {continue;}
         if inner.len()!=1 {return Ok(None);}
+        // P-44/P-46/P-57.4/P-63.2.2: a carrier on an off-path carbon
+        // belongs to that recursive carbon child, not the mother's prefix list.
+        if numbered_path.is_some_and(|path|!path.contains(inner[0])) {continue;}
         let Some(child)=attachment(g,inner[0],&chalcogen,&allowed,0)? else {return Ok(None);};
         let SubstituentStructure::ChalcogenEther {atoms,..}=&child.structure else {unreachable!()};
         if atoms.iter().any(|a|used.contains(a)||mother.contains(a)||excluded.contains(a)) {return Ok(None);}
@@ -83,34 +86,10 @@ pub(crate) struct ParsedToken<'a> {
     pub qualified:bool,
     pub general:bool,
 }
-// P-16.5.1/.2/.4: scan actual nested units; a hyphen inside a child is not a
-// separator between prefixes of the mother. No naming renderer is consulted.
-fn enclosed(text: &str) -> Result<Option<(&str, &str, char)>, NamingFailure> {
-    let Some(first) = text.chars().next().filter(|c| matches!(c, '(' | '[' | '{')) else {
-        return Ok(None);
-    };
-    let mut stack = Vec::new();
-    for (i, c) in text.char_indices() {
-        match c {
-            '(' => stack.push(')'),
-            '[' => stack.push(']'),
-            '{' => stack.push('}'),
-            ')' | ']' | '}' => {
-                if stack.pop() != Some(c) {
-                    return Err(NamingFailure::InvalidInput {
-                        message: "mismatched chalcogen prefix enclosure".into(),
-                    });
-                }
-                if stack.is_empty() {
-                    return Ok(Some((&text[1..i], &text[i + 1..], first)));
-                }
-            }
-            _ => (),
-        }
-    }
-    Err(NamingFailure::InvalidInput {
-        message: "unterminated chalcogen prefix enclosure".into(),
-    })
+// P-16.5: all source carrier units share the balanced group scanner.
+fn enclosed(text:&str)->Result<Option<(&str,&str,char)>,NamingFailure> {
+    super::super::orthography::split_source_enclosure(text)
+        .map_err(|message|NamingFailure::InvalidInput {message})
 }
 
 // P-63.2.2/P-16.5: source grammar constructs an independent typed child;

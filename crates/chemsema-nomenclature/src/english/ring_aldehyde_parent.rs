@@ -187,7 +187,7 @@ pub(super) fn plan(
         .map(|a| a.id.clone())
         .collect::<BTreeSet<_>>();
     let excluded = consumed.difference(&core).cloned().collect::<BTreeSet<_>>();
-    let ethers = chalcogen_residue::attachments(g, &first, &excluded)?.unwrap_or_default();
+    let ethers = chalcogen_residue::attachments(g, &first, &excluded,None)?.unwrap_or_default();
     let facts =
         functional_occurrences(g).map_err(|message| NamingFailure::InvalidInput { message })?;
     let mut substituents = Vec::new();

@@ -2246,7 +2246,9 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
     // prefix remains General; source spelling is independent of its graph.
     let retained_general=carbons==3 && attachment_locant==2 && parent_multiple_bonds.is_empty() && ast.prefixes.len()==1 && matches!(&ast.prefixes[0],OrganicPrefixAst::CarbonChild {locant:2,unit,..} if matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {carbons:1,attachment_locant:1,parent_multiple_bonds,order:crate::graph::FreeValenceOrderV1::Single,prefixes} if parent_multiple_bonds.is_empty()&&prefixes.is_empty()));
     Ok(Some(ParsedCarbonResidueWord {unit:MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds:parent_multiple_bonds.to_vec(),order,prefixes:ast.prefixes},
-        general_form:general_form||retained_general,syntax_without_parent_selection:qualified && !ast.unqualified_syntax,syntax_qualified:qualified && branch_qualified && !ast.unqualified_syntax}))
+        // P-58.1/P-63.2.2.2: wrappers retain General-only component
+        // properties independently of the selected preferred rendering.
+        general_form:general_form||retained_general||ast.general_form,syntax_without_parent_selection:qualified && !ast.unqualified_syntax,syntax_qualified:qualified && branch_qualified && !ast.unqualified_syntax}))
 }
 
 // P-61.3.2.1/P-16.5.1.3.1: parse complete parent-prefix units; grouping
@@ -2269,22 +2271,21 @@ pub fn parse_mononuclear_name(name: &str) -> Result<Option<ParsedMononuclearName
         // P-16.3/.5: retain the actual outer term rather than only its count.
         let framed=std::iter::once((1, "")).chain((2..=4).flat_map(|n|[(n,MULTIPLIERS[n]),(n,COMPLEX_MULTIPLIERS[n])]));
         for (count,term) in framed {
-            if let Some(inner)=rest.strip_prefix(term).and_then(|t|t.strip_prefix('(')) {
-                let mut depth=1;let mut close=None;
-                for (i,ch) in inner.char_indices(){
-                    if ch=='(' {depth+=1;} else if ch==')' {depth-=1;if depth==0{close=Some(i);break;}}
-                }
-                let Some(i)=close else{return Err(invalid("unclosed mononuclear prefix unit"));};
-                let Some(source)=parse_carbon_residue_word(&inner[..i])? else {
+            let Some(text)=rest.strip_prefix(term) else {continue;};
+            if let Some((inner,tail,outer))=super::orthography::split_source_enclosure(text).map_err(|message|invalid(&message))? {
+                let Some(mut source)=parse_carbon_residue_word(inner)? else {
                     // P-16.5.1.3.1: an internal di is not an outer multiplier.
                     for n in 2..=4 {
-                        if let Some(base)=inner[..i].strip_prefix(MULTIPLIERS[n]) {
+                        if let Some(base)=inner.strip_prefix(MULTIPLIERS[n]) {
                             if parse_carbon_residue_word(base)?.is_some() {return Err(invalid("outer mononuclear multiplier must remain outside the group enclosure"));}
                         }
                     }
                     return Ok(None);
                 };
-                matched=Some((source,count,&inner[i+1..],true,inner[..i].to_owned(),term));break;
+                // P-16.5.4: this grammar represents ordinary derived child
+                // marks; wrong balanced marks affect properties, not atoms.
+                source.syntax_qualified &= outer==super::plan::derived_residue_marks(inner).0;
+                matched=Some((source,count,tail,true,inner.to_owned(),term));break;
             }
         }
         if matched.is_none() {
@@ -2341,6 +2342,9 @@ pub fn parse_mononuclear_name(name: &str) -> Result<Option<ParsedMononuclearName
     if !direct_halogen{return Ok(None);}
     let ast=MononuclearNameAst{parent_atomic_number:z,substituents:units};
     let graph=graph_from_mononuclear_ast(&ast)?;
+    // P-61.3.2.2/P-41: construction is independent of applicability.
+    // An unrepresented senior class cannot borrow a General child label.
+    syntax_qualified &= super::plan::mononuclear_prefix_only_domain(&graph);
     Ok(Some(ParsedMononuclearName{ast,graph,syntax_qualified,general_form}))
 }
 
@@ -2419,14 +2423,9 @@ pub fn graph_from_mononuclear_ast(
                 order,
                 prefixes,
             } => {
-                if prefixes
-                    .iter()
-                    .any(|p| !matches!(p, OrganicPrefixAst::Halogen { .. }))
-                {
-                    return Err(unsupported(
-                        "non-halo branch in the migrated carbon residue",
-                    ));
-                }
+                // P-29/P-61.3.2.1/P-63: the common typed constructor
+                // preserves complete children; source class qualification
+                // is checked separately after whole-graph construction.
                 let (mut child, attachment) = carbon_residue_graph_at(*carbons, *attachment_locant, *order, parent_multiple_bonds, prefixes)?;
                 for atom in &mut child.atoms {
                     atom.id = format!("child{i}:{}", atom.id);
