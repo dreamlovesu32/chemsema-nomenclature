@@ -23,7 +23,9 @@ pub enum OrganicPrincipalAst {
     Acid,
     /// P-65.1.2: inline endpoints or counted external carboxyl groups.
     Polyacid {locants:Vec<usize>,external:bool},
-    Ester { alkyl_carbons: usize },
+    /// P-65.6.3.3.1: actual monovalent alcohol-side child and root,
+    /// independently numbered from the acid parent.
+    Ester { organyl: Box<MononuclearSubstituentAst> },
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrefixAst {
@@ -291,11 +293,20 @@ fn parse_organic_ast_with_suffix_sites(
         return Ok(Some(ast));
     }
     let (alkyl, body) = if let Some((first, rest)) = name.split_once(' ') {
-        if let Some(n) = (1..=20).find(|&n| first == format!("{}yl", ALKANE_ROOTS[n])) {
-            (Some(n), rest)
-        } else {
-            (None, name)
-        }
+        // P-65.6.3.2.1/P-29: an organyl source is a typed child, not a
+        // carbon count. An yl word reserves exactly one O-C attachment.
+        if first.ends_with("yl") {
+            if let Some(mut parsed)=parse_carbon_residue_word(first)? {
+                // P-65.6.3.3.1 prints this systematic General alternative
+                // to tert-butyl. The real AST remains unchanged; this source
+                // exception does not alter preferred child selection.
+                if first=="1,1-dimethylethyl" && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {carbons:2,attachment_locant:1,order:crate::graph::FreeValenceOrderV1::Single,parent_multiple_bonds,prefixes}
+                    if parent_multiple_bonds.is_empty()&&prefixes.len()==2&&prefixes.iter().all(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant:1,unit,..} if matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {carbons:1,attachment_locant:1,order:crate::graph::FreeValenceOrderV1::Single,parent_multiple_bonds,prefixes} if parent_multiple_bonds.is_empty()&&prefixes.is_empty())))) {
+                    parsed.general_form=true;parsed.syntax_qualified=true;
+                }
+                if matches!(parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {order:crate::graph::FreeValenceOrderV1::Single,..}) {(Some(parsed),rest)}else{(None,name)}
+            }else{(None,name)}
+        }else{(None,name)}
     } else {
         (None, name)
     };
@@ -491,8 +502,11 @@ fn parse_organic_ast_with_suffix_sites(
     // P-65.1.2.1/P-31.1.1: parse an actual unsaturated hydride
     // before adding one/two terminal acid groups. This is also the independent
     // reference grammar for P-65.1.7.4.1 unsaturated acyl children.
-    if parent.is_none() && alkyl.is_none() {
-        for (ending,two) in [("dioic acid",true),("oic acid",false)] {
+    if parent.is_none() {
+        // P-65.6.3.3.1: the same actual acid stem supplies an unsaturated
+        // monoester anion; the organyl is structurally independent of it.
+        let endings=if alkyl.is_some() {vec![("oate",false)]}else{vec![("dioic acid",true),("oic acid",false)]};
+        for (ending,two) in endings {
             let Some(stem)=body.strip_suffix(ending) else {continue;};
             let hydride=if two {stem.to_owned()}else{format!("{stem}e")};
             for (offset,_) in hydride.char_indices() {
@@ -508,7 +522,8 @@ fn parse_organic_ast_with_suffix_sites(
                 }
                 parent_multiple_bonds=bonds;
                 parent=Some((hydride[..offset].into(),ParentFamily::UnsaturatedCarbonChain,carbons,
-                    if two {OrganicPrincipalAst::Polyacid {locants:vec![1,carbons],external:false}}else{OrganicPrincipalAst::Acid},false));
+                    if let Some(child)=&alkyl {OrganicPrincipalAst::Ester {organyl:Box::new(child.unit.clone())}}
+                    else if two {OrganicPrincipalAst::Polyacid {locants:vec![1,carbons],external:false}}else{OrganicPrincipalAst::Acid},false));
                 break;
             }
             if parent.is_some() {break;}
@@ -663,7 +678,7 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
     }
-    if let Some(alkyl_carbons) = alkyl {
+    if let Some(child) = &alkyl {
         for (suffix, family, n, general) in [
             ("benzoate", ParentFamily::BenzoicParent, 6, false),
             ("benzenecarboxylate", ParentFamily::BenzoicParent, 6, true),
@@ -675,7 +690,7 @@ fn parse_organic_ast_with_suffix_sites(
                     prefix.to_owned(),
                     family,
                     n,
-                    OrganicPrincipalAst::Ester { alkyl_carbons },
+                    OrganicPrincipalAst::Ester { organyl: Box::new(child.unit.clone()) },
                     general,
                 ));
                 break;
@@ -699,8 +714,8 @@ fn parse_organic_ast_with_suffix_sites(
                     prefix.to_owned(),
                     ParentFamily::SaturatedCarbonChain,
                     n,
-                    alkyl.map_or(OrganicPrincipalAst::Acid, |alkyl_carbons| {
-                        OrganicPrincipalAst::Ester { alkyl_carbons }
+                    alkyl.as_ref().map_or(OrganicPrincipalAst::Acid, |child| {
+                        OrganicPrincipalAst::Ester { organyl: Box::new(child.unit.clone()) }
                     }),
                     n <= 2,
                 ));
@@ -793,7 +808,10 @@ fn parse_organic_ast_with_suffix_sites(
     // stream. Removing all N units first would destroy their order relative
     // to carbon prefixes, allowing a general parent to mask invalid citation.
     let mut nitrogen_children = Vec::new();
-    let mut syntax_qualified = true;
+    // P-65.6.3.3.1/P-12: an acid spelling cannot confer qualification
+    // on an inferior or General alcohol-side source child.
+    let mut syntax_qualified = alkyl.as_ref().is_none_or(|c|c.syntax_qualified);
+    general_form |= alkyl.as_ref().is_some_and(|c|c.general_form);
     let mut citation_words = Vec::new();
     let mut carbon_units = Vec::new();
     let mut prefixes = Vec::new();
@@ -1387,8 +1405,10 @@ fn interpret_organic_ast_with_group(
             return Err(invalid("conflicting or out-of-range parent multiple-bond locants"));
         }
     }
+    // P-65.6.3.3.1/P-31: ester anion suffix formation keeps the acid
+    // parent's actual unsaturation rather than manufacturing a saturated stem.
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {external:false,..}|OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}|OrganicPrincipalAst::Polyacid {external:false,..}|OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
             // P-32.1.1: a rooted carbon hydride AST has an actual free
             // valence operation; it is not a closed unsaturated molecule route.
             && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
@@ -1571,16 +1591,15 @@ fn interpret_organic_ast_with_group(
                     oxygen: g.atoms[oxygen].id.clone(),
                 }
             });
-            if let OrganicPrincipalAst::Ester { alkyl_carbons } = ast.principal {
-                if alkyl_carbons == 0 || alkyl_carbons > 20 {
-                    return Err(unsupported("ester alkyl size outside migrated grammar"));
-                }
-                let mut previous = oxygen;
-                for _ in 0..alkyl_carbons {
-                    let next = add(&mut g, 6);
-                    bond(&mut g, previous, next, BondKind::Single);
-                    previous = next;
-                }
+            if let OrganicPrincipalAst::Ester {ref organyl} = ast.principal {
+                // P-65.6.3.3.1/P-29: independently build the source
+                // child, then join its actual Single root to this ester oxygen.
+                let MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,order:crate::graph::FreeValenceOrderV1::Single,prefixes}=organyl.as_ref() else {return Err(unsupported("non-monovalent/noncarbon ester organyl source"));};
+                let (child,root)=carbon_residue_graph_at(*carbons,*attachment_locant,crate::graph::FreeValenceOrderV1::Single,parent_multiple_bonds,prefixes)?;
+                let mut ids=std::collections::HashMap::new();
+                for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
+                for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
+                bond(&mut g,oxygen,ids[&root],BondKind::Single);
             }
         }
     }
@@ -2212,11 +2231,11 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
         || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural
     // candidates only as a source property; never gate graph construction.
-    let branch_qualified=if ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..})) {
+    let branch_qualified={
         let (g,root)=carbon_residue_graph_at(carbons,attachment_locant,order,parent_multiple_bonds,&ast.prefixes)?;
         let written=g.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
         super::rooted_residue::source_path_qualified(&g,&root,&written,order)
-    } else {true};
+    };
     // P-57.1.2: a valid systematic expansion of this retained preferred
     // prefix remains General; source spelling is independent of its graph.
     let retained_general=carbons==3 && attachment_locant==2 && parent_multiple_bonds.is_empty() && ast.prefixes.len()==1 && matches!(&ast.prefixes[0],OrganicPrefixAst::CarbonChild {locant:2,unit,..} if matches!(unit.as_ref(),MononuclearSubstituentAst::Hydrocarbyl {carbons:1,attachment_locant:1,parent_multiple_bonds,order:crate::graph::FreeValenceOrderV1::Single,prefixes} if parent_multiple_bonds.is_empty()&&prefixes.is_empty()));
@@ -2683,19 +2702,9 @@ pub(crate) fn carbon_residue_graph_at(
     // P-29.3.2.2: the AST carbon locant maps to that exact created atom.
     let root_index = attachment_locant - 1;
     let root = graph.atoms[root_index].id.clone();
-    // P-29.3.2.2/P-14.4: no closed-hydrocarbon numbering substitutes
-    // for the free-valence site's own priority.
-    let mut source_prefixes = Vec::new();
-    for p in prefixes {
-        let (word,locant)=organic_prefix_word_locant(p);
-        source_prefixes.push(super::alkane::Substituent {locant,base_name:word.clone(),alphabet_key:word,complex:matches!(p,OrganicPrefixAst::SubstitutedAmino {..})});
-    }
-    let key=super::plan::carbon_residue_numbering_key(attachment_locant,parent_multiple_bonds,&source_prefixes);
-    let mut reversed=source_prefixes.clone();for p in &mut reversed {p.locant=carbons+1-p.locant;}
-    let reverse_bonds=parent_multiple_bonds.iter().map(|(l,k)|(carbons-l,*k)).collect::<Vec<_>>();
-    if super::plan::carbon_residue_numbering_key(carbons+1-attachment_locant,&reverse_bonds,&reversed)<key {
-        return Err(invalid("carbon residue numbering is inferior for its actual attachment site"));
-    }
+    // P-12.4/P-29.3.2.2: numbering qualification belongs to the source
+    // physical-path comparison, not this constructor. A nonpreferred root
+    // still expresses this exact bond/H graph and cannot lose it to a PIN test.
     let removed = match order {
         crate::graph::FreeValenceOrderV1::Single => 1,
         crate::graph::FreeValenceOrderV1::Double => 2,

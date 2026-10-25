@@ -72,12 +72,13 @@ pub(super) fn plan(
     });
     // P-31/P-63/P-65: preserve the existing reviewed unsaturation joins;
     // P-65.1.2.1 now joins incorporated acid endpoints; ester/alcohol
-    // operations remain separately bounded.
+    // operations remain separately bounded. P-65.6.3.3.1 now consumes the
+    // same actual incorporated acid parent for a monovalent O-bound ester.
     if has_multiple
         && principals.iter().any(|a| {
             !matches!(
                 a.role,
-                GroupRole::PrincipalAcid | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
+                GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
             )
         })
     {

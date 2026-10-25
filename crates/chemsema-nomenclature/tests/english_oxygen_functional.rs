@@ -1733,15 +1733,21 @@ fn public_names_cite_p_65_6_3_3_1_simple_monoesters() {
 #[test]
 fn simple_monoester_slice_does_not_flatten_cyclic_esters() {
     let graph = parse_smiles("O=C1CCCO1").unwrap();
-    let error = structure_to_name(
+    // P-65.6.3.5.1: this is a lactone with an existing heterocyclic
+    // PIN. The ordinary acyclic ester plan must decline it, preserving closure.
+    assert!(chemsema_nomenclature::english::plan::plan_organic_graph(&graph).unwrap().is_none());
+    let named = structure_to_name(
         &graph,
         &NamingOptions {
             language: NamingLanguage::English,
             kind: NameKind::Preferred,
         },
     )
-    .unwrap_err();
-    assert!(format!("{error:?}").contains("P-65.6.3.5"));
+    .unwrap();
+    assert_eq!(named.name,"oxolan-2-one");
+    assert!(named.decisions.iter().any(|d|d.source_section=="P-65.6.3.5.1"));
+    let parsed=name_to_structure(&NameInput {name:named.name,language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&graph).unwrap());
 }
 
 #[test]

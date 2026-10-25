@@ -1007,8 +1007,8 @@ impl MappedNamePlan {
             }
             // P-65.1.2.1/P-31.1.1: incorporated acid endpoints keep
             // every actual parent multiple bond until suffix realization.
-            ParentFamily::UnsaturatedCarbonChain if principal_role==Some(GroupRole::PrincipalAcid) => {
-                let mut sites=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid)
+            ParentFamily::UnsaturatedCarbonChain if matches!(principal_role,Some(GroupRole::PrincipalAcid|GroupRole::PrincipalEster)) => {
+                let mut sites=self.groups.iter().filter(|g|Some(g.role)==principal_role)
                     .map(|g|self.locant(&g.parent_atom)).collect::<Vec<_>>();sites.sort_unstable();
                 let multiple=self.parent_multiple_bonds();
                 let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
@@ -1101,12 +1101,10 @@ impl MappedNamePlan {
         };
         if principal_role == Some(GroupRole::PrincipalEster) {
             // P-65.6.3.2.1: acid-derived anion follows the O-bound organyl name.
-            result.name = match (self.family, self.numbering.len()) {
-                (ParentFamily::BenzoicParent, _) => "benzoate".into(),
-                (_, 1) => "formate".into(),
-                (_, 2) => "acetate".into(),
-                (_, n) => format!("{}anoate", ALKANE_ROOTS[n]),
-            };
+            // P-65.6.3.3.1/P-72.2.2.2.1: apply the anion ending to
+            // the selected actual acid parent, keeping its retained/ene/yne stem.
+            let stem=result.name.strip_suffix("ic acid").ok_or_else(||unsupported("selected ester acid parent has no mapped carboxylate suffix"))?;
+            result.name=format!("{stem}ate");
         }
         // P-32.1.1: the actual child bond map is retained through final realization.
         if self.substituents.iter().chain(n_substituents).any(has_unsaturated_child) {
@@ -1265,18 +1263,13 @@ impl MappedNamePlan {
             result.name = format!("{prefix}{}", result.name);
         }
         if principal_role == Some(GroupRole::PrincipalEster) {
-            let alkyl = self
-                .substituents
-                .iter()
-                .find_map(|s| {
-                    if let SubstituentStructure::Hydrocarbyl { atoms, .. } = &s.structure {
-                        Some(atoms.len())
-                    } else {
-                        None
-                    }
-                })
-                .unwrap();
-            result.name = format!("{}yl {}", ALKANE_ROOTS[alkyl], result.name);
+            // P-65.6.3.2.1/.3.1: bind this organyl to the original
+            // ester O-C pair, never the first carbon child of the acid parent.
+            let FunctionalOccurrence::Ester {oxygen,organyl,..}=&principal.unwrap().occurrence else {return Err(unsupported("ester suffix lacks its actual O-bound organyl occurrence"));};
+            let child=self.substituents.iter().find(|s|&s.parent_atom==oxygen&&&s.attachment_atom==organyl)
+                .ok_or_else(||unsupported("mapped ester organyl attachment is missing"))?;
+            if !matches!(child.structure,SubstituentStructure::Hydrocarbyl {order:FreeValenceOrderV1::Single,..}) {return Err(unsupported("ester functional-class organyl requires one actual single attachment"));}
+            result.name = format!("{} {}", residue_branch_word(child)?, result.name);
         }
         result.kind = if matches!(self.family, ParentFamily::AnilineParent | ParentFamily::PhenolParent)
             && prefixes.is_empty()
@@ -1820,52 +1813,14 @@ fn plan_organic_graph_on_path(
         };
         excluded.extend([oxo.clone(), oxygen.clone()]);
         if let Some(organyl) = organyl {
-            // P-65.6.3.2.1: cut the actual ester O-C bond, never synthesize an
-            // acid graph. The isolated alcohol residue must be an unsubstituted
-            // saturated unbranched alkyl group attached through an endpoint.
-            let mut pending = vec![organyl.clone()];
-            let mut alkyl = BTreeSet::new();
-            while let Some(a) = pending.pop() {
-                if a == *oxygen || !alkyl.insert(a.clone()) {
-                    continue;
-                }
-                for (next, _) in neighbors(graph, &a) {
-                    if next != oxygen {
-                        pending.push(next.to_owned());
-                    }
-                }
-            }
-            if alkyl.iter().any(|id| {
-                graph
-                    .atoms
-                    .iter()
-                    .find(|a| &a.id == id)
-                    .unwrap()
-                    .atomic_number
-                    != 6
-            }) {
-                return Ok(None);
-            }
-            let Some(mut path) = chain(graph, &alkyl) else {
-                return Ok(None);
-            };
-            if path.last() == Some(organyl) {
-                path.reverse();
-            }
-            if path.first() != Some(organyl) {
-                return Ok(None);
-            }
-            excluded.extend(alkyl);
-            substituents.push(SubstituentAttachment {
-                parent_atom: oxygen.clone(),
-                attachment_atom: organyl.clone(),
-                structure: SubstituentStructure::Hydrocarbyl {
-                    atoms: path,
-                    parent_multiple_bonds: vec![],
-                    order: FreeValenceOrderV1::Single,
-                    branches: vec![],
-                },
-            });
+            // P-65.6.3.2.1/P-29/P-46: cut the actual ester O-C bond
+            // and keep the whole rooted carbon child with all pendant atoms.
+            let allowed=graph.atoms.iter().filter(|a|&a.id!=oxygen).map(|a|a.id.clone()).collect();
+            let atoms=super::rooted_residue::component(graph,organyl,oxygen,&allowed);
+            if atoms.contains(carbon) || atoms.contains(oxo) {return Ok(None);}
+            let Some(child)=super::rooted_residue::carbon_child(graph,oxygen,organyl,&atoms,0)? else {return Ok(None);};
+            if !matches!(child.structure,SubstituentStructure::Hydrocarbyl {order:FreeValenceOrderV1::Single,..}) {return Ok(None);}
+            excluded.extend(atoms);substituents.push(child);
         }
         suffix_carbon = Some(carbon.clone());
         Some(GroupAssignment {

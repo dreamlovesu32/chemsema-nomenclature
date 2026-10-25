@@ -121,7 +121,14 @@ fn p656331_remaining_monoesters_and_rejected_substitutive_names_are_public() {
                 },
             )
             .unwrap();
-        assert_eq!(named.name, name);
+        // P-65.6.3.3.1/P-12: the General source remains admissible;
+        // a General-use request also permits the actual retained-child PIN.
+        if name=="1,1-dimethylethyl octanoate" {
+            let target=chemsema_nomenclature::smiles::parse_smiles("CCCCCCCC(=O)OC(C)(C)C").unwrap();
+            assert!(parsed.graph.is_isomorphic_to(&target).unwrap());
+            assert_eq!(named.name,"tert-butyl octanoate");
+            assert!(EnglishIupac2013Engine.parse_name(&NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).is_err());
+        }else{assert_eq!(named.name, name);}
     }
     for rejected in [
         "3-[(cyclohexanesulfinyl)sulfanyl]propanenitrile",
