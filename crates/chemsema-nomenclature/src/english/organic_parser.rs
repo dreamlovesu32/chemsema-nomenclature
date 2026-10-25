@@ -10,6 +10,7 @@ use crate::{NamingFailure, NamingResult};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalAst {
     Nitrile,
+    Dinitrile,
     Hydride,
     Alcohol { locant: usize },
     Amine { locant: usize },
@@ -66,6 +67,8 @@ struct ParsedCarbonPrefixUnit {
 pub struct OrganicNameAst {
     pub family: ParentFamily,
     pub carbons: usize,
+    /// P-31.1.1: lower locant and actual parent-edge order, independent of suffix.
+    pub parent_multiple_bonds: Vec<(usize,BondKind)>,
     pub principal: OrganicPrincipalAst,
     pub prefixes: Vec<OrganicPrefixAst>,
     pub nitrogen_children: Vec<super::amine_parser::AmineNSubstituentAst>,
@@ -80,6 +83,7 @@ pub struct OrganicNameAst {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalGroupAtoms {
     Nitrile {carbon:String,nitrogen:String},
+    Dinitrile {sites:Vec<(String,String)>},
     Alcohol {
         carbon: String,
         oxygen: String,
@@ -126,6 +130,13 @@ fn unsupported(feature: &str) -> NamingFailure {
         feature: feature.into(),
         rule_area: "bounded direct P-62/P-63/P-65 inverse grammar".into(),
     }
+}
+
+// P-14.3.4.6: all skeletal parent H share carbon2 for these actual suffix
+// topologies. Child/carrier hydrogens are not parent numbering positions.
+fn sole_parent_prefix_position(principal:&OrganicPrincipalAst,carbons:usize)->Option<usize> {
+    ((carbons==2 && matches!(principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}))
+        || (carbons==3 && matches!(principal,OrganicPrincipalAst::Dinitrile))).then_some(2)
 }
 
 /// P-63.1.2/P-65.1.1/P-65.6.3.2: recognize parent/suffix tokens, interpret
@@ -248,10 +259,25 @@ fn parse_organic_ast_with_suffix_sites(
         (None, name)
     };
     let mut parent = None;
+    let mut parent_multiple_bonds=Vec::new();
     // P-66.5.1.1/.2: lexical suffix construction, not generated answers.
     if alkyl.is_none() {
         let mut stems=(1..=20).collect::<Vec<_>>();stems.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
         for n in stems {
+            // P-66.5.1.1.1/.2.1: both suffix carbons and both actual N atoms
+            // belong to the direct AST, including the retained C2 boundary.
+            if n>=2 {
+                for (ending,general) in [
+                    (format!("{}anedinitrile",ALKANE_ROOTS[n]),n==2),
+                    (if n==2 {"oxalonitrile".into()}else{String::new()},false)] {
+                    if !ending.is_empty() {
+                        if let Some(prefix)=body.strip_suffix(&ending) {
+                            parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,OrganicPrincipalAst::Dinitrile,general));break;
+                        }
+                    }
+                }
+                if parent.is_some() {break;}
+            }
             let retained=match n {1=>Some("formonitrile"),2=>Some("acetonitrile"),_=>None};
             for (ending,general) in retained.into_iter().map(|s|(s.to_owned(),false))
                 .chain(std::iter::once((format!("{}anenitrile",ALKANE_ROOTS[n]),n<=2))) {
@@ -260,6 +286,29 @@ fn parse_organic_ast_with_suffix_sites(
                 }
             }
             if parent.is_some() {break;}
+        }
+    }
+    // P-31.1/P-66.5.1.1.1: read the supplied ene/yne parent without
+    // standalone hydrocarbon PIN numbering or graph enumeration. The prefix
+    // stream is subsequently read by the common organic grammar below.
+    if parent.is_none() && alkyl.is_none() {
+        let written=body.strip_suffix("dinitrile").map(|stem|(stem,OrganicPrincipalAst::Dinitrile))
+            .or_else(||body.strip_suffix("nitrile").map(|stem|(stem,OrganicPrincipalAst::Nitrile)));
+        if let Some((stem,principal))=written {
+            for (offset,_) in stem.char_indices() {
+                let Ok(ast)=super::parser::parse_hydrocarbon_ast(&stem[offset..]) else {continue;};
+                let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {continue;};
+                if carbons>20 || !ast.substituents.is_empty()
+                    || ast.double_bonds.is_empty()&&ast.triple_bonds.is_empty() {continue;}
+                for (locants,kind) in [(&ast.double_bonds,BondKind::Double),(&ast.triple_bonds,BondKind::Triple)] {
+                    for l in locants {
+                        if l.higher.is_some() {return Err(invalid("nonconsecutive bond locants in an acyclic parent"));}
+                        parent_multiple_bonds.push((l.lower,kind));
+                    }
+                }
+                parent=Some((stem[..offset].into(),ParentFamily::UnsaturatedCarbonChain,carbons,principal,false));
+                break;
+            }
         }
     }
     // P-65.1.2.1/.2.1: count and all suffix locants are direct operations.
@@ -604,9 +653,9 @@ fn parse_organic_ast_with_suffix_sites(
         if let Some(token)=super::plan::chalcogen_residue::parse_token(word)? {
             let positions=if let Some(locs)=locants {
                 if locs.len()!=token.count {return Err(invalid("chalcogen prefix count and locants disagree"));}
-                if matches!(principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}) && carbons==2 {general_form=true;}
+                if sole_parent_prefix_position(&principal,carbons).is_some() {general_form=true;}
                 locs
-            } else if matches!(principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester {..}) && carbons==2 {vec![2;token.count]}
+            } else if let Some(position)=sole_parent_prefix_position(&principal,carbons) {vec![position;token.count]}
                 else {return Err(unsupported("chalcogen prefix requires explicit parent locants"));};
             syntax_qualified &= token.qualified;
             citation_words.push(token.citation_word.into());
@@ -702,7 +751,7 @@ fn parse_organic_ast_with_suffix_sites(
         });
         // P-14.3.4.6: concatenated unlocanted units also apply to a
         // two-carbon retained parent whose only substitutable site is carbon2.
-        let single_carbon_position=carbons==2 && matches!(principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Ester{..}|OrganicPrincipalAst::Nitrile);
+        let single_carbon_position=sole_parent_prefix_position(&principal,carbons).is_some();
         if !tail.is_empty() && !tail.starts_with('-') && carbons != 1 && !single_carbon_position {
             return Ok(None);
         }
@@ -786,18 +835,12 @@ fn parse_organic_ast_with_suffix_sites(
         } else if carbons == 2 && count == 1 && principal == OrganicPrincipalAst::Hydride {
             // P-14.3.4.2(b): a monosubstituted homogeneous two-atom chain.
             vec![1]
-        } else if carbons == 2
-            && family == ParentFamily::SaturatedCarbonChain
-            && matches!(
-                principal,
-                OrganicPrincipalAst::Acid | OrganicPrincipalAst::Ester { .. } | OrganicPrincipalAst::Nitrile
-            )
-        {
+        } else if let Some(position)=sole_parent_prefix_position(&principal,carbons) {
             // P-14.3.4.6/P-65.1.1: the acetic parent has one substitutable
             // skeletal position. P-14.3.4.6 is independent of whether the
             // acid reference spelling is retained or General systematic; its
             // source designation remains a separate AST property.
-            vec![2; count]
+            vec![position; count]
         } else if carbons==3 && matches!(principal,OrganicPrincipalAst::Polyacid {external:false,..}) {
             // P-14.3.4.3: actual carbon2 is the sole carbon substitution site.
             vec![2;count]
@@ -824,7 +867,7 @@ fn parse_organic_ast_with_suffix_sites(
                     if let OrganicPrincipalAst::Polyamine { ref locants } = principal {
                         h = h.saturating_sub(locants.iter().filter(|&&n| n == i).count());
                     }
-                    if family == ParentFamily::SaturatedCarbonChain {
+                    if matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) {
                         match principal {
                             OrganicPrincipalAst::Alcohol { locant }
                             | OrganicPrincipalAst::Amine { locant }
@@ -838,6 +881,7 @@ fn parse_organic_ast_with_suffix_sites(
                                 h = usize::from(carbons == 1)
                             }
                             OrganicPrincipalAst::Nitrile if i==1 => h=usize::from(carbons==1),
+                            OrganicPrincipalAst::Dinitrile if i==1||i==carbons => h=0,
                             OrganicPrincipalAst::Polyacid {ref locants,external}=>{
                                 if external {h=h.saturating_sub(locants.iter().filter(|&&l|l==i).count());}
                                 else if locants.contains(&i) {h=0;}
@@ -845,6 +889,13 @@ fn parse_organic_ast_with_suffix_sites(
                             _ => (),
                         }
                     };
+                    // P-14.3.4.5/P-31.1: exhaustive prefixes replace only
+                    // hydrogens actually available after parent multiple bonds.
+                    for &(lower,kind) in &parent_multiple_bonds {
+                        if i==lower || i==lower+1 {
+                            h=h.saturating_sub(if kind==BondKind::Double {1}else{2});
+                        }
+                    }
                     vec![i; h]
                 })
                 .flatten()
@@ -907,6 +958,7 @@ fn parse_organic_ast_with_suffix_sites(
     let ast = OrganicNameAst {
         family,
         carbons,
+        parent_multiple_bonds,
         principal,
         prefixes,
         nitrogen_children,
@@ -1008,6 +1060,19 @@ fn interpret_organic_ast_with_group(
         components: vec![],
         assumptions: vec![],
     };
+    // P-31.1.1/P-66.5: explicit bounds and uniqueness are chemical syntax
+    // checks; the generator is not an admission oracle for the inverse graph.
+    let mut multiple=std::collections::BTreeMap::new();
+    for &(lower,kind) in &ast.parent_multiple_bonds {
+        if lower==0 || lower>=ast.carbons || !matches!(kind,BondKind::Double|BondKind::Triple)
+            || multiple.insert(lower,kind).is_some() {
+            return Err(invalid("conflicting or out-of-range parent multiple-bond locants"));
+        }
+    }
+    if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile)) {
+        return Err(unsupported("parent multiple bonds require the reviewed nitrile AST family"));
+    }
     for _ in 0..ast.carbons {
         add(&mut g, 6);
     }
@@ -1025,7 +1090,7 @@ fn interpret_organic_ast_with_group(
             ) {
                 BondKind::Aromatic
             } else {
-                BondKind::Single
+                multiple.get(&i).copied().unwrap_or(BondKind::Single)
             },
         );
     }
@@ -1037,6 +1102,17 @@ fn interpret_organic_ast_with_group(
     }
     let mut principal_group = None;
     match ast.principal {
+        OrganicPrincipalAst::Dinitrile => {
+            // P-66.5.1.1.1/.2.1: every endpoint has its own N triple bond;
+            // no stored name, generated graph or hydrogen deletion is used.
+            if ast.carbons<2 {return Err(invalid("dinitrile parent requires two distinct carbons"));}
+            let mut sites=Vec::new();
+            for c in [0,ast.carbons-1] {
+                let n=add(&mut g,7);bond(&mut g,c,n,BondKind::Triple);
+                sites.push((g.atoms[c].id.clone(),g.atoms[n].id.clone()));
+            }
+            principal_group=Some(OrganicPrincipalGroupAtoms::Dinitrile {sites});
+        }
         OrganicPrincipalAst::Nitrile => {
             // P-66.5.1.1.1: actual parent carbon1 has a terminal N triple bond.
             let n=add(&mut g,7);bond(&mut g,0,n,BondKind::Triple);
@@ -1368,6 +1444,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
                 locants.iter().map(|&n| position(n)).collect()
             }
             OrganicPrincipalAst::Polyacid {ref locants,..}=>locants.iter().map(|&n|position(n)).collect(),
+            OrganicPrincipalAst::Dinitrile=>vec![position(1),position(ast.carbons)],
             _ => vec![position(1)],
         };
         suffix.sort_unstable();
@@ -1387,6 +1464,9 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
             .then_with(|| a.1.cmp(&b.1)));
         (
             suffix,
+            // P-14.4(e)/P-31.1: bonds reverse by N-lower, not N+1-lower.
+            { let mut v=ast.parent_multiple_bonds.iter().map(|(l,_)|if reversed {ast.carbons-l}else{*l}).collect::<Vec<_>>();v.sort_unstable();v },
+            { let mut v=ast.parent_multiple_bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|if reversed {ast.carbons-l}else{*l}).collect::<Vec<_>>();v.sort_unstable();v },
             all,
             prefixes.into_iter().map(|(_, n)| n).collect::<Vec<_>>(),
         )
@@ -1980,6 +2060,7 @@ pub(crate) fn carbon_residue_graph_at(
     let ast = OrganicNameAst {
         family: ParentFamily::SaturatedCarbonChain,
         carbons,
+        parent_multiple_bonds: vec![],
         principal: OrganicPrincipalAst::Hydride,
         prefixes: prefixes.to_vec(),
         nitrogen_children: vec![],

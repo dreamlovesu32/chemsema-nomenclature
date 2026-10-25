@@ -463,3 +463,25 @@ parser nonmatches have diagnostic provenance only; they do not establish the
 chemical family of an unknown input. Comparison tools report these outcomes
 separately. Full legacy ownership, typed candidate comparison, rich-result
 metadata and source conflict adjudication remain required work.
+
+
+### Unsaturated mono/dinitrile parent composition (2026-10-25, partial)
+
+The existing mapped organic plan now assigns one or two actual terminal CN
+occurrences to an incorporated acyclic suffix parent. A distinct
+UnsaturatedCarbonChain family keeps original C=C/C#C edges and atom mapping;
+other saturated family projections retain their eligibility. Parent numbering
+compares suffix sites, all multiple bonds, double bonds, detachable prefix
+sets, then citation-order positions (P14.4/P31/P66). Retained benzene/Kekule
+edges do not enter that ene/yne comparison. Existing hydroxy/amino/halo and
+rooted chalcogen prefixes compose through the same mapped attachments.
+
+OrganicNameAst retains explicit parent multiple-bond orders/locants and a
+mono/dinitrile suffix operation. Its interpreter builds every real carbon,
+nitrogen and bond, independently of preferred naming. Conflicting bond
+positions and overvalence are rejected before optional selected-form analysis.
+The straight-chain dinitrile enumeration and its old inverse constructors,
+plus three migrated whole-compound answer rows, have been removed. Genuine
+retained parent vocabulary and nonmigrated ring/branched/class routes remain.
+Full branching, isotopes/stereo, budget generalization and complete method
+competition are still open; no new whole-step acceptance is claimed.

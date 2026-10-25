@@ -151,9 +151,10 @@ provider output alone cannot establish PIN. Independent target graphs, public-pa
 integration, source review and retirement of replaced paths remain mandatory.
 
 The user authorizes evidence-backed horizontal development without premature step acceptance.
-Current stop policy: minimum known remaining across relevant account windows,
-clamp(100-usedPercent,0,100). Strictly below 60% triggers necessary safe wrap-up
-and pause; exactly 60% does not. Missing windows remain unknown.
+Quota checks belong only to the independent monitor subagent, every30 minutes.
+At5% weekly remaining it alerts main to wrap safely. Main/other agents must not
+check quota. The user explicitly permits a priority exception only for quota_monitor
+(gpt-6-luna); that monitor has started. Other agents retain Standard-only policy.
 
 Main-line implementation uses Sol in Standard mode. All conversations and
 subagents must avoid Fast/priority/Ultrafast; reasoning effort is separate.
@@ -174,3 +175,8 @@ use a clean publication branch based on the remote history, excluding normative
 PDFs and local corpus/runtime artifacts. Do not force-push or rewrite history.
 The work-folder publication script/record identifies the current branch and
 snapshot; a push does not imply chapter or product acceptance.
+
+
+## 2026-10-25 额度监控例外
+
+用户明确允许仅独立 quota_monitor（gpt-6-luna）例外使用子代理工具的 priority 档位。仅该代理每30分钟检查周额度，剩余到5%时提醒主代理安全收尾；主代理和其他代理不得检查额度，不以监控例外改变开发或审核的普通模式要求。

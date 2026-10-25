@@ -22,6 +22,8 @@ pub struct AtomLocant {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParentFamily {
     SaturatedCarbonChain,
+    /// P-31.1/P-66.5: actual acyclic C=C/C#C parent bonds, not a saturated projection.
+    UnsaturatedCarbonChain,
     BenzoicParent,
     /// P-62.2.1.1: retained C6 ring functional parent with an actual principal amino site.
     AnilineParent,
@@ -561,9 +563,10 @@ impl MappedNamePlan {
         })
     }
 
-    // P-14.4(c,f,g): suffix, all prefix, then citation-order locants. This is a
+    // P-14.4(c,e,f,g): suffix, all multiple bonds, double bonds, all prefixes,
+    // then citation-order locants. This is a
     // complete ordering criterion only for the explicitly validated simple parents here.
-    fn numbering_key(&self) -> (Vec<usize>, Vec<usize>, Vec<usize>) {
+    fn numbering_key(&self) -> (Vec<usize>, Vec<usize>, Vec<usize>, Vec<usize>, Vec<usize>) {
         let mut suffix = self
             .groups
             .iter()
@@ -578,7 +581,53 @@ impl MappedNamePlan {
             .into_iter()
             .flat_map(|g| g.locants)
             .collect();
-        (suffix, all, cited)
+        let bonds=self.parent_multiple_bonds();
+        let multiple=bonds.iter().map(|(l,_)|*l).collect();
+        let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect();
+        (suffix, multiple, doubles, all, cited)
+    }
+
+    // P-31.1.1: retain the actual numbered parent-edge kind. A child multiple
+    // bond or the terminal CN bond is not a parent hydride ene/yne ending.
+    fn parent_multiple_bonds(&self) -> Vec<(usize,BondKind)> {
+        // P-31.1/P-22.1.2: alternating bonds in a retained benzene
+        // representation are not independently numbered ene/yne endings.
+        if self.family!=ParentFamily::UnsaturatedCarbonChain {return Vec::new();}
+        self.numbering.windows(2).enumerate().filter_map(|(i,pair)| {
+            neighbors(&self.graph,&pair[0].atom).into_iter()
+                .find(|(id,_)|*id==pair[1].atom)
+                .filter(|(_,k)|matches!(k,BondKind::Double|BondKind::Triple))
+                .map(|(_,k)|(i+1,k))
+        }).collect()
+    }
+
+    // P-66.5.1.1.1/.2.1/P-31.1: this suffix constructor consumes every
+    // actual incorporated CN site, not just the first successful occurrence.
+    fn render_nitrile_parent(&self) -> Result<NamingResult,NamingFailure> {
+        let count=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalNitrile).count();
+        if !(1..=2).contains(&count) {return Err(unsupported("mapped incorporated nitrile count"));}
+        let bonds=self.parent_multiple_bonds();
+        let name=if bonds.is_empty() {
+            if count==1 {super::p66_nitriles::linear_mononitrile_name(self.numbering.len())}
+            else if self.numbering.len()==2 {"oxalonitrile".into()}
+            else {format!("{}anedinitrile",ALKANE_ROOTS[self.numbering.len()])}
+        } else {
+            let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect::<Vec<_>>();
+            let triples=bonds.iter().filter(|(_,k)|*k==BondKind::Triple).map(|(l,_)|*l).collect::<Vec<_>>();
+            let parent=super::advanced::unsaturation_ending(ALKANE_ROOTS[self.numbering.len()],&doubles,&triples)
+                .map_err(|message|NamingFailure::Internal {message})?;
+            format!("{parent}{}nitrile",if count==2 {"di"}else{""})
+        };
+        let mut d=decision("P-66.5.1","included every actual terminal nitrile carbon in the mapped acyclic suffix parent");
+        d.source_section="P-66.5.1.1.1".into();
+        let mut decisions=vec![d];
+        if bonds.is_empty() && self.numbering.len()<=2 {
+            let mut d=decision("P-66.5.1","selected the retained formonitrile/acetonitrile/oxalonitrile parent prescribed for this actual topology");
+            d.source_section="P-66.5.1.2.1".into();decisions.push(d);
+        }
+        if !bonds.is_empty() {decisions.push(decision("P-31.1.1","expressed every mapped parent double/triple bond after suffix numbering"));}
+        Ok(NamingResult {name,language:NamingLanguage::English,kind:NameKind::Preferred,
+            rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings:vec![]})
     }
 
     fn prefixes(&self) -> Vec<Substituent> {
@@ -812,18 +861,17 @@ impl MappedNamePlan {
                     warnings: vec![],
                 }
             }
+            ParentFamily::UnsaturatedCarbonChain => {
+                // P-66.5.1.1.1/P-31.1.1: suffix1 fixes the direction before
+                // multiple bonds; keep the final e before consonantal nitrile.
+                if principal_role!=Some(GroupRole::PrincipalNitrile) {
+                    return Err(unsupported("unsaturated mapped suffix family is not yet joined"));
+                }
+                self.render_nitrile_parent()?
+            }
             ParentFamily::SaturatedCarbonChain => {
                 if principal_role == Some(GroupRole::PrincipalNitrile) {
-                    let mut nitrile_decision=decision("P-66.5.1","included the actual terminal nitrile carbon in the mapped acyclic suffix parent");
-                    nitrile_decision.source_section="P-66.5.1.1.1".into();
-                    let mut decisions=vec![nitrile_decision];
-                    if self.numbering.len()<=2 {
-                        let mut retained=decision("P-66.5.1","selected retained formonitrile/acetonitrile for the actual C1/C2 parent");
-                        retained.source_section="P-66.5.1.2.1".into();decisions.push(retained);
-                    }
-                    NamingResult {name:super::p66_nitriles::linear_mononitrile_name(self.numbering.len()),
-                        language:NamingLanguage::English,kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-                        decisions,warnings:vec![]}
+                    self.render_nitrile_parent()?
                 } else {
                 // P-65.1.2.1/.2.1: every actual suffix occurrence participates.
                 let acids=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).collect::<Vec<_>>();
@@ -940,7 +988,9 @@ impl MappedNamePlan {
             let polyacid_single_position=self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()==3
                 && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid).count()==2
                 && groups.len()==1 && groups[0].locants.len()==1;
-            let omit = acetic_single_position || polyacid_single_position
+            let nitrile_single_position=self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()==3
+                && self.groups.iter().filter(|g|g.role==GroupRole::PrincipalNitrile).count()==2;
+            let omit = acetic_single_position || polyacid_single_position || nitrile_single_position
                 || (self.family == ParentFamily::SaturatedCarbonChain
                     && ((self.numbering.len() == 1 && !principal_n_h)
                         || (principal.is_none()
@@ -1238,6 +1288,12 @@ fn neighbors<'a>(graph: &'a ChemicalGraphV1, id: &str) -> Vec<(&'a str, BondKind
 // P-44.3.2/P-14.4: linear carbon parents have exactly two orientations. This
 // traversal checks the complete set without enumerating arbitrary graph paths.
 fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option<Vec<String>> {
+    carbon_chain(graph,atoms,false)
+}
+
+// P-31.1.1/P-44.3.2: topology is independent of permitted parent-edge kinds.
+// Other saturated family callers keep their old all-single eligibility.
+fn carbon_chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>, allow_multiple:bool) -> Option<Vec<String>> {
     if atoms.is_empty() || atoms.len() > 20 {
         return None;
     }
@@ -1256,7 +1312,8 @@ fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option<Vec<String
         .collect::<Vec<_>>();
     if ends.len() != 2
         || atoms.iter().any(|a| {
-            adjacent(a).len() > 2 || adjacent(a).iter().any(|(_, k)| *k != BondKind::Single)
+            adjacent(a).len() > 2 || adjacent(a).iter().any(|(_, k)|
+                *k != BondKind::Single && !(allow_multiple && matches!(k,BondKind::Double|BondKind::Triple)))
         })
     {
         return None;
@@ -1544,10 +1601,13 @@ fn plan_organic_graph_for_ionic_sites(
         // nitrile; poly/ring and alpha-oxo functional-class candidates remain
         // in their existing owning routes rather than being guessed here.
         let nitriles=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::Nitrile {..})).collect::<Vec<_>>();
-        if nitriles.len()!=1 || facts.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {..})) {return Ok(None);}
-        let FunctionalOccurrence::Nitrile {carbon,nitrogen}=nitriles[0] else {unreachable!()};
-        excluded.insert(nitrogen.clone());
-        Some(GroupAssignment {occurrence:nitriles[0].clone(),role:GroupRole::PrincipalNitrile,parent_atom:carbon.clone()})
+        if !(1..=2).contains(&nitriles.len()) || facts.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {..})) {return Ok(None);}
+        for fact in nitriles {
+            let FunctionalOccurrence::Nitrile {carbon,nitrogen}=fact else {unreachable!()};
+            excluded.insert(nitrogen.clone());
+            groups.push(GroupAssignment {occurrence:fact.clone(),role:GroupRole::PrincipalNitrile,parent_atom:carbon.clone()});
+        }
+        None
     } else if principal_class == Some("hydroxy compounds") {
         let hydroxy = facts
             .iter()
@@ -1747,7 +1807,12 @@ fn plan_organic_graph_for_ionic_sites(
         .filter(|a| a.atomic_number == 6 && !excluded.contains(&a.id))
         .map(|a| a.id.clone())
         .collect::<BTreeSet<_>>();
-    let (family, path) = if let Some(path) = chain(graph, &carbons) {
+    // P-66.5/P-31: admit multiple parent bonds only for the reviewed nitrile
+    // suffix join. Do not silently widen acid/ionic/ester projections.
+    let chain_path=chain(graph,&carbons).or_else(|| {
+        (principal_class==Some("nitriles")).then(||carbon_chain(graph,&carbons,true)).flatten()
+    });
+    let (family, path) = if let Some(path) = chain_path {
         // P-65.1.2.1: incorporated acid carbons are actual endpoints.
         if neutral_polyacids && acids.len()==2 && groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid)
             .any(|g|path.first()!=Some(&g.parent_atom)&&path.last()!=Some(&g.parent_atom)) {return Ok(None);}
@@ -1757,7 +1822,9 @@ fn plan_organic_graph_for_ionic_sites(
         {
             return Ok(None);
         }
-        (ParentFamily::SaturatedCarbonChain, path)
+        let multiple=path.windows(2).any(|pair|neighbors(graph,&pair[0]).iter()
+            .any(|(id,k)|*id==pair[1] && matches!(k,BondKind::Double|BondKind::Triple)));
+        (if multiple {ParentFamily::UnsaturatedCarbonChain}else{ParentFamily::SaturatedCarbonChain}, path)
     } else if neutral_polyacids {
         // P-65.1.2.2.2: cyclic polyacids require their own parent family.
         return Ok(None);
@@ -1803,6 +1870,10 @@ fn plan_organic_graph_for_ionic_sites(
         return Ok(None);
     };
     let parent = path.iter().cloned().collect::<BTreeSet<_>>();
+    // P-66.5.1.1.1: every incorporated CN carbon is an actual chain end.
+    // Branches and external carbonitrile parents require their own candidates.
+    if groups.iter().filter(|g|g.role==GroupRole::PrincipalNitrile)
+        .any(|g|path.first()!=Some(&g.parent_atom)&&path.last()!=Some(&g.parent_atom)) {return Ok(None);}
     // P-66.5.1.1.3/P-65.1.8: a heteroatom-bound CN or substituted HCN
     // belongs to its own method, not a guessed prefix on formonitrile.
     if groups.first().is_some_and(|g|g.role==GroupRole::PrincipalNitrile)

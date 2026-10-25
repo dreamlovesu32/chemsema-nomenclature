@@ -364,6 +364,7 @@ pub(crate) fn general_amine_ast(
     Ok(Some(OrganicNameAst {
         family,
         carbons,
+        parent_multiple_bonds: vec![],
         principal: OrganicPrincipalAst::Amine { locant },
         prefixes,
         nitrogen_children: groups,

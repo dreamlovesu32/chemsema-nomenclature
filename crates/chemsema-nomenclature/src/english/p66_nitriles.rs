@@ -32,12 +32,7 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-66.5.1.1.1",
         "cyanide-general",
     ),
-    pin(
-        "pentanedinitrile",
-        "N#CCCCC#N",
-        "P-66.5.1.1.1",
-        "dinitrile-suffix",
-    ),
+
     general(
         "propane-1,3-diyl dicyanide",
         "N#CCCCC#N",
@@ -229,14 +224,7 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-66.5.1.2.3",
         "retained-general-nitrile",
     ),
-    pin(
-        "butanedinitrile",
-        "N#CCCC#N",
-        // P-66.5.1.2.3 explicitly selects this systematic P-66.5.1.1 name
-        // over retained succinonitrile for preferred nomenclature.
-        "P-66.5.1.1.1/P-66.5.1.2.3",
-        "systematic-dinitrile-pin",
-    ),
+
     general(
         "succinonitrile",
         "N#CCCC#N",
@@ -323,12 +311,7 @@ const SOURCE_NAMES: &[SourceName] = &[
         "P-66.5.2/P-41",
         "substituted-nitrile-pin",
     ),
-    pin(
-        "4-hydroxybutanenitrile",
-        "OCCCC#N",
-        "P-66.5.2/P-41",
-        "substituted-nitrile-pin",
-    ),
+
     pin(
         "3-amino-1H-pyrazole-4-carbonitrile",
         "Nc1n[nH]cc1C#N",
@@ -524,8 +507,8 @@ pub(crate) fn name_p66_5_systematic(
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
     // P-66.5.1/.2: the same mapped principal-group plan owns migrated
-    // mononitriles in both public dispatch and this legacy family wrapper.
-    // Non-migrated ring/multiple/class methods continue below.
+    // mono/dinitriles in both public dispatch and this legacy family wrapper.
+    // Non-migrated ring/polycarbonitrile/class methods continue below.
     if kind==NameKind::Preferred {
         if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
             if plan.groups().iter().any(|g|matches!(g.role,super::plan::GroupRole::PrincipalNitrile|super::plan::GroupRole::CyanoPrefix)) {
@@ -611,16 +594,8 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
                 "found no unbranched parent hydride carrying all three cyano groups, then selected the longest chain joining two nitrile carbons, assigned the lower substituent locant, and cited the branched third arm as cyanomethyl",
             ));
         }
-        // P-66.5.1.1.1/P-66.5.1.2.1: the nitrile carbon belongs to an
-        // eligible unbranched parent. Generate mono- and dinitriles, selecting
-        // the finite retained preferred names for the C1/C2 boundary members.
-        for carbons in 2..ALKANE_ROOTS.len() {
-            let candidate = linear_dinitrile_graph(carbons)?;
-            if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                let name = linear_dinitrile_name(carbons);
-                return Ok(generated_nitrile_result(&name, true));
-            }
-        }
+        // P-66.5.1.1.1: actual straight-chain mono/dinitriles are owned
+        // by the shared mapped plan above, not graph-template enumeration.
         // P-66.5.1.1.3: a nitrile carbon outside a ring parent is cited by
         // the `carbonitrile` suffix.
         if let Some(name) = generated_cycloalkane_carbonitrile_name(graph)? {
@@ -764,6 +739,21 @@ pub(crate) fn parse_p66_5(name: &str, kind: NameKind) -> Result<P665ParseResult,
             message: format!("{name} is explicitly displaced by P-66.5"),
         });
     }
+    // P-66.5.1.1.1/P-31.1: interpret the shared typed suffix AST first.
+    // Preferred-form qualification follows graph construction, never enumerates
+    // possible molecules. General legal spellings keep their actual graph.
+    if matches!(kind,NameKind::Preferred|NameKind::Systematic) {
+        if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
+            if matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Nitrile|super::organic_parser::OrganicPrincipalAst::Dinitrile) {
+                let analysis=super::organic_parser::analyze_parsed_organic_name(name,parsed);
+                if analysis.parsed.ast.unqualified_syntax || (kind==NameKind::Preferred && analysis.input_is_preferred!=Some(true)) {
+                    return Err(unsupported("supplied nitrile form lacks the requested source qualification"));
+                }
+                let named=analysis.preferred?;
+                return Ok(P665ParseResult {graph:analysis.parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+            }
+        }
+    }
     if kind == NameKind::Preferred {
         if let Some(graph) = parse_generated_cyano_alkanoic_acid_name(name)? {
             let named = name_with_kind(&graph, kind)?;
@@ -803,28 +793,6 @@ pub(crate) fn parse_p66_5(name: &str, kind: NameKind) -> Result<P665ParseResult,
         }
         if let Some(graph) = parse_generated_cyanomethyl_alkanedinitrile_name(name)? {
             let named = name_with_kind(&graph, kind)?;
-            return Ok(P665ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
-        if let Some(carbons) = parse_linear_mononitrile_name(name) {
-            let graph = linear_mononitrile_graph(carbons)?;
-            let canonical_name = linear_mononitrile_name(carbons);
-            let named = generated_nitrile_result(&canonical_name, false);
-            return Ok(P665ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
-        if let Some(carbons) = parse_linear_dinitrile_name(name) {
-            let graph = linear_dinitrile_graph(carbons)?;
-            let canonical_name = linear_dinitrile_name(carbons);
-            let named = generated_nitrile_result(&canonical_name, true);
             return Ok(P665ParseResult {
                 graph,
                 canonical_name: named.name,
@@ -1831,76 +1799,6 @@ fn parse_generated_unbranched_polycarbonitrile_name(
         }
     }
     Ok(None)
-}
-
-fn parse_linear_mononitrile_name(name: &str) -> Option<usize> {
-    match name {
-        "formonitrile" => Some(1),
-        "acetonitrile" => Some(2),
-        _ => {
-            let root = name.strip_suffix("anenitrile")?;
-            ALKANE_ROOTS
-                .iter()
-                .position(|candidate| *candidate == root)
-                .filter(|count| *count >= 3)
-        }
-    }
-}
-
-fn linear_dinitrile_name(carbons: usize) -> String {
-    match carbons {
-        2 => "oxalonitrile".into(),
-        count => format!("{}anedinitrile", ALKANE_ROOTS[count]),
-    }
-}
-
-fn parse_linear_dinitrile_name(name: &str) -> Option<usize> {
-    if name == "oxalonitrile" {
-        return Some(2);
-    }
-    let root = name.strip_suffix("anedinitrile")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count >= 3)
-}
-
-fn linear_mononitrile_graph(carbons: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    crate::smiles::parse_smiles(&format!("{}#N", "C".repeat(carbons))).map_err(invalid)
-}
-
-fn linear_dinitrile_graph(carbons: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    crate::smiles::parse_smiles(&format!("N#C{}C#N", "C".repeat(carbons - 2))).map_err(invalid)
-}
-
-fn generated_nitrile_result(name: &str, dinitrile: bool) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: if dinitrile {
-                "en.iupac2013.p66.5.1.1.1.linear-dinitrile.generated"
-            } else {
-                "en.iupac2013.p66.5.1.1.1.linear-mononitrile.generated"
-            }
-            .into(),
-            source_section: if matches!(name, "formonitrile" | "acetonitrile" | "oxalonitrile") {
-                "P-66.5.1.1.1/P-66.5.1.2.1"
-            } else {
-                "P-66.5.1.1.1"
-            }
-            .into(),
-            summary: if dinitrile {
-                "included both terminal nitrile carbons in the unbranched parent and selected dinitrile, retaining oxalonitrile for the C2 member"
-            } else {
-                "included the terminal nitrile carbon in the unbranched parent and selected the nitrile suffix, retaining formonitrile or acetonitrile where prescribed"
-            }
-            .into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn external_carbonitrile_name_from_aldehyde(name: &str) -> Option<String> {

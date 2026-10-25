@@ -87,6 +87,275 @@ fn actual_unsaturated_child_and_nitrile_compose_in_both_public_directions() {
         "[(prop-2-en-1-yl)sulfanyl]acetonitrile",
     );
 }
+
+#[test]
+fn unsaturated_nitrile_parent_keeps_the_suffix_numbering_and_hydroxy_role() {
+    use BondKind::*;
+    // N#C-CH=CH-CH(OH)-CH3. The hydrocarbon alone would number differently.
+    let target = graph(
+        &[(7, 0), (6, 0), (6, 1), (6, 1), (6, 1), (6, 3), (8, 1)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Single),
+            (4, 5, Single),
+            (4, 6, Single),
+        ],
+    );
+    check(&target, "4-hydroxypent-2-enenitrile");
+    let plan = english::plan::plan_organic_graph(&target).unwrap().unwrap();
+    let mapped = plan.structure.unwrap();
+    assert!(
+        mapped
+            .groups()
+            .iter()
+            .any(|g| g.role == english::plan::GroupRole::PrincipalNitrile)
+    );
+    assert!(
+        mapped
+            .groups()
+            .iter()
+            .any(|g| g.role == english::plan::GroupRole::HydroxyPrefix)
+    );
+}
+
+#[test]
+fn mixed_and_repeated_parent_multiple_bonds_are_not_saturated_or_reversed() {
+    use BondKind::*;
+    // N#C-CH2-CH=CH-C#C-Cl: suffix1 wins over the isolated enyne numbering.
+    let mixed = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 2),
+            (6, 1),
+            (6, 1),
+            (6, 0),
+            (6, 0),
+            (17, 0),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Double),
+            (4, 5, Single),
+            (5, 6, Triple),
+            (6, 7, Single),
+        ],
+    );
+    check(&mixed, "6-chlorohex-3-en-5-ynenitrile");
+    let cumulene = graph(
+        &[(7, 0), (6, 0), (6, 1), (6, 0), (6, 2)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Double),
+        ],
+    );
+    check(&cumulene, "buta-2,3-dienenitrile");
+}
+
+#[test]
+fn unsaturated_parent_and_unsaturated_chalcogen_child_use_one_plan() {
+    use BondKind::*;
+    let target = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 1),
+            (6, 1),
+            (6, 2),
+            (16, 0),
+            (6, 2),
+            (6, 1),
+            (6, 2),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Single),
+            (7, 8, Double),
+        ],
+    );
+    check(&target, "4-[(prop-2-en-1-yl)sulfanyl]but-2-enenitrile");
+}
+
+#[test]
+fn dinitrile_suffix_sites_precede_multiple_bonds_and_then_prefix_locants() {
+    use BondKind::*;
+    let target = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 1),
+            (6, 1),
+            (6, 2),
+            (6, 1),
+            (6, 0),
+            (7, 0),
+            (17, 0),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Triple),
+            (5, 8, Single),
+        ],
+    );
+    check(&target, "5-chlorohex-2-enedinitrile");
+    let small = graph(
+        &[(7, 0), (6, 0), (6, 1), (6, 0), (7, 0), (8, 1)],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Single),
+            (3, 4, Triple),
+            (2, 5, Single),
+        ],
+    );
+    check(&small, "hydroxypropanedinitrile");
+    let oxalo = graph(
+        &[(7, 0), (6, 0), (6, 0), (7, 0)],
+        &[(0, 1, Triple), (1, 2, Single), (2, 3, Triple)],
+    );
+    check(&oxalo, "oxalonitrile");
+    // Both directions give suffix1,8 and multiple-bond set2,6. The double
+    // bond then receives2 (P-14.4e), before detachable chloro is considered.
+    let tied = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 1),
+            (6, 1),
+            (6, 1),
+            (6, 2),
+            (6, 0),
+            (6, 0),
+            (6, 0),
+            (7, 0),
+            (17, 0),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Triple),
+            (7, 8, Single),
+            (8, 9, Triple),
+            (4, 10, Single),
+        ],
+    );
+    check(&tied, "4-chlorooct-2-en-6-ynedinitrile");
+}
+
+#[test]
+fn impossible_parent_multiple_bonds_are_rejected_without_generator_agreement() {
+    for name in [
+        "pent-0-enenitrile",
+        "pent-5-enenitrile",
+        "penta-2,2-dienenitrile",
+        "pent-2-en-2-ynenitrile",
+        "pent-1-enenitrile",
+    ] {
+        assert!(
+            english::organic_parser::parse_organic_name(name).is_err(),
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn dinitrile_numbering_survives_arbitrary_storage_and_identifier_permutations() {
+    use BondKind::*;
+    let original = graph(
+        &[
+            (7, 0),
+            (6, 0),
+            (6, 1),
+            (6, 1),
+            (6, 2),
+            (6, 1),
+            (6, 0),
+            (7, 0),
+            (17, 0),
+        ],
+        &[
+            (0, 1, Triple),
+            (1, 2, Single),
+            (2, 3, Double),
+            (3, 4, Single),
+            (4, 5, Single),
+            (5, 6, Single),
+            (6, 7, Triple),
+            (5, 8, Single),
+        ],
+    );
+    let opts = NamingOptions {
+        language: NamingLanguage::English,
+        kind: NameKind::Preferred,
+    };
+    let baseline = structure_to_name(&original, &opts).unwrap();
+    for seed in 1..=24u64 {
+        let mut g = original.clone();
+        let mut state = seed;
+        for i in (1..g.atoms.len()).rev() {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+            g.atoms.swap(i, (state as usize) % (i + 1));
+        }
+        let map = g
+            .atoms
+            .iter()
+            .enumerate()
+            .map(|(i, a)| (a.id.clone(), format!("random{seed}_{i}")))
+            .collect::<std::collections::HashMap<_, _>>();
+        for a in &mut g.atoms {
+            a.id = map[&a.id].clone();
+        }
+        for (i, b) in g.bonds.iter_mut().enumerate() {
+            b.id = format!("edge{seed}_{i}");
+            for a in &mut b.atoms {
+                *a = map[a].clone();
+            }
+            b.atoms.reverse();
+        }
+        g.bonds.rotate_left(seed as usize % original.bonds.len());
+        for c in &mut g.components {
+            for a in &mut c.atoms {
+                *a = map[a].clone();
+            }
+            c.atoms.reverse();
+        }
+        assert!(g.is_isomorphic_to(&original).unwrap());
+        let named = structure_to_name(&g, &opts).unwrap();
+        assert_eq!(named.name, "5-chlorohex-2-enedinitrile");
+        assert_eq!(
+            named
+                .decisions
+                .iter()
+                .map(|d| &d.source_section)
+                .collect::<Vec<_>>(),
+            baseline
+                .decisions
+                .iter()
+                .map(|d| &d.source_section)
+                .collect::<Vec<_>>()
+        );
+    }
+}
 #[test]
 fn actual_chalcogen_element_is_part_of_the_structured_child() {
     use BondKind::*;

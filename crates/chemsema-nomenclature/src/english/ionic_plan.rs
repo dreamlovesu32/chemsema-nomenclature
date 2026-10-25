@@ -1449,6 +1449,7 @@ fn parse_ionic_anion_word(word: &str) -> Result<Option<ParsedAnionWord>, NamingF
         let ast = super::organic_parser::OrganicNameAst {
             family: super::plan::ParentFamily::SaturatedCarbonChain,
             carbons: total - 1,
+            parent_multiple_bonds: vec![],
             principal: super::organic_parser::OrganicPrincipalAst::Acid,
             prefixes: vec![super::organic_parser::OrganicPrefixAst::Carboxy { locant: total - 1 }],
             general_form: false,
