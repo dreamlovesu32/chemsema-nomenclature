@@ -410,7 +410,7 @@ impl MappedNamePlan {
             FreeValenceOrderV1::Triple => "ylidyne",
         };
         // P-32.1.1: reuse the existing source-backed unsaturated carbon stem.
-        let unit = if !parent_multiple_bonds.is_empty() {
+        let mut unit = if !parent_multiple_bonds.is_empty() {
             let doubles=parent_multiple_bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
             let triples=parent_multiple_bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
             super::alkane::render_unsaturated_substituent_stem(atoms.len(),&doubles,&triples,locant,ending).ok_or_else(||unsupported("unsaturated child stem outside vocabulary"))?
@@ -452,6 +452,11 @@ impl MappedNamePlan {
             4usize.checked_sub(chain_bonds + external).is_some_and(|capacity|
                 branches.iter().filter(|b| &b.parent_atom == id).count() == capacity)
         });
+        // P-14.3.3/.4.4, PDF70:2-chloroethen-1-yl; only
+        // complete uniform substitution can omit all these child locants.
+        if atoms.len()==2 && !parent_multiple_bonds.is_empty() && !uniform && order==FreeValenceOrderV1::Single {
+            unit=format!("eth{}-{locant}-yl",if parent_multiple_bonds[0].1==BondKind::Double {"en"}else{"yn"});
+        }
         let text = if atoms.len() == 1 || uniform {
             groups
                 .iter()
@@ -626,7 +631,7 @@ impl MappedNamePlan {
 
     // P-31.1.1: retain the actual numbered parent-edge kind. A child multiple
     // bond or the terminal CN bond is not a parent hydride ene/yne ending.
-    fn parent_multiple_bonds(&self) -> Vec<(usize,BondKind)> {
+    pub(crate) fn parent_multiple_bonds(&self) -> Vec<(usize,BondKind)> {
         // P-31.1/P-22.1.2: alternating bonds in a retained benzene
         // representation are not independently numbered ene/yne endings.
         if self.family!=ParentFamily::UnsaturatedCarbonChain {return Vec::new();}
@@ -870,7 +875,7 @@ impl MappedNamePlan {
                 )],
                 warnings: vec![],
             },
-            ParentFamily::SaturatedCarbonChain | ParentFamily::BenzeneParent
+            ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain | ParentFamily::BenzeneParent
                 if principal_role == Some(GroupRole::PrincipalAmine) =>
             {
                 // P-62.2.1.2: use the suffix on the selected carbon parent.
@@ -902,6 +907,18 @@ impl MappedNamePlan {
                         let term=super::fundamentals::basic_numerical_term(sites.len())
                             .map_err(|_|unsupported("polyamine suffix multiplicity"))?;
                         format!("{parent}-{locants}-{}amine",term.trim_end_matches('a'))
+                    }
+                } else if self.family==ParentFamily::UnsaturatedCarbonChain {
+                    // P-31/P-62.2.1.2/P-14.3.4.2(b),.4: dinuclear
+                    // unsubstituted parent has one suffix position; locanted
+                    // modifiers retain the suffix locant during realization.
+                    let bonds=self.parent_multiple_bonds();
+                    if n==2 {format!("eth{}amine",if bonds[0].1==BondKind::Double {"en"}else{"yn"})}
+                    else {
+                        let doubles=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
+                        let triples=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
+                        let parent=super::advanced::unsaturation_ending(ALKANE_ROOTS[n],&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?;
+                        format!("{}-{locant}-amine",parent.strip_suffix('e').unwrap())
                     }
                 } else if n <= 2 {
                     format!("{}anamine", ALKANE_ROOTS[n])
@@ -1113,6 +1130,12 @@ impl MappedNamePlan {
                     "ethan-{}-amine",
                     self.locant(&principal.unwrap().parent_atom)
                 );
+            }
+            // P-14.3.3/.4.4, PDF70: ethen/ethyn needs its suffix1
+            // when a locanted carbon modifier makes that parent unit ambiguous.
+            if self.family==ParentFamily::UnsaturatedCarbonChain && self.numbering.len()==2
+                && principal_role==Some(GroupRole::PrincipalAmine) && !groups.is_empty() && !omit {
+                result.name=format!("eth{}-1-amine",if self.parent_multiple_bonds()[0].1==BondKind::Double {"en"}else{"yn"});
             }
             let prefix = if !n_substituents.is_empty() {
                 let mut units = Self::n_prefix_units(n_substituents)?;
@@ -1927,7 +1950,7 @@ fn plan_organic_graph_for_ionic_sites(
     // P-66.1.1.1/P-66.5/P-31: admit multiple parent bonds for the reviewed
     // amide/nitrile joins; keep acid/ionic/ester projection eligibility.
     let chain_path=chain(graph,&carbons).or_else(|| {
-        (matches!(principal_class,Some("nitriles"|"amides"))).then(||carbon_chain(graph,&carbons,true)).flatten()
+        (matches!(principal_class,Some("nitriles"|"amides")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
     });
     let (family, path) = if let Some(path) = chain_path {
         // P-65.1.2.1: incorporated acid carbons are actual endpoints.

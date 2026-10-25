@@ -11,6 +11,7 @@ pub struct MappedAminePlan {
     precursor: MappedNamePlan,
     nitrogen: String,
     n_substituents: Vec<SubstituentAttachment>,
+    selection_steps: Vec<crate::rules::DecisionStep>,
 }
 impl MappedAminePlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -24,6 +25,9 @@ impl MappedAminePlan {
     }
     pub fn nitrogen_children(&self) -> &[SubstituentAttachment] {
         &self.n_substituents
+    }
+    pub fn selection_steps(&self) -> &[crate::rules::DecisionStep] {
+        &self.selection_steps
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
         // P-62.2.2/P-73.1.2.1: the actual represented site selects suffix operation.
@@ -45,10 +49,25 @@ impl MappedAminePlan {
         if !self.n_substituents.is_empty() {
             result.decisions.push(super::plan::decision("P-62.2.2","selected the actual senior N-bound carbon parent and retained every other residue as a mapped N child; identical unsubstituted residue ties are symmetry only"));
         }
+        result
+            .decisions
+            .extend(selection_decisions(&self.selection_steps));
         Ok(result)
     }
-    pub(crate) fn into_parts(self) -> (MappedNamePlan, String, Vec<SubstituentAttachment>) {
-        (self.precursor, self.nitrogen, self.n_substituents)
+    pub(crate) fn into_parts(
+        self,
+    ) -> (
+        MappedNamePlan,
+        String,
+        Vec<SubstituentAttachment>,
+        Vec<crate::rules::DecisionStep>,
+    ) {
+        (
+            self.precursor,
+            self.nitrogen,
+            self.n_substituents,
+            self.selection_steps,
+        )
     }
 }
 pub fn plan_neutral_amine_graph(
@@ -115,12 +134,15 @@ pub(crate) fn plan_amine_site(
         return Ok(None);
     }
     let mut n_substituents = Vec::new();
+    let mut selection_steps = Vec::new();
     if bonds.len() > 1 {
-        let Some((parent, children)) = select_amine_residues(&reference, &nitrogen.id)? else {
+        let Some((parent, children, steps)) = select_amine_residues(&reference, &nitrogen.id)?
+        else {
             return Ok(None);
         };
         reference = parent;
         n_substituents = children;
+        selection_steps = steps;
     }
     let site = reference
         .atoms
@@ -142,6 +164,7 @@ pub(crate) fn plan_amine_site(
         precursor,
         nitrogen: nitrogen.id.clone(),
         n_substituents,
+        selection_steps,
     };
     selected.render()?;
     Ok(Some(selected))
@@ -151,7 +174,14 @@ pub(crate) fn plan_amine_site(
 fn select_amine_residues(
     g: &ChemicalGraphV1,
     nitrogen: &str,
-) -> Result<Option<(ChemicalGraphV1, Vec<SubstituentAttachment>)>, NamingFailure> {
+) -> Result<
+    Option<(
+        ChemicalGraphV1,
+        Vec<SubstituentAttachment>,
+        Vec<crate::rules::DecisionStep>,
+    )>,
+    NamingFailure,
+> {
     use super::plan::ParentFamily;
     use std::collections::BTreeSet;
     let starts = g
@@ -213,23 +243,76 @@ fn select_amine_residues(
         ));
     }
     let plans = plans.into_iter().map(Option::unwrap).collect::<Vec<_>>();
-    let rings = plans
+    // P-62.2.2.2/P-44: the existing common comparison program
+    // preserves all equal survivors and records actual criterion effects.
+    let entries = plans
         .iter()
         .enumerate()
-        .filter(|(_, p)| p.parent_family() == ParentFamily::AnilineParent)
-        .map(|(i, _)| i)
+        .map(|(index, plan)| AmineParentCandidate { index, plan })
         .collect::<Vec<_>>();
-    let candidates = if rings.is_empty() {
-        let longest = plans.iter().map(|p| p.numbering().len()).max().unwrap();
-        plans
-            .iter()
-            .enumerate()
-            .filter(|(_, p)| p.numbering().len() == longest)
-            .map(|(i, _)| i)
-            .collect::<Vec<_>>()
-    } else {
-        rings
-    };
+    use crate::rules::DecisionCriterion as Criterion;
+    let criteria = [
+        Criterion {
+            rule_id: "en.iupac2013.p-62.2.2",
+            compare: |a: &AmineParentCandidate<'_>, b: &AmineParentCandidate<'_>| {
+                amine_parent_profile(a.plan)
+                    .0
+                    .cmp(&amine_parent_profile(b.plan).0)
+            },
+        },
+        Criterion {
+            rule_id: "en.iupac2013.p44.3.2",
+            compare: |a, b| {
+                amine_parent_profile(a.plan)
+                    .1
+                    .cmp(&amine_parent_profile(b.plan).1)
+            },
+        },
+        Criterion {
+            rule_id: "en.iupac2013.p44.4.1.1",
+            compare: |a, b| {
+                amine_parent_profile(a.plan)
+                    .2
+                    .cmp(&amine_parent_profile(b.plan).2)
+            },
+        },
+        Criterion {
+            rule_id: "en.iupac2013.p44.4.1.2",
+            compare: |a, b| {
+                amine_parent_profile(a.plan)
+                    .3
+                    .cmp(&amine_parent_profile(b.plan).3)
+            },
+        },
+        Criterion {
+            rule_id: "en.iupac2013.p-44.4.1.8",
+            compare: |a, b| {
+                amine_parent_profile(a.plan)
+                    .4
+                    .cmp(&amine_parent_profile(b.plan).4)
+            },
+        },
+        Criterion {
+            rule_id: "en.iupac2013.p-44.4.1.10",
+            compare: |a, b| {
+                amine_parent_profile(a.plan)
+                    .5
+                    .cmp(&amine_parent_profile(b.plan).5)
+            },
+        },
+        Criterion {
+            rule_id: "en.iupac2013.p14.4",
+            compare: |a, b| {
+                amine_parent_profile(a.plan)
+                    .6
+                    .cmp(&amine_parent_profile(b.plan).6)
+            },
+        },
+    ];
+    let selected = crate::rules::run_decision_program(&entries, &criteria)
+        .map_err(|message| NamingFailure::Internal { message })?;
+    let candidates = selected.winners.iter().map(|c| c.index).collect::<Vec<_>>();
+    let steps = selected.steps;
     let chosen = candidates[0];
     for &other in &candidates[1..] {
         let equivalent = if plans[chosen].parent_family() == ParentFamily::AnilineParent {
@@ -267,7 +350,7 @@ fn select_amine_residues(
         } else {
             SubstituentStructure::Hydrocarbyl {
                 atoms: atoms.clone(),
-                parent_multiple_bonds: vec![],
+                parent_multiple_bonds: p.parent_multiple_bonds(),
                 order: FreeValenceOrderV1::Single,
                 branches: p.substituents().to_vec(),
             }
@@ -280,7 +363,7 @@ fn select_amine_residues(
             structure,
         });
     }
-    Ok(Some((residues.remove(chosen), children)))
+    Ok(Some((residues.remove(chosen), children, steps)))
 }
 
 // P-29.3.2.1/P-62.2.2/.3: the same endpoint-chain/ring residue
@@ -294,8 +377,10 @@ fn classified_n_residue(
         .and_then(|p| p.structure)
         .filter(|p| {
             p.parent_family() == ParentFamily::AnilineParent
-                || (p.parent_family() == ParentFamily::SaturatedCarbonChain
-                    && p.groups().len() == 1
+                || (matches!(
+                    p.parent_family(),
+                    ParentFamily::SaturatedCarbonChain | ParentFamily::UnsaturatedCarbonChain
+                ) && p.groups().len() == 1
                     && p.groups()[0].role == GroupRole::PrincipalAmine
                     && p.substituents()
                         .iter()
@@ -356,8 +441,9 @@ pub(crate) fn subordinate_amino_children(
         }
         // P-29/P-62.2.3: classify an actual rooted child before any
         // closed-molecule principal group could displace its attachment.
-        if let Some(child)=super::rooted_residue::carbon_child(g,nitrogen,&start,&atoms,0)? {
-            children.push(child);continue;
+        if let Some(child) = super::rooted_residue::carbon_child(g, nitrogen, &start, &atoms, 0)? {
+            children.push(child);
+            continue;
         }
         atoms.insert(nitrogen.into());
         let mut reference = g.clone();
@@ -394,7 +480,7 @@ pub(crate) fn subordinate_amino_children(
         } else {
             SubstituentStructure::Hydrocarbyl {
                 atoms: atoms.clone(),
-                parent_multiple_bonds: vec![],
+                parent_multiple_bonds: plan.parent_multiple_bonds(),
                 order: FreeValenceOrderV1::Single,
                 branches: plan.substituents().to_vec(),
             }
@@ -548,4 +634,57 @@ pub(crate) fn append_n_children(
         }
     }
     Ok(())
+}
+
+struct AmineParentCandidate<'a> {
+    index: usize,
+    plan: &'a MappedNamePlan,
+}
+// P-62.2.2.2/P-44.3.2/P-44.4.1(a,b,h,j)/P-14.4(e):
+// c-g/k-l are equal by this carbon-only standard-valence, no-isotope/stereo
+// domain. Unknown subsequent distinctions remain unresolved, not lexical.
+fn amine_parent_profile(
+    p: &MappedNamePlan,
+) -> (
+    u8,
+    std::cmp::Reverse<usize>,
+    std::cmp::Reverse<usize>,
+    std::cmp::Reverse<usize>,
+    usize,
+    Vec<usize>,
+    Vec<usize>,
+) {
+    let bonds = p.parent_multiple_bonds();
+    let mut all = bonds.iter().map(|(l, _)| *l).collect::<Vec<_>>();
+    all.sort_unstable();
+    let mut doubles = bonds
+        .iter()
+        .filter_map(|(l, k)| (*k == BondKind::Double).then_some(*l))
+        .collect::<Vec<_>>();
+    doubles.sort_unstable();
+    let suffix = p
+        .numbering()
+        .iter()
+        .position(|n| n.atom == p.groups()[0].parent_atom)
+        .unwrap()
+        + 1;
+    (
+        u8::from(p.parent_family() != super::plan::ParentFamily::AnilineParent),
+        std::cmp::Reverse(p.numbering().len()),
+        std::cmp::Reverse(bonds.len()),
+        std::cmp::Reverse(doubles.len()),
+        suffix,
+        all,
+        doubles,
+    )
+}
+// Source decisions are derived from the actual shared program survivors,
+// including ionic consumers of the same precursor, rather than invented wins.
+pub(super) fn selection_decisions(
+    steps: &[crate::rules::DecisionStep],
+) -> Vec<crate::RuleDecision> {
+    steps.iter().map(|step| {
+  let record=crate::rules::rule_record(step.rule_id).expect("comparison program validated its rule IDs");
+  crate::RuleDecision {rule_id:step.rule_id.into(),source_section:if step.rule_id=="en.iupac2013.p-62.2.2" {"P-62.2.2.2".into()}else{record.source_section.into()},summary:format!("compared actual N-bound parent candidates by this applicable criterion: {} survivors before, {} after",step.survivors_before,step.survivors_after)}
+ }).collect()
 }

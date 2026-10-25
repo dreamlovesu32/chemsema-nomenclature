@@ -57,6 +57,10 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p31.1.3", "P-31.1.3", RuleDirection::Both),
     verified_rule("en.iupac2013.p31.1.4.1", "P-31.1.4", RuleDirection::Both),
     verified_rule("en.iupac2013.p32.1.1", "P-32.1.1", RuleDirection::Both),
+    // Actual bounded mapped-child operations; these do not certify whole sections.
+    partial_rule("en.iupac2013.p32.1.1.mapped-child","P-32.1.1",RuleDirection::Both),
+    partial_rule("en.iupac2013.p66.1.1.3.mapped-n-children","P-66.1.1.3.1.1",RuleDirection::Both),
+    partial_rule("en.iupac2013.p66.1.1.3.linear-n-alkyl-amide.mapped","P-66.1.1.3.1.1",RuleDirection::Both),
     verified_rule("en.iupac2013.p41", "P-41", RuleDirection::Both),
     verified_rule("en.iupac2013.p44.1.2", "P-44.1.2", RuleDirection::Both),
     rule(

@@ -188,7 +188,7 @@ pub fn parse_p62_amine(name: &str) -> Result<P62AmineParseResult, NamingFailure>
     // P-62.2.1.1.1: reuse the direct retained-parent AST, not the
     // retired whole 4-chloroaniline graph row. This helper requests PIN form.
     if let Some(analysis)=super::organic_parser::analyze_organic_name(name)? {
-        if analysis.parsed.ast.family==super::plan::ParentFamily::AnilineParent || !analysis.parsed.ast.nitrogen_children.is_empty() || matches!(analysis.parsed.ast.principal, super::organic_parser::OrganicPrincipalAst::Polyamine { .. })
+        if analysis.parsed.ast.family==super::plan::ParentFamily::AnilineParent || !analysis.parsed.ast.nitrogen_children.is_empty() || matches!(analysis.parsed.ast.principal, super::organic_parser::OrganicPrincipalAst::Amine {..}|super::organic_parser::OrganicPrincipalAst::Polyamine { .. })
             // P-62.2.3: subordinate typed N residues use the same direct
             // parser/selected plan after retirement of their whole-name rows.
             || analysis.parsed.ast.prefixes.iter().any(|p| matches!(p, super::organic_parser::OrganicPrefixAst::SubstitutedAmino { .. })) {
@@ -1468,8 +1468,6 @@ const RETIRED_P62_2_2_REPRESENTATIVES: &[&str] = &[
     "N-phenylpyridin-3-amine",
     "4-methyl-N,N-dipropylpent-4-en-2-yn-1-amine",
     "N,N-dimethyl-4-(4-methylcyclohex-3-en-1-yl)but-3-en-2-amine",
-    "N,N-dimethylpent-1-yn-3-amine",
-    "N-ethenylbutan-1-amine",
     "N-(2,2-dimethylpropyl)-2-methyl-N-(2-methylprop-2-en-1-yl)prop-2-en-1-amine",
     "N-cyclohexylaniline",
     "N-(furan-2-yl)-1H-pyrrol-2-amine",

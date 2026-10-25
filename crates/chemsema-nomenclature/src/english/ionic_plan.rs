@@ -27,6 +27,7 @@ enum IonicPrincipal {
     AmineCation {
         nitrogen: String,
         n_substituents: Vec<super::plan::SubstituentAttachment>,
+        selection_steps:Vec<crate::rules::DecisionStep>,
     },
 }
 // P-77.1.1: atomic counterion vocabulary, independent of any organic molecule.
@@ -135,11 +136,13 @@ impl OrganicIonicComponentPlan {
         if let IonicPrincipal::AmineCation {
             nitrogen,
             n_substituents,
+            selection_steps,
         } = &self.principal
         {
             let mut result = self
                 .precursor
                 .render_aminium_with_substituents(nitrogen, n_substituents)?;
+            result.decisions.extend(super::amine_plan::selection_decisions(selection_steps));
             if !n_substituents.is_empty() {
                 result.decisions.push(trace("P-62.2.2.2", "selected the actual neutral amine parent by ring/chain rules; complete mapped N-child units join carbon prefixes before final realization"));
                 result.decisions.push(trace(
@@ -1077,12 +1080,13 @@ fn plan_single_aminium_component(
     let Some(plan) = super::amine_plan::plan_amine_site(graph, 1)? else {
         return Ok(None);
     };
-    let (precursor, nitrogen, n_substituents) = plan.into_parts();
+    let (precursor, nitrogen, n_substituents,selection_steps) = plan.into_parts();
     Ok(Some(OrganicIonicComponentPlan {
         precursor,
         principal: IonicPrincipal::AmineCation {
             nitrogen,
             n_substituents,
+            selection_steps,
         },
     }))
 }

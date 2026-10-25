@@ -334,7 +334,11 @@ fn parse_organic_ast_with_suffix_sites(
         let written=body.strip_suffix("dinitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Dinitrile))
             .or_else(||body.strip_suffix("nitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Nitrile)))
             .or_else(||body.strip_suffix("diamide").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Amide {count:2})))
-            .or_else(||body.strip_suffix("amide").map(|stem|(format!("{stem}e"),OrganicPrincipalAst::Amide {count:1})));
+            .or_else(||body.strip_suffix("amide").map(|stem|(format!("{stem}e"),OrganicPrincipalAst::Amide {count:1})))
+            // P-62.2.1.2/P-31: retain the supplied amino suffix site.
+            .or_else(||body.strip_suffix("-amine").and_then(|stem|stem.rsplit_once('-')).and_then(|(stem,number)|number.parse::<usize>().ok().map(|locant|(format!("{stem}e"),OrganicPrincipalAst::Amine {locant}))))
+            .or_else(||body.strip_suffix("ethenamine").map(|prefix|(format!("{prefix}ethene"),OrganicPrincipalAst::Amine {locant:1})))
+            .or_else(||body.strip_suffix("ethynamine").map(|prefix|(format!("{prefix}ethyne"),OrganicPrincipalAst::Amine {locant:1})));
         if let Some((stem,principal))=written {
             for (offset,_) in stem.char_indices() {
                 let Ok(ast)=super::parser::parse_hydrocarbon_ast(&stem[offset..]) else {continue;};
@@ -1126,7 +1130,7 @@ fn interpret_organic_ast_with_group(
         }
     }
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..})
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..})
             // P-32.1.1: a rooted carbon hydride AST has an actual free
             // valence operation; it is not a closed unsaturated molecule route.
             && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
@@ -2274,7 +2278,9 @@ fn parse_unsaturated_carbon_residue(unit:&str)->Result<Option<ParsedCarbonResidu
             for locant in list {if locant.higher.is_some() {return Ok(None);}bonds.push((locant.lower,kind));}
         }
         bonds.sort_by_key(|(l,_)|*l);
-        return parsed_carbon_residue(carbons,root,order,&bonds,&written[..offset],false,true);
+        let implicit_c2=carbons==2 && (unit.ends_with("ethenyl")||unit.ends_with("ethynyl"));
+        let qualified=!(implicit_c2 && written[..offset].chars().any(|c|c.is_ascii_digit()));
+        return parsed_carbon_residue(carbons,root,order,&bonds,&written[..offset],false,qualified);
     }
     Ok(None)
 }
