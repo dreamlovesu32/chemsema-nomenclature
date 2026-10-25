@@ -40,11 +40,9 @@ const SOURCE_NAMES: &[SourceName] = &[
         smiles: "NCC(C)=NNC(=O)N",
         summary: "selected hydrazine-1-carboxamide as parent and expressed the imine-derived aminoalkylidene group at N-2",
     },
-    SourceName {
-        name: "4-[(2-hydroxyethyl)amino]-N4-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",
-        smiles: "OCCNCCCC(=O)NCCNCCO",
-        summary: "kept butanamide as the senior suffix and used N4 plus chain locants for the two hydroxyethylamino branches",
-    },
+    // P-66.1.7/P-66.1.1.3.1.1, PDF658/640: the fourth source example
+    // uses plain N on its single amide. Retire the wrong N4 answer row;
+    // functionalized N-child composition must supply the actual name.
     SourceName {
         name: "2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide",
         smiles: "NCC(=O)N(C)CC(CO)O",

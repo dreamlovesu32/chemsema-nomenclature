@@ -17,7 +17,7 @@ Unspecified 对这类同词异角色返回 Ambiguous。原无语境入口暂用 
 
 2026-10-24 开发检查点（仍为部分实现）：新验收为3/60步、15/500点（3%），不是命名正确率。实际 nitrile/cyano 角色与带原子映射的 O/S/Se/Te 碳子结构已接入共享有机计划，覆盖已验证的腈、酸、醇组合及独立逆向构图。一般母体不再替未取最低自由价位次或未选足够长母链的子前缀授予一般名资格；合法一般形式及结构解析仍保留。退役单腈枚举和对应答案行；删除少一碳的酸答案及丢失D/L构型的糖腈映射。当前87项针对性集成及全工作区全目标编译通过，并非全测试通过。此前冻结构建的200条观察仍为130不支持、63超时、4误报输入非法、3名称候选；超时受并行测试负载影响，不能作为当前成功率。200条入口图中171普通图一致，29立体信息未独立核验。完整环状/递归子结构、母体不饱和、立体/同位素和跨方法选择仍开放；既有P-67广测超时及一般名称请求断言失败保留。数据库、原始参考响应及规范PDF仅本地保留，不纳入公开快照。
 
-2026-10-25 开发检查点（部分实现）：共享有机计划新增真实不饱和单/二腈母链，后缀位次、多重键集合、双键、前缀依次比较；真实CN端点及各前缀原子保留，直接AST独立构图。退役直链二腈枚举及三条整分子首选答案行。93项相关集成检查通过，包含任意存储/ID重排及Kekulé苯甲酸回归；不等于全测试或整步完成。新验收仍3/60、15/500（3%）。额度仅由独立监控代理每30分钟检查周窗口，到5%提醒收尾，其他代理不查询。
+2026-10-25 开发检查点（部分实现）：共享有机计划新增真实不饱和单/二腈母链，后缀位次、多重键集合、双键、前缀依次比较；真实CN端点及各前缀原子保留，直接AST独立构图。退役直链二腈枚举及三条整分子首选答案行。93项相关集成检查通过，包含任意存储/ID重排及Kekulé苯甲酸回归；不等于全测试或整步完成。新验收仍3/60、15/500（3%）。额度仅由独立监控代理每30分钟检查周窗口，到60%提醒收尾，其他代理不查询。
 
 2026-10-25 从属羰基组合（部分实现）：真实C=O作为映射oxo节点与腈、酸、酯及既有羟基/卤素等组合，支持已验证的不饱和醛腈、酮二腈和羟基酮腈；α-羰基仍由酰基氰化物类别选择，oxo-nitrile一般名与该PIN分开。旧独立OH/NH2/oxo单基团腈分支及5-oxohexanenitrile整例行退役，仅imino旧分支保留。97项相关集成及2项源码测试通过；完整步骤、立体/同位素、全母体和跨类别选择仍未验收。
 
@@ -125,3 +125,5 @@ implemented, or roundtrip verified.
 不会把实际 PIN 强行重标为非首选。新分析默认严格的 Unspecified 角色；同词的
 自由基/取代基需显式设置 Molecular/Substituent。旧 API 仍为 Legacy 角色兼容入口。
 未迁移分支的输入性质在新分析中明确未知，完整错误合同和所有解析器迁移尚未完成。
+
+2026-10-25 primary-amide checkpoint: actual NH2 carboxamide facts and direct AST now compose with mapped cyano/hydroxy/halo/oxo and eligible unsaturated/aromatic parents. Current41 targeted checks and all-target compilation pass. Independent source review exposed and retired a wrong stored N4 PIN; the corrected functionalized-N source-positive test remains failing. Historical120-check green results precede that correction. Full amide scope and EN-PLAN-1 remain incomplete.

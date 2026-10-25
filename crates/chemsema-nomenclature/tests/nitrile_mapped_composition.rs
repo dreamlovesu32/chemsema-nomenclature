@@ -216,7 +216,23 @@ fn oxo_prefix_preserves_acid_ester_roles_and_excludes_senior_amide() {
             (3, 5, Single),
         ],
     );
-    assert!(english::plan::plan_organic_graph(&amide).unwrap().is_none());
+    let plan = english::plan::plan_organic_graph(&amide)
+        .unwrap()
+        .unwrap()
+        .structure
+        .unwrap();
+    assert!(
+        plan.groups()
+            .iter()
+            .any(|g| g.role == english::plan::GroupRole::PrincipalAmide)
+    );
+    assert!(
+        !plan
+            .groups()
+            .iter()
+            .any(|g| g.role == english::plan::GroupRole::PrincipalNitrile)
+    );
+    check(&amide, "2-cyanoacetamide");
     for name in ["1-oxobutanenitrile", "3,3-dioxopentanenitrile"] {
         assert!(
             english::organic_parser::parse_organic_name(name).is_err(),

@@ -9,6 +9,7 @@ use crate::{NamingFailure, NamingResult};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalAst {
+    Amide {count:usize},
     Nitrile,
     Dinitrile,
     Hydride,
@@ -84,6 +85,7 @@ pub struct OrganicNameAst {
 /// guessed later from atom storage or a list of similar functional groups.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OrganicPrincipalGroupAtoms {
+    Amide {sites:Vec<(String,String,String)>},
     Nitrile {carbon:String,nitrogen:String},
     Dinitrile {sites:Vec<(String,String)>},
     Alcohol {
@@ -270,8 +272,35 @@ fn parse_organic_ast_with_suffix_sites(
     };
     let mut parent = None;
     let mut parent_multiple_bonds=Vec::new();
-    // P-66.5.1.1/.2: lexical suffix construction, not generated answers.
+    // P-66.1.1.1.1/.2: vocabulary and suffix operations identify a parent,
+    // never a complete-compound answer. Actual O/N bonds are assembled later.
     if alkyl.is_none() {
+        for (word,family,n,count,general) in [
+            ("formamide",ParentFamily::SaturatedCarbonChain,1,1,false),
+            ("acetamide",ParentFamily::SaturatedCarbonChain,2,1,false),
+            ("oxamide",ParentFamily::SaturatedCarbonChain,2,2,false),
+            ("benzamide",ParentFamily::BenzamideParent,6,1,false),
+            ("benzenecarboxamide",ParentFamily::BenzamideParent,6,1,true)] {
+            if let Some(prefix)=body.strip_suffix(word) {
+                parent=Some((prefix.into(),family,n,OrganicPrincipalAst::Amide {count},general));break;
+            }
+        }
+        if parent.is_none() {
+            let mut roots=(1..=20).collect::<Vec<_>>();roots.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
+            for n in roots {
+                for count in 1..=2 {
+                    if count==2&&n<2 {continue;}
+                    let ending=if count==1 {format!("{}anamide",ALKANE_ROOTS[n])}else{format!("{}anediamide",ALKANE_ROOTS[n])};
+                    if let Some(prefix)=body.strip_suffix(&ending) {
+                        parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,OrganicPrincipalAst::Amide {count},n<=2));break;
+                    }
+                }
+                if parent.is_some() {break;}
+            }
+        }
+    }
+    // P-66.5.1.1/.2: lexical suffix construction, not generated answers.
+    if alkyl.is_none() && parent.is_none() {
         let mut stems=(1..=20).collect::<Vec<_>>();stems.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
         for n in stems {
             // P-66.5.1.1.1/.2.1: both suffix carbons and both actual N atoms
@@ -298,12 +327,14 @@ fn parse_organic_ast_with_suffix_sites(
             if parent.is_some() {break;}
         }
     }
-    // P-31.1/P-66.5.1.1.1: read the supplied ene/yne parent without
+    // P-31.1/P-66.1.1.1/P-66.5.1.1.1: read the supplied ene/yne parent without
     // standalone hydrocarbon PIN numbering or graph enumeration. The prefix
     // stream is subsequently read by the common organic grammar below.
     if parent.is_none() && alkyl.is_none() {
-        let written=body.strip_suffix("dinitrile").map(|stem|(stem,OrganicPrincipalAst::Dinitrile))
-            .or_else(||body.strip_suffix("nitrile").map(|stem|(stem,OrganicPrincipalAst::Nitrile)));
+        let written=body.strip_suffix("dinitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Dinitrile))
+            .or_else(||body.strip_suffix("nitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Nitrile)))
+            .or_else(||body.strip_suffix("diamide").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Amide {count:2})))
+            .or_else(||body.strip_suffix("amide").map(|stem|(format!("{stem}e"),OrganicPrincipalAst::Amide {count:1})));
         if let Some((stem,principal))=written {
             for (offset,_) in stem.char_indices() {
                 let Ok(ast)=super::parser::parse_hydrocarbon_ast(&stem[offset..]) else {continue;};
@@ -596,6 +627,9 @@ fn parse_organic_ast_with_suffix_sites(
     let Some((prefix, family, carbons, principal, mut general_form)) = parent else {
         return Ok(None);
     };
+    // P-66.1.1.3: this primary slice has no N-substitution grammar yet;
+    // keep those names in the existing owning parser, not the amine N stream.
+    if matches!(principal,OrganicPrincipalAst::Amide {..}) && (prefix.contains("N-")||prefix.contains("N,")) {return Ok(None);}
     // P-14.5/P-62.2.2/P-16.6.2: directly interpret one supplied prefix
     // stream. Removing all N units first would destroy their order relative
     // to carbon prefixes, allowing a general parent to mask invalid citation.
@@ -787,6 +821,7 @@ fn parse_organic_ast_with_suffix_sites(
     // P-62.2.2/P-62.6.1/P-14.3.4.5: keep the complete mother N
     // substitution state. R groups have their own already-bound source units.
     let nitrogen_hydrogens = match &principal {
+        OrganicPrincipalAst::Amide {count}=>2*count,
         OrganicPrincipalAst::Amine { .. } => (2 + amine_charge)
             .checked_sub(nitrogen_children.len())
             .ok_or_else(|| invalid("N-child count exceeds its actual valence"))?,
@@ -864,7 +899,7 @@ fn parse_organic_ast_with_suffix_sites(
                 .map(|i| {
                     let mut h = if matches!(
                         family,
-                        ParentFamily::BenzoicParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
+                        ParentFamily::BenzoicParent | ParentFamily::BenzamideParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
                     ) {
                         usize::from(i != 1)
                     } else if family == ParentFamily::BenzeneParent {
@@ -895,6 +930,7 @@ fn parse_organic_ast_with_suffix_sites(
                                 h = usize::from(carbons == 1)
                             }
                             OrganicPrincipalAst::Nitrile if i==1 => h=usize::from(carbons==1),
+                            OrganicPrincipalAst::Amide {count} if i==1 || count==2&&i==carbons => h=usize::from(carbons==1),
                             OrganicPrincipalAst::Dinitrile if i==1||i==carbons => h=0,
                             OrganicPrincipalAst::Polyacid {ref locants,external}=>{
                                 if external {h=h.saturating_sub(locants.iter().filter(|&&l|l==i).count());}
@@ -1045,7 +1081,7 @@ fn interpret_organic_ast_with_group(
         || ast.carbons > 20
         || (matches!(
             ast.family,
-            ParentFamily::BenzoicParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent | ParentFamily::BenzeneParent
+            ParentFamily::BenzoicParent | ParentFamily::BenzamideParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent | ParentFamily::BenzeneParent
         ) && ast.carbons != 6)
     {
         return Err(invalid("parent size outside the direct grammar"));
@@ -1093,8 +1129,8 @@ fn interpret_organic_ast_with_group(
         }
     }
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile)) {
-        return Err(unsupported("parent multiple bonds require the reviewed nitrile AST family"));
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..})) {
+        return Err(unsupported("parent multiple bonds require the reviewed nitrile/amide AST family"));
     }
     for _ in 0..ast.carbons {
         add(&mut g, 6);
@@ -1107,6 +1143,7 @@ fn interpret_organic_ast_with_group(
             if matches!(
                 ast.family,
                 ParentFamily::BenzoicParent
+                    | ParentFamily::BenzamideParent
                     | ParentFamily::AnilineParent
                     | ParentFamily::PhenolParent
                     | ParentFamily::BenzeneParent
@@ -1119,12 +1156,28 @@ fn interpret_organic_ast_with_group(
     }
     if matches!(
         ast.family,
-        ParentFamily::BenzoicParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent | ParentFamily::BenzeneParent
+        ParentFamily::BenzoicParent | ParentFamily::BenzamideParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent | ParentFamily::BenzeneParent
     ) {
         bond(&mut g, 5, 0, BondKind::Aromatic);
     }
     let mut principal_group = None;
     match ast.principal {
+        OrganicPrincipalAst::Amide {count} => {
+            // P-66.1.1.1.1/.2: ring carbonyl is external, while an acyclic
+            // suffix includes its actual terminal carbon. All NH2 atoms are real.
+            if !(1..=2).contains(&count) || count==2&&ast.carbons<2 {return Err(invalid("invalid primary amide count/parent"));}
+            if ast.family==ParentFamily::BenzamideParent&&count!=1 {return Err(unsupported("multiple benzene carboxamide suffix parent"));}
+            let carbons=if ast.family==ParentFamily::BenzamideParent {
+                let c=add(&mut g,6);bond(&mut g,0,c,BondKind::Single);vec![c]
+            } else if count==2 {vec![0,ast.carbons-1]}else{vec![0]};
+            let mut sites=Vec::new();
+            for c in carbons {
+                let o=add(&mut g,8);bond(&mut g,c,o,BondKind::Double);
+                let n=add(&mut g,7);bond(&mut g,c,n,BondKind::Single);
+                sites.push((g.atoms[c].id.clone(),g.atoms[o].id.clone(),g.atoms[n].id.clone()));
+            }
+            principal_group=Some(OrganicPrincipalGroupAtoms::Amide {sites});
+        }
         OrganicPrincipalAst::Dinitrile => {
             // P-66.5.1.1.1/.2.1: every endpoint has its own N triple bond;
             // no stored name, generated graph or hydrogen deletion is used.
@@ -1449,7 +1502,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
     let reverse = |n: usize| {
         if matches!(
             ast.family,
-            ParentFamily::BenzoicParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
+            ParentFamily::BenzoicParent | ParentFamily::BenzamideParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
         ) {
             if n == 1 { 1 } else { ast.carbons + 2 - n }
         } else {
@@ -1476,6 +1529,7 @@ fn validate_organic_numbering(ast: &OrganicNameAst) -> Result<(), NamingFailure>
             }
             OrganicPrincipalAst::Polyacid {ref locants,..}=>locants.iter().map(|&n|position(n)).collect(),
             OrganicPrincipalAst::Dinitrile=>vec![position(1),position(ast.carbons)],
+            OrganicPrincipalAst::Amide {count:2}=>vec![position(1),position(ast.carbons)],
             _ => vec![position(1)],
         };
         suffix.sort_unstable();
@@ -1528,6 +1582,25 @@ pub fn analyze_organic_name(name: &str) -> Result<Option<OrganicNameAnalysis>, N
         return Ok(None);
     };
     Ok(Some(analyze_parsed_organic_name(name, parsed)))
+}
+
+// P-12.1/.3/P-66.1.1.1.2: name properties follow the interpreted amide
+// parent and mapped source selection. A request tag is not retained-PIN proof.
+pub(crate) fn amide_name_designation(name:&str)->Option<Option<super::general::NameDesignation>> {
+    use super::general::NameDesignation as D;
+    if !name.ends_with("amide") {return None;}
+    let ast=match parse_organic_ast(name) {Ok(Some(ast))=>ast,_=>return None};
+    if !matches!(ast.principal,OrganicPrincipalAst::Amide {..}) {return None;}
+    if ast.unqualified_syntax {return Some(None);}
+    if ast.general_form {return Some(Some(D::GeneralSystematic));}
+    let parsed=match interpret_mapped_organic_ast(ast) {Ok(p)=>p,Err(_)=>return Some(None)};
+    let plan=match plan_organic_graph(&parsed.graph) {Ok(Some(p))=>p.structure.unwrap(),_=>return Some(None)};
+    if !plan.render().is_ok_and(|r|r.name==name) {return Some(None);}
+    let count=plan.groups().iter().filter(|g|g.role==super::plan::GroupRole::PrincipalAmide).count();
+    let retained=plan.substituents().is_empty() && (plan.parent_family()==ParentFamily::BenzamideParent
+        || plan.parent_family()==ParentFamily::SaturatedCarbonChain
+            && ((count==1&&plan.numbering().len()<=2)||(count==2&&plan.numbering().len()==2)));
+    Some(Some(if retained {D::RetainedPreferred}else{D::Preferred}))
 }
 
 /// P-12.4/P-14.3.3: optional preferred-form analysis consumes the graph from

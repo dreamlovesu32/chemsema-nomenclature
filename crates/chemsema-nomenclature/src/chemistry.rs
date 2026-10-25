@@ -75,6 +75,8 @@ fn aromatic_monocycle_reference(graph: &ChemicalGraphV1) -> Result<Option<Chemic
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FunctionalOccurrence {
+    /// Actual neutral C(=O)-NH2 connectivity; class/suffix ownership is a consumer decision.
+    PrimaryCarboxamide {carbon:String,oxygen:String,nitrogen:String},
     /// Actual neutral terminal C#N connectivity; its naming role is not implied.
     Nitrile { carbon: String, nitrogen: String },
     /// Local neutral N(H)0..1 with single bonds to carbon; not a naming role.
@@ -207,6 +209,15 @@ pub fn functional_occurrences(
                 carbon: carbon.id.clone(),
                 oxygen: atom.id.clone(),
             });
+            // Local connectivity fact only: it can overlap urea, carbonic
+            // derivatives or acid pseudohalides. Naming chooses the class.
+            for &(n,single) in &adjacent {
+                if n.atomic_number==7 && single==BondKind::Single && n.formal_charge==0
+                    && n.radical==crate::graph::RadicalState::None
+                    && n.implicit_hydrogens==2 && neighbors(&n.id).len()==1 {
+                    facts.push(FunctionalOccurrence::PrimaryCarboxamide {carbon:carbon.id.clone(),oxygen:atom.id.clone(),nitrogen:n.id.clone()});
+                }
+            }
             for &(single_o, single) in &adjacent {
                 if single_o.atomic_number != 8 || single != BondKind::Single {
                     continue;

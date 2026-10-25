@@ -4407,6 +4407,7 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
                 | super::organic_parser::OrganicPrincipalAst::Polyamine { .. }
                 | super::organic_parser::OrganicPrincipalAst::Nitrile
                 | super::organic_parser::OrganicPrincipalAst::Dinitrile
+                | super::organic_parser::OrganicPrincipalAst::Amide {..}
         )
     }) {
         return Err(unsupported(

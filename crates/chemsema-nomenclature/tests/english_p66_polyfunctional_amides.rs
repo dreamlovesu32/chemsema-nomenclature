@@ -8,7 +8,10 @@ fn p6617_all_displayed_pins_are_publicly_bidirectional() {
         "1-(dinitromethyl)hydrazine-1,2-dicarboxamide",
         "N-[({[(acetamidomethyl)nitramido]methyl}nitramido)methyl]prop-2-enamide",
         "2-(1-aminopropan-2-ylidene)hydrazine-1-carboxamide",
-        "4-[(2-hydroxyethyl)amino]-N4-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",
+        // P-66.1.7 PDF658/P-66.1.1.3.1.1: the only amide uses N,
+        // not the former stored N4 answer. Keep this positive obligation;
+        // Unsupported does not complete the missing functionalized N join.
+        "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",
         "2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide",
     ] {
         let parsed = EnglishIupac2013Engine

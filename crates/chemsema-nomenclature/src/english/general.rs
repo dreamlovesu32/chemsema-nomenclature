@@ -78,6 +78,9 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    // P-66.1.1.1.2/P-12: use the typed structural amide source properties,
+    // including retained PIN versus an admitted general systematic spelling.
+    if let Some(designation)=super::organic_parser::amide_name_designation(name) {return designation;}
     // P-12.4/P-69.2.7: an unresolved conflict is not a general/Preferred
     // property inferred from the old compatibility category.
     if super::p69_ocene::supplied_qualification_issue(name).is_some() {

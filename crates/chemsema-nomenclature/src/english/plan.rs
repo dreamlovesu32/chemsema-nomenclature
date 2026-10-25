@@ -25,6 +25,8 @@ pub enum ParentFamily {
     /// P-31.1/P-66.5: actual acyclic C=C/C#C parent bonds, not a saturated projection.
     UnsaturatedCarbonChain,
     BenzoicParent,
+    /// P-66.1.1.1.2.1: retained real external carboxamide on a benzene ring.
+    BenzamideParent,
     /// P-62.2.1.1: retained C6 ring functional parent with an actual principal amino site.
     AnilineParent,
     /// P-63.1.1.1: real OH-anchored benzene, retained phenol PIN.
@@ -42,6 +44,7 @@ pub enum ParentFamily {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GroupRole {
     PrincipalNitrile,
+    PrincipalAmide,
     OxoPrefix,
     CyanoPrefix,
     PrincipalAlcohol,
@@ -58,7 +61,7 @@ impl GroupRole {
     fn is_principal(self) -> bool {
         matches!(
             self,
-            Self::PrincipalNitrile | Self::PrincipalAlcohol
+            Self::PrincipalAmide | Self::PrincipalNitrile | Self::PrincipalAlcohol
                 | Self::PrincipalAmine
                 | Self::PrincipalAcid
                 | Self::PrincipalEster
@@ -633,6 +636,27 @@ impl MappedNamePlan {
             rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,decisions,warnings:vec![]})
     }
 
+    // P-66.1.1.1.1.1/.2.1/.2.2/P-31.1: every mapped endpoint is real;
+    // retained parent vocabulary does not stand in for a complete molecule.
+    fn render_amide_parent(&self)->Result<NamingResult,NamingFailure> {
+        let count=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAmide).count();
+        if !(1..=2).contains(&count) {return Err(unsupported("mapped incorporated amide count"));}
+        let n=self.numbering.len();let bonds=self.parent_multiple_bonds();
+        let name=if self.family==ParentFamily::BenzamideParent {"benzamide".into()}
+            else if bonds.is_empty() {
+                if count==1 {super::p66_primary_amides::linear_primary_monoamide_name(n)}
+                else if n==2 {"oxamide".into()}else{format!("{}anediamide",ALKANE_ROOTS[n])}
+            } else {
+                let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect::<Vec<_>>();
+                let triples=bonds.iter().filter(|(_,k)|*k==BondKind::Triple).map(|(l,_)|*l).collect::<Vec<_>>();
+                let parent=super::advanced::unsaturation_ending(ALKANE_ROOTS[n],&doubles,&triples)
+                    .map_err(|message|NamingFailure::Internal {message})?;
+                if count==1 {format!("{}amide",parent.strip_suffix('e').unwrap())}else{format!("{parent}diamide")}
+            };
+        Ok(NamingResult {name,language:NamingLanguage::English,kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
+            decisions:vec![decision("P-66.1.1.1","P-66.1.1.1.1/.2: constructed the actual primary mono/diamide parent with its prescribed retained or systematic suffix")],warnings:vec![]})
+    }
+
     fn prefixes(&self) -> Vec<Substituent> {
         self.substituents
             .iter()
@@ -785,6 +809,11 @@ impl MappedNamePlan {
         let principal = self.groups.iter().find(|g| g.role.is_principal());
         let principal_role = principal.map(|g| g.role);
         let mut principal_n_h = false;
+        // P-14.3.4.5/P-66.1.1.3: amide N-H is also substitutable;
+        // complete carbon substitution alone cannot prove omitted locants.
+        principal_n_h |= self.groups.iter().any(|g|g.role==GroupRole::PrincipalAmide
+            && matches!(&g.occurrence,FunctionalOccurrence::PrimaryCarboxamide {nitrogen,..}
+                if self.graph.atoms.iter().any(|a|&a.id==nitrogen&&a.implicit_hydrogens>0)));
         for g in self.groups.iter().filter(|g| g.role == GroupRole::PrincipalAmine) {
             if let FunctionalOccurrence::Amino { nitrogen, .. } = &g.occurrence {
                 let atom = self.graph.atoms.iter().find(|a| &a.id == nitrogen)
@@ -869,13 +898,15 @@ impl MappedNamePlan {
             ParentFamily::UnsaturatedCarbonChain => {
                 // P-66.5.1.1.1/P-31.1.1: suffix1 fixes the direction before
                 // multiple bonds; keep the final e before consonantal nitrile.
-                if principal_role!=Some(GroupRole::PrincipalNitrile) {
+                if principal_role==Some(GroupRole::PrincipalAmide) {self.render_amide_parent()?}
+                else {if principal_role!=Some(GroupRole::PrincipalNitrile) {
                     return Err(unsupported("unsaturated mapped suffix family is not yet joined"));
                 }
-                self.render_nitrile_parent()?
+                self.render_nitrile_parent()?}
             }
             ParentFamily::SaturatedCarbonChain => {
-                if principal_role == Some(GroupRole::PrincipalNitrile) {
+                if principal_role==Some(GroupRole::PrincipalAmide) {self.render_amide_parent()?}
+                else if principal_role == Some(GroupRole::PrincipalNitrile) {
                     self.render_nitrile_parent()?
                 } else {
                 // P-65.1.2.1/.2.1: every actual suffix occurrence participates.
@@ -936,6 +967,7 @@ impl MappedNamePlan {
                     "used the retained phenol parent on its actual OH-anchored six-carbon cycle")],
                 warnings: vec![],
             },
+            ParentFamily::BenzamideParent => self.render_amide_parent()?,
             ParentFamily::BenzoicParent => NamingResult {
                 name: "benzoic acid".into(),
                 language: NamingLanguage::English,
@@ -1174,15 +1206,21 @@ impl MappedNamePlan {
         }
         if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix)
             && principal_role!=Some(GroupRole::PrincipalNitrile) {
-            result.decisions.push(decision("P-65.1.2.4","expressed separately mapped carbonyl O as an oxo prefix below the senior acid/ester suffix"));
+            result.decisions.push(decision("P-65.1.2.4","expressed separately mapped carbonyl O as an oxo prefix below the selected senior suffix"));
         }
         if principal_role==Some(GroupRole::PrincipalNitrile)
             && self.groups.iter().any(|g|matches!(g.role,GroupRole::HydroxyPrefix|GroupRole::AminoPrefix|GroupRole::OxoPrefix)) {
             result.decisions.push(decision("P-66.5.2","kept the actual nitrile principal and expressed subordinate oxo/hydroxy/amino occurrences as mapped prefixes"));
         }
         if self.groups.iter().any(|g|g.role==GroupRole::CyanoPrefix) {
-            let mut trace=decision("P-66.5.1","kept actual CN atoms outside the senior acid/ester parent and expressed them by cyano prefixes");
+            let mut trace=decision("P-66.5.1","kept actual CN atoms outside the senior acid/ester/amide parent and expressed them by cyano prefixes");
             trace.source_section="P-66.5.1.1.4".into();result.decisions.push(trace);
+        }
+        if principal_role==Some(GroupRole::PrincipalAmide) {
+            result.decisions.push(decision("P-66.1.7","retained every actual primary amide suffix site and expressed lower characteristic occurrences as mapped prefixes"));
+            if self.family==ParentFamily::UnsaturatedCarbonChain {
+                result.decisions.push(decision("P-31.1.1","retained all actual parent multiple bonds below amide suffix numbering"));
+            }
         }
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
@@ -1507,6 +1545,7 @@ fn plan_organic_graph_for_ionic_sites(
     let principal_class = facts
         .iter()
         .filter_map(|f| match f {
+            FunctionalOccurrence::PrimaryCarboxamide {..} => Some("amides"),
             FunctionalOccurrence::Nitrile { .. } => Some("nitriles"),
             FunctionalOccurrence::Carboxyl { .. } => Some("acids"),
             FunctionalOccurrence::Ester { .. } => Some("esters"),
@@ -1520,7 +1559,7 @@ fn plan_organic_graph_for_ionic_sites(
     let mut excluded = BTreeSet::new();
     let mut groups = Vec::new();
     let mut substituents = Vec::new();
-    let mut acid_carbon = None;
+    let mut suffix_carbon = None;
     let principal = if matches!(principal_class, Some("acids" | "esters")) {
         let fact = if let Some(site) = ionic_oxygen {
             acids
@@ -1595,7 +1634,7 @@ fn plan_organic_graph_for_ionic_sites(
                 },
             });
         }
-        acid_carbon = Some(carbon.clone());
+        suffix_carbon = Some(carbon.clone());
         Some(GroupAssignment {
             occurrence: fact.clone(),
             role: if organyl.is_some() {
@@ -1605,6 +1644,26 @@ fn plan_organic_graph_for_ionic_sites(
             },
             parent_atom: carbon.clone(),
         })
+    } else if principal_class==Some("amides") {
+        // P-41/P-66.1.1.1/P-66.1.7: keep every actual incorporated
+        // primary amide endpoint. Urea/carbonic and acyl-cyanide classes
+        // must not acquire a guessed suffix from overlapping local facts.
+        let amides=facts.iter().filter(|f|matches!(f,FunctionalOccurrence::PrimaryCarboxamide {..})).collect::<Vec<_>>();
+        let centers=amides.iter().filter_map(|f|if let FunctionalOccurrence::PrimaryCarboxamide {carbon,..}=f {Some(carbon)}else{None}).collect::<BTreeSet<_>>();
+        if !(1..=2).contains(&amides.len()) || centers.len()!=amides.len() {return Ok(None);}
+        for fact in &amides {
+            let FunctionalOccurrence::PrimaryCarboxamide {carbon,oxygen,nitrogen}=fact else {unreachable!()};
+            if neighbors(graph,carbon).iter().any(|(id,_)|*id!=oxygen&&*id!=nitrogen
+                && (graph.atoms.iter().any(|a|a.id==*id&&!matches!(a.atomic_number,1|6))
+                    || facts.iter().any(|f|matches!(f,FunctionalOccurrence::Nitrile {carbon:cn,..} if cn==id)))) {return Ok(None);}
+            excluded.extend([oxygen.clone(),nitrogen.clone()]);
+            groups.push(GroupAssignment {occurrence:(**fact).clone(),role:GroupRole::PrincipalAmide,parent_atom:carbon.clone()});
+        }
+        if amides.len()==1 {
+            let FunctionalOccurrence::PrimaryCarboxamide {carbon,..}=amides[0] else {unreachable!()};
+            suffix_carbon=Some(carbon.clone());
+        }
+        None
     } else if principal_class == Some("nitriles") {
         // P-66.5.1.1/.2/P-66.5.2: this join migrates one/two incorporated
         // nitriles; external poly/ring and alpha-oxo class candidates remain
@@ -1698,9 +1757,9 @@ fn plan_organic_graph_for_ionic_sites(
         None
     };
     groups.extend(principal);
-    // P-66.5.1.1.4/P-41: a senior acid/ester keeps the CN carbon outside
+    // P-66.5.1.1.4/P-41: a senior acid/ester/amide keeps the CN carbon outside
     // its parent; the real nitrile occurrence becomes a cyano prefix.
-    if matches!(principal_class,Some("acids"|"esters")) {
+    if matches!(principal_class,Some("acids"|"esters"|"amides")) {
         for fact in &facts {
             let FunctionalOccurrence::Nitrile {carbon,nitrogen}=fact else {continue;};
             let attached=neighbors(graph,carbon).into_iter().filter(|(id,k)|*k==BondKind::Single
@@ -1715,7 +1774,7 @@ fn plan_organic_graph_for_ionic_sites(
     if neutral_polyacids {
         for fact in &acids {
             let FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy}=fact else {unreachable!()};
-            if acid_carbon.as_ref()==Some(carbon) {continue;}
+            if suffix_carbon.as_ref()==Some(carbon) {continue;}
             excluded.extend([oxo.clone(),hydroxy.clone()]);
             groups.push(GroupAssignment {occurrence:(**fact).clone(),role:GroupRole::PrincipalAcid,parent_atom:carbon.clone()});
         }
@@ -1728,7 +1787,7 @@ fn plan_organic_graph_for_ionic_sites(
                 let [(anchor,_)]=attached.as_slice() else {return Ok(None);};
                 excluded.insert(carbon.clone());g.parent_atom=(*anchor).to_owned();
             }
-            acid_carbon=None;
+            suffix_carbon=None;
         }
     }
     // P-65.6.2.3.1/P-77.3.2: the known remaining free acids are complete
@@ -1742,7 +1801,7 @@ fn plan_organic_graph_for_ionic_sites(
         else {
             unreachable!()
         };
-        if neutral_polyacids || acid_carbon.as_ref() == Some(carbon) {
+        if neutral_polyacids || suffix_carbon.as_ref() == Some(carbon) {
             continue;
         }
         let attachments = neighbors(graph, carbon)
@@ -1778,7 +1837,7 @@ fn plan_organic_graph_for_ionic_sites(
     // component determines the attachment; other N-bound C residues are
     // mapped children, not extra atoms competing to form the mother chain.
     if let Some(anchor) = groups.first().filter(|g| matches!(g.role,
-        GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalAlcohol)) {
+        GroupRole::PrincipalAcid | GroupRole::PrincipalEster | GroupRole::PrincipalAlcohol | GroupRole::PrincipalAmide)) {
         let mut mother = BTreeSet::new();
         let mut todo = vec![anchor.parent_atom.clone()];
         while let Some(id) = todo.pop() {
@@ -1828,16 +1887,16 @@ fn plan_organic_graph_for_ionic_sites(
         .filter(|a| a.atomic_number == 6 && !excluded.contains(&a.id))
         .map(|a| a.id.clone())
         .collect::<BTreeSet<_>>();
-    // P-66.5/P-31: admit multiple parent bonds only for the reviewed nitrile
-    // suffix join. Do not silently widen acid/ionic/ester projections.
+    // P-66.1.1.1/P-66.5/P-31: admit multiple parent bonds for the reviewed
+    // amide/nitrile joins; keep acid/ionic/ester projection eligibility.
     let chain_path=chain(graph,&carbons).or_else(|| {
-        (principal_class==Some("nitriles")).then(||carbon_chain(graph,&carbons,true)).flatten()
+        (matches!(principal_class,Some("nitriles"|"amides"))).then(||carbon_chain(graph,&carbons,true)).flatten()
     });
     let (family, path) = if let Some(path) = chain_path {
         // P-65.1.2.1: incorporated acid carbons are actual endpoints.
         if neutral_polyacids && acids.len()==2 && groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid)
             .any(|g|path.first()!=Some(&g.parent_atom)&&path.last()!=Some(&g.parent_atom)) {return Ok(None);}
-        if acid_carbon
+        if suffix_carbon
             .as_ref()
             .is_some_and(|a| path.first() != Some(a) && path.last() != Some(a))
         {
@@ -1849,10 +1908,10 @@ fn plan_organic_graph_for_ionic_sites(
     } else if neutral_polyacids {
         // P-65.1.2.2.2: cyclic polyacids require their own parent family.
         return Ok(None);
-    } else if let Some(acid_c) = &acid_carbon {
+    } else if let Some(suffix_c) = &suffix_carbon {
         let mut ring = carbons.clone();
-        ring.remove(acid_c);
-        let attached = neighbors(graph, acid_c)
+        ring.remove(suffix_c);
+        let attached = neighbors(graph, suffix_c)
             .into_iter()
             .filter(|(a, k)| ring.contains(*a) && *k == BondKind::Single)
             .collect::<Vec<_>>();
@@ -1862,9 +1921,9 @@ fn plan_organic_graph_for_ionic_sites(
         let Some(path) = benzene_cycle(graph, &ring, attached[0].0) else {
             return Ok(None);
         };
-        excluded.insert(acid_c.clone());
+        excluded.insert(suffix_c.clone());
         groups[0].parent_atom = path[0].clone();
-        (ParentFamily::BenzoicParent, path)
+        (if principal_class==Some("amides") {ParentFamily::BenzamideParent}else{ParentFamily::BenzoicParent}, path)
     } else if let Some(group) = groups.first().filter(|g| g.role == GroupRole::PrincipalAlcohol) {
         // P-63.1.1.1/P-14.4: phenol anchors the OH-bearing C at1;
         // actual cycle adjacency supplies both candidate directions.
@@ -1893,7 +1952,8 @@ fn plan_organic_graph_for_ionic_sites(
     let parent = path.iter().cloned().collect::<BTreeSet<_>>();
     // P-66.5.1.1.1: every incorporated CN carbon is an actual chain end.
     // Branches and external carbonitrile parents require their own candidates.
-    if groups.iter().filter(|g|g.role==GroupRole::PrincipalNitrile)
+    if matches!(family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain)
+        && groups.iter().filter(|g|matches!(g.role,GroupRole::PrincipalNitrile|GroupRole::PrincipalAmide))
         .any(|g|path.first()!=Some(&g.parent_atom)&&path.last()!=Some(&g.parent_atom)) {return Ok(None);}
     // P-66.5.1.1.3/P-65.1.8: a heteroatom-bound CN or substituted HCN
     // belongs to its own method, not a guessed prefix on formonitrile.
@@ -1911,7 +1971,7 @@ fn plan_organic_graph_for_ionic_sites(
         match fact {
             FunctionalOccurrence::Carbonyl {carbon,oxygen}
                 if parent.contains(carbon) && !excluded.contains(oxygen)
-                    && matches!(principal_class,Some("nitriles"|"acids"|"esters")) => {
+                    && matches!(principal_class,Some("nitriles"|"acids"|"esters"|"amides")) => {
                 // P-41/P-65.1.2.4/P-66.5.2: lower aldehyde/ketone C=O
                 // retains its real oxygen; principal acid/ester O is excluded.
                 // Heteroatom-bound carbonyls need their own class roles.
@@ -2019,7 +2079,7 @@ fn plan_organic_graph_for_ionic_sites(
     // applicable carbonic-acid derivative family; it is not a substituted formic PIN.
     if family == ParentFamily::SaturatedCarbonChain
         && path.len() == 1
-        && acid_carbon.is_some()
+        && suffix_carbon.is_some()
         && substituents
             .iter()
             .any(|s| !matches!(s.structure, SubstituentStructure::Hydrocarbyl { .. }))
@@ -2091,7 +2151,7 @@ fn plan_organic_graph_for_ionic_sites(
     let mut reverse = path.clone();
     if matches!(
         family,
-        ParentFamily::BenzoicParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
+        ParentFamily::BenzoicParent | ParentFamily::BenzamideParent | ParentFamily::AnilineParent | ParentFamily::PhenolParent
     ) {
         reverse[1..].reverse();
     } else {

@@ -219,10 +219,12 @@ fn local_nh2_facts_do_not_classify_an_entire_amide_as_an_amine() {
     );
     let facts = functional_occurrences(&amide).unwrap();
     assert!(facts.iter().any(|f|matches!(f,FunctionalOccurrence::Amino {attached_atom,nitrogen} if attached_atom=="a1" && nitrogen=="a2")));
-    assert!(
-        plan_organic_graph(&amide).unwrap().is_none(),
-        "amide carbonyl is not accounted by the amine slice"
-    );
+    // P-41/P-66.1.1.1: this former unmigrated boundary now has a real
+    // amide role. The local NH2 fact must still never select an amine suffix.
+    let plan=plan_organic_graph(&amide).unwrap().unwrap().structure.unwrap();
+    assert!(plan.groups().iter().any(|g|g.role==chemsema_nomenclature::english::plan::GroupRole::PrincipalAmide));
+    assert!(!plan.groups().iter().any(|g|g.role==chemsema_nomenclature::english::plan::GroupRole::PrincipalAmine));
+    assert_eq!(plan.render().unwrap().name,"acetamide");
     let carbamic = chain(1, true, false, &[(0, 7)]);
     assert!(
         plan_organic_graph(&carbamic).unwrap().is_none(),

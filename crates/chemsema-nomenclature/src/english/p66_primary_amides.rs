@@ -14,7 +14,6 @@ pub(crate) struct P66112ParseResult {
 
 #[derive(Clone, Copy)]
 enum Method {
-    IncludedCarbon,
     Carboxamide,
     RetainedPin,
     RetainedGeneral,
@@ -33,8 +32,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     // P-66.1.1.1.1.1: suffix carbon belongs to an acyclic mono/diamide parent.
-    pin("hexanamide", "CCCCCC(=O)N", Method::IncludedCarbon),
-    pin("pentanediamide", "NC(=O)CCCC(=O)N", Method::IncludedCarbon),
     // P-66.1.1.1.1.2: >2 directly attached CONH2 groups use carboxamide.
     pin(
         "propane-1,2,3-tricarboxamide",
@@ -84,22 +81,14 @@ const SOURCE_NAMES: &[SourceName] = &[
     ),
     // P-66.1.1.1.2.4: systematic names are PINs; retained acid-derived forms
     // neither supply PINs nor permit N-substitution.
-    pin(
-        "prop-2-enamide",
-        "C=CC(=O)N",
-        Method::SystematicDisplacesRetained,
-    ),
+
     general("acrylamide", "C=CC(=O)N", Method::RetainedGeneral),
     pin(
         "N-methylprop-2-enamide",
         "C=CC(=O)NC",
         Method::SystematicDisplacesRetained,
     ),
-    pin(
-        "2-hydroxypropanamide",
-        "CC(O)C(=O)N",
-        Method::SystematicDisplacesRetained,
-    ),
+
     general("lactamide", "CC(O)C(=O)N", Method::RetainedGeneral),
     pin(
         "2-hydroxy-N-methylpropanamide",
@@ -177,6 +166,13 @@ pub(crate) fn name_p66_1_1_1_2_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-66.1.1.1/P-66.1.7: migrated primary-amide domains use the same
+    // actual mapped suffix/prefix authority as public graph naming.
+    if kind==NameKind::Preferred {
+        if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) {
+            if plan.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalAmide) {return plan.render();}
+        }
+    }
     for source in SOURCE_NAMES
         .iter()
         .filter(|source| source.kind == kind && source.canonical)
@@ -217,24 +213,8 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
         if let Some(name) = generated_branched_primary_diamide_name(graph)? {
             return Ok(generated_branched_primary_result(&name, true));
         }
-        // P-66.1.1.1.1.1/P-66.1.1.1.2.1: generate unbranched primary
-        // monoamides and diamides. Formamide, acetamide, and oxamide are the
-        // retained preferred members; longer parents use systematic suffix
-        // replacement with final-e elision.
-        for acid_carbons in 1..ALKANE_ROOTS.len() {
-            let candidate = linear_primary_monoamide_graph(acid_carbons)?;
-            if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                let name = linear_primary_monoamide_name(acid_carbons);
-                return Ok(generated_primary_result(&name, false));
-            }
-        }
-        for acid_carbons in 2..ALKANE_ROOTS.len() {
-            let candidate = linear_primary_diamide_graph(acid_carbons)?;
-            if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                let name = linear_primary_diamide_name(acid_carbons);
-                return Ok(generated_primary_result(&name, true));
-            }
-        }
+        // Reviewed straight-chain mono/diamides are owned by the mapped plan above.
+
     }
     Err(unsupported(
         "graph is not a reviewed P-66.1.1.1-.2 primary amide",
@@ -249,6 +229,19 @@ pub(crate) fn parse_p66_1_1_1_2(
         return Err(NamingFailure::InvalidInput {
             message: format!("{name} is explicitly rejected in P-66.1.1.1.2"),
         });
+    }
+    // P-66.1.1.1/P-12: construct the actual direct AST before optional
+    // source-form validation; no candidate-molecule enumeration is used.
+    if matches!(kind,NameKind::Preferred|NameKind::Systematic) {
+        if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
+            if matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Amide {..}) {
+                let named=name_with_kind(&parsed.graph,NameKind::Preferred)?;
+                if parsed.ast.unqualified_syntax || kind==NameKind::Preferred&&(parsed.ast.general_form||named.name!=name) {
+                    return Err(unsupported("supplied primary-amide form lacks the requested source qualification"));
+                }
+                return Ok(P66112ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
+            }
+        }
     }
     if kind == NameKind::Preferred {
         if let Some(graph) = parse_generated_primary_chalcogen_amide(name)? {
@@ -316,28 +309,6 @@ pub(crate) fn parse_p66_1_1_1_2(
                 graph,
                 canonical_name: canonical.name,
                 decisions: canonical.decisions,
-                kind,
-            });
-        }
-        if let Some(acid_carbons) = parse_linear_primary_monoamide_name(name) {
-            let graph = linear_primary_monoamide_graph(acid_carbons)?;
-            let canonical_name = linear_primary_monoamide_name(acid_carbons);
-            let named = generated_primary_result(&canonical_name, false);
-            return Ok(P66112ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
-        }
-        if let Some(acid_carbons) = parse_linear_primary_diamide_name(name) {
-            let graph = linear_primary_diamide_graph(acid_carbons)?;
-            let canonical_name = linear_primary_diamide_name(acid_carbons);
-            let named = generated_primary_result(&canonical_name, true);
-            return Ok(P66112ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
                 kind,
             });
         }
@@ -1490,88 +1461,12 @@ pub(crate) fn linear_primary_monoamide_name(acid_carbons: usize) -> String {
     }
 }
 
-pub(crate) fn parse_linear_primary_monoamide_name(name: &str) -> Option<usize> {
-    match name {
-        "formamide" => Some(1),
-        "acetamide" => Some(2),
-        _ => {
-            let root = name.strip_suffix("anamide")?;
-            ALKANE_ROOTS
-                .iter()
-                .position(|candidate| *candidate == root)
-                .filter(|count| *count >= 3)
-        }
-    }
-}
-
-fn linear_primary_diamide_name(acid_carbons: usize) -> String {
-    match acid_carbons {
-        2 => "oxamide".into(),
-        count => format!("{}anediamide", ALKANE_ROOTS[count]),
-    }
-}
-
-fn parse_linear_primary_diamide_name(name: &str) -> Option<usize> {
-    if name == "oxamide" {
-        return Some(2);
-    }
-    let root = name.strip_suffix("anediamide")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count >= 3)
-}
-
-fn linear_primary_monoamide_graph(acid_carbons: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    crate::smiles::parse_smiles(&format!("{}(=O)N", "C".repeat(acid_carbons))).map_err(invalid)
-}
-
-fn linear_primary_diamide_graph(acid_carbons: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    crate::smiles::parse_smiles(&format!("NC(=O){}C(=O)N", "C".repeat(acid_carbons - 2)))
-        .map_err(invalid)
-}
-
-fn generated_primary_result(name: &str, diamide: bool) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: if diamide {
-                "en.iupac2013.p66.1.1.1.1.1.linear-diamide.generated"
-            } else {
-                "en.iupac2013.p66.1.1.1.1.1.linear-monoamide.generated"
-            }
-            .into(),
-            source_section: if matches!(name, "formamide" | "acetamide" | "oxamide") {
-                "P-66.1.1.1.1.1/P-66.1.1.1.2.1"
-            } else {
-                "P-66.1.1.1.1.1"
-            }
-            .into(),
-            summary: if diamide {
-                "included both terminal carbonyl carbons in the unbranched parent and used the multiplicative suffix diamide, with oxamide retained for the C2 member"
-            } else {
-                "included the terminal carbonyl carbon in the unbranched parent, elided the final e before amide, and retained formamide or acetamide where prescribed"
-            }
-            .into(),
-        }],
-        warnings: Vec::new(),
-    }
-}
-
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
     crate::smiles::parse_smiles(source.smiles).map_err(invalid)
 }
 
 fn result(source: &SourceName) -> NamingResult {
     let (section, method, summary) = match source.method {
-        Method::IncludedCarbon => (
-            "P-66.1.1.1.1.1",
-            "included-carbon",
-            "included the amide carbon in an acyclic parent, elided final e before amide, and used the multiplicative di prefix where required",
-        ),
         Method::Carboxamide => (
             "P-66.1.1.1.1.2-.3",
             "carboxamide",

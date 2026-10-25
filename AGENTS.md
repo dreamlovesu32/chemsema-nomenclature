@@ -152,7 +152,7 @@ integration, source review and retirement of replaced paths remain mandatory.
 
 The user authorizes evidence-backed horizontal development without premature step acceptance.
 Quota checks belong only to the independent monitor subagent, every30 minutes.
-At5% weekly remaining it alerts main to wrap safely. Main/other agents must not
+At60% weekly remaining it alerts main to wrap safely. Main/other agents must not
 check quota. The user explicitly permits a priority exception only for quota_monitor
 (gpt-6-luna); that monitor has started. Other agents retain Standard-only policy.
 
@@ -179,4 +179,4 @@ snapshot; a push does not imply chapter or product acceptance.
 
 ## 2026-10-25 额度监控例外
 
-用户明确允许仅独立 quota_monitor（gpt-6-luna）例外使用子代理工具的 priority 档位。仅该代理每30分钟检查周额度，剩余到5%时提醒主代理安全收尾；主代理和其他代理不得检查额度，不以监控例外改变开发或审核的普通模式要求。
+用户明确允许仅独立 quota_monitor（gpt-6-luna）例外使用子代理工具的 priority 档位。仅该代理每30分钟检查周额度，剩余到60%时提醒主代理安全收尾；主代理和其他代理不得检查额度，不以监控例外改变开发或审核的普通模式要求。

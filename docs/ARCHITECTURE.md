@@ -504,3 +504,7 @@ oxygen inverse helper may not classify an amine/nitrile suffix as an acid
 merely because an alkoxy prefix is present. These changes do not implement
 all amides, chalcogen carbonyl analogues, arbitrary rings or full source-name
 qualification; those obligations remain in the full English plan.
+
+## Primary amide join, 2026-10-25
+
+PrimaryCarboxamide is a local actual C/O/N occurrence, not a molecule-wide family tag. PrincipalAmide keeps actual suffix atoms and N-H accounting in MappedNamePlan; cyano and existing subordinate groups retain their own mappings. The direct Amide AST constructs actual atoms before preferred analysis. Primary-amide composition is bounded; functionalized N children still require a rooted recursive plan. Retiring a wrong whole-compound answer exposes Unsupported and preserves the corrected source-positive failure until that composition is implemented.
