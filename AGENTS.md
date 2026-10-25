@@ -166,15 +166,14 @@ files; it must not check quota, change implementation, or spawn further agents.
 Other reviews remain Standard-only. Review does not establish chemical acceptance.
 No unrelated parallel implementation or further automatic delegation is authorized.
 
-The user requests periodic Git commits and GitHub pushes during this goal.
-Publish verified, coherent development checkpoints with explicit partial status
-and known failures. Preserve the existing local main history and working tree.
-That local history contains a reference-book PDF which must not be distributed;
-use a clean publication branch based on the remote history, excluding normative
-PDFs and local corpus/runtime artifacts. Do not force-push or rewrite history.
-The work-folder publication script/record identifies the current branch and
-snapshot; a push does not imply chapter or product acceptance.
-
+The user requires periodic verified commits pushed directly to GitHub main.
+Do not create or advance another publication branch. Preserve the local main
+history, dirty worktree and original index: local ancestry contains a reference
+PDF that must not be distributed. Parent the next snapshot on verified clean
+public history, check that the current remote main is its ancestor, and push the
+new commit directly to refs/heads/main with no force. Audit the entire added
+history and snapshot for private PDFs/data. Inspect and integrate unexpected
+remote changes before publishing. A push is not chapter or product acceptance.
 
 ## 2026-10-25 明确授权的priority例外
 

@@ -78,6 +78,11 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    // P-12.4/P-21-P-24/P-31: a compatibility General tag is not
+    // source qualification after optional hydrocarbon selection failed.
+    if legacy_kind==crate::NameKind::Systematic {
+        if let Some(designation)=super::parser::systematic_hydrocarbon_designation(name) {return designation;}
+    }
     // P-12/P-44/P-45: the migrated branched parent has direct mapping
     // qualification; a compatibility category cannot fill an unknown choice.
     if let Some(designation)=super::organic_parser::branched_parent_name_designation(name) {return designation;}
@@ -152,6 +157,9 @@ fn legacy_name_designation(name: &str, legacy_kind: crate::NameKind) -> NameDesi
     if let Some(designation) = retained_acid_designation(name) {
         return designation;
     }
+    // P-31.1.2.1/P-52.2.1.1 (PDF316/441): unsubstituted acetylene
+    // is both retained and preferred, independently of a compatibility kind.
+    if name=="acetylene" {return NameDesignation::RetainedPreferred;}
     // P-12.1/P-12.3, PDF pp. 50 and 53: these retained names are PINs.
     if matches!(
         name,

@@ -56,6 +56,8 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p31.1.2.2.1", "P-31.1.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p31.1.3", "P-31.1.3", RuleDirection::Both),
     verified_rule("en.iupac2013.p31.1.4.1", "P-31.1.4", RuleDirection::Both),
+    // P-31.2.4.1: actual cyclic benzyne recognition and inverse bonds only.
+    partial_rule("en.iupac2013.p31.2.4.1", "P-31.2.4.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p32.1.1", "P-32.1.1", RuleDirection::Both),
     // Actual bounded mapped-child operations; these do not certify whole sections.
     partial_rule("en.iupac2013.p32.1.1.mapped-child","P-32.1.1",RuleDirection::Both),

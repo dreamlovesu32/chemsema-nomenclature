@@ -152,7 +152,7 @@ use crate::english::{
     p68_3_1_2_rejected_name, p68_3_1_3_ambiguous_name, p68_3_1_3_rejected_name,
     p68_3_1_4_rejected_name, p68_3_2_ambiguous_name, p68_3_2_rejected_name, p68_4_rejected_name,
     p68_5_rejected_name, parse_acyclic_parent_hydride, parse_advanced_parent_modification,
-    parse_halogen_name, parse_hydrocarbon_name, parse_isotopic_name, parse_oxygen_name,
+    parse_halogen_name, parse_isotopic_name, parse_oxygen_name,
     parse_p24_simple_heterospiro, parse_p25_fused_parent, parse_p26_phane_parent,
     parse_p27_fullerene_parent, parse_p27_modified_fullerene, parse_p28_branched_ring_assembly,
     parse_p28_source_parent, parse_p29_acyclic_prefix, parse_p29_compound_prefix,
@@ -3695,6 +3695,10 @@ impl EnglishIupac2013Engine {
             });
         }
 
+        // P-12/P-21-P-24/P-31: the hydrocarbon AST owns its complete
+        // graph before optional canonical/PIN selection, including failure.
+        if let Some(parsed)=crate::english::parse_public_hydrocarbon_name(input,evidence)? {return Ok(parsed);}
+
         // P-31.2.3.3.1 retained partially saturated mancude parents are a
         // table-defined general-name category. Reconstruct their graphs via
         // the corresponding preferred hydro/indicated-H grammar before the
@@ -7095,22 +7099,8 @@ impl EnglishIupac2013Engine {
             )),
             Err(error) => failures.push(error),
         }
-        match parse_hydrocarbon_name(&input.name) {
-            Ok(result) => {
-                let parsed_kind = if result.canonical_name == "benzene" {
-                    NameKind::Retained
-                } else {
-                    NameKind::Preferred
-                };
-                parsed.push((
-                    result.graph,
-                    result.canonical_name,
-                    result.decisions,
-                    parsed_kind,
-                ));
-            }
-            Err(error) => failures.push(error),
-        }
+        // P-12.4: hydrocarbon structural interpretation is handled above;
+        // retire the legacy preferred-kind tuple admission after generation.
         match parse_oxygen_name(&input.name) {
             Ok(result) => {
                 let parsed_kind = name_oxygen_compound(&result.graph)

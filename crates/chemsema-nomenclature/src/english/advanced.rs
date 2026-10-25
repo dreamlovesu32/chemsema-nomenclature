@@ -28,7 +28,7 @@ pub use super::p25_bridges::{
     preferred_p25_composite_bridge_topology_prefix,
 };
 use super::p25_fused_parents::p25_component_graph;
-use super::parser::parse_hydrocarbon_name;
+use super::parser::parse_preferred_hydrocarbon_name;
 use super::preferred::{
     P44_2_1_RING_CRITERIA, P4421RingSeniorityProfile, compare_p44_2_1_ring_profiles,
 };
@@ -3019,7 +3019,7 @@ fn is_allowed_mancude_amplification_parent(name: &str) -> bool {
     if p25_component_graph(name).is_ok() || parse_hantzsch_widman_name(name).is_ok() {
         return true;
     }
-    parse_hydrocarbon_name(name).is_ok_and(|parsed| {
+    parse_preferred_hydrocarbon_name(name).is_ok_and(|parsed| {
         // A connected acyclic hydrocarbon has one fewer bond than atoms.
         // P-26.2.2.2.1 admits only rings/ring systems here.
         parsed.graph.bonds.len() >= parsed.graph.atoms.len()
@@ -3158,7 +3158,7 @@ fn phane_amplificant_parent_graph(prefix: &str) -> Option<(String, ChemicalGraph
         if let Ok(graph) = parse_retained_heteromonocycle(&parent) {
             return Some((parent, graph));
         }
-        if let Ok(parsed) = parse_hydrocarbon_name(&parent) {
+        if let Ok(parsed) = parse_preferred_hydrocarbon_name(&parent) {
             return Some((parent, parsed.graph));
         }
     }

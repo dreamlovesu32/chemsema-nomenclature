@@ -750,7 +750,7 @@ pub use parent_hydrides::{
 };
 pub use parser::{
     BondLocantAst, EnglishHydrocarbonNameAst, EnglishHydrocarbonParentAst,
-    EnglishHydrocarbonParseResult, SimpleAlkylSubstituentAst, parse_hydrocarbon_ast,
+    EnglishHydrocarbonParseResult, EnglishHydrocarbonNameAnalysis, analyze_hydrocarbon_name, SimpleAlkylSubstituentAst, parse_hydrocarbon_ast,
     parse_hydrocarbon_name,
 };
 pub use preferred::{name_p32_substituent_graph, parse_p32_substituent_name};
@@ -788,3 +788,6 @@ pub(crate) use p69_group12::attempt_p69_3_graph_v2;
 pub(crate) use p69_metallacycle::attempt_p69_4_graph_v2;
 pub(crate) use p69_ocene::attempt_p69_2_7_graph_v2;
 pub(crate) use p69_multimetal::attempt_p69_5_graph_v2;
+
+// Explicit compatibility validator and migrated public structural grammar.
+pub(crate) use parser::{parse_preferred_hydrocarbon_name,parse_public_hydrocarbon_name};

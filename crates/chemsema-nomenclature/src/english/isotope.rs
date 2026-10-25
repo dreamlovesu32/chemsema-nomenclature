@@ -1,5 +1,5 @@
 use crate::english::{
-    name_oxygen_compound, name_p61_prefix_compound, name_p62_amine, parse_hydrocarbon_name,
+    name_oxygen_compound, name_p61_prefix_compound, name_p62_amine, parse_preferred_hydrocarbon_name,
     parse_oxygen_name, parse_p29_acyclic_prefix, parse_p61_prefix_name, parse_p62_amine,
 };
 use std::collections::HashMap;
@@ -408,7 +408,7 @@ fn parse_base_name(base_name: &str) -> Result<IsotopicNameParseResult, NamingFai
             kind,
         });
     }
-    if let Ok(result) = parse_hydrocarbon_name(base_name) {
+    if let Ok(result) = parse_preferred_hydrocarbon_name(base_name) {
         let kind = if result.canonical_name == "benzene" {
             NameKind::Retained
         } else {

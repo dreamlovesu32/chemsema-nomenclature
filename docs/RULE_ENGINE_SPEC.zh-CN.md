@@ -114,8 +114,7 @@ status                researched/implemented/verified/unsupported/not-applicable
 tests                 正例、反例、边界、置换和往返用例 id
 ```
 
-规则状态只能单向提升，并需要证据：`researched -> implemented -> verified`。文档中存在但尚未
-实现的规则必须出现在覆盖台账中，不能因没有测试而消失。
+规则状态提升需要真实规范和公共行为证据：`researched -> implemented -> verified`。发现反例、错误源文或失效的公共路径时必须撤回/降级状态并记录原因，不能为保住旧完成声明维持错误状态。文档中存在但尚未实现的规则不能因没有测试而消失。
 
 ## 7. 英文第一阶段的模块边界
 
@@ -170,3 +169,8 @@ AI 可以快速实现变更，但任何新规则都必须先进入来源台账�
 P12.1/.3/.4 下，存在可用一般名不等于已选出PIN。默认图到首选名回退中的 `select_legacy_preferred_route` 使用现有NameDesignation请求资格，不能让早到的一般名截断后续首选构造。Unresolved、ResourceLimit、Internal不是普通未匹配，不能越过后被其他成功结果掩盖；主要P22/organic尝试及最终错误选择保留这些具体原因。
 
 旧InvalidInput/Unsupported尚不能可靠表示适用域，片段Ambiguous还有临时策略；本次不据此声称全路由所有权、规范优先级或A04已完成。独立四碳二酸图及真实succinic一般名／butanedioic首选构造用于回归；错误生产器仅验证协议，不充当化学规范证据。证据见work/nomenclature-english-development/runs/20261024-route-failure-propagation。
+
+
+## 2026-10-25 烃 AST 解释与可失败首选分析（部分迁移）
+
+parse_hydrocarbon_name只构造并校验真实图，旧canonical_name字段保留输入拼写作兼容，不再宣称该字段证明PIN；analyze_hydrocarbon_name把preferred结果和supplied属性单独返回。公共V1/V2消费同一解释与资格证据，生成失败不能取消已确定结构；无资格的源拼写不能借规范化输出或NameKind获得许可。源饱和裸母体以及有限无取代不饱和链/单环可依据AST编号、真实键与语法独立判断General；完整规则域仍未实现。旧同位素/立体/phane首选母体合同显式调用parse_preferred_hydrocarbon_name，尚未完成其全语法首选性分离，不把这一兼容校验当成通用结构解析入口。
