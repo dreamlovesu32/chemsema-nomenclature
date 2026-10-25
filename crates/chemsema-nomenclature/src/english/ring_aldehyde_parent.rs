@@ -202,7 +202,7 @@ pub(super) fn plan(
                 return Ok(None);
             }
             let atom = g.atoms.iter().find(|a| a.id == root).unwrap();
-            let attachment = if atom.atomic_number == 6 && kind == BondKind::Single {
+            let attachment = if atom.atomic_number == 6 && matches!(kind,BondKind::Single|BondKind::Double|BondKind::Triple) {
                 super::super::rooted_residue::carbon_child(g, parent, root, &set, 0)?
             } else if let Some(a) = ethers
                 .iter()

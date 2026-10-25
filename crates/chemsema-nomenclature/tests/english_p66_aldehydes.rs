@@ -1236,7 +1236,9 @@ fn p6664_organyloxy_alkanals_delegate_complete_fragments_to_p29() {
     for (name, smiles) in [
         ("methoxyacetaldehyde", "COCC=O"),
         ("3-phenoxypropanal", "O=CCCOc1ccccc1"),
-        ("2-(propan-2-yloxy)butanal", "CCC(OC(C)C)C=O"),
+        // P-63.2.2.2/P-16: (propan-2-yl)oxy retains its own marks;
+        // the outer compound prefix advances to square brackets.
+        ("2-[(propan-2-yl)oxy]butanal", "CCC(OC(C)C)C=O"),
         ("4-cyclohexyloxyhexanal", "O=CCCC(O C1CCCCC1)CC"),
     ] {
         let parsed = parse(name, NameKind::Preferred);
@@ -1260,8 +1262,20 @@ fn p6664_organyloxy_alkanals_delegate_complete_fragments_to_p29() {
         assert_eq!(named.name, name);
         assert!(named.decisions.iter().any(|decision| {
             decision.source_section.contains("P-66.6.4")
-                && decision.rule_id.contains("p29-organyloxy-alkanal")
+                // The mapped composer uses the registered source rule;
+                // legacy fragment families retain their own existing identity.
+                && (decision.rule_id == "en.iupac2013.p-66.6.4"
+                    || decision.rule_id.contains("p29-organyloxy-alkanal"))
         }));
+        if name=="2-[(propan-2-yl)oxy]butanal" {
+            let supplied=chemsema_nomenclature::analyze_name(&NameInput {
+                name:"2-(propan-2-yloxy)butanal".into(),language:NamingLanguage::English,
+                kind:Some(NameKind::Preferred),
+            },&chemsema_nomenclature::NameAnalysisOptions::default()).unwrap();
+            assert!(supplied.parsed.graph.is_isomorphic_to(&expected).unwrap());
+            assert!(supplied.input_requirement.is_err());
+            assert_eq!(supplied.supplied.designation,None);
+        }
     }
 }
 
@@ -1290,7 +1304,9 @@ fn p6664_methylidene_alkanals_keep_the_longer_aldehyde_parent_chain() {
         assert_eq!(named.name, name);
         assert!(named.decisions.iter().any(|decision| {
             decision.source_section.contains("P-44.3")
-                && decision.rule_id.contains("longest-chain-methylidene")
+                // P-44.3.2 now runs in the shared candidate program.
+                && (decision.rule_id == "en.iupac2013.p44.3.2"
+                    || decision.rule_id.contains("longest-chain-methylidene"))
         }));
     }
 }

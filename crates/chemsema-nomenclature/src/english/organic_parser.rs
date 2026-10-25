@@ -1608,15 +1608,17 @@ fn interpret_organic_ast_with_group(
         }
         if let OrganicPrefixAst::CarbonChild {locant,unit,..}=prefix {
             // P-29.2/P-46.0: construct the actual branch independently of
-            // naming, then join its typed single free valence to this carbon.
+            // naming, then join its actual typed free valence to this carbon.
             if *locant==0 || *locant>ast.carbons {return Err(invalid("carbon branch outside parent"));}
             let MononuclearSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,order,prefixes}=unit.as_ref() else {return Err(unsupported("noncarbon branch in carbon child AST"));};
-            if *order!=crate::graph::FreeValenceOrderV1::Single {return Err(unsupported("non-single carbon branch attachment"));}
+            // P-29.3.2: ylidene/ylidyne consume two/three parent
+            // valences. Final ordinary valence validation includes this bond.
+            let attachment_kind=match order {crate::graph::FreeValenceOrderV1::Single=>BondKind::Single,crate::graph::FreeValenceOrderV1::Double=>BondKind::Double,crate::graph::FreeValenceOrderV1::Triple=>BondKind::Triple};
             let (child,root)=carbon_residue_graph_at(*carbons,*attachment_locant,*order,parent_multiple_bonds,prefixes)?;
             let mut ids=std::collections::HashMap::new();
             for a in &child.atoms {let index=add(&mut g,a.atomic_number);ids.insert(a.id.clone(),index);}
             for b in &child.bonds {bond(&mut g,ids[&b.atoms[0]],ids[&b.atoms[1]],b.kind);}
-            bond(&mut g,*locant-1,ids[&root],BondKind::Single);continue;
+            bond(&mut g,*locant-1,ids[&root],attachment_kind);continue;
         }
         if let OrganicPrefixAst::Oxo {locant}=*prefix {
             // P-41/P-65.1.2.4/P-66.5.2: an oxo token makes a double
@@ -2111,9 +2113,11 @@ fn carbon_branch_token(word:&str)->Result<Option<(&str,usize,MononuclearSubstitu
                 let Some(end)=end else {return Err(invalid("unclosed carbon branch enclosure"));};
                 (&text[1..end],&text[end+1..])
             } else {
-                // Bare simple words end at yl; numbered compound words
-                // need an enclosure and are handled by the branch above.
-                let Some(end)=text.find("yl").map(|i|i+2) else {continue;};
+                // P-29.3.2: consume the complete yl/ylidene/ylidyne
+                // suffix; stopping inside ylidene discards a real double bond.
+                // Numbered compound words keep their enclosing marks above.
+                let Some(mut end)=text.find("yl").map(|i|i+2) else {continue;};
+                if text[end..].starts_with("idene") || text[end..].starts_with("idyne") {end+=5;}
                 (&text[..end],&text[end..])
             };
             if !tail.is_empty() && !tail.starts_with('-') {continue;}
@@ -2121,7 +2125,7 @@ fn carbon_branch_token(word:&str)->Result<Option<(&str,usize,MononuclearSubstitu
             // an yl ending inside a different nested prefix grammar.
             if !text.starts_with(['(','[','{']) && !inner.bytes().all(|b|b.is_ascii_alphabetic()) && inner!="tert-butyl" {continue;}
             let Some(parsed)=parse_carbon_residue_word(inner)? else {continue;};
-            if !matches!(parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {order:crate::graph::FreeValenceOrderV1::Single,..}) {continue;}
+            if !matches!(parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {..}) {continue;}
             let complex=inner!="tert-butyl" && matches!(&parsed.unit,MononuclearSubstituentAst::Hydrocarbyl {prefixes,attachment_locant,parent_multiple_bonds,..} if !prefixes.is_empty() || *attachment_locant!=1 || !parent_multiple_bonds.is_empty() && inner.contains('-'));
             let framed=text.starts_with(['(','[','{']);
             let marks=super::plan::derived_residue_marks(inner);
@@ -2211,7 +2215,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
     let branch_qualified=if ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..})) {
         let (g,root)=carbon_residue_graph_at(carbons,attachment_locant,order,parent_multiple_bonds,&ast.prefixes)?;
         let written=g.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
-        super::rooted_residue::source_path_qualified(&g,&root,&written)
+        super::rooted_residue::source_path_qualified(&g,&root,&written,order)
     } else {true};
     // P-57.1.2: a valid systematic expansion of this retained preferred
     // prefix remains General; source spelling is independent of its graph.

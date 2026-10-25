@@ -1379,6 +1379,17 @@ impl MappedNamePlan {
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
         }
+        // P-66.6.4: substituted aldehydes keep the chosen suffix while
+        // the actual lower groups and carbon children are realized as prefixes.
+        if principal_role==Some(GroupRole::PrincipalAldehyde) && !prefixes.is_empty()
+            && !result.decisions.iter().any(|d|d.source_section=="P-66.6.4") {
+            result.decisions.push(decision("P-66.6.4","composed actual lower functional and carbon-child prefixes on the mapped aldehyde parent"));
+        }
+        // P-29.3.2: the physical double/triple child attachment survives
+        // to realization; it is not a saturated child with a renamed suffix.
+        if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::Hydrocarbyl {order:FreeValenceOrderV1::Double|FreeValenceOrderV1::Triple,..})) {
+            result.decisions.push(decision("P-29.3.2","realized the actual cut carbon bond as a typed ylidene or ylidyne attachment"));
+        }
         if principal.is_some() {
             result.decisions.push(decision("P-41", "assigned principal and subordinate roles to actual, possibly overlapping functional occurrences"));
         }
@@ -2221,7 +2232,9 @@ fn plan_organic_graph_on_path(
         for carbon in &path {
             for (root,kind) in neighbors(graph,carbon) {
                 if !allowed.contains(root) || !graph.atoms.iter().any(|a|a.id==root&&a.atomic_number==6) {continue;}
-                if kind!=BondKind::Single {return Ok(None);}
+                // P-29.3.2/P-44.3: retain the actual external C-C order
+                // when the senior functional path leaves this carbon child out.
+                if !matches!(kind,BondKind::Single|BondKind::Double|BondKind::Triple) {return Ok(None);}
                 let set=super::rooted_residue::component(graph,root,carbon,&allowed);
                 if !accounted.is_disjoint(&set) {return Ok(None);}
                 let Some(child)=super::rooted_residue::carbon_child(graph,carbon,root,&set,0)? else {return Ok(None);};

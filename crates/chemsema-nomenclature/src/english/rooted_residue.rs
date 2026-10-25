@@ -1,7 +1,7 @@
 //! P-29/P-62: actual rooted carbon children, independent of closed-molecule seniority.
 use super::plan::{SubstituentAttachment as Attachment, SubstituentStructure as Structure};
-use crate::NamingFailure;
 use crate::graph::{BondKind, ChemicalGraphV1, FreeValenceOrderV1, RadicalState};
+use crate::NamingFailure;
 use std::collections::BTreeSet;
 
 fn neighbors<'a>(g: &'a ChemicalGraphV1, id: &str) -> Vec<(&'a str, BondKind)> {
@@ -40,13 +40,49 @@ pub(super) fn component(
 
 // P-29.3.2/P-32.1.1/P-62.2.3/P-41: the attachment supplies the substituent
 // suffix; OH and N are prefix roles even when they would win in a closed molecule.
-// This bounded family represents complete carbon trees with actual single/double/triple bonds, recursively mapped branches and a typed single external attachment.
+// This bounded family represents complete carbon trees with actual single/double/triple bonds, recursively mapped branches and one typed external attachment.
 pub(super) fn carbon_child(
     g: &ChemicalGraphV1,
     carrier: &str,
     root: &str,
     allowed: &BTreeSet<String>,
     depth: usize,
+) -> Result<Option<Attachment>, NamingFailure> {
+    // P-29.2/P-29.3.2: the actual cut bond supplies the free-valence
+    // order. A higher-order noncarbon carrier belongs to its own class owner.
+    let Some((_, kind)) = neighbors(g, root)
+        .into_iter()
+        .find(|(id, _)| *id == carrier)
+    else {
+        return Ok(None);
+    };
+    let order = match kind {
+        BondKind::Single => FreeValenceOrderV1::Single,
+        BondKind::Double => FreeValenceOrderV1::Double,
+        BondKind::Triple => FreeValenceOrderV1::Triple,
+        _ => return Ok(None),
+    };
+    if order != FreeValenceOrderV1::Single
+        && !g
+            .atoms
+            .iter()
+            .any(|a| a.id == carrier && a.atomic_number == 6)
+    {
+        return Ok(None);
+    }
+    carbon_child_with_order(g, carrier, root, allowed, depth, order)
+}
+
+// P-29.3.2/P-46: source interpretation supplies its explicit typed free
+// valence; an attached child supplies the actual cut bond. Neither is inferred
+// from a preferred spelling or from the remaining hydrogen deficit.
+fn carbon_child_with_order(
+    g: &ChemicalGraphV1,
+    carrier: &str,
+    root: &str,
+    allowed: &BTreeSet<String>,
+    depth: usize,
+    order: FreeValenceOrderV1,
 ) -> Result<Option<Attachment>, NamingFailure> {
     if depth > 16
         || allowed.len() > 256
@@ -65,10 +101,32 @@ pub(super) fn carbon_child(
     }
     // P-64.5.1/P-65.1.7: root C=O is acyl, not a 1-oxoalkyl PIN.
     // Noncarbon carrier families retain their separately owned acyl operations.
-    if neighbors(g,root).iter().any(|(id,k)|*k==BondKind::Double&&atom(id).atomic_number==8) {
-        if !g.atoms.iter().any(|a|a.id==carrier&&a.atomic_number==6) {return Ok(None);}
-        let Some(plan)=super::functional_acyl::plan_acyl_substituent(g,root,allowed)? else {return Ok(None);};
-        return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:Structure::Acyl {plan:Box::new(plan)}}));
+    if neighbors(g, root)
+        .iter()
+        .any(|(id, k)| *k == BondKind::Double && atom(id).atomic_number == 8)
+    {
+        // P-64.5.1: an acyl attachment is Single; a multiply attached
+        // carbonyl root is outside this reviewed acyl-child operation.
+        if order != FreeValenceOrderV1::Single {
+            return Ok(None);
+        }
+        if !g
+            .atoms
+            .iter()
+            .any(|a| a.id == carrier && a.atomic_number == 6)
+        {
+            return Ok(None);
+        }
+        let Some(plan) = super::functional_acyl::plan_acyl_substituent(g, root, allowed)? else {
+            return Ok(None);
+        };
+        return Ok(Some(Attachment {
+            parent_atom: carrier.into(),
+            attachment_atom: root.into(),
+            structure: Structure::Acyl {
+                plan: Box::new(plan),
+            },
+        }));
     }
     let mut carbons = BTreeSet::new();
     let mut todo = vec![root.to_owned()];
@@ -160,7 +218,8 @@ pub(super) fn carbon_child(
     };
     let mut candidates = Vec::new();
     for path in paths.into_iter().filter(|p| rank(p) == best) {
-        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path)? else {
+        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path, order)?
+        else {
             return Ok(None);
         };
         candidates.push(candidate);
@@ -199,7 +258,13 @@ pub(super) fn carbon_child(
                 .collect(),
             free_valences: vec![FreeValence {
                 locant: site,
-                order: FreeValenceOrder::Single,
+                // P-29.3.2.2/P-46: preserve the actual attachment order
+                // in the free-valence criterion as well as in realization.
+                order: match order {
+                    FreeValenceOrderV1::Single => FreeValenceOrder::Single,
+                    FreeValenceOrderV1::Double => FreeValenceOrder::Double,
+                    FreeValenceOrderV1::Triple => FreeValenceOrder::Triple,
+                },
             }],
             nonstandard_bonding_atoms: vec![],
             substituents: branches
@@ -293,9 +358,15 @@ pub(super) fn carbon_child(
 // P-46.1/P-12.4: source qualification checks the written atom mapping,
 // not whether a generated string reproduces the source word. Interpretation
 // has already constructed this real ordinary tree independently.
-pub(super) fn source_path_qualified(g: &ChemicalGraphV1, root: &str, written: &[String]) -> bool {
+pub(super) fn source_path_qualified(
+    g: &ChemicalGraphV1,
+    root: &str,
+    written: &[String],
+    order: FreeValenceOrderV1,
+) -> bool {
     let allowed = g.atoms.iter().map(|a| a.id.clone()).collect();
-    let Ok(Some(selected)) = carbon_child(g, "__external__", root, &allowed, 0) else {
+    let Ok(Some(selected)) = carbon_child_with_order(g, "__external__", root, &allowed, 0, order)
+    else {
         return false;
     };
     let Structure::Hydrocarbyl { atoms, .. } = &selected.structure else {
@@ -330,6 +401,7 @@ fn carbon_child_on_path(
     allowed: &BTreeSet<String>,
     depth: usize,
     mut path: Vec<String>,
+    order: FreeValenceOrderV1,
 ) -> Result<Option<Attachment>, NamingFailure> {
     let atom = |id: &str| g.atoms.iter().find(|a| a.id == id).unwrap();
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
@@ -341,7 +413,13 @@ fn carbon_child_on_path(
                 continue;
             }
             if id == carrier {
-                if carbon != root || kind != BondKind::Single {
+                let actual = match kind {
+                    BondKind::Single => Some(FreeValenceOrderV1::Single),
+                    BondKind::Double => Some(FreeValenceOrderV1::Double),
+                    BondKind::Triple => Some(FreeValenceOrderV1::Triple),
+                    _ => None,
+                };
+                if carbon != root || actual != Some(order) {
                     return Ok(None);
                 }
                 continue;
@@ -349,12 +427,35 @@ fn carbon_child_on_path(
             // P-64.5.1/P-66.6.1.3/P-46: an actual internal ketone
             // or terminal CHO becomes oxo in this numbered carbon branch;
             // unreviewed other carbonyl classes decline.
-            if kind==BondKind::Double && atom(id).atomic_number==8 {
-                let occurrence=crate::chemistry::FunctionalOccurrence::Carbonyl {carbon:carbon.clone(),oxygen:id.into()};
-                if !allowed.contains(id) || !covered.insert(id.into()) || !matches!(super::plan::classical_carbonyl_class(g,&occurrence),Some("ketones"|"aldehydes")) {return Ok(None);}
-                branches.push(Attachment {parent_atom:carbon.clone(),attachment_atom:id.into(),structure:Structure::Oxo {oxygen:id.into()}});continue;
+            if kind == BondKind::Double && atom(id).atomic_number == 8 {
+                let occurrence = crate::chemistry::FunctionalOccurrence::Carbonyl {
+                    carbon: carbon.clone(),
+                    oxygen: id.into(),
+                };
+                if !allowed.contains(id)
+                    || !covered.insert(id.into())
+                    || !matches!(
+                        super::plan::classical_carbonyl_class(g, &occurrence),
+                        Some("ketones" | "aldehydes")
+                    )
+                {
+                    return Ok(None);
+                }
+                branches.push(Attachment {
+                    parent_atom: carbon.clone(),
+                    attachment_atom: id.into(),
+                    structure: Structure::Oxo { oxygen: id.into() },
+                });
+                continue;
             }
-            if kind != BondKind::Single || !allowed.contains(id) || !covered.insert(id.into()) {
+            // P-29.3.2: another actual C=C/C#C cut can be a recursively
+            // mapped carbon child. Heteroatom roles retain their single bonds.
+            if (kind != BondKind::Single
+                && !(atom(id).atomic_number == 6
+                    && matches!(kind, BondKind::Double | BondKind::Triple)))
+                || !allowed.contains(id)
+                || !covered.insert(id.into())
+            {
                 return Ok(None);
             }
             let a = atom(id);
@@ -468,7 +569,7 @@ fn carbon_child_on_path(
         structure: Structure::Hydrocarbyl {
             atoms: path,
             parent_multiple_bonds,
-            order: FreeValenceOrderV1::Single,
+            order,
             branches,
         },
     }))
