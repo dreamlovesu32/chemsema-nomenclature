@@ -150,7 +150,9 @@ pub enum FunctionalOccurrence {
         oxygen: String,
         organyl: String,
     },
-    /// Local C(=O)-Ch-C connectivity; the naming language chooses the role.
+    /// Local C(=Ch)-Ch'-C connectivity with at least one non-O chalcogen.
+    /// The legacy `oxo` field denotes the actual double-bonded atom ID;
+    /// its element is retained in the graph, never assumed to be oxygen.
     ChalcogenEster {
         carbon: String,
         oxo: String,
@@ -259,7 +261,25 @@ pub fn functional_occurrences(
                     atomic_number: atom.atomic_number,
                 });
             }
-            if atom.atomic_number != 8 || kind != BondKind::Double {
+            // P-65.6.3.3.7.1/P-65.1.5: detect each actual ester role
+            // before choosing a language-specific principal class.
+            if !matches!(atom.atomic_number,8|16|34|52) || kind != BondKind::Double {
+                continue;
+            }
+            if atom.atomic_number!=8 {
+                if atom.formal_charge==0 && atom.implicit_hydrogens==0
+                    && atom.radical==crate::graph::RadicalState::None && neighbors(&atom.id).len()==1 {
+                    for &(carrier,bond) in &adjacent {
+                        if !matches!(carrier.atomic_number,8|16|34|52)||bond!=BondKind::Single
+                            ||carrier.formal_charge!=0||carrier.implicit_hydrogens!=0
+                            ||carrier.radical!=crate::graph::RadicalState::None {continue;}
+                        let cn=neighbors(&carrier.id);
+                        if cn.len()==2 && let Some((organyl,BondKind::Single))=cn.iter().find(|(a,_)|a.id!=carbon.id)
+                            && organyl.atomic_number==6 {
+                            facts.push(FunctionalOccurrence::ChalcogenEster {carbon:carbon.id.clone(),oxo:atom.id.clone(),chalcogen:carrier.id.clone(),organyl:organyl.id.clone()});
+                        }
+                    }
+                }
                 continue;
             }
             facts.push(FunctionalOccurrence::Carbonyl {

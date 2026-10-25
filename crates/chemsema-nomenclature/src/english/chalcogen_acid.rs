@@ -45,7 +45,7 @@ impl ChalcogenAcidAnionSite {
 }
 
 // P-15.5.2/P-65.1.5.1/P-65.6.2.1: lexical affixes, never complete molecule rows.
-fn anion_suffix(a:u8,b:u8)->String {
+pub(crate) fn anion_suffix(a:u8,b:u8)->String {
     let affix=|z|match z {16=>"thio",34=>"seleno",52=>"telluro",_=>""};
     if a==b {format!("(di{}ate)",affix(a))}
     else {let mut words=[affix(a),affix(b)];words.sort();format!("{}{}ate",words[0],words[1])}

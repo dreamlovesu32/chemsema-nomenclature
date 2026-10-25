@@ -38,7 +38,7 @@ impl FunctionalAcylKind {
     fn hydrogen(self) -> u8 {
         u8::from(self == Self::Imino)
     }
-    fn prefix(self) -> &'static str {
+    pub(crate) fn prefix(self) -> &'static str {
         match self {
             Self::Oxo => "oxo",
             Self::Thio => "sulfanylidene",

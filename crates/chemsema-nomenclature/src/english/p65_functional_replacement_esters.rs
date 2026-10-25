@@ -1,6 +1,5 @@
 //! P-65.6.3.3.7 esters of acids modified by functional replacement.
 
-use super::alkane::ALKANE_ROOTS;
 use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -30,8 +29,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    source("S-ethyl hexanethioate", "CCCCCC(=O)SCC"),
-    source("O-ethyl hexaneselenoate", "CCCCCC(=[Se])OCC"),
     source("methyl ethanimidate", "CC(=N)OC"),
     alternative("methyl acetimidate", "CC(=N)OC"),
     source("ethyl propanehydrazonate", "CCC(=NN)OCC"),
@@ -152,54 +149,23 @@ pub(crate) fn name_p65_6_3_3_7_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-65.6.3.3.7.1: migrated real sites use the common mapped plan.
+    // No enumeration of complete linear candidate graphs remains here.
+    if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure)
+        && plan.groups().iter().any(|g|g.role==super::plan::GroupRole::PrincipalEster
+            && matches!(g.occurrence,crate::chemistry::FunctionalOccurrence::ChalcogenEster {..})) {
+        let named=plan.render()?;
+        if !crate::engine::public_name_kind_matches(&named.name,named.kind,kind) {
+            return Err(unsupported("mapped functional ester lacks requested name designation"));
+        }
+        return Ok(named);
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
             .map_err(invalid)?
         {
             return Ok(result(source));
-        }
-    }
-    if kind == NameKind::Preferred {
-        let carbon_total = graph
-            .atoms
-            .iter()
-            .filter(|atom| atom.atomic_number == 6)
-            .count();
-        // P-65.6.3.3.7.1/P-65.1.5: generate the two constitutional
-        // possibilities for a mono-functional-replacement carboxylic ester.
-        // The attachment symbol is derived from the actual single-bond atom;
-        // it is not accepted as an arbitrary textual prefix.
-        for acid_carbons in 1..ALKANE_ROOTS.len() {
-            let Some(organyl_carbons) = carbon_total.checked_sub(acid_carbons) else {
-                continue;
-            };
-            if organyl_carbons == 0 || organyl_carbons >= ALKANE_ROOTS.len() {
-                continue;
-            }
-            for replacement in [
-                ReplacementChalcogen::Sulfur,
-                ReplacementChalcogen::Selenium,
-                ReplacementChalcogen::Tellurium,
-            ] {
-                for attachment in [Attachment::Oxygen, Attachment::Replacement] {
-                    let candidate = linear_replacement_ester_graph(
-                        acid_carbons,
-                        organyl_carbons,
-                        replacement,
-                        attachment,
-                    )?;
-                    if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-                        let name = linear_replacement_ester_name(
-                            acid_carbons,
-                            organyl_carbons,
-                            replacement,
-                            attachment,
-                        );
-                        return Ok(generated_replacement_result(&name, attachment));
-                    }
-                }
-            }
         }
     }
     Err(unsupported(
@@ -218,30 +184,19 @@ pub(crate) fn parse_p65_6_3_3_7(
             ),
         });
     }
-    if kind == NameKind::Preferred {
-        if let Some((acid_carbons, organyl_carbons, replacement, attachment)) =
-            parse_linear_replacement_ester_name(name)
-        {
-            let graph = linear_replacement_ester_graph(
-                acid_carbons,
-                organyl_carbons,
-                replacement,
-                attachment,
-            )?;
-            let canonical_name = linear_replacement_ester_name(
-                acid_carbons,
-                organyl_carbons,
-                replacement,
-                attachment,
-            );
-            let named = generated_replacement_result(&canonical_name, attachment);
-            return Ok(P656337ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
+    // P-12/P-65.6.3.3.7.1: compatibility admission consumes direct
+    // AST source qualification; canonical naming alone cannot authorize it.
+    if let Some(a)=super::organic_parser::analyze_organic_name(name)?
+        && matches!(a.parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Ester {double_chalcogen,carrier,..} if double_chalcogen!=8||carrier!=8) {
+        let syntax=!a.parsed.ast.unqualified_syntax;
+        let preferred=a.input_is_preferred==Some(true)&&!a.parsed.ast.general_form;
+        if !syntax || !(kind==NameKind::Preferred&&preferred || kind==NameKind::Systematic&&(preferred||a.parsed.ast.general_form)) {
+            return Err(unsupported("functional ester source lacks requested qualification"));
         }
+        let selected=a.preferred.ok();
+        return Ok(P656337ParseResult {graph:a.parsed.graph,
+            canonical_name:selected.as_ref().map_or_else(||name.into(),|n|n.name.clone()),
+            decisions:selected.map_or_else(Vec::new,|n|n.decisions),kind});
     }
     let source = SOURCE_NAMES
         .iter()
@@ -255,163 +210,6 @@ pub(crate) fn parse_p65_6_3_3_7(
         decisions: named.decisions,
         kind,
     })
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-enum ReplacementChalcogen {
-    Sulfur,
-    Selenium,
-    Tellurium,
-}
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-enum Attachment {
-    Oxygen,
-    Replacement,
-}
-
-impl ReplacementChalcogen {
-    fn element_symbol(self) -> &'static str {
-        match self {
-            Self::Sulfur => "S",
-            Self::Selenium => "Se",
-            Self::Tellurium => "Te",
-        }
-    }
-
-    fn smiles_atom(self) -> &'static str {
-        match self {
-            Self::Sulfur => "S",
-            Self::Selenium => "[Se]",
-            Self::Tellurium => "[Te]",
-        }
-    }
-
-    fn acid_infix(self) -> &'static str {
-        match self {
-            Self::Sulfur => "thio",
-            Self::Selenium => "seleno",
-            Self::Tellurium => "telluro",
-        }
-    }
-}
-
-fn linear_organyl_name(carbons: usize) -> String {
-    format!("{}yl", ALKANE_ROOTS[carbons])
-}
-
-fn parse_linear_organyl_name(name: &str) -> Option<usize> {
-    let root = name.strip_suffix("yl")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count > 0)
-}
-
-fn replacement_ester_acid_name(acid_carbons: usize, replacement: ReplacementChalcogen) -> String {
-    format!(
-        "{}ane{}ate",
-        ALKANE_ROOTS[acid_carbons],
-        replacement.acid_infix()
-    )
-}
-
-fn parse_replacement_ester_acid_name(name: &str) -> Option<(usize, ReplacementChalcogen)> {
-    for replacement in [
-        ReplacementChalcogen::Sulfur,
-        ReplacementChalcogen::Selenium,
-        ReplacementChalcogen::Tellurium,
-    ] {
-        let suffix = format!("ane{}ate", replacement.acid_infix());
-        if let Some(root) = name.strip_suffix(&suffix) {
-            if let Some(acid_carbons) = ALKANE_ROOTS
-                .iter()
-                .position(|candidate| *candidate == root)
-                .filter(|count| *count > 0)
-            {
-                return Some((acid_carbons, replacement));
-            }
-        }
-    }
-    None
-}
-
-fn linear_replacement_ester_name(
-    acid_carbons: usize,
-    organyl_carbons: usize,
-    replacement: ReplacementChalcogen,
-    attachment: Attachment,
-) -> String {
-    let attachment_symbol = match attachment {
-        Attachment::Oxygen => "O",
-        Attachment::Replacement => replacement.element_symbol(),
-    };
-    format!(
-        "{attachment_symbol}-{} {}",
-        linear_organyl_name(organyl_carbons),
-        replacement_ester_acid_name(acid_carbons, replacement)
-    )
-}
-
-fn parse_linear_replacement_ester_name(
-    name: &str,
-) -> Option<(usize, usize, ReplacementChalcogen, Attachment)> {
-    let (organyl_part, acid_part) = name.split_once(' ')?;
-    let (symbol, organyl) = organyl_part.split_once('-')?;
-    let organyl_carbons = parse_linear_organyl_name(organyl)?;
-    let (acid_carbons, replacement) = parse_replacement_ester_acid_name(acid_part)?;
-    let attachment = if symbol == "O" {
-        Attachment::Oxygen
-    } else if symbol == replacement.element_symbol() {
-        Attachment::Replacement
-    } else {
-        return None;
-    };
-    Some((acid_carbons, organyl_carbons, replacement, attachment))
-}
-
-fn linear_replacement_ester_graph(
-    acid_carbons: usize,
-    organyl_carbons: usize,
-    replacement: ReplacementChalcogen,
-    attachment: Attachment,
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    let acid_chain = "C".repeat(acid_carbons);
-    let organyl_chain = "C".repeat(organyl_carbons);
-    let smiles = match attachment {
-        // P-65.6.3.3.7.1: O-organyl means that the replacement chalcogen is
-        // double bonded at the acyl center.
-        Attachment::Oxygen => format!(
-            "{acid_chain}(={})O{organyl_chain}",
-            replacement.smiles_atom()
-        ),
-        // S-/Se-/Te-organyl means that the replacement chalcogen is the
-        // single-bond attachment atom and the carbonyl remains C=O.
-        Attachment::Replacement => format!(
-            "{acid_chain}(=O){}{organyl_chain}",
-            replacement.smiles_atom()
-        ),
-    };
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn generated_replacement_result(name: &str, attachment: Attachment) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p65.6.3.3.7.1.linear-functional-replacement.generated".into(),
-            source_section: "P-65.6.3.3.7.1/P-65.1.5".into(),
-            summary: match attachment {
-                Attachment::Oxygen => "identified the replacement chalcogen at the acyl double bond and prefixed the organyl component with O to record its actual ester attachment",
-                Attachment::Replacement => "identified the replacement chalcogen as the ester attachment atom and prefixed the organyl component with that element symbol",
-            }
-            .into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -515,5 +313,16 @@ mod tests {
     #[test]
     fn attachment_symbol_must_match_the_graph_path() {
         assert!(parse_p65_6_3_3_7("Se-ethyl butanethioate", NameKind::Preferred).is_err());
+    }
+
+    #[test]
+    fn migrated_owner_consumes_source_qualification_and_complete_children() {
+        let general="O-isopropyl ethanethioate";
+        assert!(parse_p65_6_3_3_7(general,NameKind::Preferred).is_err());
+        let parsed=parse_p65_6_3_3_7(general,NameKind::Systematic).unwrap();
+        assert!(parsed.graph.is_isomorphic_to(&crate::smiles::parse_smiles("CC(=S)OC(C)C").unwrap()).unwrap());
+        assert!(parse_p65_6_3_3_7("O-(2-(dimethylamino)ethyl) ethanethioate",NameKind::Preferred).is_err());
+        let named=parse_p65_6_3_3_7("O-[2-(dimethylamino)ethyl] ethanethioate",NameKind::Preferred).unwrap();
+        assert!(named.graph.is_isomorphic_to(&crate::smiles::parse_smiles("CC(=S)OCCN(C)C").unwrap()).unwrap());
     }
 }
