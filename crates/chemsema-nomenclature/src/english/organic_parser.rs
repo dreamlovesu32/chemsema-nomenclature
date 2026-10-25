@@ -76,8 +76,13 @@ pub enum OrganicSourceMethod {
     /// P-62.2.2.1 methods (2)/(3): all R units are source prefixes.
     NitrogenParentPrefixes,
 }
+/// P-64.2.1.2/P-66.6.1.2.1: source parent vocabulary has its own
+/// retained/general policy, independent of the eventual preferred parent.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CarbonylParentSpelling { Systematic, Acetone, Formaldehyde, Acetaldehyde }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OrganicNameAst {
+    pub carbonyl_spelling: Option<CarbonylParentSpelling>,
     pub source_method: OrganicSourceMethod,
     pub family: ParentFamily,
     pub carbons: usize,
@@ -241,7 +246,7 @@ pub(crate) fn interpret_mapped_organic_ast(
     if carbonyl {ast.unqualified_syntax |= validate_organic_numbering(&ast).is_err();}
     // P-44/P-45/P-12: construct first, then assess the written parent
     // mapping. An unproved/inferior source choice never destroys the graph.
-    if ast.source_method==OrganicSourceMethod::Substitutive && ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..})) {
+    if ast.source_method==OrganicSourceMethod::Substitutive && ast.carbonyl_spelling!=Some(CarbonylParentSpelling::Acetone) && ast.principal!=OrganicPrincipalAst::Hydride && ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {..})) {
         ast.unqualified_syntax |= !super::plan::source_parent_path_qualified(&graph,ast.carbons);
     }
     Ok(ParsedOrganicName {
@@ -292,6 +297,7 @@ fn parse_organic_ast_with_suffix_sites(
         (None, name)
     };
     let mut parent = None;
+    let mut carbonyl_spelling=None;
     let mut parent_multiple_bonds=Vec::new();
     // P-66.1.1.1.1/.2: vocabulary and suffix operations identify a parent,
     // never a complete-compound answer. Actual O/N bonds are assembled later.
@@ -394,8 +400,9 @@ fn parse_organic_ast_with_suffix_sites(
             ("formaldehyde",1,vec![1],false),("acetaldehyde",2,vec![1],false),
             ("acetone",3,vec![2],true)] {
             if let Some(prefix)=body.strip_suffix(word) {
-                // P-64.2.1: acetone is an unsubstituted general retained name.
-                if word=="acetone" && !prefix.is_empty() {continue;}
+                // P-64.2.1.2/P-66.6.1.2.1: retain source-parent spelling;
+                // general acetone substitution is permitted on real C-H sites.
+                carbonyl_spelling=Some(match word {"acetone"=>CarbonylParentSpelling::Acetone,"formaldehyde"=>CarbonylParentSpelling::Formaldehyde,_=>CarbonylParentSpelling::Acetaldehyde});
                 let principal=if word=="acetone" {OrganicPrincipalAst::Ketone {locants}}else{OrganicPrincipalAst::Aldehyde {locants}};
                 parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,principal,general));
                 break;
@@ -430,6 +437,7 @@ fn parse_organic_ast_with_suffix_sites(
                     let family=if bonds.is_empty() {ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain};
                     let general=aldehyde && carbons<=2 && locants.len()==1 && bonds.is_empty();
                     parent_multiple_bonds=bonds;
+                    carbonyl_spelling=Some(CarbonylParentSpelling::Systematic);
                     parent=Some((stem[..offset].into(),family,carbons,if aldehyde {OrganicPrincipalAst::Aldehyde {locants}}else{OrganicPrincipalAst::Ketone {locants}},general));
                     break;
                 }
@@ -752,6 +760,9 @@ fn parse_organic_ast_with_suffix_sites(
                 .map(str::parse::<usize>)
                 .collect::<Result<Vec<_>, _>>()
                 .map_err(|_| invalid("invalid prefix locant list"))?;
+            // P-14.3.5: actual attachment sites survive interpretation,
+            // but descending written locant citation is not qualified syntax.
+            syntax_qualified &= locants.windows(2).all(|w|w[0]<=w[1]);
             (Some(locants), tail)
         } else {
             (None, rest)
@@ -776,6 +787,11 @@ fn parse_organic_ast_with_suffix_sites(
                 // P-14.3.4.6: e.g. methylpropanedinitrile has one
                 // substitutable skeletal position; keep the actual attachment.
                 vec![position;count]
+            } else if carbonyl_spelling==Some(CarbonylParentSpelling::Acetone) && count==1
+                && tail.is_empty() && prefixes.is_empty() && carbon_units.is_empty() {
+                // P-14.3.4.3: one kind of substitutable H in the symmetric
+                // retained parent. This proves only one complete modifier.
+                vec![1]
             } else {return Ok(None);};
             if positions.len()!=count || positions.iter().any(|l|*l==0||*l>carbons) {return Err(invalid("carbon branch count or locants outside parent"));}
             citation_words.push(citation_word.clone());
@@ -907,8 +923,11 @@ fn parse_organic_ast_with_suffix_sites(
         });
         // P-14.3.4.6: concatenated unlocanted units also apply to a
         // two-carbon retained parent whose only substitutable site is carbon2.
-        let single_carbon_position=sole_parent_prefix_position(&principal,carbons).is_some();
-        if !tail.is_empty() && !tail.starts_with('-') && carbons != 1 && !single_carbon_position {
+        // P-14.3.4/P-64.2.1.2: lexical reading of an omitted-locant
+        // retained prefix stream does not prove a unique site allocation.
+        let omitted_locant_prefix_stream=sole_parent_prefix_position(&principal,carbons).is_some()
+            || carbonyl_spelling==Some(CarbonylParentSpelling::Acetone);
+        if !tail.is_empty() && !tail.starts_with('-') && carbons != 1 && !omitted_locant_prefix_stream {
             return Ok(None);
         }
         rest = tail.strip_prefix('-').unwrap_or(tail);
@@ -937,6 +956,15 @@ fn parse_organic_ast_with_suffix_sites(
         OrganicPrincipalAst::Polyamine { locants } => 2 * locants.len(),
         _ => 0,
     };
+    // P-14.3.4.3/.5/P-12.4: terminal symmetry proves one modifier,
+    // not two-to-four unlocanted halogen replacements. Allocating these
+    // on one vs both methyl ends yields nonisomorphic complete structures.
+    if carbonyl_spelling==Some(CarbonylParentSpelling::Acetone) && prefixes.is_empty()
+        && carbon_units.iter().all(|u|u.locants.is_none() && matches!(u.atomic_number,9|17|35|53)
+            && u.oxo_ligands.is_none() && u.amino_children.is_none() && !u.cyano && !u.oxo)
+        && (2..=4).contains(&carbon_units.iter().map(|u|u.count).sum::<usize>()) {
+        return Err(NamingFailure::Ambiguous {message:"P-14.3.4/P-64.2.1.2: omitted retained-acetone prefix locants allow distinct allocations across its two methyl ends".into()});
+    }
     let carbon_unit_count = carbon_units.len();
     for (index, unit) in carbon_units.into_iter().enumerate() {
         let ParsedCarbonPrefixUnit {
@@ -963,6 +991,11 @@ fn parse_organic_ast_with_suffix_sites(
                 return Err(invalid("prefix multiplier and locant count disagree"));
             }
             locants
+        } else if carbonyl_spelling==Some(CarbonylParentSpelling::Acetone)
+            && carbon_unit_count==1 && count==1 && prefixes.is_empty() {
+            // P-14.3.4.3: all six parent H are one symmetry class for
+            // monosubstitution; two modifiers would require an allocation.
+            vec![1]
         } else if carbons == 1 && family == ParentFamily::SaturatedCarbonChain {
             vec![1; count]
         } else if let Some(sites) = removed_h_sites {
@@ -1125,7 +1158,13 @@ fn parse_organic_ast_with_suffix_sites(
             .all(|site|prefixes.iter().all(|p|matches!(p,OrganicPrefixAst::Oxo {..}) || organic_prefix_word_locant(p).1!=site)) {
         general_form=true;
     }
+    // P-14.3.5: written site citation is not a sorted comparison key.
+    // Preserve a real graph but do not qualify a descending suffix list.
+    if let OrganicPrincipalAst::Ketone {ref locants}|OrganicPrincipalAst::Aldehyde {ref locants}=principal {
+        syntax_qualified &= locants.windows(2).all(|w|w[0]<w[1]);
+    }
     let ast = OrganicNameAst {
+        carbonyl_spelling,
         source_method:OrganicSourceMethod::Substitutive,
         family,
         carbons,
@@ -1198,6 +1237,18 @@ fn interpret_organic_ast_with_group(
     {
         return Err(invalid("parent size outside the direct grammar"));
     }
+    // P-64.2.1.2/P-66.6.1.2.1: lexical parent metadata must agree
+    // with its structural parent/suffix; it cannot label a different graph.
+    let spelling_valid=match ast.carbonyl_spelling {
+        Some(CarbonylParentSpelling::Acetone)=>ast.family==ParentFamily::SaturatedCarbonChain && ast.carbons==3
+            && matches!(&ast.principal,OrganicPrincipalAst::Ketone {locants} if locants.as_slice()==[2]),
+        Some(CarbonylParentSpelling::Formaldehyde|CarbonylParentSpelling::Acetaldehyde)=>ast.family==ParentFamily::SaturatedCarbonChain
+            && ast.carbons==if ast.carbonyl_spelling==Some(CarbonylParentSpelling::Formaldehyde) {1}else{2}
+            && matches!(&ast.principal,OrganicPrincipalAst::Aldehyde {locants} if locants.as_slice()==[1]),
+        Some(CarbonylParentSpelling::Systematic)=>matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}),
+        None=>true,
+    };
+    if !spelling_valid {return Err(invalid("retained carbonyl spelling contradicts its typed parent and suffix"));}
     // P-63.1.1.1: a phenol parent cannot promise another suffix/site.
     if ast.family == ParentFamily::PhenolParent
         && ast.principal != (OrganicPrincipalAst::Alcohol { locant: 1 }) {
@@ -1785,6 +1836,13 @@ pub(crate) fn carbonyl_name_designation(name:&str)->Option<Option<super::general
     if !matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}) {return None;}
     let parsed=interpret_mapped_organic_ast(ast).ok()?;
     if parsed.ast.unqualified_syntax {return Some(None);}
+    if parsed.ast.carbonyl_spelling==Some(CarbonylParentSpelling::Acetone) {
+        // P-64.2.1.2/P-41: a retained source need not choose the PIN's
+        // parent, but a senior suffix class cannot be hidden by this word.
+        let facts=crate::chemistry::functional_occurrences(&parsed.graph).ok()?;
+        return Some((super::plan::principal_functional_class(&parsed.graph,&facts)==Some("ketones"))
+            .then_some(D::RetainedGeneral));
+    }
     // P-41/P-12: do not confer PIN when the written suffix omits
     // another principal occurrence or the actual mapped choice is unresolved.
     let plan=match plan_organic_graph(&parsed.graph) {Ok(Some(p))=>p.structure?,_=>return Some(None)};
@@ -1793,7 +1851,6 @@ pub(crate) fn carbonyl_name_designation(name:&str)->Option<Option<super::general
     let expected=sites.iter().map(|(c,_)|c.clone()).collect::<std::collections::BTreeSet<_>>();
     let actual=plan.groups().iter().filter(|g|g.role==role).map(|g|g.parent_atom.clone()).collect::<std::collections::BTreeSet<_>>();
     if expected!=actual {return Some(None);}
-    if name=="acetone" {return Some(Some(D::RetainedGeneral));}
     if parsed.ast.general_form {return Some(Some(D::GeneralSystematic));}
     Some(Some(if matches!(name,"formaldehyde"|"acetaldehyde") {D::RetainedPreferred}else{D::Preferred}))
 }
@@ -2444,6 +2501,7 @@ pub(crate) fn carbon_residue_graph_at(
         ));
     }
     let ast = OrganicNameAst {
+        carbonyl_spelling:None,
         source_method:OrganicSourceMethod::Substitutive,
         family: if parent_multiple_bonds.is_empty() {ParentFamily::SaturatedCarbonChain}else{ParentFamily::UnsaturatedCarbonChain},
         carbons,

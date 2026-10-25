@@ -357,6 +357,7 @@ pub(crate) fn general_amine_ast(
         ),
     };
     Ok(Some(OrganicNameAst {
+            carbonyl_spelling:None,
         // P-62.2.2.1: this graph projection is not a selected carbon parent.
         source_method:super::organic_parser::OrganicSourceMethod::NitrogenParentPrefixes,
         family,

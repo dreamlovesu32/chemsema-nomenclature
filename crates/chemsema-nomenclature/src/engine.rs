@@ -3683,6 +3683,11 @@ impl EnglishIupac2013Engine {
             if analysis.parsed.ast.general_form && !analysis.parsed.ast.unqualified_syntax {
                 warnings.push("input uses a source-permitted general form; canonical-name designation does not classify the input spelling as PIN".into());
             }
+            if analysis.parsed.ast.carbonyl_spelling==Some(crate::english::organic_parser::CarbonylParentSpelling::Acetone) {
+                // P-64.2.1.2: this source-parent operation actually built
+                // the graph; its retained General status is not the PIN output.
+                decisions.push(crate::english::plan::decision("P-64.2.1","P-64.2.1.2: interpreted the retained general acetone parent and its actual prefix substitutions independently of preferred-parent selection"));
+            }
             decisions.push(RuleDecision { rule_id: "en.iupac2013.p14.3.3".into(), source_section: "P-14.3.3".into(), summary: "interpreted parent, suffix, prefix locants and actual bonds before preferred-form analysis".into() });
             append_public_name_writing_decisions(&canonical_name, kind, &mut decisions);
             return Ok(NameParseResult {

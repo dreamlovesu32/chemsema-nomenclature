@@ -467,7 +467,7 @@ fn input_designation_and_systematic_request_are_independent_of_canonical_pin() {
     assert!(g.is_isomorphic_to(&parsed.graph).unwrap());
 }
 #[test]
-fn valid_interpreted_ionic_structure_survives_unavailable_selected_analysis() {
+fn previously_unavailable_ether_salt_uses_its_actual_mapped_anion() {
     let s = BondKind::Single;
     let g = mol(
         &[
@@ -493,7 +493,18 @@ fn valid_interpreted_ionic_structure_survives_unavailable_selected_analysis() {
     let name = "sodium 3-methoxypropanoate";
     let parsed = parse_ionic_name(name).unwrap().unwrap();
     assert!(g.is_isomorphic_to(&parsed.graph).unwrap());
-    assert!(plan_ionic_graph(&g).unwrap().is_none());
+    // P-63.2.2/P-65.6.2.1/P-72.2.2.2.1.1/P-77.3.1: the actual
+    // methoxy acid-derived anion is now represented; unsupported is no longer
+    // the contract for this independent charged target.
+    let named = plan_ionic_graph(&g)
+        .unwrap()
+        .unwrap()
+        .render(NameKind::Preferred)
+        .unwrap();
+    assert_eq!(named.name, name);
+    for section in ["P-63.2.2", "P-72.2.2.2.1.1", "P-77.3.1"] {
+        assert!(named.decisions.iter().any(|d| d.source_section == section));
+    }
     let result = name_to_structure(&NameInput {
         name: name.into(),
         language: NamingLanguage::English,
@@ -501,21 +512,27 @@ fn valid_interpreted_ionic_structure_survives_unavailable_selected_analysis() {
     })
     .unwrap();
     assert!(g.is_isomorphic_to(&result.graph).unwrap());
-    assert!(
-        result
-            .warnings
-            .iter()
-            .any(|w| w.contains("analysis unavailable"))
-    );
-    assert!(
-        name_to_structure(&NameInput {
-            name: name.into(),
-            language: NamingLanguage::English,
-            kind: Some(NameKind::Preferred)
-        })
-        .is_err()
+    let preferred = name_to_structure(&NameInput {
+        name: name.into(),
+        language: NamingLanguage::English,
+        kind: Some(NameKind::Preferred),
+    })
+    .unwrap();
+    assert!(g.is_isomorphic_to(&preferred.graph).unwrap());
+    assert_eq!(
+        structure_to_name(
+            &g,
+            &NamingOptions {
+                language: NamingLanguage::English,
+                kind: NameKind::Preferred
+            }
+        )
+        .unwrap()
+        .name,
+        name
     );
 }
+
 #[test]
 fn unsubstitutable_general_isopropoxide_is_lexical_not_a_salt_answer() {
     use chemsema_nomenclature::english::ionic_plan::analyze_ionic_name;

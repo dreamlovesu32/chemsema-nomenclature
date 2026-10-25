@@ -983,7 +983,17 @@ impl MappedNamePlan {
                 let multiple=self.parent_multiple_bonds();
                 let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
                 let triples=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
-                let named=render_functional_result(if principal_role==Some(GroupRole::PrincipalKetone) {OxygenFunctionClass::Ketone}else{OxygenFunctionClass::Aldehyde},self.numbering.len(),&sites,&doubles,&triples)?;
+                let mut named=render_functional_result(if principal_role==Some(GroupRole::PrincipalKetone) {OxygenFunctionClass::Ketone}else{OxygenFunctionClass::Aldehyde},self.numbering.len(),&sites,&doubles,&triples)?;
+                if principal_role==Some(GroupRole::PrincipalAldehyde) {
+                    // P-66.6.1.1.1/.2.1: this branch really used either
+                    // incorporated chain al/dial or its retained C1/C2 parent.
+                    // Preserve leaf specificity when replacing the old route.
+                    let section=if self.family==ParentFamily::SaturatedCarbonChain && self.numbering.len()<=2 && sites.len()==1 {"P-66.6.1.2.1"}else{"P-66.6.1.1.1"};
+                    for d in named.decisions.iter_mut().filter(|d|d.source_section=="P-66.6.1") {
+                        d.source_section=section.into();
+                        d.summary=if section=="P-66.6.1.2.1" {"used the retained formaldehyde/acetaldehyde functional parent"}else{"incorporated the actual one or two terminal aldehyde carbons and realized al/dial on the selected parent"}.into();
+                    }
+                }
                 // P-66.6.1.2.1: the retained category and PIN property coexist.
                 named
             }
@@ -1619,6 +1629,45 @@ fn plan_organic_graph_for_ionic_sites(
     plan_organic_graph_on_path(graph,ionic_oxygen,ionic_nitrogens,None)
 }
 
+// P-64.1.1/P-66.6.1: actual attachment chemistry, shared by parent
+// planning and source qualification; no candidate name or renderer is consulted.
+pub(crate) fn classical_carbonyl_class(graph:&ChemicalGraphV1,fact:&FunctionalOccurrence)->Option<&'static str> {
+        let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {return None;};
+        let atom=graph.atoms.iter().find(|a|&a.id==carbon)?;
+        let adjacent=neighbors(graph,carbon);
+        let mut carbon_count=0;
+        let mut hydrogen_count=usize::from(atom.implicit_hydrogens);
+        for (id,kind) in adjacent {
+            if id==oxygen {continue;}
+            let neighbor=graph.atoms.iter().find(|a|a.id==id)?;
+            if kind!=BondKind::Single {return None;}
+            match neighbor.atomic_number {6=>carbon_count+=1,1=>hydrogen_count+=1,_=>return None,}
+        }
+        match (carbon_count,hydrogen_count) {
+            (2,0)=>Some("ketones"), (1,1)|(0,2)=>Some("aldehydes"), _=>None,
+        }
+}
+
+// P-41 Table4.1: this existing bounded functional-occurrence vocabulary
+// has one class order for source qualification and mapped parent generation.
+pub(crate) fn principal_functional_class(graph:&ChemicalGraphV1,facts:&[FunctionalOccurrence])->Option<&'static str> {
+    facts
+        .iter()
+        .filter_map(|f| match f {
+            FunctionalOccurrence::Carbonyl {..} => classical_carbonyl_class(graph,f),
+            FunctionalOccurrence::PrimaryCarboxamide {..} => Some("amides"),
+            FunctionalOccurrence::Nitrile { .. } => Some("nitriles"),
+            FunctionalOccurrence::Carboxyl { .. } => Some("acids"),
+            FunctionalOccurrence::Ester { .. } => Some("esters"),
+            FunctionalOccurrence::Hydroxy { .. } => Some("hydroxy compounds"),
+            FunctionalOccurrence::Amino { .. } => Some("amines"),
+            _ => None,
+        })
+        .min_by_key(|label| {
+            super::preferred::p41_seniority_class_rank(label).expect("registered P-41 class")
+        })
+}
+
 // P-44/P-45: a candidate supplies its actual path; chemical roles and
 // complete accounting remain in the same public organic plan constructor.
 fn plan_organic_graph_on_path(
@@ -1697,41 +1746,7 @@ fn plan_organic_graph_on_path(
             return Ok(None);
         }
     }
-    // P-64.1.1/P-66.6.1: distinguish classical C-C(=O)-C and CHO
-    // from acyl heteroatoms and pseudoketones (including ketenes).
-    let carbonyl_class = |fact: &FunctionalOccurrence| -> Option<&'static str> {
-        let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {return None;};
-        let atom=graph.atoms.iter().find(|a|&a.id==carbon)?;
-        let adjacent=neighbors(graph,carbon);
-        let mut carbon_count=0;
-        let mut hydrogen_count=usize::from(atom.implicit_hydrogens);
-        for (id,kind) in adjacent {
-            if id==oxygen {continue;}
-            let neighbor=graph.atoms.iter().find(|a|a.id==id)?;
-            if kind!=BondKind::Single {return None;}
-            match neighbor.atomic_number {6=>carbon_count+=1,1=>hydrogen_count+=1,_=>return None,}
-        }
-        match (carbon_count,hydrogen_count) {
-            (2,0)=>Some("ketones"), (1,1)|(0,2)=>Some("aldehydes"), _=>None,
-        }
-    };
-    // P-41 Table4.1: reuse the existing class order, not route success.
-    // Unrecognized overlapping functions still fail complete atom accounting.
-    let principal_class = facts
-        .iter()
-        .filter_map(|f| match f {
-            FunctionalOccurrence::Carbonyl {..} => carbonyl_class(f),
-            FunctionalOccurrence::PrimaryCarboxamide {..} => Some("amides"),
-            FunctionalOccurrence::Nitrile { .. } => Some("nitriles"),
-            FunctionalOccurrence::Carboxyl { .. } => Some("acids"),
-            FunctionalOccurrence::Ester { .. } => Some("esters"),
-            FunctionalOccurrence::Hydroxy { .. } => Some("hydroxy compounds"),
-            FunctionalOccurrence::Amino { .. } => Some("amines"),
-            _ => None,
-        })
-        .min_by_key(|label| {
-            super::preferred::p41_seniority_class_rank(label).expect("registered P-41 class")
-        });
+    let principal_class = principal_functional_class(graph,&facts);
     let mut excluded = BTreeSet::new();
     let mut groups = Vec::new();
     let mut substituents = Vec::new();
@@ -1867,7 +1882,7 @@ fn plan_organic_graph_on_path(
         None
     } else if matches!(principal_class,Some("aldehydes"|"ketones")) {
         // P-64.2.2.1/P-66.6.1.1.1: retain every suffix C/O pair.
-        let sites=facts.iter().filter(|f|carbonyl_class(f)==principal_class).collect::<Vec<_>>();
+        let sites=facts.iter().filter(|f|classical_carbonyl_class(graph,f)==principal_class).collect::<Vec<_>>();
         if principal_class==Some("aldehydes") && sites.len()>2 {return Ok(None);}
         for fact in sites {
             let FunctionalOccurrence::Carbonyl {carbon,oxygen}=fact else {unreachable!()};
