@@ -1001,6 +1001,16 @@ impl MappedNamePlan {
                 // P-66.6.1.2.1: the retained category and PIN property coexist.
                 named
             }
+            // P-65.1.2.1/P-31.1.1: incorporated acid endpoints keep
+            // every actual parent multiple bond until suffix realization.
+            ParentFamily::UnsaturatedCarbonChain if principal_role==Some(GroupRole::PrincipalAcid) => {
+                let mut sites=self.groups.iter().filter(|g|g.role==GroupRole::PrincipalAcid)
+                    .map(|g|self.locant(&g.parent_atom)).collect::<Vec<_>>();sites.sort_unstable();
+                let multiple=self.parent_multiple_bonds();
+                let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
+                let triples=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
+                render_functional_result(OxygenFunctionClass::CarboxylicAcid,self.numbering.len(),&sites,&doubles,&triples)?
+            }
             ParentFamily::UnsaturatedCarbonChain => {
                 // P-66.5.1.1.1/P-31.1.1: suffix1 fixes the direction before
                 // multiple bonds; keep the final e before consonantal nitrile.
@@ -2100,10 +2110,11 @@ fn plan_organic_graph_on_path(
         .filter(|a| a.atomic_number == 6 && !excluded.contains(&a.id))
         .map(|a| a.id.clone())
         .collect::<BTreeSet<_>>();
-    // P-66.1.1.1/P-66.5/P-31: admit multiple parent bonds for the reviewed
-    // amide/nitrile joins; keep acid/ionic/ester projection eligibility.
+    // P-65.1.2.1/P-66.1.1.1/P-66.5/P-31: ordinary incorporated acid,
+    // amide and nitrile parents retain actual multiple bonds. Ionic/ester
+    // consumers still enforce their own projection and realization bounds.
     let chain_path=forced_path.map(|path|path.to_vec()).or_else(||chain(graph,&carbons)).or_else(|| {
-        (matches!(principal_class,Some("nitriles"|"amides"|"aldehydes"|"ketones")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
+        (matches!(principal_class,Some("carboxylic acids"|"nitriles"|"amides"|"aldehydes"|"ketones")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
     });
     if chain_path.is_none() && forced_path.is_none() && ionic_oxygen.is_none() && ionic_nitrogens.is_none() {
         if let Some(plan)=carbon_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}

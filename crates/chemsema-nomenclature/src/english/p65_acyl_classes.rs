@@ -104,6 +104,15 @@ impl MappedMonoacyl {
             ParentFamily::SaturatedCarbonChain => {
                 linear_monoacyl_name(self.parent.numbering().len())
             }
+            // P-65.1.7.4.1/P-31.1.1: derive oyl from the mapped
+            // unsaturated hydride stem, retaining every original ene/yne site.
+            ParentFamily::UnsaturatedCarbonChain => {
+                let multiple=self.parent.parent_multiple_bonds();
+                let doubles=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
+                let triples=multiple.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
+                let hydride=super::advanced::unsaturation_ending(ALKANE_ROOTS[self.parent.numbering().len()],&doubles,&triples).map_err(invalid)?;
+                format!("{}oyl",hydride.strip_suffix('e').unwrap_or(&hydride))
+            }
             ParentFamily::BenzoicParent => "benzoyl".into(),
             _ => return Err(invalid("unreviewed mapped acyl parent family")),
         };
@@ -177,7 +186,9 @@ impl MappedCarboacyl {
             .word();
         }
         if self.parent.parent_family() != super::plan::ParentFamily::SaturatedCarbonChain {
-            return Err(invalid("unreviewed multiacyl parent family"));
+            // P-65.1.7.4.1: new unsaturated acid references do not
+            // authorize a saturated multiacyl root or invalid-input claim.
+            return Err(NamingFailure::Unsupported {feature:"mapped unsaturated/nonchain multiacyl realization is not joined".into(),rule_area:"P-65.1.7.4.1".into()});
         }
         let external = self
             .sites
@@ -464,7 +475,12 @@ pub(crate) fn parse_carboacyl_reference(word:&str,complete_numbering:bool)->Resu
     {
         return Ok(None);
     }
-    let compound = !ast.prefixes.is_empty();
+    // P-65.1.7.3.1/P-16.5.1.1: a retained source word can imply
+    // branches in its systematic reference (methacryloyl). Those branches
+    // do not turn the original bare vocabulary word into a compound prefix.
+    let bare_retained=super::functional::p65_1_7_acyl_group_rule(word).is_ok_and(|r|
+        matches!(r.kind,super::functional::P6517AcylGroupKind::RetainedPreferred|super::functional::P6517AcylGroupKind::RetainedGeneralOnly));
+    let compound = !bare_retained && !ast.prefixes.is_empty();
     let general = general || ast.general_form;
     let qualified = !ast.unqualified_syntax;
     let parsed = if complete_numbering {interpret_mapped_organic_ast(ast)?}

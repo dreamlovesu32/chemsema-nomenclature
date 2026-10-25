@@ -285,23 +285,15 @@ fn a_valid_general_acyl_word_does_not_inherit_the_selected_pin_spelling() {
 #[test]
 fn a_senior_candidate_with_an_unrepresented_acyl_cannot_fall_through_to_a_pin() {
     let mut g = tree(&[(4, Some(1)), (4, Some(1)), (3, Some(1))]);
-    // Third acyl arm: make its two terminal carbon atoms an actual C=C.
-    let carbons = g
-        .atoms
-        .iter()
-        .filter(|a| a.atomic_number == 6)
-        .map(|a| a.id.clone())
-        .collect::<Vec<_>>();
-    let a = carbons[carbons.len() - 2].clone();
-    let b = carbons[carbons.len() - 1].clone();
-    g.bonds
-        .iter_mut()
-        .find(|e| e.atoms.contains(&a) && e.atoms.contains(&b))
-        .unwrap()
-        .kind = BondKind::Double;
-    for atom in g.atoms.iter_mut().filter(|n| n.id == a || n.id == b) {
-        atom.implicit_hydrogens -= 1;
-    }
+    // P-103.2.5/P-65.1.7: the short amino-acyl reference has an
+    // unresolved retained preferred parent; it must not become an arbitrary PIN.
+    let carbons=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<Vec<_>>();
+    let middle=carbons[carbons.len()-2].clone();
+    g.atoms.iter_mut().find(|a|a.id==middle).unwrap().implicit_hydrogens-=1;
+    let nitrogen="independent_amino".to_string();
+    g.atoms.push(AtomV1 {id:nitrogen.clone(),atomic_number:7,implicit_hydrogens:2,formal_charge:0,isotope:None,radical:RadicalState::None});
+    g.bonds.push(BondV1 {id:"amino_bond".into(),atoms:[middle,nitrogen.clone()],kind:BondKind::Single,dative_direction:None});
+    g.components[0].atoms.push(nitrogen);
     g.validate().unwrap();
     assert!(matches!(
         structure_to_name(

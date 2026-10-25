@@ -445,6 +445,32 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
     }
+    // P-65.1.2.1/P-31.1.1: parse an actual unsaturated hydride
+    // before adding one/two terminal acid groups. This is also the independent
+    // reference grammar for P-65.1.7.4.1 unsaturated acyl children.
+    if parent.is_none() && alkyl.is_none() {
+        for (ending,two) in [("dioic acid",true),("oic acid",false)] {
+            let Some(stem)=body.strip_suffix(ending) else {continue;};
+            let hydride=if two {stem.to_owned()}else{format!("{stem}e")};
+            for (offset,_) in hydride.char_indices() {
+                let Ok(ast)=super::parser::parse_hydrocarbon_ast(&hydride[offset..]) else {continue;};
+                let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {continue;};
+                if carbons>20 || !ast.substituents.is_empty() || ast.double_bonds.is_empty()&&ast.triple_bonds.is_empty() {continue;}
+                let mut bonds=Vec::new();
+                for (locants,kind) in [(&ast.double_bonds,BondKind::Double),(&ast.triple_bonds,BondKind::Triple)] {
+                    for l in locants {
+                        if l.higher.is_some() {return Err(invalid("nonconsecutive acyclic acid parent bond"));}
+                        bonds.push((l.lower,kind));
+                    }
+                }
+                parent_multiple_bonds=bonds;
+                parent=Some((hydride[..offset].into(),ParentFamily::UnsaturatedCarbonChain,carbons,
+                    if two {OrganicPrincipalAst::Polyacid {locants:vec![1,carbons],external:false}}else{OrganicPrincipalAst::Acid},false));
+                break;
+            }
+            if parent.is_some() {break;}
+        }
+    }
     // P-65.1.2.1/.2.1: count and all suffix locants are direct operations.
     if alkyl.is_none() {
         for (suffix,n,general) in [("oxalic acid",2,false),("malonic acid",3,true),("succinic acid",4,true),("glutaric acid",5,true)] {
@@ -1305,11 +1331,11 @@ fn interpret_organic_ast_with_group(
         }
     }
     if (!multiple.is_empty()) != (ast.family==ParentFamily::UnsaturatedCarbonChain)
-        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
+        || (ast.family==ParentFamily::UnsaturatedCarbonChain && !matches!(ast.principal,OrganicPrincipalAst::Acid|OrganicPrincipalAst::Polyacid {external:false,..}|OrganicPrincipalAst::Ketone {..}|OrganicPrincipalAst::Aldehyde {..}|OrganicPrincipalAst::Nitrile|OrganicPrincipalAst::Dinitrile|OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::Amine {..}|OrganicPrincipalAst::Polyamine {..})
             // P-32.1.1: a rooted carbon hydride AST has an actual free
             // valence operation; it is not a closed unsaturated molecule route.
             && !(matches!(domain,OrganicNumberingDomain::EndpointSubstituent)&&ast.principal==OrganicPrincipalAst::Hydride)) {
-        return Err(unsupported("parent multiple bonds require the reviewed nitrile/amide AST family"));
+        return Err(unsupported("parent multiple bonds require a reviewed incorporated suffix or rooted hydride AST family"));
     }
     for _ in 0..ast.carbons {
         add(&mut g, 6);
@@ -1975,14 +2001,18 @@ fn acyl_prefix_token(word:&str)->Result<Option<(&str,usize,super::functional_acy
             }}
             let Some(i)=close else {return Err(invalid("unclosed acyl child"));};(&text[1..i],&text[i+1..])
         } else {
-            let Some(i)=text.find("yl").map(|i|i+2) else {continue;};
+            // P-65.1.7.3.1: acryloyl contains an earlier `yl`
+            // inside its retained stem; consume the complete acyl ending.
+            let Some(i)=text.find("oyl").map(|i|i+3).or_else(||text.find("yl").map(|i|i+2)) else {continue;};
             if !text[..i].bytes().all(|b|b.is_ascii_alphabetic()) {continue;}
             (&text[..i],&text[i..])
         };
         if !tail.is_empty()&&!tail.starts_with('-') {continue;}
         let Some(source)=super::functional_acyl::parse_functional_acyl_structure(inner)? else {continue;};
         if source.sites().len()!=1 || !source.kinds().iter().all(|k|*k==super::functional_acyl::FunctionalAcylKind::Oxo) {continue;}
-        let complex=source.reference.compound || source.graph().bonds.iter().any(|b|
+        // P-16.5.1.1/.2: retained acryloyl has no internal locant;
+        // a systematic prop-2-enoyl does, even for the same actual fragment.
+        let complex=source.reference.compound || inner.contains('-') && source.graph().bonds.iter().any(|b|
             matches!(b.kind,BondKind::Double|BondKind::Triple)&&b.atoms.iter().all(|id|source.graph().atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)));
         let marks=super::plan::derived_residue_marks(inner);
         let qualified=source.source_qualified() && framed==complex && (!framed||text.starts_with(marks.0))

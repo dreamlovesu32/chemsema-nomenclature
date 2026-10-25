@@ -144,10 +144,9 @@ only from explicit evidence and a defensible denominator. Do not force an overal
 percentage when it cannot be reliably quantified. Repeated equal numeric displays add
 one decimal place without fabricating growth or measurement precision.
 
-Preserve all existing user changes. ChemRecords access is read-only. ChemDraw reference calls must use local hidden COM exclusively, in a hidden worker. ChemSema prepares
+Preserve all existing user changes. ChemRecords access is read-only. ChemDraw reference calls use local hidden COM as primary, in a hidden worker. If local COM is unavailable or would occupy the foreground, use VM ChemDraw COM as an offline fallback. ChemSema prepares
 structures; PubChem is supplementary. If local COM is unavailable, an existing user session is present,
-or a call would occupy the foreground, record reference unavailability and its cause, then continue
-independent kernel work. Resume reference collection only when local background conditions are met.
+or a call would occupy the foreground, record the local cause and use the isolated VM COM offline fallback. If neither provider is usable, continue independent kernel work and preserve the missing-reference status.
 Never attach to or close an existing user session or manipulate the foreground. Record provider identity.
 Verify complete structure transfer, including isotope/charge/stereochemistry;
 provider output alone cannot establish PIN. Independent target graphs, public-path
@@ -155,7 +154,7 @@ integration, source review and retirement of replaced paths remain mandatory.
 
 The user authorizes evidence-backed horizontal development without premature step acceptance.
 Quota checks belong only to the independent monitor subagent, every30 minutes.
-At60% weekly remaining it alerts main to wrap safely. Main/other agents must not
+At40% weekly remaining it alerts main to wrap safely. Main/other agents must not
 check quota. The user explicitly permits priority exceptions for quota_monitor (gpt-6-luna)
 and independent Astra progress assessment only. All other work retains Standard-only policy.
 
@@ -177,4 +176,4 @@ remote changes before publishing. A push is not chapter or product acceptance.
 
 ## 2026-10-25 明确授权的priority例外
 
-主线由Sol普通模式顺序推进，禁用Fast/priority/Ultrafast。仅两项已获用户明确授权的priority例外：独立quota_monitor（gpt-6-luna）和独立Astra进度评估；不得扩展为主线开发或其他审核的例外。独立Astra评估低频、只读代码与证据，可写指定评估文件，不检查额度、不自动派生代理。其他调用不能保证普通模式时记录限制并继续可独立验证的主线工作。 额度仅由quota_monitor每30分钟检查，周剩余到60%提醒安全收尾。
+主线由Sol普通模式顺序推进，禁用Fast/priority/Ultrafast。仅两项已获用户明确授权的priority例外：独立quota_monitor（gpt-6-luna）和独立Astra进度评估；不得扩展为主线开发或其他审核的例外。独立Astra评估低频、只读代码与证据，可写指定评估文件，不检查额度、不自动派生代理。其他调用不能保证普通模式时记录限制并继续可独立验证的主线工作。 额度仅由quota_monitor每30分钟检查，周剩余到40%提醒安全收尾。

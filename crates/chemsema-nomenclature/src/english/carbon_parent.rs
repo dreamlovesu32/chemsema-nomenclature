@@ -71,12 +71,13 @@ pub(super) fn plan(
         carbons.contains(&b.atoms[0]) && carbons.contains(&b.atoms[1]) && b.kind != BondKind::Single
     });
     // P-31/P-63/P-65: preserve the existing reviewed unsaturation joins;
-    // do not infer an acid/ester/alcohol stem whose operation is not migrated.
+    // P-65.1.2.1 now joins incorporated acid endpoints; ester/alcohol
+    // operations remain separately bounded.
     if has_multiple
         && principals.iter().any(|a| {
             !matches!(
                 a.role,
-                GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
+                GroupRole::PrincipalAcid | GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
             )
         })
     {

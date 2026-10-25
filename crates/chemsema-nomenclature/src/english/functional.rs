@@ -1252,6 +1252,12 @@ pub fn p65_1_7_acyl_group_rule(prefix: &str) -> Result<P6517AcylGroupRule, Strin
             kind: P6517AcylGroupKind::RetainedGeneralOnly,
             preferred_prefix: "butanoyl".into(),
         }),
+        // P-65.1.7.3.1, frozen PDF590: these retained component
+        // words express real unsaturated acid references but remain General.
+        "acryloyl" | "methacryloyl" => Ok(P6517AcylGroupRule {
+            kind: P6517AcylGroupKind::RetainedGeneralOnly,
+            preferred_prefix: if prefix=="acryloyl" {"prop-2-enoyl"}else{"2-methylprop-2-enoyl"}.into(),
+        }),
         "palmitoyl" => Ok(P6517AcylGroupRule {
             kind: P6517AcylGroupKind::RetainedGeneralOnly,
             preferred_prefix: "hexadecanoyl".into(),
