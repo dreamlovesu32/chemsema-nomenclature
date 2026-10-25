@@ -4419,6 +4419,8 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         organic_ast.map(|parsed| super::organic_parser::analyze_parsed_organic_name(name, parsed))
         && (matches!(analysis.parsed.ast.principal,
             super::organic_parser::OrganicPrincipalAst::Alcohol { .. }
+            | super::organic_parser::OrganicPrincipalAst::Ketone { .. }
+            | super::organic_parser::OrganicPrincipalAst::Aldehyde { .. }
             | super::organic_parser::OrganicPrincipalAst::Acid
             | super::organic_parser::OrganicPrincipalAst::Ester { .. })
             // P-63.2.4.1: this legacy helper's ether slice remains strict-PIN;
@@ -4430,6 +4432,10 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
         let ast = &analysis.parsed.ast;
         let class = if ast.principal == super::organic_parser::OrganicPrincipalAst::Hydride {
             OxygenFunctionClass::Ether
+        } else if matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Ketone {..}) {
+            OxygenFunctionClass::Ketone
+        } else if matches!(ast.principal,super::organic_parser::OrganicPrincipalAst::Aldehyde {..}) {
+            OxygenFunctionClass::Aldehyde
         } else if matches!(
             ast.principal,
             super::organic_parser::OrganicPrincipalAst::Alcohol { .. }
@@ -4439,6 +4445,7 @@ pub fn parse_oxygen_name(name: &str) -> Result<EnglishOxygenNameParseResult, Nam
             OxygenFunctionClass::CarboxylicAcid
         };
         let locants = match ast.principal {
+            super::organic_parser::OrganicPrincipalAst::Ketone {ref locants}|super::organic_parser::OrganicPrincipalAst::Aldehyde {ref locants} => locants.clone(),
             super::organic_parser::OrganicPrincipalAst::Alcohol { locant } => vec![locant],
             _ => vec![1],
         };

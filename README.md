@@ -1,4 +1,6 @@
 # ChemSema Nomenclature
+2026-10-25 主羰基组合（部分实现）：普通无环醛/酮的真实C/O主后缀进入既有映射计划，与从属oxo、羟基、氨基、卤素及碳支链组合；母体保留实际不饱和键和全部后缀位点。直接AST构图替换该子域逆向枚举，并区分保留PIN、一般替代名与未证明的源编号。独立结构与回归证据见工作目录20261025-carbonyl-plan-composition；环系/外部carbaldehyde、假酮、完整跨方法与同位素/立体仍未收敛，不构成整章或整步验收。
+
 
 > 2026-10-23：英文完整开发按 EN-PLAN-1 的60步执行，中文暂缓。当前状态入口为
 > `D:\Projects\work\nomenclature-english-development\进度报告.md`。

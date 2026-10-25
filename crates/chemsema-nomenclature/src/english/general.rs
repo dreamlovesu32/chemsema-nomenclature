@@ -83,6 +83,7 @@ pub fn qualified_public_name_designation(
     if legacy_kind==crate::NameKind::Systematic {
         if let Some(designation)=super::parser::systematic_hydrocarbon_designation(name) {return designation;}
     }
+    if let Some(designation)=super::organic_parser::carbonyl_name_designation(name) {return designation;}
     // P-12/P-44/P-45: the migrated branched parent has direct mapping
     // qualification; a compatibility category cannot fill an unknown choice.
     if let Some(designation)=super::organic_parser::branched_parent_name_designation(name) {return designation;}

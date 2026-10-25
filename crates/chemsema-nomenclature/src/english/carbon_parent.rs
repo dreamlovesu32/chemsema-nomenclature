@@ -20,7 +20,7 @@ pub(super) fn plan(
         .iter()
         .filter(|a| a.role.is_principal())
         .collect::<Vec<_>>();
-    if principals.is_empty() || principals.len() > 2 {
+    if principals.is_empty() || principals.len() > 2 && principals.iter().any(|a|a.role!=GroupRole::PrincipalKetone) {
         return Ok(None);
     }
     let index = IndexedGraph::from_chemical_graph(g)
@@ -74,7 +74,7 @@ pub(super) fn plan(
         && principals.iter().any(|a| {
             !matches!(
                 a.role,
-                GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
+                GroupRole::PrincipalKetone | GroupRole::PrincipalAldehyde | GroupRole::PrincipalAmide | GroupRole::PrincipalNitrile | GroupRole::PrincipalAmine
             )
         })
     {
@@ -92,7 +92,7 @@ pub(super) fn plan(
                 p.contains(&a.parent_atom)
                     && (!matches!(
                         a.role,
-                        GroupRole::PrincipalAcid
+                        GroupRole::PrincipalAldehyde | GroupRole::PrincipalAcid
                             | GroupRole::PrincipalEster
                             | GroupRole::PrincipalAmide
                             | GroupRole::PrincipalNitrile

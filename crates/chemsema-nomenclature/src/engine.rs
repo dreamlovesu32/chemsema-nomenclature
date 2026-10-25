@@ -3614,9 +3614,10 @@ impl EnglishIupac2013Engine {
             let designation = if analysis.parsed.ast.unqualified_syntax {
                 None
             } else if analysis.parsed.ast.general_form {
-                Some(if matches!(analysis.parsed.ast.principal,crate::english::organic_parser::OrganicPrincipalAst::Polyacid {..}) {
-                    crate::english::general::retained_acid_designation(&input.name).unwrap_or(crate::english::general::NameDesignation::GeneralSystematic)
-                } else {crate::english::general::NameDesignation::GeneralSystematic})
+                if matches!(analysis.parsed.ast.principal,crate::english::organic_parser::OrganicPrincipalAst::Polyacid {..}) {
+                    Some(crate::english::general::retained_acid_designation(&input.name).unwrap_or(crate::english::general::NameDesignation::GeneralSystematic))
+                } else if let Some(designation)=crate::english::organic_parser::carbonyl_name_designation(&input.name) {designation}
+                else {Some(crate::english::general::NameDesignation::GeneralSystematic)}
             } else if analysis.input_is_preferred == Some(true) {
                 analysis.preferred.as_ref().ok().and_then(|n|n.iupac_designation())
             } else { None };
