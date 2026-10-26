@@ -4,6 +4,10 @@ use super::*;
 // P-63.2.2.2/P-57.4: retained C1–4 endpoint alkoxy components are fully
 // substitutable. Eligibility uses the selected typed parent, not a name table.
 fn contracted_stem(child:&SubstituentAttachment)->Option<&'static str> {
+    // P-63.2.2.2: phenoxy is fully substitutable; benzyl instead
+    // keeps its own preferred prefix in the concatenated benzyloxy form.
+    if matches!(child.structure,SubstituentStructure::Phenyl {..}|SubstituentStructure::CarbonRing {aromatic:true,..}) {return Some("phen");}
+    if residue_branch_word(child).is_ok_and(|w|w=="benzyl") {return None;}
     let SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,order,..}=&child.structure else {return None;};
     if *order!=crate::graph::FreeValenceOrderV1::Single || !parent_multiple_bonds.is_empty()
         || atoms.first()!=Some(&child.attachment_atom) {return None;}
@@ -99,7 +103,7 @@ pub(crate) fn parse_token(word:&str,later_simple:bool)->Result<Option<ParsedToke
     // P-63.2.2.2/P-16.5.1.3.2: retained simple carrier words have
     // actual carbon children; positional marks do not change that child.
     for n in 1..=20 {
-        for (word_part,child_word,general) in [("methoxy","methyl",false),("ethoxy","ethyl",false),("propoxy","propyl",false),("butoxy","butyl",false),("tert-butoxy","tert-butyl",false),("isopropoxy","isopropyl",true)] {
+        for (word_part,child_word,general) in [("methoxy","methyl",false),("ethoxy","ethyl",false),("propoxy","propyl",false),("butoxy","butyl",false),("phenoxy","phenyl",false),("tert-butoxy","tert-butyl",false),("isopropoxy","isopropyl",true)] {
             let Some(text)=word.strip_prefix(super::super::alkane::MULTIPLIERS[n]) else {continue;};
             let candidate=if let Some((inner,tail,mark))=enclosed(text)? {
                 (inner==word_part).then_some((tail,Some(mark)))
@@ -124,16 +128,22 @@ pub(crate) fn parse_token(word:&str,later_simple:bool)->Result<Option<ParsedToke
     // P-63.2.2.2: interpret modified retained alkoxy as its full C1–4
     // carbon component. This is suffix morphology, not a whole-name fixture.
     if z==8 && inner.is_none() {
-        for stem in ["meth","eth","prop","but"] {
+        for stem in ["meth","eth","prop","but","phen"] {
             if let Some(prefix)=residue.strip_suffix(stem) {source=format!("{prefix}{stem}yl");contracted=true;break;}
         }
     }
     let Some(p)=parse_carbon_residue_word(&source)? else {return Ok(None);};
-    let Unit::Hydrocarbyl {carbons,attachment_locant,order,parent_multiple_bonds,prefixes}=&p.unit else {return Ok(None);};
-    if *order!=crate::graph::FreeValenceOrderV1::Single {return Ok(None);}
-    let eligible=*carbons<=4 && *attachment_locant==1 && parent_multiple_bonds.is_empty();
+    let (eligible,child_complex)=match &p.unit {
+        Unit::Hydrocarbyl {carbons,attachment_locant,order,parent_multiple_bonds,prefixes}=> {
+            if *order!=crate::graph::FreeValenceOrderV1::Single {return Ok(None);}
+            (*carbons<=4&&*attachment_locant==1&&parent_multiple_bonds.is_empty()&&source!="benzyl",
+                !matches!(source.as_str(),"tert-butyl"|"benzyl")&&(!prefixes.is_empty()||source.contains('-')||*attachment_locant!=1||!parent_multiple_bonds.is_empty()&&*carbons>2))
+        },
+        Unit::Phenyl=>(true,false),
+        Unit::CarbonRing {aromatic,prefixes,..}=>(*aromatic,!prefixes.is_empty()),
+        _=>return Ok(None),
+    };
     // P-16.5.4: derived marks follow actual nested source components.
-    let child_complex=source!="tert-butyl" && (!prefixes.is_empty()||source.contains('-')||*attachment_locant!=1||!parent_multiple_bonds.is_empty()&&*carbons>2);
     let expected_inner=derived_residue_marks(residue).0;
     let framing=if contracted {inner.is_none() && eligible}
         else {inner.is_some()==child_complex && inner.is_none_or(|mark|mark==expected_inner)};

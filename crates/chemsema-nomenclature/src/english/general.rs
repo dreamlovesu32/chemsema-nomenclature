@@ -84,6 +84,7 @@ pub fn qualified_public_name_designation(
         Err(_)=>return None, // P-12.4: recognized malformed owner source cannot borrow a legacy hint.
         Ok(None)=>(),
     }
+    if let Some(designation)=super::organic_parser::carbon_ring_hydride_designation(name) {return designation;}
     // P-12.4/P-21-P-24/P-31: a compatibility General tag is not
     // source qualification after optional hydrocarbon selection failed.
     if legacy_kind==crate::NameKind::Systematic {

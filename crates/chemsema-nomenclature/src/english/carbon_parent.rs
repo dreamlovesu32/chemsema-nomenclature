@@ -98,6 +98,21 @@ pub(super) fn plan(
                 && (!matches!(a.role,GroupRole::PrincipalAldehyde|GroupRole::PrincipalAcid|GroupRole::PrincipalEster|GroupRole::PrincipalAmide|GroupRole::PrincipalNitrile)
                     || p.first()==Some(&a.parent_atom)||p.last()==Some(&a.parent_atom)))
         }).collect::<Vec<_>>();
+    select_paths(g,paths,groups,ionic_oxygen)
+}
+
+// P-44.3: enumerate within the actual connected pendant component.
+pub(super) fn pendant_paths(root:usize,allowed:&HashSet<usize>,adjacency:&[Vec<usize>])->Vec<Vec<usize>> {
+    let mut component=HashSet::new();let mut pending=vec![root];
+    while let Some(id)=pending.pop() {if !allowed.contains(&id)||!component.insert(id) {continue;}
+        pending.extend(adjacency[id].iter().copied());}
+    super::super::alkane::paths_containing(root,&component,adjacency)
+}
+
+// P-44.1/P-52.2.8/P-45: shared actual candidate comparison, before words.
+pub(super) fn select_paths(g:&ChemicalGraphV1,paths:Vec<Vec<String>>,groups:&[GroupAssignment],ionic_oxygen:Option<&str>)
+    ->Result<Option<NameConstructionPlan>,NamingFailure> {
+    let principals=groups.iter().filter(|a|a.role.is_principal()).collect::<Vec<_>>();
     if paths.is_empty() {
         return Ok(None);
     }
@@ -127,16 +142,20 @@ pub(super) fn plan(
     struct PathCandidate {
         path: Vec<String>,
         rank: (usize, usize, usize, usize),
+        cyclic: bool,
     }
     let profiled = paths
         .into_iter()
         .map(|path| PathCandidate {
             rank: rank(&path),
+            cyclic: path.len()>=3 && neighbors(g,&path[0]).iter().any(|(id,_)|*id==path[path.len()-1]),
             path,
         })
         .collect::<Vec<_>>();
-    let parent_criteria: [DecisionCriterion<PathCandidate>; 4] = [
+    let parent_criteria: [DecisionCriterion<PathCandidate>; 5] = [
         DecisionCriterion {rule_id:"en.iupac2013.p-44.1.1",compare:|a,b|Reverse(a.rank.0).cmp(&Reverse(b.rank.0))},
+        // P-52.2.8: equal-class/equal-suffix-count ring precedes a chain.
+        DecisionCriterion {rule_id:"en.iupac2013.p-52.2.8",compare:|a,b|Reverse(a.cyclic).cmp(&Reverse(b.cyclic))},
         DecisionCriterion {
             rule_id: "en.iupac2013.p44.3.2",
             compare: |a, b| Reverse(a.rank.1).cmp(&Reverse(b.rank.1)),
@@ -224,16 +243,15 @@ pub(super) fn plan(
 // P-44/P-45: the complete ordinary tree, with numbered parent-position
 // colors, proves an automorphism; equal side-group carbon counts do not.
 fn equivalent(a: &MappedNamePlan, b: &MappedNamePlan) -> bool {
-    let colors=|p:&MappedNamePlan|p.numbering.iter().map(|n|(n.atom.clone(),match n.locant {Locant::Arabic(l)=>l,_=>0})).collect();
-    a.graph.is_isomorphic_to_with_atom_colors(&b.graph,&colors(a),&colors(b)).unwrap_or(false)
+    let path=|p:&MappedNamePlan|p.numbering.iter().map(|n|n.atom.clone()).collect::<Vec<_>>();
+    super::super::rooted_residue::numbered_graph_equivalent(&a.graph,&path(a),&path(b))
 }
 
 // P-44/P-45/P-12: the written and selected numbered parents color the
 // same complete graph. Exact identity preserves every atom, bond and role;
 // recursive debug-string escaping must not become a size-dependent proof.
 pub(super) fn written_path_qualified(p: &MappedNamePlan, written: &[String]) -> bool {
-    if p.graph.bonds.len()+1!=p.graph.atoms.len()||written.len()!=p.numbering.len() {return false;}
-    let left=written.iter().enumerate().map(|(i,id)|(id.clone(),i+1)).collect();
-    let right=p.numbering.iter().map(|n|(n.atom.clone(),match n.locant {Locant::Arabic(l)=>l,_=>0})).collect();
-    p.graph.is_isomorphic_to_with_atom_colors(&p.graph,&left,&right).unwrap_or(false)
+    if written.len()!=p.numbering.len() {return false;}
+    let selected=p.numbering.iter().map(|n|n.atom.clone()).collect::<Vec<_>>();
+    super::super::rooted_residue::numbered_graph_equivalent(&p.graph,written,&selected)
 }

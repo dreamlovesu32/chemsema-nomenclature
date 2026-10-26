@@ -11,6 +11,11 @@ pub enum AmineNSubstituentAst {
         carbons: usize,
     },
     Phenyl,
+    CarbonRing {
+        carbons: usize,
+        aromatic: bool,
+        prefixes: Vec<OrganicPrefixAst>,
+    },
     Hydrocarbyl {
         carbons: usize,
         attachment_locant: usize,
@@ -42,6 +47,9 @@ fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
     };
     let node = match parsed.unit {
         MononuclearSubstituentAst::Phenyl => AmineNSubstituentAst::Phenyl,
+        // P-62.2.3/P-57.1.5: retain the entire rooted ring and its prefixes.
+        MononuclearSubstituentAst::CarbonRing {carbons,aromatic,prefixes} =>
+            AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes},
         MononuclearSubstituentAst::Hydrocarbyl {
             carbons,
             attachment_locant,
@@ -75,24 +83,22 @@ fn simple_head(text: &str) -> Option<&str> {
             best = Some(size);
         }
     };
-    for word in ["tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl"] {
+    for word in ["tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
     }
-    for n in 1..=20 {
-        let word = format!("{}yl", super::alkane::ALKANE_ROOTS[n]);
-        if text.starts_with(&word) {
-            consider(word.len());
-        }
-        let stem = format!("{}an-", super::alkane::ALKANE_ROOTS[n]);
-        if let Some(tail) = text.strip_prefix(&stem) {
-            if let Some((number, _)) = tail.split_once("-yl") {
-                if !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit()) {
-                    consider(stem.len() + number.len() + 3);
-                }
-            }
-        }
+    // P-21.2.1/P-57.1.5: lexical carbon roots have no private C20 bound.
+    // Recognize only a complete simple token; compound groups use enclosure.
+    for (end, _) in text.match_indices("yl") {
+        let word = &text[..end + 2];
+        let head = word.strip_suffix("yl").unwrap();
+        let root = head.strip_prefix("cyclo").unwrap_or(head);
+        let simple = super::alkane::parse_alkane_root(root).is_some()
+            || root.strip_suffix("an").is_some_and(|s| super::alkane::parse_alkane_root(s).is_some())
+            || root.split_once("an-").is_some_and(|(s,n)|
+                super::alkane::parse_alkane_root(s).is_some() && !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()));
+        if simple {consider(word.len());}
     }
     best.map(|len| &text[..len])
 }
@@ -126,7 +132,10 @@ fn qualified_group_word(
     framed: bool,
 ) -> bool {
     let compound =
-        word!="tert-butyl" && matches!(node, AmineNSubstituentAst::Hydrocarbyl { prefixes, .. } if !prefixes.is_empty());
+        !matches!(word,"tert-butyl"|"benzyl") && match node {
+            AmineNSubstituentAst::Hydrocarbyl {prefixes,..}|AmineNSubstituentAst::CarbonRing {prefixes,..}=>!prefixes.is_empty(),
+            _=>false,
+        };
     super::orthography::qualified_carbon_group_word(word, compound, count, term, framed)
 }
 // P-16.6.2/P-62.2.2: a typed N-locant list with simple or enclosed
@@ -340,6 +349,10 @@ pub(crate) fn general_amine_ast(
     let parent = groups.remove(index);
     let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
+        // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
+        // the General source method does not assert a preferred parent choice.
+        AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes} =>
+            (if aromatic {ParentFamily::BenzeneParent}else{ParentFamily::SaturatedCarbonRing},carbons,prefixes,1,vec![]),
         AmineNSubstituentAst::Alkyl { carbons } => {
             (ParentFamily::SaturatedCarbonChain, carbons, vec![], 1, vec![])
         }
@@ -491,7 +504,7 @@ pub(crate) fn amino_prefix_token(
                             || parsed
                                 .nodes
                                 .iter()
-                                .any(|n| matches!(n, AmineNSubstituentAst::Phenyl));
+                                .any(|n| matches!(n, AmineNSubstituentAst::Phenyl|AmineNSubstituentAst::CarbonRing {aromatic:true,..}));
                         (parsed.nodes, parsed.syntax_qualified, general)
                     }
                 };

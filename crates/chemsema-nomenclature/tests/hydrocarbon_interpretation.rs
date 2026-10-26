@@ -124,66 +124,42 @@ fn systematic_ethyne_and_retained_acetylene_have_independent_input_properties() 
     assert!(name_to_structure(&input("ethyne", Some(NameKind::Preferred))).is_err());
 }
 #[test]
-fn real_large_ring_survives_unavailable_preferred_analysis_in_v1_and_v2() {
+fn real_large_ring_has_preferred_name_and_survives_unavailable_retained_output() {
+    // P-22.1.1/P-12: the generic ring kernel now names C21; absence of a
+    // retained alternative must still not erase a successfully interpreted graph.
     let graph = target(
         &[2; 21],
-        &(0..21)
-            .map(|i| (i, (i + 1) % 21, BondKind::Single))
-            .collect::<Vec<_>>(),
+        &(0..21).map(|i| (i, (i + 1) % 21, BondKind::Single)).collect::<Vec<_>>(),
     );
-    assert!(
-        parse_hydrocarbon_name("cyclohenicosane")
-            .unwrap()
-            .graph
-            .is_isomorphic_to(&graph)
-            .unwrap()
-    );
-    let options = NameAnalysisOptions {
-        context: NameInterpretationContext::Molecular,
-        output_request: Some(NameKind::Preferred),
-    };
-    let a = analyze_name(
-        &input("cyclohenicosane", Some(NameKind::Systematic)),
-        &options,
-    )
-    .unwrap();
-    assert!(a.parsed.graph.is_isomorphic_to(&graph).unwrap());
-    assert!(a.input_requirement.is_ok());
-    assert!(matches!(
-        a.requested_output.unwrap(),
-        Err(NamingFailure::Unsupported { .. })
-    ));
-    assert_eq!(
-        a.supplied.designation,
-        Some(NameDesignation::GeneralSystematic)
-    );
-    assert!(
-        name_to_structure(&input("cyclohenicosane", Some(NameKind::Systematic)))
-            .unwrap()
-            .graph
-            .is_isomorphic_to(&graph)
-            .unwrap()
-    );
-    let b = analyze_name_v2(
-        &input("cyclohenicosane", Some(NameKind::Systematic)),
-        &options,
-    )
-    .unwrap();
-    assert!(
-        b.parsed
-            .graph
-            .is_isomorphic_to(&ChemicalGraphV2::from_v1(&graph))
-            .unwrap()
-    );
-    assert!(b.input_requirement.is_ok());
-    assert!(b.requested_output.unwrap().is_err());
-    assert!(
-        name_to_structure_v2(&input("cyclohenicosane", Some(NameKind::Systematic)))
-            .unwrap()
-            .graph
-            .is_isomorphic_to(&ChemicalGraphV2::from_v1(&graph))
-            .unwrap()
-    );
+    assert!(parse_hydrocarbon_name("cyclohenicosane").unwrap().graph.is_isomorphic_to(&graph).unwrap());
+    for request in [NameKind::Preferred, NameKind::Retained] {
+        let options = NameAnalysisOptions {
+            context: NameInterpretationContext::Molecular,
+            output_request: Some(request),
+        };
+        let source = input("cyclohenicosane", Some(NameKind::Preferred));
+        let a = analyze_name(&source, &options).unwrap();
+        assert!(a.parsed.graph.is_isomorphic_to(&graph).unwrap());
+        assert!(a.input_requirement.is_ok());
+        assert_eq!(a.supplied.designation, Some(NameDesignation::Preferred));
+        let output = a.requested_output.unwrap();
+        if request == NameKind::Preferred {
+            assert_eq!(output.unwrap().name, "cyclohenicosane");
+        } else {
+            assert!(matches!(output, Err(NamingFailure::Unsupported { .. })));
+        }
+        let b = analyze_name_v2(&source, &options).unwrap();
+        assert!(b.parsed.graph.is_isomorphic_to(&ChemicalGraphV2::from_v1(&graph)).unwrap());
+        assert!(b.input_requirement.is_ok());
+        let output = b.requested_output.unwrap();
+        if request == NameKind::Preferred {
+            assert_eq!(output.unwrap().name, "cyclohenicosane");
+        } else {
+            assert!(matches!(output, Err(NamingFailure::Unsupported { .. })));
+        }
+    }
+    assert!(name_to_structure(&input("cyclohenicosane", Some(NameKind::Preferred))).unwrap().graph.is_isomorphic_to(&graph).unwrap());
+    assert!(name_to_structure_v2(&input("cyclohenicosane", Some(NameKind::Preferred))).unwrap().graph.is_isomorphic_to(&ChemicalGraphV2::from_v1(&graph)).unwrap());
 }
 #[test]
 fn ambiguous_omissions_and_impossible_graphs_never_become_structural_success() {

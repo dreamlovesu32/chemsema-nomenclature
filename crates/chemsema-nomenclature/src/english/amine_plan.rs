@@ -526,7 +526,7 @@ pub(crate) fn append_n_children(
     charge: i16,
 ) -> Result<(), NamingFailure> {
     use super::ionic_plan::AmineNSubstituentAst as Child;
-    use crate::graph::{AtomV1, BondV1};
+    use crate::graph::BondV1;
     let available = if charge == 0 {
         2
     } else if charge == 1 {
@@ -551,102 +551,25 @@ pub(crate) fn append_n_children(
     atom.formal_charge = charge;
     atom.implicit_hydrogens = (available - children.len()) as u8;
     for (branch, child) in children.iter().enumerate() {
-        if let Child::Hydrocarbyl {
-            carbons,
-            attachment_locant,
-            parent_multiple_bonds,
-            prefixes,
-        } = child
-        {
-            // P-29.3.2.1/P-62.2.2: reuse the actual endpoint carbon
-            // interpreter, preserving every detachable-prefix atom and bond.
-            let (mut residue, root) = super::organic_parser::carbon_residue_graph_at(
-                *carbons,
-                *attachment_locant,
-                FreeValenceOrderV1::Single,
-                parent_multiple_bonds,
-                prefixes,
-            )?;
-            let rename = |id: &str| format!("amine-{nitrogen}-N-{branch}:{id}");
-            for atom in &mut residue.atoms {
-                atom.id = rename(&atom.id);
-            }
-            for bond in &mut residue.bonds {
-                bond.id = rename(&bond.id);
-                bond.atoms = [rename(&bond.atoms[0]), rename(&bond.atoms[1])];
-            }
-            if let Some(component) = graph.components.first_mut() {
-                component
-                    .atoms
-                    .extend(residue.atoms.iter().map(|a| a.id.clone()));
-            }
-            graph.atoms.extend(residue.atoms);
-            graph.bonds.extend(residue.bonds);
-            graph.bonds.push(BondV1 {
-                id: format!("amine-{nitrogen}-N-link-{branch}"),
-                atoms: [nitrogen.into(), rename(&root)],
-                kind: BondKind::Single,
-                dative_direction: None,
-            });
-            continue;
-        }
-        let (count, phenyl) = match child {
-            Child::Alkyl { carbons } if (1..=20).contains(carbons) => (*carbons, false),
-            Child::Phenyl => (6, true),
-            _ => {
-                return Err(NamingFailure::InvalidInput {
-                    message: "N-child size outside actual residue grammar".into(),
-                });
-            }
+        // P-29.2/P-62.2.2/.3/P-66.1.1.3.1.1: one real carbon AST
+        // constructor preserves ring closures and every subordinate branch.
+        use super::organic_parser::MononuclearSubstituentAst as Carbon;
+        let unit = match child {
+            Child::Alkyl {carbons}=>Carbon::Hydrocarbyl {carbons:*carbons,attachment_locant:1,
+                parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
+            Child::Phenyl=>Carbon::Phenyl,
+            Child::CarbonRing {carbons,aromatic,prefixes}=>Carbon::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
+            Child::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,prefixes}=>Carbon::Hydrocarbyl {
+                carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),
+                order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},
         };
-        let ids = (0..count)
-            .map(|i| format!("amine-{nitrogen}-N-{branch}-{i}"))
-            .collect::<Vec<_>>();
-        for (i, id) in ids.iter().enumerate() {
-            graph.atoms.push(AtomV1 {
-                id: id.clone(),
-                atomic_number: 6,
-                isotope: None,
-                formal_charge: 0,
-                radical: RadicalState::None,
-                implicit_hydrogens: if phenyl {
-                    u8::from(i != 0)
-                } else if i + 1 == count {
-                    3
-                } else {
-                    2
-                },
-            });
-            if let Some(component) = graph.components.first_mut() {
-                component.atoms.push(id.clone());
-            }
-            if i > 0 {
-                graph.bonds.push(BondV1 {
-                    id: format!("amine-{nitrogen}-N-child-{branch}-{i}"),
-                    atoms: [ids[i - 1].clone(), id.clone()],
-                    kind: if phenyl {
-                        BondKind::Aromatic
-                    } else {
-                        BondKind::Single
-                    },
-                    dative_direction: None,
-                });
-            }
-        }
-        graph.bonds.push(BondV1 {
-            id: format!("amine-{nitrogen}-N-link-{branch}"),
-            atoms: [nitrogen.into(), ids[0].clone()],
-            kind: BondKind::Single,
-            dative_direction: None,
-        });
-        if phenyl {
-            graph.bonds.push(BondV1 {
-                id: format!("amine-{nitrogen}-N-cycle-{branch}"),
-                atoms: [ids[count - 1].clone(), ids[0].clone()],
-                kind: BondKind::Aromatic,
-                dative_direction: None,
-            });
-        }
+        let (mut residue,root)=super::organic_parser::carbon_child_ast_graph(&unit)?;
+        let rename=|id:&str|format!("amine-{nitrogen}-N-{branch}:{id}");
+        for atom in &mut residue.atoms {atom.id=rename(&atom.id);}
+        for bond in &mut residue.bonds {bond.id=rename(&bond.id);bond.atoms=[rename(&bond.atoms[0]),rename(&bond.atoms[1])];}
+        if let Some(component)=graph.components.first_mut() {component.atoms.extend(residue.atoms.iter().map(|a|a.id.clone()));}
+        graph.atoms.extend(residue.atoms);graph.bonds.extend(residue.bonds);
+        graph.bonds.push(BondV1 {id:format!("amine-{nitrogen}-N-link-{branch}"),atoms:[nitrogen.into(),rename(&root)],kind:BondKind::Single,dative_direction:None});
     }
     Ok(())
 }

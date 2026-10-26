@@ -123,8 +123,12 @@ fn ionic_side_chain_hydroxy_uses_the_mapped_anion_parent_context() {
     ] {
         let g=chemsema_nomenclature::smiles::parse_smiles(smiles).unwrap();
         let reference=english::organic_parser::parse_organic_name(neutral).unwrap().unwrap();
-        // This operation must not grant the separate neutral source a PIN.
-        assert!(reference.ast.unqualified_syntax,"neutral qualification unexpectedly changed: {neutral}");
+        // P-44.1.1/P-52.2.8: equal neutral OH counts now independently
+        // select the ring. The ionic operation must still prove its own O site.
+        let neutral_target=chemsema_nomenclature::smiles::parse_smiles(&smiles.replace("[Li+].","").replace("[O-]","O")).unwrap();
+        assert!(reference.graph.is_isomorphic_to(&neutral_target).unwrap());
+        assert!(!reference.ast.unqualified_syntax,"{neutral}");
+        assert_eq!(structure_to_name(&neutral_target,&options(NameKind::Preferred)).unwrap().name,neutral);
         let a=analyze_name(&input(name,NameKind::Preferred),&Default::default()).unwrap();
         assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
         assert!(a.input_requirement.is_ok(),"{name}: {:?}",a.supplied);

@@ -84,7 +84,7 @@ pub fn retained_hydrocarbon_name(
         RetainedHydrocarbonParent::ParaXylene,
         RetainedHydrocarbonParent::Mesitylene,
     ] {
-        if graph.is_isomorphic_to(&candidate.graph()?)? {
+        if crate::chemistry::same_benzene_core_representation(graph,&candidate.graph()?)? {
             return Ok(Some(candidate));
         }
     }

@@ -338,14 +338,25 @@ fn suffix_site_maps_keep_every_nitrogen_and_do_not_override_senior_acid() {
     verify(&acid, &acid, "2,3-diaminobutanoic acid");
 }
 #[test]
-fn inverse_rejects_count_valence_and_inferior_cycle_numbering_from_actual_ast() {
+fn inverse_rejects_impossible_count_and_valence_but_keeps_inferior_numbering_graph() {
     for bad in [
         "ethane-1-diamine",
         "ethane-0,2-diamine",
         "benzene-1,1-diamine",
-        "benzene-1,5-diamine",
         "methane-1,1,1,1,1-pentamine",
     ] {
         assert!(parse_organic_name(bad).is_err(), "{bad}");
+    }
+    // P-12.4/P-14.4: nonminimal written sites still determine a real
+    // graph; neither a General request nor canonical PIN may qualify them.
+    let name="benzene-1,5-diamine";
+    let independent=target(6,&[1,5],&[],true,false,false);
+    let parsed=parse_organic_name(name).unwrap().unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&independent).unwrap());
+    let a=analyze_name(&input(name),&Default::default()).unwrap();
+    assert!(a.parsed.graph.is_isomorphic_to(&independent).unwrap());
+    assert_eq!(a.supplied.designation,None);assert!(a.input_requirement.is_err());
+    for kind in [NameKind::Preferred,NameKind::Systematic] {
+        assert!(name_to_structure(&NameInput {kind:Some(kind),..input(name)}).is_err());
     }
 }

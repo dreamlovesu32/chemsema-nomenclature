@@ -138,12 +138,29 @@ fn carbon_child_with_order(
         }
         for (next, k) in neighbors(g, &id) {
             if next != carrier && allowed.contains(next) && atom(next).atomic_number == 6 {
-                if !matches!(k, BondKind::Single | BondKind::Double | BondKind::Triple) {
+                if !matches!(k, BondKind::Single | BondKind::Double | BondKind::Triple | BondKind::Aromatic) {
                     return Ok(None);
                 }
                 todo.push(next.into());
             }
         }
+    }
+    // P-29.2/P-57.1.5: the root either belongs to the physical ring,
+    // or stays in its pendant tree with the complete ring as a child.
+    if let Some(mut cycle)=crate::chemistry::simple_carbon_cycle(g,&carbons).map_err(|message|NamingFailure::InvalidInput{message})? {
+        let core=cycle.iter().cloned().collect::<BTreeSet<_>>();
+        let aromatic=super::plan::benzene_cycle(g,&core,&cycle[0]).is_some();
+        let saturated=g.bonds.iter().filter(|b|b.atoms.iter().all(|id|core.contains(id))).all(|b|b.kind==BondKind::Single);
+        if !aromatic&&!saturated {return Ok(None);}
+        if core.contains(root) {
+            if order!=FreeValenceOrderV1::Single {return Ok(None);}
+            let offset=cycle.iter().position(|id|id==root).unwrap();cycle.rotate_left(offset);
+            return carbon_child_on_path(g,carrier,root,allowed,depth,cycle,order,Some(aromatic));
+        }
+        let mut pendant=BTreeSet::new();let mut pending=vec![root.to_owned()];
+        while let Some(id)=pending.pop() {if core.contains(&id)||!carbons.contains(&id)||!pendant.insert(id.clone()) {continue;}
+            pending.extend(neighbors(g,&id).into_iter().map(|(n,_)|n.to_owned()));}
+        carbons=pendant;
     }
     // P-46.1.2/.4: this neutral standard-valence carbon-tree family has
     // no skeletal heteroatom criterion. Compare length and actual multiple
@@ -217,7 +234,7 @@ fn carbon_child_with_order(
     };
     let mut candidates = Vec::new();
     for path in paths.into_iter().filter(|p| rank(p) == best) {
-        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path, order)?
+        let Some(candidate) = carbon_child_on_path(g, carrier, root, allowed, depth, path, order, None)?
         else {
             return Ok(None);
         };
@@ -346,13 +363,10 @@ pub(super) fn source_path_qualified(
     else {
         return false;
     };
-    let Structure::Hydrocarbyl { atoms, .. } = &selected.structure else {
-        return false;
-    };
+    let atoms=match &selected.structure {Structure::Hydrocarbyl {atoms,..}|Structure::CarbonRing {atoms,..}|Structure::Phenyl {atoms}=>atoms,_=>return false};
     // P-46/P-12: actual numbered source and selected parent maps,
     // with every side atom preserved by the exact graph certificate.
-    let colors=|path:&[String]|path.iter().enumerate().map(|(i,id)|(id.clone(),i+1)).collect();
-    g.is_isomorphic_to_with_atom_colors(g,&colors(written),&colors(atoms)).unwrap_or(false)
+    numbered_graph_equivalent(g,written,atoms)
 }
 
 // P-46.0/P-29.2: construct all actual off-path components recursively.
@@ -364,6 +378,7 @@ fn carbon_child_on_path(
     depth: usize,
     mut path: Vec<String>,
     order: FreeValenceOrderV1,
+    cycle:Option<bool>,
 ) -> Result<Option<Attachment>, NamingFailure> {
     let atom = |id: &str| g.atoms.iter().find(|a| a.id == id).unwrap();
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
@@ -496,6 +511,8 @@ fn carbon_child_on_path(
     }
     // P-29.3.2.2/P-14.4: root locant, complete prefix locants, citation locants.
     let bonds = |path: &[String]| {
+        // P-22.1.2/P-57.1.5: Kekule edges of phenyl are not ene locants.
+        if cycle.is_some() {return Vec::new();}
         path.windows(2)
             .enumerate()
             .filter_map(|(i, p)| {
@@ -529,7 +546,16 @@ fn carbon_child_on_path(
             &prefixes,
         ))
     };
-    let reverse = path.iter().rev().cloned().collect::<Vec<_>>();
+    let mut reverse=path.clone();
+    if cycle.is_some() {reverse[1..].reverse();}else{reverse.reverse();}
+    if cycle.is_some()&&key(&reverse)?==key(&path)? {
+        let mut reference=g.clone();
+        if cycle==Some(true) {for bond in &mut reference.bonds {if bond.atoms.iter().all(|a|carbons.contains(a)) {bond.kind=BondKind::Aromatic;}}}
+        let colors=|p:&[String]|p.iter().enumerate().map(|(i,n)|(n.clone(),i+1)).collect();
+        if !reference.is_isomorphic_to_with_atom_colors(&reference,&colors(&path),&colors(&reverse)).unwrap_or(false) {
+            return Err(NamingFailure::Unresolved {message:"non-equivalent numbered cyclic children remain tied".into(),rule_area:"P-29.2/P-46".into(),causes:vec![]});
+        }
+    }
     if key(&reverse)? < key(&path)? {
         path = reverse;
     }
@@ -537,11 +563,48 @@ fn carbon_child_on_path(
     Ok(Some(Attachment {
         parent_atom: carrier.into(),
         attachment_atom: root.into(),
-        structure: Structure::Hydrocarbyl {
+        structure: if cycle==Some(true)&&branches.is_empty() {Structure::Phenyl {atoms:path}}else if let Some(aromatic)=cycle {Structure::CarbonRing {atoms:path,aromatic,branches}}else{Structure::Hydrocarbyl {
             atoms: path,
             parent_multiple_bonds,
             order,
             branches,
-        },
+        }},
     }))
+}
+
+// P-29.2/P-57.1.5/P-16: cyclic prefixes keep free valence at1 and
+// actual subordinate groups; unlimited substitution of phenyl is retained.
+pub(super) fn ring_word(atoms:&[String],aromatic:bool,branches:&[Attachment])->Result<String,NamingFailure> {
+    let unit=if aromatic {"phenyl".into()}else{format!("cyclo{}yl",super::plan::carbon_root(atoms.len())?)};
+    if branches.is_empty(){return Ok(unit);}
+    let prefixes=branches.iter().map(|b|{
+        let word=super::plan::residue_branch_word(b)?;
+        Ok(super::alkane::Substituent {locant:atoms.iter().position(|id|id==&b.parent_atom).unwrap()+1,
+            base_name:word.clone(),alphabet_key:word,complex:super::plan::residue_branch_complex(b)})
+    }).collect::<Result<Vec<_>,NamingFailure>>()?;
+    let groups=super::alkane::group_substituents(&prefixes);
+    let words=branches.iter().filter(|b|super::plan::residue_branch_complex(b)).map(super::plan::residue_branch_word).collect::<Result<BTreeSet<_>,_>>()?;
+    let simple=super::plan::simple_locanted_residue_words(branches)?;
+    let text=super::plan::render_derived_residue_groups(&groups,&words,&simple).ok_or_else(||NamingFailure::Unsupported {feature:"cyclic child prefix multiplication".into(),rule_area:"P-16/P-57.1.5".into()})?;
+    // P-14.3.4.5: replace the parent ring's actual H positions after
+    // reserving the free valence; do not recursively recount introduced H.
+    let uniform=groups.len()==1&&atoms.iter().enumerate().all(|(i,id)|branches.iter().filter(|b|&b.parent_atom==id).count()==if aromatic {usize::from(i!=0)}else{if i==0 {1}else{2}});
+    let text=if uniform {text.split_once('-').map_or(text.clone(),|(_,word)|word.to_owned())}else{text};
+    Ok(format!("{text}{unit}"))
+}
+
+// P-22.1.2/P-14.4: actual benzene/Kekule encodings share one private
+// comparison graph. Every atom/H/charge and all original output edges remain.
+pub(super) fn numbered_graph_equivalent(g:&ChemicalGraphV1,left:&[String],right:&[String])->bool {
+    if left.len()!=right.len(){return false;}
+    let mut reference=g.clone();
+    let mut cores=Vec::new();
+    // A proved parent ring may coexist with another aromatic child. The
+    // whole-molecule one-cycle fact must not reject that parent's certificate.
+    for path in [left,right] {let core=path.iter().cloned().collect::<BTreeSet<_>>();
+        if !path.is_empty()&&super::plan::benzene_cycle(g,&core,&path[0]).is_some() {cores.push(core);}}
+    if let Ok(Some(core))=crate::chemistry::benzene_core_atoms(g) {cores.push(core);}
+    for core in cores {for b in &mut reference.bonds {if b.atoms.iter().all(|id|core.contains(id)) {b.kind=BondKind::Aromatic;}}}
+    let colors=|p:&[String]|p.iter().enumerate().map(|(i,n)|(n.clone(),i+1)).collect();
+    reference.is_isomorphic_to_with_atom_colors(&reference,&colors(left),&colors(right)).unwrap_or(false)
 }

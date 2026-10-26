@@ -487,7 +487,6 @@ fn heterone_and_external_ring_carbonyls_retain_their_own_inverse_domain() {
         "piperidin-2-one",
         "1,3-dioxan-2-one",
         "1-silylethan-1-one",
-        "1-phenylpropan-1-one",
         "ethenone",
     ] {
         assert!(
@@ -506,4 +505,14 @@ fn heterone_and_external_ring_carbonyls_retain_their_own_inverse_domain() {
             .unwrap()
             .is_none()
     );
+}
+
+#[test]
+fn actual_phenyl_child_makes_a_chain_endpoint_a_classical_ketone() {
+    let expected=smiles::parse_smiles("CCC(=O)c1ccccc1").unwrap();
+    let parsed=english::organic_parser::parse_organic_name("1-phenylpropan-1-one").unwrap().unwrap();
+    assert!(parsed.graph.is_isomorphic_to(&expected).unwrap());
+    let result=structure_to_name(&expected,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap();
+    assert_eq!(result.name,"1-phenylpropan-1-one");
+    assert!(name_to_structure(&NameInput{name:result.name,language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap().graph.is_isomorphic_to(&expected).unwrap());
 }

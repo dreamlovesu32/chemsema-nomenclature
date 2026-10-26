@@ -6519,7 +6519,7 @@ fn validate_class_positions(
 
 // P-14.2/P-16.7.1(c)/P-64.2.2.1: generic numerical terms
 // elide terminal a before the functional suffixes beginning with a/o.
-fn counted_functional_suffix(count:usize)->Result<String,NamingFailure> {
+pub(super) fn counted_functional_suffix(count:usize)->Result<String,NamingFailure> {
     let term=super::fundamentals::basic_numerical_term(count).map_err(|feature|unsupported(&feature,"P-14.2 numerical grammar"))?;
     Ok(suffix_multiplier(&term).into())
 }

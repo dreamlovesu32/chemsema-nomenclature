@@ -85,6 +85,8 @@ pub(super) fn render(p:&MappedNamePlan)->Result<NamingResult,NamingFailure> {
 // preferred substitutive naming remains a separate selected construction.
 pub(super) fn functional_class(g:&ChemicalGraphV1)->Result<Option<NamingResult>,NamingFailure> {
     crate::engine::validate_public_graph_semantics(g)?;
+    // P-63.1/P-63.1.2: a simple alicyclic group is also permitted,
+    // whereas phenyl alcohol cannot replace retained phenol.
     if g.components.len()!=1||g.components[0].count!=1||!g.stereo.is_empty()
         ||g.atoms.iter().any(|a|!matches!(a.atomic_number,6|8)||a.formal_charge!=0||a.isotope.is_some()||a.radical!=RadicalState::None)
         ||!g.free_valence_topology().is_ok_and(|f|f.sites.is_empty())
@@ -94,6 +96,8 @@ pub(super) fn functional_class(g:&ChemicalGraphV1)->Result<Option<NamingResult>,
     if oxygen.implicit_hydrogens!=1 {return Ok(None);}
     let atoms=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect();
     let Some(child)=super::super::rooted_residue::carbon_child(g,&oxygen.id,carbon,&atoms,0)? else{return Ok(None);};
+    if g.bonds.len()+1!=g.atoms.len()&&!matches!(&child.structure,
+        SubstituentStructure::CarbonRing {aromatic:false,branches,..} if branches.is_empty()) {return Ok(None);}
     let word=residue_branch_word(&child)?;
     Ok(Some(NamingResult {name:format!("{word} alcohol"),language:NamingLanguage::English,kind:NameKind::Systematic,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
         decisions:vec![decision("P-63.1.2","method2: joined the actual mapped hydrocarbon organyl with alcohol as a General functional-class name")],warnings:vec![]}))

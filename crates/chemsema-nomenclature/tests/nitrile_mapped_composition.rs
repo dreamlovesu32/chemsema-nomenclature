@@ -881,7 +881,7 @@ fn retained_tert_butoxy_and_tert_butyl_child_keep_their_branched_graphs() {
 }
 
 #[test]
-fn cyclic_child_does_not_enter_the_acyclic_residue_algorithm() {
+fn actual_cyclic_child_composes_with_the_same_nitrile_carrier_without_opening_the_ring() {
     use BondKind::*;
     let g = graph(
         &[(7, 0), (6, 0), (6, 2), (16, 0), (6, 1), (6, 2), (6, 2)],
@@ -895,11 +895,13 @@ fn cyclic_child_does_not_enter_the_acyclic_residue_algorithm() {
             (6, 4, Single),
         ],
     );
-    assert!(
-        chemsema_nomenclature::english::plan::plan_organic_graph(&g)
-            .unwrap()
-            .is_none()
-    );
+    let p=chemsema_nomenclature::english::plan::plan_organic_graph(&g).unwrap().unwrap().structure.unwrap();
+    assert_eq!(p.graph(),&g);
+    // P-14.3.4.6: carbon2 is the sole replaceable parent locant.
+    let name="(cyclopropylsulfanyl)acetonitrile";
+    assert_eq!(p.render().unwrap().name,name);
+    assert_eq!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,name);
+    assert!(name_to_structure(&NameInput{name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}).unwrap().graph.is_isomorphic_to(&g).unwrap());
 }
 
 #[test]
