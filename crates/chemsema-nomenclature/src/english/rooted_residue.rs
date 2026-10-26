@@ -84,9 +84,7 @@ fn carbon_child_with_order(
     depth: usize,
     order: FreeValenceOrderV1,
 ) -> Result<Option<Attachment>, NamingFailure> {
-    if depth > 16
-        || allowed.len() > 256
-        || allowed.is_empty()
+    if allowed.is_empty()
         || !g.stereo.is_empty()
         || g.atoms
             .iter()
@@ -95,6 +93,10 @@ fn carbon_child_with_order(
     {
         return Ok(None);
     }
+    super::plan::check_mapped_atom_budget(allowed.len())?;
+    // P-46/P-12.4: bounded recursion is an implementation limit, not
+    // a missing chemical parent or permission to discard a long child.
+    if depth>16 {return Err(NamingFailure::ResourceLimit {resource:"mapped carbon child recursion depth".into(),limit:16,actual:depth,rule_area:"P-46 implementation budget".into()});}
     let atom = |id: &str| g.atoms.iter().find(|a| a.id == id).unwrap();
     if atom(root).atomic_number != 6 {
         return Ok(None);
@@ -146,9 +148,6 @@ fn carbon_child_with_order(
     // P-46.1.2/.4: this neutral standard-valence carbon-tree family has
     // no skeletal heteroatom criterion. Compare length and actual multiple
     // bond counts before constructing the lower-priority prefix candidates.
-    if carbons.len() > 20 {
-        return Ok(None);
-    }
     let edges = carbons
         .iter()
         .map(|id| {
@@ -307,30 +306,9 @@ fn carbon_child_with_order(
     }
     // P-46 has no final lexical fallback. A tree automorphism respecting
     // every numbered parent position proves equivalence of tied mappings.
-    fn signature(
-        g: &ChemicalGraphV1,
-        id: &str,
-        from: &str,
-        allowed: &BTreeSet<String>,
-        path: &[String],
-    ) -> String {
-        let atom = g.atoms.iter().find(|a| a.id == id).unwrap();
-        let mut children = neighbors(g, id)
-            .into_iter()
-            .filter(|(n, _)| *n != from && allowed.contains(*n))
-            .map(|(n, k)| format!("{k:?}{}", signature(g, n, id, allowed, path)))
-            .collect::<Vec<_>>();
-        children.sort();
-        format!(
-            "{}:{}:{}:{children:?}",
-            atom.atomic_number,
-            atom.implicit_hydrogens,
-            path.iter()
-                .position(|n| n == id)
-                .map(|i| i + 1)
-                .unwrap_or(0)
-        )
-    }
+    // P-46/P-12: membership and numbered positions color the complete
+    // real graph. Outside atoms cannot replace an unnumbered child atom.
+    let colors=|path:&[String]|g.atoms.iter().map(|a|(a.id.clone(),path.iter().position(|n|n==&a.id).map_or(usize::from(allowed.contains(&a.id)),|i|i+2))).collect();
     fn path(a: &Attachment) -> &[String] {
         match &a.structure {
             Structure::Hydrocarbyl { atoms, .. } => atoms.as_slice(),
@@ -340,8 +318,7 @@ fn carbon_child_with_order(
     for i in 0..candidates.len() {
         if i != winner
             && compare(i, winner).is_eq()
-            && signature(g, root, carrier, allowed, path(&candidates[i]))
-                != signature(g, root, carrier, allowed, path(&candidates[winner]))
+            && !g.is_isomorphic_to_with_atom_colors(g,&colors(path(&candidates[i])),&colors(path(&candidates[winner]))).map_err(|message|NamingFailure::InvalidInput{message})?
         {
             return Err(NamingFailure::Unresolved {
                 message:
@@ -372,25 +349,10 @@ pub(super) fn source_path_qualified(
     let Structure::Hydrocarbyl { atoms, .. } = &selected.structure else {
         return false;
     };
-    fn signature(g: &ChemicalGraphV1, id: &str, from: &str, path: &[String]) -> String {
-        let a = g.atoms.iter().find(|a| a.id == id).unwrap();
-        let mut children = neighbors(g, id)
-            .into_iter()
-            .filter(|(n, _)| *n != from)
-            .map(|(n, k)| format!("{k:?}{}", signature(g, n, id, path)))
-            .collect::<Vec<_>>();
-        children.sort();
-        format!(
-            "{}:{}:{}:{children:?}",
-            a.atomic_number,
-            a.implicit_hydrogens,
-            path.iter()
-                .position(|n| n == id)
-                .map(|i| i + 1)
-                .unwrap_or(0)
-        )
-    }
-    signature(g, root, "__external__", written) == signature(g, root, "__external__", atoms)
+    // P-46/P-12: actual numbered source and selected parent maps,
+    // with every side atom preserved by the exact graph certificate.
+    let colors=|path:&[String]|path.iter().enumerate().map(|(i,id)|(id.clone(),i+1)).collect();
+    g.is_isomorphic_to_with_atom_colors(g,&colors(written),&colors(atoms)).unwrap_or(false)
 }
 
 // P-46.0/P-29.2: construct all actual off-path components recursively.

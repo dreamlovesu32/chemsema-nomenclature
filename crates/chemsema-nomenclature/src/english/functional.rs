@@ -6517,12 +6517,19 @@ fn validate_class_positions(
     Ok(())
 }
 
+// P-14.2/P-16.7.1(c)/P-64.2.2.1: generic numerical terms
+// elide terminal a before the functional suffixes beginning with a/o.
+fn counted_functional_suffix(count:usize)->Result<String,NamingFailure> {
+    let term=super::fundamentals::basic_numerical_term(count).map_err(|feature|unsupported(&feature,"P-14.2 numerical grammar"))?;
+    Ok(suffix_multiplier(&term).into())
+}
+
 fn render_result(
     class: OxygenFunctionClass,
     n: usize,
     locants: &[usize],
 ) -> Result<NamingResult, NamingFailure> {
-    let root = ALKANE_ROOTS[n];
+    let root = super::plan::carbon_root(n)?;
     let retained = match (class, n, locants.len()) {
         (OxygenFunctionClass::Aldehyde, 1, 1) => Some("formaldehyde"),
         (OxygenFunctionClass::Aldehyde, 2, 1) => Some("acetaldehyde"),
@@ -6545,18 +6552,18 @@ fn render_result(
             (OxygenFunctionClass::Alcohol, count) => {
                 format!(
                     "{root}ane-{joined}-{}ol",
-                    suffix_multiplier(MULTIPLIERS[count])
+                    counted_functional_suffix(count)?
                 )
             }
             (OxygenFunctionClass::Ketone, 1) => format!("{root}an-{joined}-one"),
             (OxygenFunctionClass::Ketone, count) => {
-                format!("{root}ane-{joined}-{}one", MULTIPLIERS[count])
+                format!("{root}ane-{joined}-{}one", counted_functional_suffix(count)?)
             }
             (OxygenFunctionClass::Aldehyde, 1) => format!("{root}anal"),
-            (OxygenFunctionClass::Aldehyde, count) => format!("{root}ane{}al", MULTIPLIERS[count]),
+            (OxygenFunctionClass::Aldehyde, count) => format!("{root}ane{}al", counted_functional_suffix(count)?),
             (OxygenFunctionClass::CarboxylicAcid, 1) => format!("{root}anoic acid"),
             (OxygenFunctionClass::CarboxylicAcid, count) => {
-                format!("{root}ane{}oic acid", MULTIPLIERS[count])
+                format!("{root}ane{}oic acid", counted_functional_suffix(count)?)
             }
             (OxygenFunctionClass::Ether, _) => {
                 return Err(unsupported(
@@ -6759,13 +6766,13 @@ pub(super) fn render_functional_result(
     }
     let mut result = render_result(class, n, locants)?;
     result.kind = NameKind::Preferred;
-    let root = ALKANE_ROOTS[n];
+    let root = super::plan::carbon_root(n)?;
     // P-31.1.1/P-31.1.1.2: preserve every ene/yne locant, cite ene before
     // yne, and insert the connecting `a` for multiplied endings.  The old
     // functional route rejected a second multiple bond even though P-44.4
     // explicitly compares their counts and locants.
     let unsaturated_parent =
-        super::advanced::unsaturation_ending(root, double_locants, triple_locants)
+        super::advanced::unsaturation_ending(&root, double_locants, triple_locants)
             .map_err(|message| NamingFailure::InvalidInput { message })?;
     fn elide_terminal_e(name: &str) -> &str {
         name.strip_suffix('e').unwrap_or(name)
@@ -6784,7 +6791,7 @@ pub(super) fn render_functional_result(
         }
         (OxygenFunctionClass::Alcohol, count) => format!(
             "{unsaturated_parent}-{suffix_locants}-{}ol",
-            suffix_multiplier(MULTIPLIERS[count])
+            counted_functional_suffix(count)?
         ),
         (OxygenFunctionClass::Ketone, 1) => {
             format!(
@@ -6794,19 +6801,19 @@ pub(super) fn render_functional_result(
         }
         (OxygenFunctionClass::Ketone, count) => format!(
             "{unsaturated_parent}-{suffix_locants}-{}one",
-            MULTIPLIERS[count]
+            counted_functional_suffix(count)?
         ),
         (OxygenFunctionClass::Aldehyde, 1) => {
             format!("{}al", elide_terminal_e(&unsaturated_parent))
         }
         (OxygenFunctionClass::Aldehyde, count) => {
-            format!("{unsaturated_parent}{}al", MULTIPLIERS[count])
+            format!("{unsaturated_parent}{}al", counted_functional_suffix(count)?)
         }
         (OxygenFunctionClass::CarboxylicAcid, 1) => {
             format!("{}oic acid", elide_terminal_e(&unsaturated_parent))
         }
         (OxygenFunctionClass::CarboxylicAcid, count) => {
-            format!("{unsaturated_parent}{}oic acid", MULTIPLIERS[count])
+            format!("{unsaturated_parent}{}oic acid", counted_functional_suffix(count)?)
         }
         (OxygenFunctionClass::Ether, _) => {
             return Err(unsupported(

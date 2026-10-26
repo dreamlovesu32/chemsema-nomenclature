@@ -1567,14 +1567,6 @@ fn parse_generated_cyanomethyl_alkanedinitrile_name(
     Ok(None)
 }
 
-pub(super) fn linear_mononitrile_name(carbons: usize) -> String {
-    match carbons {
-        1 => "formonitrile".into(),
-        2 => "acetonitrile".into(),
-        count => format!("{}anenitrile", ALKANE_ROOTS[count]),
-    }
-}
-
 fn unbranched_polycarbonitrile_name(parent_carbons: usize, locants: &[usize]) -> String {
     let cited_locants = locants
         .iter()

@@ -16,6 +16,23 @@ pub(crate) fn split_source_enclosure(text:&str)->Result<Option<(&str,&str,char)>
     Err("unterminated source group enclosure".into())
 }
 
+// P-14.2.1/.2/P-16.3: decode only the supplied multiplier prefix.
+// Empty means one occurrence; mono is not an ordinary substitution prefix.
+pub(crate) fn source_multipliers(text:&str)->Vec<(usize,&str)> {
+    let mut terms=vec![(1,"")];
+    for end in text.char_indices().map(|(i,_)|i).chain(std::iter::once(text.len())).skip(1) {
+        let word=&text[..end];if !word.bytes().all(|b|b.is_ascii_alphabetic()) {break;}
+        let count=super::fundamentals::parse_basic_numerical_term(word).or_else(|_|super::fundamentals::parse_complex_numerical_term(word));
+        if let Ok(n)=count && n>=2 {terms.push((n,word));}
+    }
+    terms.sort_by_key(|(n,_)|*n);terms
+}
+// P-16.3.4(c), PDF122: do/hen are the combined forms from Table1.4;
+// a simple numerical initial requires marks when the component is multiplied.
+pub(crate) fn begins_with_multiplicative_prefix(word:&str)->bool {
+    word.starts_with("do")||word.starts_with("hen")||source_multipliers(word).into_iter().any(|(n,term)|n>1&&super::fundamentals::basic_numerical_term(n).ok().as_deref()==Some(term))
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MultiplicativeStyle {
     Basic,
@@ -2390,9 +2407,6 @@ pub(crate) fn qualified_carbon_group_word(
     if expected.ok().as_deref() != term {
         return false;
     }
-    let numerical = super::alkane::MULTIPLIERS
-        .iter()
-        .filter(|s| !s.is_empty())
-        .any(|s| word.starts_with(s));
+    let numerical = begins_with_multiplicative_prefix(word);
     !(compound || has_locants || numerical || word.starts_with("dec")) || framed
 }

@@ -2,7 +2,19 @@
 //! Candidate generation follows the parent topology, not storage order or a whole-name inventory.
 use std::collections::BTreeSet;
 
-use super::alkane::{ALKANE_ROOTS, Substituent, group_substituents, render_prefix_groups};
+use super::alkane::{alkane_root, Substituent, group_substituents, render_prefix_groups};
+
+// P-21.2.1/P-14.2.1: one numerical stem grammar for every mapped
+// carbon parent and residue. A short table is not a chemical size rule.
+pub(super) fn carbon_root(n:usize)->Result<String,NamingFailure> {
+    alkane_root(n).ok_or_else(||unsupported("carbon count is outside the reviewed numerical word grammar"))
+}
+pub(super) const MAPPED_ATOM_BUDGET:usize=256;
+// P-12.4: declared computation limits preserve the distinction between
+// unsupported chemistry, invalid input and an unproved selected name.
+pub(super) fn check_mapped_atom_budget(actual:usize)->Result<(),NamingFailure> {
+    if actual>MAPPED_ATOM_BUDGET {Err(NamingFailure::ResourceLimit {resource:"mapped organic total atoms".into(),limit:MAPPED_ATOM_BUDGET,actual,rule_area:"P-12.4/P-21/P-44 implementation budget".into()})}else{Ok(())}
+}
 use super::functional::{OxygenFunctionClass, render_functional_result};
 use super::fundamentals::Locant;
 use super::preferred::NameConstructionPlan;
@@ -439,7 +451,7 @@ impl MappedNamePlan {
             && matches!(&branches[0].structure,SubstituentStructure::Hydrocarbyl {atoms,parent_multiple_bonds,order:FreeValenceOrderV1::Single,branches} if atoms.len()==1 && parent_multiple_bonds.is_empty() && branches.is_empty()) {
             return Ok("tert-butyl".into());
         }
-        let stem=ALKANE_ROOTS.get(atoms.len()).ok_or_else(||unsupported("carbon residue exceeds root vocabulary"))?;
+        let stem=carbon_root(atoms.len())?;
         let ending = match order {
             FreeValenceOrderV1::Single => "yl",
             FreeValenceOrderV1::Double => "ylidene",
@@ -689,13 +701,13 @@ impl MappedNamePlan {
         if !(1..=2).contains(&count) {return Err(unsupported("mapped incorporated nitrile count"));}
         let bonds=self.parent_multiple_bonds();
         let name=if bonds.is_empty() {
-            if count==1 {super::p66_nitriles::linear_mononitrile_name(self.numbering.len())}
+            if count==1 {match self.numbering.len() {1=>"formonitrile".into(),2=>"acetonitrile".into(),n=>format!("{}anenitrile",carbon_root(n)?)}}
             else if self.numbering.len()==2 {"oxalonitrile".into()}
-            else {format!("{}anedinitrile",ALKANE_ROOTS[self.numbering.len()])}
+            else {format!("{}anedinitrile",carbon_root(self.numbering.len())?)}
         } else {
             let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect::<Vec<_>>();
             let triples=bonds.iter().filter(|(_,k)|*k==BondKind::Triple).map(|(l,_)|*l).collect::<Vec<_>>();
-            let parent=super::advanced::unsaturation_ending(ALKANE_ROOTS[self.numbering.len()],&doubles,&triples)
+            let parent=super::advanced::unsaturation_ending(&carbon_root(self.numbering.len())?,&doubles,&triples)
                 .map_err(|message|NamingFailure::Internal {message})?;
             format!("{parent}{}nitrile",if count==2 {"di"}else{""})
         };
@@ -719,12 +731,12 @@ impl MappedNamePlan {
         let n=self.numbering.len();let bonds=self.parent_multiple_bonds();
         let name=if self.family==ParentFamily::BenzamideParent {"benzamide".into()}
             else if bonds.is_empty() {
-                if count==1 {super::p66_primary_amides::linear_primary_monoamide_name(n)}
-                else if n==2 {"oxamide".into()}else{format!("{}anediamide",ALKANE_ROOTS[n])}
+                if count==1 {match n {1=>"formamide".into(),2=>"acetamide".into(),_=>format!("{}anamide",carbon_root(n)?)}}
+                else if n==2 {"oxamide".into()}else{format!("{}anediamide",carbon_root(n)?)}
             } else {
                 let doubles=bonds.iter().filter(|(_,k)|*k==BondKind::Double).map(|(l,_)|*l).collect::<Vec<_>>();
                 let triples=bonds.iter().filter(|(_,k)|*k==BondKind::Triple).map(|(l,_)|*l).collect::<Vec<_>>();
-                let parent=super::advanced::unsaturation_ending(ALKANE_ROOTS[n],&doubles,&triples)
+                let parent=super::advanced::unsaturation_ending(&carbon_root(n)?,&doubles,&triples)
                     .map_err(|message|NamingFailure::Internal {message})?;
                 if count==1 {format!("{}amide",parent.strip_suffix('e').unwrap())}else{format!("{parent}diamide")}
             };
@@ -918,7 +930,7 @@ impl MappedNamePlan {
             ParentFamily::SaturatedChalcogenRing {..} => return super::ester_owner::plan_cyclic(&self.graph)?
                 .ok_or_else(||unsupported("cyclic parent requires its mapped pseudoketone owner"))?.render(NameKind::Preferred),
             ParentFamily::SaturatedCarbonChain if principal.is_none() => NamingResult {
-                name: format!("{}ane", ALKANE_ROOTS[self.numbering.len()]),
+                name: format!("{}ane", carbon_root(self.numbering.len())?),
                 language: NamingLanguage::English,
                 kind: NameKind::Preferred,
                 rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
@@ -956,8 +968,8 @@ impl MappedNamePlan {
                         let bonds=self.parent_multiple_bonds();
                         let doubles=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
                         let triples=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
-                        super::advanced::unsaturation_ending(ALKANE_ROOTS[n],&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?
-                    } else {format!("{}ane", ALKANE_ROOTS[n])};
+                        super::advanced::unsaturation_ending(&carbon_root(n)?,&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?
+                    } else {format!("{}ane", carbon_root(n)?)};
                     let locants=sites.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
                     if ionic_nitrogens.is_some() {
                         // P-73.1.2.1/P-16.3.5(c): aminium is a cumulative
@@ -981,13 +993,13 @@ impl MappedNamePlan {
                     else {
                         let doubles=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
                         let triples=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>();
-                        let parent=super::advanced::unsaturation_ending(ALKANE_ROOTS[n],&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?;
+                        let parent=super::advanced::unsaturation_ending(&carbon_root(n)?,&doubles,&triples).map_err(|message|NamingFailure::Internal {message})?;
                         format!("{}-{locant}-amine",parent.strip_suffix('e').unwrap())
                     }
                 } else if n <= 2 {
-                    format!("{}anamine", ALKANE_ROOTS[n])
+                    format!("{}anamine", carbon_root(n)?)
                 } else {
-                    format!("{}an-{locant}-amine", ALKANE_ROOTS[n])
+                    format!("{}an-{locant}-amine", carbon_root(n)?)
                 };
                 NamingResult {
                     name,
@@ -1063,7 +1075,7 @@ impl MappedNamePlan {
                     if external {
                         // P-14.3.4.2(a): a single parent atom has no variable locant.
                         let positions=if self.numbering.len()==1 {String::new()}else{format!("-{}-",locants.iter().map(usize::to_string).collect::<Vec<_>>().join(","))};
-                        NamingResult {name:format!("{}ane{}{}carboxylic acid",ALKANE_ROOTS[self.numbering.len()],positions,super::fundamentals::basic_numerical_term(locants.len()).map_err(|e|unsupported(&e))?),
+                        NamingResult {name:format!("{}ane{}{}carboxylic acid",carbon_root(self.numbering.len())?,positions,super::fundamentals::basic_numerical_term(locants.len()).map_err(|e|unsupported(&e))?),
                             language:NamingLanguage::English,kind:NameKind::Preferred,rule_set:RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
                             decisions:vec![decision("P-65.1.2.2","P-65.1.2.2.1: expressed all actual external carboxyl groups by a counted and locanted suffix")],warnings:vec![]}
                     } else {
@@ -1136,7 +1148,7 @@ impl MappedNamePlan {
                 let suffix=super::chalcogen_acid::anion_suffix(z(oxo),z(chalcogen));
                 result.name=match self.family {
                     ParentFamily::BenzoicParent=>format!("benzenecarbo{}",suffix.trim_start_matches('(').trim_end_matches(')')),
-                    ParentFamily::SaturatedCarbonChain=>format!("{}ane{suffix}",ALKANE_ROOTS[self.numbering.len()]),
+                    ParentFamily::SaturatedCarbonChain=>format!("{}ane{suffix}",carbon_root(self.numbering.len())?),
                     ParentFamily::UnsaturatedCarbonChain=>format!("{}e{suffix}",result.name.strip_suffix("oic acid").ok_or_else(||unsupported("functional ester unsaturated acid stem"))?),
                     _=>return Err(unsupported("functional ester parent family requires its owning replacement rule")),
                 };
@@ -1597,7 +1609,7 @@ pub(super) fn chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>) -> Option
 // P-31.1.1/P-44.3.2: topology is independent of permitted parent-edge kinds.
 // Other saturated family callers keep their old all-single eligibility.
 pub(super) fn carbon_chain(graph: &ChemicalGraphV1, atoms: &BTreeSet<String>, allow_multiple:bool) -> Option<Vec<String>> {
-    if atoms.is_empty() || atoms.len() > 20 {
+    if atoms.is_empty() {
         return None;
     }
     if atoms.len() == 1 {
@@ -1800,13 +1812,10 @@ fn plan_organic_graph_on_path(
     }
     // P-62/P-63/P-65: only neutral, isotope-free, stereo-free closed single molecules in this
     // migration. Other domains retain their existing separately bounded routes.
-    // Implementation-domain bound, not a chemical naming rule: the largest
-    // migrated residue has at most 40 C atoms and up to four atoms per
-    // carbon-bound halogen/chalcogen group. A conservative 256-atom cap
-    // declines larger graphs before local perception; otherwise a 9999-C
-    // legacy parent would pay repeated full adjacency scans for an inapplicable route.
-    if graph.atoms.len() > 256
-        || graph.components.len() != 1
+    // P-12/P-21/P-44: domain eligibility precedes computation budget;
+    // a pure hydrocarbon or another cyclic parent family may still use its
+    // existing large-graph provider. The budget owns recognized ordinary trees.
+    if graph.components.len() != 1
         || graph.components[0].count != 1
         || !graph.stereo.is_empty()
         || graph.atoms.iter().any(|a| {
@@ -1816,6 +1825,10 @@ fn plan_organic_graph_on_path(
                 || !matches!(a.atomic_number, 6 | 7 | 8 | 9 | 16 | 17 | 34 | 35 | 52 | 53)
         })
     {
+        return Ok(None);
+    }
+    if graph.atoms.len()>MAPPED_ATOM_BUDGET {
+        if graph.bonds.len()+1==graph.atoms.len()&&graph.atoms.iter().any(|a|a.atomic_number==6)&&graph.atoms.iter().any(|a|matches!(a.atomic_number,7|8)) {check_mapped_atom_budget(graph.atoms.len())?;}
         return Ok(None);
     }
     if let Some(plan) = plan_acyclic_ether(graph)? {
@@ -2012,7 +2025,10 @@ fn plan_organic_graph_on_path(
                 FunctionalOccurrence::Amino { nitrogen, .. } if sites.contains(nitrogen))
                 })
                 .collect::<Vec<_>>(),
-            None => amino,
+            // P-44.1.1/P-62.2.4.1.2: a selected carbon path owns
+            // only its actual suffix nitrogens; off-path NH2 remains
+            // in a complete amino carbon child instead of disappearing.
+            None => amino.into_iter().filter(|f|matches!(f,FunctionalOccurrence::Amino {attached_atom,..} if forced_path.is_none_or(|p|p.contains(attached_atom)))).collect(),
         };
         if selected.is_empty() {
             return Ok(None);
@@ -2215,7 +2231,7 @@ fn plan_organic_graph_on_path(
         if let Some(plan)=ring_aldehyde_parent::plan(graph,&carbons,&groups)? {return Ok(Some(plan));}
     }
     let chain_path=forced_path.map(|path|path.to_vec()).or_else(||chain(graph,&carbons)).or_else(|| {
-        (matches!(principal_class,Some("acids"|"esters"|"nitriles"|"amides"|"aldehydes"|"ketones"|"hydroxy compounds")) || principal_class==Some("amines") && groups.iter().filter(|g|g.role==GroupRole::PrincipalAmine).count()==1).then(||carbon_chain(graph,&carbons,true)).flatten()
+        matches!(principal_class,Some("acids"|"esters"|"nitriles"|"amides"|"aldehydes"|"ketones"|"hydroxy compounds"|"amines")).then(||carbon_chain(graph,&carbons,true)).flatten()
     });
     if chain_path.is_none() && forced_path.is_none() && ionic_nitrogens.is_none() {
         // P-72/P-44/P-45: keep the actual designated oxygen/oxide site
@@ -3572,7 +3588,7 @@ impl MappedNamePlan {
             }
             .to_owned()
         } else {
-            format!("{}anedioate", ALKANE_ROOTS[n])
+            format!("{}anedioate", carbon_root(n)?)
         };
         Ok(Some(format!("hydrogen {word}")))
     }
@@ -3630,12 +3646,12 @@ pub(super) fn render_derived_residue_groups(groups:&[super::alkane::PrefixGroup]
         // simple even with an internal root/unsaturation locant. Enclosure
         // does not change its basic numerical series into bis/tris.
         if simple_locanted.contains(&g.base_name) {
-            let term=if g.locants.len()==1 {""}else{*super::alkane::MULTIPLIERS.get(g.locants.len())?};
+            let term=super::alkane::prefix_multiplier(g.locants.len(),false)?;
             let locants=g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
             return Some(format!("{locants}-{term}{}",enclose_derived_residue(&g.base_name)));
         }
         if !g.complex || !words.contains(&g.base_name) {return render_prefix_groups(std::slice::from_ref(g));}
-        let count=g.locants.len();let term=if count==1 {""} else {*super::alkane::COMPLEX_MULTIPLIERS.get(count)?};
+        let count=g.locants.len();let term=super::alkane::prefix_multiplier(count,true)?;
         let locants=g.locants.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
         Some(format!("{locants}-{term}{}",enclose_derived_residue(&g.base_name)))
     }).collect::<Option<Vec<_>>>().map(|v|v.join("-"))
@@ -3649,7 +3665,7 @@ pub(super) fn render_unlocanted_residue_groups(
 )->Option<String> {
     groups.iter().enumerate().map(|(index,g)| {
         if sole_position && index>0 && !g.complex {
-            let term=if g.locants.len()==1 {""}else{*super::alkane::MULTIPLIERS.get(g.locants.len())?};
+            let term=super::alkane::prefix_multiplier(g.locants.len(),false)?;
             return Some(format!("{term}{}",enclose_derived_residue(&g.base_name)));
         }
         let rendered=render_derived_residue_groups(std::slice::from_ref(g),words,simple_locanted)?;

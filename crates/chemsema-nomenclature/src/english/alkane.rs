@@ -1180,6 +1180,11 @@ pub(super) fn group_substituents(substituents: &[Substituent]) -> Vec<PrefixGrou
     groups.into_iter().map(|(_, group)| group).collect()
 }
 
+// P-14.2/P-16.3: multiplicity1 is unwritten in substitutive prefixes.
+pub(super) fn prefix_multiplier(n:usize,complex:bool)->Option<String> {
+    if n==1 {Some(String::new())}else if complex {super::fundamentals::complex_numerical_term(n).ok()}else{basic_numerical_term(n).ok()}
+}
+
 pub(super) fn render_prefix_groups(groups: &[PrefixGroup]) -> Option<String> {
     let mut prefixes = Vec::new();
     for group in groups {
@@ -1198,15 +1203,10 @@ pub(super) fn render_prefix_groups(groups: &[PrefixGroup]) -> Option<String> {
         // multiplier and parentheses. An actually substituted component
         // still requires P-16.3.5(a) complex multiplication:
         // `1,2-di(tridecyl)benzene`, not the ambiguous `ditridecyl...`.
-        let prefix_begins_with_numerical_term = group.locants.len() > 1
-            && !group.complex
-            && (group.base_name.starts_with("dec")
-                || MULTIPLIERS
-                    .iter()
-                    .filter(|term| !term.is_empty())
-                    .any(|term| group.base_name.starts_with(term)));
+        let prefix_begins_with_numerical_term = group.locants.len()>1&&!group.complex
+            &&(group.base_name.starts_with("dec")||super::orthography::begins_with_multiplicative_prefix(&group.base_name));
         let prefix = if prefix_begins_with_numerical_term {
-            let multiplier = MULTIPLIERS.get(group.locants.len())?;
+            let multiplier = prefix_multiplier(group.locants.len(),false)?;
             format!("{locants}-{multiplier}({})", group.base_name)
         } else if group.complex || parent_hydride_prefix_uses_complex_multiplier {
             if group.locants.len() == 1 {
@@ -1227,7 +1227,7 @@ pub(super) fn render_prefix_groups(groups: &[PrefixGroup]) -> Option<String> {
                 };
                 format!("{locants}-{enclosed}")
             } else {
-                let multiplier = COMPLEX_MULTIPLIERS.get(group.locants.len())?;
+                let multiplier = prefix_multiplier(group.locants.len(),true)?;
                 if group.use_square_brackets {
                     format!("{locants}-{multiplier}[{}]", group.base_name)
                 } else {
@@ -1235,7 +1235,7 @@ pub(super) fn render_prefix_groups(groups: &[PrefixGroup]) -> Option<String> {
                 }
             }
         } else {
-            let multiplier = MULTIPLIERS.get(group.locants.len())?;
+            let multiplier = prefix_multiplier(group.locants.len(),false)?;
             format!("{locants}-{multiplier}{}", group.base_name)
         };
         prefixes.push(prefix);

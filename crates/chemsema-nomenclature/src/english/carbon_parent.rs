@@ -7,25 +7,26 @@ use std::collections::HashSet;
 
 // P-44.3/P-44.4: this ordinary acyclic carbon domain has no skeletal
 // heteroatoms, indicated H, fusion atoms, isotope, stereo or lambda competition.
-// Ordinary ketones may become actual acyl/oxo children when they cannot all
-// share one maximum-count parent. Other suffix joins retain all-site ownership.
+// OH/NH2/ketone occurrences outside a maximum-count carbon path remain
+// complete functional carbon children. Incorporated acid/amide/nitrile
+// endpoints retain their separate all-site eligibility obligations.
 pub(super) fn plan(
     g: &ChemicalGraphV1,
     carbons: &BTreeSet<String>,
     groups: &[GroupAssignment],
     ionic_oxygen:Option<&str>,
 ) -> Result<Option<NameConstructionPlan>, NamingFailure> {
-    if !(3..=20).contains(&carbons.len()) || g.bonds.len() + 1 != g.atoms.len() {
+    if carbons.len()<3 || g.bonds.len() + 1 != g.atoms.len() {
         return Ok(None);
     }
     let principals = groups
         .iter()
         .filter(|a| a.role.is_principal())
         .collect::<Vec<_>>();
-    if principals.is_empty() || principals.len() > 2 && principals.iter().any(|a|!matches!(a.role,GroupRole::PrincipalKetone|GroupRole::PrincipalAlcohol)) {
+    if principals.is_empty() || principals.len() > 2 && principals.iter().any(|a|!matches!(a.role,GroupRole::PrincipalKetone|GroupRole::PrincipalAlcohol|GroupRole::PrincipalAmine)) {
         return Ok(None);
     }
-    let partial_ketones=principals.iter().all(|a|matches!(a.role,GroupRole::PrincipalKetone|GroupRole::PrincipalAlcohol));
+    let allows_off_path_groups=principals.iter().all(|a|matches!(a.role,GroupRole::PrincipalKetone|GroupRole::PrincipalAlcohol|GroupRole::PrincipalAmine));
     let index = IndexedGraph::from_chemical_graph(g)
         .map_err(|message| NamingFailure::InvalidInput { message })?;
     let component = index
@@ -87,12 +88,12 @@ pub(super) fn plan(
     }
     // P-44.1.1: a maximum-count parent may omit the first stored
     // principal. Enumerate the union containing any actual ketone occurrence.
-    let roots=if partial_ketones {principals.iter().map(|a|
-        index.atoms.iter().position(|atom|atom.id==a.parent_atom).unwrap()).collect::<Vec<_>>()}else{vec![root]};
+    let roots=if allows_off_path_groups {principals.iter().map(|a|
+        index.atoms.iter().position(|atom|atom.id==a.parent_atom).unwrap()).collect::<std::collections::BTreeSet<_>>().into_iter().collect::<Vec<_>>()}else{vec![root]};
     let mut distinct=std::collections::BTreeSet::new();
     for start in roots {distinct.extend(super::super::alkane::paths_containing(start,&component,&index.adjacency));}
     let paths=distinct.into_iter().map(|p|p.into_iter().map(|i|index.atoms[i].id.clone()).collect::<Vec<_>>())
-        .filter(|p|if partial_ketones {principals.iter().any(|a|p.contains(&a.parent_atom))}else {
+        .filter(|p|if allows_off_path_groups {principals.iter().any(|a|p.contains(&a.parent_atom))}else {
             principals.iter().all(|a|p.contains(&a.parent_atom)
                 && (!matches!(a.role,GroupRole::PrincipalAldehyde|GroupRole::PrincipalAcid|GroupRole::PrincipalEster|GroupRole::PrincipalAmide|GroupRole::PrincipalNitrile)
                     || p.first()==Some(&a.parent_atom)||p.last()==Some(&a.parent_atom)))
@@ -223,63 +224,16 @@ pub(super) fn plan(
 // P-44/P-45: the complete ordinary tree, with numbered parent-position
 // colors, proves an automorphism; equal side-group carbon counts do not.
 fn equivalent(a: &MappedNamePlan, b: &MappedNamePlan) -> bool {
-    fn signature(p: &MappedNamePlan, id: &str, from: &str) -> String {
-        let atom = p.graph.atoms.iter().find(|a| a.id == id).unwrap();
-        let mut children = neighbors(&p.graph, id)
-            .into_iter()
-            .filter(|(n, _)| *n != from)
-            .map(|(n, k)| format!("{k:?}{}", signature(p, n, id)))
-            .collect::<Vec<_>>();
-        children.sort();
-        format!(
-            "{}:{}:{}:{children:?}",
-            atom.atomic_number,
-            atom.implicit_hydrogens,
-            p.numbering
-                .iter()
-                .position(|n| n.atom == id)
-                .map(|i| i + 1)
-                .unwrap_or(0)
-        )
-    }
-    signature(a, &a.numbering[0].atom, "") == signature(b, &b.numbering[0].atom, "")
+    let colors=|p:&MappedNamePlan|p.numbering.iter().map(|n|(n.atom.clone(),match n.locant {Locant::Arabic(l)=>l,_=>0})).collect();
+    a.graph.is_isomorphic_to_with_atom_colors(&b.graph,&colors(a),&colors(b)).unwrap_or(false)
 }
 
-// P-44/P-45: the parser's first n created atoms are its written parent.
-// Use the same complete tree and numbered-position colors on both sides.
+// P-44/P-45/P-12: the written and selected numbered parents color the
+// same complete graph. Exact identity preserves every atom, bond and role;
+// recursive debug-string escaping must not become a size-dependent proof.
 pub(super) fn written_path_qualified(p: &MappedNamePlan, written: &[String]) -> bool {
-    if p.graph.bonds.len() + 1 != p.graph.atoms.len() || written.len() != p.numbering.len() {
-        return false;
-    }
-    fn signature(g: &ChemicalGraphV1, id: &str, from: &str, path: &[String]) -> String {
-        let a = g.atoms.iter().find(|a| a.id == id).unwrap();
-        let mut children = neighbors(g, id)
-            .into_iter()
-            .filter(|(n, _)| *n != from)
-            .map(|(n, k)| format!("{k:?}{}", signature(g, n, id, path)))
-            .collect::<Vec<_>>();
-        children.sort();
-        format!(
-            "{}:{}:{}:{children:?}",
-            a.atomic_number,
-            a.implicit_hydrogens,
-            path.iter()
-                .position(|n| n == id)
-                .map(|i| i + 1)
-                .unwrap_or(0)
-        )
-    }
-    if written
-        .iter()
-        .any(|id| !p.graph.atoms.iter().any(|a| &a.id == id))
-    {
-        return false;
-    }
-    let selected = p
-        .numbering
-        .iter()
-        .map(|a| a.atom.clone())
-        .collect::<Vec<_>>();
-    signature(&p.graph, &written[0], "", written)
-        == signature(&p.graph, &selected[0], "", &selected)
+    if p.graph.bonds.len()+1!=p.graph.atoms.len()||written.len()!=p.numbering.len() {return false;}
+    let left=written.iter().enumerate().map(|(i,id)|(id.clone(),i+1)).collect();
+    let right=p.numbering.iter().map(|n|(n.atom.clone(),match n.locant {Locant::Arabic(l)=>l,_=>0})).collect();
+    p.graph.is_isomorphic_to_with_atom_colors(&p.graph,&left,&right).unwrap_or(false)
 }

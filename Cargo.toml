@@ -7,3 +7,23 @@ edition = "2024"
 license = "Apache-2.0"
 rust-version = "1.97"
 version = "0.0.0"
+
+# Routine verification omits Rust debuginfo; MSVC may retain a base linker PDB.
+# Assertions and overflow checks stay enabled.
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+# Backtrace file/line details, generated only for the relevant diagnostic target.
+[profile.trace]
+inherits = "dev"
+debug = "line-tables-only"
+incremental = false
+
+# Use only for a bounded debugging session; choose a dedicated work target-dir.
+[profile.diagnostic]
+inherits = "dev"
+debug = "full"
+incremental = false

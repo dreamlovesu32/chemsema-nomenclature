@@ -1,6 +1,6 @@
 //! Direct inverse grammar for the migrated organic domain. Graph construction
 //! has no dependency on the graph-to-name renderer or enumerated candidate graphs.
-use super::alkane::{ALKANE_ROOTS, COMPLEX_MULTIPLIERS, MULTIPLIERS};
+use super::alkane::{alkane_root, parse_alkane_root, COMPLEX_MULTIPLIERS, MULTIPLIERS};
 use super::plan::{ParentFamily, plan_organic_graph};
 use crate::graph::{
     AtomV1, BondKind, BondV1, CHEMICAL_GRAPH_V1_SCHEMA, ChemicalGraphV1, ComponentV1, RadicalState,
@@ -356,23 +356,53 @@ fn hydride_parent_word_qualified(written:&str,ast:&super::parser::EnglishHydroca
     // P-31.1.1.1/.2: check only this lexical hydride unit
     // against its AST morphology (connector a, ene before yne,
     // final-e elision). No graph candidate or complete name is rendered.
-    let lexical_parent=ALKANE_ROOTS.get(n).and_then(|root| {
+    let lexical_parent=alkane_root(n).and_then(|root| {
         if bonds.is_empty() {Some(format!("{}{root}ane",if cycle {"cyclo"}else{""}))}
         else if n==2 {Some(format!("{root}{}e",if bonds[0].1==BondKind::Double {"en"}else{"yn"}))}
-        else {super::advanced::unsaturation_ending(root,&ast.double_bonds.iter().map(|l|l.lower).collect::<Vec<_>>(),&ast.triple_bonds.iter().map(|l|l.lower).collect::<Vec<_>>()).ok()}
+        else {super::advanced::unsaturation_ending(&root,&ast.double_bonds.iter().map(|l|l.lower).collect::<Vec<_>>(),&ast.triple_bonds.iter().map(|l|l.lower).collect::<Vec<_>>()).ok()}
     });
     let morphology=lexical_parent.is_some_and(|w|w==written);
     numeric&&ascending&&positions&&morphology
 }
 
+// P-21.2.1/P-14.2: decode only numerical stems actually present in
+// the supplied lexical units. The short vocabulary retains existing C1-C20
+// morphemes; it is not a size bound and no candidate molecule is generated.
+fn carbon_root_candidates(text:&str)->Vec<usize> {
+    let mut counts=(1..=20).collect::<std::collections::BTreeSet<_>>();
+    for word in text.split(|c:char|!c.is_ascii_alphabetic()).filter(|s|!s.is_empty()) {
+        for ending in ["","ane","an","anoic","anedioic","anoate","anedioate","anamide","anediamide","anenitrile","anedinitrile","anal","anedial","anol","anamine","yl","ylidene","ylidyne","anyl","anylidene","anylidyne","oxy"] {
+            let Some(head)=word.strip_suffix(ending) else{continue;};
+            for (offset,_) in head.char_indices() {if let Some(n)=parse_alkane_root(&head[offset..]) {counts.insert(n);}}
+        }
+    }
+    let mut counts=counts.into_iter().collect::<Vec<_>>();
+    counts.sort_by_key(|&n|std::cmp::Reverse(alkane_root(n).map_or(0,|r|r.len())));counts
+}
+
+// P-14.2/P-16.7.1(c)/P-62.2.4.1.2/P-64.2.2.1:
+// a counted suffix is read from its own term and locants. Its written
+// morphology qualifies the source independently of the constructed graph.
+struct CountedSuffix<'a> {parent:&'a str,locants:Vec<usize>,count:usize,qualified:bool}
+fn suffix_multiplier_count(term:&str)->Option<usize> {
+    if term.is_empty(){return Some(1);}
+    super::fundamentals::parse_basic_numerical_term(term).ok().or_else(||super::fundamentals::parse_basic_numerical_term(&format!("{term}a")).ok()).filter(|n|*n>=2)
+}
+fn locanted_counted_suffix<'a>(body:&'a str,suffix:&str)->Result<Option<CountedSuffix<'a>>,NamingFailure> {
+    let Some((head,term))=body.strip_suffix(suffix).and_then(|s|s.rsplit_once('-')) else{return Ok(None);};
+    let Some(count)=suffix_multiplier_count(term) else{return Ok(None);};
+    let Some((parent,numbers))=head.rsplit_once('-') else{return Ok(None);};
+    let locants=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>().map_err(|_|invalid("counted suffix locant is not an integer"))?;
+    if locants.len()!=count {return Err(invalid("suffix multiplier and locant count disagree"));}
+    let term_ok=count==1&&term.is_empty()||count>1&&super::fundamentals::basic_numerical_term(count).is_ok_and(|t|t.trim_end_matches('a')==term);
+    let qualified=term_ok&&numbers.split(',').zip(&locants).all(|(t,n)|*n>0&&t==n.to_string())&&locants.windows(2).all(|w|w[0]<=w[1]);
+    Ok(Some(CountedSuffix{parent,locants,count,qualified}))
+}
+
 // P-63.1.2/P-14.2/P-14.3: suffix morphology binds written OH sites.
 // Parent hydride AST provides bonds; no complete graph/namer is consulted.
 fn hydroxy_parent_tokens(body:&str,context:OrganicParentContext)->Result<Option<(String,ParentFamily,usize,Vec<usize>,Vec<(usize,BondKind)>,bool)>,NamingFailure> {
-    fn count(term:&str)->Option<usize> {
-        if term.is_empty(){return Some(1);}
-        super::fundamentals::parse_basic_numerical_term(term).ok()
-            .or_else(||super::fundamentals::parse_basic_numerical_term(&format!("{term}a")).ok()).filter(|n|*n>=2)
-    }
+    fn count(term:&str)->Option<usize> {suffix_multiplier_count(term)}
     fn parent(stem:&str)->Option<(String,ParentFamily,usize,Vec<(usize,BondKind)>,bool)> {
         for (offset,_) in stem.char_indices() {
             if &stem[offset..]=="benzene" {return Some((stem[..offset].into(),ParentFamily::BenzeneParent,6,vec![],true));}
@@ -437,7 +467,7 @@ fn hydroxy_parent_tokens(body:&str,context:OrganicParentContext)->Result<Option<
         let parent_qualified=if prefix.is_empty()&&n==3&&bonds.len()==1&&slots.iter().sum::<usize>()==count {
             // P-14.3.4.5/P-31.1.1: all H positions have the same
             // replacement; the single-unsaturation C3 core is unambiguous.
-            restored==format!("{}{}e",ALKANE_ROOTS[n],if bonds[0].1==BondKind::Double {"en"}else{"yn"})
+            restored==format!("{}{}e",super::plan::carbon_root(n)?,if bonds[0].1==BondKind::Double {"en"}else{"yn"})
         }else{parent_qualified};
         let qualified=parent_qualified&&proper_term&&stem.ends_with('e')==(count>1)
             &&(count!=1||prefix.is_empty()||family==ParentFamily::SaturatedCarbonChain&&n<=2);
@@ -473,7 +503,7 @@ fn parse_organic_ast_with_suffix_sites(
     // double-chalcogen suffix before reusing ordinary acid-parent grammar.
     // This lexical projection is not a molecule lookup or graph renaming gate.
     let (mut ester_double,mut ester_carrier)=(8,8);
-    let mut ester_frame_qualified=true;
+    let mut source_writing_qualified=true;
     let mut projected_name=String::new();
     if let Some((first,rest))=name.split_once(' ') {
         for (label,carrier) in [("O-",8),("S-",16),("Se-",34),("Te-",52)] {
@@ -485,7 +515,7 @@ fn parse_organic_ast_with_suffix_sites(
             let Some(child)=parse_carbon_residue_word(unit)? else {return Ok(None);};
             let complex=!matches!(unit,"tert-butyl"|"isopropyl"|"isopropenyl"|"vinyl"|"allyl") && matches!(&child.unit,MononuclearSubstituentAst::Hydrocarbyl {attachment_locant,parent_multiple_bonds,prefixes,..}
                 if !prefixes.is_empty()||*attachment_locant!=1||parent_multiple_bonds.len()>0 && unit!="ethenyl");
-            ester_frame_qualified=outer.map_or(!complex,|mark|complex&&mark==super::plan::derived_residue_marks(unit).0);
+            source_writing_qualified=outer.map_or(!complex,|mark|complex&&mark==super::plan::derived_residue_marks(unit).0);
             let mut matched=false;
             for double in [8,16,34,52] {
                 if double==8&&carrier==8 {continue;}
@@ -498,7 +528,7 @@ fn parse_organic_ast_with_suffix_sites(
                     else if let Some(parent)=stem.strip_suffix('e') {format!("{parent}oate")}
                     else {continue;};
                 projected_name=format!("{unit} {ordinary}");ester_double=double;ester_carrier=carrier;
-                ester_frame_qualified &= framed;matched=true;break;
+                source_writing_qualified &= framed;matched=true;break;
             }
             if !matched {return Ok(None);}
             break;
@@ -530,7 +560,7 @@ fn parse_organic_ast_with_suffix_sites(
     if alkyl.is_none() {
         if let Some((prefix,family,n,locants,bonds,qualified))=hydroxy_parent_tokens(body,context)? {
             parent=Some((prefix,family,n,if locants.len()==1 {OrganicPrincipalAst::Alcohol {locant:locants[0]}}else{OrganicPrincipalAst::Polyol {locants}},false));
-            parent_multiple_bonds=bonds;ester_frame_qualified &= qualified;
+            parent_multiple_bonds=bonds;source_writing_qualified &= qualified;
         }
     }
     // P-66.1.1.1.1/.2: vocabulary and suffix operations identify a parent,
@@ -547,11 +577,11 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
         if parent.is_none() {
-            let mut roots=(1..=20).collect::<Vec<_>>();roots.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
+            let roots=carbon_root_candidates(body);
             for n in roots {
                 for count in 1..=2 {
                     if count==2&&n<2 {continue;}
-                    let ending=if count==1 {format!("{}anamide",ALKANE_ROOTS[n])}else{format!("{}anediamide",ALKANE_ROOTS[n])};
+                    let ending=if count==1 {format!("{}anamide",super::plan::carbon_root(n)?)}else{format!("{}anediamide",super::plan::carbon_root(n)?)};
                     if let Some(prefix)=body.strip_suffix(&ending) {
                         parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,OrganicPrincipalAst::Amide {count},n<=2));break;
                     }
@@ -562,13 +592,13 @@ fn parse_organic_ast_with_suffix_sites(
     }
     // P-66.5.1.1/.2: lexical suffix construction, not generated answers.
     if alkyl.is_none() && parent.is_none() {
-        let mut stems=(1..=20).collect::<Vec<_>>();stems.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
+        let stems=carbon_root_candidates(body);
         for n in stems {
             // P-66.5.1.1.1/.2.1: both suffix carbons and both actual N atoms
             // belong to the direct AST, including the retained C2 boundary.
             if n>=2 {
                 for (ending,general) in [
-                    (format!("{}anedinitrile",ALKANE_ROOTS[n]),n==2),
+                    (format!("{}anedinitrile",super::plan::carbon_root(n)?),n==2),
                     (if n==2 {"oxalonitrile".into()}else{String::new()},false)] {
                     if !ending.is_empty() {
                         if let Some(prefix)=body.strip_suffix(&ending) {
@@ -580,7 +610,7 @@ fn parse_organic_ast_with_suffix_sites(
             }
             let retained=match n {1=>Some("formonitrile"),2=>Some("acetonitrile"),_=>None};
             for (ending,general) in retained.into_iter().map(|s|(s.to_owned(),false))
-                .chain(std::iter::once((format!("{}anenitrile",ALKANE_ROOTS[n]),n<=2))) {
+                .chain(std::iter::once((format!("{}anenitrile",super::plan::carbon_root(n)?),n<=2))) {
                 if let Some(prefix)=body.strip_suffix(&ending) {
                     parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,OrganicPrincipalAst::Nitrile,general));break;
                 }
@@ -592,16 +622,14 @@ fn parse_organic_ast_with_suffix_sites(
     // standalone hydrocarbon PIN numbering or graph enumeration. The prefix
     // stream is subsequently read by the common organic grammar below.
     if parent.is_none() && alkyl.is_none() {
+        let polyamine=locanted_counted_suffix(body,"amine")?.filter(|p|p.count>=2).map(|p|{
+            source_writing_qualified &= p.qualified;
+            (p.parent.to_owned(),OrganicPrincipalAst::Polyamine {locants:p.locants})
+        });
         let written=body.strip_suffix("dinitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Dinitrile))
             // P-31/P-62.2.4.1.2: preserve the complete amine suffix
             // locant vector while reading the actual unsaturated parent.
-            .or_else(||(2..=20).find_map(|count| {
-                let ending=format!("-{}amine",MULTIPLIERS[count].trim_end_matches('a'));
-                let stem=body.strip_suffix(&ending)?;
-                let (parent,numbers)=stem.rsplit_once('-')?;
-                let locants=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>().ok()?;
-                (locants.len()==count).then_some((parent.to_owned(),OrganicPrincipalAst::Polyamine {locants}))
-            }))
+            .or(polyamine)
             .or_else(||body.strip_suffix("nitrile").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Nitrile)))
             .or_else(||body.strip_suffix("diamide").map(|stem|(stem.to_owned(),OrganicPrincipalAst::Amide {count:2})))
             .or_else(||body.strip_suffix("amide").map(|stem|(format!("{stem}e"),OrganicPrincipalAst::Amide {count:1})))
@@ -613,8 +641,11 @@ fn parse_organic_ast_with_suffix_sites(
             for (offset,_) in stem.char_indices() {
                 let Ok(ast)=super::parser::parse_hydrocarbon_ast(&stem[offset..]) else {continue;};
                 let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {continue;};
-                if carbons>20 || !ast.substituents.is_empty()
+                if !ast.substituents.is_empty()
                     || ast.double_bonds.is_empty()&&ast.triple_bonds.is_empty() {continue;}
+                // P-14.3/P-31.1.1: keep the supplied hydride's numeric
+                // and morphological writing, independently of later renaming.
+                source_writing_qualified &= hydride_parent_word_qualified(&stem[offset..],&ast);
                 for (locants,kind) in [(&ast.double_bonds,BondKind::Double),(&ast.triple_bonds,BondKind::Triple)] {
                     for l in locants {
                         if l.higher.is_some() {return Err(invalid("nonconsecutive bond locants in an acyclic parent"));}
@@ -636,7 +667,7 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
         if parent.is_none() {
-            let mut vocabulary=(3..=20).map(|n|(format!("cyclo{}ane",ALKANE_ROOTS[n]),ParentFamily::SaturatedCarbonRing,n)).collect::<Vec<_>>();
+            let mut vocabulary=(3..=20).map(|n|(format!("cyclo{}ane",alkane_root(n).unwrap()),ParentFamily::SaturatedCarbonRing,n)).collect::<Vec<_>>();
             vocabulary.push(("benzene".into(),ParentFamily::BenzeneParent,6));
             vocabulary.sort_by_key(|(w,_,_)|std::cmp::Reverse(w.len()));
             for count in (1..=20).rev() {
@@ -684,13 +715,9 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
         if parent.is_none() {
-            for count in 1..=20 {
-                let ending=if count==1 {"-one".into()}else{format!("-{}one",MULTIPLIERS[count].trim_end_matches('a'))};
-                let Some(stem)=body.strip_suffix(&ending) else {continue;};
-                let Some((stem,numbers))=stem.rsplit_once('-') else {continue;};
-                let Ok(locants)=numbers.split(',').map(str::parse::<usize>).collect::<Result<Vec<_>,_>>() else {continue;};
-                if locants.len()!=count {return Err(invalid("carbonyl suffix multiplicity and locants disagree"));}
-                written=Some((if count==1 {format!("{stem}e")}else{stem.into()},false,locants));break;
+            if let Some(p)=locanted_counted_suffix(body,"one")? {
+                source_writing_qualified &= p.qualified;
+                written=Some((if p.count==1 {format!("{}e",p.parent)}else{p.parent.into()},false,p.locants));
             }
             if written.is_none() {
                 if let Some(stem)=body.strip_suffix("dial") {written=Some((stem.into(),true,vec![]));}
@@ -700,7 +727,8 @@ fn parse_organic_ast_with_suffix_sites(
                 for (offset,_) in stem.char_indices() {
                     let Ok(ast)=super::parser::parse_hydrocarbon_ast(&stem[offset..]) else {continue;};
                     let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {continue;};
-                    if carbons>20 || !ast.substituents.is_empty() {continue;}
+                    if !ast.substituents.is_empty() {continue;}
+                    source_writing_qualified &= hydride_parent_word_qualified(&stem[offset..],&ast);
                     if aldehyde && locants.is_empty() {locants=vec![1,carbons];}
                     let mut bonds=Vec::new();
                     for (ls,kind) in [(&ast.double_bonds,BondKind::Double),(&ast.triple_bonds,BondKind::Triple)] {
@@ -732,7 +760,10 @@ fn parse_organic_ast_with_suffix_sites(
             for (offset,_) in hydride.char_indices() {
                 let Ok(ast)=super::parser::parse_hydrocarbon_ast(&hydride[offset..]) else {continue;};
                 let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=ast.parent else {continue;};
-                if carbons>20 || !ast.substituents.is_empty() || ast.double_bonds.is_empty()&&ast.triple_bonds.is_empty() {continue;}
+                if !ast.substituents.is_empty() || ast.double_bonds.is_empty()&&ast.triple_bonds.is_empty() {continue;}
+                // P-14.3/P-31.1.1/P-65.1.2.1: actual acid/ester
+                // construction does not erase source hydride spelling.
+                source_writing_qualified &= hydride_parent_word_qualified(&hydride[offset..],&ast);
                 let mut bonds=Vec::new();
                 for (locants,kind) in [(&ast.double_bonds,BondKind::Double),(&ast.triple_bonds,BondKind::Triple)] {
                     for l in locants {
@@ -758,7 +789,7 @@ fn parse_organic_ast_with_suffix_sites(
             }
         }
         if parent.is_none() {
-            let mut roots=(1..=20).collect::<Vec<_>>();roots.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
+            let roots=carbon_root_candidates(body);
             for n in roots {
                 // P-14.3.4.2(a): omitted locants on the one-atom parent
                 // still create every explicitly counted external acid group.
@@ -772,7 +803,7 @@ fn parse_organic_ast_with_suffix_sites(
                     if parent.is_some() {break;}
                 }
                 if n>=2 {
-                    if let Some(prefix)=body.strip_suffix(&format!("{}anedioic acid",ALKANE_ROOTS[n])) {
+                    if let Some(prefix)=body.strip_suffix(&format!("{}anedioic acid",super::plan::carbon_root(n)?)) {
                         parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,
                             OrganicPrincipalAst::Polyacid {locants:vec![1,n],external:false},n==2));break;
                     }
@@ -782,7 +813,7 @@ fn parse_organic_ast_with_suffix_sites(
                         if let Ok(count)=super::fundamentals::parse_basic_numerical_term(multiplier) {
                             if count>=3 {
                                 if let Some((stem,locs))=head.rsplit_once('-') {
-                                    if let Some(prefix)=stem.strip_suffix(&format!("{}ane",ALKANE_ROOTS[n])) {
+                                    if let Some(prefix)=stem.strip_suffix(&format!("{}ane",super::plan::carbon_root(n)?)) {
                                         let locants=locs.split(',').map(|l|l.parse::<usize>().map_err(|_|invalid("invalid polyacid locant"))).collect::<Result<Vec<_>,_>>()?;
                                         if locants.len()!=count || locants.iter().any(|&l|l==0||l>n) {return Err(invalid("polyacid count/locants disagree with parent"));}
                                         parent=Some((prefix.into(),ParentFamily::SaturatedCarbonChain,n,
@@ -799,10 +830,10 @@ fn parse_organic_ast_with_suffix_sites(
     // P-62.2.4.1.2/P-16.3: the suffix count and its full locant list
     // are grammar, not a request to look up or regenerate a complete name.
     if alkyl.is_none() && parent.is_none() {
-        let mut parents = (1..=20)
+        let mut parents = carbon_root_candidates(body).into_iter()
             .map(|n| {
                 (
-                    format!("{}ane", ALKANE_ROOTS[n]),
+                    format!("{}ane", alkane_root(n).unwrap()),
                     ParentFamily::SaturatedCarbonChain,
                     n,
                 )
@@ -810,38 +841,11 @@ fn parse_organic_ast_with_suffix_sites(
             .collect::<Vec<_>>();
         parents.push(("benzene".into(), ParentFamily::BenzeneParent, 6));
         parents.sort_by_key(|(word, _, _)| std::cmp::Reverse(word.len()));
-        'suffix: for count in 2..=42 {
-            let multiplier = super::fundamentals::basic_numerical_term(count)
-                .map_err(|_| unsupported("polyamine multiplier exceeds the numerical grammar"))?;
-            let ending = format!("-{}amine", multiplier.trim_end_matches('a'));
-            let Some(stem) = body.strip_suffix(&ending) else {
-                continue;
-            };
-            let Some((before, numbers)) = stem.rsplit_once('-') else {
-                return Err(invalid("polyamine lacks its suffix locants"));
-            };
-            for (word, family, n) in &parents {
-                if let Some(prefix) = before.strip_suffix(word) {
-                    let locants = numbers
-                        .split(',')
-                        .map(|v| {
-                            v.parse::<usize>()
-                                .map_err(|_| invalid("polyamine locant is not an integer"))
-                        })
-                        .collect::<Result<Vec<_>, _>>()?;
-                    if locants.len() != count {
-                        return Err(invalid(
-                            "polyamine suffix multiplier and locant count disagree",
-                        ));
-                    }
-                    parent = Some((
-                        prefix.to_owned(),
-                        *family,
-                        *n,
-                        OrganicPrincipalAst::Polyamine { locants },
-                        false,
-                    ));
-                    break 'suffix;
+        if let Some(p)=locanted_counted_suffix(body,"amine")?.filter(|p|p.count>=2) {
+            for (word,family,n) in &parents {
+                if let Some(prefix)=p.parent.strip_suffix(word) {
+                    source_writing_qualified &= p.qualified;
+                    parent=Some((prefix.to_owned(),*family,*n,OrganicPrincipalAst::Polyamine {locants:p.locants.clone()},false));break;
                 }
             }
         }
@@ -921,13 +925,12 @@ fn parse_organic_ast_with_suffix_sites(
         // P-21 lexical vocabulary: longest parent token first. `methane`
         // contains the shorter suffix `ethane`, and tetradecane contains decane;
         // carbon count order is therefore not a valid tokenization strategy.
-        let mut roots = (1..=20).collect::<Vec<_>>();
-        roots.sort_by_key(|&n| std::cmp::Reverse(ALKANE_ROOTS[n].len()));
+        let roots = carbon_root_candidates(body);
         for n in roots {
             let ending = if alkyl.is_some() {
-                format!("{}anoate", ALKANE_ROOTS[n])
+                format!("{}anoate", super::plan::carbon_root(n)?)
             } else {
-                format!("{}anoic acid", ALKANE_ROOTS[n])
+                format!("{}anoic acid", super::plan::carbon_root(n)?)
             };
             if let Some(prefix) = body.strip_suffix(&ending) {
                 parent = Some((
@@ -944,7 +947,7 @@ fn parse_organic_ast_with_suffix_sites(
             if alkyl.is_none() {
                 // P-21.2.1/P-61.3.1: carbon parent and monovalent halo prefixes
                 // use the same AST and attachment grammar as alcohol parents.
-                if let Some(prefix) = body.strip_suffix(&format!("{}ane", ALKANE_ROOTS[n])) {
+                if let Some(prefix) = body.strip_suffix(&format!("{}ane", super::plan::carbon_root(n)?)) {
                     parent = Some((
                         prefix.to_owned(),
                         ParentFamily::SaturatedCarbonChain,
@@ -957,7 +960,7 @@ fn parse_organic_ast_with_suffix_sites(
                 // P-62.2.1.2: the same carbon grammar supports a primary
                 // amine suffix; N-substitution remains a separate grammar.
                 if n <= 2 {
-                    if let Some(prefix) = body.strip_suffix(&format!("{}anamine", ALKANE_ROOTS[n]))
+                    if let Some(prefix) = body.strip_suffix(&format!("{}anamine", super::plan::carbon_root(n)?))
                     {
                         parent = Some((
                             prefix.to_owned(),
@@ -971,7 +974,7 @@ fn parse_organic_ast_with_suffix_sites(
                 }
                 if let Some(stem) = body.strip_suffix("-amine") {
                     if let Some((before, number)) = stem.rsplit_once('-') {
-                        if let Some(prefix) = before.strip_suffix(&format!("{}an", ALKANE_ROOTS[n]))
+                        if let Some(prefix) = before.strip_suffix(&format!("{}an", super::plan::carbon_root(n)?))
                         {
                             let locant = number
                                 .parse::<usize>()
@@ -988,7 +991,7 @@ fn parse_organic_ast_with_suffix_sites(
                     }
                 }
                 if n <= 2 {
-                    if let Some(prefix) = body.strip_suffix(&format!("{}anol", ALKANE_ROOTS[n])) {
+                    if let Some(prefix) = body.strip_suffix(&format!("{}anol", super::plan::carbon_root(n)?)) {
                         parent = Some((
                             prefix.to_owned(),
                             ParentFamily::SaturatedCarbonChain,
@@ -1002,7 +1005,7 @@ fn parse_organic_ast_with_suffix_sites(
                 // P-63.1.2: the suffix has its own explicit attachment locant.
                 if let Some(stem) = body.strip_suffix("-ol") {
                     if let Some((before, locant)) = stem.rsplit_once('-') {
-                        if let Some(prefix) = before.strip_suffix(&format!("{}an", ALKANE_ROOTS[n]))
+                        if let Some(prefix) = before.strip_suffix(&format!("{}an", super::plan::carbon_root(n)?))
                         {
                             let locant = locant
                                 .parse::<usize>()
@@ -1022,7 +1025,7 @@ fn parse_organic_ast_with_suffix_sites(
         }
     }
     finish_selected_organic_ast(parent, body, carbonyl_spelling, parent_multiple_bonds,
-        ester_frame_qualified, alkyl, functional_ester, removed_h_sites, amine_charge)
+        source_writing_qualified, alkyl, functional_ester, removed_h_sites, amine_charge)
 }
 
 // P-14/P-16/P-29: shared detachable-prefix grammar after the actual
@@ -1030,20 +1033,24 @@ fn parse_organic_ast_with_suffix_sites(
 fn finish_selected_organic_ast(
     parent:Option<(String,ParentFamily,usize,OrganicPrincipalAst,bool)>,
     body:&str, carbonyl_spelling:Option<CarbonylParentSpelling>,
-    parent_multiple_bonds:Vec<(usize,BondKind)>, ester_frame_qualified:bool,
+    parent_multiple_bonds:Vec<(usize,BondKind)>, source_writing_qualified:bool,
     alkyl:Option<ParsedCarbonResidueWord>, functional_ester:bool,
     removed_h_sites:Option<&[usize]>, amine_charge:usize,
 ) -> Result<Option<OrganicNameAst>,NamingFailure> {
     let Some((prefix, family, carbons, principal, mut general_form)) = parent else {
         return Ok(None);
     };
+    // P-21/P-12.4: unmodified large hydrocarbon words retain their
+    // existing independent bare-parent owner. This mapped functional budget
+    // must not intercept them merely because their numerical stem is known.
+    if principal==OrganicPrincipalAst::Hydride&&prefix.is_empty()&&removed_h_sites.is_none()&&carbons>super::plan::MAPPED_ATOM_BUDGET {return Ok(None);}
     // P-14.5/P-62.2.2/P-16.6.2: directly interpret one supplied prefix
     // stream. Removing all N units first would destroy their order relative
     // to carbon prefixes, allowing a general parent to mask invalid citation.
     let mut nitrogen_children = Vec::new();
     // P-65.6.3.3.1/P-12: an acid spelling cannot confer qualification
     // on an inferior or General alcohol-side source child.
-    let mut syntax_qualified = ester_frame_qualified && alkyl.as_ref().is_none_or(|c|c.syntax_qualified);
+    let mut syntax_qualified = source_writing_qualified && alkyl.as_ref().is_none_or(|c|c.syntax_qualified);
     // P-65.1.5.2: systematic functional replacement of C1/C2/benzoic
     // roots does not inherit the General-only oxide root spelling.
     if functional_ester {general_form=false;}
@@ -1249,8 +1256,9 @@ fn finish_selected_organic_ast(
             if matched.is_some() {
                 break;
             }
-            for count in 1..=20 {
-                let Some(text)=word.strip_prefix(MULTIPLIERS[count]) else {continue;};
+            for (count,term) in super::orthography::source_multipliers(word) {
+                if super::alkane::prefix_multiplier(count,false).as_deref()!=Some(term) {continue;}
+                let Some(text)=word.strip_prefix(term) else {continue;};
                 let framed=super::orthography::split_source_enclosure(text).map_err(|m|invalid(&m))?;
                 let candidate=if let Some((inner,tail,mark))=framed {
                     (inner==base).then_some((tail,Some(mark)))
@@ -1614,7 +1622,6 @@ fn interpret_organic_ast_with_group(
         ));
     }
     if ast.carbons == 0
-        || ast.carbons > 20
         || ast.family==ParentFamily::SaturatedCarbonRing && ast.carbons<3
         || (matches!(
             ast.family,
@@ -1623,6 +1630,7 @@ fn interpret_organic_ast_with_group(
     {
         return Err(invalid("parent size outside the direct grammar"));
     }
+    super::plan::check_mapped_atom_budget(ast.carbons)?;
     // P-64.2.1.2/P-66.6.1.2.1: lexical parent metadata must agree
     // with its structural parent/suffix; it cannot label a different graph.
     let spelling_valid=match ast.carbonyl_spelling {
@@ -2057,6 +2065,8 @@ fn interpret_organic_ast_with_group(
         let p = add(&mut g, z);
         bond(&mut g, locant - 1, p, BondKind::Single);
     }
+    // P-12.4: budget all constructed atoms, not only the parent carbons.
+    super::plan::check_mapped_atom_budget(g.atoms.len())?;
     for atom in &mut g.atoms {
         let valence = g
             .bonds
@@ -2437,7 +2447,7 @@ pub(crate) struct ParsedCarbonResidueWord {
 // derived marks; recursive calls always interpret a shorter inner word.
 // P-16.3/.5/P-65.1.7: source child parsing is independent of naming.
 fn acyl_prefix_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option<(&str,usize,super::functional_acyl::ParsedFunctionalAcyl,String,bool)>,NamingFailure> {
-    let frames=std::iter::once((1,"")).chain((2..=20).flat_map(|n|[(n,MULTIPLIERS[n]),(n,COMPLEX_MULTIPLIERS[n])]));
+    let frames=super::orthography::source_multipliers(word);
     for (count,term) in frames {
         let Some(text)=word.strip_prefix(term) else {continue;};
         let framed=text.starts_with(['(','[','{']);
@@ -2464,16 +2474,17 @@ fn acyl_prefix_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option
             matches!(b.kind,BondKind::Double|BondKind::Triple)&&b.atoms.iter().all(|id|source.graph().atoms.iter().any(|a|&a.id==id&&a.atomic_number==6)));
         let marks=super::plan::derived_residue_marks(inner);
         let qualified=source.source_qualified() && framed==(complex||later_simple) && (!framed||text.starts_with(marks.0))
-            && (count==1 || term==if complex {COMPLEX_MULTIPLIERS[count]}else{MULTIPLIERS[count]});
+            && super::alkane::prefix_multiplier(count,complex).as_deref()==Some(term);
         return Ok(Some((tail,count,source,inner.into(),qualified)));
     }
     Ok(None)
 }
 
 fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option<(&str,usize,MononuclearSubstituentAst,String,bool,bool)>,NamingFailure> {
-    if word.len()>4096 || word.chars().filter(|c|matches!(c,'('|'['|'{')).count()>16 {return Err(unsupported("carbon branch source exceeds parser budget"));}
-    for count in 1..=20 {
-        for multiplier in if count==1 {vec![""]} else {vec![MULTIPLIERS[count],COMPLEX_MULTIPLIERS[count]]} {
+    if word.len()>4096 {return Err(NamingFailure::ResourceLimit {resource:"carbon branch source bytes".into(),limit:4096,actual:word.len(),rule_area:"P-12/P-46 parser budget".into()});}
+    let nesting=word.chars().filter(|c|matches!(c,'('|'['|'{')).count();
+    if nesting>16 {return Err(NamingFailure::ResourceLimit {resource:"carbon branch source enclosing units".into(),limit:16,actual:nesting,rule_area:"P-12/P-46 parser budget".into()});}
+    for (count,multiplier) in super::orthography::source_multipliers(word) {
             let Some(text)=word.strip_prefix(multiplier) else {continue;};
             let (inner,tail)=if matches!(text.chars().next(),Some('('|'['|'{')) {
                 let mut stack=Vec::new();let mut end=None;
@@ -2508,9 +2519,8 @@ fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Opti
             let marks=super::plan::derived_residue_marks(inner);
             // P-16.5.1.3.2: a required positional enclosure does not
             // make a simple group compound or change its multiplier series.
-            let qualified=parsed.syntax_qualified && framed==(complex||has_locants||later_simple) && (!framed || text.starts_with(marks.0)) && (count==1 || multiplier==if complex {COMPLEX_MULTIPLIERS[count]}else{MULTIPLIERS[count]});
+            let qualified=parsed.syntax_qualified && framed==(complex||has_locants||later_simple||count>1&&(inner.starts_with("dec")||super::orthography::begins_with_multiplicative_prefix(inner))) && (!framed || text.starts_with(marks.0)) && super::alkane::prefix_multiplier(count,complex).as_deref()==Some(multiplier);
             return Ok(Some((tail,count,parsed.unit,inner.into(),qualified,parsed.general_form)));
-        }
     }
     Ok(None)
 }
@@ -2543,26 +2553,26 @@ pub(crate) fn parse_carbon_residue_word(unit: &str) -> Result<Option<ParsedCarbo
     // P-32.1.1: lexical parent interpretation preserves the written
     // multiple bonds without applying standalone hydrocarbon PIN numbering.
     if let Some(parsed)=parse_unsaturated_carbon_residue(unit)? {return Ok(Some(parsed));}
-    let mut roots=(1..=20).collect::<Vec<_>>();roots.sort_by_key(|&n|std::cmp::Reverse(ALKANE_ROOTS[n].len()));
+    let roots=carbon_root_candidates(unit);
     for n in roots {
         for (ending,order) in [("ylidyne",crate::graph::FreeValenceOrderV1::Triple),("ylidene",crate::graph::FreeValenceOrderV1::Double),("yl",crate::graph::FreeValenceOrderV1::Single)] {
             if let Some(stem)=unit.strip_suffix(&format!("-{ending}")) {
                 if let Some((parent,number))=stem.rsplit_once('-') {
-                    if let Some(prefix)=parent.strip_suffix(&format!("{}an",ALKANE_ROOTS[n])) {
+                    if let Some(prefix)=parent.strip_suffix(&format!("{}an",super::plan::carbon_root(n)?)) {
                         let root=number.parse::<usize>().map_err(|_|invalid("invalid carbon attachment locant"))?;
                         // P-29.2/P-14.3.4.6: mononuclear and ylidyne
                         // endpoint locants are not restored by a General label.
-                        let qualified=!(root==1 && (n==1 || order==crate::graph::FreeValenceOrderV1::Triple));
+                        let qualified=number==root.to_string()&&!(root==1 && (n==1 || order==crate::graph::FreeValenceOrderV1::Triple));
                         return parsed_carbon_residue(n,root,order,&[],prefix,root==1,qualified);
                     }
                 }
             }
             if n==1 || order==crate::graph::FreeValenceOrderV1::Triple {
-                if let Some(prefix)=unit.strip_suffix(&format!("{}an{ending}",ALKANE_ROOTS[n])) {
+                if let Some(prefix)=unit.strip_suffix(&format!("{}an{ending}",super::plan::carbon_root(n)?)) {
                     return parsed_carbon_residue(n,1,order,&[],prefix,true,true);
                 }
             }
-            if let Some(prefix)=unit.strip_suffix(&format!("{}{ending}",ALKANE_ROOTS[n])) {
+            if let Some(prefix)=unit.strip_suffix(&format!("{}{ending}",super::plan::carbon_root(n)?)) {
                 // P-14.3.4.5/P-29.2: the suffix-site-aware interpreter
                 // proves complete uniform substitution of this actual residue.
                 // Partial unlocanted modifiers still fail that proof; an
@@ -2586,7 +2596,7 @@ fn parsed_carbon_residue(carbons:usize,attachment_locant:usize,order:crate::grap
         if *locant==0 || *locant>=carbons || !matches!(kind,BondKind::Double|BondKind::Triple) {return Err(invalid("invalid rooted carbon multiple bond"));}
         for _ in 0..if *kind==BondKind::Double {1}else{2} {sites.extend([*locant,locant+1]);}
     }
-    let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",ALKANE_ROOTS[carbons]),Some(&sites),0,OrganicParentContext::Neutral)? else {return Ok(None);};
+    let Some(ast)=parse_organic_ast_with_suffix_sites(&format!("{prefix}{}ane",super::plan::carbon_root(carbons)?),Some(&sites),0,OrganicParentContext::Neutral)? else {return Ok(None);};
     if ast.family!=ParentFamily::SaturatedCarbonChain || ast.principal!=OrganicPrincipalAst::Hydride
         || ast.prefixes.iter().any(|p|!matches!(p,OrganicPrefixAst::ChalcogenEther {..}|OrganicPrefixAst::Alkoxy {..}|OrganicPrefixAst::Acyl {..}|OrganicPrefixAst::Oxo {..}|OrganicPrefixAst::Chalcogenylidene {..}|OrganicPrefixAst::CarbonChild {..}|OrganicPrefixAst::Halogen{..}|OrganicPrefixAst::Hydroxy {..}|OrganicPrefixAst::Amino {..}|OrganicPrefixAst::SubstitutedAmino {..})) {return Ok(None);}
     // P-46/P-12: compare the written path mapping against structural
@@ -2646,12 +2656,12 @@ pub fn parse_mononuclear_name(name: &str) -> Result<Option<ParsedMononuclearName
             // P-29/P-57: lexical carbon roots, not complete-molecule answers.
             // Longest tokens prevent tridecyl from becoming tri + decyl.
             let mut tokens=vec!["bromo".to_string(),"chloro".into(),"fluoro".into(),"iodo".into(),"phenyl".into(),"isopropyl".into(),"isopropylidene".into()];
-            for n in 1..=20 {
+            for n in carbon_root_candidates(rest) {
                 for ending in ["ylidyne","ylidene","yl"] {
-                    tokens.push(format!("{}{ending}",ALKANE_ROOTS[n]));
-                    if n==1 || ending=="ylidyne" {tokens.push(format!("{}an{ending}",ALKANE_ROOTS[n]));}
+                    tokens.push(format!("{}{ending}",super::plan::carbon_root(n)?));
+                    if n==1 || ending=="ylidyne" {tokens.push(format!("{}an{ending}",super::plan::carbon_root(n)?));}
                     // P-29.3.2.2: syntactic root locants remain part of the token.
-                    for root in 1..=n {tokens.push(format!("{}an-{root}-{ending}",ALKANE_ROOTS[n]));}
+                    for root in 1..=n {tokens.push(format!("{}an-{root}-{ending}",super::plan::carbon_root(n)?));}
                 }
             }
             tokens.sort_by_key(|t|std::cmp::Reverse(t.len()));
@@ -3119,7 +3129,7 @@ fn parse_unsaturated_carbon_residue(unit:&str)->Result<Option<ParsedCarbonResidu
     for (offset,_) in written.char_indices() {
         let Ok(parent)=super::parser::parse_hydrocarbon_ast(&written[offset..]) else {continue;};
         let super::EnglishHydrocarbonParentAst::Acyclic {carbons}=parent.parent else {continue;};
-        if carbons>20 || !parent.substituents.is_empty() || parent.double_bonds.is_empty()&&parent.triple_bonds.is_empty() {continue;}
+        if !parent.substituents.is_empty() || parent.double_bonds.is_empty()&&parent.triple_bonds.is_empty() {continue;}
         let mut bonds=Vec::new();
         for (list,kind) in [(&parent.double_bonds,BondKind::Double),(&parent.triple_bonds,BondKind::Triple)] {
             for locant in list {if locant.higher.is_some() {return Ok(None);}bonds.push((locant.lower,kind));}

@@ -38,7 +38,7 @@ pub(super) fn render(p:&MappedNamePlan)->Result<NamingResult,NamingFailure> {
     // sites, determine multiplicity; every oxygen remains independently owned.
     let mut sites=p.groups.iter().filter(|g|g.role==GroupRole::PrincipalAlcohol).map(|g|p.locant(&g.parent_atom)).collect::<Vec<_>>();sites.sort_unstable();
     if sites.is_empty(){return Err(unsupported("hydroxy parent has no mapped suffix sites"));}
-    let n=p.numbering.len();let root=ALKANE_ROOTS.get(n).ok_or_else(||unsupported("hydroxy parent exceeds current carbon lexical vocabulary"))?;
+    let n=p.numbering.len();let root=carbon_root(n)?;
     if sites.len()==1 && matches!(p.family,ParentFamily::SaturatedCarbonChain|ParentFamily::UnsaturatedCarbonChain) {
         let bonds=p.parent_multiple_bonds();
         let ds=bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>();
@@ -61,7 +61,7 @@ pub(super) fn render(p:&MappedNamePlan)->Result<NamingResult,NamingFailure> {
             // single-unsaturation parent keeps its intrinsic propene/propyne
             // identity, independent of the omitted OH numbering orientation.
             if n==2||n==3&&bonds.len()==1&&exhausts_parent_hydrogens(p,sites.len()) {format!("{root}{}e",if bonds[0].1==BondKind::Double {"en"}else{"yn"})}else{
-            super::super::advanced::unsaturation_ending(root,&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>(),&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>()).map_err(|message|NamingFailure::InvalidInput{message})?}
+            super::super::advanced::unsaturation_ending(&root,&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Double).then_some(*l)).collect::<Vec<_>>(),&bonds.iter().filter_map(|(l,k)|(*k==BondKind::Triple).then_some(*l)).collect::<Vec<_>>()).map_err(|message|NamingFailure::InvalidInput{message})?}
         },
         ParentFamily::BenzeneParent=>"benzene".into(),
         ParentFamily::SaturatedCarbonRing=>format!("cyclo{root}ane"),

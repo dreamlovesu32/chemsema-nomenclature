@@ -360,7 +360,7 @@ pub(super) fn render(p: &MappedNamePlan) -> Result<NamingResult, NamingFailure> 
         let hydride = if benzene {
             "benzene".into()
         } else {
-            format!("cyclo{}ane", ALKANE_ROOTS[p.numbering.len()])
+            format!("cyclo{}ane", carbon_root(p.numbering.len())?)
         };
         let positions = if count == 1 && p.substituents.is_empty() {
             String::new()

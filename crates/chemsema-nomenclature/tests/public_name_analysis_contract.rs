@@ -361,7 +361,7 @@ fn source_selected_ketone_and_preselected_noncarbon_form_keep_distinct_status() 
 }
 
 #[test]
-fn homogeneous_renderer_error_is_analysis_data_after_independent_construction() {
+fn homogeneous_large_multiplier_keeps_real_structure_and_preselected_properties() {
     let mut rows = vec![(14, 0, 0, RadicalState::None); 12];
     let mut edges = (0..11)
         .map(|i| (i, i + 1, BondKind::Single))
@@ -375,15 +375,14 @@ fn homogeneous_renderer_error_is_analysis_data_after_independent_construction() 
     }
     let target = graph(&rows, &edges);
     // P-14.3.4.5/P-21.2.2: complete uniform substitution gives this actual
-    // Si12Cl26 structure. The current realizer cannot render multiplicity26.
+    // Si12Cl26 structure. The generic multiplier now renders this actual name.
     let i = input("hexacosachlorododecasilane", None);
     let a = analyze_name(&i, &options(Some(NameKind::Systematic))).unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&target).unwrap());
-    assert!(matches!(
-        a.canonical.qualification_issue,
-        Some(NamingFailure::Unsupported { .. })
-    ));
-    assert!(a.requested_output.unwrap().is_err());
+    assert!(a.canonical.qualification_issue.is_none(),"{:?}",a.canonical);
+    assert_eq!(a.canonical.name,"hexacosachlorododecasilane");
+    assert_eq!(a.canonical.designation,Some(english::general::NameDesignation::Preselected));
+    assert_eq!(a.requested_output.unwrap().unwrap().name,"hexacosachlorododecasilane");
     assert!(
         name_to_structure(&i)
             .unwrap()
@@ -398,8 +397,11 @@ fn homogeneous_renderer_error_is_analysis_data_after_independent_construction() 
             .is_isomorphic_to(&ChemicalGraphV2::from_v1(&target))
             .unwrap()
     );
-    assert!(b.canonical.qualification_issue.is_some());
-    assert!(b.requested_output.unwrap().is_err());
+    assert!(b.canonical.qualification_issue.is_none());
+    assert_eq!(b.canonical.designation,Some(english::general::NameDesignation::Preselected));
+    assert_eq!(b.requested_output.unwrap().unwrap().name,"hexacosachlorododecasilane");
+    let preferred=analyze_name(&input("hexacosachlorododecasilane",Some(NameKind::Preferred)),&options(None)).unwrap();
+    assert!(preferred.parsed.graph.is_isomorphic_to(&target).unwrap());assert!(preferred.input_requirement.is_err());
 }
 
 #[test]
