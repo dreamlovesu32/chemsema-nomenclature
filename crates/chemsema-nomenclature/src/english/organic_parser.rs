@@ -1140,7 +1140,7 @@ fn parse_organic_ast_with_suffix_sites(
         }
     }
     finish_selected_organic_ast(parent, body, carbonyl_spelling, parent_multiple_bonds,
-        source_writing_qualified, alkyl, functional_ester, removed_h_sites, amine_charge)
+        source_writing_qualified, alkyl, functional_ester, removed_h_sites, amine_charge,0)
 }
 
 // P-14/P-16/P-29: shared detachable-prefix grammar after the actual
@@ -1150,7 +1150,7 @@ fn finish_selected_organic_ast(
     body:&str, carbonyl_spelling:Option<CarbonylParentSpelling>,
     parent_multiple_bonds:Vec<(usize,BondKind)>, source_writing_qualified:bool,
     alkyl:Option<ParsedCarbonResidueWord>, functional_ester:bool,
-    removed_h_sites:Option<&[usize]>, amine_charge:usize,
+    removed_h_sites:Option<&[usize]>, amine_charge:usize, reserved_n_hydrogens:usize,
 ) -> Result<Option<OrganicNameAst>,NamingFailure> {
     let Some((prefix, family, carbons, principal, mut general_form)) = parent else {
         return Ok(None);
@@ -1175,7 +1175,7 @@ fn finish_selected_organic_ast(
     let mut prefixes = Vec::new();
     let mut rest = prefix.as_str();
     while !rest.is_empty() {
-        if rest.starts_with("N-") || rest.starts_with("N,") {
+        if super::amine_parser::starts_n_locant_unit(rest) {
             let parsed = match super::amine_parser::n_units(rest) {
                 Ok(v) => v,
                 Err(NamingFailure::Unsupported { .. }) => return Ok(None),
@@ -1185,6 +1185,7 @@ fn finish_selected_organic_ast(
             general_form |= parsed.general_form;
             citation_words.extend(parsed.citation_words);
             nitrogen_children.extend(parsed.nodes);
+            prefixes.extend(parsed.carbon_prefixes);
             if nitrogen_children.len() > 3 {
                 return Err(invalid("N prefix count exceeds three additional valences"));
             }
@@ -1432,12 +1433,10 @@ fn finish_selected_organic_ast(
     syntax_qualified &= citation_words.windows(2).all(|pair| {
         !super::preferred::compare_iupac_alphanumerical_names(&pair[0], &pair[1]).is_gt()
     });
-    // P-16.3.1/.3(b)/P-16.5.1.3.2: identical groups at a unique
-    // position form one multiplied component. A split source still gives
-    // a real graph but does not inherit that preferred spelling's status.
-    if sole_parent_prefix_position(&principal,carbons).is_some() {
-        syntax_qualified &= citation_words.windows(2).all(|pair|pair[0]!=pair[1]);
-    }
+    // P-16.3.1/.3(b): identical complete prefixes are one multiplied
+    // unit, including a joint C/N locant list. Separate source units still
+    // determine connectivity but do not inherit preferred spelling status.
+    syntax_qualified &= citation_words.windows(2).all(|pair|pair[0]!=pair[1]);
     if !nitrogen_children.is_empty() && !matches!(principal, OrganicPrincipalAst::Amine { .. }|OrganicPrincipalAst::Amide {count:1}) {
         return Err(unsupported(
             "N-substituted polyamine or non-amine suffix requires site-specific grammar",
@@ -1448,6 +1447,7 @@ fn finish_selected_organic_ast(
     let nitrogen_hydrogens = match &principal {
         OrganicPrincipalAst::Amide {count}=>(2*count).checked_sub(nitrogen_children.len()).ok_or_else(||invalid("amide N children exceed actual hydrogen capacity"))?,
         OrganicPrincipalAst::Amine { .. } => (2 + amine_charge)
+            .checked_sub(reserved_n_hydrogens).ok_or_else(||invalid("reserved N free valences exceed capacity"))?
             .checked_sub(nitrogen_children.len())
             .ok_or_else(|| invalid("N-child count exceeds its actual valence"))?,
         OrganicPrincipalAst::Polyamine { locants } => 2 * locants.len(),
@@ -1686,7 +1686,57 @@ fn finish_selected_organic_ast(
 pub(crate) fn cyclic_pseudoketone_ast(prefix:&str,size:usize,ring_element:u8,locants:&[usize],double_chalcogen:u8)
     ->Result<Option<OrganicNameAst>,NamingFailure> {
     finish_selected_organic_ast(Some((prefix.into(),ParentFamily::SaturatedChalcogenRing {atomic_number:ring_element},size,
-        OrganicPrincipalAst::CyclicPseudoketone {locants:locants.to_vec(),double_chalcogen},false)),"",None,vec![],true,None,false,None,0)
+        OrganicPrincipalAst::CyclicPseudoketone {locants:locants.to_vec(),double_chalcogen},false)),"",None,vec![],true,None,false,None,0,0)
+}
+
+// P-62.2.1.1.1/.3: anilino shares aniline's actual ring/N prefix
+// grammar, with one original N-H reserved for attachment to the senior parent.
+// This is direct AST construction, independent of any generated name.
+pub(crate) fn anilino_children(prefix:&str)->Result<Option<(Vec<super::amine_parser::AmineNSubstituentAst>,bool,bool)>,NamingFailure> {
+    use super::amine_parser::AmineNSubstituentAst;
+    // P-14.3.4.5: a single exhaustive carbon modifier replaces every
+    // original available H, including the remaining N-H. No allocation is
+    // guessed for a partial count or a stream with other kinds of modifier.
+    let exhaustive=if let Some((tail,count,unit,word,qualified,general))=carbon_branch_token(prefix,false,true)? {
+        if tail.is_empty()&&count==6 {
+            let Some(n)=super::amine_parser::source_carbon_group(&word)? else{return Ok(None);};
+            Some((unit,word,n,qualified,general))
+        }else{None}
+    }else{None};
+    let omitted=exhaustive.is_some();
+    let selected_prefix=if omitted {""}else{prefix};
+    let Some(mut ast)=finish_selected_organic_ast(Some((selected_prefix.into(),ParentFamily::AnilineParent,6,
+        OrganicPrincipalAst::Amine {locant:1},false)),"",None,vec![],true,None,false,None,0,1)? else {return Ok(None);};
+    if let Some((unit,word,n,qualified,general))=exhaustive {
+        ast.nitrogen_children.push(n);
+        ast.prefixes.extend((2..=6).map(|locant|OrganicPrefixAst::CarbonChild {locant,unit:Box::new(unit.clone()),citation_word:word.clone()}));
+        ast.unqualified_syntax |= !qualified;ast.general_form |= general;
+    }
+    if ast.nitrogen_children.len()>1 {return Err(invalid("anilino has only one additional N substitution site"));}
+    let unit=MononuclearSubstituentAst::CarbonRing {carbons:6,aromatic:true,prefixes:ast.prefixes.clone()};
+    let (graph,root)=carbon_child_ast_graph(&unit)?;
+    let written=graph.atoms.iter().take(6).map(|a|a.id.clone()).collect::<Vec<_>>();
+    let exhaustive=if let [n]=ast.nitrogen_children.as_slice() {
+        ast.prefixes.len()==5&&(2..=6).all(|site|ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..} if *locant==site&&super::amine_parser::carbon_node(n)==**unit)))
+    }else{false};
+    let mut qualified=!ast.unqualified_syntax&&(!exhaustive||omitted)&&super::rooted_residue::source_path_qualified(&graph,&root,&written,crate::graph::FreeValenceOrderV1::Single);
+    if ast.nitrogen_children.iter().any(|c|matches!(c,AmineNSubstituentAst::Phenyl|AmineNSubstituentAst::CarbonRing {aromatic:true,..})) {
+        // P-62.2.2.2/.3/P-44/P-45: two possible aromatic references
+        // require actual parent comparison as a source property, never as
+        // admission to the direct chemical interpretation above.
+        let whole=graph_from_organic_ast(&ast)?;
+        let first=&whole.atoms[0].id;
+        let nitrogen=whole.atoms.iter().find(|a|a.atomic_number==7&&whole.bonds.iter().any(|b|b.atoms.contains(first)&&b.atoms.contains(&a.id)))
+            .ok_or_else(||invalid("anilino reference lacks its actual nitrogen"))?;
+        let ring=whole.atoms.iter().take(6).map(|a|a.id.clone()).collect();
+        match super::amine_plan::anilino_reference_qualified(&whole,&nitrogen.id,&ring) {
+            Ok(value)=>qualified &= value,
+            Err(NamingFailure::Unresolved {..}|NamingFailure::Unsupported {..})=>qualified=false,
+            Err(error)=>return Err(error),
+        }
+    }
+    ast.nitrogen_children.push(if ast.prefixes.is_empty(){AmineNSubstituentAst::Phenyl}else{AmineNSubstituentAst::CarbonRing {carbons:6,aromatic:true,prefixes:ast.prefixes}});
+    Ok(Some((ast.nitrogen_children,qualified,ast.general_form)))
 }
 
 /// P-62/P-63/P-65: chemical interpretation of the AST, independent of preferred-name generation.

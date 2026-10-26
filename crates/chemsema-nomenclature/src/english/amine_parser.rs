@@ -102,6 +102,11 @@ fn simple_head(text: &str) -> Option<&str> {
     }
     best.map(|len| &text[..len])
 }
+// P-29.2/P-62: share an actual single-valence source group when
+// allocating an exhaustive modifier across both N and C sites.
+pub(crate) fn source_carbon_group(word:&str)->Result<Option<AmineNSubstituentAst>,NamingFailure> {
+    Ok(residue_word(word)?.map(|r|r.node))
+}
 fn enclosed(text:&str)->Result<(&str,&str),NamingFailure> {
     amino_enclosure(text)?.ok_or_else(||invalid("missing N group enclosure"))
 }
@@ -143,35 +148,58 @@ fn qualified_group_word(
 pub(crate) struct ParsedNPrefixUnits<'a> {
     pub tail: &'a str,
     pub nodes: Vec<AmineNSubstituentAst>,
+    pub carbon_prefixes: Vec<OrganicPrefixAst>,
     pub citation_words: Vec<String>,
     pub syntax_qualified: bool,
     pub general_form: bool,
+}
+// P-14.3.5/P-62: mixed numeric/N lists retain their original order as
+// source syntax, even when N is not written first.
+pub(crate) fn starts_n_locant_unit(body:&str)->bool {
+    body.split_once('-').is_some_and(|(ls,_)|ls.split(',').any(|l|l=="N"))
+}
+// P-29.2/P-62.2.3: the very same R AST can be attached to N or C.
+pub(super) fn carbon_node(node:&AmineNSubstituentAst)->super::organic_parser::MononuclearSubstituentAst {
+    match node {
+        AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
+        AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
+        AmineNSubstituentAst::Alkyl {carbons}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:1,parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
+        AmineNSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,prefixes}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},
+    }
 }
 // P-14.5.1/.2/.4: return the supplied complete group words, before outer
 // multiplication, alongside their typed chemical nodes. The caller keeps the
 // N and carbon units in one original citation sequence.
 pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFailure> {
     let mut nodes = Vec::new();
+    let mut carbon_prefixes=Vec::new();
     let mut citation_words = Vec::new();
     let mut qualified = true;
     let mut general_form = false;
-    while body.starts_with("N-") || body.starts_with("N,") {
+    while starts_n_locant_unit(body) {
         let (locants, mut rest) = body
             .split_once('-')
             .ok_or_else(|| invalid("N locants lack separator"))?;
         let locants = locants.split(',').collect::<Vec<_>>();
         let count = locants.len();
-        if locants.iter().any(|a| *a != "N") {
+        if locants.iter().any(|a| *a != "N" && a.parse::<usize>().is_err()) {
             return Err(unsupported(
                 "multiple N-site identities require polyamine grammar",
             ));
         }
-        if count > 3 || nodes.len() + count > 3 {
+        let n_count=locants.iter().filter(|l|**l=="N").count();
+        if nodes.len() + n_count > 3 {
             return Err(invalid("N-child count exceeds three additional valences"));
         }
+        let typed=locants.iter().map(|l|if *l=="N" {Ok(super::fundamentals::Locant::ItalicElement("N".into()))}else{
+            let site=l.parse::<usize>().map_err(|_|invalid("invalid mixed C/N locant"))?;
+            if site==0 {return Err(invalid("zero carbon locant"));}
+            qualified &= *l==site.to_string();Ok(super::fundamentals::Locant::Arabic(site))
+        }).collect::<Result<Vec<_>,NamingFailure>>()?;
+        qualified &= typed.windows(2).all(|w|super::general::compare_typed_locant_sets(&w[..1],&w[1..]).is_ok_and(|o|!o.is_gt()));
         let mut term = None;
         if count > 1 {
-            let Some((n, token, tail)) = multiplier(rest) else {
+            let Some((n, token, tail)) = super::orthography::source_multipliers(rest).into_iter().filter(|(n,_)|*n>1).max_by_key(|(_,term)|term.len()).and_then(|(n,token)|rest.strip_prefix(token).map(|tail|(n,token,tail))) else {
                 return Err(invalid("N locants lack their matching multiplier"));
             };
             if n != count {
@@ -203,7 +231,10 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             && qualified_group_word(&source.node, word, count, term, framed);
         let node = source.node;
         citation_words.push(word.into());
-        nodes.extend((0..count).map(|_| node.clone()));
+        nodes.extend((0..n_count).map(|_| node.clone()));
+        for locant in &typed {if let super::fundamentals::Locant::Arabic(site)=locant {
+            carbon_prefixes.push(OrganicPrefixAst::CarbonChild {locant:*site,unit:Box::new(carbon_node(&node)),citation_word:word.into()});
+        }}
         // P-16.2.4.1(a/b)/P-16.6.2: a following locant needs a
         // separator. An unlocanted prefix (including exhaustive substitution)
         // joins directly, even after an enclosed N group. A final '-' dangles.
@@ -220,6 +251,7 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
     Ok(ParsedNPrefixUnits {
         tail: body,
         nodes,
+        carbon_prefixes,
         citation_words,
         syntax_qualified: qualified,
         general_form,
@@ -473,17 +505,13 @@ pub(crate) fn amino_prefix_token(
                     if before.is_empty() {
                         (vec![AmineNSubstituentAst::Phenyl], true, false)
                     } else {
-                        let parsed = match n_units(before) {
-                            Ok(p) => p,
+                        let parsed = match super::organic_parser::anilino_children(before) {
+                            Ok(Some(p)) => p,
+                            Ok(None) => continue,
                             Err(NamingFailure::Unsupported { .. }) => continue,
                             Err(e) => return Err(e),
                         };
-                        if !parsed.tail.is_empty() {
-                            continue;
-                        }
-                        let mut nodes = parsed.nodes;
-                        nodes.push(AmineNSubstituentAst::Phenyl);
-                        (nodes, parsed.syntax_qualified, parsed.general_form)
+                        parsed
                     }
                 } else {
                     let (before, azanyl) = if let Some(s) = word.strip_suffix("amino") {

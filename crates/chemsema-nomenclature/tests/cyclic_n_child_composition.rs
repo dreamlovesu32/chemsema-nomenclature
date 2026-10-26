@@ -70,11 +70,79 @@ fn cyclic_n_children_keep_actual_connectivity_under_storage_permutations_and_v2(
 
 #[test]
 fn expanded_decorated_phenylamino_is_not_silently_labelled_pin() {
- // P-62.2.1.1.1/.3: full substituted-anilino construction remains open;
- // preserve interpreted structure, never publish its expansion as preferred.
+ // P-62.2.1.1.1/.3: the retained construction is preferred; its
+ // expanded General alternative must preserve the same independent structure.
  let graph=smiles::parse_smiles("OCCNc1ccc(Cl)cc1").unwrap();
- assert!(matches!(structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}),Err(NamingFailure::Unresolved {..})));
+ assert_eq!(structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,"2-(4-chloroanilino)ethan-1-ol");
  let a=analyze_name(&input("2-[(4-chlorophenyl)amino]ethan-1-ol"),&Default::default()).unwrap();
  assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&graph).unwrap());
- assert!(!matches!(a.supplied.designation,Some(english::general::NameDesignation::Preferred|english::general::NameDesignation::RetainedPreferred)));
+ assert_eq!(a.supplied.designation,Some(english::general::NameDesignation::GeneralSystematic));
+ assert!(a.input_requirement.is_err());
+}
+
+#[test]
+fn exhaustive_anilino_substitution_counts_original_ring_and_n_hydrogens() {
+ check("OCCN(C)c1c(C)c(C)c(C)c(C)c1C","2-(hexamethylanilino)ethan-1-ol");
+ check("OCCNc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl","2-(2,3,4,5,6-pentachloroanilino)ethan-1-ol");
+ let graph=smiles::parse_smiles("OCCN(C)c1c(C)c(C)c(C)c(C)c1C").unwrap();
+ let a=analyze_name(&input("2-(N,2,3,4,5,6-hexamethylanilino)ethan-1-ol"),&Default::default()).unwrap();
+ assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&graph).unwrap());
+ assert_eq!(a.supplied.designation,None);assert!(a.input_requirement.is_err());
+}
+
+#[test]
+fn substituted_anilino_numbering_uses_connectivity_under_arbitrary_storage_order() {
+ let graph=smiles::parse_smiles("OCCN(C)c1cc(Br)c(C)cc1Cl").unwrap();
+ let expected=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name;
+ let mut seed=381u64;
+ for _ in 0..16 {
+  let mut g=graph.clone();
+  for i in (1..g.atoms.len()).rev() {seed=seed.wrapping_mul(6364136223846793005).wrapping_add(1);g.atoms.swap(i,(seed as usize)%(i+1));}
+  g.bonds.reverse();g.components[0].atoms.rotate_left(3);
+  assert_eq!(structure_to_name(&g,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,expected);
+ }
+ let parsed=name_to_structure_v2(&input(&expected)).unwrap();
+ assert!(chemistry::same_benzene_core_representation(&parsed.graph.try_into_v1().unwrap(),&graph).unwrap());
+}
+
+#[test]
+fn two_aromatic_n_children_use_actual_parent_competition_before_realization() {
+ // P-45.2.1-.3: equal prefix counts and complete locant sets leave
+ // citation-order locants. Chlorophenyl at N precedes methyl at4.
+ check("OCCN(c1ccc(Cl)cc1)c1ccc(C)cc1","2-[N-(4-chlorophenyl)-4-methylanilino]ethan-1-ol");
+ let alternative="2-[4-chloro-N-(4-methylphenyl)anilino]ethan-1-ol";
+ let source=analyze_name(&input(alternative),&Default::default()).unwrap();
+ assert!(source.parsed.graph.is_isomorphic_to(&smiles::parse_smiles("OCCN(c1ccc(Cl)cc1)c1ccc(C)cc1").unwrap()).unwrap());
+ assert_eq!(source.supplied.designation,None);assert!(source.input_requirement.is_err());
+ for smiles in ["OCCN(c1ccc(Cl)cc1)c1ccc(C)cc1","OCCN(c1ccccc1)c1ccc(Cl)cc1","OCCN(c1ccc(Cl)cc1)c1ccc(Cl)cc1"] {
+  let graph=smiles::parse_smiles(smiles).unwrap();
+  let expected=structure_to_name(&graph,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap_or_else(|e|panic!("{smiles}: {e:?}"));
+  let mut reversed=graph.clone();reversed.atoms.reverse();reversed.bonds.reverse();reversed.components[0].atoms.rotate_left(3);
+  assert_eq!(structure_to_name(&reversed,&NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}).unwrap().name,expected.name);
+  let parsed=name_to_structure(&input(&expected.name)).unwrap_or_else(|e|panic!("{}: {e:?}",expected.name));
+  // Both independent target and parsed source use the same validated
+  // all-aromatic encoding, so this checks the entire two-ring graph.
+  assert!(parsed.graph.is_isomorphic_to(&graph).unwrap(),"{}",expected.name);
+ }
+}
+
+#[test]
+fn anilino_ring_and_n_modifiers_share_one_typed_prefix_stream() {
+ for (s,n) in [
+  ("OCCNc1ccc(Cl)cc1","2-(4-chloroanilino)ethan-1-ol"),
+  ("OCCN(C)c1ccc(Cl)cc1","2-(4-chloro-N-methylanilino)ethan-1-ol"),
+  ("OCCN(C)c1ccc(C)cc1","2-(N,4-dimethylanilino)ethan-1-ol"),
+  ("O=C(O)CCN(C)c1ccc(C)cc1","3-(N,4-dimethylanilino)propanoic acid"),
+ ] {check(s,n);}
+}
+
+#[test]
+fn anilino_raw_ring_locants_keep_structure_without_preferred_qualification() {
+ let graph=smiles::parse_smiles("OCCN(C)c1ccc(C)cc1").unwrap();
+ for name in ["2-(N,04-dimethylanilino)ethan-1-ol","2-(4,N-dimethylanilino)ethan-1-ol","2-(N-methyl-4-methylanilino)ethan-1-ol"] {
+  let a=analyze_name(&input(name),&Default::default()).unwrap_or_else(|e|panic!("{name}: {e:?}"));
+  assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&graph).unwrap());
+  assert_eq!(a.supplied.designation,None,"{name}");
+  assert!(a.input_requirement.is_err());
+ }
 }

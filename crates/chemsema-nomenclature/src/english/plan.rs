@@ -9,6 +9,16 @@ use super::alkane::{alkane_root, Substituent, group_substituents, render_prefix_
 pub(super) fn carbon_root(n:usize)->Result<String,NamingFailure> {
     alkane_root(n).ok_or_else(||unsupported("carbon count is outside the reviewed numerical word grammar"))
 }
+// P-62.2.3/P-46: subordinate amino remains a prefix when nested
+// inside an actual carbon residue; its trace follows the mapped structure.
+fn has_amino_prefix(s:&SubstituentAttachment)->bool {
+    match &s.structure {
+        SubstituentStructure::Amino {..}|SubstituentStructure::SubstitutedAmino {..}=>true,
+        SubstituentStructure::Hydrocarbyl {branches,..}|SubstituentStructure::CarbonRing {branches,..}=>branches.iter().any(has_amino_prefix),
+        SubstituentStructure::ChalcogenEther {child,..}=>has_amino_prefix(child),
+        _=>false,
+    }
+}
 pub(super) const MAPPED_ATOM_BUDGET:usize=256;
 // P-12.4: declared computation limits preserve the distinction between
 // unsupported chemistry, invalid input and an unproved selected name.
@@ -210,17 +220,30 @@ impl MappedNamePlan {
         if children.is_empty() || children.len() > 2 {
             return Err(unsupported("subordinate N requires one or two mapped R groups"));
         }
-        // P-62.2.1.1.1/.3: a decorated phenyl-N unit requires retained
-        // anilino with jointly mapped ring/N prefixes. Merely rendering the
-        // expanded phenylamino word cannot grant PIN while that join is open.
-        if children.iter().any(|c| matches!(&c.structure,SubstituentStructure::CarbonRing {aromatic:true,branches,..} if !branches.is_empty())) {
-            return Err(NamingFailure::Unresolved {message:"substituted anilino requires joint ring and N prefix construction".into(),rule_area:"P-62.2.1.1.1/P-62.2.3/P-14.5/P-16".into(),causes:vec![]});
-        }
-        if let Some(index) = children.iter().position(|c| matches!(c.structure, SubstituentStructure::Phenyl { .. })) {
-            let others = children.iter().enumerate().filter(|(i, _)| *i != index)
-                .map(|(_, c)| c.clone()).collect::<Vec<_>>();
-            let units = Self::n_prefix_units(&others)?;
-            return Ok(format!("{}anilino", units.into_iter().map(|(_, w)| w).collect::<Vec<_>>().join("-")));
+        // P-62.2.1.1.1/.3/P-14.5: anilino is a substitutable retained
+        // prefix. Ring and N modifiers belong to one typed citation stream;
+        // identical modifiers at both kinds of site form one multiplied unit.
+        if let Some(index)=children.iter().position(|c|matches!(&c.structure,SubstituentStructure::Phenyl {..}|SubstituentStructure::CarbonRing {aromatic:true,..})) {
+            if matches!(children[index].structure,SubstituentStructure::Phenyl {..}) {
+                let others=children.iter().enumerate().filter(|(i,_)|*i!=index).map(|(_,c)|c.clone()).collect::<Vec<_>>();
+                return Ok(format!("{}anilino",Self::n_prefix_units(&others)?.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-")));
+            }
+            let SubstituentStructure::CarbonRing {atoms,branches,..}=&children[index].structure else {unreachable!()};
+            let mut words=std::collections::BTreeMap::new();
+            for branch in branches {
+                let site=atoms.iter().position(|id|id==&branch.parent_atom).ok_or_else(||NamingFailure::Internal {message:"anilino modifier lacks its mapped ring atom".into()})?+1;
+                let word=residue_branch_word(branch)?;
+                let simple_locants=simple_locanted_residue_words(std::slice::from_ref(branch))?;
+                words.entry((word.clone(),residue_branch_complex(branch),simple_locants.contains(&word))).or_insert_with(Vec::new).push(Locant::Arabic(site));
+            }
+            for (i,child) in children.iter().enumerate() {if i!=index {
+                words.entry(Self::n_child_word(child)?).or_insert_with(Vec::new).push(Locant::ItalicElement("N".into()));
+            }}
+            // P-14.3.4.5: the original anilino parent has five ring H
+            // and one N-H after reserving the free valence to the senior parent.
+            let exhaustive=words.len()==1&&children.len()==2&&atoms.iter().enumerate().all(|(i,id)|branches.iter().filter(|b|&b.parent_atom==id).count()==usize::from(i!=0));
+            let units=Self::typed_prefix_units(words,exhaustive)?;
+            return Ok(format!("{}anilino",units.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-")));
         }
         let mut units = Self::n_prefix_units(children)?;
         units.sort_by(|a, b| super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0));
@@ -1452,8 +1475,9 @@ impl MappedNamePlan {
         {
             result.decisions.push(decision("P-65.6.2","kept complete free carboxyl groups as mapped prefixes in the private partial-salt reference"));
         }
-        if self.groups.iter().any(|g| g.role == GroupRole::AminoPrefix) {
-            result.decisions.push(decision("P-62.2.3", "expressed separately mapped NH2 occurrences as amino prefixes below the senior characteristic group"));
+        if self.groups.iter().any(|g| g.role == GroupRole::AminoPrefix)
+            || self.substituents.iter().any(has_amino_prefix) {
+            result.decisions.push(decision("P-62.2.3", "expressed the actual subordinate amino occurrence and its complete mapped N children, including amino groups nested in carbon residues"));
         }
         if self.groups.iter().any(|g|g.role==GroupRole::OxoPrefix)
             && principal_role!=Some(GroupRole::PrincipalNitrile) {
@@ -3569,9 +3593,16 @@ impl MappedNamePlan {
     fn n_prefix_units(
         children: &[SubstituentAttachment],
     ) -> Result<Vec<(String, String)>, NamingFailure> {
-        use super::orthography::{MultipliedComponent, multiply_component};
         let mut words = std::collections::BTreeMap::<(String, bool, bool), Vec<Locant>>::new();
         for child in children {
+            words.entry(Self::n_child_word(child)?).or_default().push(Locant::ItalicElement("N".into()));
+        }
+        Self::typed_prefix_units(words,false)
+    }
+
+    // P-57/P-62.2.3/P-16: chemical residue facts supply word and
+    // enclosure class independently of the parent atom carrying its locant.
+    fn n_child_word(child:&SubstituentAttachment)->Result<(String,bool,bool),NamingFailure> {
             let word = match &child.structure {
                 SubstituentStructure::Hydrocarbyl {
                     atoms,
@@ -3593,14 +3624,17 @@ impl MappedNamePlan {
             // P-57.1.2/P-16.5: retained simple prefixes do not inherit
             // compound enclosure from the graph used to recognize them.
             let word=if matches!(word.0.as_str(),"tert-butyl"|"benzyl") {(word.0,false,false)}else{word};
-            words
-                .entry(word)
-                .or_default()
-                .push(Locant::ItalicElement("N".into()));
-        }
-        words
+            Ok(word)
+    }
+
+    // P-14.5.2/.4/P-16: group complete words before multiplication,
+    // sort actual typed locants, then realize punctuation only at the end.
+    fn typed_prefix_units(words:std::collections::BTreeMap<(String,bool,bool),Vec<Locant>>,omit_locants:bool)->Result<Vec<(String,String)>,NamingFailure> {
+        use super::orthography::{MultipliedComponent,multiply_component};
+        let mut units=words
             .into_iter()
-            .map(|((word, compound, has_locants), locants)| {
+            .map(|((word, compound, has_locants), mut locants)| {
+                locants.sort_by(|a,b|super::general::compare_typed_locant_sets(std::slice::from_ref(a),std::slice::from_ref(b)).expect("mapped N and Arabic locants are valid"));
                 let count = locants.len();
                 let class = if compound {
                     // P-16.3.5/P-16.5.1.1: actual substitution, not its
@@ -3640,9 +3674,11 @@ impl MappedNamePlan {
                     })
                     .collect::<Result<Vec<_>, _>>()?
                     .join(",");
-                Ok((word, format!("{locants}-{term}")))
+                Ok((word, if omit_locants {term}else{format!("{locants}-{term}")}))
             })
-            .collect()
+            .collect::<Result<Vec<_>,NamingFailure>>()?;
+        units.sort_by(|a,b|super::preferred::compare_iupac_alphanumerical_names(&a.0,&b.0));
+        Ok(units)
     }
 }
 

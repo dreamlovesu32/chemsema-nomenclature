@@ -313,17 +313,20 @@ fn supplied_neutral_reference_is_parsed_without_requiring_the_same_selected_pare
     assert_eq!(a.parsed.canonical_name, "N-ethylaniline");
 }
 #[test]
-fn unequal_aromatic_candidates_preserve_the_structure_and_report_an_unresolved_comparison() {
+fn decorated_aromatic_candidates_keep_complete_children_and_apply_real_prefix_comparison() {
     let g = target(&[], 2, &[(0, 4, 17)], 0, false);
-    assert!(matches!(
-        structure_to_name(&g, &options(NameKind::Preferred)),
-        Err(NamingFailure::Unresolved { .. })
-    ));
+    // P-62.2.2.2/P-45.2.1: a chlorinated aniline reference has
+    // two prefixes (chloro, N-phenyl); the unsubstituted reference has one
+    // compound N-(chlorophenyl) prefix. The complete losing R is preserved.
+    let named=structure_to_name(&g,&options(NameKind::Preferred)).unwrap();
+    assert_eq!(named.name,"4-chloro-N-phenylaniline");
     let a = analyze_name(
         &input("4-chloro-N-phenylaniline", None),
         &NameAnalysisOptions::default(),
     )
     .unwrap();
     assert!(a.parsed.graph.is_isomorphic_to(&g).unwrap());
-    assert!(a.canonical.qualification_issue.is_some());
+    assert!(a.canonical.qualification_issue.is_none());
+    let strict=name_to_structure(&input("4-chloro-N-phenylaniline",Some(NameKind::Preferred))).unwrap();
+    assert!(strict.graph.is_isomorphic_to(&g).unwrap());
 }

@@ -248,13 +248,9 @@ fn select_amine_residues(
     let mut all_children=Vec::new();
     for (i,p) in plans.iter().enumerate() {
         let root=p.groups()[0].parent_atom.clone();
-        let child=if p.parent_family()==ParentFamily::AnilineParent {
-            // P-29/P-46/P-62: the selected aromatic parent can retain its
-            // own prefixes, but a losing modified aryl R needs a complete
-            // child representation. Keep absence explicit, never bare-Phenyl it.
-            if !p.substituents().is_empty() || p.groups().len()!=1 {None}
-            else {Some(SubstituentAttachment {parent_atom:nitrogen.into(),attachment_atom:root,structure:SubstituentStructure::Phenyl {atoms:p.numbering().iter().map(|a|a.atom.clone()).collect()}})}
-        } else {
+        let child={
+            // P-29/P-46/P-62.2.2: every candidate, including a
+            // decorated aromatic loser, retains its complete rooted R graph.
             let allowed=residues[i].atoms.iter().filter(|a|a.id!=nitrogen).map(|a|a.id.clone()).collect();
             let Some(child)=super::rooted_residue::carbon_child(g,nitrogen,&root,&allowed,0)? else {return Err(unresolved("classified amine residue has no complete rooted carbon-child plan"));};
             Some(child)
@@ -351,12 +347,10 @@ fn select_amine_residues(
     let chosen = candidates[0];
     for &other in &candidates[1..] {
         let equivalent = if plans[chosen].parent_family() == ParentFamily::AnilineParent {
-            // P-62.2.2/P-44: only bare phenyl symmetry has a complete child
-            // representation here; decorated ring competition remains open.
-            plans[chosen].substituents().is_empty()
-                && plans[other].substituents().is_empty()
-                && plans[chosen].groups().len() == 1
-                && plans[other].groups().len() == 1
+            // P-44/P-62.2.2: a remaining tie permits an internal
+            // representative only when the complete N-rooted graphs agree.
+            crate::chemistry::same_benzene_core_representation(&residues[chosen],&residues[other])
+                .map_err(|message|NamingFailure::InvalidInput {message})?
         } else {
             residues[chosen]
                 .is_isomorphic_to(&residues[other])
@@ -506,7 +500,28 @@ pub(crate) fn subordinate_amino_children(
             structure,
         });
     }
+    // P-62.2.2.2/.3/P-44/P-45: with two aromatic children, the same
+    // actual amine comparison selects the anilino reference. The senior
+    // mother's fixed N attachment cannot choose between its own two R groups.
+    if children.iter().filter(|c|matches!(c.structure,SubstituentStructure::Phenyl {..}|SubstituentStructure::CarbonRing {aromatic:true,..})).count()>1 {
+        let mut reference=g.clone();
+        reference.atoms.retain(|a|accounted.contains(&a.id));
+        reference.bonds.retain(|b|b.atoms.iter().all(|id|accounted.contains(id)));
+        reference.components[0].atoms.retain(|id|accounted.contains(id));
+        let n=reference.atoms.iter_mut().find(|a|a.id==nitrogen).unwrap();
+        n.implicit_hydrogens=1;
+        let Some((selected,_,_))=select_amine_residues(&reference,nitrogen)? else{return Err(unresolved("aromatic amino children lack a proved anilino reference"));};
+        let index=children.iter().position(|c|selected.atoms.iter().any(|a|a.id==c.attachment_atom)).ok_or_else(||NamingFailure::Internal {message:"selected anilino reference lacks its original child".into()})?;
+        children.swap(0,index);
+    }
     Ok(Some((children, accounted)))
+}
+
+// P-62.2.2.2/.3/P-44/P-45: qualification of a supplied anilino
+// reference is distinct from interpreting its full, valid molecular graph.
+pub(super) fn anilino_reference_qualified(g:&ChemicalGraphV1,nitrogen:&str,ring:&std::collections::BTreeSet<String>)->Result<bool,NamingFailure> {
+    let Some((selected,_,_))=select_amine_residues(g,nitrogen)? else{return Ok(false);};
+    Ok(ring.iter().all(|id|selected.atoms.iter().any(|a|&a.id==id)))
 }
 
 fn unresolved(message: &str) -> NamingFailure {
