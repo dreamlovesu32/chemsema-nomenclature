@@ -628,18 +628,6 @@ const SOURCE_NAMES: &[SourceName] = &[
     // P-64.3.1: cyclic anhydrides, esters, and amides are treated as
     // pseudoketones and receive preferred suffix names.
     pin(
-        "oxolane-2,5-dione",
-        "O=C1CCC(=O)O1",
-        "P-64.3.1/P-65.7.7",
-        "cyclic-pseudoketone-suffix",
-    ),
-    general(
-        "succinic anhydride",
-        "O=C1CCC(=O)O1",
-        "P-64.3.1/P-65.7.7",
-        "functional-class-anhydride-general",
-    ),
-    pin(
         "azepan-2-one",
         "O=C1NCCCCC1",
         "P-64.3.1",
@@ -1395,6 +1383,9 @@ pub(crate) fn name_p64_systematic(graph: &ChemicalGraphV1) -> Result<NamingResul
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-64.3.1/P-65.7.7.1: actual cyclic suffix/child ownership is
+    // shared with the public plan, including historical direct consumers.
+    if let Some(plan)=super::ester_owner::plan_cyclic(graph)? {return plan.render(kind);}
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -1419,6 +1410,18 @@ pub(crate) fn parse_p64_source_form(
             message: format!("{name} is explicitly displaced by P-64"),
         });
     }
+    // P-12.4/P-64.3.1: interpret source positions once in the owner
+    // grammar; exact source permission is independent of its selected output.
+    if let Some(source)=super::ester_owner::analyze_source(name)?
+        &&matches!(source.construction,Some(super::ester_owner::EsterOwnerConstruction::Cyclic(_))) {
+        if !source.designation.is_some_and(|d|d.satisfies(kind)) {
+            return Err(unsupported("cyclic pseudoketone source lacks requested qualification"));
+        }
+        let mut named=source.selected?;
+        named.name=name.into();
+        named.kind=if source.designation.is_some_and(|d|d.satisfies(NameKind::Preferred)) {NameKind::Preferred}else{NameKind::Systematic};
+        return Ok((source.graph,named));
+    }
     let source = SOURCE_NAMES
         .iter()
         .find(|source| source.name == name && source.kind == kind)
@@ -1435,7 +1438,9 @@ pub(crate) fn parse_p64(name: &str, kind: NameKind) -> Result<P64ParseResult, Na
         graph,
         canonical_name: named.name,
         decisions: named.decisions,
-        kind,
+        // P-12.1/.4: an accepted General request does not relabel a
+        // selected preferred pseudoketone as a General-only canonical name.
+        kind: named.kind,
     })
 }
 
@@ -1582,6 +1587,39 @@ mod tests {
                 "{}",
                 source.name
             );
+        }
+    }
+
+    #[test]
+    fn migrated_cyclic_owners_share_real_graphs_and_source_permission() {
+        for (smiles,name) in [
+            ("O=C1OC(=O)CC1","oxolane-2,5-dione"),
+            ("O=C1OC(=O)C(Cl)C1","3-chlorooxolane-2,5-dione"),
+            ("O=C1OC(=O)C(O)C1","3-hydroxyoxolane-2,5-dione"),
+            ("O=C1OCCC1Cl","3-chlorooxolan-2-one"),
+        ] {
+            let target=crate::smiles::parse_smiles(smiles).unwrap();
+            let a=parse_p64(name,NameKind::Preferred).unwrap();
+            let b=super::super::p65_cyclic_esters::parse_p65_6_3_5(name,NameKind::Preferred).unwrap();
+            assert!(a.graph.is_isomorphic_to(&target).unwrap());
+            assert!(b.graph.is_isomorphic_to(&target).unwrap());
+            assert_eq!(name_p64_preferred(&target).unwrap().name,name);
+            if name.ends_with("dione") {
+                let c=super::super::p65_cyclic_anhydrides::parse_p65_7_7(name,NameKind::Preferred).unwrap();
+                assert!(c.graph.is_isomorphic_to(&target).unwrap());
+            }
+        }
+        let selected=parse_p64("3-chlorooxolane-2,5-dione",NameKind::Systematic).unwrap();
+        assert_eq!(selected.kind,NameKind::Preferred);
+        assert_eq!(selected.canonical_name,"3-chlorooxolane-2,5-dione");
+        let target=crate::smiles::parse_smiles("O=C1OC(=O)CC1").unwrap();
+        let (graph,source)=parse_p64_source_form("succinic anhydride",NameKind::Systematic).unwrap();
+        assert!(graph.is_isomorphic_to(&target).unwrap());
+        assert_eq!(source.name,"succinic anhydride");assert_eq!(source.kind,NameKind::Systematic);
+        assert!(parse_p64_source_form("succinic anhydride",NameKind::Preferred).is_err());
+        for source in ["4-chlorooxolane-2,5-dione","oxolane-02,5-dione"] {
+            assert!(parse_p64(source,NameKind::Preferred).is_err());
+            assert!(super::super::p65_cyclic_anhydrides::parse_p65_7_7(source,NameKind::Preferred).is_err());
         }
     }
 
