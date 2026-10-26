@@ -25,19 +25,24 @@ fn result(name:String,kind:NameKind,section:&str)->NamingResult {
 mod cyclic;
 pub use cyclic::{CyclicEsterPlan,plan_cyclic};
 
+#[path="carboxylic_polyester.rs"]
+mod carboxylic_polyester;
+pub use carboxylic_polyester::{CarboxylicPolyesterPlan, EsterSite, plan_carboxylic_polyester};
+
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum EsterOwnerFamily {Carbonic,Cyclic}
+pub enum EsterOwnerFamily {Carbonic,Cyclic,CarboxylicPolyester}
 #[derive(Debug,Clone)]
-pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan)}
+pub enum EsterOwnerConstruction {Carbonic(CarbonicEsterPlan),Cyclic(CyclicEsterPlan),CarboxylicPolyester(CarboxylicPolyesterPlan)}
 impl EsterOwnerConstruction {
-    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind)}}
-    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph()}}
+    pub fn render(&self,kind:NameKind)->Result<NamingResult,NamingFailure> {match self {Self::Carbonic(p)=>p.render(kind),Self::Cyclic(p)=>p.render(kind),Self::CarboxylicPolyester(p)=>p.render(kind)}}
+    pub fn graph(&self)->&ChemicalGraphV1 {match self {Self::Carbonic(p)=>p.graph(),Self::Cyclic(p)=>p.graph(),Self::CarboxylicPolyester(p)=>p.graph()}}
     fn mapping_evidence(&self)->RuleDecision {
         // P-12.4/P-65: carry the actual construction map into the existing
         // source-evidence consumer; mapping does not itself grant source PIN.
         match self {
             Self::Carbonic(p)=>trace("P-65.2.1.2/P-65.6.3.3.7.2.1",&format!("mapped carbon {}, double chalcogen {}, and organyl carriers {:?}",p.carbon,p.double_atom,p.arms.iter().map(|a|a.attachment_atom.as_str()).collect::<Vec<_>>())),
             Self::Cyclic(p)=>p.mapping_decision(),
+            Self::CarboxylicPolyester(p)=>p.mapping_decision(),
         }
     }
 }
@@ -227,6 +232,7 @@ fn carbonic_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
 fn atom(index:usize,z:u8,h:u8)->AtomV1 {AtomV1 {id:format!("owner{index}"),atomic_number:z,isotope:None,formal_charge:0,implicit_hydrogens:h,radical:RadicalState::None}}
 pub fn analyze_source(name:&str)->Result<Option<OwnerSource>,NamingFailure> {
     if let Some(source)=carbonic_source(name)? {return Ok(Some(source));}
+    if let Some(source)=carboxylic_polyester::analyze_source(name)? {return Ok(Some(source));}
     cyclic::analyze_source(name)
 }
 // P-14.3.1: the ordinary positive Arabic locant has neither a sign nor
@@ -236,7 +242,8 @@ fn ordinary_locant_spelling(written:&str,value:usize)->bool {
 }
 pub(crate) fn parse_public(input:&NameInput,evidence:&mut Option<crate::name_analysis::NameEvidence>)->Result<Option<NameParseResult>,NamingFailure> {
     let Some(source)=analyze_source(&input.name)? else {return Ok(None);};
-    let mut proof=crate::name_analysis::NameEvidence::from_selection(&input.name,source.designation,source.designation.map(|_|false),&source.selected,source.section);
+    let retained=source.designation.map(|d|matches!(d,D::RetainedPreferred|D::RetainedGeneral));
+    let mut proof=crate::name_analysis::NameEvidence::from_selection(&input.name,source.designation,retained,&source.selected,source.section);
     if let Some(construction)=&source.construction {proof.supplied.evidence.push(construction.mapping_evidence());}
     if source.designation.is_none() {
         // P-12.4: preserve the actual owning selection failure. Syntax/

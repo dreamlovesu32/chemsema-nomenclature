@@ -1,7 +1,6 @@
 //! P-65.6.3.3.2 polyesters derived from one acid component.
 
-use super::alkane::ALKANE_ROOTS;
-use crate::graph::{BondKind, ChemicalGraphV1};
+use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
 #[derive(Debug)]
@@ -21,48 +20,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    source(
-        "dimethyl butanedioate",
-        NameKind::Preferred,
-        "COC(=O)CCC(=O)OC",
-        "fully-esterified",
-    ),
-    source(
-        "dimethyl succinate",
-        NameKind::Retained,
-        "COC(=O)CCC(=O)OC",
-        "retained-acid",
-    ),
-    source(
-        "ethyl methyl propanedioate",
-        NameKind::Preferred,
-        "CCOC(=O)CC(=O)OC",
-        "fully-esterified",
-    ),
-    source(
-        "ethyl methyl malonate",
-        NameKind::Retained,
-        "CCOC(=O)CC(=O)OC",
-        "retained-acid",
-    ),
-    source(
-        "ethyl methyl butanedioate",
-        NameKind::Preferred,
-        "CCOC(=O)CCC(=O)OC",
-        "fully-esterified",
-    ),
-    source(
-        "trimethyl butane-1,1,3-tricarboxylate",
-        NameKind::Preferred,
-        "CC(C(=O)OC)CC(C(=O)OC)C(=O)OC",
-        "fully-esterified",
-    ),
-    source(
-        "1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate",
-        NameKind::Preferred,
-        "CC(C(=O)OC)CC(C(=O)OCC)C(=O)OCC",
-        "fully-esterified",
-    ),
     source(
         "dimethyl 2,6-dimethyl-4-(2-nitrophenyl)-1,4-dihydropyridine-3,5-dicarboxylate",
         NameKind::Preferred,
@@ -163,20 +120,15 @@ pub(crate) fn name_p65_6_3_3_2_retained(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-65.6.3.3.2.1: the ordinary single-acid domain has one mapped
+    // owner; source rows below belong only to still-unmigrated families.
+    if let Some(plan)=super::ester_owner::plan_carboxylic_polyester(graph)? {return plan.render(kind);}
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
             .map_err(invalid)?
         {
             return Ok(result(source));
-        }
-    }
-    if kind == NameKind::Preferred {
-        if let Some((acid_carbons, alcohols)) = analyze_linear_diester(graph)? {
-            return Ok(generated_diester_result(&linear_diester_name(
-                acid_carbons,
-                alcohols,
-            )));
         }
     }
     Err(unsupported(
@@ -193,22 +145,12 @@ pub(crate) fn parse_p65_6_3_3_2(
             message: format!("{name} is rejected by P-65.6.3.3.2 parent/multiplicative selection"),
         });
     }
-    if kind == NameKind::Preferred {
-        if let Some((acid_carbons, alcohols)) = parse_linear_diester_name(name) {
-            let canonical_name = linear_diester_name(acid_carbons, alcohols);
-            if canonical_name != name {
-                return Err(invalid(format!(
-                    "{name} is not in canonical P-65.6.3.3.2 organyl order; use {canonical_name}"
-                )));
-            }
-            let graph = linear_diester_graph(acid_carbons, alcohols)?;
-            let named = generated_diester_result(&canonical_name);
-            return Ok(P656332ParseResult {
-                graph,
-                canonical_name: named.name,
-                decisions: named.decisions,
-                kind,
-            });
+    // P-65.6.3.3.2.1/P-12.4: direct source interpretation and its
+    // own designation replace the old generate-and-string-compare gate.
+    if super::ester_owner::analyze_source(name)?.is_some_and(|s|s.family==super::ester_owner::EsterOwnerFamily::CarboxylicPolyester) {
+        let input=crate::NameInput {name:name.into(),kind:Some(kind),language:NamingLanguage::English};
+        if let Some(parsed)=super::ester_owner::parse_public(&input,&mut None)? {
+            return Ok(P656332ParseResult {graph:parsed.graph,canonical_name:parsed.canonical_name,decisions:parsed.decisions,kind:parsed.kind});
         }
     }
     let source = SOURCE_NAMES
@@ -223,243 +165,6 @@ pub(crate) fn parse_p65_6_3_3_2(
         decisions: named.decisions,
         kind,
     })
-}
-
-fn alkyl_count(name: &str) -> Option<usize> {
-    let root = name.strip_suffix("yl")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count > 0)
-}
-
-fn acid_chain_count(name: &str) -> Option<usize> {
-    let root = name.strip_suffix("anedioate")?;
-    ALKANE_ROOTS
-        .iter()
-        .position(|candidate| *candidate == root)
-        .filter(|count| *count >= 2)
-}
-
-fn linear_diester_name(acid_carbons: usize, mut alcohols: [usize; 2]) -> String {
-    let mut organyl = alcohols.map(|count| format!("{}yl", ALKANE_ROOTS[count]));
-    organyl.sort();
-    alcohols.sort();
-    let alcohol_part = if alcohols[0] == alcohols[1] {
-        format!("di{}", organyl[0])
-    } else {
-        format!("{} {}", organyl[0], organyl[1])
-    };
-    format!("{alcohol_part} {}anedioate", ALKANE_ROOTS[acid_carbons])
-}
-
-fn parse_linear_diester_name(name: &str) -> Option<(usize, [usize; 2])> {
-    let parts = name.split_whitespace().collect::<Vec<_>>();
-    match parts.as_slice() {
-        [organyl, acid] => {
-            let alkyl = alkyl_count(organyl.strip_prefix("di")?)?;
-            Some((acid_chain_count(acid)?, [alkyl, alkyl]))
-        }
-        [left, right, acid] => Some((
-            acid_chain_count(acid)?,
-            [alkyl_count(left)?, alkyl_count(right)?],
-        )),
-        _ => None,
-    }
-}
-
-fn linear_diester_graph(
-    acid_carbons: usize,
-    alcohols: [usize; 2],
-) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.6.3.3.2: both acid hydroxy groups are independently replaced by
-    // the parsed monovalent organyl components.
-    let smiles = format!(
-        "{}OC(=O){}C(=O)O{}",
-        "C".repeat(alcohols[0]),
-        "C".repeat(acid_carbons - 2),
-        "C".repeat(alcohols[1])
-    );
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn analyze_linear_diester(
-    graph: &ChemicalGraphV1,
-) -> Result<Option<(usize, [usize; 2])>, NamingFailure> {
-    if graph.components.len() != 1 || graph.components[0].count != 1
-        || !graph.stereo.is_empty()
-        || graph.free_valence_topology().map_or(true, |f| !f.sites.is_empty())
-        || graph.atoms.iter().any(|atom| {
-            !matches!(atom.atomic_number, 6 | 8)
-                || atom.formal_charge != 0
-                || atom.isotope.is_some()
-                || atom.radical != crate::graph::RadicalState::None
-        })
-    {
-        return Ok(None);
-    }
-    let ids = graph
-        .atoms
-        .iter()
-        .enumerate()
-        .map(|(index, atom)| (atom.id.as_str(), index))
-        .collect::<std::collections::HashMap<_, _>>();
-    let mut adjacency = vec![Vec::<(usize, BondKind)>::new(); graph.atoms.len()];
-    for bond in &graph.bonds {
-        let left = ids[bond.atoms[0].as_str()];
-        let right = ids[bond.atoms[1].as_str()];
-        adjacency[left].push((right, bond.kind));
-        adjacency[right].push((left, bond.kind));
-    }
-    let mut esters = Vec::new();
-    for (center, atom) in graph.atoms.iter().enumerate() {
-        if atom.atomic_number != 6 {
-            continue;
-        }
-        let oxo = adjacency[center]
-            .iter()
-            .filter(|(other, kind)| {
-                graph.atoms[*other].atomic_number == 8 && *kind == BondKind::Double
-            })
-            .count();
-        let alkoxy = adjacency[center]
-            .iter()
-            .filter_map(|(oxygen, kind)| {
-                if graph.atoms[*oxygen].atomic_number != 8 || *kind != BondKind::Single {
-                    return None;
-                }
-                let carbons = adjacency[*oxygen]
-                    .iter()
-                    .filter_map(|(other, other_kind)| {
-                        (*other != center
-                            && graph.atoms[*other].atomic_number == 6
-                            && *other_kind == BondKind::Single)
-                            .then_some(*other)
-                    })
-                    .collect::<Vec<_>>();
-                (carbons.len() == 1).then(|| (*oxygen, carbons[0]))
-            })
-            .collect::<Vec<_>>();
-        if oxo == 1 && alkoxy.len() == 1 {
-            esters.push((center, alkoxy[0].0, alkoxy[0].1));
-        }
-    }
-    if esters.len() != 2 {
-        return Ok(None);
-    }
-    // P-65.6.3.3.2/P-13.6.2: two independent monovalent hydroxylic
-    // components cannot be one shared ring oxygen of a cyclic anhydride.
-    if esters[0].1==esters[1].1 {return Ok(None);}
-
-    fn carbon_component(
-        graph: &ChemicalGraphV1,
-        adjacency: &[Vec<(usize, BondKind)>],
-        start: usize,
-        blocked: Option<usize>,
-    ) -> Option<std::collections::HashSet<usize>> {
-        let mut stack = vec![start];
-        let mut seen = std::collections::HashSet::new();
-        while let Some(node) = stack.pop() {
-            if Some(node) == blocked || !seen.insert(node) {
-                continue;
-            }
-            if graph.atoms[node].atomic_number != 6 {
-                return None;
-            }
-            for &(next, kind) in &adjacency[node] {
-                if Some(next) != blocked
-                    && graph.atoms[next].atomic_number == 6
-                    && kind == BondKind::Single
-                    && !seen.contains(&next)
-                {
-                    stack.push(next);
-                }
-            }
-        }
-        Some(seen)
-    }
-
-    let Some(acid) = carbon_component(graph, &adjacency, esters[0].0, None)
-        .filter(|nodes| nodes.contains(&esters[1].0))
-    else {
-        return Ok(None);
-    };
-    if acid.len() < 2
-        || acid.iter().any(|node| {
-            adjacency[*node]
-                .iter()
-                .filter(|(other, kind)| acid.contains(other) && *kind == BondKind::Single)
-                .count()
-                > 2
-        })
-    {
-        return Ok(None);
-    }
-    let mut alcohols = [0usize; 2];
-    let mut covered=acid.clone();
-    let carbon_degree=|node:usize,nodes:&std::collections::HashSet<usize>|adjacency[node].iter()
-        .filter(|(other,kind)|nodes.contains(other)&&*kind==BondKind::Single).count();
-    // P-65.1.2/P-65.6.3.3.2: the actual acid is an unbranched,
-    // saturated carbon path, with the two ester carbonyls as its ends.
-    if acid.iter().map(|&i|carbon_degree(i,&acid)).sum::<usize>()!=2*(acid.len()-1)
-        || acid.iter().any(|&i| {
-            let endpoint=i==esters[0].0||i==esters[1].0;
-            carbon_degree(i,&acid)!=if endpoint {1}else{2}
-                ||graph.atoms[i].implicit_hydrogens!=if endpoint {0}else{2}
-        }) {return Ok(None);}
-    let mut oxygens=std::collections::HashSet::new();
-    for &(center,carrier,_) in &esters {
-        if adjacency[carrier].len()!=2||graph.atoms[carrier].implicit_hydrogens!=0 {return Ok(None);}
-        let oxo=adjacency[center].iter().find_map(|&(other,kind)|
-            (graph.atoms[other].atomic_number==8&&kind==BondKind::Double).then_some(other)).unwrap();
-        if adjacency[oxo].len()!=1||graph.atoms[oxo].implicit_hydrogens!=0
-            ||!oxygens.insert(oxo)||!oxygens.insert(carrier) {return Ok(None);}
-    }
-    for (index, (_, oxygen, first)) in esters.iter().enumerate() {
-        let component = carbon_component(graph, &adjacency, *first, Some(*oxygen))
-            .ok_or_else(|| invalid("P-65.6.3.3.2 alcohol component is not carbon-only"))?;
-        if !component.is_disjoint(&covered) || component.iter().any(|node| {
-            adjacency[*node]
-                .iter()
-                .filter(|(other, kind)| component.contains(other) && *kind == BondKind::Single)
-                .count()
-                > 2
-        }) {
-            return Ok(None);
-        }
-        // P-13.6.2: each organyl is a separate complete saturated chain
-        // attached through its terminal carbon, not a recount of the acid.
-        if component.iter().map(|&i|carbon_degree(i,&component)).sum::<usize>()!=2*(component.len()-1)
-            ||carbon_degree(*first,&component)>1
-            ||component.iter().any(|&i|graph.atoms[i].implicit_hydrogens as usize
-                !=4-carbon_degree(i,&component)-usize::from(i==*first)) {return Ok(None);}
-        covered.extend(component.iter().copied());
-        alcohols[index] = component.len();
-    }
-    // P-12/P-13.6.2: all original atoms/bonds must belong to the proved
-    // components. Extra OH, multiple bonds or cyclic reconnections cannot vanish.
-    covered.extend(oxygens);
-    if covered.len()!=graph.atoms.len() || graph.bonds.iter().any(|bond| {
-        bond.kind!=BondKind::Single && !(bond.kind==BondKind::Double
-            && esters.iter().any(|(center,_,_)|bond.atoms.iter().any(|id|id==&graph.atoms[*center].id)
-                && bond.atoms.iter().any(|id|graph.atoms[ids[id.as_str()]].atomic_number==8)))
-    }) {return Ok(None);}
-    Ok(Some((acid.len(), alcohols)))
-}
-
-fn generated_diester_result(name: &str) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind: NameKind::Preferred,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: "en.iupac2013.p65.6.3.3.2.fully-esterified".into(),
-            source_section: "P-65.6.3.3.2/P-13.6.2/P-14.5".into(),
-            summary: "identified one linear dibasic acid component, cited its two monovalent organyl components alphanumerically, and used di for identical components".into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -524,23 +229,17 @@ mod tests {
 
     #[test]
     fn independent_diester_components_cannot_overlap_or_drop_other_atoms() {
-        for smiles in [
-            "O=C1OC(=O)C(O)C1", // shared anhydride oxygen and acid path
-            "O=C1OCCOC1=O", // one connected divalent alcohol, not two arms
-            "COC(=O)C(O)CC(=O)OC", // an OH cannot be discarded
-            "COC(=O)C=CC(=O)OC", // a multiple bond cannot become saturated
-            "COC(=O)[13CH2]CC(=O)OC", // isotope information is structural
-        ] {
-            let graph=crate::smiles::parse_smiles(smiles).unwrap();
-            assert!(analyze_linear_diester(&graph).unwrap().is_none(),"{smiles}");
+        // P-65.6.3.3.2.1: migrated OH/unsaturation now compose; shared
+        // alcohols, anhydrides and unrepresented isotopes still cannot vanish.
+        for s in ["O=C1OC(=O)C(O)C1", "O=C1OCCOC1=O", "COC(=O)[13CH2]CC(=O)OC"] {
+            assert!(super::super::ester_owner::plan_carboxylic_polyester(&crate::smiles::parse_smiles(s).unwrap()).unwrap().is_none());
         }
-        for (smiles,acid,mut alcohols) in [
-            ("COC(=O)CCC(=O)OC",4,[1,1]),
-            ("CCOC(=O)CC(=O)OC",3,[1,2]),
-        ] {
-            let graph=crate::smiles::parse_smiles(smiles).unwrap();
-            let (actual,mut arms)=analyze_linear_diester(&graph).unwrap().unwrap();
-            arms.sort_unstable();alcohols.sort_unstable();assert_eq!((actual,arms),(acid,alcohols));
+        for (s,n) in [("COC(=O)CCC(=O)OC","dimethyl butanedioate"),
+            ("CCOC(=O)CC(=O)OC","ethyl methyl propanedioate"),
+            ("COC(=O)C(O)CC(=O)OC","dimethyl 2-hydroxybutanedioate"),
+            ("COC(=O)C=CC(=O)OC","dimethyl but-2-enedioate")] {
+            let graph=crate::smiles::parse_smiles(s).unwrap();
+            assert_eq!(super::super::ester_owner::plan_carboxylic_polyester(&graph).unwrap().unwrap().render(NameKind::Preferred).unwrap().name,n);
         }
     }
 

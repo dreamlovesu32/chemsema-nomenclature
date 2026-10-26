@@ -2667,6 +2667,11 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::ester_owner::plan_cyclic(graph)? {
             return finish_verified_name_result(plan.render(options.kind)?);
         }
+        // P-65.6.3.3.2.1: independent ester arms retain their original
+        // atoms and share actual acid-parent selection before legacy rows.
+        if let Some(plan)=crate::english::ester_owner::plan_carboxylic_polyester(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
         // P-65.1.7/P-71.3.1: real acyl radicals and typed attachments
         // share a mapped parent, preceding legacy source-answer lookup.
         if let Some(plan)=crate::english::acyl_role::plan_acyl_role(graph,true)? {

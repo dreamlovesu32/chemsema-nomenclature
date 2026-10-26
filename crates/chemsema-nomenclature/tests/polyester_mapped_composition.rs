@@ -1,0 +1,107 @@
+//! P-65.6.3.3.2.1: independently supplied complete ester graphs.
+use chemsema_nomenclature::*;
+use english::general::NameDesignation;
+fn opts()->NamingOptions {NamingOptions {language:NamingLanguage::English,kind:NameKind::Preferred}}
+fn input(name:&str)->NameInput {NameInput {name:name.into(),language:NamingLanguage::English,kind:Some(NameKind::Preferred)}}
+fn pair(smiles:&str,name:&str,count:usize,locants:bool) {
+    let graph=smiles::parse_smiles(smiles).unwrap();
+    let plan=english::ester_owner::plan_carboxylic_polyester(&graph).unwrap_or_else(|e|panic!("{name}: {e:?}")).unwrap_or_else(||panic!("missing plan {name}"));
+    assert_eq!(plan.graph(),&graph);assert_eq!(plan.sites().len(),count);assert_eq!(plan.locants_required(),locants,"{name}");
+    assert_eq!(plan.render(NameKind::Preferred).unwrap().name,name);
+    assert_eq!(structure_to_name(&graph,&opts()).unwrap().name,name);
+    let analysis=analyze_name(&input(name),&Default::default()).unwrap_or_else(|e|panic!("{name}: {e:?}"));
+    assert!(chemistry::same_benzene_core_representation(&analysis.parsed.graph,&graph).unwrap(),"{name}");
+    assert_eq!(analysis.supplied.designation,Some(NameDesignation::Preferred),"{name}");
+    assert!(analysis.input_requirement.is_ok(),"{name}: {:?}",analysis.supplied);
+    assert!(chemistry::same_benzene_core_representation(&name_to_structure(&input(name)).unwrap().graph,&graph).unwrap());
+}
+#[test]
+fn one_acid_all_real_organyl_sites_and_printed_examples() {
+    for (s,n,c,l) in [
+        ("COC(=O)CCC(=O)OC","dimethyl butanedioate",2,false),
+        ("CCOC(=O)CC(=O)OC","ethyl methyl propanedioate",2,false),
+        ("CCOC(=O)CCC(=O)OC","ethyl methyl butanedioate",2,false),
+        ("CC(C(=O)OC)CC(C(=O)OC)C(=O)OC","trimethyl butane-1,1,3-tricarboxylate",3,false),
+        ("CC(C(=O)OC)CC(C(=O)OCC)C(=O)OCC","1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate",3,true),
+        ("CCOC(=O)CC(Cl)C(=O)OC","4-ethyl 1-methyl 2-chlorobutanedioate",2,true),
+    ] {pair(s,n,c,l);}
+}
+#[test]
+fn existing_carbon_ring_and_complete_rooted_child_consumers_compose() {
+    for (s,n,c,l) in [
+        ("COC(=O)C1CCC(C(=O)OC)CC1","dimethyl cyclohexane-1,4-dicarboxylate",2,false),
+        ("COC(=O)c1ccc(C(=O)OCC)cc1","ethyl methyl benzene-1,4-dicarboxylate",2,false),
+        ("COC(=O)CCC(=O)Oc1ccccc1","methyl phenyl butanedioate",2,false),
+        ("COC(=O)CCC(=O)OC1CC1","cyclopropyl methyl butanedioate",2,false),
+        ("ClCCOC(=O)CCC(=O)OCCCl","bis(2-chloroethyl) butanedioate",2,false),
+        ("CC(C)OC(=O)CCC(=O)OC(C)C","di(propan-2-yl) butanedioate",2,false),
+        ("CCOC(=O)C=CC(=O)OC","ethyl methyl but-2-enedioate",2,false),
+    ] {pair(s,n,c,l);}
+}
+#[test]
+fn structural_ambiguity_is_distinct_from_raw_source_qualification() {
+    for n in ["ethyl methyl 2-chlorobutanedioate","diethyl methyl butane-1,1,3-tricarboxylate"] {
+        assert!(matches!(analyze_name(&input(n),&Default::default()),Err(NamingFailure::Ambiguous {..})),"{n}");
+    }
+    for (s,n) in [
+        ("CCOC(=O)CC(Cl)C(=O)OC","04-ethyl 1-methyl 2-chlorobutanedioate"),
+        ("CCOC(=O)CCC(=O)OC","1-ethyl 4-methyl butanedioate"),
+        ("CCOC(=O)CCC(=O)OC","methyl ethyl butanedioate"),
+        ("COC(=O)CCC(=O)OC","methyl methyl butanedioate"),
+    ] {
+        let a=analyze_name(&input(n),&Default::default()).unwrap_or_else(|e|panic!("{n}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles(s).unwrap()).unwrap(),"{n}");
+        assert_eq!(a.supplied.designation,None,"{n}");assert!(a.input_requirement.is_err());
+    }
+}
+#[test]
+fn source_parent_and_organyl_general_status_remain_separate_from_pin() {
+    for (s,n) in [
+        ("COC(=O)CCC(=O)OC","dimethyl succinate"),
+        ("CCOC(=O)CC(=O)OC","ethyl methyl malonate"),
+        ("CC(C)OC(=O)CCC(=O)OC(C)C","diisopropyl butanedioate"),
+    ] {
+        let a=analyze_name(&input(n),&Default::default()).unwrap_or_else(|e|panic!("{n}: {e:?}"));
+        assert!(a.parsed.graph.is_isomorphic_to(&smiles::parse_smiles(s).unwrap()).unwrap(),"{n}");
+        assert!(a.supplied.designation.is_some_and(|d|!matches!(d,NameDesignation::Preferred|NameDesignation::RetainedPreferred)),"{n}: {:?}",a.supplied);
+        assert!(a.input_requirement.is_err());
+        assert!(name_to_structure(&NameInput {kind:Some(NameKind::Systematic),..input(n)}).is_ok());
+    }
+}
+#[test]
+fn all_ester_atoms_survive_arbitrary_storage_ids_and_public_v2() {
+    let g=smiles::parse_smiles("CC(C(=O)OC)CC(C(=O)OCC)C(=O)OCC").unwrap();
+    let name="1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate";let mut seed=2183u64;
+    for _ in 0..12 {
+        let mut p=g.clone();for i in (1..p.atoms.len()).rev() {seed=seed.wrapping_mul(6364136223846793005).wrapping_add(1);p.atoms.swap(i,seed as usize%(i+1));}
+        let ids=p.atoms.iter().enumerate().map(|(i,a)|(a.id.clone(),format!("ester-child-{}",i*17))).collect::<std::collections::BTreeMap<_,_>>();
+        for a in &mut p.atoms {a.id=ids[&a.id].clone();}for b in &mut p.bonds {b.atoms=b.atoms.clone().map(|a|ids[&a].clone());b.atoms.swap(0,1);}p.bonds.reverse();
+        for c in &mut p.components {c.atoms=c.atoms.iter().rev().map(|a|ids[a].clone()).collect();}
+        p.assumptions.push(graph::GraphAssumptionV1 {code:"source-name".into(),detail:Some("methane".into())});
+        assert_eq!(structure_to_name(&p,&opts()).unwrap().name,name);
+    }
+    let v2=ChemicalGraphV2::from_v1(&g);
+    assert_eq!(EnglishIupac2013GraphV2Engine.name_graph_v2(&v2,&opts()).unwrap().name,name);
+    assert!(name_to_structure_v2(&input(name)).unwrap().graph.is_isomorphic_to(&v2).unwrap());
+    pair(&format!("COC(=O){}C(=O)OC","C".repeat(19)),"dimethyl henicosanedioate",2,false);
+}
+#[test]
+fn senior_acid_and_shared_alcohol_are_not_erased_into_independent_organyls() {
+    for s in ["O=C(O)CCC(=O)OCCOC(=O)CC", "O=C1OCCOC(=O)CC1", "CC(=O)OCCOC(C)=O", "COC(=O)CCC(=O)OC(=O)CC"] {
+        let g=smiles::parse_smiles(s).unwrap();assert!(english::ester_owner::plan_carboxylic_polyester(&g).unwrap().is_none(),"{s}");
+    }
+}
+#[test]
+fn complete_written_locant_lists_are_qualified_separately_from_unique_allocation() {
+    for n in ["3,1-diethyl 2-methyl propane-1,2,3-tricarboxylate","4-ethyl methyl 2-chlorobutanedioate"] {
+        let a=analyze_name(&input(n),&Default::default()).unwrap();
+        assert_eq!(a.supplied.designation,None,"{n}");assert!(a.input_requirement.is_err());
+    }
+}
+#[test]
+fn temporary_construction_bond_ids_do_not_restrict_valid_input_ids() {
+    let mut g=smiles::parse_smiles("COC(=O)CCC(=O)OC").unwrap();
+    for (i,b) in g.bonds.iter_mut().enumerate() {b.id=format!("ester-bond-{}",i+7);}
+    g.validate().unwrap();
+    assert_eq!(structure_to_name(&g,&opts()).unwrap().name,"dimethyl butanedioate");
+}

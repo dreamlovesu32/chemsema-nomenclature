@@ -2846,7 +2846,7 @@ fn acyl_prefix_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option
     Ok(None)
 }
 
-fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option<(&str,usize,MononuclearSubstituentAst,String,bool,bool)>,NamingFailure> {
+pub(super) fn carbon_branch_token(word:&str,later_simple:bool,unlocanted:bool)->Result<Option<(&str,usize,MononuclearSubstituentAst,String,bool,bool)>,NamingFailure> {
     if word.len()>4096 {return Err(NamingFailure::ResourceLimit {resource:"carbon branch source bytes".into(),limit:4096,actual:word.len(),rule_area:"P-12/P-46 parser budget".into()});}
     let nesting=word.chars().filter(|c|matches!(c,'('|'['|'{')).count();
     if nesting>16 {return Err(NamingFailure::ResourceLimit {resource:"carbon branch source enclosing units".into(),limit:16,actual:nesting,rule_area:"P-12/P-46 parser budget".into()});}
