@@ -2,6 +2,7 @@ pub mod advanced;
 pub mod acyl_nitrogen;
 pub mod acyl_role;
 pub mod functional_acyl;
+pub mod ester_owner;
 pub mod acyl_class_plan;
 mod alkane;
 pub mod amine_plan;

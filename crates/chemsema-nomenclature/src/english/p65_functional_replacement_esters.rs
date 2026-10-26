@@ -68,7 +68,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "COC(=O)C(=S)Oc1ccc(OC(=O)C(=S)OC)cc1",
     ),
     exception("3-ethyl 1-S-methyl 1-thiodicarbonate", "CSC(=O)OC(=O)OCC"),
-    exception("O,S-dimethyl carbonodithioate", "CSC(=S)OC"),
     exception("propan-2-yl thiocyanate", "CC(C)SC#N"),
     exception_prefix(
         "{[(methylsulfanyl)(sulfanylidene)acetyl]oxy}ethane(dithioic acid)",
@@ -149,6 +148,9 @@ pub(crate) fn name_p65_6_3_3_7_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-65.2.1.2/P-65.6.3.3.7.2.1: actual three-chalcogen carbonic
+    // owner, not membership in a whole-name source table.
+    if let Some(plan)=super::ester_owner::plan_carbonic(graph)? {return plan.render(kind);}
     // P-65.6.3.3.7.1: migrated real sites use the common mapped plan.
     // No enumeration of complete linear candidate graphs remains here.
     if let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure)
@@ -177,6 +179,13 @@ pub(crate) fn parse_p65_6_3_3_7(
     name: &str,
     kind: NameKind,
 ) -> Result<P656337ParseResult, NamingFailure> {
+    if let Some(source)=super::ester_owner::analyze_source(name)?
+        && source.family==super::ester_owner::EsterOwnerFamily::Carbonic {
+        if !source.designation.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("ester owner source does not satisfy the requested qualification"));}
+        let selected=source.selected?;
+        return Ok(P656337ParseResult {graph:source.graph,canonical_name:selected.name,decisions:selected.decisions,
+            kind:if source.designation==Some(super::general::NameDesignation::GeneralSystematic) {NameKind::Systematic}else{NameKind::Preferred}});
+    }
     if p65_6_3_3_7_rejected_name(name) {
         return Err(NamingFailure::InvalidInput {
             message: format!(

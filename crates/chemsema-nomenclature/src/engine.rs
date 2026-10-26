@@ -2651,6 +2651,16 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
             .validate()
             .map_err(|message| NamingFailure::InvalidInput { message })?;
         validate_public_graph_semantics(graph)?;
+        // P-65.2.1/P-65.6.3.3.7.2.1/.5.1: these closed, fully mapped
+        // owner domains exclude senior/other ester classes and do not compete
+        // with acyl attachments or ionic species. Consume their construction
+        // proof before unrelated legacy graph inventories.
+        if let Some(plan)=crate::english::ester_owner::plan_carbonic(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
+        if let Some(plan)=crate::english::ester_owner::plan_cyclic(graph)? {
+            return finish_verified_name_result(plan.render(options.kind)?);
+        }
         // P-65.1.7/P-71.3.1: real acyl radicals and typed attachments
         // share a mapped parent, preceding legacy source-answer lookup.
         if let Some(plan)=crate::english::acyl_role::plan_acyl_role(graph,true)? {
@@ -3296,6 +3306,9 @@ impl EnglishIupac2013Engine {
         // P-76: a locant-free delocalized word must not silently become
         // one localized fixed-site GraphV1 via a legacy answer fixture.
         crate::english::carbon_radical::reject_unrepresented_delocalization(&input.name)?;
+        // P-65/P-12.4: interpreted owner graphs and their source proof
+        // share one consumer for analysis and strict input requirements.
+        if let Some(parsed)=crate::english::ester_owner::parse_public(input,evidence)? {return Ok(parsed);}
         // P-65.5/P-12.4: independent acyl/class AST precedes optional
         // preferred selection and cannot be replaced by a stored answer.
         if let Some(parsed)=crate::english::acyl_class_plan::parse_public(input,context,evidence)? {return Ok(parsed);}

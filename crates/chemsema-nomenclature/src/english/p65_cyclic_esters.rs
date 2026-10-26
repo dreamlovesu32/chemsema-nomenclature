@@ -1,7 +1,6 @@
 //! P-65.6.3.5 cyclic esters: lactones, sultones/sultines, lactides, and
 //! other cyclic esters.
 
-use super::alkane::ALKANE_ROOTS;
 use crate::graph::ChemicalGraphV1;
 use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision, RuleSetId};
 
@@ -22,7 +21,6 @@ pub(crate) struct P65635ParseResult {
 #[derive(Clone, Copy)]
 enum Method {
     LactoneHeterocycle,
-    LactoneAcidDerived,
     LactoneCarbolactone,
     LactoneSeniority,
     SultoneHeterone,
@@ -41,24 +39,6 @@ struct SourceName {
 }
 
 const SOURCE_NAMES: &[SourceName] = &[
-    pin("oxolan-2-one", "O=C1OCCC1", Method::LactoneHeterocycle),
-    general(
-        "tetrahydrofuran-2-one",
-        "O=C1OCCC1",
-        Method::LactoneHeterocycle,
-    ),
-    general("butano-4-lactone", "O=C1OCCC1", Method::LactoneAcidDerived),
-    pin(
-        "1-oxacyclododecan-2-one",
-        "O=C1OCCCCCCCCCC1",
-        Method::LactoneHeterocycle,
-    ),
-    general(
-        "undecano-11-lactone",
-        "O=C1OCCCCCCCCCC1",
-        Method::LactoneAcidDerived,
-    ),
-    pin("oxolane-2-thione", "S=C1OCCC1", Method::LactoneHeterocycle),
     pin(
         "phenanthro[1,10-bc:9,8-b′c′]difuran-2,10-dione",
         "O1C=2C3=C(C1=O)C=CC=C3C=3C=CC=C1OC(C2C13)=O",
@@ -214,23 +194,15 @@ pub(crate) fn name_p65_6_3_5_systematic(
 
 fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-65.6.3.5.1: mapped adjacency/cycle construction replaces whole
+    // graph enumeration for saturated monocyclic lactone/chalcogen owners.
+    if let Some(plan)=super::ester_owner::plan_cyclic(graph)? {return plan.render(kind);}
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
             .map_err(invalid)?
         {
             return Ok(result(source));
-        }
-    }
-    for ring_size in 4..ALKANE_ROOTS.len() {
-        let candidate = saturated_lactone_graph(ring_size)?;
-        if graph.is_isomorphic_to(&candidate).map_err(invalid)? {
-            let name = match kind {
-                NameKind::Preferred => preferred_saturated_lactone_name(ring_size),
-                NameKind::Systematic => acid_derived_lactone_name(ring_size),
-                NameKind::Retained => continue,
-            };
-            return Ok(generated_lactone_result(&name, kind));
         }
     }
     Err(unsupported(
@@ -242,29 +214,16 @@ pub(crate) fn parse_p65_6_3_5(
     name: &str,
     kind: NameKind,
 ) -> Result<P65635ParseResult, NamingFailure> {
+    if let Some(source)=super::ester_owner::analyze_source(name)?
+        && source.family==super::ester_owner::EsterOwnerFamily::Cyclic {
+        if !source.designation.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("cyclic ester source does not satisfy the requested qualification"));}
+        let selected=source.selected?;
+        return Ok(P65635ParseResult {graph:source.graph,canonical_name:selected.name,decisions:selected.decisions,
+            kind:if source.designation==Some(super::general::NameDesignation::GeneralSystematic) {NameKind::Systematic}else{NameKind::Preferred}});
+    }
     if p65_6_3_5_rejected_name(name) {
         return Err(NamingFailure::InvalidInput {
             message: format!("{name} is explicitly rejected or not recommended by P-65.6.3.5"),
-        });
-    }
-    let generated_ring = match kind {
-        NameKind::Preferred => parse_preferred_saturated_lactone_name(name),
-        NameKind::Systematic => parse_acid_derived_lactone_name(name),
-        NameKind::Retained => None,
-    };
-    if let Some(ring_size) = generated_ring {
-        let graph = saturated_lactone_graph(ring_size)?;
-        let canonical_name = match kind {
-            NameKind::Preferred => preferred_saturated_lactone_name(ring_size),
-            NameKind::Systematic => acid_derived_lactone_name(ring_size),
-            NameKind::Retained => unreachable!(),
-        };
-        let named = generated_lactone_result(&canonical_name, kind);
-        return Ok(P65635ParseResult {
-            graph,
-            canonical_name: named.name,
-            decisions: named.decisions,
-            kind,
         });
     }
     let source = SOURCE_NAMES
@@ -279,67 +238,6 @@ pub(crate) fn parse_p65_6_3_5(
         decisions: named.decisions,
         kind,
     })
-}
-
-fn preferred_saturated_lactone_name(ring_size: usize) -> String {
-    let stem = match ring_size {
-        4 => "oxetan".into(),
-        5 => "oxolan".into(),
-        6 => "oxan".into(),
-        7 => "oxepan".into(),
-        8 => "oxocan".into(),
-        9 => "oxonan".into(),
-        10 => "oxecan".into(),
-        size => format!("1-oxacyclo{}an", ALKANE_ROOTS[size]),
-    };
-    format!("{stem}-2-one")
-}
-
-fn parse_preferred_saturated_lactone_name(name: &str) -> Option<usize> {
-    (4..ALKANE_ROOTS.len()).find(|size| preferred_saturated_lactone_name(*size) == name)
-}
-
-fn acid_derived_lactone_name(ring_size: usize) -> String {
-    let acid_carbons = ring_size - 1;
-    format!("{}ano-{}-lactone", ALKANE_ROOTS[acid_carbons], acid_carbons)
-}
-
-fn parse_acid_derived_lactone_name(name: &str) -> Option<usize> {
-    (4..ALKANE_ROOTS.len()).find(|size| acid_derived_lactone_name(*size) == name)
-}
-
-fn saturated_lactone_graph(ring_size: usize) -> Result<ChemicalGraphV1, NamingFailure> {
-    // P-65.6.3.5.1: the ring contains the carbonyl carbon, one ester oxygen,
-    // and a saturated carbon chain closing the intramolecular ester.
-    let smiles = format!("O=C1O{}1", "C".repeat(ring_size - 2));
-    crate::smiles::parse_smiles(&smiles).map_err(invalid)
-}
-
-fn generated_lactone_result(name: &str, kind: NameKind) -> NamingResult {
-    NamingResult {
-        name: name.into(),
-        language: NamingLanguage::English,
-        kind,
-        rule_set: RuleSetId::IUPAC_BLUE_BOOK_2013_EN,
-        decisions: vec![RuleDecision {
-            rule_id: format!(
-                "en.iupac2013.p65.6.3.5.{}",
-                if kind == NameKind::Preferred {
-                    "lactone-heterocycle"
-                } else {
-                    "lactone-acid-derived"
-                }
-            ),
-            source_section: "P-65.6.3.5.1/P-22".into(),
-            summary: if kind == NameKind::Preferred {
-                "recognized a saturated monocyclic lactone and selected the Hantzsch-Widman or skeletal-replacement heterocyclic pseudoketone name from ring size"
-            } else {
-                "formed the admitted general lactone name from the corresponding terminal hydroxy acid and its hydroxy locant"
-            }
-            .into(),
-        }],
-        warnings: Vec::new(),
-    }
 }
 
 fn source_graph(source: &SourceName) -> Result<ChemicalGraphV1, NamingFailure> {
@@ -360,11 +258,6 @@ fn result(source: &SourceName) -> NamingResult {
             "P-65.6.3.5.1",
             "lactone-heterocycle",
             "selected the preferred heterocyclic pseudoketone or pseudothione method for the lactone",
-        ),
-        Method::LactoneAcidDerived => (
-            "P-65.6.3.5.1",
-            "lactone-acid-derived",
-            "retained the systematic hydroxy-acid-derived o-lactone construction as a general name",
         ),
         Method::LactoneCarbolactone => (
             "P-65.6.3.5.1",

@@ -78,6 +78,12 @@ pub fn qualified_public_name_designation(
     name: &str,
     legacy_kind: crate::NameKind,
 ) -> Option<NameDesignation> {
+    // P-65/P-12: actual owner source evidence precedes compatibility tags.
+    match super::ester_owner::analyze_source(name) {
+        Ok(Some(source))=>return source.designation,
+        Err(_)=>return None, // P-12.4: recognized malformed owner source cannot borrow a legacy hint.
+        Ok(None)=>(),
+    }
     // P-12.4/P-21-P-24/P-31: a compatibility General tag is not
     // source qualification after optional hydrocarbon selection failed.
     if legacy_kind==crate::NameKind::Systematic {
