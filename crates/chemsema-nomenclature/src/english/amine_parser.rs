@@ -7,6 +7,9 @@ use crate::{NamingFailure, graph::FreeValenceOrderV1};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AmineNSubstituentAst {
+    /// P-65.1.3.4/P-68.3.1.1.1: actual N-OH and N-O-R attachments.
+    Hydroxy,
+    Oxy {unit:Box<MononuclearSubstituentAst>},
     /// P-66.1.1.3: source attachment to one actual indexed amide N.
     Located {site:usize, primes:usize, child:Box<AmineNSubstituentAst>},
     Alkyl {
@@ -44,6 +47,18 @@ struct ResidueWord {
     syntax_qualified: bool,
 }
 fn residue_word(word: &str) -> Result<Option<ResidueWord>, NamingFailure> {
+    // P-68.3.1.1.1.1/.3: preserve the actual oxygen carrier instead
+    // of projecting an O-bound carbon residue onto the nitrogen itself.
+    if word=="hydroxy" {return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Hydroxy,general_form:false,syntax_qualified:true}));}
+    let (open,close)=super::plan::derived_residue_marks(word);
+    let framed=format!("{open}{word}{close}");
+    for source in [word,framed.as_str()] {
+        if let Some(p)=super::plan::chalcogen_residue::parse_token(source,false)? {
+            if p.tail.is_empty()&&p.count==1&&p.atomic_number==8 {
+                return Ok(Some(ResidueWord {node:AmineNSubstituentAst::Oxy {unit:Box::new(p.unit)},general_form:p.general,syntax_qualified:p.qualified}));
+            }
+        }
+    }
     let Some(parsed) = super::organic_parser::parse_carbon_residue_word(word)? else {
         return Ok(None);
     };
@@ -85,7 +100,7 @@ fn simple_head(text: &str) -> Option<&str> {
             best = Some(size);
         }
     };
-    for word in ["tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
+    for word in ["hydroxy","methoxy","ethoxy","propoxy","butoxy","phenoxy","tert-butoxy","tert-butyl", "phenyl", "isopropyl", "methanyl", "ethenyl", "ethynyl", "allyl", "vinyl", "isopropenyl", "benzyl"] {
         if text.starts_with(word) {
             consider(word.len());
         }
@@ -140,6 +155,10 @@ fn qualified_group_word(
 ) -> bool {
     let compound =
         !matches!(word,"tert-butyl"|"benzyl") && match node {
+            AmineNSubstituentAst::Oxy {unit}=>match unit.as_ref() {
+                MononuclearSubstituentAst::Hydrocarbyl {prefixes,attachment_locant,parent_multiple_bonds,..}=>!prefixes.is_empty()||*attachment_locant!=1||!parent_multiple_bonds.is_empty(),
+                MononuclearSubstituentAst::CarbonRing {prefixes,..}=>!prefixes.is_empty(),_=>false,
+            },
             AmineNSubstituentAst::Hydrocarbyl {prefixes,..}|AmineNSubstituentAst::CarbonRing {prefixes,..}=>!prefixes.is_empty(),
             _=>false,
         };
@@ -177,14 +196,15 @@ pub(crate) fn indexed_n_word(site:usize,primes:usize)->String {
     format!("N{}{digits}","′".repeat(primes))
 }
 // P-29.2/P-62.2.3: the very same R AST can be attached to N or C.
-pub(super) fn carbon_node(node:&AmineNSubstituentAst)->super::organic_parser::MononuclearSubstituentAst {
-    match node {
-        AmineNSubstituentAst::Located {child,..}=>carbon_node(child),
+pub(super) fn carbon_node(node:&AmineNSubstituentAst)->Option<super::organic_parser::MononuclearSubstituentAst> {
+    Some(match node {
+        AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return None,
+        AmineNSubstituentAst::Located {child,..}=>return carbon_node(child),
         AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
         AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
         AmineNSubstituentAst::Alkyl {carbons}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:1,parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
         AmineNSubstituentAst::Hydrocarbyl {carbons,attachment_locant,parent_multiple_bonds,prefixes}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},
-    }
+    })
 }
 // P-14.5.1/.2/.4: return the supplied complete group words, before outer
 // multiplication, alongside their typed chemical nodes. The caller keeps the
@@ -255,7 +275,13 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             else if let Some((site,primes,_))=indexed_n_locant(locant) {nodes.push(AmineNSubstituentAst::Located {site,primes,child:Box::new(node.clone())});}
         }
         for locant in &typed {if let super::fundamentals::Locant::Arabic(site)=locant {
-            carbon_prefixes.push(OrganicPrefixAst::CarbonChild {locant:*site,unit:Box::new(carbon_node(&node)),citation_word:word.into()});
+            // P-14.3.5/P-68: mixed C/N locants retain the same actual
+            // substituent, including its oxygen carrier on a carbon site.
+            carbon_prefixes.push(match &node {
+                AmineNSubstituentAst::Hydroxy=>OrganicPrefixAst::Hydroxy {locant:*site},
+                AmineNSubstituentAst::Oxy {unit}=>OrganicPrefixAst::ChalcogenEther {locant:*site,atomic_number:8,unit:unit.clone(),citation_word:word.into()},
+                _=>OrganicPrefixAst::CarbonChild {locant:*site,unit:Box::new(carbon_node(&node).ok_or_else(||unsupported("N unit cannot project to carbon"))?),citation_word:word.into()},
+            });
         }}
         // P-16.2.4.1(a/b)/P-16.6.2: a following locant needs a
         // separator. An unlocanted prefix (including exhaustive substitution)
@@ -405,7 +431,7 @@ pub(crate) fn general_amine_ast(
         .unwrap_or(0);
     let parent = groups.remove(index);
     let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
-        AmineNSubstituentAst::Located {..}=>return Ok(None),
+        AmineNSubstituentAst::Located {..}|AmineNSubstituentAst::Hydroxy|AmineNSubstituentAst::Oxy {..}=>return Ok(None),
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
         // the General source method does not assert a preferred parent choice.

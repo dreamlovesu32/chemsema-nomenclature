@@ -52,6 +52,12 @@ impl MappedAminePlan {
         result
             .decisions
             .extend(selection_decisions(&self.selection_steps));
+        // P-68.3.1.1.1.1/.3: the same oxygen operation applies to
+        // amine parents; O-bound carbon never competes as an N-C parent.
+        if self.n_substituents.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            let oxy=self.n_substituents.iter().any(|c|matches!(c.structure,SubstituentStructure::ChalcogenEther {atomic_number:8,..}));
+            result.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"retained actual N-O substitution while comparing only directly N-carbon-linked parent candidates".into()});
+        }
         Ok(result)
     }
     pub(crate) fn into_parts(
@@ -102,6 +108,32 @@ pub(crate) fn plan_amine_site(
     let [nitrogen] = sites.as_slice() else {
         return Ok(None);
     };
+    // P-68.3.1.1.1.1/.3/P-41: oxygen substitution decorates the
+    // senior amine; it must neither become a carbon-parent candidate nor
+    // erase an original senior function hidden within its complete child.
+    if charge==0&&graph.bonds.iter().filter(|b|b.atoms.contains(&nitrogen.id)).any(|b|b.atoms.iter().any(|id|graph.atoms.iter().any(|a|&a.id==id&&a.atomic_number==8))) {
+        let facts=crate::chemistry::functional_occurrences(graph).map_err(|message|NamingFailure::InvalidInput {message})?;
+        let rank=super::preferred::p41_seniority_class_rank("amines").expect("amine class registered");
+        if super::plan::principal_functional_class(graph,&facts).is_some_and(|c|super::preferred::p41_seniority_class_rank(c).is_some_and(|r|r<rank))||!super::acyl_class_plan::acyl_class_occurrences(graph)?.is_empty() {return Ok(None);}
+        let all=graph.atoms.iter().map(|a|a.id.clone()).collect();
+        let mut removed=std::collections::BTreeSet::new();let mut children=Vec::new();
+        for b in graph.bonds.iter().filter(|b|b.atoms.contains(&nitrogen.id)) {
+            let root=b.atoms.iter().find(|a|*a!=&nitrogen.id).unwrap();
+            if !graph.atoms.iter().any(|a|&a.id==root&&a.atomic_number==8) {continue;}
+            let ids=super::rooted_residue::component(graph,root,&nitrogen.id,&all);
+            if ids.contains(&nitrogen.id)||!removed.is_disjoint(&ids) {return Ok(None);}
+            let Some(child)=oxygen_n_child(graph,&nitrogen.id,root,&ids)? else{return Ok(None);};
+            removed.extend(ids);children.push(child);
+        }
+        let mut reference=graph.clone();reference.atoms.retain(|a|!removed.contains(&a.id));reference.bonds.retain(|b|b.atoms.iter().all(|a|!removed.contains(a)));
+        reference.components[0].atoms.retain(|a|!removed.contains(a));
+        reference.atoms.iter_mut().find(|a|a.id==nitrogen.id).unwrap().implicit_hydrogens+=children.len() as u8;
+        // P-44/P-45: these identical N-located oxygen units are common
+        // to all remaining carbon candidates. Their removal changes no win;
+        // restore the complete original units before final word realization.
+        let Some(mut plan)=plan_amine_site(&reference,charge)? else{return Ok(None);};
+        plan.graph=graph.clone();plan.n_substituents.extend(children);plan.render()?;return Ok(Some(plan));
+    }
     let mut reference = graph.clone();
     let valence = if charge == 0 { 3 } else { 4 };
     // P-62.2.2/P-62.6.1: neutral N has three total bonds/H and N(+1)
@@ -448,6 +480,11 @@ pub(crate) fn subordinate_amino_children(
                 }
             }
         }
+        // P-65.1.3.4/P-68.3.1.1.1: classify the actual oxygen
+        // carrier before trying an N-carbon projection.
+        if let Some(child)=oxygen_n_child(g,nitrogen,&start,&atoms)? {
+            children.push(child);continue;
+        }
         // P-29/P-62.2.3: classify an actual rooted child before any
         // closed-molecule principal group could displace its attachment.
         if let Some(child) = super::rooted_residue::carbon_child(g, nitrogen, &start, &atoms, 0)? {
@@ -541,7 +578,7 @@ pub(crate) fn append_n_children(
     charge: i16,
 ) -> Result<(), NamingFailure> {
     use super::ionic_plan::AmineNSubstituentAst as Child;
-    use crate::graph::BondV1;
+    use crate::graph::{AtomV1,BondV1};
     let available = if charge == 0 {
         2
     } else if charge == 1 {
@@ -566,10 +603,23 @@ pub(crate) fn append_n_children(
     atom.formal_charge = charge;
     atom.implicit_hydrogens = (available - children.len()) as u8;
     for (branch, child) in children.iter().enumerate() {
+        // P-65.1.3.4/P-68.3.1.1.1: the typed source supplies a
+        // genuine N-O bond. Oxygen is never silently contracted away.
+        if matches!(child,Child::Hydroxy) {
+            let id=format!("amine-{nitrogen}-N-oxygen-{branch}");
+            graph.atoms.push(AtomV1 {id:id.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:1});
+            // P-12.4: the direct assembler may still be constructing
+            // its one component; it installs final membership afterwards.
+            if let Some(component)=graph.components.first_mut() {component.atoms.push(id.clone());}
+            graph.bonds.push(BondV1 {id:format!("amine-{nitrogen}-N-link-{branch}"),atoms:[nitrogen.into(),id],kind:BondKind::Single,dative_direction:None});
+            continue;
+        }
         // P-29.2/P-62.2.2/.3/P-66.1.1.3.1.1: one real carbon AST
         // constructor preserves ring closures and every subordinate branch.
         use super::organic_parser::MononuclearSubstituentAst as Carbon;
         let unit = match child {
+            Child::Oxy {unit}=>unit.as_ref().clone(),
+            Child::Hydroxy=>unreachable!("hydroxy constructed above"),
             Child::Located {..}=>return Err(NamingFailure::InvalidInput {message:"indexed N child must first be bound to its actual amide nitrogen".into()}),
             Child::Alkyl {carbons}=>Carbon::Hydrocarbyl {carbons:*carbons,attachment_locant:1,
                 parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
@@ -579,7 +629,14 @@ pub(crate) fn append_n_children(
                 carbons:*carbons,attachment_locant:*attachment_locant,parent_multiple_bonds:parent_multiple_bonds.clone(),
                 order:FreeValenceOrderV1::Single,prefixes:prefixes.clone()},
         };
-        let (mut residue,root)=super::organic_parser::carbon_child_ast_graph(&unit)?;
+        let (mut residue,mut root)=super::organic_parser::carbon_child_ast_graph(&unit)?;
+        if matches!(child,Child::Oxy {..}) {
+            let mut carrier=format!("oxygen-carrier-{}",residue.atoms.len());
+            while residue.atoms.iter().any(|a|a.id==carrier) {carrier.push('o');}
+            residue.atoms.push(AtomV1 {id:carrier.clone(),atomic_number:8,isotope:None,formal_charge:0,radical:RadicalState::None,implicit_hydrogens:0});
+            residue.components[0].atoms.push(carrier.clone());
+            residue.bonds.push(BondV1 {id:format!("{carrier}-link"),atoms:[carrier.clone(),root],kind:BondKind::Single,dative_direction:None});root=carrier;
+        }
         let rename=|id:&str|format!("amine-{nitrogen}-N-{branch}:{id}");
         for atom in &mut residue.atoms {atom.id=rename(&atom.id);}
         for bond in &mut residue.bonds {bond.id=rename(&bond.id);bond.atoms=[rename(&bond.atoms[0]),rename(&bond.atoms[1])];}
@@ -588,6 +645,27 @@ pub(crate) fn append_n_children(
         graph.bonds.push(BondV1 {id:format!("amine-{nitrogen}-N-link-{branch}"),atoms:[nitrogen.into(),rename(&root)],kind:BondKind::Single,dative_direction:None});
     }
     Ok(())
+}
+
+// P-65.1.3.4/P-68.3.1.1.1: validate a complete actual N-OH/O-R
+// cut component. Cyclic reconnection, peroxide or noncarbon second roots
+// belong to distinct owners; neither missing atoms nor charge is repaired.
+fn oxygen_n_child(g:&ChemicalGraphV1,nitrogen:&str,oxygen:&str,allowed:&std::collections::BTreeSet<String>)->Result<Option<SubstituentAttachment>,NamingFailure> {
+    let Some(o)=g.atoms.iter().find(|a|a.id==oxygen&&a.atomic_number==8) else{return Ok(None);};
+    if o.isotope.is_some()||o.formal_charge!=0||o.radical!=RadicalState::None {return Ok(None);}
+    let links=g.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==oxygen)).collect::<Vec<_>>();
+    if links.iter().any(|b|b.kind!=BondKind::Single)||!links.iter().any(|b|b.atoms.iter().any(|a|a==nitrogen)) {return Ok(None);}
+    if links.len()==1&&o.implicit_hydrogens==1&&allowed.len()==1 {
+        return Ok(Some(SubstituentAttachment {parent_atom:nitrogen.into(),attachment_atom:oxygen.into(),structure:SubstituentStructure::Hydroxy {oxygen:oxygen.into()}}));
+    }
+    if links.len()!=2||o.implicit_hydrogens!=0 {return Ok(None);}
+    let Some(root)=links.iter().flat_map(|b|b.atoms.iter()).find(|id|id.as_str()!=oxygen&&id.as_str()!=nitrogen) else{return Ok(None);};
+    // P-68.3.1.1.1.2: O-acyl ownership includes pseudoketones;
+    // do not claim that unimplemented operation as an ordinary O-organyl.
+    if g.bonds.iter().filter(|b|b.atoms.contains(root)).any(|b|b.kind==BondKind::Double&&b.atoms.iter().any(|id|g.atoms.iter().any(|a|&a.id==id&&a.atomic_number==8))) {return Ok(None);}
+    let atoms=allowed.iter().filter(|a|a.as_str()!=oxygen).cloned().collect::<std::collections::BTreeSet<_>>();
+    let Some(child)=super::rooted_residue::carbon_child(g,oxygen,root,&atoms,0)? else{return Ok(None);};
+    Ok(Some(SubstituentAttachment {parent_atom:nitrogen.into(),attachment_atom:oxygen.into(),structure:SubstituentStructure::ChalcogenEther {chalcogen:oxygen.into(),root:root.clone(),atoms:atoms.into_iter().collect(),atomic_number:8,child:Box::new(child)}}))
 }
 
 struct AmineParentCandidate<'a> {

@@ -21,32 +21,19 @@ struct Spec {
 const SPECS: &[Spec] = &[
     // P-68.3.1.1.1.1, PDF pp. 745-746: N-substituted hydroxylamines use
     // the senior amine or amide/sulfonamide parent.
-    pin("N-hydroxymethanamine", "CNO", "P-68.3.1.1.1.1"),
     general("N-methylhydroxylamine", "CNO", "P-68.3.1.1.1.1"),
-    pin("N-hydroxy-N-methylmethanamine", "CN(C)O", "P-68.3.1.1.1.1"),
     general("N,N-dimethylhydroxylamine", "CN(C)O", "P-68.3.1.1.1.1"),
     pin("N-hydroxysilanamine", "[SiH3]NO", "P-68.3.1.1.1.1"),
     general("N-silylhydroxylamine", "[SiH3]NO", "P-68.3.1.1.1.1"),
     pin("N-hydroxyboranamine", "[BH2]NO", "P-68.3.1.1.1.1"),
     general("N-boranylhydroxylamine", "[BH2]NO", "P-68.3.1.1.1.1"),
-    pin("N-hydroxyacetamide", "CC(=O)NO", "P-68.3.1.1.1.1"),
     pin(
         "N-hydroxymethanesulfonamide",
         "CS(=O)(=O)NO",
         "P-68.3.1.1.1.1",
     ),
-    pin("N-hydroxypropanamide", "CCC(=O)NO", "P-68.3.1.1.1.1"),
-    general("propanohydroxamic acid", "CCC(=O)NO", "P-68.3.1.1.1.1"),
-    general("propionohydroxamic acid", "CCC(=O)NO", "P-68.3.1.1.1.1"),
     // P-68.3.1.1.1.2-.3, PDF p. 746: O-substitution is explicit; the
     // discouraged alkoxyamine/peroxyamide reinterpretation is not used.
-    pin("O-methylhydroxylamine", "NOC", "P-68.3.1.1.1.2"),
-    pin("O-phenylhydroxylamine", "NOc1ccccc1", "P-68.3.1.1.1.2"),
-    pin(
-        "O,O′-(ethane-1,2-diyl)bis(hydroxylamine)",
-        "NOCCON",
-        "P-68.3.1.1.1.2",
-    ),
     pin(
         "aminooxy(phenyl)methanone",
         "NOC(=O)c1ccccc1",
@@ -63,9 +50,7 @@ const SPECS: &[Spec] = &[
         "P-68.3.1.1.1.2",
     ),
     pin("N-(aminooxy)methanamine", "CNON", "P-68.3.1.1.1.2"),
-    pin("N-methoxymethanamine", "CNOC", "P-68.3.1.1.1.3"),
     general("N,O-dimethylhydroxylamine", "CNOC", "P-68.3.1.1.1.3"),
-    pin("N-ethoxyaniline", "CCONc1ccccc1", "P-68.3.1.1.1.3"),
     general(
         "O-ethyl-N-phenylhydroxylamine",
         "CCONc1ccccc1",
@@ -253,6 +238,21 @@ pub fn name_p68_3_1_1_systematic(graph: &ChemicalGraphV1) -> Result<NamingResult
 
 fn name_by_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResult, NamingFailure> {
     graph.validate().map_err(invalid)?;
+    // P-68.3.1.1.1.2: shared actual carbon/port maps replace the
+    // previous normal-chain bounds and complete functional-link examples.
+    if let Some(plan)=super::functional_link::plan_hydroxylamine_links(graph)? {let mut named=plan.render()?;named.kind=kind;return Ok(named);}
+    // P-65.1.3.4/P-68.3.1.1.1: migrated N-O amides use the
+    // complete shared N-child operation, not source example recognition.
+    if let Some(plan)=super::amide_plan::plan_substituted_amide(graph)? {
+        if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            let mut named=plan.render()?;named.kind=kind;return Ok(named);
+        }
+    }
+    if let Some(plan)=super::amine_plan::plan_neutral_amine_graph(graph)? {
+        if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            let mut named=plan.render()?;named.kind=kind;return Ok(named);
+        }
+    }
     if kind == NameKind::Preferred {
         if let Some((name, section)) = normal_alkyl_hydroxylamine_name(graph)? {
             return Ok(generated_result(&name, section));
@@ -274,6 +274,18 @@ pub fn parse_p68_3_1_1(name: &str) -> Result<P68311ParseResult, NamingFailure> {
         return Err(invalid(
             "P-68.3.1.1 name has surrounding whitespace or is empty",
         ));
+    }
+    // P-12/P-65.1.3.4: construct the direct N-O amide first; a
+    // General hydroxamic source remains General rather than being discarded.
+    let direct=match super::organic_parser::parse_organic_name(name) {Ok(p)=>p,Err(NamingFailure::Unsupported {..})=>None,Err(e)=>return Err(e)};
+    if let Some(parsed)=direct {
+        if let Some(plan)=super::amide_plan::plan_substituted_amide(&parsed.graph)? {
+            if plan.nitrogen_children().iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+                if parsed.ast.unqualified_syntax {return Err(unsupported("direct N-O source has unresolved exact spelling qualification"));}
+                let named=plan.render()?;
+                return Ok(P68311ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:if parsed.ast.general_form {NameKind::Systematic}else{NameKind::Preferred}});
+            }
+        }
     }
     if REJECTED.contains(&name) {
         return Err(invalid(format!(

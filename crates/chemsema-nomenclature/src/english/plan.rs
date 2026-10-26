@@ -999,7 +999,13 @@ impl MappedNamePlan {
         if self.retained_amino_parent_preference_pending() {return Err(NamingFailure::Unresolved {
             message:"common amino-acid retained/systematic preferred comparison is unfinished; general construction remains available".into(),
             rule_area:"P-65.1.2/P-103.1.1 common amino parents".into(),causes:vec![]});}
-        self.render_with_n_substituents(&[])
+        let mut named=self.render_with_n_substituents(&[])?;
+        // P-68.3.1.1.1.5: the shared N-O occurrence is expressed as
+        // hydroxyamino/alkoxyamino beneath the actual senior suffix.
+        if self.substituents.iter().any(|s|matches!(&s.structure,SubstituentStructure::SubstitutedAmino {children,..} if children.iter().any(|c|matches!(c.structure,SubstituentStructure::Hydroxy {..}|SubstituentStructure::ChalcogenEther {atomic_number:8,..})))) {
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:"P-68.3.1.1.1.5".into(),summary:"retained the actual N-O substituted amino prefix below the senior characteristic group".into()});
+        }
+        Ok(named)
     }
     // P-65.1.2/P-103.1.1.3: verified general construction is independent
     // of whether the retained-parent preferred comparison is implemented.
@@ -3746,6 +3752,15 @@ impl MappedNamePlan {
     // enclosure class independently of the parent atom carrying its locant.
     fn n_child_word(child:&SubstituentAttachment)->Result<(String,bool,bool),NamingFailure> {
             let word = match &child.structure {
+                // P-65.1.3.4/P-68.3.1.1.1: a real N-O carrier
+                // keeps its complete mapped carbon child through rendering.
+                SubstituentStructure::Hydroxy {..}=>("hydroxy".into(),false,false),
+                SubstituentStructure::ChalcogenEther {atomic_number:8,..}=> {
+                    let word=residue_branch_word(child)?;
+                    let complex=residue_branch_complex(child);
+                    let locanted=word.chars().any(|c|c.is_ascii_digit());
+                    (word,complex,locanted)
+                },
                 SubstituentStructure::Hydrocarbyl {
                     atoms,
                     parent_multiple_bonds,

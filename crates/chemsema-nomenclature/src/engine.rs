@@ -2706,6 +2706,12 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         if let Some(plan)=crate::english::amine_plan::plan_neutral_amine_graph(graph)? {
             return finish_public_name_result(plan.render()?,options.kind);
         }
+        // P-68.3.1.1.1.2/P-41: actual O-functional hydroxylamine
+        // ports select a shared carbon-link operation, before an acyclic
+        // replacement hydride can erase their characteristic parent class.
+        if let Some(plan)=crate::english::functional_link::plan_hydroxylamine_links(graph)? {
+            return finish_public_name_result(plan.render()?,options.kind);
+        }
         // P-21.2.2/P-12.2: a recognized carbon-free homogeneous parent
         // cannot fall through and gain a false organic PIN from legacy routes.
         if let Some(plan) = crate::english::plan::plan_homogeneous_halogen_graph(graph)? {
@@ -2954,6 +2960,10 @@ impl NomenclatureEngine for EnglishIupac2013Engine {
         // non-parent graphs, including nitrogen chains redirected to amine
         // nomenclature, do not pass this grammar and continue below.
         if name_acyclic_parent_hydride(graph).is_ok()
+            // P-68.3.1.1.1: recognition of hydroxylamine functionality
+            // excludes the pure parent-hydride method even when a more
+            // complex functional operation remains unimplemented.
+            && !crate::english::functional_link::has_hydroxylamine_function(graph)
             && graph
                 .free_valence_topology()
                 .is_ok_and(|topology| topology.sites.is_empty())
@@ -3329,6 +3339,9 @@ impl EnglishIupac2013Engine {
         // P-72.2.2.2.4/P-75.3.2: compose the actual acyl child and N
         // operation before any legacy whole-name inventory.
         if let Some(parsed)=crate::english::acyl_nitrogen::parse_public(input,context,evidence)? { return Ok(parsed); }
+        // P-68/P-12.4: direct actual O-functional parent/link AST;
+        // supplied-source qualification is distinct from optional selection.
+        if let Some(parsed)=crate::english::functional_link::parse_public(input,evidence)? {return Ok(parsed);}
         // P-29.2/P-70.1: alternatives come from one AST with distinct roles;
         // neither request category nor route order resolves this distinction.
         let (mut parsed, migrated_role) = if let Some(parsed)=crate::english::carbon_radical_ion::parse_public(input,context,evidence)? {(parsed,true)}

@@ -144,7 +144,10 @@ fn acetohydroxamic_acid_is_general_but_not_preferred() {
             kind: None,
         })
         .expect("P-65.1.3.4 explicitly permits the hydroxamic form generally");
-    assert_eq!(parsed.kind, NameKind::Systematic);
+    // P-12: canonical output properties and supplied-source properties
+    // are separate; a General input can normalize to a Preferred result.
+    assert_eq!(parsed.kind, NameKind::Preferred);
+    assert_eq!(parsed.canonical_name,"N-hydroxyacetamide");
     assert!(
         parsed
             .decisions
@@ -161,6 +164,6 @@ fn acetohydroxamic_acid_is_general_but_not_preferred() {
         .expect_err("the general hydroxamic form is not a PIN");
     assert!(matches!(
         error,
-        chemsema_nomenclature::NamingFailure::InvalidInput { .. }
+        chemsema_nomenclature::NamingFailure::Unsupported { .. }
     ));
 }

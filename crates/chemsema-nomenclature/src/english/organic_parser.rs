@@ -413,6 +413,22 @@ pub(crate) fn interpret_acyl_projection_ast(ast:OrganicNameAst)->Result<ParsedOr
 // P-12.4/P-29.3.2.1: lexical/grammar interpretation is shared; endpoint
 // substituent numbering is a separate semantic domain from a complete parent.
 pub(crate) fn parse_organic_ast(name: &str) -> Result<Option<OrganicNameAst>, NamingFailure> {
+    // P-65.1.3.4: the General hydroxamic suffix specifies an actual
+    // N-OH amide operation. Expand source grammar into the same AST, never
+    // ask a graph-to-name generator to admit the supplied name.
+    if let Some(stem)=name.strip_suffix("hydroxamic acid") {
+        let amide=if let Some(parent)=stem.strip_suffix("carbo") {format!("{parent}carboxamide")}
+            else if stem=="propiono" {"propanamide".into()}
+            else if let Some(parent)=stem.strip_suffix('o') {format!("{parent}amide")}
+            else {return Ok(None);};
+        let Some(mut ast)=parse_organic_ast_with_suffix_sites(&amide,None,0,OrganicParentContext::Neutral)? else{return Ok(None);};
+        if !matches!(ast.principal,OrganicPrincipalAst::Amide {..}|OrganicPrincipalAst::ExternalAmide {..}) {return Ok(None);}
+        // P-65.1.3.4: OH is implied by this functional suffix, not a
+        // written N-prefix. Do not invent a prefix stream whose ordering or
+        // duplicate-merging checks could reject legitimate N substitution.
+        ast.nitrogen_children.push(super::amine_parser::AmineNSubstituentAst::Hydroxy);
+        ast.general_form=true;return Ok(Some(ast));
+    }
     if let Some(ast)=super::plan::carbamoyl_prefix::parse_oxamic_ast(name)? {return Ok(Some(ast));}
     parse_organic_ast_with_suffix_sites(name, None, 0, OrganicParentContext::Neutral)
 }
@@ -1877,7 +1893,7 @@ pub(crate) fn anilino_children(prefix:&str)->Result<Option<(Vec<super::amine_par
     let (graph,root)=carbon_child_ast_graph(&unit)?;
     let written=graph.atoms.iter().take(6).map(|a|a.id.clone()).collect::<Vec<_>>();
     let exhaustive=if let [n]=ast.nitrogen_children.as_slice() {
-        ast.prefixes.len()==5&&(2..=6).all(|site|ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..} if *locant==site&&super::amine_parser::carbon_node(n)==**unit)))
+        ast.prefixes.len()==5&&(2..=6).all(|site|ast.prefixes.iter().any(|p|matches!(p,OrganicPrefixAst::CarbonChild {locant,unit,..} if *locant==site&&super::amine_parser::carbon_node(n).as_ref()==Some(unit.as_ref()))))
     }else{false};
     let mut qualified=!ast.unqualified_syntax&&(!exhaustive||omitted)&&super::rooted_residue::source_path_qualified(&graph,&root,&written,crate::graph::FreeValenceOrderV1::Single);
     if ast.nitrogen_children.iter().any(|c|matches!(c,AmineNSubstituentAst::Phenyl|AmineNSubstituentAst::CarbonRing {aromatic:true,..})) {
@@ -1936,6 +1952,11 @@ fn interpret_organic_ast(
     domain: OrganicNumberingDomain,
 ) -> Result<ChemicalGraphV1, NamingFailure> {
     interpret_organic_ast_with_group(ast, domain).map(|(graph, _)| graph)
+}
+// P-12.4/P-13: another source operation can consume exact suffix
+// atoms without applying a premature complete-parent numbering test.
+pub(crate) fn interpret_suffix_parent_ast(ast:&OrganicNameAst)->Result<(ChemicalGraphV1,Option<OrganicPrincipalGroupAtoms>),NamingFailure> {
+    interpret_organic_ast_with_group(ast,OrganicNumberingDomain::SuffixOperationParent)
 }
 fn interpret_organic_ast_with_group(
     ast: &OrganicNameAst,

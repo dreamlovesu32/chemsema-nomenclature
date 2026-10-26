@@ -171,7 +171,8 @@ pub enum FunctionalOccurrence {
     PrimaryCarboxamide {carbon:String,oxygen:String,nitrogen:String},
     /// Actual neutral terminal C#N connectivity; its naming role is not implied.
     Nitrile { carbon: String, nitrogen: String },
-    /// Local neutral N(H)0..1 with single bonds to carbon; not a naming role.
+    /// Local neutral N(H)0..1 single-bound to C/O, including at least one C.
+    /// N-O functional substitution remains an occurrence, not a naming role.
     /// Carbonyl overlap and cyclic reconnection remain consumer decisions.
     SubstitutedAmino {
         nitrogen: String,
@@ -397,7 +398,10 @@ pub fn functional_occurrences(
             && adjacent.len() + usize::from(nitrogen.implicit_hydrogens) == 3
             && adjacent
                 .iter()
-                .all(|(a, k)| a.atomic_number == 6 && *k == BondKind::Single)
+                .all(|(a, k)| matches!(a.atomic_number,6|8) && *k == BondKind::Single)
+            // ChemicalGraphV1 valence/P-68.3.1.1.1: N-OH/O-R
+            // remains an actual substituted amino occurrence on carbon.
+            && adjacent.iter().any(|(a,_)|a.atomic_number==6)
         {
             facts.push(FunctionalOccurrence::SubstitutedAmino {
                 nitrogen: nitrogen.id.clone(),

@@ -7,6 +7,7 @@ pub mod acyl_class_plan;
 mod alkane;
 pub mod amine_plan;
 pub mod amide_plan;
+pub mod functional_link;
 mod rooted_residue;
 pub mod amine_parser;
 mod appendix_reference;

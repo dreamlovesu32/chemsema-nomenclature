@@ -95,6 +95,9 @@ pub fn qualified_public_name_designation(
     if legacy_kind==crate::NameKind::Systematic {
         if let Some(designation)=super::parser::systematic_hydrocarbon_designation(name) {return designation;}
     }
+    // P-68.3.1.1.1.2: actual functional-parent ports and a complete
+    // source map determine this designation, never a legacy category.
+    if let Some(designation)=super::functional_link::source_designation(name) {return designation;}
     // P-63.1.2/P-12: typed OH source proof precedes compatibility kind.
     if let Some(designation)=super::organic_parser::hydroxy_name_designation(name) {return designation;}
     if let Some(designation)=super::organic_parser::carbonyl_name_designation(name) {return designation;}

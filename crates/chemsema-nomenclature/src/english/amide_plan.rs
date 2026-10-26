@@ -21,9 +21,16 @@ impl MappedAmidePlan {
         &self.children
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
-        if self.nitrogen_locants.len()==1 {
+        let mut named=if self.nitrogen_locants.len()==1 {
             self.parent.render_amide_with_substituents(self.nitrogen_locants.keys().next().unwrap(),&self.children)
-        }else {self.parent.render_amide_sites_with_substituents(&self.children,&self.nitrogen_locants)}
+        }else {self.parent.render_amide_sites_with_substituents(&self.children,&self.nitrogen_locants)}?;
+        // P-65.1.3.4/P-68.3.1.1.1: retain the actual oxygen-specific
+        // operation in the public trace, independently of amide numbering.
+        if self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::Hydroxy {..}|super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..})) {
+            let oxy=self.children.iter().any(|c|matches!(c.structure,super::plan::SubstituentStructure::ChalcogenEther {atomic_number:8,..}));
+            named.decisions.push(crate::RuleDecision {rule_id:"en.iupac2013.p-68.3.1.1.1.mapped".into(),source_section:if oxy {"P-68.3.1.1.1.3"}else{"P-68.3.1.1.1.1"}.into(),summary:"preserved actual N-OH or N-O-organyl substitution on the senior amide, including complete oxygen-bound children".into()});
+        }
+        Ok(named)
     }
     pub fn nitrogen_locants(&self)->&std::collections::BTreeMap<String,super::fundamentals::Locant>{&self.nitrogen_locants}
     // The source suffix atoms are supplied by the direct AST, not rediscovered
@@ -119,7 +126,9 @@ pub fn plan_substituted_amide(
                     .atoms
                     .iter()
                     .filter(|id| *id != &n.id)
-                    .all(|id| g.atoms.iter().any(|a| &a.id == id && a.atomic_number == 6))
+                    // P-65.1.3.4/P-68.3.1.1.1: actual N-O children
+                    // are ordinary substituted amides, not lost N-C groups.
+                    .all(|id| g.atoms.iter().any(|a| &a.id == id && matches!(a.atomic_number,6|8)))
         })
     {
         return Ok(None);
