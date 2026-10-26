@@ -570,6 +570,7 @@ pub(crate) fn append_n_children(
         // constructor preserves ring closures and every subordinate branch.
         use super::organic_parser::MononuclearSubstituentAst as Carbon;
         let unit = match child {
+            Child::Located {..}=>return Err(NamingFailure::InvalidInput {message:"indexed N child must first be bound to its actual amide nitrogen".into()}),
             Child::Alkyl {carbons}=>Carbon::Hydrocarbyl {carbons:*carbons,attachment_locant:1,
                 parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
             Child::Phenyl=>Carbon::Phenyl,

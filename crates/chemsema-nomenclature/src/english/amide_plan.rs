@@ -7,8 +7,8 @@ use crate::{NamingFailure, NamingResult};
 pub struct MappedAmidePlan {
     graph: ChemicalGraphV1,
     parent: MappedNamePlan,
-    nitrogen: String,
     children: Vec<SubstituentAttachment>,
+    nitrogen_locants: std::collections::BTreeMap<String,super::fundamentals::Locant>,
 }
 impl MappedAmidePlan {
     pub fn graph(&self) -> &ChemicalGraphV1 {
@@ -21,14 +21,30 @@ impl MappedAmidePlan {
         &self.children
     }
     pub fn render(&self) -> Result<NamingResult, NamingFailure> {
-        self.parent
-            .render_amide_with_substituents(&self.nitrogen, &self.children)
+        if self.nitrogen_locants.len()==1 {
+            self.parent.render_amide_with_substituents(self.nitrogen_locants.keys().next().unwrap(),&self.children)
+        }else {self.parent.render_amide_sites_with_substituents(&self.children,&self.nitrogen_locants)}
+    }
+    pub fn nitrogen_locants(&self)->&std::collections::BTreeMap<String,super::fundamentals::Locant>{&self.nitrogen_locants}
+    // The source suffix atoms are supplied by the direct AST, not rediscovered
+    // by storage order or by comparing the generator's complete name.
+    pub(crate) fn source_numbering_qualified(&self,carbons:usize,sites:&[(String,String,String)])->bool {
+        if carbons!=self.parent.numbering().len()||sites.len()!=self.nitrogen_locants.len(){return false;}
+        let mut source=self.graph.atoms.iter().take(carbons).map(|a|a.id.clone()).collect::<Vec<_>>();
+        let mut positions=std::collections::BTreeMap::<usize,Vec<String>>::new();
+        for (carbon,_,nitrogen) in sites {
+            let carrier=source.iter().position(|id|id==carbon).or_else(||self.graph.bonds.iter().filter(|b|b.atoms.contains(carbon)).find_map(|b|source.iter().position(|id|b.atoms.contains(id))));
+            let Some(carrier)=carrier else{return false;};positions.entry(carrier+1).or_default().push(nitrogen.clone());
+        }
+        source.extend(positions.into_values().flatten());
+        super::rooted_residue::numbered_graph_equivalent(&self.graph,&source,&self.parent.amide_numbering_anchors(&self.nitrogen_locants))
     }
 }
 
 // P-66.1.1.3.1.1/P-41: carbonyl-bound N determines this suffix operation;
 // the primary reference selects the corresponding acid parent with unchanged
-// lower functions. Other principal classes or multiple amide sites do not enter.
+// lower functions. Every independent amide site is collected before a shared
+// precursor is selected; a shared N or carbonyl belongs to a different owner.
 pub fn plan_substituted_amide(
     g: &ChemicalGraphV1,
 ) -> Result<Option<MappedAmidePlan>, NamingFailure> {
@@ -78,13 +94,20 @@ pub fn plan_substituted_amide(
             }
         }
     }
-    let [(carbon, n)] = sites.as_slice() else {
-        return Ok(None);
-    };
-    if n.implicit_hydrogens == 2 {
-        return Ok(None);
-    }
-    let links = g
+    use std::collections::BTreeSet;
+    if sites.is_empty() || sites.iter().map(|(c,_)|*c).collect::<BTreeSet<_>>().len()!=sites.len()
+        ||sites.iter().map(|(_,n)|&n.id).collect::<BTreeSet<_>>().len()!=sites.len() {return Ok(None);}
+    // P-41: a private NH2 precursor cannot erase a senior occurrence from
+    // an N child. Compare the original graph, including actual class-10 acyl
+    // halide/pseudohalide sites which the ordinary suffix facts do not cover.
+    let amide_rank=super::preferred::p41_seniority_class_rank("amides").expect("registered amide class");
+    if super::plan::principal_functional_class(g,&facts).is_some_and(|class|
+        super::preferred::p41_seniority_class_rank(class).is_some_and(|rank|rank<amide_rank))
+        || !super::acyl_class_plan::acyl_class_occurrences(g)?.is_empty() {return Ok(None);}
+    let site_atoms=sites.iter().flat_map(|(c,n)|[(*c).clone(),n.id.clone()]).collect::<BTreeSet<_>>();
+    let mut all_children=Vec::new();let mut removed=BTreeSet::new();
+    for (carbon,n) in &sites {
+        let links = g
         .bonds
         .iter()
         .filter(|b| b.atoms.contains(&n.id))
@@ -106,13 +129,18 @@ pub fn plan_substituted_amide(
     else {
         return Ok(None);
     };
-    if children.is_empty() || children.len() > 2 {
-        return Ok(None);
+    if children.len()>2 || children.len()+usize::from(n.implicit_hydrogens)!=2 {return Ok(None);}
+    let atoms=accounted.into_iter().filter(|id|id!=&n.id).collect::<BTreeSet<_>>();
+    if !atoms.is_disjoint(&site_atoms)||!atoms.is_disjoint(&removed){return Ok(None);}
+    removed.extend(atoms);
+    // Each attachment retains its original parent N identity.
+    all_children.extend(children);
     }
+    if all_children.is_empty(){return Ok(None);}
     let mut reference = g.clone();
     reference
         .atoms
-        .retain(|a| a.id == n.id || !accounted.contains(&a.id));
+        .retain(|a| !removed.contains(&a.id));
     reference.bonds.retain(|b| {
         b.atoms
             .iter()
@@ -121,12 +149,7 @@ pub fn plan_substituted_amide(
     reference.components[0]
         .atoms
         .retain(|id| reference.atoms.iter().any(|a| &a.id == id));
-    reference
-        .atoms
-        .iter_mut()
-        .find(|a| a.id == n.id)
-        .unwrap()
-        .implicit_hydrogens = 2;
+    for (_,n) in &sites {reference.atoms.iter_mut().find(|a|a.id==n.id).unwrap().implicit_hydrogens=2;}
     let Some(parent) = super::plan::plan_organic_graph(&reference)?.and_then(|p| p.structure)
     else {
         return Ok(None);
@@ -136,15 +159,17 @@ pub fn plan_substituted_amide(
         .iter()
         .filter(|g| g.role == GroupRole::PrincipalAmide)
         .count()
-        != 1
+        != sites.len()
     {
         return Ok(None);
     }
+    let (parent,nitrogen_locants)=if sites.len()==1 {(parent,std::collections::BTreeMap::from([(sites[0].1.id.clone(),super::fundamentals::Locant::ItalicElement("N".into()))]))}
+        else {parent.with_amide_n_numbering(g,&all_children)?};
     let plan = MappedAmidePlan {
         graph: g.clone(),
         parent,
-        nitrogen: n.id.clone(),
-        children,
+        children: all_children,
+        nitrogen_locants,
     };
     plan.render()?;
     Ok(Some(plan))

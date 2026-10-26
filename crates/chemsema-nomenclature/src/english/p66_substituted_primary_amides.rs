@@ -16,7 +16,6 @@ pub(crate) struct P66113ParseResult {
 enum Method {
     SingleAmideNLocant,
     MultipleAmideSuperscript,
-    GeminalOrdering,
     HydroxyAmide,
 }
 
@@ -38,34 +37,12 @@ const SOURCE_NAMES: &[SourceName] = &[
         "c1ccoc1C(=O)N(CC)CC",
         Method::SingleAmideNLocant,
     ),
-    // Numbered superscript N locants replace the former prime convention.
-    source(
-        "N¹-methylbutanediamide",
-        "CNC(=O)CCC(=O)N",
-        Method::MultipleAmideSuperscript,
-    ),
-    source(
-        "N¹,N⁵-dimethylpentanediamide",
-        "CNC(=O)CCCC(=O)NC",
-        Method::MultipleAmideSuperscript,
-    ),
+    // Ordinary carbon-parent multi-amide examples now use the actual shared
+    // N-site plan and direct AST; no complete-molecule answer rows remain here.
     source(
         "N³-ethyl-N¹-methylnaphthalene-1,3-disulfonamide",
         "CCNS(=O)(=O)c1cc(S(=O)(=O)NC)c2ccccc2c1",
         Method::MultipleAmideSuperscript,
-    ),
-    // P-66.1.1.3.1.2: geminal groups use N, N′ etc. tied to the
-    // numerical parent locant; the more substituted group receives the lower
-    // priming level and ties are broken by first-cited N substituent.
-    source(
-        "N¹-ethyl-N¹,N¹′,N³-trimethylpropane-1,1,3-tricarboxamide",
-        "CCNC(=O)C(CCC(=O)NC)C(=O)N(C)C",
-        Method::GeminalOrdering,
-    ),
-    source(
-        "N¹-ethyl-N¹′,N³-dimethylpropane-1,1,3-tricarboxamide",
-        "CCN(C)C(=O)C(CCC(=O)NC)C(=O)N",
-        Method::GeminalOrdering,
     ),
     // P-66.1.1.3.2: hydroxamic acids are general names; N-hydroxy amides
     // are the preferred construction.
@@ -140,9 +117,10 @@ pub(crate) fn parse_p66_1_1_3(name: &str) -> Result<P66113ParseResult, NamingFai
     }
     // P-12.4/P-66: construct the supplied AST before optional PIN validation.
     if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
-        if !parsed.ast.nitrogen_children.is_empty() && matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Amide {count:1}) {
+        if !parsed.ast.nitrogen_children.is_empty() && matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Amide {..}|super::organic_parser::OrganicPrincipalAst::ExternalAmide {..}) {
             let named=name_p66_1_1_3_preferred(&parsed.graph)?;
-            if parsed.ast.unqualified_syntax || parsed.ast.general_form || named.name!=name {return Err(unsupported("amide source form is not established as preferred"));}
+            let single=matches!(parsed.ast.principal,super::organic_parser::OrganicPrincipalAst::Amide {count:1});
+            if parsed.ast.unqualified_syntax || parsed.ast.general_form || single&&named.name!=name {return Err(unsupported("amide source form is not established as preferred"));}
             return Ok(P66113ParseResult {graph:parsed.graph,canonical_name:named.name,decisions:named.decisions,kind:named.kind});
         }
     }
@@ -270,11 +248,6 @@ fn result(source: &SourceName) -> NamingResult {
             "P-66.1.1.3.1.1",
             "multiple-amide-superscript",
             "used superscript parent locants on N to distinguish nitrogen atoms of different amide groups",
-        ),
-        Method::GeminalOrdering => (
-            "P-66.1.1.3.1.2",
-            "geminal-ordering",
-            "associated N/N-prime locants with the numerical position, assigned the unprimed locant to the more substituted geminal amide, and applied the first-cited-substituent tie break",
         ),
         Method::HydroxyAmide => (
             "P-66.1.1.3.2",

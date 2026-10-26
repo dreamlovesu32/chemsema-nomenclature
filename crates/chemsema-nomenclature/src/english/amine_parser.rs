@@ -7,6 +7,8 @@ use crate::{NamingFailure, graph::FreeValenceOrderV1};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AmineNSubstituentAst {
+    /// P-66.1.1.3: source attachment to one actual indexed amide N.
+    Located {site:usize, primes:usize, child:Box<AmineNSubstituentAst>},
     Alkyl {
         carbons: usize,
     },
@@ -156,11 +158,28 @@ pub(crate) struct ParsedNPrefixUnits<'a> {
 // P-14.3.5/P-62: mixed numeric/N lists retain their original order as
 // source syntax, even when N is not written first.
 pub(crate) fn starts_n_locant_unit(body:&str)->bool {
-    body.split_once('-').is_some_and(|(ls,_)|ls.split(',').any(|l|l=="N"))
+    body.split_once('-').is_some_and(|(ls,_)|ls.split(',').any(|l|l.starts_with('N')))
+}
+// Superscripts and prime placement are source syntax; an ASCII or historical
+// prime-after-index spelling still supplies a site, without borrowing PIN.
+pub(crate) fn indexed_n_locant(text:&str)->Option<(usize,usize,bool)> {
+    let rest=text.strip_prefix('N')?;
+    let core=rest.trim_matches(['′','\'']);
+    if core.is_empty(){return None;}
+    let digits=core.chars().map(|c|match c {'⁰'=>Some('0'),'¹'=>Some('1'),'²'=>Some('2'),'³'=>Some('3'),'⁴'=>Some('4'),'⁵'=>Some('5'),'⁶'=>Some('6'),'⁷'=>Some('7'),'⁸'=>Some('8'),'⁹'=>Some('9'),_ if c.is_ascii_digit()=>Some(c),_=>None}).collect::<Option<String>>()?;
+    let site=digits.parse::<usize>().ok().filter(|n|*n>0)?;
+    let primes=rest.chars().filter(|c|matches!(c,'′'|'\'')).count();
+    let canonical=indexed_n_word(site,primes);
+    Some((site,primes,text==canonical))
+}
+pub(crate) fn indexed_n_word(site:usize,primes:usize)->String {
+    let digits=site.to_string().chars().map(|c|['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'][c.to_digit(10).unwrap() as usize]).collect::<String>();
+    format!("N{}{digits}","′".repeat(primes))
 }
 // P-29.2/P-62.2.3: the very same R AST can be attached to N or C.
 pub(super) fn carbon_node(node:&AmineNSubstituentAst)->super::organic_parser::MononuclearSubstituentAst {
     match node {
+        AmineNSubstituentAst::Located {child,..}=>carbon_node(child),
         AmineNSubstituentAst::Phenyl=>MononuclearSubstituentAst::Phenyl,
         AmineNSubstituentAst::CarbonRing {carbons,aromatic,prefixes}=>MononuclearSubstituentAst::CarbonRing {carbons:*carbons,aromatic:*aromatic,prefixes:prefixes.clone()},
         AmineNSubstituentAst::Alkyl {carbons}=>MononuclearSubstituentAst::Hydrocarbyl {carbons:*carbons,attachment_locant:1,parent_multiple_bonds:vec![],order:FreeValenceOrderV1::Single,prefixes:vec![]},
@@ -182,16 +201,16 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             .ok_or_else(|| invalid("N locants lack separator"))?;
         let locants = locants.split(',').collect::<Vec<_>>();
         let count = locants.len();
-        if locants.iter().any(|a| *a != "N" && a.parse::<usize>().is_err()) {
+        if locants.iter().any(|a| *a != "N" && indexed_n_locant(a).is_none() && a.parse::<usize>().is_err()) {
             return Err(unsupported(
                 "multiple N-site identities require polyamine grammar",
             ));
         }
-        let n_count=locants.iter().filter(|l|**l=="N").count();
-        if nodes.len() + n_count > 3 {
-            return Err(invalid("N-child count exceeds three additional valences"));
-        }
         let typed=locants.iter().map(|l|if *l=="N" {Ok(super::fundamentals::Locant::ItalicElement("N".into()))}else{
+            if let Some((site,primes,canonical))=indexed_n_locant(l) {
+                qualified &= canonical;
+                return Ok(super::fundamentals::Locant::Composite(indexed_n_word(site,primes)));
+            }
             let site=l.parse::<usize>().map_err(|_|invalid("invalid mixed C/N locant"))?;
             if site==0 {return Err(invalid("zero carbon locant"));}
             qualified &= *l==site.to_string();Ok(super::fundamentals::Locant::Arabic(site))
@@ -231,7 +250,10 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
             && qualified_group_word(&source.node, word, count, term, framed);
         let node = source.node;
         citation_words.push(word.into());
-        nodes.extend((0..n_count).map(|_| node.clone()));
+        for locant in &locants {
+            if *locant=="N" {nodes.push(node.clone());}
+            else if let Some((site,primes,_))=indexed_n_locant(locant) {nodes.push(AmineNSubstituentAst::Located {site,primes,child:Box::new(node.clone())});}
+        }
         for locant in &typed {if let super::fundamentals::Locant::Arabic(site)=locant {
             carbon_prefixes.push(OrganicPrefixAst::CarbonChild {locant:*site,unit:Box::new(carbon_node(&node)),citation_word:word.into()});
         }}
@@ -242,8 +264,7 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
         if !tail.is_empty() {
             let next = tail.strip_prefix('-').unwrap_or(tail);
             let locanted = next.as_bytes().first().is_some_and(u8::is_ascii_digit)
-                || next.starts_with("N-")
-                || next.starts_with("N,");
+                || starts_n_locant_unit(next);
             qualified &= !next.is_empty() && (tail.starts_with('-') == locanted);
         }
         body = tail.strip_prefix("-N").map(|_| &tail[1..]).unwrap_or(tail);
@@ -380,6 +401,7 @@ pub(crate) fn general_amine_ast(
         .unwrap_or(0);
     let parent = groups.remove(index);
     let (family, carbons, prefixes, locant, parent_multiple_bonds) = match parent {
+        AmineNSubstituentAst::Located {..}=>return Ok(None),
         AmineNSubstituentAst::Phenyl => (ParentFamily::AnilineParent, 6, vec![], 1, vec![]),
         // P-62.2.1.2/.2.1: this parent projects the supplied connectivity;
         // the General source method does not assert a preferred parent choice.

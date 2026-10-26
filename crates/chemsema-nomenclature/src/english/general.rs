@@ -982,8 +982,10 @@ enum LowestLocantKey {
     // P-14.3.5: italic capital/lower-case letter locants precede Greek locants.
     ItalicLetter {
         symbol: String,
+        // P-14.3.5/P-66.1.1.3.1.2: N′¹ follows N¹, before N³.
+        // Compare multi-digit indices numerically, not digit by digit.
+        superscripts: (usize, Vec<u8>),
         primes: usize,
-        superscripts: Vec<u8>,
     },
     // P-14.3.5: Greek locants follow italic Roman-letter locants and precede numerals.
     Greek {
@@ -1076,7 +1078,7 @@ fn composite_lowest_locant_key(value: &str) -> Result<LowestLocantKey, String> {
         }
         let remainder = characters.as_str();
         let superscripts = remainder
-            .trim_end_matches('′')
+            .trim_matches('′')
             .chars()
             .map(superscript_digit)
             .collect::<Option<Vec<_>>>()
@@ -1088,7 +1090,7 @@ fn composite_lowest_locant_key(value: &str) -> Result<LowestLocantKey, String> {
         return Ok(LowestLocantKey::ItalicLetter {
             symbol,
             primes,
-            superscripts,
+            superscripts: (superscripts.len(), superscripts),
         });
     }
     if ('α'..='ω').contains(&first) {
@@ -1139,7 +1141,7 @@ fn lowest_locant_key(locant: &Locant) -> Result<LowestLocantKey, String> {
         Locant::ItalicElement(symbol) => Ok(LowestLocantKey::ItalicLetter {
             symbol: symbol.clone(),
             primes: 0,
-            superscripts: Vec::new(),
+            superscripts: (0, Vec::new()),
         }),
         Locant::LetterPrimed { symbol, primes } if *primes > 0 => {
             let key = if symbol.chars().count() == 1
@@ -1157,7 +1159,7 @@ fn lowest_locant_key(locant: &Locant) -> Result<LowestLocantKey, String> {
                 LowestLocantKey::ItalicLetter {
                     symbol: symbol.clone(),
                     primes: *primes,
-                    superscripts: Vec::new(),
+                    superscripts: (0, Vec::new()),
                 }
             };
             Ok(key)

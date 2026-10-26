@@ -55,6 +55,8 @@ mod hydroxy_parent;
 mod aldehyde_parent;
 #[path="terminal_suffix_parent.rs"]
 mod terminal_suffix_parent;
+#[path="amide_numbering.rs"]
+mod amide_numbering;
 #[path = "ring_aldehyde_parent.rs"]
 mod ring_aldehyde_parent;
 
@@ -315,6 +317,17 @@ impl MappedNamePlan {
             }
         }
         result.decisions.push(RuleDecision {rule_id:"en.iupac2013.p66.1.1.3.mapped-n-children".into(),source_section:"P-66.1.1.3.1.1".into(),summary:"cited the complete rooted carbon children on the unique actual amide nitrogen with plain N locants".into()});
+        Ok(result)
+    }
+    pub(crate) fn render_amide_sites_with_substituents(&self,children:&[SubstituentAttachment],locants:&std::collections::BTreeMap<String,Locant>)->Result<NamingResult,NamingFailure> {
+        let mut result=self.render_with_n_context(children,None,Some(locants))?;
+        let mut trace=decision("P-66.1.1.3","attached every complete N residue to its actual indexed amide nitrogen");
+        trace.source_section="P-66.1.1.3.1.1".into();result.decisions.push(trace);
+        if locants.values().any(|l|matches!(l,Locant::Composite(s) if s.contains('′'))) {
+            let mut trace=decision("P-66.1.1.3","assigned actual geminal N slots by decreasing substitution count, then first-cited complete N residue");
+            trace.source_section="P-66.1.1.3.1.2".into();result.decisions.push(trace);
+        }
+        result.decisions.push(decision("P-14.4","recompared suffix, unsaturation and joint C/N prefix locants on the complete N-substituted molecule"));
         Ok(result)
     }
     // P-74.1.1/P-72.7/P-73.7/P-14.4: select numbering using actual
@@ -972,7 +985,7 @@ impl MappedNamePlan {
         &self,
         n_substituents: &[SubstituentAttachment],
     ) -> Result<NamingResult, NamingFailure> {
-        self.render_with_n_context(n_substituents, None)
+        self.render_with_n_context(n_substituents, None, None)
     }
 
     // P-14.3.4.5/.6/P-62.2.2/P-73.1.2.1: the private NH2 reference
@@ -981,6 +994,7 @@ impl MappedNamePlan {
         &self,
         n_substituents: &[SubstituentAttachment],
         ionic_nitrogens: Option<&[String]>,
+        n_locants: Option<&std::collections::BTreeMap<String,Locant>>,
     ) -> Result<NamingResult, NamingFailure> {
         if let ParentFamily::MononuclearHydride { atomic_number } = self.family {
             return self.render_mononuclear(atomic_number);
@@ -1385,7 +1399,10 @@ impl MappedNamePlan {
                 // unit. Keep unique-position omissions only for separate C
                 // units; never split strings to decide chemical grouping.
                 let mut words=std::collections::BTreeMap::<(String,bool,bool),Vec<Locant>>::new();
-                for child in n_substituents {words.entry(Self::n_child_word(child)?).or_default().push(Locant::ItalicElement("N".into()));}
+                for child in n_substituents {words.entry(Self::n_child_word(child)?).or_default().push(match n_locants {
+                    Some(map)=>map.get(&child.parent_atom).cloned().ok_or_else(||unsupported("amide child has no mapped N locant"))?,
+                    None=>Locant::ItalicElement("N".into()),
+                });}
                 let mut units=Vec::new();
                 for g in &groups {
                     let key=(g.base_name.clone(),g.complex,simple_locanted.contains(&g.base_name));
@@ -3612,7 +3629,7 @@ impl MappedNamePlan {
             !matches!(&g.occurrence,FunctionalOccurrence::Amino{nitrogen,..} if nitrogens.contains(nitrogen))) {
             return Err(unsupported("polycation sites differ from mapped principal N occurrences"));
         }
-        let mut result = self.render_with_n_context(&[], Some(nitrogens))?;
+        let mut result = self.render_with_n_context(&[], Some(nitrogens), None)?;
         result.kind = NameKind::Preferred;
         result.decisions.push(decision(
             "P-73.1.2.1",
@@ -3639,7 +3656,7 @@ impl MappedNamePlan {
                 message: "N-child attachment is not the principal nitrogen".into(),
             });
         }
-        let mut result = self.render_with_n_context(children, Some(&[nitrogen.to_owned()]))?;
+        let mut result = self.render_with_n_context(children, Some(&[nitrogen.to_owned()]), None)?;
         // P-73.1.2.1: retained neutral names retain their own stem, with
         // vowel elision at final realization; aniline gives anilinium.
         let (ending, replacement) = if self.family == ParentFamily::AnilineParent {

@@ -13,8 +13,8 @@ fn p661131_p661132_source_pins_are_publicly_bidirectional() {
         "N¹-methylbutanediamide",
         "N¹,N⁵-dimethylpentanediamide",
         "N³-ethyl-N¹-methylnaphthalene-1,3-disulfonamide",
-        "N¹-ethyl-N¹,N¹′,N³-trimethylpropane-1,1,3-tricarboxamide",
-        "N¹-ethyl-N¹′,N³-dimethylpropane-1,1,3-tricarboxamide",
+        "N′¹-ethyl-N¹,N¹,N³-trimethylpropane-1,1,3-tricarboxamide",
+        "N¹-ethyl-N′¹,N³-dimethylpropane-1,1,3-tricarboxamide",
         "N-hydroxypropanamide",
         "N-hydroxycyclohexanecarboxamide",
     ] {
