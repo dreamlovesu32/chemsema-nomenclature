@@ -130,13 +130,36 @@ pub fn benzene_core_atoms(graph:&ChemicalGraphV1)->Result<Option<std::collection
     Ok(Some(core))
 }
 
-/// Daylight SMILES3.4.2: compare full substituted structures using the
-/// proved benzene ring's two encodings. Original graphs stay unchanged.
+/// Daylight SMILES3.4.2: compare full substituted structures using
+/// individually proved isolated benzene encodings, without changing input.
 pub fn same_benzene_core_representation(left:&ChemicalGraphV1,right:&ChemicalGraphV1)->Result<bool,String> {
     if left.is_isomorphic_to(right)? {return Ok(true);}
-    let (Some(l),Some(r))=(benzene_core_atoms(left)?,benzene_core_atoms(right)?) else {return Ok(false);};
-    let normalize=|g:&ChemicalGraphV1,core:&std::collections::BTreeSet<String>|{let mut g=g.clone();for b in &mut g.bonds{if b.atoms.iter().all(|a|core.contains(a)){b.kind=BondKind::Aromatic;}}g};
-    normalize(left,&l).is_isomorphic_to(&normalize(right,&r))
+    // Daylight SMILES3.4.2: several benzene cores may be separated
+    // by heteroatom bridges. Certify each physical six-cycle; a fused or
+    // interconnected carbon core is deliberately left unchanged. This is
+    // encoding equivalence, never a license to alter H/charge/stereo.
+    fn normalized(g:&ChemicalGraphV1)->Result<ChemicalGraphV1,String> {
+        use std::collections::BTreeSet;
+        g.validate()?;let mut result=g.clone();
+        if !g.stereo.is_empty()||g.atoms.iter().any(|a|a.formal_charge!=0||a.isotope.is_some()||a.radical!=crate::graph::RadicalState::None) {return Ok(result);}
+        let adjacent=|id:&str|g.bonds.iter().filter(|b|b.atoms.iter().any(|a|a==id)).map(|b|(if b.atoms[0]==id {&b.atoms[1]}else{&b.atoms[0]},b.kind)).collect::<Vec<_>>();
+        let mut core=g.atoms.iter().filter(|a|a.atomic_number==6).map(|a|a.id.clone()).collect::<BTreeSet<_>>();
+        loop {let leaves=core.iter().filter(|id|adjacent(id).iter().filter(|(n,_)|core.contains(*n)).count()<2).cloned().collect::<Vec<_>>();if leaves.is_empty(){break;}for id in leaves {core.remove(&id);}}
+        let mut remaining=core.clone();
+        while let Some(start)=remaining.iter().next().cloned() {
+            let mut ring=BTreeSet::new();let mut pending=vec![start];
+            while let Some(id)=pending.pop(){if !remaining.remove(&id){continue;}ring.insert(id.clone());pending.extend(adjacent(&id).iter().filter(|(n,_)|core.contains(*n)).map(|(n,_)|(*n).clone()));}
+            if ring.len()!=6||ring.iter().any(|id|adjacent(id).iter().filter(|(n,_)|ring.contains(*n)).count()!=2) {continue;}
+            let edges=g.bonds.iter().filter(|b|b.atoms.iter().all(|a|ring.contains(a))).collect::<Vec<_>>();
+            let aromatic=edges.iter().all(|b|b.kind==BondKind::Aromatic);
+            let kekule=edges.iter().all(|b|matches!(b.kind,BondKind::Single|BondKind::Double))&&ring.iter().all(|id|adjacent(id).iter().filter(|(n,k)|ring.contains(*n)&&*k==BondKind::Double).count()==1);
+            if !aromatic&&!kekule {continue;}
+            if ring.iter().any(|id| {let a=g.atoms.iter().find(|a|&a.id==id).unwrap();a.implicit_hydrogens>1||adjacent(id).iter().map(|(_,k)|match k {BondKind::Single=>2,BondKind::Double=>4,BondKind::Triple=>6,BondKind::Aromatic=>3,_=>100}).sum::<usize>()+2*usize::from(a.implicit_hydrogens)!=8}) {continue;}
+            for b in &mut result.bonds {if b.atoms.iter().all(|a|ring.contains(a)) {b.kind=BondKind::Aromatic;}}
+        }
+        Ok(result)
+    }
+    normalized(left)?.is_isomorphic_to(&normalized(right)?)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -408,6 +431,15 @@ mod benzene_representation_tests {
         for text in ["c1ccccc1C=O","S=CC1=CC=CCC1"] {let other=crate::smiles::parse_smiles(text).unwrap();assert!(!same_benzene_core_representation(&aromatic,&other).unwrap());}
         let mut changed=kekule.clone();changed.atoms[0].formal_charge=1;assert!(!same_benzene_core_representation(&aromatic,&changed).unwrap());
         let mut changed=kekule.clone();changed.atoms[0].isotope=Some(13);assert!(!same_benzene_core_representation(&aromatic,&changed).unwrap());
+    }
+    #[test]
+    fn separate_benzenes_are_certified_individually_without_changing_other_bonds() {
+        let aromatic=crate::smiles::parse_smiles("CN(C(=O)c1ccccc1)c1ccccc1").unwrap();
+        let kekule=crate::smiles::parse_smiles("CN(C(=O)C1=CC=CC=C1)C1=CC=CC=C1").unwrap();let before=kekule.clone();
+        assert!(same_benzene_core_representation(&aromatic,&kekule).unwrap());assert_eq!(kekule,before);
+        for s in ["CN(C(=O)c1ccccc1)C1=CC=CCC1","CN(C(=S)c1ccccc1)c1ccccc1","CN(C(=O)c1ccccc1)c1cccc(C)c1"] {
+            assert!(!same_benzene_core_representation(&aromatic,&crate::smiles::parse_smiles(s).unwrap()).unwrap(),"{s}");
+        }
     }
 }
 

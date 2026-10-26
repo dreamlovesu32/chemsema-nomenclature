@@ -7,15 +7,12 @@ use std::collections::BTreeSet;
 // P-65.1.2.2.3/P-66.5.1.1.4: a free-valence suffix is senior in
 // a carbon child. Complete COOH/CN occurrences therefore remain prefixes,
 // with their characteristic carbon outside the substituent hydride path.
-fn terminal_prefixes(g:&ChemicalGraphV1,allowed:&BTreeSet<String>,depth:usize)->Result<Vec<(String,BTreeSet<String>,Structure)>,NamingFailure> {
+fn terminal_prefixes(g:&ChemicalGraphV1)->Result<Vec<(String,BTreeSet<String>,Structure)>,NamingFailure> {
     let facts=crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})?;
     let mut result=Vec::new();
     for f in facts {let value=match f {
         crate::chemistry::FunctionalOccurrence::Carboxyl {carbon,oxo,hydroxy}=>Some((carbon.clone(),BTreeSet::from([carbon.clone(),oxo.clone(),hydroxy.clone()]),Structure::Carboxy {carbon,oxo,hydroxy})),
         crate::chemistry::FunctionalOccurrence::Nitrile {carbon,nitrogen}=>Some((carbon.clone(),BTreeSet::from([carbon.clone(),nitrogen.clone()]),Structure::Cyano {carbon,nitrogen})),
-        crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,organyl} if allowed.contains(&carbon)=> {
-            super::plan::ester_prefix::alkoxycarbonyl(g,&carbon,&oxo,&oxygen,&organyl,allowed,depth)?.map(|(ids,s)|(carbon,ids,s))
-        },
         _=>None,
     };if let Some(value)=value {result.push(value);}}
     Ok(result)
@@ -118,7 +115,22 @@ fn carbon_child_with_order(
     if atom(root).atomic_number != 6 {
         return Ok(None);
     }
-    let terminals=terminal_prefixes(g,allowed,depth)?;
+    // P-66.1.1.4.1.1 method2: a carbonyl attached directly outside
+    // the parent is carbamoyl, retaining its original N and complete children.
+    if order==FreeValenceOrderV1::Single&&let Some(structure)=super::plan::carbamoyl_prefix::exterior(g,root,allowed)? {
+        return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure}));
+    }
+    // P-46/P-65.6.3.2.3: directly exterior COOR is alkoxycarbonyl;
+    // a carbonyl farther along a child path must remain eligible for its
+    // actual longer parent with oxo/alkoxy, not be globally removed.
+    if order==FreeValenceOrderV1::Single {
+        for f in crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})? {
+            if let crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,organyl}=f&&carbon==root
+                &&let Some((ids,structure))=super::plan::ester_prefix::alkoxycarbonyl(g,&carbon,&oxo,&oxygen,&organyl,allowed,depth)?
+                &&ids==*allowed {return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure}));}
+        }
+    }
+    let terminals=terminal_prefixes(g)?;
     if let Some((_,ids,structure))=terminals.iter().find(|(id,_,_)|id==root) {
         if ids==allowed&&order==FreeValenceOrderV1::Single {
             return Ok(Some(Attachment {parent_atom:carrier.into(),attachment_atom:root.into(),structure:structure.clone()}));
@@ -409,12 +421,34 @@ fn carbon_child_on_path(
     let carbons = path.iter().cloned().collect::<BTreeSet<_>>();
     let mut covered = carbons.clone();
     let mut branches = Vec::new();
-    let terminals=terminal_prefixes(g,allowed,depth)?;
+    // P-46/P-65.6.3.2.3: the rooted hydride parent retains an
+    // incorporated ester carbon and both complete original oxygen roles.
+    if path.len()>1 {
+        for f in crate::chemistry::functional_occurrences(g).map_err(|message|NamingFailure::InvalidInput {message})? {
+            let crate::chemistry::FunctionalOccurrence::Ester {carbon,oxo,oxygen,..}=f else{continue;};
+            if !carbons.contains(&carbon) {continue;}
+            let Some(arm)=super::plan::chalcogen_residue::attachment(g,&carbon,&oxygen,allowed,depth+1)? else{return Ok(None);};
+            let Structure::ChalcogenEther {atoms,..}=&arm.structure else{unreachable!()};
+            let mut ids=atoms.iter().cloned().collect::<BTreeSet<_>>();ids.extend([oxo.clone(),oxygen]);
+            if !ids.is_subset(allowed)||!ids.is_disjoint(&covered) {return Ok(None);}
+            covered.extend(ids);branches.extend([Attachment {parent_atom:carbon,attachment_atom:oxo.clone(),structure:Structure::Oxo {oxygen:oxo}},arm]);
+        }
+    }
+    // P-66.1.1.4.1.1 method1: keep terminal amide carbon in this
+    // selected multi-carbon child and bind its actual amino/oxo atoms.
+    for site in super::plan::carbamoyl_prefix::sites(g,&carbons,allowed)? {
+        if path.len()==1 {continue;}
+        let hetero=site.atoms.iter().filter(|id|**id!=site.carbon).cloned().collect::<BTreeSet<_>>();
+        if !hetero.is_disjoint(&covered) {return Ok(None);}
+        covered.extend(hetero);branches.extend(super::plan::carbamoyl_prefix::amino_oxo(site));
+    }
+    let terminals=terminal_prefixes(g)?;
     for carbon in &carbons {
         for (id, kind) in neighbors(g, carbon) {
             if carbons.contains(id) {
                 continue;
             }
+            if branches.iter().any(|b|b.parent_atom==*carbon&&b.attachment_atom==id) {continue;}
             if id == carrier {
                 let actual = match kind {
                     BondKind::Single => Some(FreeValenceOrderV1::Single),

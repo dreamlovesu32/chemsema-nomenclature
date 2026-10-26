@@ -35,16 +35,6 @@ struct SourceName {
 
 const SOURCE_NAMES: &[SourceName] = &[
     pin(
-        "3-(dimethylcarbamoyl)pentanedioic acid",
-        "CN(C)C(=O)C(CC(=O)O)CC(=O)O",
-        Method::Carbamoyl,
-    ),
-    general(
-        "3-[(dimethylamino)carbonyl]pentanedioic acid",
-        "CN(C)C(=O)C(CC(=O)O)CC(=O)O",
-        Method::Aminocarbonyl,
-    ),
-    pin(
         "5-(2-amino-2-oxoethyl)furan-2-carboxylic acid",
         "NC(=O)CC1=CC=C(O1)C(=O)O",
         Method::ChainAminoOxo,
@@ -79,16 +69,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "NC(=O)C1=C(C(=O)O)C=C2C=CC=CC2=C1",
         Method::Aminocarbonyl,
     ),
-    pin(
-        "2-carbamoylbenzoic acid",
-        "NC(=O)C1=C(C(=O)O)C=CC=C1",
-        Method::Carbamoyl,
-    ),
-    general(
-        "2-(aminocarbonyl)benzoic acid",
-        "NC(=O)C1=C(C(=O)O)C=CC=C1",
-        Method::Aminocarbonyl,
-    ),
     general(
         "phthalamic acid",
         "NC(=O)C1=C(C(=O)O)C=CC=C1",
@@ -103,11 +83,6 @@ const SOURCE_NAMES: &[SourceName] = &[
         "6-(aminocarbonyl)naphthalene-2-sulfonic acid",
         "NC(=O)C1=CC2=C(C=C1)C=C(S(=O)(=O)O)C=C2",
         Method::Aminocarbonyl,
-    ),
-    pin(
-        "5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid",
-        "CC1=CC=C(C(=O)O)C(C(=O)N(C)C2=CC=CC=C2)=C1",
-        Method::Carbamoyl,
     ),
     general(
         "5-methyl-2-[(N-methylanilino)carbonyl]benzoic acid",
@@ -224,6 +199,12 @@ fn name_with_kind(graph: &ChemicalGraphV1, kind: NameKind) -> Result<NamingResul
     {
         return Ok(generated_acyl_prefix_result(prefix, kind));
     }
+    // P-66.1.1.4.1.1/P-12: migrated closed amides use the same
+    // mapped operation as the public engine, including modified N children.
+    // A Preferred result also satisfies a general systematic request.
+    if let Some(mut named)=mapped_carbamoyl_result(graph)? {
+        if matches!(kind,NameKind::Preferred|NameKind::Systematic) {named.kind=kind;return Ok(named);}
+    }
     for source in SOURCE_NAMES.iter().filter(|source| source.kind == kind) {
         if graph
             .is_isomorphic_to(&source_graph(source)?)
@@ -241,6 +222,16 @@ pub(crate) fn parse_p66_1_1_4_1_2(
     name: &str,
     kind: NameKind,
 ) -> Result<P6611412ParseResult, NamingFailure> {
+    // P-12/P-66.1.1.4.1.1: direct source AST constructs the graph;
+    // source-map qualification follows separately, with no regeneration gate.
+    if let Some(designation)=super::organic_parser::carbamoyl_name_designation(name) {
+        if !designation.is_some_and(|d|d.satisfies(kind)) {return Err(unsupported("supplied amide prefix has no verified requested designation"));}
+        if let Some(parsed)=super::organic_parser::parse_organic_name(name)? {
+            if let Some(named)=mapped_carbamoyl_result(&parsed.graph)? {
+                return Ok(P6611412ParseResult {graph:parsed.graph,canonical_name:name.into(),decisions:named.decisions,kind});
+            }
+        }
+    }
     if let Some(prefix) = generated_acyl_prefix_from_name(name, kind) {
         let graph = generated_acyl_prefix_graph(prefix)?;
         let named = name_with_kind(&graph, kind)?;
@@ -263,6 +254,14 @@ pub(crate) fn parse_p66_1_1_4_1_2(
         decisions: named.decisions,
         kind,
     })
+}
+
+// P-66.1.1.4.1.1: this compatibility owner delegates only when the
+// common plan actually implements the subordinate amide operation.
+fn mapped_carbamoyl_result(graph:&ChemicalGraphV1)->Result<Option<NamingResult>,NamingFailure> {
+    let Some(plan)=super::plan::plan_organic_graph(graph)?.and_then(|p|p.structure) else{return Ok(None);};
+    let named=plan.render()?;
+    Ok(named.decisions.iter().any(|d|d.source_section=="P-66.1.1.4.1.1").then_some(named))
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

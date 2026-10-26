@@ -1048,6 +1048,9 @@ pub const ENGLISH_HYDROCARBON_RULES: &[RuleRecord] = &[
     verified_rule("en.iupac2013.p-66.1.1.2", "P-66.1.1.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.1.1.3", "P-66.1.1.3", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.1.1.4", "P-66.1.1.4", RuleDirection::Both),
+    // Actual mapped ordinary C/O/N operation; remaining parent families and
+    // N-hetero substitution are not full subsection acceptance.
+    partial_rule("en.iupac2013.p-66.1.1.4.1.1.mapped", "P-66.1.1.4.1.1", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.1.2", "P-66.1.2", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.1.3", "P-66.1.3", RuleDirection::Both),
     verified_rule("en.iupac2013.p-66.1.4", "P-66.1.4", RuleDirection::Both),

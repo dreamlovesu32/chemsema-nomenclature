@@ -282,13 +282,15 @@ pub(crate) fn n_units(mut body: &str) -> Result<ParsedNPrefixUnits<'_>, NamingFa
 // any senior-parent decision. The chosen reference only assembles connectivity.
 // P-62.2.2/P-16: common source group stream for N parents and amino
 // prefixes, with actual R nodes and separate source qualifications.
-struct ParsedGroupUnits {
-    nodes: Vec<AmineNSubstituentAst>,
-    syntax_qualified: bool,
-    general_form: bool,
+pub(crate) struct ParsedGroupUnits {
+    pub nodes: Vec<AmineNSubstituentAst>,
+    pub syntax_qualified: bool,
+    pub general_form: bool,
+    pub citation_words: Vec<String>,
 }
-fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnits>, NamingFailure> {
+pub(crate) fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnits>, NamingFailure> {
     let mut groups = Vec::new();
+    let mut citation_words=Vec::new();
     let mut general_form = false;
     let mut known = true;
     let mut previous: Option<String> = None;
@@ -338,6 +340,7 @@ fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnit
             known = false
         }
         previous = Some(word.into());
+        citation_words.push(word.into());
         groups.extend((0..count).map(|_| node.clone()));
         units += 1;
         rest = tail;
@@ -349,6 +352,7 @@ fn group_units(mut rest: &str, capacity: usize) -> Result<Option<ParsedGroupUnit
         nodes: groups,
         syntax_qualified: known,
         general_form,
+        citation_words,
     }))
 }
 pub(crate) fn general_amine_ast(

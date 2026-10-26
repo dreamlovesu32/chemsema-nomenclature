@@ -59,6 +59,8 @@ use crate::{NameKind, NamingFailure, NamingLanguage, NamingResult, RuleDecision,
 pub(crate) mod chalcogen_residue;
 #[path="ester_prefix.rs"]
 pub(crate) mod ester_prefix;
+#[path="carbamoyl_prefix.rs"]
+pub(crate) mod carbamoyl_prefix;
 #[path = "carbon_parent.rs"]
 mod carbon_parent;
 #[path="carbon_cycle_parent.rs"]
@@ -152,6 +154,8 @@ pub enum SubstituentStructure {
     /// P-65.6.3.2.3: the carbonyl C is outside the parent; preserve
     /// both actual oxygens and the complete independently rooted organyl.
     Alkoxycarbonyl {carbon:String,oxo:String,oxygen:String,child:Box<SubstituentAttachment>},
+    /// P-66.1.1.4.1.1: complete exterior amide and original N children.
+    Carbamoyl {carbon:String,oxygen:String,nitrogen:String,children:Vec<SubstituentAttachment>},
     /// P-41/P-66.5.2: actual double-bonded oxygen, not a hydroxy token.
     Oxo {oxygen:String},
     /// P-65.6.3.3.7.1: actual nonoxygen double-chalcogen atom and role.
@@ -283,6 +287,11 @@ impl MappedNamePlan {
             let units=Self::typed_prefix_units(words,exhaustive)?;
             return Ok(format!("{}anilino",units.into_iter().map(|(_,w)|w).collect::<Vec<_>>().join("-")));
         }
+        Ok(format!("{}amino",Self::ordinary_n_prefix_stem(children)?))
+    }
+    // P-16/P-66.1.1.4.1.1: the generic child stream is shared, but
+    // carbamoyl does not acquire amino's retained anilino parent choice.
+    fn ordinary_n_prefix_stem(children:&[SubstituentAttachment])->Result<String,NamingFailure> {
         let mut units = Self::n_prefix_units(children)?;
         units.sort_by(|a, b| super::preferred::compare_iupac_alphanumerical_names(&a.0, &b.0));
         let mut word = String::new();
@@ -294,7 +303,7 @@ impl MappedNamePlan {
                 word.push_str(&enclose_derived_residue(term));
             }
         }
-        Ok(format!("{word}amino"))
+        Ok(word)
     }
 
     // P-62.2.2: N-child composition uses one known principal site. Multiple
@@ -861,6 +870,7 @@ impl MappedNamePlan {
                 let word = match &s.structure {
                     SubstituentStructure::Acyl {plan} => plan.word().expect("validated mapped acyl child"),
                     SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child).expect("validated complete ester prefix"),
+                    SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                     SubstituentStructure::Oxo {..} => "oxo".into(),
                     SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
                     SubstituentStructure::Cyano {..} => "cyano".into(),
@@ -936,6 +946,7 @@ impl MappedNamePlan {
                         .map(|s| match &s.structure {
                             SubstituentStructure::Acyl {plan} => plan.word().expect("validated acyl child"),
                             SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child).expect("validated complete ester prefix"),
+                            SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children).expect("validated complete amide prefix"),
                             SubstituentStructure::Oxo {..} => "oxo".into(),
                             SubstituentStructure::Chalcogenylidene {kind,..} => kind.prefix().into(),
                             SubstituentStructure::Cyano {..} => "cyano".into(),
@@ -1023,6 +1034,7 @@ impl MappedNamePlan {
         }
         let principal = self.groups.iter().find(|g| g.role.is_principal());
         let principal_role = principal.map(|g| g.role);
+        if let Some(retained)=carbamoyl_prefix::oxamic_parent(self)? {return Ok(retained);}
         // P-22.1.3/P-53: these real retained hydrocarbon parents have
         // narrower substitution policies than benzene. Match full structure.
         if principal.is_none()&&self.family==ParentFamily::BenzeneParent {
@@ -1573,6 +1585,12 @@ impl MappedNamePlan {
             if self.family==ParentFamily::UnsaturatedCarbonChain {
                 result.decisions.push(decision("P-31.1.1","retained all actual parent multiple bonds below amide suffix numbering"));
             }
+        }
+        // P-66.1.1.4.1.1/P-41: a complete senior acid/ester plan
+        // accounts for actual carbonyl-bound N through mapped prefixes.
+        if matches!(principal_role,Some(GroupRole::PrincipalAcid|GroupRole::PrincipalEster))
+            &&functional_occurrences(&self.graph).map_err(|message|NamingFailure::InvalidInput {message})?.iter().any(|f|matches!(f,FunctionalOccurrence::Carbonyl {carbon,..} if neighbors(&self.graph,carbon).iter().any(|(id,k)|*k==BondKind::Single&&self.graph.atoms.iter().any(|a|a.id==*id&&a.atomic_number==7)))) {
+            result.decisions.push(decision("P-66.1.1.4.1.1","kept actual subordinate amide atoms and every original N child, using incorporated amino/oxo or complete exterior carbamoyl according to the selected parent map"));
         }
         if self.substituents.iter().any(|s|matches!(s.structure,SubstituentStructure::ChalcogenEther {..})) {
             result.decisions.push(decision("P-63.2.2","named real rooted carbon children on their divalent chalcogen carriers, retaining attachment and internal bond orders"));
@@ -2243,6 +2261,11 @@ fn plan_organic_graph_on_path(
         None
     };
     groups.extend(principal);
+    // P-41/P-66.1.1.4.1.1: a senior acid/ester retains its parent;
+    // actual incorporated amide carbons have amino/oxo prefix roles.
+    if matches!(principal_class,Some("acids"|"esters")) {
+        if !carbamoyl_prefix::incorporate(graph,&groups,forced_path,&mut excluded,&mut substituents)? {return Ok(None);}
+    }
     if partial_ester_roles {
         // P-65.6.3.2.3: this incorporated-carbon join retains one actual
         // C-C mother component. External acyloxy/alkoxycarbonyl owners are
@@ -2406,6 +2429,7 @@ fn plan_organic_graph_on_path(
         }
         for fact in &facts {
             let FunctionalOccurrence::SubstitutedAmino { nitrogen, attached_atoms } = fact else { continue; };
+            if excluded.contains(nitrogen) {continue;}
             let attached = attached_atoms.iter().filter(|id| mother.contains(*id)).collect::<Vec<_>>();
             if attached.is_empty() { continue; }
             if attachment_path.is_some_and(|path|!path.contains(attached[0])) {continue;}
@@ -3864,6 +3888,7 @@ impl MappedNamePlan {
 // P-16.3.5/P-46.0: recursive compound carbon branches share derived marks.
 pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
     match &b.structure {
+        SubstituentStructure::Carbamoyl {children,..}=>!children.is_empty(),
         SubstituentStructure::Alkoxycarbonyl {..}=>true,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child).is_ok_and(|w|!matches!(w.as_str(),"methoxy"|"ethoxy"|"propoxy"|"butoxy"|"phenoxy"|"tert-butoxy")),
         SubstituentStructure::Acyl {plan}=>plan.complex(),
@@ -3879,6 +3904,7 @@ pub(super) fn residue_branch_complex(b:&SubstituentAttachment)->bool {
 // P-29/P-62.2.3/P-63: one typed prefix vocabulary for rooted children.
 pub(super) fn residue_branch_word(branch:&SubstituentAttachment)->Result<String,NamingFailure> {
     Ok(match &branch.structure {
+        SubstituentStructure::Carbamoyl {children,..}=>carbamoyl_prefix::word(children)?,
         SubstituentStructure::Alkoxycarbonyl {child,..}=>ester_prefix::alkoxycarbonyl_word(child)?,
         SubstituentStructure::ChalcogenEther {atomic_number,child,..}=>chalcogen_residue::render(*atomic_number,child)?,
         SubstituentStructure::Acyl {plan}=>plan.word()?,

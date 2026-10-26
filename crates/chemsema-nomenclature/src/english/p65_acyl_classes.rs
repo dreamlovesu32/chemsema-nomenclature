@@ -100,6 +100,9 @@ impl MappedMonoacyl {
     // remove a suffix from an already generated complete acid name.
     pub fn word(&self) -> Result<String, NamingFailure> {
         use super::plan::ParentFamily;
+        // P-66.1.1.4.1.2: retained oxamoyl outranks concatenating
+        // amino/oxo onto the generic C2 acyl root.
+        if let Some(word)=super::plan::carbamoyl_prefix::oxamoyl_word(&self.parent)? {return Ok(word);}
         let root = match self.parent.parent_family() {
             ParentFamily::SaturatedCarbonChain => {
                 linear_monoacyl_name(self.parent.numbering().len())

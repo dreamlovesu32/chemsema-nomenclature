@@ -69,11 +69,11 @@ fn p661133_p661134_general_forms_share_the_pin_graph() {
             "2′,3-dichloronaphthalene-2-sulfonanilide",
         ),
     ] {
-        assert!(
-            graph(preferred, NameKind::Preferred)
-                .is_isomorphic_to(&graph(general, NameKind::Systematic))
-                .unwrap()
-        );
+        // P-12.4: a direct aromatic AST and a historical alternating
+        // benzene graph retain the same complete chemical structure.
+        assert!(chemsema_nomenclature::chemistry::same_benzene_core_representation(
+            &graph(preferred, NameKind::Preferred),&graph(general, NameKind::Systematic)
+        ).unwrap(),"{preferred} / {general}");
     }
 }
 

@@ -40,6 +40,7 @@ fn partial_ester_source_general_word_and_bad_numbering_keep_complete_graphs() {
         ("O=C(O)c1ccc(OC(C)=O)cc1","4-acetoxybenzoic acid",Some(D::GeneralSystematic)),
         ("O=C(O)c1c(C(=O)OCC)c(Cl)ccc1","5-chloro-6-(ethoxycarbonyl)benzoic acid",None),
         ("O=C(O)c1c(C(=O)OCC)c(Cl)ccc1","03-chloro-2-(ethoxycarbonyl)benzoic acid",None),
+        ("O=C(O)CC(CC(C(=O)OC)C)CCCC(=O)O","3-[2-(methoxycarbonyl)propyl]heptanedioic acid",None),
     ] {
         let a=analyze_name(&input(n),&Default::default()).unwrap_or_else(|e|panic!("{n}: {e:?}"));
         assert!(chemistry::same_benzene_core_representation(&a.parsed.graph,&smiles::parse_smiles(s).unwrap()).unwrap(),"{n}");
@@ -53,7 +54,9 @@ fn complete_modified_organyls_and_recursive_carbon_children_are_consumers() {
         ("O=C(O)c1ccc(C(=O)Oc2ccc(Cl)cc2)cc1","4-[(4-chlorophenoxy)carbonyl]benzoic acid"),
         ("O=C(O)c1ccc(C(=O)OC2CC2)cc1","4-(cyclopropyloxycarbonyl)benzoic acid"),
         ("O=C(O)c1ccc(OC(=O)CCl)cc1","4-[(chloroacetyl)oxy]benzoic acid"),
-        ("O=C(O)CC(CC(C(=O)OC)C)CCCC(=O)O","3-[2-(methoxycarbonyl)propyl]heptanedioic acid"),
+        // P-46.1(k)/P-65.6.3.2.3: equal three-carbon child chains
+        // prefer the one with more prefixes, retaining the ester carbon.
+        ("O=C(O)CC(CC(C(=O)OC)C)CCCC(=O)O","3-(3-methoxy-2-methyl-3-oxopropyl)heptanedioic acid"),
         ("O=C(O)CC(CCOC(=O)C)CCCC(=O)O","3-[2-(acetyloxy)ethyl]heptanedioic acid"),
         ("O=C(O)CC(C(=O)OC)CC(=O)O","3-(methoxycarbonyl)pentanedioic acid"),
         ("O=C(O)c1cc(C(=O)O)cc(C(=O)OC)c1","5-(methoxycarbonyl)benzene-1,3-dicarboxylic acid"),
